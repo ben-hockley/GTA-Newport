@@ -161,6 +161,7 @@ async function start(status: HTMLElement): Promise<void> {
     },
   });
   await ready;
+  picture.prepare();
   status.textContent = '';
 
   const panel = find('#panel', HTMLFormElement);
