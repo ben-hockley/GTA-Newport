@@ -21,7 +21,7 @@ interface Settings {
 const DATA = new URL('../../data/terrain/', import.meta.url);
 const WARP_SLACK = 0.02;
 /** Width of the strip along the edge that bends to meet the backdrop. */
-const SEAM = 26;
+const SEAM = 14;
 
 const round = (value: number, places: number): number => Number(value.toFixed(places));
 
@@ -45,7 +45,7 @@ const { profiles, worst } = solveProfiles(
   LAND_FLOOR,
   (x, z) => findBank(x, z).inside > -5,
 );
-const { heights, cover } = shapeGround({ shape: NEAR, natural, map, profiles, ...settings });
+const { heights, cover, roads } = shapeGround({ shape: NEAR, natural, map, profiles, ...settings });
 
 const shaped = new HeightField(NEAR, heights);
 const maxX = NEAR.minX + (NEAR.columns - 1) * NEAR.step;
@@ -61,7 +61,9 @@ const outer = new HeightField(FAR, far);
 const near = fill(NEAR, (x, z, i) => {
   const edge = Math.min(x - NEAR.minX, maxX - x, z - NEAR.minZ, maxZ - z);
   const height = heights[i] ?? 0;
-  return edge < SEAM ? mix(outer.heightAt(x, z), height, smoothstep(0, SEAM, edge)) : height;
+  if (edge >= SEAM) return height;
+  const met = mix(outer.heightAt(x, z), height, smoothstep(0, SEAM, edge));
+  return roads[i] ? Math.min(met, height) : met;
 });
 
 const bytes = deflateRawSync(pack({ near, far, cover }), { level: 9 });

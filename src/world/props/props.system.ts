@@ -1,6 +1,7 @@
 import type { System, World } from '../../engine/contracts.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { loadRoads } from '../roads/load.ts';
 import { loadTerrain } from '../terrain/load.ts';
 import { Breakables } from './breakables.ts';
 import { PROP_LIST } from './catalogue.ts';
@@ -34,12 +35,16 @@ class PropPhysics implements System {
 
   async init(world: World): Promise<void> {
     this.#world = world;
-    const [{ near }, { default: profiles }, changes] = await Promise.all([loadTerrain(), import('../../../data/terrain/profiles.json'), loadDistricts()]);
+    const [{ near }, { default: profiles }, { layout, surface }, changes] = await Promise.all([loadTerrain(), import('../../../data/terrain/profiles.json'), loadRoads(), loadDistricts()]);
     const meshes = buildMeshes(PROP_LIST);
-    const field = new PropField(meshes, (x, z) => near.heightAt(x, z));
+    const field = new PropField(meshes, (x, z) => {
+      const ground = near.heightAt(x, z);
+      // Pavements are a little above the ground that carries them. Bridges are far above.
+      return surface.heightAt(x, z, ground + 1.5) ?? ground;
+    });
     // The JSON's strings and pairs are wider than the types in `tools/map/types.ts`, which its tests check.
     const map = { districts, landmarks, rail, river, roads } as unknown as MapData;
-    const dressing = dressStreets(map, profiles);
+    const dressing = dressStreets(map, profiles, layout);
     const signals = override(dressing.signals, changes).filter((place): place is SignalPlace => 'phase' in place);
     field.add(override(dressing.placements, changes));
     const group: PropGroup = field.add(signals);

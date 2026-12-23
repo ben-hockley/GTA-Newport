@@ -1,6 +1,6 @@
 /** Draws the city on a 2D canvas. Used by the minimap and the pause map. */
 import { bounds } from '../../../tools/map/geometry.ts';
-import { city, type Point, type Street } from './city.ts';
+import { city, type Point, type Roundabout, type Street } from './city.ts';
 
 /** Colours that stay apart for all common kinds of colour blindness, after Okabe and Ito. */
 export const COLOURS = {
@@ -117,6 +117,7 @@ export function paintCity(context: CanvasRenderingContext2D, extent: Extent, sca
   };
 
   paintStreets(false);
+  for (const roundabout of city.roundabouts) paintRoundabout(context, roundabout, pixel);
   for (const line of rail) {
     context.strokeStyle = COLOURS.casing;
     context.lineWidth = Math.max(9, 4 * pixel);
@@ -162,6 +163,21 @@ function paintStreet(
   context.lineCap = casing || street.tunnel || street.class === 'pedestrian' ? 'butt' : 'round';
   context.lineWidth = casing ? width + 2 * Math.max(1, pixel) : width;
   context.stroke(path);
+}
+
+function paintRoundabout(context: CanvasRenderingContext2D, { x, z, radius, island, class: kind }: Roundabout, pixel: number): void {
+  const disc = (size: number, colour: string): void => {
+    context.beginPath();
+    context.arc(x, z, size, 0, 2 * Math.PI);
+    context.fillStyle = colour;
+    context.fill();
+  };
+  disc(radius, STREET_COLOURS[kind]);
+  // Too small to see when the whole city is in view.
+  if (island > 1.5 * pixel) {
+    disc(island, COLOURS.casing);
+    disc(island - Math.max(1, pixel), COLOURS.land);
+  }
 }
 
 /** Draws the area that the police are searching. */

@@ -57,9 +57,11 @@ describe('the whole map', () => {
     expect(dressing.signals.length).toBeGreaterThan(30);
     for (const { node, x, z, turn } of dressing.signals) {
       const middle = map.roads.nodes.find(({ id }) => id === node);
+      // The rest are at crossings halfway along a road.
+      if (!middle) continue;
       // Fronts face -z at zero turn, so this points out of the lamps: away from the junction.
       const [fx, fz] = [-Math.sin(turn), -Math.cos(turn)];
-      expect(fx * (x - (middle?.x ?? 0)) + fz * (z - (middle?.z ?? 0)), node).toBeGreaterThan(0);
+      expect(fx * (x - middle.x) + fz * (z - middle.z), node).toBeGreaterThan(0);
     }
     const phases = [0, 1, 2].map((phase) => ({ node: 'x', phase, phases: 3 }));
     const seen = new Set<number>();

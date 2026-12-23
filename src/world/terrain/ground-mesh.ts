@@ -174,7 +174,7 @@ export class GroundMesh {
   #nearMaterial(heights: DataTexture, surface: DataTexture, textures: GroundTextures): MeshStandardNodeMaterial {
     const { minX, minZ, step, columns, rows } = NEAR;
     const vertex = attribute<'vec3'>('position');
-    const chunk = attribute<'vec3'>('chunk');
+    const chunk = attribute<'vec4'>('chunk');
     const sample = vertex.xz.add(chunk.xy);
     const height = textureLoad(heights, ivec2(sample)).x;
 
@@ -189,7 +189,7 @@ export class GroundMesh {
     });
     material.positionNode = vec3(
       sample.x.mul(step).add(minX),
-      height.sub(vertex.y.mul(chunk.z)),
+      height.sub(vertex.y.mul(chunk.z)).sub(chunk.w),
       sample.y.mul(step).add(minZ),
     );
     return material;
