@@ -176,7 +176,8 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
 
   const slope = float(1).sub(normal.y);
   // Grain decides who wins where two covers meet, so edges are ragged and not a smooth fade.
-  const grain = luminance(grassNear).sub(luminance(earth)).mul(1.5).add(patches.y.sub(0.5).mul(0.5));
+  // The added constant favours grass a little.
+  const grain = luminance(grassNear).sub(luminance(earth)).mul(1.5).add(patches.y.sub(0.5).mul(0.5)).add(0.03);
   const worn = urban.mul(0.78).add(smoothstep(0.1, 0.3, slope).mul(0.55));
   const toEarth = smoothstep(0.12, 0.88, worn.sub(grain)).mul(0.85);
   const toMud = smoothstep(0.3, 0.7, mud.add(grain.mul(0.4)));

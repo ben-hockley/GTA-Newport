@@ -85,7 +85,7 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       const first = positions.length / 3;
       for (const [out, y] of [[0, WALL_FOOT], [WALL_OFFSET, WALL_FOOT], [WALL_OFFSET, top], [0, top]] as const) {
         positions.push(station.x + station.outX * out, y, station.z + station.outZ * out);
-        uvs.push(turn * side * out, y - WALL_FOOT);
+        uvs.push(-turn * side * out, y - WALL_FOOT);
       }
       if (turn * side > 0) face.push(first, first + 2, first + 1, first, first + 3, first + 2);
       else face.push(first, first + 1, first + 2, first, first + 2, first + 3);
