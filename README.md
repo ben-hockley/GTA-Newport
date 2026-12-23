@@ -81,6 +81,10 @@ None yet.
 | `npm run typecheck` | Checks types |
 | `npm run lint` | Checks code style and common mistakes |
 | `npm test` | Runs the unit tests |
-| `npm run shot`, `npm run bench`, `npm run assets` | Not built yet |
+| `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
+| `npm run bench` | Measures the game's speed in Chrome or Edge |
+| `npm run assets` | Not built yet |
+
+[tools/shot/README.md](tools/shot/README.md) explains the shot and bench tools.
 
 Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Newport/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Newport/issues/58).

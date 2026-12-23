@@ -9,6 +9,7 @@ import {
   Scene,
   WebGPURenderer,
 } from 'three/webgpu';
+import { exposeGame } from '../tools/shot/expose.ts';
 
 const SKY = 0x9fb1bd;
 const GROUND = 0x59645f;
@@ -59,6 +60,16 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
 
   await renderer.setAnimationLoop(() => {
     renderer.render(scene, camera);
+  });
+
+  exposeGame({
+    renderer,
+    teleport({ position, target, fov }) {
+      camera.position.set(...position);
+      camera.lookAt(...target);
+      camera.fov = fov ?? 60;
+      camera.updateProjectionMatrix();
+    },
   });
 }
 

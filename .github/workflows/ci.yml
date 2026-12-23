@@ -52,3 +52,40 @@ jobs:
             echo "::error::Shared contracts changed without the contract-change label:" $changed
             exit 1
           fi
+
+  shots:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # HEAD^1 is main, for the comparison.
+      - name: See whether the pull request can change the picture
+        id: visual
+        shell: bash
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD -- index.html package-lock.json src assets data public tools/shot)
+          echo "changed=$([ -n "$changed" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v6
+        if: steps.visual.outputs.changed == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install packages and Chromium
+        if: steps.visual.outputs.changed == 'true'
+        run: npm ci && npx playwright-core install --with-deps chromium
+      - name: Test the shot tool
+        if: steps.visual.outputs.changed == 'true'
+        run: npm run shot -- --check
+      - name: Take shots
+        if: ${{ !cancelled() && steps.visual.outputs.changed == 'true' }}
+        run: npm run shot -- --cam old-green,westgate-square,city-aerial --compare HEAD^1
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() && steps.visual.outputs.changed == 'true' }}
+        with:
+          name: shots
+          path: .shots/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
