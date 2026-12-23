@@ -39,7 +39,7 @@ Walking, running and sprinting are mixed by speed, and strafing and walking back
 ```ts
 animator.play('punch-left');                          // The whole body.
 animator.play('phone-talk', { over: 'upper' });       // Chest and arms; the legs go on walking.
-animator.play('hit-shoulder', { over: 'added' });     // On top of whatever else happens.
+animator.play('hit-shoulder', { over: 'added', strength: 0.5, rate: 1.5 }); // On top of whatever else happens.
 animator.play('car-enter', { mirrored: true });       // From the other side.
 animator.turn(Math.PI);                               // About face.
 ```
@@ -75,5 +75,7 @@ A change to anything in `tools/animation/` needs step 3 too.
 - There is no clip of someone cowering. Mixamo's file of that name turned out to be crawling backwards, which is here as `crawl-back`.
 - `hands-up` is made from a wave with both arms, and `turn-back-left` and `turn-back-right` from a quarter turn done twice.
 - Only a walk has a clip for starting and stopping. A run starts with it, or blends.
-- `dodge` stays on the spot.
+- `dodge` stays on the spot, and `climb-up` is a climb that repeats, without a pull over the edge.
+- `stagger` ends with the person sitting on the ground. For a hit that they walk off, add one of the `hit-` clips.
+- The standing jump swings its arms high and has no crouch before it.
 - `applyPose` in `src/characters/appearance/` still poses people who have no animator.

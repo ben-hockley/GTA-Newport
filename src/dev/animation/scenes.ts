@@ -144,7 +144,7 @@ export const SCENES = {
   look: { every: 0, from: 1.5, count: 7 },
   drive: { every: 0, from: 1.5, count: 5, gap: 1.4, begin: (a) => { a.animator.mode = 'seat'; } },
   punch: { every: 0.12, from: 1, count: 9, begin: (a) => { a.animator.stance = 'fists'; }, act: (a) => { if (once(a, 1)) a.animator.play('punch-right', { over: 'body' }); } },
-  hit: { every: 0.09, from: 2, count: 9, begin: going(1.5), act: (a) => { if (once(a, 2)) a.animator.play('hit-shoulder', { over: 'added' }); } },
+  hit: { every: 0.09, from: 2, count: 9, begin: going(1.5), act: (a) => { if (once(a, 2)) a.animator.play('hit-shoulder', { over: 'added', strength: 0.5, rate: 1.5 }); } },
   clip: { every: 0, from: 0.5, count: 9, gap: 1.3 },
 } as const satisfies Record<string, Scene>;
 

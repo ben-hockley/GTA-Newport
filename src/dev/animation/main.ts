@@ -250,6 +250,7 @@ async function start(status: HTMLElement): Promise<void> {
       camera.position.set(...position);
       orbit.target.set(...target);
       if (fov) camera.fov = fov;
+      orbit.update();
       camera.updateProjectionMatrix();
     },
   });

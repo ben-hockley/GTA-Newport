@@ -784,6 +784,9 @@ export class CharacterAnimator {
       local.set(0, 0, -1).applyQuaternion(spin.fromArray(rig.turn, HEAD * 4));
       this.#swingTo(index, x, y, z, this.#aimed * share, 1.2);
     }
+    // The eyes stay level, however the chest leans.
+    local.set(1, 0, 0).applyQuaternion(spin.fromArray(rig.turn, HEAD * 4));
+    this.#swingTo(HEAD, Math.cos(this.#aimYaw), 0, -Math.sin(this.#aimYaw), this.#aimed * 0.8, 0.5);
   }
 
   /** Turns a bone and all that hangs from it so that `local` comes to face (x, y, z), by at most `most` radians. */
@@ -828,6 +831,8 @@ export class CharacterAnimator {
     const holds = (this.stance === 'pistol' && !this.aim.active) || this.stance === 'rifle';
     this.#gripping = smooth(this.#gripping, holds && !this.#layer ? 1 : 0, 12, dt);
     if (this.#gripping > 0.5 && this.stance === 'pistol') this.#close(ARMS[1].hand);
+    // Both hands are round a pistol that is aimed.
+    if (this.stance === 'pistol' && this.#aimed > 0.5 && !this.#layer && !this.#action) this.#close(ARMS[0].hand, 0.7);
     this.#listen(dt);
     if (this.support && this.stance === 'rifle' && !this.hands[0]) this.#steady(this.support);
     ARMS.forEach(({ upper, lower, hand }, side) => {

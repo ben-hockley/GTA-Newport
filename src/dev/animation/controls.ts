@@ -68,7 +68,7 @@ export class Controls {
     else if (code === 'KeyT') {
       if (animator.isPlaying('phone-talk')) animator.stop('layer');
       else animator.play('phone-talk', { over: 'upper' });
-    } else if (code === 'KeyG') animator.play('hit-shoulder', { over: 'added' });
+    } else if (code === 'KeyG') animator.play('hit-shoulder', { over: 'added', strength: 0.5, rate: 1.5 });
     else if (code === 'KeyX') animator.play('knocked-down', { hold: false });
   }
 
