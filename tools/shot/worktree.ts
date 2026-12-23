@@ -17,7 +17,8 @@ export function git(root: string, ...args: string[]): string {
 
 /** Prefers GitHub's copy of a branch, because the local `main` is often out of date. */
 function findCommit(root: string, ref: string): string {
-  for (const name of [`refs/remotes/origin/${ref}`, ref]) {
+  const names = ref.startsWith('HEAD') ? [ref] : [`refs/remotes/origin/${ref}`, ref];
+  for (const name of names) {
     try {
       return git(root, 'rev-parse', '--verify', '--quiet', `${name}^{commit}`);
     } catch {

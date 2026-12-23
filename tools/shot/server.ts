@@ -14,6 +14,8 @@ export async function serve(root: string, repo = root): Promise<Site> {
     configFile: path.join(root, 'vite.config.ts'),
     // Its own cache, because two servers must not write to the same one.
     cacheDir: root === repo ? path.join(root, 'node_modules/.vite-shot') : path.join(root, '.vite'),
+    // A mistyped --page must fail instead of opening the game.
+    appType: 'mpa',
     logLevel: 'error',
     server: {
       host: '127.0.0.1',

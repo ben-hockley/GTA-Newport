@@ -18,6 +18,8 @@ const SOFTWARE_ARGS = [
 ];
 
 const LOAD_TIMEOUT = 180_000;
+/** How long a page that has reported an error still gets to become ready. */
+const ERROR_GRACE = 10_000;
 
 /** Full Chromium drawing on the processor, so shots look the same on every machine. */
 export async function launchSoftware(): Promise<Browser> {
@@ -63,11 +65,16 @@ export async function openGame(browser: Browser, options: PageOptions): Promise<
   try {
     await page.addInitScript(installFrames, { frozen: options.frozen, seed: options.seed });
     await page.goto(options.url);
-    // Playwright's default is to poll in animation frames, which a frozen page controls.
-    await page.waitForFunction(() => window.__game !== undefined, null, {
-      polling: 100,
-      timeout: LOAD_TIMEOUT / 3,
-    });
+    const start = Date.now();
+    let failing: number | undefined;
+    while (!(await page.evaluate(() => window.__game !== undefined))) {
+      const now = Date.now();
+      if (errors.length > 0) failing ??= now;
+      if (now - start > LOAD_TIMEOUT / 3 || (failing !== undefined && now - failing > ERROR_GRACE)) {
+        throw new Error('The page did not set window.__game');
+      }
+      await page.waitForTimeout(100);
+    }
     await withTimeout(page.evaluate(() => window.__game?.ready), 'window.__game.ready');
     return { page, errors };
   } catch (error) {
