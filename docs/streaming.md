@@ -1,0 +1,82 @@
+# Streaming
+
+`src/world/streaming/` loads the city around the camera while the game runs, and makes it solid around the player. There are no loading screens after the start.
+
+With `npm run dev` running, <http://localhost:5173/dev/streaming> puts a made-up city on the real map and drives round the ring road at 180 km/h.
+
+## Put something on the map
+
+Do it in the `init` of a system whose order is below `STREAMING_ORDER` (190), such as `SystemOrder.world + 50`:
+
+```ts
+import { streaming } from '../../streaming/index.ts';
+
+streaming.addBuildings(buildingRow({ /* see docs/buildings.md */ }));
+
+streaming.addSource({
+  load(chunk) {
+    // Called before the chunk is announced. May return a promise.
+    const group = props.add(gardensIn(chunk));
+    return () => props.remove(group); // Called when the chunk goes.
+  },
+});
+```
+
+Both throw an error once loading has begun. There is no need to divide plots into chunks or to call `addBuildings` from `collision.ts`: streaming does both.
+
+`streaming.loaded(x, z)` says whether a place is solid and its buildings are on screen. Before a jump to another place, `await streaming.arrive(x, z)`.
+
+## Chunks and events
+
+A chunk is a square of 128 m, on a grid that starts at Old Green. `StreamedChunk.id` is its column and row, such as `-2,5`.
+
+| Event | When | What you may do |
+| --- | --- | --- |
+| `chunkLoaded` | Its colliders are in the physics world and have been through one step, and every source has finished | Cast rays, place vehicles and people, add navigation data |
+| `chunkUnloaded` | Just before its colliders go | Remove what stands on it |
+
+Chunks load within 200 m of the player, or of where the player will be in 3 seconds at the present speed. They go beyond 290 m. The chunk that the player stands in is always finished at once. Every chunk of the map sends these events, with or without buildings. The ground is one piece and is always there.
+
+The first events come after all systems have started, so subscribe in `init`.
+
+## What is drawn
+
+| Ring | From the camera | Mesh |
+| --- | --- | --- |
+| Full detail | 0 to 26 m, then to 75 m | Buildings at levels 0 and 1, for each ninth of a chunk |
+| Reduced detail | to 340 m | Level 2, one mesh for each chunk |
+| Far | to the horizon | Level 3, one mesh for 4 by 4 chunks, always in memory |
+
+Above 50 km/h the reach of level 0 shrinks from 26 m, to 9 m at 120 km/h.
+
+A level takes over from another in a third of a second, by swapping pixels in a fixed pattern. A mesh stays until its replacement is on the graphics card, so there is never a hole. Only things that are fading use the materials that can leave out pixels.
+
+The two outer rings are meshes with *patches*. A patch is a part or a chunk that the shader can hide or fade, so hiding one costs no draw call. The chunk's mesh throws the shadows for all but level 0, which has a simpler shape for its own.
+
+### Far buildings
+
+In the far ring a building is a few boxes and a roof, 30 to 70 triangles, and the shader draws its windows by day and night. Pieces that are less than 1 m thick, such as garden walls and gutters, are left out. This takes the place of flat pictures of whole blocks. Pictures would be wrong as soon as the player climbs a hill or drives along the ring road, and a block of real shapes is already a single draw call.
+
+At night, streaming uses its own window light for the far ring (`farWindows` in `looks.ts`). The one in the buildings folder spreads some light over the whole wall, which from a hill turned terraces into solid glowing bars.
+
+### Occlusion culling
+
+There is none. Close to a street, what is hidden behind the first row costs little: a chunk's mesh is one draw call. WebGPU can only tell what was hidden some frames ago, which would show as holes when the player turns a corner.
+
+## What it costs
+
+The made-up city of `/dev/streaming` has 13,996 buildings. These are the worst frames with the three shadow maps of [decision 001](decisions/001-renderer.md), and with the ground, props and sky, against a limit of 250 draw calls and 1.2 million triangles for a district:
+
+| Camera | Draw calls | Million triangles |
+| --- | --- | --- |
+| Along a terrace in Pill | 105 | 1.19 |
+| Westgate Square | 104 | 0.91 |
+
+Ten laps of the ring road at 180 km/h, without drawing, on a machine with no graphics card: no chunk was missing under the car or 100 m ahead of it, no frame passed 34 ms, meshes stayed at 150 MB, and the JavaScript heap moved between 186 and 223 MB without growing. Uploads to a real graphics card are not measured yet. The buttons on `/dev/streaming` do that.
+
+## How frames stay short
+
+- **Workers** turn plots into meshes, one to three of them depending on the processor. The most urgent mesh comes first, and what lies ahead counts as nearer than what lies behind.
+- **Uploads** are spread out: at most 3 MB and 6 meshes a frame. three.js uploads a mesh when it first draws it, so each is drawn once with no triangles.
+- **Colliders** are made for at most 1.2 ms a step.
+- **Memory:** the copy in main memory goes after the upload. Meshes that nobody needs stay until there are 150 MB of them (100 on Low and 220 on High). Then the ones that were not needed for longest go first.

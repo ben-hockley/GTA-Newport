@@ -9,6 +9,7 @@ import { loadSystems, systems } from './engine/registry.ts';
 import { gameState } from './engine/state.ts';
 import { clock } from './render/sky/clock.ts';
 import { currentSky } from './render/sky/sky.system.ts';
+import { streaming } from './world/streaming/index.ts';
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -59,9 +60,13 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   await game.start();
   installOverlay(game);
   runInBrowser(game, canvas, showError);
+  const hold = holdCamera(game);
   exposeGame({
     renderer: graphics.renderer,
-    teleport: holdCamera(game),
+    teleport: (pose) => {
+      hold(pose);
+      return streaming.arrive(pose.position[0], pose.position[2]);
+    },
     setTime: (hours) => {
       clock.set(hours);
     },
