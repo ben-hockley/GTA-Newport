@@ -3,11 +3,12 @@
  *
  * The address holds what is on screen. `view` is a style or a street, `light` is overcast, noon, dusk
  * or night, `detail` is auto or a level from 0 to 3, `wear` goes from 0 to 1, `seed` picks other
- * buildings and `panel=0` hides the panel. For example:
+ * buildings and `panel=0` hides the panel. `draw` is merged, batched or separate: other ways to draw
+ * the same buildings, to compare costs. `shadows=one` swaps the cascades for one map. For example:
  * `npm run shot -- --page "/dev/buildings?view=high-street&light=night&panel=0"`.
  */
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { AgXToneMapping, FogExp2, Frustum, Matrix4, PerspectiveCamera, PointLight, Scene, Sphere, Vector3, WebGPURenderer } from 'three/webgpu';
+import { AgXToneMapping, FogExp2, Frustum, type Group, Matrix4, PerspectiveCamera, PointLight, Scene, Sphere, Vector3, WebGPURenderer } from 'three/webgpu';
 import { exposeGame } from '../../../tools/shot/expose.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { materials } from '../../engine/materials.ts';
@@ -18,6 +19,8 @@ import type { Level } from '../../world/buildings/builder.ts';
 import { setBuildingHour, windowLight } from '../../world/buildings/night.ts';
 import { createLighting, LIGHTS } from '../materials/light.ts';
 import { ground, street, VIEWS } from './scenes.ts';
+import { addCascades } from './shadows.ts';
+import { eachBuilding, WAYS } from './ways.ts';
 
 const DETAILS = ['auto', '0', '1', '2', '3'] as const;
 const TIMES = { overcast: 11, noon: 12, dusk: 17.2, night: 20.5 } as const;
@@ -50,6 +53,7 @@ async function start(status: HTMLElement): Promise<void> {
   const view = choose('view', VIEWS, 'high-street');
   const light = choose('light', ['overcast', 'noon', 'dusk', 'night'] as const, 'overcast');
   const detail = choose('detail', DETAILS, 'auto');
+  const way = choose('draw', WAYS, 'merged');
   const seed = number('seed', 1);
   const wear = Math.min(1, Math.max(0, number('wear', 0.45)));
   const wet = Math.min(1, Math.max(0, number('wet', 0)));
@@ -75,6 +79,7 @@ async function start(status: HTMLElement): Promise<void> {
   // The stand-in lights have the haze of a close view. This one looks down whole streets.
   if (scene.fog instanceof FogExp2) scene.fog.density *= 0.35;
   lighting.aim(new Vector3(...shown.target), shown.shadows);
+  const beforeFrame = choose('shadows', ['cascades', 'one'], 'cascades') === 'cascades' ? addCascades(scene) : undefined;
   if (light === 'night') nightfall(scene, renderer, shown.roads, shown.front);
 
   const camera = new PerspectiveCamera(shown.fov, 1, 0.1, 1500);
@@ -85,10 +90,15 @@ async function start(status: HTMLElement): Promise<void> {
 
   const factory = await BuildingFactory.load();
   const field = new BuildingField(factory, shown.plots);
+  let others: Group | undefined;
   scene.add(field.object, await ground(shown));
   const settle = async (): Promise<void> => {
-    if (detail === 'auto') await field.settle(camera);
-    else await Promise.all(field.blocks.map((block) => block.show(Number(detail) as Level)));
+    if (way !== 'merged') {
+      others?.removeFromParent();
+      others = await eachBuilding(factory, shown.plots, way, camera.position.x, camera.position.z);
+      scene.add(others);
+    } else if (detail === 'auto') await field.settle(camera);
+    else await field.fix(Number(detail) as Level);
   };
   const ready = settle();
 
@@ -117,15 +127,21 @@ async function start(status: HTMLElement): Promise<void> {
   status.textContent = '';
   const stats = find('#stats', HTMLParagraphElement);
   const [seen, sight, ball, middle] = [new Frustum(), new Matrix4(), new Sphere(), new Vector3()];
-  let frame = 0;
+  // Shadow maps take turns, so only the worst of several frames says what a view costs.
+  let [frame, spent, worstCalls, worstTriangles] = [0, 0, 0, 0];
   await renderer.setAnimationLoop(() => {
-    if (detail === 'auto') field.update(camera);
+    if (detail === 'auto' && way === 'merged') field.update(camera);
+    beforeFrame?.();
+    const begun = performance.now();
     renderer.render(scene, camera);
-    if (frame++ % 30 !== 0) return;
-    const { drawCalls, triangles } = renderer.info.render;
+    spent += performance.now() - begun;
+    worstCalls = Math.max(worstCalls, renderer.info.render.drawCalls);
+    worstTriangles = Math.max(worstTriangles, renderer.info.render.triangles);
+    if (++frame % 32 !== 0) return;
     seen.setFromProjectionMatrix(sight.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth);
     const inView = shown.plots.filter(({ x, y, z, width, depth }) => seen.intersectsSphere(ball.set(middle.set(x, y + 4, z), Math.hypot(width, depth) / 2))).length;
-    stats.textContent = `${String(inView)} of ${String(shown.plots.length)} buildings in view, ${String(drawCalls)} draw calls and ${(triangles / 1e6).toFixed(2)} million triangles, with ground and shadows`;
+    stats.textContent = `${String(inView)} of ${String(shown.plots.length)} buildings in view, up to ${String(worstCalls)} draw calls and ${(worstTriangles / 1e6).toFixed(2)} million triangles, with ground and shadows. ${(spent / 32).toFixed(1)} ms of main thread to draw`;
+    [spent, worstCalls, worstTriangles] = [0, 0, 0];
   });
 }
 
