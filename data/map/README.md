@@ -32,7 +32,7 @@ A road on a border is in both districts. `issue` says who builds the landmarks a
 - `width` is kerb to kerb, including `centralReserve` and any hard shoulder. Pavements are extra.
 - Roads that cross without a junction need a different `level`, and the higher one is on top. Where a road crosses the railway, `rail` says whether the road goes `over` or `under`.
 - A dead end needs a `deadEnd` reason on its node. Roads that leave the map end at a node tagged `map-edge`, so no road stops at an invisible wall. `transporter-bridge` marks the two landings of the Transporter Bridge, whose gondola #42 builds.
-- `via` points are corners, not a smooth curve. #11 decides how to round them.
+- `via` points are corners, not a smooth curve. `roadPoints` in `tools/map/geometry.ts` rounds them, and everything else follows its line.
 
 ## Where it comes from
 

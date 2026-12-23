@@ -10,6 +10,7 @@ import {
   contains,
   length,
   roadPoints,
+  roundaboutSize,
   water,
 } from '../../../tools/map/geometry.ts';
 import type { MapData, Point, Road } from '../../../tools/map/types.ts';
@@ -55,8 +56,19 @@ export interface Area extends Name {
   readonly border: readonly Point[];
 }
 
+export interface Roundabout {
+  readonly x: number;
+  readonly z: number;
+  readonly radius: number;
+  /** Radius of the island in the middle. */
+  readonly island: number;
+  /** Class of the biggest street that meets it. */
+  readonly class: Road['class'];
+}
+
 export interface City {
   readonly streets: readonly Street[];
+  readonly roundabouts: readonly Roundabout[];
   readonly landmarks: readonly Place[];
   readonly areas: readonly Area[];
   readonly water: readonly Point[];
@@ -99,6 +111,17 @@ function toStreet(road: Road, map: MapData): Street {
   };
 }
 
+const BIGGEST_FIRST: readonly Road['class'][] = ['motorway', 'trunk', 'primary', 'secondary', 'residential', 'service', 'pedestrian'];
+
+function roundabouts({ nodes, roads }: MapData['roads']): Roundabout[] {
+  return nodes.flatMap((node) => {
+    const arms = roads.filter(({ from, to }) => from === node.id || to === node.id);
+    const { radius, island } = roundaboutSize(node, arms);
+    const biggest = BIGGEST_FIRST.find((name) => arms.some((road) => road.class === name));
+    return radius > 0 && biggest ? [{ x: node.x, z: node.z, radius, island, class: biggest }] : [];
+  });
+}
+
 function build(map: MapData): City {
   const { west, east } = banks(map.river);
   return {
@@ -106,6 +129,7 @@ function build(map: MapData): City {
     streets: map.roads.roads
       .map((road) => toStreet(road, map))
       .sort((a, b) => (a.tunnel ? -1 : a.level) - (b.tunnel ? -1 : b.level)),
+    roundabouts: roundabouts(map.roads),
     landmarks: map.landmarks.map(({ id, name, x, z }) => {
       return { id, english: name, welsh: welshName(name), x, z };
     }),

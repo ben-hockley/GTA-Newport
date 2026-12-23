@@ -4,32 +4,40 @@ import { bounds, riverAt } from '../../../tools/map/geometry.ts';
 import { loadMap } from '../../../tools/map/load.ts';
 import { bankFinder } from '../../../tools/terrain/river.ts';
 import { createWarp } from '../../../tools/terrain/warp.ts';
+import { wayHeight } from '../../../src/world/roads/layout.ts';
+import { layout } from '../../world/roads/data.ts';
 import { ground, lines } from '../../world/terrain/data.ts';
 
 const map = loadMap();
 
-test('the ground is within 5 cm of the road at every node', () => {
+test('the ground lies just under the road at every node', () => {
   for (const { id, x, z } of map.roads.nodes) {
-    const road = map.roads.roads.find(({ from, to }) => from === id || to === id);
-    const samples = lines.find((line) => line.id === road?.id)?.samples;
-    const end = road?.from === id ? samples?.[0] : samples?.at(-1);
-    expect(end?.slice(0, 2), id).toEqual([x, z]);
-    expect(Math.abs(ground.heightAt(x, z) - (end?.[2] ?? NaN)), id).toBeLessThan(0.05);
+    const below = layout.junction(id).height(x, z) - ground.heightAt(x, z);
+    expect(below, id).toBeGreaterThan(0);
+    expect(below, id).toBeLessThan(0.7);
   }
 });
 
-test('the ground follows every road and railway that lies on it', () => {
+test('the ground follows just under every road and railway that lies on it', () => {
+  const roads = new Map(layout.ways.map((way) => [way.road.id, way]));
+  const top = (id: string, x: number, z: number, y: number): number => {
+    const way = roads.get(id);
+    if (!way) return y;
+    const { along } = way.line.project(x, z);
+    // Its ends lie inside junctions, which have a shape of their own.
+    return along < way.start || along > way.end ? ground.heightAt(x, z) : wayHeight(way, along, 0);
+  };
   const worst = lines.flatMap(({ id, samples }) =>
     samples.flatMap(([x, z, y, support], i) =>
-      // Up to 20 cm is allowed for a slip road that shares its ground with the road it joins.
+      // The ground lies below the edges of the road, which are lower than its middle.
       // Next to a bridge or tunnel the ground is already falling away.
       [samples[i - 1], samples[i + 1]].every((next) => !next || next[3] === 'ground') && support === 'ground'
-        ? [{ id, x, z, off: Math.abs(ground.heightAt(x, z) - y) }]
+        ? [{ id, x, z, off: top(id, x, z, y) - ground.heightAt(x, z) }]
         : [],
     ),
   );
   expect(worst.length).toBeGreaterThan(3000);
-  expect(worst.filter(({ off }) => off > 0.2)).toEqual([]);
+  expect(worst.filter(({ off }) => off < -0.02 || off > 0.7)).toEqual([]);
 });
 
 test('no road is too steep to drive', () => {

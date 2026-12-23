@@ -12,8 +12,11 @@ const ALWAYS_DRAWN = 200;
 /** Error allowed out of view, where only the shadow counts, in metres. */
 const UNSEEN_ERROR = 0.15;
 
-/** Numbers per chunk in a `ChunkList`: the first sample's column and row, and the skirt's depth. */
-export const STRIDE = 3;
+/**
+ * Numbers per chunk in a `ChunkList`: the first sample's column and row, the skirt's depth, and how far
+ * to lower the chunk, so that simpler ground never rises over the roads that lie on it.
+ */
+export const STRIDE = 4;
 
 /** The chunks to draw at one level of detail. */
 export interface ChunkList {
@@ -115,7 +118,8 @@ export class ChunkSelector {
       list.data[at] = (chunk % CHUNK_COLUMNS) * CHUNK_CELLS;
       list.data[at + 1] = Math.floor(chunk / CHUNK_COLUMNS) * CHUNK_CELLS;
       // Deep enough for the worst gap to a neighbour, which may be a chunk further away.
-      list.data[at + 2] = 0.1 + 2 * tolerance * (distance + 3 * sphere.radius);
+      list.data[at + 2] = 0.1 + 3 * tolerance * (distance + 3 * sphere.radius);
+      list.data[at + 3] = this.#errors[chunk * LEVELS + level] ?? 0;
       list.count++;
     }
   }
