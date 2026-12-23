@@ -1,0 +1,172 @@
+import type { PerspectiveCamera } from 'three/webgpu';
+import type { EntityId, System, World } from '../engine/contracts.ts';
+import { SystemOrder, systems } from '../engine/registry.ts';
+import { readings } from './hud/readings.ts';
+import { findRoute, type Route } from './nav/route.ts';
+import { subtitles } from './subtitles.ts';
+
+/** Seconds that one round of the show takes. */
+const LENGTH = 48;
+const SPEED = 15;
+
+/**
+ * Drives an invented player around the centre so that every part of the interface has something to
+ * show. Runs only at http://localhost:5173/?hud-demo and never in the normal game.
+ */
+class Demo implements System {
+  #world: World | undefined;
+  readonly #position = { x: 0, y: 0.5, z: 40 };
+  readonly #rotation = { x: 0, y: 0, z: 0, w: 1 };
+  #heading = 0;
+  readonly #body = { health: 200, maxHealth: 200, applyDamage: (): void => undefined };
+  #car: EntityId | undefined;
+  #route: Route | undefined;
+  #driven = 0;
+  #time = 0;
+  #step = 0;
+  #popView: (() => void) | undefined;
+
+  init(world: World): void {
+    this.#world = world;
+    world.attach(world.player, 'transform', { position: this.#position, rotation: this.#rotation });
+    world.attach(world.player, 'damageable', this.#body);
+    this.#car = world.createEntity();
+    world.attach(this.#car, 'drivable', {
+      speed: SPEED,
+      locked: false,
+      occupants: [world.player],
+      setControls: () => undefined,
+    });
+    // From Maindee over Newport Bridge, through the centre and up Stow Hill.
+    this.#route = findRoute(620, 110, -330, 330);
+    this.#popView = world.camera.pushView({
+      update: (camera) => {
+        this.#follow(camera);
+      },
+    });
+  }
+
+  fixedUpdate(dt: number): void {
+    const world = this.#world;
+    if (!world) return;
+    if (this.#time === 0) this.#begin(world);
+    this.#time += dt;
+    this.#drive(dt);
+    this.#body.health = 180 - 150 * Math.min(1, this.#time / LENGTH);
+    readings.armour = Math.max(0, 0.7 - this.#time / 40);
+    for (;;) {
+      const next = SCRIPT[this.#step];
+      if (!next || this.#time < next[0]) break;
+      this.#step++;
+      next[1](world, this.#car);
+    }
+    if (this.#time < LENGTH) return;
+    this.#time = 0;
+    this.#step = 0;
+    this.#driven = 0;
+  }
+
+  dispose(): void {
+    this.#popView?.();
+  }
+
+  #begin(world: World): void {
+    world.events.emit('timeChanged', { hours: 17.5, day: 0 });
+    world.events.emit('moneyChanged', { balance: 1250, previous: 1250 });
+    readings.markers = [
+      { kind: 'shop', label: 'Gun shop', x: 60, z: -20 },
+      { kind: 'garage', label: 'Garage', x: 330, z: -10 },
+      { kind: 'safehouse', label: 'Flat', x: -60, z: 60 },
+      { kind: 'police', label: 'Police', x: 560, z: 90 },
+      { kind: 'activity', label: 'Race', x: -90, z: 180 },
+    ];
+  }
+
+  #drive(dt: number): void {
+    const route = this.#route;
+    if (!route) return;
+    this.#driven += SPEED * dt;
+    const { points, remaining } = route;
+    const left = Math.max(1, (remaining[0] ?? 0) - this.#driven);
+    for (let i = 1; i < points.length; i++) {
+      const end = remaining[i] ?? 0;
+      if (left < end) continue;
+      const a = points[i - 1];
+      const b = points[i];
+      if (!a || !b) return;
+      const t = 1 - (left - end) / ((remaining[i - 1] ?? 0) - end);
+      this.#position.x = a[0] + (b[0] - a[0]) * t;
+      this.#position.z = a[1] + (b[1] - a[1]) * t;
+      const wanted = Math.atan2(b[0] - a[0], a[1] - b[1]);
+      const turn = Math.atan2(Math.sin(wanted - this.#heading), Math.cos(wanted - this.#heading));
+      this.#heading += turn * Math.min(1, dt * 4);
+      // Clockwise from above is negative about +y.
+      this.#rotation.y = Math.sin(-this.#heading / 2);
+      this.#rotation.w = Math.cos(-this.#heading / 2);
+      return;
+    }
+  }
+
+  #follow(camera: PerspectiveCamera): void {
+    const { x, z } = this.#position;
+    const east = Math.sin(this.#heading);
+    const south = -Math.cos(this.#heading);
+    camera.position.set(x - east * 8, 3, z - south * 8);
+    camera.lookAt(x + east * 10, 1, z + south * 10);
+  }
+}
+
+const SCRIPT: readonly (readonly [number, (world: World, car: EntityId | undefined) => void])[] = [
+  [
+    0.5,
+    (world, car) => {
+      if (car !== undefined) {
+        world.events.emit('vehicleEntered', { vehicle: car, occupant: world.player, seat: 0 });
+      }
+      readings.vehicle = 'Cwmbran 1.6 GL';
+      readings.weapon = { name: 'Pistol', loaded: 12, spare: 48 };
+    },
+  ],
+  [
+    2,
+    () => {
+      subtitles.say({
+        speaker: 'Rhys',
+        text: 'Take the bridge into town and keep off the main road, will you?',
+        seconds: 6,
+      });
+    },
+  ],
+  [
+    4,
+    (world) => {
+      world.events.emit('moneyChanged', { balance: 1730, previous: 1250 });
+    },
+  ],
+  [
+    6,
+    (world) => {
+      world.events.emit('wantedChanged', { level: 2, previous: 0 });
+      readings.search = { x: 420, z: 60, radius: 110 };
+    },
+  ],
+  [
+    12,
+    (world) => {
+      world.events.emit('wantedChanged', { level: 3, previous: 2 });
+      readings.weapon = { name: 'Pistol', loaded: 7, spare: 48 };
+    },
+  ],
+  [
+    24,
+    (world) => {
+      world.events.emit('wantedChanged', { level: 0, previous: 3 });
+      readings.search = undefined;
+    },
+  ],
+];
+
+// The tests load every system without a page.
+if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('hud-demo')) {
+  systems.register({ id: 'ui/demo', order: SystemOrder.gameplay, create: () => new Demo() });
+}

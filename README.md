@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment it opens a window with an empty grid that you can fly over, and nothing to play.
+The project has only just started: at the moment it opens a window with an empty grid that you can fly over, a minimap and a pause screen with the whole map, and nothing to play.
 
 ## Run the latest version
 
@@ -36,7 +36,9 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground and a message saying that there is nothing to play yet.
+Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground, a round minimap at the bottom left and a message saying that there is nothing to play yet.
+
+To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
 Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
 
@@ -63,7 +65,10 @@ These work now:
 | Key | What it does |
 | --- | --- |
 | Click | Lets the mouse turn the camera |
-| Esc or P | Pauses, frees the mouse and carries on again. If the mouse stays free, click the game. |
+| Esc or P | Opens the pause screen, with the map, settings, controls and statistics, and closes it again. If the mouse stays free, click the game. |
+| M | Opens the pause screen at the map, and closes it again. Does nothing while the free camera is on. |
+| Mouse, on the map | Click to set a waypoint, or click the waypoint to remove it. Drag to move and scroll to zoom. The arrow keys, `+`, `-` and Enter work too. |
+| Tab, held | Shows the street, money and time |
 | F3 | Shows performance figures |
 | F4 | Starts and stops the free camera. The keys are shown on screen. |
 
@@ -86,7 +91,6 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 | H | | Headlights |
 | C | Look back | Look back |
 | V | Change camera | Change camera |
-| M | Map | Map |
 
 ### Common problems
 
