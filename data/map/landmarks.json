@@ -1,0 +1,26 @@
+{
+  "landmarks": [
+    { "id": "old-green", "name": "Old Green", "x": 0, "z": 0, "bank": "west", "district": "centre", "issue": 25 },
+    { "id": "newport-castle", "name": "Newport Castle", "x": 5, "z": -60, "bank": "west", "district": "centre", "issue": 26 },
+    { "id": "newport-station", "name": "Newport station", "x": -190, "z": -90, "bank": "west", "district": "centre", "issue": 26 },
+    { "id": "civic-centre", "name": "Civic Centre", "x": -480, "z": -70, "bank": "west", "district": "stowhill", "issue": 44 },
+    { "id": "newport-market", "name": "Newport Market", "x": -70, "z": 110, "bank": "west", "district": "centre", "issue": 26 },
+    { "id": "westgate-square", "name": "Westgate Square", "x": -90, "z": 200, "bank": "west", "district": "centre", "issue": 25 },
+    { "id": "friars-walk", "name": "Friars Walk", "x": 20, "z": 290, "bank": "west", "district": "centre", "issue": 25 },
+    { "id": "steel-wave", "name": "Steel Wave", "x": 85, "z": 170, "bank": "west", "district": "riverfront", "issue": 26 },
+    { "id": "riverfront-theatre", "name": "Riverfront Theatre", "x": 105, "z": 245, "bank": "west", "district": "riverfront", "issue": 43 },
+    { "id": "st-woolos-cathedral", "name": "St Woolos Cathedral", "x": -330, "z": 330, "bank": "west", "district": "stowhill", "issue": 44 },
+    { "id": "royal-gwent-hospital", "name": "Royal Gwent Hospital", "x": -230, "z": 560, "bank": "west", "district": "stowhill", "issue": 44 },
+    { "id": "belle-vue-park", "name": "Belle Vue Park", "x": -340, "z": 740, "bank": "west", "district": "stowhill", "issue": 44 },
+    { "id": "commercial-road", "name": "Pill (Commercial Road)", "x": -60, "z": 900, "bank": "west", "district": "pill", "issue": 45 },
+    { "id": "alexandra-docks", "name": "Alexandra Docks", "x": -250, "z": 1330, "bank": "west", "district": "docks", "issue": 45 },
+    { "id": "tredegar-house", "name": "Tredegar House", "x": -880, "z": 1080, "bank": "west", "district": "tredegar", "issue": 50 },
+    { "id": "brynglas-tunnels", "name": "Brynglas Tunnels", "x": -60, "z": -380, "bank": "west", "district": "ring", "issue": 47 },
+    { "id": "caerleon-amphitheatre", "name": "Caerleon amphitheatre", "x": 540, "z": -640, "bank": "west", "district": "caerleon", "issue": 49 },
+    { "id": "rodney-parade", "name": "Rodney Parade", "x": 380, "z": 240, "bank": "east", "district": "riverfront", "issue": 43 },
+    { "id": "maindee", "name": "Maindee", "x": 620, "z": 110, "bank": "east", "district": "maindee", "issue": 46 },
+    { "id": "velodrome", "name": "Velodrome and Spytty", "x": 800, "z": 850, "bank": "east", "district": "spytty", "issue": 48 },
+    { "id": "llanwern-steelworks", "name": "Llanwern steelworks", "x": 1180, "z": 560, "bank": "east", "district": "steelworks", "issue": 48 },
+    { "id": "celtic-manor", "name": "Celtic Manor", "x": 1080, "z": -560, "bank": "east", "district": "celtic", "issue": 49 }
+  ]
+}

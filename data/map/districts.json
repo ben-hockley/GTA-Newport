@@ -1,0 +1,158 @@
+{
+  "status": "draft: borders move onto real streets once the road graph exists",
+  "vertices": {
+    "nw": [-1150, -800],
+    "ne": [1350, -800],
+    "m4-nw": [-1150, -460],
+    "m4-ne": [1350, -460],
+    "m4-sw": [-1150, -310],
+    "west-n": [-620, -310],
+    "centre-n": [-280, -310],
+    "m4-se": [1350, -310],
+    "station-w": [-260, -20],
+    "stow-hill": [-190, 260],
+    "centre-sw": [-150, 460],
+    "kingsway-s": [60, 460],
+    "kingsway-n": [60, 20],
+    "rodney-ne": [480, -60],
+    "rodney-se": [480, 460],
+    "west-m": [-620, 860],
+    "pill-w": [-150, 860],
+    "west-s": [-620, 1120],
+    "docks-sw": [-620, 1550],
+    "sw": [-1150, 1550],
+    "levels-nw": [1000, 150],
+    "levels-ne": [1350, 150],
+    "spytty-ne": [1000, 560],
+    "levels-sw": [1000, 1550],
+    "se": [1350, 1550]
+  },
+  "districts": [
+    {
+      "id": "centre",
+      "name": "City centre",
+      "issue": 25,
+      "streamingPriority": 1,
+      "border": ["centre-n", "river@-310", "river@-60", "kingsway-n", "kingsway-s", "centre-sw", "stow-hill", "station-w"],
+      "buildings": { "high-street": 0.45, "concrete-block": 0.2, "modern-retail": 0.2, "civic-stone": 0.15 },
+      "crowd": { "shoppers": 0.45, "workers": 0.25, "students": 0.15, "nightlife": 0.15 },
+      "vehicles": { "small-car": 0.35, "saloon": 0.2, "taxi": 0.15, "bus": 0.15, "van": 0.15 }
+    },
+    {
+      "id": "riverfront",
+      "name": "Riverfront",
+      "issue": 43,
+      "streamingPriority": 1,
+      "border": ["river@-60", "rodney-ne", "rodney-se", "river@460", "kingsway-s", "kingsway-n"],
+      "buildings": { "modern-retail": 0.35, "civic-stone": 0.2, "victorian-terrace": 0.3, "concrete-block": 0.15 },
+      "crowd": { "students": 0.35, "shoppers": 0.2, "workers": 0.2, "sports-fans": 0.25 },
+      "vehicles": { "small-car": 0.4, "saloon": 0.25, "taxi": 0.15, "bus": 0.1, "motorbike": 0.1 }
+    },
+    {
+      "id": "stowhill",
+      "name": "Stow Hill",
+      "issue": 44,
+      "streamingPriority": 2,
+      "border": ["west-n", "centre-n", "station-w", "stow-hill", "centre-sw", "pill-w", "west-m"],
+      "buildings": { "victorian-terrace": 0.35, "bay-terrace": 0.35, "civic-stone": 0.2, "semi-detached": 0.1 },
+      "crowd": { "residents": 0.5, "workers": 0.35, "shoppers": 0.15 },
+      "vehicles": { "small-car": 0.45, "saloon": 0.3, "van": 0.1, "ambulance": 0.05, "bus": 0.1 }
+    },
+    {
+      "id": "pill",
+      "name": "Pill",
+      "issue": 45,
+      "streamingPriority": 2,
+      "border": ["centre-sw", "kingsway-s", "river@460", "river@560", "river@1120", "west-s", "west-m", "pill-w"],
+      "buildings": { "victorian-terrace": 0.55, "high-street": 0.2, "warehouse": 0.15, "concrete-block": 0.1 },
+      "crowd": { "residents": 0.65, "shoppers": 0.2, "workers": 0.15 },
+      "vehicles": { "small-car": 0.45, "saloon": 0.2, "van": 0.25, "motorbike": 0.1 }
+    },
+    {
+      "id": "docks",
+      "name": "Alexandra Docks",
+      "issue": 45,
+      "streamingPriority": 3,
+      "border": ["west-s", "river@1120", "river@1550", "docks-sw"],
+      "buildings": { "warehouse": 0.5, "industrial-shed": 0.5 },
+      "crowd": { "dockers": 0.8, "security": 0.2 },
+      "vehicles": { "lorry": 0.5, "van": 0.35, "saloon": 0.15 }
+    },
+    {
+      "id": "maindee",
+      "name": "Maindee",
+      "issue": 46,
+      "streamingPriority": 2,
+      "border": ["river@-310", "m4-se", "levels-ne", "levels-nw", "spytty-ne", "river@560", "river@460", "rodney-se", "rodney-ne", "river@-60"],
+      "buildings": { "victorian-terrace": 0.4, "bay-terrace": 0.3, "high-street": 0.15, "semi-detached": 0.15 },
+      "crowd": { "residents": 0.6, "shoppers": 0.3, "students": 0.1 },
+      "vehicles": { "small-car": 0.5, "saloon": 0.2, "van": 0.15, "bus": 0.1, "motorbike": 0.05 }
+    },
+    {
+      "id": "ring",
+      "name": "M4 corridor and Brynglas Tunnels",
+      "issue": 47,
+      "streamingPriority": 1,
+      "border": ["m4-nw", "river@-460", "m4-ne", "m4-se", "river@-310", "centre-n", "west-n", "m4-sw"],
+      "buildings": { "modern-retail": 0.5, "semi-detached": 0.5 },
+      "crowd": { "workers": 1 },
+      "vehicles": { "saloon": 0.35, "small-car": 0.25, "lorry": 0.25, "van": 0.15 }
+    },
+    {
+      "id": "spytty",
+      "name": "Spytty and the Velodrome",
+      "issue": 48,
+      "streamingPriority": 2,
+      "border": ["river@560", "spytty-ne", "levels-sw", "river@1550", "river@1120"],
+      "buildings": { "modern-retail": 0.6, "industrial-shed": 0.3, "semi-detached": 0.1 },
+      "crowd": { "shoppers": 0.6, "sports-fans": 0.2, "residents": 0.2 },
+      "vehicles": { "small-car": 0.45, "saloon": 0.3, "van": 0.15, "lorry": 0.1 }
+    },
+    {
+      "id": "steelworks",
+      "name": "Steelworks",
+      "issue": 48,
+      "streamingPriority": 3,
+      "border": ["levels-nw", "levels-ne", "se", "levels-sw", "spytty-ne"],
+      "buildings": { "industrial-shed": 0.85, "warehouse": 0.15 },
+      "crowd": { "steelworkers": 0.85, "security": 0.15 },
+      "vehicles": { "lorry": 0.55, "van": 0.3, "saloon": 0.15 }
+    },
+    {
+      "id": "caerleon",
+      "name": "Caerleon and the wooded hills",
+      "issue": 49,
+      "streamingPriority": 3,
+      "border": ["nw", "river@-800", "river@-460", "m4-nw"],
+      "buildings": { "victorian-terrace": 0.4, "semi-detached": 0.4, "civic-stone": 0.2 },
+      "crowd": { "residents": 0.5, "tourists": 0.5 },
+      "vehicles": { "small-car": 0.45, "saloon": 0.35, "tractor": 0.1, "van": 0.1 }
+    },
+    {
+      "id": "celtic",
+      "name": "Celtic Manor",
+      "issue": 49,
+      "streamingPriority": 3,
+      "border": ["river@-800", "ne", "m4-ne", "river@-460"],
+      "buildings": { "modern-retail": 0.4, "semi-detached": 0.4, "civic-stone": 0.2 },
+      "crowd": { "golfers": 0.6, "tourists": 0.25, "workers": 0.15 },
+      "vehicles": { "luxury-car": 0.45, "saloon": 0.3, "golf-buggy": 0.25 }
+    },
+    {
+      "id": "tredegar",
+      "name": "Tredegar and the west",
+      "issue": 50,
+      "streamingPriority": 3,
+      "border": ["m4-sw", "west-n", "west-m", "west-s", "docks-sw", "sw"],
+      "buildings": { "semi-detached": 0.75, "modern-retail": 0.15, "civic-stone": 0.1 },
+      "crowd": { "residents": 0.7, "tourists": 0.15, "workers": 0.15 },
+      "vehicles": { "small-car": 0.4, "saloon": 0.35, "luxury-car": 0.1, "van": 0.15 }
+    }
+  ],
+  "edges": [
+    { "side": "north", "barrier": "M4 embankments and hills" },
+    { "side": "south", "barrier": "Severn mudflats" },
+    { "side": "west", "barrier": "Wooded hills" },
+    { "side": "east", "barrier": "Steelworks fences and levels" }
+  ]
+}
