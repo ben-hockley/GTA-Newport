@@ -62,9 +62,9 @@ A district may use 250 draw calls and 1.2 million triangles in any street view, 
 | Camera | Draw calls | Million triangles |
 | --- | --- | --- |
 | Along a street | 139 | 0.87 |
-| From between two streets | 131 | 0.93 |
-| From the end of a street, 1,054 buildings in view | 164 | 0.92 |
-| Diagonally across a junction | 162 | 1.00 |
+| Across a street, at an angle | 131 | 0.93 |
+| From the end of a street, 1,054 buildings in view | 164 | 0.93 |
+| From inside a building, which hides nothing | 162 | 1.00 |
 | Over the roofs, from 30 m up | 115 | 0.65 |
 
 That leaves about 85 draw calls and 0.2 million triangles for the ground, roads, props and landmarks. A test keeps it so.
