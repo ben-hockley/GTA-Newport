@@ -54,6 +54,7 @@ export class Input implements InputState {
   /** The actions each control triggers. */
   readonly #byControl = new Map<Control, ActionState[]>();
   readonly #values = new Map<Control, number>();
+  readonly #bound = new Set<Control>();
 
   #inStep = false;
   #blocks = 0;
@@ -86,6 +87,12 @@ export class Input implements InputState {
       }
     }
     this.#all = [...this.#actions.values()];
+
+    for (const control of this.#byControl.keys()) this.#bound.add(control);
+    for (const { negative = [], positive = [], stick } of Object.values<AxisBinding>(bindings.axes)) {
+      for (const control of [...negative, ...positive]) this.#bound.add(control);
+      if (stick !== undefined) this.#bound.add(stick);
+    }
   }
 
   // --- Reading ---------------------------------------------------------------------------------
@@ -121,9 +128,9 @@ export class Input implements InputState {
 
   // --- For devices -----------------------------------------------------------------------------
 
-  /** Whether the game uses this control. */
+  /** Whether an action or an axis uses this control. */
   isBound(control: Control): boolean {
-    return this.#byControl.has(control);
+    return this.#bound.has(control);
   }
 
   /** `value` is 0 to 1 for buttons and -1 to 1 for sticks. */

@@ -26,13 +26,13 @@ const BUDGET = {
   heap: 800 * MEGABYTE,
 };
 
-const COLOURS = { good: '#8fd694', slow: '#ffb454', line: 'rgb(255 255 255 / 45%)' };
+const COLOURS = { good: '#8fd694', slow: '#ffb454', line: 'rgb(255 255 255 / 45%)', label: '#10161a' };
 
-const COMPONENTS: readonly (keyof Components)[] = [
-  'transform',
-  'damageable',
-  'interactable',
-  'drivable',
+const COMPONENTS: readonly (readonly [kind: keyof Components, label: string])[] = [
+  ['transform', 'Placed in the world'],
+  ['damageable', 'Can be damaged'],
+  ['interactable', 'Can be used'],
+  ['drivable', 'Can be driven'],
 ];
 
 const CSS = `
@@ -53,9 +53,11 @@ const CSS = `
 .dev-panel table { width: 100%; margin-top: 8px; border-collapse: collapse; }
 .dev-panel td { padding: 0; }
 .dev-panel td + td { text-align: right; }
+.dev-panel .limit { color: #b4c0c7; font-weight: 400; }
 .dev-panel .over { color: ${COLOURS.slow}; font-weight: 600; }
 .dev-panel .heading td { padding-top: 8px; color: #b4c0c7; }
-.dev-panel p { margin: 0 0 8px; }
+.dev-panel p { margin: 0; }
+.dev-panel label { display: block; margin-top: 8px; }
 .dev-panel input {
   box-sizing: border-box;
   width: 100%;
@@ -69,6 +71,15 @@ const CSS = `
 #dev-stats { top: 16px; left: 16px; }
 #dev-camera { top: 16px; right: 16px; }
 `;
+
+const CAMERA_KEYS = [
+  ['Look', 'Click, then mouse'],
+  ['Fly', 'W A S D'],
+  ['Up and down', 'Space and Z'],
+  ['Fast', 'Left Shift'],
+  ['Bring the player here', 'T'],
+  ['Leave', 'F4'],
+] as const;
 
 /** Chrome and Edge only, and not in TypeScript's own types. */
 interface MemoryPerformance extends Performance {
@@ -105,9 +116,11 @@ class Row {
     this.#value = element('td', row);
   }
 
-  set(value: string, over = false): void {
+  /** `limit` is the budget, shown after the value. `over` marks a value that breaks it. */
+  set(value: string, limit = '', over = false): void {
     this.#value.textContent = value;
     this.#value.className = over ? 'over' : '';
+    if (limit !== '') element('span', this.#value, ` ${limit}`).className = 'limit';
   }
 
   setLabel(label: string): void {
@@ -169,11 +182,14 @@ class StatsPanel {
     heap: new Row(this.#table, 'JavaScript heap'),
     state: new Row(this.#table, 'Game state'),
     position: new Row(this.#table, 'Position'),
-    entities: new Row(this.#table, 'Entities'),
     bodies: new Row(this.#table, 'Physics bodies'),
   };
+  readonly #entities: Row;
   readonly #components: readonly Row[];
   readonly #slowest: readonly Row[];
+  /** Time per system since the last refresh, in the order they run. */
+  readonly #systemMs: Float64Array;
+  #framesSinceRefresh = 0;
 
   readonly #frames = new History();
   readonly #cpu = new History();
@@ -185,8 +201,11 @@ class StatsPanel {
 
   constructor(game: Game) {
     this.#game = game;
-    this.#components = COMPONENTS.map((kind) => new Row(this.#table, `With ${kind}`));
-    this.#heading('Slowest systems');
+    this.#heading('Entities');
+    this.#entities = new Row(this.#table, 'All');
+    this.#components = COMPONENTS.map(([, label]) => new Row(this.#table, label));
+    this.#heading('Slowest systems, average');
+    this.#systemMs = new Float64Array(game.timings.systems.length);
     this.#slowest = Array.from({ length: SLOWEST_SHOWN }, () => new Row(this.#table, ''));
   }
 
@@ -195,6 +214,8 @@ class StatsPanel {
     this.#frames.clear();
     this.#cpu.clear();
     this.#gpu.clear();
+    this.#systemMs.fill(0);
+    this.#framesSinceRefresh = 0;
     this.#lastBegan = 0;
     this.#lastRefresh = 0;
   }
@@ -207,6 +228,12 @@ class StatsPanel {
       // The timings are still those of the previous frame, as is the frame time.
       this.#cpu.add(this.#game.timings.total);
     }
+    // The systems have already run this frame.
+    const { systems } = this.#game.timings;
+    for (let i = 0; i < systems.length; i++) {
+      this.#systemMs[i] = (this.#systemMs[i] ?? 0) + (systems[i]?.ms ?? 0);
+    }
+    this.#framesSinceRefresh++;
     this.#lastBegan = now;
     this.#timer.begin();
     this.#timing = true;
@@ -241,23 +268,37 @@ class StatsPanel {
     const rows = this.#rows;
     const average = this.#frames.average();
     const low = 1000 / this.#frames.worst();
-    rows.fps.set((1000 / average).toFixed(0), average > BUDGET.frameMs);
-    rows.low.set(low.toFixed(0), low < BUDGET.lowFps);
+    rows.fps.set((1000 / average).toFixed(0), '/ at least 30', average > BUDGET.frameMs);
+    rows.low.set(low.toFixed(0), `/ at least ${String(BUDGET.lowFps)}`, low < BUDGET.lowFps);
     const cpu = this.#cpu.average();
-    rows.cpu.set(`${cpu.toFixed(1)} ms`, cpu > BUDGET.cpuMs);
+    rows.cpu.set(cpu.toFixed(1), `/ ${String(BUDGET.cpuMs)} ms`, cpu > BUDGET.cpuMs);
     const gpu = this.#gpu.average();
     rows.gpu.set(
-      this.#gpu.count === 0 ? 'Not available' : `${gpu.toFixed(1)} ms`,
+      this.#gpu.count === 0 ? 'Not available' : gpu.toFixed(1),
+      `/ ${String(BUDGET.gpuMs)} ms`,
       gpu > BUDGET.gpuMs,
     );
 
     const { render, memory } = graphics.renderer.info;
-    rows.drawCalls.set(render.drawCalls.toLocaleString('en-GB'), render.drawCalls > BUDGET.drawCalls);
-    rows.triangles.set(render.triangles.toLocaleString('en-GB'), render.triangles > BUDGET.triangles);
-    rows.gpuMemory.set(megabytes(memory.total), memory.total > BUDGET.gpuMemory);
+    rows.drawCalls.set(
+      count(render.drawCalls),
+      `/ ${count(BUDGET.drawCalls)}`,
+      render.drawCalls > BUDGET.drawCalls,
+    );
+    rows.triangles.set(
+      count(render.triangles),
+      `/ ${count(BUDGET.triangles)}`,
+      render.triangles > BUDGET.triangles,
+    );
+    rows.gpuMemory.set(
+      megabytes(memory.total),
+      `/ ${megabytes(BUDGET.gpuMemory)} MB`,
+      memory.total > BUDGET.gpuMemory,
+    );
     const heap = (performance as MemoryPerformance).memory?.usedJSHeapSize;
     rows.heap.set(
       heap === undefined ? 'Not available' : megabytes(heap),
+      `/ ${megabytes(BUDGET.heap)} MB`,
       heap !== undefined && heap > BUDGET.heap,
     );
 
@@ -266,11 +307,15 @@ class StatsPanel {
     const player = world.get(world.player, 'transform');
     const { x, y, z } = player?.position ?? camera.camera.position;
     rows.position.set(`${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}`);
-    rows.entities.set(String(world.entityCount));
+    this.#entities.set(String(world.entityCount));
     rows.bodies.set(String(world.physics.bodies.len()));
-    COMPONENTS.forEach((kind, i) => this.#components[i]?.set(String(world.count(kind))));
+    COMPONENTS.forEach(([kind], i) => this.#components[i]?.set(String(world.count(kind))));
 
-    const slowest = this.#game.timings.systems.toSorted((a, b) => b.ms - a.ms);
+    const slowest = this.#game.timings.systems
+      .map(({ id }, i) => ({ id, ms: (this.#systemMs[i] ?? 0) / this.#framesSinceRefresh }))
+      .sort((a, b) => b.ms - a.ms);
+    this.#systemMs.fill(0);
+    this.#framesSinceRefresh = 0;
     this.#slowest.forEach((row, i) => {
       const system = slowest[i];
       row.setLabel(system?.id ?? '');
@@ -301,14 +346,21 @@ class StatsPanel {
       const y = Math.round(height * (1 - 1000 / fps / GRAPH_MS)) + 0.5;
       context.fillStyle = COLOURS.line;
       context.fillRect(0, y, width, 1);
+      const label = `${String(fps)} fps`;
+      context.fillStyle = COLOURS.label;
+      context.fillRect(0, y - 14, context.measureText(label).width + 6, 14);
       context.fillStyle = '#fff';
-      context.fillText(`${String(fps)} fps`, 2, y - 3);
+      context.fillText(label, 3, y - 3);
     }
   }
 }
 
 function megabytes(bytes: number): string {
-  return `${(bytes / MEGABYTE).toFixed(0)} MB`;
+  return count(Math.round(bytes / MEGABYTE));
+}
+
+function count(value: number): string {
+  return value.toLocaleString('en-GB');
 }
 
 /** Accepts "x z" or "x y z", with spaces or commas. */
@@ -332,10 +384,9 @@ class CameraPanel {
   constructor(game: Game) {
     this.#game = game;
     element('p', this.#root, 'Free camera').style.fontWeight = '600';
-    element('p', this.#root, 'Click the game to look with the mouse.');
-    element('p', this.#root, 'WASD to fly, Space up, Z down, Shift to go fast.');
-    element('p', this.#root, 'T brings the player here. F4 goes back.');
-    const label = element('label', this.#root, 'G to go to a place: x z, or x y z');
+    const keys = element('table', this.#root);
+    for (const [does, key] of CAMERA_KEYS) new Row(keys, does).set(key);
+    const label = element('label', this.#root, 'Go to x z, or x y z (G)');
     this.#field = element('input', label);
     this.#field.addEventListener('keydown', (event) => {
       if (event.code === 'Enter') this.#go();
@@ -359,8 +410,14 @@ class CameraPanel {
       this.#view = new FreeCamera(this.#game.input);
       const popView = this.#game.camera.pushView(this.#view);
       const unblock = this.#game.input.block();
+      const { camera } = this.#game.camera;
+      const position = camera.position.clone();
+      const rotation = camera.quaternion.clone();
       this.#leave = () => {
         popView();
+        // For when no other view takes over.
+        camera.position.copy(position);
+        camera.quaternion.copy(rotation);
         unblock();
       };
     }

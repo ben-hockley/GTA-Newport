@@ -39,7 +39,7 @@ async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer
 function addPlaceholderScene({ scene, camera: { camera } }: Game): void {
   // Bare ground at Old Green, the world origin, with 10 m squares. The camera faces north.
   scene.background = new Color(SKY);
-  scene.fog = new Fog(SKY, 10, 140);
+  scene.fog = new Fog(SKY, 10, 400);
 
   const ground = new Mesh(new PlaneGeometry(1000, 1000), new MeshBasicMaterial({ color: GROUND }));
   ground.rotation.x = -Math.PI / 2;
@@ -71,6 +71,11 @@ function showError(error: unknown): void {
   status.textContent = error instanceof Error ? error.message : String(error);
   status.hidden = false;
 }
+
+// Out of the way once the player has clicked into the game.
+document.addEventListener('pointerlockchange', () => {
+  status.hidden = document.pointerLockElement !== null;
+});
 
 gameState.onChange((state) => {
   if (state === 'playing') {

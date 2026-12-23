@@ -52,6 +52,13 @@ test('the keys the issue asks for', () => {
   expect(input.held('handbrake')).toBe(true);
 });
 
+test('knows every key it uses, for actions and for axes', () => {
+  for (const key of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'Tab']) {
+    expect(input.isBound(key), key).toBe(true);
+  }
+  expect(input.isBound('F5')).toBe(false);
+});
+
 test('WASD walks, and opposite keys cancel out', () => {
   input.set('KeyW', 1);
   input.set('KeyA', 1);
