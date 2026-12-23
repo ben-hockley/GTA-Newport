@@ -4,7 +4,8 @@
  * Each picture is drawn `REPEATS` times in a frame, so that the graphics card is busy enough to run
  * at full speed. `average` and `worstView` are the whole picture, so they are upper limits.
  * `withoutEmpty` takes off the time for an empty picture. That can be too much, because the time
- * includes any waiting between pictures, so it is a lower limit. Shadows are not included. `?quick` measures a few tiny
+ * includes any waiting between pictures, so it is a lower limit. `rounds` shows how far the average
+ * moved from one round to the next. Shadows are not included. `?quick` measures a few tiny
  * frames of one view, to check that the page works. Its figures mean nothing.
  */
 import {
@@ -31,8 +32,10 @@ import { createQuayWalls } from '../../world/terrain/quay-wall.ts';
 
 const quick = new URLSearchParams(location.search).has('quick');
 const REPEATS = quick ? 2 : 8;
-const SETTLE_FRAMES = quick ? 1 : 6;
-const FRAMES = quick ? 2 : 16;
+const SETTLE_FRAMES = quick ? 1 : 5;
+const FRAMES = quick ? 2 : 9;
+/** The whole route is measured this often, because the laptop's speed drifts by more than the target. */
+const ROUNDS = quick ? 1 : 3;
 
 /** Medium's resolution, from docs/decisions/001-renderer.md, and what the game does until #16. */
 const TARGETS = {
@@ -51,6 +54,7 @@ function find<T extends Element>(selector: string, type: new () => T): T {
 
 const nextFrame = (): Promise<number> => new Promise(requestAnimationFrame);
 const mean = (values: readonly number[]): number => values.reduce((sum, value) => sum + value, 0) / values.length;
+const median = (values: readonly number[]): number => values.toSorted((a, b) => a - b)[values.length >> 1] ?? 0;
 const round = (value: number): number => Number(value.toFixed(2));
 
 /** The same shape in one flat colour, which shows how much of the time is triangles. */
@@ -111,11 +115,12 @@ async function run(show: (text: string) => void): Promise<object> {
   };
 
   const views = cameras.routes.centre.points.slice(0, quick ? 1 : undefined);
-  /** For every target and case, the average of each view. */
+  /** For every target and case, the median of each view, one round after the other. */
   const times = new Map<string, number[]>();
   const counts: number[] = [];
-  for (const [i, { position, target: aim }] of views.entries()) {
-    show(`View ${String(i + 1)} of ${String(views.length)}`);
+  const visits = Array.from({ length: ROUNDS }, () => views).flat();
+  for (const [i, { position, target: aim }] of visits.entries()) {
+    show(`${String(i + 1)} of ${String(visits.length)}`);
     const [x = 0, y = 0, z = 0] = position;
     const [aimX = 0, aimY = 0, aimZ = 0] = aim;
     camera.position.set(x, y, z);
@@ -134,7 +139,7 @@ async function run(show: (text: string) => void): Promise<object> {
           samples.push(time);
         }
         const key = `${name}/${look}`;
-        times.set(key, [...(times.get(key) ?? []), mean(samples)]);
+        times.set(key, [...(times.get(key) ?? []), median(samples)]);
       }
     }
   }
@@ -153,7 +158,11 @@ async function run(show: (text: string) => void): Promise<object> {
           const own = times.get(`${name}/${look}`) ?? [];
           const average = mean(own);
           const withoutEmpty = round(average - mean(empty));
-          return [look, { average: round(average), worstView: round(Math.max(...own)), withoutEmpty }];
+          const rounds = Array.from({ length: ROUNDS }, (_, i) =>
+            round(mean(own.slice(i * views.length, (i + 1) * views.length))),
+          );
+          const worstView = round(Math.max(...views.map((_, view) => median(own.filter((_, i) => i % views.length === view)))));
+          return [look, { average: round(average), rounds, worstView, withoutEmpty }];
         });
         return [name, Object.fromEntries(rows) as object];
       }),
