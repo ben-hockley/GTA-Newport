@@ -15,7 +15,7 @@ import {
   water,
 } from './geometry.ts';
 import { loadMap } from './load.ts';
-import type { Crossing, MapData, Mix, Point, Rail, River, Road, Roads } from './types.ts';
+import type { Crossing, MapData, Mix, Point, River, Road, Roads } from './types.ts';
 
 /** How far a bridge may cross the river from the z given in `river.json`. */
 const crossingTolerance = 15;
@@ -55,7 +55,8 @@ function checkMix(name: string, mix: Mix): string[] {
     : [];
 }
 
-function checkDistricts({ districts, river }: MapData): string[] {
+function checkDistricts(map: MapData): string[] {
+  const { districts } = map;
   const problems = duplicates('District', districts.districts);
   const key = ([x, z]: Point): string => `${x.toFixed(3)},${z.toFixed(3)}`;
   /** Every side of every district, by direction, with the district it belongs to. */
@@ -73,7 +74,7 @@ function checkDistricts({ districts, river }: MapData): string[] {
       problems.push(`${id} needs a streaming priority of 1, 2 or 3`);
     }
 
-    const border = borderPoints(district.border, districts, river);
+    const border = borderPoints(district.border, map);
     const districtSides = segments(border, true);
     if (!border.every(inBounds)) problems.push(`${id} goes past the edge of the map`);
     if (districtSides.some((a, i) => districtSides.slice(i + 1).some((b) => cross(a, b)))) {
@@ -95,7 +96,7 @@ function checkDistricts({ districts, river }: MapData): string[] {
     (a[0] === b[0] && (a[0] === bounds.minX || a[0] === bounds.maxX)) ||
     (a[1] === b[1] && (a[1] === bounds.minZ || a[1] === bounds.maxZ));
   for (const district of districts.districts) {
-    for (const [a, b] of segments(borderPoints(district.border, districts, river), true)) {
+    for (const [a, b] of segments(borderPoints(district.border, map), true)) {
       // Neighbours both run clockwise, so they share a side in opposite directions.
       if (!onEdge([a, b]) && !sides.has(`${key(b)} > ${key(a)}`)) {
         problems.push(`${district.id} has no neighbour along ${key(a)} > ${key(b)}`);
@@ -115,7 +116,8 @@ function checkDistricts({ districts, river }: MapData): string[] {
   return problems;
 }
 
-function checkLandmarks({ landmarks, districts, river }: MapData): string[] {
+function checkLandmarks(map: MapData): string[] {
+  const { landmarks, districts, river } = map;
   const problems = duplicates('Landmark', landmarks);
   const riverArea = water(river);
   for (const { id, x, z, bank, district: districtId } of landmarks) {
@@ -127,7 +129,7 @@ function checkLandmarks({ landmarks, districts, river }: MapData): string[] {
     if (contains(riverArea, point)) problems.push(`${id} is in the river`);
     if (bankOf(river, point) !== bank) problems.push(`${id} is not on the ${bank} bank`);
     const district = districts.districts.find((d) => d.id === districtId);
-    if (!district || !contains(borderPoints(district.border, districts, river), point)) {
+    if (!district || !contains(borderPoints(district.border, map), point)) {
       problems.push(`${id} is not inside the district ${districtId}`);
     }
   }
@@ -231,8 +233,11 @@ function checkRoads(roads: Roads, river: River): string[] {
     for (const node of [road.from, road.to]) joined.set(node, (joined.get(node) ?? 0) + 1);
   }
 
-  for (const { id, deadEnd } of roads.nodes) {
+  for (const { id, deadEnd, junction } of roads.nodes) {
     const count = joined.get(id) ?? 0;
+    if ((junction === 'end') !== (count === 1) || (junction === 'bend' && count !== 2)) {
+      problems.push(`Road node ${id} is not a real ${junction}: it joins ${String(count)} road(s)`);
+    }
     if (count === 0) problems.push(`Road node ${id} has no roads`);
     if (count === 1 && !deadEnd) problems.push(`Road node ${id} is a dead end without a reason`);
     if (count > 1 && deadEnd) problems.push(`Road node ${id} is tagged as a dead end but is not one`);
@@ -285,9 +290,14 @@ function checkRing(roads: Roads): string[] {
   return problems;
 }
 
-function checkRail(rail: Rail, { landmarks, river }: MapData): string[] {
+function checkRail({ rail, landmarks, river }: MapData): string[] {
   const problems = duplicates('Rail line', rail.lines);
-  for (const { id, points, crossing: crossingId } of rail.lines) {
+  for (const { id, points, crossing: crossingId, tunnels } of rail.lines) {
+    for (const end of (tunnels ?? []).flatMap(({ from, to }) => [from, to])) {
+      if (!points.some(([x, z]) => x === end[0] && z === end[1])) {
+        problems.push(`${id} has a tunnel that does not start and end at its points`);
+      }
+    }
     if (!points.every(inBounds)) {
       problems.push(`${id} goes past the edge of the map`);
     } else if (crossingId === undefined) {
@@ -313,7 +323,31 @@ function checkRail(rail: Rail, { landmarks, river }: MapData): string[] {
   return problems;
 }
 
-/** Everything wrong with the map. Parts that are not made yet are not checked. */
+/** Finds roads that cross each other or the railway without saying which is on top. */
+function checkLevels({ roads, rail }: MapData): string[] {
+  const problems: string[] = [];
+  const lines = roads.roads.map((road) => ({ road, sides: segments(roadPoints(road, roads) ?? []) }));
+  const meet = (a: [Point, Point][], b: [Point, Point][]): boolean =>
+    a.some((side) => b.some((other) => cross(side, other)));
+
+  lines.forEach(({ road, sides }, i) => {
+    for (const other of lines.slice(i + 1)) {
+      // A tunnel is under everything.
+      const sameLevel =
+        (road.tunnel ?? false) === (other.road.tunnel ?? false) &&
+        (road.level ?? 0) === (other.road.level ?? 0);
+      if (sameLevel && meet(sides, other.sides)) {
+        problems.push(`${road.id} and ${other.road.id} cross without a junction or a bridge`);
+      }
+    }
+    const crossesRail = rail.lines.some((line) => meet(sides, segments(line.points)));
+    if (crossesRail && !road.rail) problems.push(`${road.id} crosses the railway on the level`);
+    if (!crossesRail && road.rail) problems.push(`${road.id} does not cross the railway`);
+  });
+  return problems;
+}
+
+/** Everything wrong with the map. */
 export function validateMap(map: MapData): string[] {
   const riverProblems = checkRiver(map.river);
   // The other checks measure against the river, so they mean nothing until it is right.
@@ -321,18 +355,15 @@ export function validateMap(map: MapData): string[] {
   return [
     ...checkDistricts(map),
     ...checkLandmarks(map),
-    ...(map.roads ? checkRoads(map.roads, map.river) : []),
-    ...(map.rail ? checkRail(map.rail, map) : []),
+    ...checkRoads(map.roads, map.river),
+    ...checkRail(map),
+    ...checkLevels(map),
   ];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const map = loadMap();
-  const problems = validateMap(map);
+  const problems = validateMap(loadMap());
   for (const problem of problems) console.error(`✗ ${problem}`);
-  for (const part of ['roads', 'rail'] as const) {
-    if (!map[part]) console.warn(`! ${part}.json is not made yet, so it was not checked`);
-  }
   console.log(`${String(problems.length)} problem(s) found`);
   process.exitCode = problems.length > 0 ? 1 : 0;
 }
