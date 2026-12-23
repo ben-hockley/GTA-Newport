@@ -52,7 +52,7 @@ far.commit();
 
 ## Moving them
 
-`person.skeleton` has Mixamo's bones without the `mixamorig` prefix. At rest every bone is unturned, in game axes, with the arms at the angle MakeHuman calls an A-pose. `applyPose` and `poses.json` are for reviews and the far crowd only: #20 brings the real animation.
+`person.skeleton` has Mixamo's bones without the `mixamorig` prefix. At rest every bone is unturned, in game axes, with the arms at the angle MakeHuman calls an A-pose. `applyPose` and `poses.json` are for reviews and the far crowd only. [animation.md](animation.md) explains how to move people.
 
 To bring a clip over from another skeleton, for each frame and bone:
 

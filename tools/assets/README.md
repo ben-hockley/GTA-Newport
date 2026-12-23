@@ -96,6 +96,8 @@ Changing anything in `lib/` rebuilds every Blender asset.
 
 Colour uses ETC1S, unless the asset sets `fineColor`. Normals and ORM use UASTC, which is larger on disk but keeps the channels separate. Both take one byte per pixel on the graphics card, plus a third for mipmaps. A 2048 pixel UASTC map is about 5 MB on disk, so use 1024 for `orm` unless the difference shows.
 
+An `animation` is a set of clips from many downloads, moved onto the game's skeleton by `tools/animation/`. [docs/animation.md](../../docs/animation.md#adding-or-changing-a-clip) explains how to add one.
+
 A material with an `atlas` list, such as `decals`, is put together from many pictures. Each cell names its place in pixels and either a picture in the repository or a part of a download. Run `node tools/materials/decal-art.ts` to redraw the decals that are drawn by script.
 
 ## What the checks reject
