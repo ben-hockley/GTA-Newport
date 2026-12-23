@@ -21,7 +21,7 @@ function createStandInWater(): Mesh {
   water.position.y = STAND_IN_WATER;
   water.receiveShadow = true;
   // After the ground, which hides most of it.
-  water.renderOrder = 1;
+  water.renderOrder = 100;
   return water;
 }
 

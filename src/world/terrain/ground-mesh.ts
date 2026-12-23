@@ -1,6 +1,5 @@
 import {
   BufferAttribute,
-  BufferGeometry,
   DataTexture,
   DynamicDrawUsage,
   FloatType,
@@ -17,6 +16,7 @@ import {
   UnsignedByteType,
 } from 'three/webgpu';
 import { attribute, float, ivec2, normalize, normalWorldGeometry, positionWorld, texture, textureLoad, vec2, vec3 } from 'three/tsl';
+import { Backdrop } from './backdrop.ts';
 import { NEAR, type TerrainData } from './format.ts';
 import { createGroundMaterial, type GroundTextures } from './ground-material.ts';
 import type { HeightField } from './heights.ts';
@@ -90,34 +90,14 @@ function surfaceTexture(field: HeightField, cover: TerrainData['cover']): DataTe
   return map;
 }
 
-/** The hills beyond the map, with a hole where the near ground is. */
-export function createBackdrop({ values, shape }: HeightField): BufferGeometry {
-  const { columns, rows, step, minX, minZ } = shape;
-  const positions = new Float32Array(columns * rows * 3);
-  const index: number[] = [];
-  const west = (NEAR.minX - minX) / step;
-  const north = (NEAR.minZ - minZ) / step;
-  const east = west + ((NEAR.columns - 1) * NEAR.step) / step;
-  const south = north + ((NEAR.rows - 1) * NEAR.step) / step;
-  for (let row = 0, i = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++, i++) {
-      positions.set([minX + column * step, values[i] ?? 0, minZ + row * step], i * 3);
-      if (column === columns - 1 || row === rows - 1) continue;
-      if (column >= west && column < east && row >= north && row < south) continue;
-      index.push(i, i + columns, i + 1, i + 1, i + columns, i + columns + 1);
-    }
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new BufferAttribute(positions, 3));
-  geometry.setIndex(index);
-  geometry.computeVertexNormals();
-  return geometry;
-}
+/** Drawn after buildings and props, which hide much of the ground, and then from near to far. */
+const RENDER_ORDER = 10;
 
 /** Draws the ground: one draw call for each level of detail and one for the backdrop. */
 export class GroundMesh {
   readonly object = new Group();
   readonly #selector: ChunkSelector;
+  readonly #backdrop: Backdrop;
   readonly #levels: { mesh: Mesh; geometry: InstancedBufferGeometry; chunks: InstancedBufferAttribute }[];
   readonly #owned: { dispose(): void }[] = [];
 
@@ -143,6 +123,8 @@ export class GroundMesh {
       mesh.name = `terrain-lod${String(level)}`;
       // The chunks are chosen one by one instead.
       mesh.frustumCulled = false;
+      mesh.castShadow = true;
+      mesh.renderOrder = RENDER_ORDER + level;
       this.#add(mesh);
       return { mesh, geometry, chunks };
     });
@@ -153,8 +135,11 @@ export class GroundMesh {
       urban: float(0),
       distant: true,
     });
-    const backdrop = new Mesh(createBackdrop(far), backdropMaterial);
+    this.#backdrop = new Backdrop(far);
+    const backdrop = new Mesh(this.#backdrop.geometry, backdropMaterial);
     backdrop.name = 'terrain-backdrop';
+    backdrop.frustumCulled = false;
+    backdrop.renderOrder = RENDER_ORDER + this.#levels.length;
     this.#owned.push(backdropMaterial);
     this.#add(backdrop);
   }
@@ -163,6 +148,7 @@ export class GroundMesh {
   update(camera: PerspectiveCamera): void {
     camera.updateMatrixWorld();
     this.#selector.select(camera);
+    this.#backdrop.update(camera);
     this.#levels.forEach(({ mesh, geometry, chunks }, level) => {
       const count = this.#selector.lists[level]?.count ?? 0;
       mesh.visible = count > 0;
@@ -180,7 +166,6 @@ export class GroundMesh {
   }
 
   #add(mesh: Mesh): void {
-    mesh.castShadow = true;
     mesh.receiveShadow = true;
     this.object.add(mesh);
     this.#owned.push(mesh.geometry);
