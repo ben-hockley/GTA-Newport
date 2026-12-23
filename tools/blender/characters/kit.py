@@ -270,11 +270,23 @@ def influences(weights):
     return order.astype("|u1"), whole.astype("|u1")
 
 
+def spread(name, points, normals, weights, level) -> np.ndarray:
+    """Moves layers of clothes apart, because with few triangles they would cut through each other."""
+    order = {"bottom": 1, "top": 2, "over": 3, "hair": 1, "hat": 2}
+    if name == "body":
+        ends = [i for i, bone in enumerate(human.bone_names()) if any(word in bone for word in ("Hand", "Neck", "Head", "Foot", "Toe"))]
+        layer = -1.5 * (1 - weights[:, ends].sum(axis=1))
+    else:
+        layer = 0.0 if name in layout.SKIN or PIECES[name].get("tucked") else order.get(PIECES[name]["slot"], 0)
+    return points + normals * (np.broadcast_to(layer, len(normals)) * (0, 0.004, 0.009)[level])[:, None]
+
+
 def part(kit, name, data, level, trees, joints):
     """One piece at one level, with only the vertices that it uses."""
     used, index = np.unique(data[f"level{level}"], return_inverse=True)
     index = index.reshape(-1, 3)
     points, normals = data["points"][:, used], data["normals"][:, used]
+    points = np.stack([spread(name, p, n, data["weights"][used], level) for p, n in zip(points, normals)])
     bones, shares = influences(data["weights"][used])
     attributes = {
         "POSITION": points[0].astype("<f4"), "NORMAL": normals[0].astype("<f4"), "TEXCOORD_0": data["uv"][used].astype("<f4"),
