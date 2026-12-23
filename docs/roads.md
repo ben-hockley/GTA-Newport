@@ -1,6 +1,6 @@
 # Roads, junctions and pavements
 
-`src/world/roads/` turns the road graph in `data/map/roads.json` into everything you drive and walk on. All of it comes from the map: there is nothing to model by hand. It is about 350,000 triangles for the whole map, plus 150,000 of paint and wear, in 13 draw calls and a few more for shadows.
+`src/world/roads/` turns the road graph in `data/map/roads.json` into everything you drive and walk on. All of it comes from the map: there is nothing to model by hand. It is about 350,000 triangles for the whole map, plus 150,000 of paint and wear, and the large parts are cut into tiles so that only those in view are drawn. In view they add 210,000 to 300,000 triangles and 35 to 55 draw calls.
 
 ## Changing a road
 

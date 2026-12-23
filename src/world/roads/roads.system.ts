@@ -1,5 +1,5 @@
 import RAPIER, { type RigidBody } from '@dimforge/rapier3d-compat';
-import { BufferAttribute, BufferGeometry, Mesh } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, Mesh, type Vector3 } from 'three/webgpu';
 import type { System, World } from '../../engine/contracts.ts';
 import { collisionGroups } from '../../engine/layers.ts';
 import { materials, type MaterialName, type MaterialOptions } from '../../engine/materials.ts';
@@ -10,6 +10,7 @@ import { Painter } from './markings.ts';
 import type { Layer, Shape } from './mesh.ts';
 import { createPaintMaterial, paintState } from './paint-material.ts';
 import { Paint } from './paint.ts';
+import { cutIntoTiles } from './tiles.ts';
 import { paintWear, placeDecals } from './wear.ts';
 
 /** What tyres and feet touch, found through `userData` on the rigid body that a ray or a wheel hits. */
@@ -44,6 +45,9 @@ const LOOKS: Readonly<Record<Layer, { name: MaterialName; options?: MaterialOpti
   'grass': { name: 'grass' },
   'grass-rough': { name: 'grass-rough' },
 };
+
+/** Metres past which these are too small to see. */
+const RANGE: Readonly<Record<string, number>> = { 'roads-decals': 150, 'roads-paint': 500, 'roads-concrete-ground': 500 };
 
 /** Only these are tall enough for their shadows to matter. */
 const CASTS_SHADOW: readonly Layer[] = ['concrete-cast'];
@@ -123,12 +127,16 @@ async function dress({ layout, surface }: BuiltRoads): Promise<Mesh[]> {
 
 class RoadView implements System {
   readonly #meshes: Mesh[] = [];
+  /** Those that `RANGE` hides from far away. */
+  readonly #small: { mesh: Mesh; centre: Vector3; reach: number }[] = [];
+  #world: World | undefined;
   #unsubscribe: (() => void) | undefined;
 
   async init(world: World): Promise<void> {
+    this.#world = world;
     const roads = await loadRoads();
     const { mesh } = roads;
-    const made: Mesh[] = await Promise.all(
+    const whole: Mesh[] = await Promise.all(
       [...mesh.layers].map(async ([layer, shape]) => {
         const { name, options } = LOOKS[layer];
         const drawn = new Mesh(geometryOf(shape), await materials.get(name, options));
@@ -137,17 +145,28 @@ class RoadView implements System {
         return drawn;
       }),
     );
-    made.push(...(await dress(roads)));
-    for (const drawn of made) {
-      drawn.receiveShadow = true;
-      // One draw call each for the whole map, so there is nothing to leave out.
-      drawn.frustumCulled = false;
-    }
+    whole.push(...(await dress(roads)));
+    const made = whole.flatMap(({ geometry, material, name, castShadow, renderOrder }) =>
+      cutIntoTiles(geometry).map((tile) => {
+        const drawn = new Mesh(tile, material);
+        Object.assign(drawn, { name, castShadow, renderOrder, receiveShadow: true, matrixAutoUpdate: false });
+        const range = RANGE[name];
+        const sphere = tile.boundingSphere;
+        if (range !== undefined && sphere) this.#small.push({ mesh: drawn, centre: sphere.center, reach: sphere.radius + range });
+        return drawn;
+      }),
+    );
     this.#meshes.push(...made);
     world.scene.add(...made);
     this.#unsubscribe = world.events.on('weatherChanged', ({ wetness }) => {
       paintState.wetness.value = wetness;
     });
+  }
+
+  update(): void {
+    const camera = this.#world?.camera.camera;
+    if (!camera) return;
+    for (const { mesh, centre, reach } of this.#small) mesh.visible = camera.position.distanceToSquared(centre) < reach * reach;
   }
 
   dispose(): void {
