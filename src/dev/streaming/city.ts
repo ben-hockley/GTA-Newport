@@ -20,8 +20,11 @@ const STYLES: Record<Road['class'], Styles> = {
 /** Between the backs of one street's houses and the next made-up street behind them. */
 const BEHIND = 34;
 
-/** Rows along both sides of every road, and `depth` more behind each. */
-export function city(map: MapData, ground: (x: number, z: number) => number, depth: number): Plot[] {
+/** How far the houses stay from a camera, in metres. */
+const VIEWPOINT = 8;
+
+/** Rows along both sides of every road, and `depth` more behind each. No building stands on a viewpoint. */
+export function city(map: MapData, ground: (x: number, z: number) => number, depth: number, viewpoints: readonly Point[] = []): Plot[] {
   const lanes = new Carriageways(map);
   const river = water(map.river);
   const { west, east } = banks(map.river);
@@ -29,6 +32,11 @@ export function city(map: MapData, ground: (x: number, z: number) => number, dep
   const onRails = (p: Point): boolean => map.rail.lines.some((line) => distanceToLine(p, line.points) < 12);
   const taken = new Set<string>();
   const CELL = 4;
+  for (const [x, z] of viewpoints) {
+    for (let dx = -VIEWPOINT; dx <= VIEWPOINT; dx += CELL / 2) {
+      for (let dz = -VIEWPOINT; dz <= VIEWPOINT; dz += CELL / 2) taken.add(`${String(Math.round((x + dx) / CELL))},${String(Math.round((z + dz) / CELL))}`);
+    }
+  }
   const cellsOf = ({ x, z, width, depth: deep, turn }: Plot): string[] => {
     const cells: string[] = [];
     const [s, c] = [Math.sin(turn), Math.cos(turn)];

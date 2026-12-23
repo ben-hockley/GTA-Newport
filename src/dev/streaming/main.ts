@@ -10,6 +10,7 @@
  * `npm run shot -- --page "/dev/streaming?panel=0" --cam city-aerial`.
  */
 import { WebGPURenderer } from 'three/webgpu';
+import { cameras } from '../../../data/cameras.json';
 import districts from '../../../data/map/districts.json';
 import landmarks from '../../../data/map/landmarks.json';
 import rail from '../../../data/map/rail.json';
@@ -45,6 +46,8 @@ const copy = find('#copy', HTMLButtonElement);
 const starts = [find('#start', HTMLButtonElement), find('#short', HTMLButtonElement)] as const;
 // The JSON's strings and pairs are wider than the types, which the map's tests check.
 const map = { districts, landmarks, rail, river, roads } as unknown as MapData;
+/** Where the shot tool stands. */
+const VIEWPOINTS = Object.values(cameras).map(({ position: [x = 0, , z = 0] }): [number, number] => [x, z]);
 let buildings = 0;
 
 systems.register({
@@ -54,7 +57,7 @@ systems.register({
     async init() {
       const { near } = await loadTerrain();
       const depth = Math.min(Math.max(Number(query.get('depth') ?? 1) || 0, 0), 3);
-      const plots = city(map, (x, z) => near.heightAt(x, z), depth);
+      const plots = city(map, (x, z) => near.heightAt(x, z), depth, VIEWPOINTS);
       buildings = plots.length;
       streaming.addBuildings(plots);
     },
