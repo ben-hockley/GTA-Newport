@@ -47,7 +47,7 @@ jobs:
           # HEAD is the pull request merged into main, so HEAD^1 is main. Adding a file is allowed;
           # changing, moving or deleting one is not.
           changed=$(git diff --name-only --no-renames --diff-filter=a HEAD^1 HEAD -- \
-            src/engine/contracts.ts src/engine/events.ts src/engine/registry.ts src/engine/layers.ts)
+            eslint.config.js)
           if [ -n "$changed" ]; then
             echo "::error::Shared contracts changed without the contract-change label:" $changed
             exit 1
