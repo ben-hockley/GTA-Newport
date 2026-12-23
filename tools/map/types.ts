@@ -38,7 +38,7 @@ export interface District {
   issue: number;
   /** 1 loads first, 3 last. */
   streamingPriority: number;
-  /** Corners in order: names from `vertices`, or `river@Z`. */
+  /** Corners in order. See `data/map/README.md` for the kinds of corner. */
   border: string[];
   buildings: Mix;
   crowd: Mix;
@@ -46,7 +46,6 @@ export interface District {
 }
 
 export interface Districts {
-  status?: string;
   vertices: Record<string, Point>;
   districts: District[];
   edges: { side: 'north' | 'south' | 'west' | 'east'; barrier: string }[];
@@ -77,8 +76,10 @@ export interface Road {
   to: string;
   /** Points between the two nodes. */
   via?: Point[];
-  /** Kerb to kerb. */
+  /** Kerb to kerb, with the central reserve and any hard shoulders. */
   width: number;
+  /** Width of the strip between the two directions of a dual carriageway. */
+  centralReserve?: number;
   /** Lanes in each direction. A one-way road has no backward lanes. */
   lanes: { forward: number; backward: number };
   oneWay: boolean;
@@ -89,6 +90,10 @@ export interface Road {
   /** Id of the river crossing this road uses. */
   crossing?: string;
   tunnel?: boolean;
+  /** Height order where roads cross without a junction: the higher number is on top. 0 if left out. */
+  level?: number;
+  /** Whether this road goes over or under the railway where they cross. */
+  rail?: 'over' | 'under';
 }
 
 export interface Roads {
@@ -101,7 +106,15 @@ export interface Roads {
 }
 
 export interface Rail {
-  lines: { id: string; name: string; tracks: number; points: Point[]; crossing?: string }[];
+  lines: {
+    id: string;
+    name: string;
+    tracks: number;
+    points: Point[];
+    crossing?: string;
+    /** Each runs between two of the line's points. */
+    tunnels?: { from: Point; to: Point }[];
+  }[];
   /** Each station is a landmark on a line. */
   stations: { landmark: string; line: string }[];
 }
@@ -110,7 +123,6 @@ export interface MapData {
   landmarks: Landmark[];
   river: River;
   districts: Districts;
-  /** Missing until the street study is done. */
-  roads?: Roads | undefined;
-  rail?: Rail | undefined;
+  roads: Roads;
+  rail: Rail;
 }
