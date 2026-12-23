@@ -1,6 +1,537 @@
 {
   "assets": [
     {
+      "id": "asphalt",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/asphalt_pit_lane",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_pit_lane/asphalt_pit_lane_diff_2k.jpg",
+            "sha256": "35f41f618a4342454b9a46d136b5086e8f1872a866aa1a7db2f813be3c6059d3"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_pit_lane/asphalt_pit_lane_nor_gl_2k.jpg",
+            "sha256": "ff7aea390e34d05cb41afb93b90f043711736c252e9c5766e412efe756bf3660"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_pit_lane/asphalt_pit_lane_arm_2k.jpg",
+            "sha256": "2ad0da4d1c6d4f1eac6e7c96d0fdd61f3986a080820cca844eb2ce9f7a486953"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/asphalt",
+      "built": {
+        "key": "1c2746c4ed6b9c9baf901a74d45e208f19081a1e4980afca9fbf2cc9b2e80a6b",
+        "files": [
+          {
+            "path": "assets/materials/asphalt/color.ktx2",
+            "bytes": 233579,
+            "sha256": "1b06a48bf746807f25708f1a4eddc52ed90878a4e6439765de7346e0491f5de0"
+          },
+          {
+            "path": "assets/materials/asphalt/normal.ktx2",
+            "bytes": 1323122,
+            "sha256": "10f1e561c21075030db81619b8ae58872c8c3b3983f5ec22589af5698be87692"
+          },
+          {
+            "path": "assets/materials/asphalt/orm.ktx2",
+            "bytes": 277073,
+            "sha256": "b19299f3bf94a0a948f5b21b1d01adbf70d9066c9119bcd50a9476ce55d3385d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "asphalt-footway",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/asphalt_01",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_diff_2k.jpg",
+            "sha256": "10fe1dafe34fec51397dbe9011f798c68c4e3fc16abfd4d7aea0123122db8993"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_nor_gl_2k.jpg",
+            "sha256": "60fd6af2aae30bb3fd2231227ecbe52d0ced2c761d53a64f50dea59d173307cd"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_arm_2k.jpg",
+            "sha256": "4db10d1e7a965951a418b96819e11f7eef810d99c7ba6bf5e3d9a89a8fd60aff"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dario Barresi, Charlotte Baglioni",
+      "tileMetres": 2.08,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/asphalt-footway",
+      "built": {
+        "key": "40512423b9122d9c1cf9e304fa93b179511d934810edeaf7634a7e19f44a0a00",
+        "files": [
+          {
+            "path": "assets/materials/asphalt-footway/color.ktx2",
+            "bytes": 209383,
+            "sha256": "676239a52a56aa7ba1493bf42e8a8fe8934a57c6a4abfff8c1da86a5984d1dea"
+          },
+          {
+            "path": "assets/materials/asphalt-footway/normal.ktx2",
+            "bytes": 1335715,
+            "sha256": "a6b5e8321de22ffff18ab0b797dfe7cc085f6a92fcaeb978fa603e19880d5bcc"
+          },
+          {
+            "path": "assets/materials/asphalt-footway/orm.ktx2",
+            "bytes": 287615,
+            "sha256": "b29921612948a130efabac385d2f6238ab934161b7e090d6c7e891a1eae12143"
+          }
+        ]
+      }
+    },
+    {
+      "id": "asphalt-worn",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/asphalt_04",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_diff_2k.jpg",
+            "sha256": "e02ac16d23ea97008c2507cf58bfad7c18a3b5933b5bdea14f7f90f33a784976"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_nor_gl_2k.jpg",
+            "sha256": "16ab393a8e9135ff1f30545bc0bc46b7b7f79da8db881bcb0da22cd12d528257"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_04/asphalt_04_arm_2k.jpg",
+            "sha256": "c302965bb3c3efc151215a797b9996e941d68f1f167c514f15fb008bdcac2479"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Jenelle van Heerden, Sergej Majboroda",
+      "tileMetres": 4,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 2048,
+        "orm": 1024
+      },
+      "output": "assets/materials/asphalt-worn",
+      "built": {
+        "key": "4f8fe79aae61f4e5e2f71ea0ca59175df8cddd59156790413d489a9af84be7ff",
+        "files": [
+          {
+            "path": "assets/materials/asphalt-worn/color.ktx2",
+            "bytes": 856295,
+            "sha256": "574e7b87d3f6854b245ff16cf6436e4ea4ea6a167e4b5d155ace2e378ead6128"
+          },
+          {
+            "path": "assets/materials/asphalt-worn/normal.ktx2",
+            "bytes": 5158788,
+            "sha256": "4a0e3b372b9def56872eb4afa83bfec83142b7d32c426c84e3f523509da6dfcc"
+          },
+          {
+            "path": "assets/materials/asphalt-worn/orm.ktx2",
+            "bytes": 1070240,
+            "sha256": "3ecc884341884b074314d769b4092ea148de10c2ab921d5d8c9a00d00285a49c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bath-stone",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/sandstone_blocks_08",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_08/sandstone_blocks_08_diff_2k.jpg",
+            "sha256": "da2f453c7c3683f5b01ca8b365ccf81ebce488afab7661adecd83208fc9aec97"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_08/sandstone_blocks_08_nor_gl_2k.jpg",
+            "sha256": "735f205de2d44f2e7edddf22d6b7dca5cd2ace000f3f637546302508dd9616c2"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_08/sandstone_blocks_08_arm_2k.jpg",
+            "sha256": "f5a4d91d5676d6f0f09ed1cf38f28c232749b92abd4e35d417fc4789451e40bb"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/bath-stone",
+      "built": {
+        "key": "9356390a24374fc5f9d4f1c2cc2182e7066ce38c5c526ab14c6854031d51757a",
+        "files": [
+          {
+            "path": "assets/materials/bath-stone/color.ktx2",
+            "bytes": 173665,
+            "sha256": "8a2bb3439517ffbfb192e19bfc7f8a33000a4584c18237f5f10096c69c7e5ad3"
+          },
+          {
+            "path": "assets/materials/bath-stone/normal.ktx2",
+            "bytes": 1023229,
+            "sha256": "5519bcd6b986f44a22d411a98adc43e3dd5c3377ae267f5396d070978b90f901"
+          },
+          {
+            "path": "assets/materials/bath-stone/orm.ktx2",
+            "bytes": 259087,
+            "sha256": "b932eb314adae09ed15d228b183e74ba57535534dc3b8ff9d2f39cb3faf6bc17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bath-stone-rough",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/sandstone_blocks_05",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_05/sandstone_blocks_05_diff_2k.jpg",
+            "sha256": "46c0be03ddf94e2eee4cc4ce3aa5526dedfcb85f41e78ea95017640164596602"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_05/sandstone_blocks_05_nor_gl_2k.jpg",
+            "sha256": "df63ca75c87476f8ba0c6a3fab3fb841d590da2e5877a753815f20e1f091da1e"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_blocks_05/sandstone_blocks_05_arm_2k.jpg",
+            "sha256": "ce5206714ea29d9719fe478659b4373568ed28193e74795c99411a931ef4c320"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/bath-stone-rough",
+      "built": {
+        "key": "271d4e60f79b4826c3eabfe96354d00f814b4e03f89262a6a9b2929273d70e47",
+        "files": [
+          {
+            "path": "assets/materials/bath-stone-rough/color.ktx2",
+            "bytes": 258926,
+            "sha256": "3cf7bbc5436fcefca6296a60afc07969cb04207adabeee35be50ef73dc8f8485"
+          },
+          {
+            "path": "assets/materials/bath-stone-rough/normal.ktx2",
+            "bytes": 1348367,
+            "sha256": "435229edb3d24d1318bb5064ad1e888fe1c6d55d1ba7c9f3e15ed87e697102bc"
+          },
+          {
+            "path": "assets/materials/bath-stone-rough/orm.ktx2",
+            "bytes": 320376,
+            "sha256": "809e60c15af80213bd12b6f5433f80bb16c1b931eb7ac39f5e3d7e3773040544"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bath-stone-weathered",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/large_sandstone_blocks_01",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_diff_2k.jpg",
+            "sha256": "87e5f9404e8aa572d6a21ba86e57a67d17c71e39dfcd9ca0699393a1d116d425"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_nor_gl_2k.jpg",
+            "sha256": "10980fa925525e08450779599756b3852370640010b29b59a583609917d92047"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_arm_2k.jpg",
+            "sha256": "872422abef3932d5ccb989c3f633d47e171626c9e40d10f68e52a08a4b47b0f2"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/bath-stone-weathered",
+      "built": {
+        "key": "61a7b0afa3ea7df8d24eeb152e52843de67310577e965bb64f5dde927449af28",
+        "files": [
+          {
+            "path": "assets/materials/bath-stone-weathered/color.ktx2",
+            "bytes": 258998,
+            "sha256": "3ffb894689000ff19e8b48dba3641ff49b9cf10faf84b89a279e4211ea4f42ee"
+          },
+          {
+            "path": "assets/materials/bath-stone-weathered/normal.ktx2",
+            "bytes": 1348290,
+            "sha256": "00d6bbcfe54bc4aa1b251d94129959de226899a3adbd288a55f6e5b4c38ec025"
+          },
+          {
+            "path": "assets/materials/bath-stone-weathered/orm.ktx2",
+            "bytes": 329292,
+            "sha256": "06f08315806ed99a09c5e4d1a3ea15a602665e1981ef2a3c6e5cd0a9d6c4cbd1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-paving",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/herringbone_pavement_03",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_pavement_03/herringbone_pavement_03_diff_2k.jpg",
+            "sha256": "bf07387a99b4de7352f12775fb1b1db8793304454595a01375b199139fca6f13"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_pavement_03/herringbone_pavement_03_nor_gl_2k.jpg",
+            "sha256": "f44ce1e5f5cd9e80d5157090091005426503f5ed3cdc98d886590fbc78588e08"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_pavement_03/herringbone_pavement_03_arm_2k.jpg",
+            "sha256": "318fff1597ac9fc6b1be6c9690f4daa8dd628c435cd2aae51467d4e4793ae099"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2.4,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/block-paving",
+      "built": {
+        "key": "5b084d92b8112a119ebc4cc25390a434acdc6663782cd3c685b343ec8ca1b875",
+        "files": [
+          {
+            "path": "assets/materials/block-paving/color.ktx2",
+            "bytes": 216821,
+            "sha256": "f53e9b7c18dafc7597f478f17ba8e62ddad505099ce90061567da5c47276ba15"
+          },
+          {
+            "path": "assets/materials/block-paving/normal.ktx2",
+            "bytes": 1298986,
+            "sha256": "edc02748902edae85be56231e11db2cacdee861cb53590e55a937bfeb41cea93"
+          },
+          {
+            "path": "assets/materials/block-paving/orm.ktx2",
+            "bytes": 319724,
+            "sha256": "ec0a2fd89e1ecd6d5186ac7db207c7abe940d224ba89092185602179df563348"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blue-brick",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/brick_wall_10",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_10/brick_wall_10_diff_2k.jpg",
+            "sha256": "7a01acd1f4ecd0de5e7755bc411e7f43278327513a0712002c2ead3aa24c8444"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_10/brick_wall_10_nor_gl_2k.jpg",
+            "sha256": "8303f532dbe633e6ac10dcbbafd14ffc23d0c3a07de8a399beb5eab3d8491e3e"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_10/brick_wall_10_arm_2k.jpg",
+            "sha256": "4c25ab8541cedd28f07672970e5e8eecd25c506f5e4a9d53d1b0a636e35a2946"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 1.5,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/blue-brick",
+      "built": {
+        "key": "108589734338d5038307346bd67240e11920e2ed090082ba68053f0a88f40c94",
+        "files": [
+          {
+            "path": "assets/materials/blue-brick/color.ktx2",
+            "bytes": 233510,
+            "sha256": "f36393e1c7debd2479a7d4359f356c01014a297fe535b3ac286428c6d1b7537f"
+          },
+          {
+            "path": "assets/materials/blue-brick/normal.ktx2",
+            "bytes": 1292397,
+            "sha256": "8b631801ad180e5d0b4c8675e18b4f477f0b68e6357c680f2d324468a2347a9c"
+          },
+          {
+            "path": "assets/materials/blue-brick/orm.ktx2",
+            "bytes": 286603,
+            "sha256": "59905feb1b6b4bf1db3432c647d883121d583ba138d52df288e5853d21d64abb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "brown-brick",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/brick_wall_11",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_11/brick_wall_11_diff_2k.jpg",
+            "sha256": "fff777f2c557fd67b8d0f32534b649b93db22e1575fa9c8e4d2b7965b83d7165"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_11/brick_wall_11_nor_gl_2k.jpg",
+            "sha256": "b262fbf82946e5954652812ab243203f2c679a20d0edae431ab4c9af89724914"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_11/brick_wall_11_arm_2k.jpg",
+            "sha256": "2fc7057246e0862b558bea54e4e8d081cc61267ddaf69cb06131fa8f2d12a2dd"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 3.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 2048,
+        "orm": 1024
+      },
+      "output": "assets/materials/brown-brick",
+      "built": {
+        "key": "ac63710ffbeddfe99fe498788d9f424cf64e488f900db31f8e75ca9b1ddde40f",
+        "files": [
+          {
+            "path": "assets/materials/brown-brick/color.ktx2",
+            "bytes": 853770,
+            "sha256": "0eab4c33e229c4715d958ee10633b1a38526551710914414f6dd5d28714161e4"
+          },
+          {
+            "path": "assets/materials/brown-brick/normal.ktx2",
+            "bytes": 5075865,
+            "sha256": "f8ad10edf8424b22dd7954400f427fe85ba2888e61cd1221028d86d567f25d18"
+          },
+          {
+            "path": "assets/materials/brown-brick/orm.ktx2",
+            "bytes": 1003646,
+            "sha256": "552d5feac56de27d26a20482adc4e78de276a01d9f178be2ffc2d85ae976d73d"
+          }
+        ]
+      }
+    },
+    {
       "id": "cast-iron-bollard",
       "kind": "model",
       "source": {
@@ -31,6 +562,1180 @@
             "path": "assets/props/cast-iron-bollard.glb",
             "bytes": 1441052,
             "sha256": "8cc0390f94a0c294575bfe829a139a20d6fc73b590d618c692de26aedf7713c7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clay-roof",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/clay_roof_tiles_03",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_03/clay_roof_tiles_03_diff_2k.jpg",
+            "sha256": "9b9543b06de984f8b55a986978e7bd5ae40964ac3c0c592710381e1c3ce8bf12"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_03/clay_roof_tiles_03_nor_gl_2k.jpg",
+            "sha256": "e8d868b9a4fc98fc5b04bdcf13839990f42a15aaf8f251a172b1d3b6ea4a0abb"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_03/clay_roof_tiles_03_arm_2k.jpg",
+            "sha256": "1736d9980306a7a9b857238252a94d3213a7bc763e925adb79d702d81446198d"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 2.6,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 256
+      },
+      "output": "assets/materials/clay-roof",
+      "built": {
+        "key": "33cf83653cac5b0a5bcfb39e28996d768e0acc534d5fb86c1d53c08d78d19897",
+        "files": [
+          {
+            "path": "assets/materials/clay-roof/color.ktx2",
+            "bytes": 88019,
+            "sha256": "37707dde03794b18921be87a9ec07fe84a029775bdee3773e3f5a1c0e2cc17f6"
+          },
+          {
+            "path": "assets/materials/clay-roof/normal.ktx2",
+            "bytes": 332679,
+            "sha256": "2040099610b30d324267585eacd184e980f6978d0922c9476e2d2cb12cf95b5f"
+          },
+          {
+            "path": "assets/materials/clay-roof/orm.ktx2",
+            "bytes": 76266,
+            "sha256": "2356850e72fc7ba93fefa3ce758140c10c23f126efaecb372d535d17d0d22b77"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-block",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/concrete_block_wall",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_block_wall/concrete_block_wall_diff_2k.jpg",
+            "sha256": "c9159f6bb8713e00bc844ddf9f4007dc85008fa59e0f5d1ea559da632749cdd1"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_block_wall/concrete_block_wall_nor_gl_2k.jpg",
+            "sha256": "e7f6a5e8a83ac939590eca3a6be4e74dff3d803ddbf472598437bda13f59b951"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_block_wall/concrete_block_wall_arm_2k.jpg",
+            "sha256": "5f5b68651c2af23722e95addec815b17b42e9fe8b41134f854e7609a9883e7f2"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 1.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/concrete-block",
+      "built": {
+        "key": "82de4d13f27cbe38c1efdd4b0a0aec171599cf947a1893edd66481c111b135d8",
+        "files": [
+          {
+            "path": "assets/materials/concrete-block/color.ktx2",
+            "bytes": 226976,
+            "sha256": "5ef1d18bf57af19794450e86340156ab1b6c895949f6aac017d9ee27d4135503"
+          },
+          {
+            "path": "assets/materials/concrete-block/normal.ktx2",
+            "bytes": 1346068,
+            "sha256": "49df2f6464776e6c95e7c6fbaf3baee75015c76d1f347eb762828e983ba00565"
+          },
+          {
+            "path": "assets/materials/concrete-block/orm.ktx2",
+            "bytes": 265952,
+            "sha256": "ddbae0831d2429e7953970bcc7a7357ec189b8be0224bfccfe5b6f231e8d9ee3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-board",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/concrete_layers_02",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_diff_2k.jpg",
+            "sha256": "f70070187573ad05457c65c3efe7fb25fe1e071a5490c760e5b90f845aab9b91"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_nor_gl_2k.jpg",
+            "sha256": "6985e0782adb226423d81cdd080b0e06012fdfb20eb3952d2459218fdd3977e9"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_arm_2k.jpg",
+            "sha256": "6e86bf081415d6950c19112d8b11427efa771690b6669251a7d2123305f19250"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/concrete-board",
+      "built": {
+        "key": "cb5de25231a5b47d7124b1fea8f7d099493d92ec9a22d3f38703f01ac23804ef",
+        "files": [
+          {
+            "path": "assets/materials/concrete-board/color.ktx2",
+            "bytes": 203336,
+            "sha256": "d559b1002a519b31624b891fa8503710e14fbbdb89f271bdd0129cb9bda10b20"
+          },
+          {
+            "path": "assets/materials/concrete-board/normal.ktx2",
+            "bytes": 1180562,
+            "sha256": "f029aa767aa221f5f54f413d8853e0523981c88938ae800780bbb2d8ee0069e4"
+          },
+          {
+            "path": "assets/materials/concrete-board/orm.ktx2",
+            "bytes": 287474,
+            "sha256": "fd6d0dc2a980f979f1197c4f2e9846cbd7702d00c919f3242f2d61cfa2f632e4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-cast",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/concrete_wall_008",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+            "sha256": "a3eb7b24c5cf6f113ec9b3be8ab1715360ef3cbf4b1699979414e44341f54846"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+            "sha256": "58ce9b818772d37fe16e1154ea0278f3ab423ed34073357e786ef44f9ceef052"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg",
+            "sha256": "98e5e8f447e2ce92bb0349cb0c8265ca0b67c6fe6f6a1be31c4be8e986aa47c7"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dario Barresi, Charlotte Baglioni",
+      "tileMetres": 2.7,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/concrete-cast",
+      "built": {
+        "key": "f10f255dc1261c5140fe9616993f3cb8e5b2a4cc571f9630e458f62ab317359e",
+        "files": [
+          {
+            "path": "assets/materials/concrete-cast/color.ktx2",
+            "bytes": 204511,
+            "sha256": "eb98963ee333a7237973d1be8fed2279cafa650300a6d1a241468fc12a3e82b2"
+          },
+          {
+            "path": "assets/materials/concrete-cast/normal.ktx2",
+            "bytes": 774476,
+            "sha256": "37b8fbb62444d6f3de6a58a6f6d0a08958f0649d68f86f7138ad7f1ffc7352fa"
+          },
+          {
+            "path": "assets/materials/concrete-cast/orm.ktx2",
+            "bytes": 202042,
+            "sha256": "dd5cb54580a866ad2c0aaebd821b6b075de9231f3e30ff45a7006f424e597802"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-ground",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/concrete_floor_worn_02",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_02/concrete_floor_worn_02_diff_2k.jpg",
+            "sha256": "78b3a3431d2803508cbcb683195c31d74af26d895cc17f708007f6b46c52b740"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_02/concrete_floor_worn_02_nor_gl_2k.jpg",
+            "sha256": "1d301d3a42248a7efdb4a5507d2a364847c418bdd56652bc36086edd98579c95"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_02/concrete_floor_worn_02_arm_2k.jpg",
+            "sha256": "9153558cb5c90d8e992c187d9c33c44f80633b0e893a6740885666305b2c3ed2"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/concrete-ground",
+      "built": {
+        "key": "1288e24d5cbe6ec9a816f4bb6ca4aac9a589c797ab5406a034ada98f2d7f1089",
+        "files": [
+          {
+            "path": "assets/materials/concrete-ground/color.ktx2",
+            "bytes": 212761,
+            "sha256": "9e234cd7abfdce9389362c8341ef18716fda78c1dcdf80342ae167d288ecd4ef"
+          },
+          {
+            "path": "assets/materials/concrete-ground/normal.ktx2",
+            "bytes": 1348378,
+            "sha256": "16c9206ce5edf4400f8d573f744e8fa61a6347b846b33c4ca85c46b3573a8a42"
+          },
+          {
+            "path": "assets/materials/concrete-ground/orm.ktx2",
+            "bytes": 299195,
+            "sha256": "d4dcc1ecc6bb25c967bfdc4467d8d88240e637cff5a46707b80a8a7ae2ccbbd0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-ribbed",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/ribbed_concrete_wall",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ribbed_concrete_wall/ribbed_concrete_wall_diff_2k.jpg",
+            "sha256": "cc7e549a367fda7bf4650b61d2b2f71c2bdcbcc280ad45922367da7e5a0dd610"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ribbed_concrete_wall/ribbed_concrete_wall_nor_gl_2k.jpg",
+            "sha256": "c2b690f342f3ab56ecf8783f62257d0494d8c658cf509cfdc10ec1fb4d471fb7"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ribbed_concrete_wall/ribbed_concrete_wall_arm_2k.jpg",
+            "sha256": "71b9bea0e4ff6c8eb0c673dca5bf373a53e8c96609548521a05a62d5b712f2f8"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/concrete-ribbed",
+      "built": {
+        "key": "25fdb0c28cfd011d1614259d00ff409b711c2ee3c1f54e2671e1dc569d79f260",
+        "files": [
+          {
+            "path": "assets/materials/concrete-ribbed/color.ktx2",
+            "bytes": 222739,
+            "sha256": "3ebc10f7fabd839efcf910506a309ed149ed8cbb84f9bd05c157affb99bada6b"
+          },
+          {
+            "path": "assets/materials/concrete-ribbed/normal.ktx2",
+            "bytes": 1318481,
+            "sha256": "bfdfb07b235e77d08d3967578e56f518611b4303e9674ee3a35fefae064bd0e0"
+          },
+          {
+            "path": "assets/materials/concrete-ribbed/orm.ktx2",
+            "bytes": 282673,
+            "sha256": "3524574bb5d8e981b4f1f0688c39c73b30fae61942533f93f7264b92995d1634"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-tile-roof",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/roof_09",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_09/roof_09_diff_2k.jpg",
+            "sha256": "09c72186e2787dc4b77c21386eb2e2bf0349354af4747c6343c5aa344451601d"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_09/roof_09_nor_gl_2k.jpg",
+            "sha256": "5096bb0bf99f2b9bac9ad0b1939435b4b99178017e3d70fac15969133d0cc44d"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_09/roof_09_arm_2k.jpg",
+            "sha256": "e2b871754fbd10d21b41a1d8a4239d7f50d7a0270e9e4e3da809d674b86b5052"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/concrete-tile-roof",
+      "built": {
+        "key": "28a045db3bec67aa3c85bcd08aaa469e8c557dc8ef2b748b9736cb289ce5a580",
+        "files": [
+          {
+            "path": "assets/materials/concrete-tile-roof/color.ktx2",
+            "bytes": 260110,
+            "sha256": "d1b7776821613110b1f8903d07bbe0a0e2c1f3e4f8ef0d0fc83acad8791b7eea"
+          },
+          {
+            "path": "assets/materials/concrete-tile-roof/normal.ktx2",
+            "bytes": 1220675,
+            "sha256": "df51ee956c0c00a8cb4baa5cb4111b3ddb1f190c09f148ffe8fe1ab7a06b9ee6"
+          },
+          {
+            "path": "assets/materials/concrete-tile-roof/orm.ktx2",
+            "bytes": 333335,
+            "sha256": "e8ad602b48e8eb5813c06b568015107036de995fa1ed50262c3f62ce9445005d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "corrugated-rusty",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/worn_corrugated_iron",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_corrugated_iron/worn_corrugated_iron_diff_2k.jpg",
+            "sha256": "523a3d07e3d5b3aabae8c8ed5f3e7dfb79df7ea01be5bc8b9826b12827f4fa0c"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_corrugated_iron/worn_corrugated_iron_nor_gl_2k.jpg",
+            "sha256": "5a2ab6a4c4e117097d6d786e1b955b9c84d6d17a8c76b3f41538796f5fc1028f"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_corrugated_iron/worn_corrugated_iron_arm_2k.jpg",
+            "sha256": "060cc7772fe90acc6392cd79ccbbb79614d0b7269a9ce4312a12c3d9856b5555"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Jenelle van Heerden, Dimitrios Savva",
+      "tileMetres": 1.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/corrugated-rusty",
+      "built": {
+        "key": "6630949a594213bca5ba5ddbcd81dffe42a84a91c73f8d8bda66db71b9d069f8",
+        "files": [
+          {
+            "path": "assets/materials/corrugated-rusty/color.ktx2",
+            "bytes": 250391,
+            "sha256": "5af7adab03f46a2aac34ec7bc09f041c1cafe8cbfc730e5fd3f070b80e3bbabf"
+          },
+          {
+            "path": "assets/materials/corrugated-rusty/normal.ktx2",
+            "bytes": 1341951,
+            "sha256": "c7d95db419df29c5db93ff2cc4a8ad10e5dfaf4cc4b009f720c6fd007043ec6b"
+          },
+          {
+            "path": "assets/materials/corrugated-rusty/orm.ktx2",
+            "bytes": 322568,
+            "sha256": "fb32b2beeab3263f466e054f1ce90841ea894aae579a723f89602f488f084ef7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "corrugated-steel",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/corrugated_iron_02",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_diff_2k.jpg",
+            "sha256": "1bd2b9900e066d7e6cbacc5093aa4204db71c1bbe13b42a3d8ad23d04fa8075a"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_nor_gl_2k.jpg",
+            "sha256": "a7972360f64fb44beee57750b0ad6bee1f3b64268cd9f649b5e92e1de4de0632"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_arm_2k.jpg",
+            "sha256": "80ae7f8b9ff7521898049cb79b7cfb82a0bb95bf0cba312ffe1d0e5760f45dcb"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Jenelle van Heerden, Sergej Majboroda",
+      "tileMetres": 2.7,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/corrugated-steel",
+      "built": {
+        "key": "adb3dadf678d46ee4bd83c7811cba549ef88b4596d94abf288819fe44085e6f4",
+        "files": [
+          {
+            "path": "assets/materials/corrugated-steel/color.ktx2",
+            "bytes": 194803,
+            "sha256": "5dd1dcc05074e172f75986591fb6b4ea4c12928a5b9531ab378367a459927808"
+          },
+          {
+            "path": "assets/materials/corrugated-steel/normal.ktx2",
+            "bytes": 888847,
+            "sha256": "2830c6adf531a7206aa13007b1f672d7586183c4e6a94bc16b71f7aebf05c780"
+          },
+          {
+            "path": "assets/materials/corrugated-steel/orm.ktx2",
+            "bytes": 276080,
+            "sha256": "bf9a0a7e598877544c543e0a2e9f2f6d2f42e2f4b0e86cb12f1edfb6922fefcf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dressed-stone",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/stone_brick_wall_001",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg",
+            "sha256": "2374d49b7de8046226f67ff97eecc4f558ebe3372ec5b854f0211816af87c050"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_brick_wall_001/stone_brick_wall_001_nor_gl_2k.jpg",
+            "sha256": "daa4abd418cc0bf1144c32e588fecbbd5f573e380a125a910f6c67b9725f20ab"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_brick_wall_001/stone_brick_wall_001_arm_2k.jpg",
+            "sha256": "11b3825ef854bbdd9ac3a3be686167c3a491ad903918132ef82933b61bfb9e81"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "tileMetres": 2.5,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/dressed-stone",
+      "built": {
+        "key": "33f2c9531220b6f77cf4bda8b811de69e3a94d3e6d0e9551684e8464551bb9ba",
+        "files": [
+          {
+            "path": "assets/materials/dressed-stone/color.ktx2",
+            "bytes": 242361,
+            "sha256": "e972e517bf49545388870b9db66cc3e49c238931d72ae5351d971b3a9e4b4cf2"
+          },
+          {
+            "path": "assets/materials/dressed-stone/normal.ktx2",
+            "bytes": 1356164,
+            "sha256": "ad5e032f2f35cd4514f4250083b423aa7002c0008db1fc967a1f25d2960ee908"
+          },
+          {
+            "path": "assets/materials/dressed-stone/orm.ktx2",
+            "bytes": 324383,
+            "sha256": "70f5bd11354a9f8f3350ba43687e1f668b7c829eb729cf62df29cd13b7260acf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earth",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/dirt",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_diff_2k.jpg",
+            "sha256": "126d3e4886cc94b494ba609ddc323a77ff0362a1b156c3750d5d2a0a0ead02b8"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_nor_gl_2k.jpg",
+            "sha256": "ff629fce04c5d6d581cfcb604ea85df6b726798e60d982fd5484c60cddcccd88"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_arm_2k.jpg",
+            "sha256": "bc8993cef8c8ac85e3c9d4d26e560e866a0e46d64ffa0826c3173fa2a4bc7bc5"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/earth",
+      "built": {
+        "key": "7498f2b3be6a16648cab95b350e6f7c3234f795e348d5d4034b8f95471d7c635",
+        "files": [
+          {
+            "path": "assets/materials/earth/color.ktx2",
+            "bytes": 214178,
+            "sha256": "2a7468a5d30cf6a5df37bbfeae8c7214781199752fb4b4ff1e97a39473fb8fb6"
+          },
+          {
+            "path": "assets/materials/earth/normal.ktx2",
+            "bytes": 1353364,
+            "sha256": "d4b82331d4ae4f7da0f8693e6542323f0824674b6328b26781d672fdb9de97f5"
+          },
+          {
+            "path": "assets/materials/earth/orm.ktx2",
+            "bytes": 298060,
+            "sha256": "756e9bdb1f36b08014a3b72be032b93b6dc5b1ae50a65cac529e2909e845d889"
+          }
+        ]
+      }
+    },
+    {
+      "id": "granite-setts",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/cobblestone_03",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_03/cobblestone_03_diff_2k.jpg",
+            "sha256": "a68cc3efd25b6fb5550d893ccf3315e60efd6491f440fb6ba5c02482928d08ee"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_03/cobblestone_03_nor_gl_2k.jpg",
+            "sha256": "ed4904450de544b0766b2186fb1e9fdd8671cddd93943679df703c68b5188097"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_03/cobblestone_03_arm_2k.jpg",
+            "sha256": "221cfa4f5e6b9f9de065a5d01b6ba2c1b1a5686d6aef3c867e9b5953c9e3fd63"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/granite-setts",
+      "built": {
+        "key": "fac850f6524ef41834e69da81d0620fb8aec166492712fa3008eb98631502b74",
+        "files": [
+          {
+            "path": "assets/materials/granite-setts/color.ktx2",
+            "bytes": 243691,
+            "sha256": "69ff1e7df92662d8eae9cc6a39897170ed46337768f67b7a23b58e0316cf3f1c"
+          },
+          {
+            "path": "assets/materials/granite-setts/normal.ktx2",
+            "bytes": 1348986,
+            "sha256": "7858f9520ee3cf43cf0596d65bb259652f3f91d454ea2cd116175845b28754bc"
+          },
+          {
+            "path": "assets/materials/granite-setts/orm.ktx2",
+            "bytes": 293695,
+            "sha256": "abfbcc79a12d9b8ce5547d721a3baa0901d5055fcd0dcdaadb3adfdf5b87821c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grass",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/a/Grass004",
+        "files": [
+          {
+            "path": "Grass004.zip",
+            "url": "https://ambientcg.com/get?file=Grass004_2K-JPG.zip",
+            "sha256": "d7d3f08e8bb1e59aed0c3dbb85ea0b46d5308481f89b6a3fd62c0ec9e862245b",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1.4,
+      "maps": {
+        "color": "Grass004_2K-JPG_Color.jpg",
+        "normal": "Grass004_2K-JPG_NormalGL.jpg",
+        "orm": {
+          "occlusion": "Grass004_2K-JPG_AmbientOcclusion.jpg",
+          "roughness": "Grass004_2K-JPG_Roughness.jpg"
+        }
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/grass",
+      "built": {
+        "key": "8e1074895ad1c90fefee44db254e2554326b1652926a7069b72bce26a1e48897",
+        "files": [
+          {
+            "path": "assets/materials/grass/color.ktx2",
+            "bytes": 281589,
+            "sha256": "efcac1cd9cf687446091f291629fa7a62c87a54e497848495e186b3866dde4f1"
+          },
+          {
+            "path": "assets/materials/grass/normal.ktx2",
+            "bytes": 1356302,
+            "sha256": "1adffad641296e6ced39feb613d78da44e37147c45069ac3d60a197240851011"
+          },
+          {
+            "path": "assets/materials/grass/orm.ktx2",
+            "bytes": 318191,
+            "sha256": "0309d8c9b31c320e547544bf3628f369a3074c068d4bac4db615fc3ab5547478"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grass-rough",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/leafy_grass",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_arm_2k.jpg",
+            "sha256": "70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/grass-rough",
+      "built": {
+        "key": "8ebecfba3aed5e3491b8e0842f2772b9919503798441df91ae860114d8d27488",
+        "files": [
+          {
+            "path": "assets/materials/grass-rough/color.ktx2",
+            "bytes": 284266,
+            "sha256": "5fd2285355b0074b015a112b07a360bbd1f9bebef666714f4adf1dfe5602af0e"
+          },
+          {
+            "path": "assets/materials/grass-rough/normal.ktx2",
+            "bytes": 1353979,
+            "sha256": "2d9721a80ed64cb960f58e3c39bf5c82c01d6fb4425c8f9fd86640da70198c4d"
+          },
+          {
+            "path": "assets/materials/grass-rough/orm.ktx2",
+            "bytes": 311733,
+            "sha256": "dd51e6585a786ba2a2a0747a030a75498a61c3810fa5e87385e0b27ca6cece4a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gravel",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/gravel_stones",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_stones/gravel_stones_diff_2k.jpg",
+            "sha256": "cacad132d39976f66451271b4eeb1e6ee11ecbff2cd3160f2b9d4323aa2b0136"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_stones/gravel_stones_nor_gl_2k.jpg",
+            "sha256": "13a0218f69539da3e8f9ad805213ce311a936d30c05558d8e42ebb46fde5b7eb"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_stones/gravel_stones_arm_2k.jpg",
+            "sha256": "58c21dcfbfcbe7aa423dced4872bb0eff2988aae303cf268e787a102eb80a3dc"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/gravel",
+      "built": {
+        "key": "6dc7d602b7bd2511eb067ef21e315e2b61ac6045e1dddd7c21949b71bfde6adc",
+        "files": [
+          {
+            "path": "assets/materials/gravel/color.ktx2",
+            "bytes": 228059,
+            "sha256": "063058d75a27539baf9817ccd891f8987384bb0eff085e9648e9f084a35cf597"
+          },
+          {
+            "path": "assets/materials/gravel/normal.ktx2",
+            "bytes": 1365978,
+            "sha256": "145bb382fe73968234e3f1017589ace0bdfff4c31e04900a8fe8017afc7d8d0a"
+          },
+          {
+            "path": "assets/materials/gravel/orm.ktx2",
+            "bytes": 324973,
+            "sha256": "d13156ce807328ea090247f19c59d41fafc1d625ed68e1a904539878c4a3a402"
+          }
+        ]
+      }
+    },
+    {
+      "id": "painted-brick",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/whitewashed_brick",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/whitewashed_brick/whitewashed_brick_diff_2k.jpg",
+            "sha256": "9df7f0c55f147a4866f38507d468bf2a499990e29daccaf6c16d09b8f963e728"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/whitewashed_brick/whitewashed_brick_nor_gl_2k.jpg",
+            "sha256": "606c18d81cef870d659d2737383db7b8bb3b2460b82d08c9a7da141fee33f45d"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/whitewashed_brick/whitewashed_brick_arm_2k.jpg",
+            "sha256": "e9c8c27443774f83459ede1b806a2395d30dd4a8987072b562c0036318d7d599"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/painted-brick",
+      "built": {
+        "key": "bf9fc91de94734ad2cc31a5ac139ad7764c2ce1f4ecb09943e835b2f88675528",
+        "files": [
+          {
+            "path": "assets/materials/painted-brick/color.ktx2",
+            "bytes": 239047,
+            "sha256": "9e1fda2f5e907a52d1478986100826f5898e498ae90b1619be265d1efa67ec9b"
+          },
+          {
+            "path": "assets/materials/painted-brick/normal.ktx2",
+            "bytes": 1273160,
+            "sha256": "1e115f32a96e9bbaffea24fa3532c3a70becaa7e8cdf58e691afc0b4135c7f17"
+          },
+          {
+            "path": "assets/materials/painted-brick/orm.ktx2",
+            "bytes": 277528,
+            "sha256": "b7a9dac78eecadc249723850a65566f3335ddb4840438e62bd28f7b71d8191b4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "painted-metal",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/blue_metal_plate",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+            "sha256": "82855f6297ad07ea7ea4d1c501e6b56ed4c9c758653ca126bda9fd0ebba63c59"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+            "sha256": "4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_arm_2k.jpg",
+            "sha256": "64991aa1059eb36d74fb5973dcc55de9153cf277e8f587a5b7939966737a04e4"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2.5,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/painted-metal",
+      "built": {
+        "key": "a6eafd0a30459a5c872e3024f5e4aaa1392420bbde40a132afd3ed29149b64db",
+        "files": [
+          {
+            "path": "assets/materials/painted-metal/color.ktx2",
+            "bytes": 141649,
+            "sha256": "f5ff0291627d0570159a48383bbf514f0768d660214531064e18454a7a1de89f"
+          },
+          {
+            "path": "assets/materials/painted-metal/normal.ktx2",
+            "bytes": 826532,
+            "sha256": "71b0ac0b3d4b867c33dad4357fa51435474239055a0197fd616a1de77cfd84e3"
+          },
+          {
+            "path": "assets/materials/painted-metal/orm.ktx2",
+            "bytes": 266880,
+            "sha256": "f184543fd49ce3dcf6af2e5691256837e147a46ab2e4528cea14174f9a8a036b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paving-granite",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/granite_tile_04",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_04/granite_tile_04_diff_2k.jpg",
+            "sha256": "e8fb34e086e1d2c2128dd4a8fbe38e1ffdb1658175de2e48cd6bbac7a0de362e"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_04/granite_tile_04_nor_gl_2k.jpg",
+            "sha256": "14b687ca051315dda4dec1b62e63462f9484c417b6bb7a03c8c57ef4307f35f8"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_04/granite_tile_04_arm_2k.jpg",
+            "sha256": "d6c3ae5cf73dd47ac3370e947e065d9260d394dd371402396dce413797d7b45f"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/paving-granite",
+      "built": {
+        "key": "2569a1086cc865a0ac00946bdc5b01926acbc282666599654221df9c3dcd3198",
+        "files": [
+          {
+            "path": "assets/materials/paving-granite/color.ktx2",
+            "bytes": 234447,
+            "sha256": "21258f8d8e84e04719f905a0296454e06770204c3f15d4a5cf7e98a80eba9bc9"
+          },
+          {
+            "path": "assets/materials/paving-granite/normal.ktx2",
+            "bytes": 1079437,
+            "sha256": "35dda22c98cd7261c325143df677bb3425768e43395f049676f17ea8f987cac1"
+          },
+          {
+            "path": "assets/materials/paving-granite/orm.ktx2",
+            "bytes": 278984,
+            "sha256": "88e02ddaeac0a041092f0898bb7028fe47acb97141370ad927cabfa282f924d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paving-slabs",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/concrete_pavement",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement/concrete_pavement_diff_2k.jpg",
+            "sha256": "e5a1cecfe7765cc0b24a6ab0abf492bd21c9e7af64e97fc46ef6021d0645fbd3"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement/concrete_pavement_nor_gl_2k.jpg",
+            "sha256": "72def937e418ccc9d7736c9b1f51ae22a127fa2a53a54f4d1fe4d3cf828b781c"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement/concrete_pavement_arm_2k.jpg",
+            "sha256": "1ee3ab8013a6204c739b40ef9b87ccfdff32711525bccf94ee9b3c171aa731f6"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Charlotte Baglioni",
+      "tileMetres": 1.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/paving-slabs",
+      "built": {
+        "key": "a08e7c9fc636281eff33346fd87032bc569eadde6e26e519fcd15614866cab6f",
+        "files": [
+          {
+            "path": "assets/materials/paving-slabs/color.ktx2",
+            "bytes": 235529,
+            "sha256": "ab3cc224a8d7c84bacb1b7fe30bebb6b4a20d958a3601651ae51143ebcf51b4d"
+          },
+          {
+            "path": "assets/materials/paving-slabs/normal.ktx2",
+            "bytes": 1337887,
+            "sha256": "13274cb688e94af7b58b3bf0b5d333e079638a2516de3cfefed6ab17bfb24aff"
+          },
+          {
+            "path": "assets/materials/paving-slabs/orm.ktx2",
+            "bytes": 292375,
+            "sha256": "c9772100dc531633000fe2a5b91a182156ec2b5f4235f2b970b475d7a6dc4de9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebbledash",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/pebble_cemented_floor",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pebble_cemented_floor/pebble_cemented_floor_diff_2k.jpg",
+            "sha256": "f2066eb136df3fdf374a132d7799edee1760adadd0444251dce953fe7e6c4cf5"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pebble_cemented_floor/pebble_cemented_floor_nor_gl_2k.jpg",
+            "sha256": "044d7adcee7aadb69eadddd7eb026b850029c655d6946122e20540b6528fc3a0"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pebble_cemented_floor/pebble_cemented_floor_arm_2k.jpg",
+            "sha256": "3a3a85e7f86b1850832f497f8c41102b5571bee879a8291ee328e094496220d6"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dario Barresi, Dimitrios Savva",
+      "tileMetres": 1.56,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/pebbledash",
+      "built": {
+        "key": "07bc3b04e56f1239c31be3f9713d9f50235ede3c96d5723def82d02a39e0b8da",
+        "files": [
+          {
+            "path": "assets/materials/pebbledash/color.ktx2",
+            "bytes": 265022,
+            "sha256": "7b6be80161884854ec8a542a4191837df513af7b53edf057d48b276fd9c85538"
+          },
+          {
+            "path": "assets/materials/pebbledash/normal.ktx2",
+            "bytes": 1351805,
+            "sha256": "66ec55195bcd59445664ab0ff9239018cd74c6e58e7539b4198a75f1177d1d0d"
+          },
+          {
+            "path": "assets/materials/pebbledash/orm.ktx2",
+            "bytes": 324971,
+            "sha256": "09429da625f1b42581c0b5f6085a1d23d1b71a3f6bbabda1e69ea6603a099fe6"
           }
         ]
       }
@@ -68,28 +1773,854 @@
         "orm": "orm.jpg"
       },
       "textures": {
-        "color": 2048,
-        "normal": 2048,
-        "orm": 1024
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
       },
       "output": "assets/materials/red-brick",
       "built": {
-        "key": "962eb4fa39a2dc80ed2049ab4e7e12df54b616d0feaa41524b8344b5d7315c58",
+        "key": "119420eba74481f62d45373c318017ce87dc45a7b295951ad405e8c19377a9ae",
         "files": [
           {
             "path": "assets/materials/red-brick/color.ktx2",
-            "bytes": 944129,
-            "sha256": "5e20e47e47b3b8c9a4f9f7b659d0fb05733c48ea057ada27bd4640b6453c20c7"
+            "bytes": 261547,
+            "sha256": "7ab6537fc904029a400baa0024dd4aeab347b1c4613058ef16030d66661baeba"
           },
           {
             "path": "assets/materials/red-brick/normal.ktx2",
-            "bytes": 5254236,
-            "sha256": "929021e4005e7b526fd8030547c122c6c820332dfc628ddff0e6e084fe8bb8d9"
+            "bytes": 1343276,
+            "sha256": "2aedecb22047e21ae972f4099f98a21a56514fa3bf2c4f2e13bb6d9d5c3b7338"
           },
           {
             "path": "assets/materials/red-brick/orm.ktx2",
-            "bytes": 1279763,
-            "sha256": "fb70448e38c677ce76e28ff2302c3efd27ba045169296412c70dc7c9c948ec1c"
+            "bytes": 324197,
+            "sha256": "e5f5037c52abcdd533fee3c77f8106a379a5c355f4c3898393696f89bf45fb8b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "red-brick-modern",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/red_brick",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_diff_2k.jpg",
+            "sha256": "a1ae5ba7e63026971ceaf68ebbcf8982d9c2dadde1c99996c49b8ac1160af995"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_nor_gl_2k.jpg",
+            "sha256": "dd2ce5b5c42f04f02fce555d53eae42503733a0a42e76ae9a18bfb9d0680da5b"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_arm_2k.jpg",
+            "sha256": "2e732048bffd98207d6f35d37390a84c06ca9a16d086d0cea3fd7bc7cb80ec28"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 1.35,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/red-brick-modern",
+      "built": {
+        "key": "4a94239a586b414190492771775dc5da7277810a57b94980584b04b60d4c9442",
+        "files": [
+          {
+            "path": "assets/materials/red-brick-modern/color.ktx2",
+            "bytes": 236930,
+            "sha256": "b87ec64ad5e0566a599a051edee02b1061980393e4451f52b4f665a021e5d1ec"
+          },
+          {
+            "path": "assets/materials/red-brick-modern/normal.ktx2",
+            "bytes": 1337881,
+            "sha256": "76fb5437b87c4bef60058803b198766c8783bdec606b77bc50ebca5ac9076ef4"
+          },
+          {
+            "path": "assets/materials/red-brick-modern/orm.ktx2",
+            "bytes": 292026,
+            "sha256": "e2da2b8b0fa60db0f0a90ed625fc1472304847998619d1f776931b0a81b56c00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "red-brick-old",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/medieval_red_brick",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_red_brick/medieval_red_brick_diff_2k.jpg",
+            "sha256": "6115ef3edd7c27a68dce57606ac6050b60313262565dcdc473c9a2ba8fd421e7"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_red_brick/medieval_red_brick_nor_gl_2k.jpg",
+            "sha256": "bdb1e04f5e4d4b7e5716749ef597ae709766a9961f501e3af5da327c4467ca01"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_red_brick/medieval_red_brick_arm_2k.jpg",
+            "sha256": "8ae8f26ea59f57adfe6ca5bb38760d3326a9b088bf8ec049cf75724de6fc672b"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/red-brick-old",
+      "built": {
+        "key": "a7e6344c526fc7dc148e9e80ee40d7465d6e7e317f0001314893cf44767dc211",
+        "files": [
+          {
+            "path": "assets/materials/red-brick-old/color.ktx2",
+            "bytes": 247457,
+            "sha256": "1a1559118cf316b2f9133dba1f74f921a726076ba82cbf46fbe0d1b1b38d8015"
+          },
+          {
+            "path": "assets/materials/red-brick-old/normal.ktx2",
+            "bytes": 1352764,
+            "sha256": "4568a4eb11c1a5a8a3e01c100c377afc6c5719863c7f67fe9d3581b609204377"
+          },
+          {
+            "path": "assets/materials/red-brick-old/orm.ktx2",
+            "bytes": 309613,
+            "sha256": "7cfe86fbb38fc474d30d99ee4be0e473c955dcbdc54019964fd5a5199d17dff9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/painted_plaster_wall",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+            "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
+            "sha256": "2d601a46ed5ce2af866741c53cafa3cba472620c272e633b6484d4de16a80eb1"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg",
+            "sha256": "8d6a2e391e87130aabb1dc6fea23e6ebcc80aca6559a0aa82e57b75729055be5"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/render",
+      "built": {
+        "key": "50fd293fe2002858a1f48de5ba74c69c0697956a6e9c94a9fc7fa42e14bec156",
+        "files": [
+          {
+            "path": "assets/materials/render/color.ktx2",
+            "bytes": 208435,
+            "sha256": "fc86e11840ff23cb8d8a08fe70cc1bf5d779a79ff5c7098c3cd0f7fadfd59347"
+          },
+          {
+            "path": "assets/materials/render/normal.ktx2",
+            "bytes": 1273726,
+            "sha256": "42e0c9e833425bfb529591c923fc036c58f1cb08664717b510c4522018a7e86e"
+          },
+          {
+            "path": "assets/materials/render/orm.ktx2",
+            "bytes": 270590,
+            "sha256": "17b3f2289bc218d20c3c26b2a1b2e496e5d827906aaad0ebeb902a1504f91dcf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-rough",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/white_stucco_02",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco_02/white_stucco_02_diff_2k.jpg",
+            "sha256": "794a309cd768446958e7344d058a35626f507fe132fe9160bb4d50434e2e892c"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco_02/white_stucco_02_nor_gl_2k.jpg",
+            "sha256": "9d7f80ba4d49da2b6d6a66953e597ff14489d8c50a626cb9d95006878e719c06"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco_02/white_stucco_02_arm_2k.jpg",
+            "sha256": "a11ab0778948ddb8592d3326fdac1f5efae8a3430a937282793d10ab2a5eaaab"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 1.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/render-rough",
+      "built": {
+        "key": "bdfe3d76cf4e677223c6292fe35502f966a9bb5869bff6ac8d8c46f7e907fa99",
+        "files": [
+          {
+            "path": "assets/materials/render-rough/color.ktx2",
+            "bytes": 216836,
+            "sha256": "75caf09a7685b2788a7d776bc69aba5feebce9c5b0d33876555444446e0ed303"
+          },
+          {
+            "path": "assets/materials/render-rough/normal.ktx2",
+            "bytes": 1350683,
+            "sha256": "a366e665779bb115d88a993c570cf2d0c19df8ffeb8f165da6ca3ed801171ac6"
+          },
+          {
+            "path": "assets/materials/render-rough/orm.ktx2",
+            "bytes": 304634,
+            "sha256": "f3e07a43c5ea1c21e1ea693a5b1c1308f1ec6cc61b531eb4692e527037563c4f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-worn",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/worn_mossy_plasterwall",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_mossy_plasterwall/worn_mossy_plasterwall_diff_2k.jpg",
+            "sha256": "b55a5ac7b045d64d7615c30cc47d8c2f630127877ddf686585722c178fab4b4c"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_mossy_plasterwall/worn_mossy_plasterwall_nor_gl_2k.jpg",
+            "sha256": "f7057359fa854bf8bda43d16c9d69a8da27f557f33270270b0b87043cb6e8775"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_mossy_plasterwall/worn_mossy_plasterwall_arm_2k.jpg",
+            "sha256": "d0e7a47562b1263ba0ca9943aa2831c6f40c553c9bd19516bfab733c0ded4105"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 1.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/render-worn",
+      "built": {
+        "key": "352b30866f808b7d4e5515f42d9531f2f8474c1d98dda833780c3543aad6592c",
+        "files": [
+          {
+            "path": "assets/materials/render-worn/color.ktx2",
+            "bytes": 249530,
+            "sha256": "f4357cd1df168da7fe1eb5bb1b750a214d6d0ed059c0d1bc6c78fbbb22255c05"
+          },
+          {
+            "path": "assets/materials/render-worn/normal.ktx2",
+            "bytes": 1251144,
+            "sha256": "2e546c9bda7fde74ec239bbb54cdbf6a51f67aa8e1e6e69cf6773d423484c1aa"
+          },
+          {
+            "path": "assets/materials/render-worn/orm.ktx2",
+            "bytes": 304761,
+            "sha256": "82f28dc12e5e1f14e559c95e04d0c91cf2358ba90dcb60eaefd714c388edf946"
+          }
+        ]
+      }
+    },
+    {
+      "id": "river-mud",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/damp_beach_sand_02",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damp_beach_sand_02/damp_beach_sand_02_diff_2k.jpg",
+            "sha256": "9c502efd588ac0d89d4b983a3287e88a7d627d85407729a6a08f9e259cef19e7"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damp_beach_sand_02/damp_beach_sand_02_nor_gl_2k.jpg",
+            "sha256": "5ccb06ef5c6b3695d91c250fb4393aac414f25a428e5445a217240bde5397cfe"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damp_beach_sand_02/damp_beach_sand_02_arm_2k.jpg",
+            "sha256": "43c608b8bd48e95045c3cab22ba421397a65ac889288fdf3fb95dd72f18a1505"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 1.87,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/river-mud",
+      "built": {
+        "key": "267e88527c26edc86bae67e55b8a40e0599e3cd91bbacb73ebd29712988f5fa5",
+        "files": [
+          {
+            "path": "assets/materials/river-mud/color.ktx2",
+            "bytes": 213593,
+            "sha256": "d217794405eee2605abc117663396492f6712d9808bf553e8fbfe0707d817ae8"
+          },
+          {
+            "path": "assets/materials/river-mud/normal.ktx2",
+            "bytes": 1153038,
+            "sha256": "4eb7da90c055220ff0e257e7c08ab18893b81e892004c5fe283585ae0272a27e"
+          },
+          {
+            "path": "assets/materials/river-mud/orm.ktx2",
+            "bytes": 308062,
+            "sha256": "3bf3cb572b77414bbf9f19253de32303ee30b73e94c36da035a8c83b69ab0a7c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rock",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/rock_face_04",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_04/rock_face_04_diff_2k.jpg",
+            "sha256": "297035d0c9c92ae8d8e17952ca527105916e06bb3160adfa4ceaa2689750688d"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_04/rock_face_04_nor_gl_2k.jpg",
+            "sha256": "56541dd68f7a6a4d135ffb1a4bb52fbb49d55d500026376f52f1cb8dd346e804"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_04/rock_face_04_arm_2k.jpg",
+            "sha256": "37698fe51b60a59e36a8c8ff7ea679cbb150574d9da602a19985957ae00dab93"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/rock",
+      "built": {
+        "key": "ebee1ef789a697adb4ac9762b97b33a39bb4d790d6edd7823dcd4632bcefa4fa",
+        "files": [
+          {
+            "path": "assets/materials/rock/color.ktx2",
+            "bytes": 249676,
+            "sha256": "bcd98a645d484669a4eba890867a8524767a008ed536f811b4061dbd358557f3"
+          },
+          {
+            "path": "assets/materials/rock/normal.ktx2",
+            "bytes": 1352476,
+            "sha256": "5d56917aeadb2a1a9f03d0523042915f769da827b3b588e8a823733106151447"
+          },
+          {
+            "path": "assets/materials/rock/orm.ktx2",
+            "bytes": 300878,
+            "sha256": "c42e78cff7765246aa35b085a33810c6ed0491d0e89a08cde9dcb11104678ef2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "roller-shutter",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/painted_metal_shutter",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_metal_shutter/painted_metal_shutter_diff_2k.jpg",
+            "sha256": "0aa6835b7da52960dd371897f1777166210ca07386a2872eb162ab8398595997"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_metal_shutter/painted_metal_shutter_nor_gl_2k.jpg",
+            "sha256": "2757f76146b522c9a0e5c057bd8fcac6600861def33a814c63b8b8e1f6a1d97f"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_metal_shutter/painted_metal_shutter_arm_2k.jpg",
+            "sha256": "86f1b5e96df17d30114007b17ba272b7c8771fc212223257cb2621aa9ce39ce1"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/roller-shutter",
+      "built": {
+        "key": "b43cef29b3a91c2dd67b559f9aa2863a9f98c61d841be5cf0540b4f78361880e",
+        "files": [
+          {
+            "path": "assets/materials/roller-shutter/color.ktx2",
+            "bytes": 198433,
+            "sha256": "f06b084e4948cafd28f44485b4b674792bae83aab8df810899c07d66a34b4c68"
+          },
+          {
+            "path": "assets/materials/roller-shutter/normal.ktx2",
+            "bytes": 1022199,
+            "sha256": "49eee33a0cf904aa7a6a53862e0b34ec2bd1bccce0fb9faeba8506cb9ca4ebf0"
+          },
+          {
+            "path": "assets/materials/roller-shutter/orm.ktx2",
+            "bytes": 201275,
+            "sha256": "ebd98dafd1c750fd5f130f389561774f9b807108f9d3d25f2b2e92fa49be7bdc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "roofing-felt",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/tarred_gravel",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tarred_gravel/tarred_gravel_diff_2k.jpg",
+            "sha256": "e0555303a794d7aa1f83a64ca67117006cb5556bf780cbf6e273b2f7a9c664a9"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tarred_gravel/tarred_gravel_nor_gl_2k.jpg",
+            "sha256": "64587dbb0b3fd6d4a7c74a00a504f63d1b78feebec2a7dceba8ee415c8610946"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tarred_gravel/tarred_gravel_arm_2k.jpg",
+            "sha256": "f30ad1586a4f4f42477b8b3e19bee085e2197adc4d0dd693221709f3b6f76cca"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva",
+      "tileMetres": 2.2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 256
+      },
+      "output": "assets/materials/roofing-felt",
+      "built": {
+        "key": "2871e6c78e508d436836bdf16ab36293a662c9bd82f004aefd122bd898ad799b",
+        "files": [
+          {
+            "path": "assets/materials/roofing-felt/color.ktx2",
+            "bytes": 76810,
+            "sha256": "ae277baaf799e3427259bb7eec26e6b402522a81d5b500140f05ee7cc40204b2"
+          },
+          {
+            "path": "assets/materials/roofing-felt/normal.ktx2",
+            "bytes": 323470,
+            "sha256": "ed570ba93d6a86b32ec6aa4a0e67ecd0801e0027244d15fffab6891df87ff0c8"
+          },
+          {
+            "path": "assets/materials/roofing-felt/orm.ktx2",
+            "bytes": 79287,
+            "sha256": "1ab868587ff586fa59f878920d9b3f2e01b99135d70518e9f07f827bf448917e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rubble-stone",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/castle_wall_varriation",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_varriation/castle_wall_varriation_diff_2k.jpg",
+            "sha256": "47d50ed57e111e3abfbd367872b5d23e3ab128c45b7172886752ce985f5b9f2b"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_varriation/castle_wall_varriation_nor_gl_2k.jpg",
+            "sha256": "b78d76a84e3b37a936f8bd3fb870f8740f3e0c5dd56179cef4b35bd1341a4ee5"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_varriation/castle_wall_varriation_arm_2k.jpg",
+            "sha256": "0f7ab5a92a3b48058ff2a85d40986b4e2ded1694eaecceae86048408061e6a04"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/rubble-stone",
+      "built": {
+        "key": "8e3cf89ef6710eacd43bbc0d7170fbfd9b189dd042d3bb1bad9dc0c95a220377",
+        "files": [
+          {
+            "path": "assets/materials/rubble-stone/color.ktx2",
+            "bytes": 266679,
+            "sha256": "57a4048dd75e4a869c135d683b33600b9bb2d06fd9e9b6398473c9d2120324ea"
+          },
+          {
+            "path": "assets/materials/rubble-stone/normal.ktx2",
+            "bytes": 1347173,
+            "sha256": "ffc2949fdea6deebe0f7b5f019573939bdef8a40c2df3f74211a35a8fcf96aeb"
+          },
+          {
+            "path": "assets/materials/rubble-stone/orm.ktx2",
+            "bytes": 328459,
+            "sha256": "75fcca03405c57b3343f6fcd5d64f7a950a091629ea6bea69d0f4a330728e45f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/rust_coarse_01",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_diff_2k.jpg",
+            "sha256": "5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg",
+            "sha256": "495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_arm_2k.jpg",
+            "sha256": "22f10597662e8d5268f79960d23c4a03790a2083f9f05d0680c3535152b26843"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "tileMetres": 2.2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/rust",
+      "built": {
+        "key": "32a221d37abc98a0fd5e4647956ceb50fdc9707bf233388417cc71014de13980",
+        "files": [
+          {
+            "path": "assets/materials/rust/color.ktx2",
+            "bytes": 231508,
+            "sha256": "9219caf123b0039b5853ad4d04514dcbd29f5be44329eb00fcb7b0e4a62399f3"
+          },
+          {
+            "path": "assets/materials/rust/normal.ktx2",
+            "bytes": 1216775,
+            "sha256": "29ee74c8511086e72950a926adab620a1b471095f5e076d0791f43d35332bfb9"
+          },
+          {
+            "path": "assets/materials/rust/orm.ktx2",
+            "bytes": 313834,
+            "sha256": "3cd7aee8f3438a8f8fdfdb4dd0720877081d8f0ac4a1f7f082d42d74eefdefc2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rusted-paint",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/rusty_metal_04",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_diff_2k.jpg",
+            "sha256": "dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_nor_gl_2k.jpg",
+            "sha256": "b230568d198778afbf3d104d2951e2e2306ddb276bc1ed2f441b9040c58af537"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_arm_2k.jpg",
+            "sha256": "ac62465ccd41994d31fc5b6f0c1651a1e9cdd2d80ec32e3bb0cc3b4fe22f3caa"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/rusted-paint",
+      "built": {
+        "key": "8fceb75d3ce47858cceb1ee7da723e98853fae92f933d890c62268fba49e08cf",
+        "files": [
+          {
+            "path": "assets/materials/rusted-paint/color.ktx2",
+            "bytes": 251506,
+            "sha256": "8db9bddd3f297541273ad6692bf4f93c67933ab311a1c763a20cc7bd3cc6d220"
+          },
+          {
+            "path": "assets/materials/rusted-paint/normal.ktx2",
+            "bytes": 1266181,
+            "sha256": "13127968bc2549836e9ab1c90e4dc2ed698d53535d3614ed4559d49394ab4e3d"
+          },
+          {
+            "path": "assets/materials/rusted-paint/orm.ktx2",
+            "bytes": 327331,
+            "sha256": "6999aa2e119d34137efc2f125e9b89b2354a8babd5c1855858ed33f055921f6d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slate-roof",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/roof_slates_03",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_diff_2k.jpg",
+            "sha256": "955eb467fc609e4509c2354f0b88755ffa137dac352b651efed95026f4a6aa5c"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_nor_gl_2k.jpg",
+            "sha256": "f797ad9756e6584736831cf07f79872440a6a4811c80f9bcedd3b20b05c7596d"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_arm_2k.jpg",
+            "sha256": "d3bae518a1eb1473dc1d6636a5c9c9358e3869739de6d50453ddd9de18a98023"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 3,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/slate-roof",
+      "built": {
+        "key": "9207db0671ee0cad19575da0edbf8775b69db8efd78cf4868804f9214e532435",
+        "files": [
+          {
+            "path": "assets/materials/slate-roof/color.ktx2",
+            "bytes": 222373,
+            "sha256": "4c46d2feded262df3b9b48f7b2c7076322cd96e7ac790c7eab248d2e0dc8aa0f"
+          },
+          {
+            "path": "assets/materials/slate-roof/normal.ktx2",
+            "bytes": 1263601,
+            "sha256": "ca28a2bce686e4d52e5675b9f3c768bf6ed0a35be355eee6204a33265d67433f"
+          },
+          {
+            "path": "assets/materials/slate-roof/orm.ktx2",
+            "bytes": 324250,
+            "sha256": "d3fff084bb265e4858d9c9fb331552b34374cda218686f091d61d91d5568fea3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "steel-cladding",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/box_profile_metal_sheet",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/box_profile_metal_sheet/box_profile_metal_sheet_diff_2k.jpg",
+            "sha256": "ac6136f370a9ec7370e2bac2e5467cabd92857693033e1a49fa67a5cafa1303b"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/box_profile_metal_sheet/box_profile_metal_sheet_nor_gl_2k.jpg",
+            "sha256": "8f4f34e06aae460b0f0de2b1dd6f76ac2e1e251e5cc929907ff258bd04793e1e"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/box_profile_metal_sheet/box_profile_metal_sheet_arm_2k.jpg",
+            "sha256": "ce9c722a34df21ce469a9ffa08d9d357340866885647ba5dff48d054fa724313"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Amal Kumar",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/steel-cladding",
+      "built": {
+        "key": "2008d9da95458c8772916361a701a5b95b43f5065ded086eeb34b3f1368d44bc",
+        "files": [
+          {
+            "path": "assets/materials/steel-cladding/color.ktx2",
+            "bytes": 94688,
+            "sha256": "7d6eea3840459b3e39847fb97d9ccc2a71f7d1786d5bd88134083cb7784109c1"
+          },
+          {
+            "path": "assets/materials/steel-cladding/normal.ktx2",
+            "bytes": 1074848,
+            "sha256": "ac196cd90983fe922059889a94561f8b2e641b51298bde5343d53cea9482d9ea"
+          },
+          {
+            "path": "assets/materials/steel-cladding/orm.ktx2",
+            "bytes": 292486,
+            "sha256": "bccbf48508e1628b9963b60417f2345443276e863112ee6058b83b6d33754472"
           }
         ]
       }
@@ -151,6 +2682,235 @@
             "path": "assets/props/street-cabinet.glb",
             "bytes": 2554620,
             "sha256": "44c9e107d2db4ba3bf36671620fb94c0cfe556a4475ed1bb1219dc65ca11eff4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tactile-paving",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/a/TactilePaving002",
+        "files": [
+          {
+            "path": "TactilePaving002.zip",
+            "url": "https://ambientcg.com/get?file=TactilePaving002_2K-JPG.zip",
+            "sha256": "9898dcfa700fd5ea18634f3c8dea0af8d2bb44a8f02380dc80e81cd010c2eff0",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 0.8,
+      "maps": {
+        "color": "TactilePaving002_2K-JPG_Color.jpg",
+        "normal": "TactilePaving002_2K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "TactilePaving002_2K-JPG_Roughness.jpg"
+        }
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 256
+      },
+      "output": "assets/materials/tactile-paving",
+      "built": {
+        "key": "b22492085aa87f956ea2463956ab7efe9d7b6d38e041c9ca2a1f06e7ffd6868b",
+        "files": [
+          {
+            "path": "assets/materials/tactile-paving/color.ktx2",
+            "bytes": 63483,
+            "sha256": "1d609d601fcb02941644c97b1cee7730326440366dea15d2f779e02263f507a5"
+          },
+          {
+            "path": "assets/materials/tactile-paving/normal.ktx2",
+            "bytes": 170956,
+            "sha256": "08e65d74879afa712d2be5036fd1dbf83b3ef9f873a0f3c73c03dc4121e771b4"
+          },
+          {
+            "path": "assets/materials/tactile-paving/orm.ktx2",
+            "bytes": 70123,
+            "sha256": "efa3c82e348357f28350ba1419a4621dc5f34e88b6e55167bccfa96a264ff985"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timber-painted",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/white_planks_clean",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_planks_clean/white_planks_clean_diff_2k.jpg",
+            "sha256": "bc2959b06eb2bd0ff320183be12591afdac2034a23d6c8a0bd540fbf642ea7d8"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_planks_clean/white_planks_clean_nor_gl_2k.jpg",
+            "sha256": "b665a00f8e2b05a134a63db407699dd788d3552df966ee5a940ccff6eb4ba415"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_planks_clean/white_planks_clean_arm_2k.jpg",
+            "sha256": "a29376780d0c021ef52153776c272c6abbc8e6537520159cffe1c7d1dc91592c"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 1.8,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/timber-painted",
+      "built": {
+        "key": "36c5fe3fabbd2f14485070abd955fe6462189d912487598a4a49bb5a7f8501dc",
+        "files": [
+          {
+            "path": "assets/materials/timber-painted/color.ktx2",
+            "bytes": 154916,
+            "sha256": "b1d4b988beea7fc54ad301b773104a867bdf941798aa425e2eaac2112d115c1a"
+          },
+          {
+            "path": "assets/materials/timber-painted/normal.ktx2",
+            "bytes": 1007240,
+            "sha256": "05c18fc14e748f469819ff4b12f95b2edf163d619e419840761a7acecd16a512"
+          },
+          {
+            "path": "assets/materials/timber-painted/orm.ktx2",
+            "bytes": 213209,
+            "sha256": "2db10f05a8e9d2002734a63ae9c6cf94973c1065a5aacd71f9d8061d8aa78b2b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timber-weathered",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/old_planks_02",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_diff_2k.jpg",
+            "sha256": "04191d71093db79b378b6b16d0f7c51560294cfd8b7c15d20456d154eb5811d7"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_nor_gl_2k.jpg",
+            "sha256": "4a18fab38628fa7a800f3d3f6aa29bdaea4c01711738718ec6286fb392a1aa1f"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_arm_2k.jpg",
+            "sha256": "5317488c3aad25c3439ceb5a39c9626e33116fe6648bad53db11d871b7499efc"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/timber-weathered",
+      "built": {
+        "key": "8ed37b7f4c1a80cdf1c58b0cb46585ef17c1c43e63295d9c0311790dfdf51414",
+        "files": [
+          {
+            "path": "assets/materials/timber-weathered/color.ktx2",
+            "bytes": 215389,
+            "sha256": "fc82269aa7ca6371f99c17ff087f9632ca4047a51358b2e2fdd81299782679dd"
+          },
+          {
+            "path": "assets/materials/timber-weathered/normal.ktx2",
+            "bytes": 1221869,
+            "sha256": "792e08fdce7da4ce030fa586cef8f11d1f83bdcaa66eedac165c05be87ce3d12"
+          },
+          {
+            "path": "assets/materials/timber-weathered/orm.ktx2",
+            "bytes": 302962,
+            "sha256": "8c2eb92e5e0e152296cf191feca56c99fe33fb4222336395c3cc1e88504bcd2b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yellow-brick",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/yellow_brick",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/yellow_brick/yellow_brick_diff_2k.jpg",
+            "sha256": "cf61bcbf52e51542e62356b7c6e466d787e55b1e651e476faba0c7a792065c91"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/yellow_brick/yellow_brick_nor_gl_2k.jpg",
+            "sha256": "254d3875b2da0fbe484c92fe5617b002e867db9e7576b931319f3490ce378def"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/yellow_brick/yellow_brick_arm_2k.jpg",
+            "sha256": "fe721860e8171f9cb3366b90e6147f87c70bf5a7f6f11f18c1a3c713ead845f3"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 1.9,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 1024,
+        "normal": 1024,
+        "orm": 512
+      },
+      "output": "assets/materials/yellow-brick",
+      "built": {
+        "key": "506b3c0093c79380fa73127961954a80788189b78d7aee0fc4bc0f04f4016745",
+        "files": [
+          {
+            "path": "assets/materials/yellow-brick/color.ktx2",
+            "bytes": 275431,
+            "sha256": "1de9552567dae42d6fe4ab8a45b8d0d179602bcc8072361923469190f6c6f1c7"
+          },
+          {
+            "path": "assets/materials/yellow-brick/normal.ktx2",
+            "bytes": 1328084,
+            "sha256": "7811bec1b78486dc1874aa21816b9bea7a455330a4451e33eb02406e94293190"
+          },
+          {
+            "path": "assets/materials/yellow-brick/orm.ktx2",
+            "bytes": 308637,
+            "sha256": "15b50dc7fc724f17b5848812136ab1cf49c279b84b337ed3422de45ef5dea2ff"
           }
         ]
       }
