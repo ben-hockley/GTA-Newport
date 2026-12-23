@@ -3,7 +3,7 @@
  * npm run assets:register -- --unavailable <source>/<id> mark an item that cannot be found
  */
 import { parseArgs } from 'node:util';
-import { isOpen, readWishlist, register, searchLink, writeWishlist } from './wishlist.ts';
+import { isOpen, itemLink, readWishlist, register, writeWishlist } from './wishlist.ts';
 
 const { values } = parseArgs({ options: { unavailable: { type: 'string', multiple: true } } });
 const wishlist = readWishlist();
@@ -25,7 +25,7 @@ let source = '';
 for (const item of open) {
   if (item.source !== source) console.log(`\n${(source = item.source)}`);
   console.log(`  assets/raw/${item.source}/${item.id}/`);
-  console.log(`    search "${item.search}"${item.note ? ` (${item.note})` : ''}: ${searchLink(item)}`);
+  console.log(`    ${item.page ? 'get' : 'search'} "${item.search}"${item.note ? ` (${item.note})` : ''}: ${itemLink(item)}`);
 }
 for (const { files = [] } of wishlist.items) {
   for (const file of files) {
