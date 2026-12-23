@@ -12,10 +12,10 @@ import { add } from './dom.ts';
 import { Hud } from './hud/hud.ts';
 import type { MinimapPose } from './hud/minimap.ts';
 import { headingOf } from './hud/projection.ts';
+import { readings } from './hud/readings.ts';
 import { Guide } from './nav/guide.ts';
 import { PauseScreen } from './pause/pause.ts';
 import { Stats } from './pause/stats.ts';
-import { subtitles } from './subtitles.ts';
 import './ui.css';
 
 /** The HUD during play and the pause screen, on top of the game's canvas. */
@@ -27,8 +27,6 @@ class Interface implements System {
   #stats: Stats | undefined;
   readonly #guide = new Guide();
   readonly #pose: MinimapPose = { x: 0, z: 0, heading: 0, facing: 0, speed: 0, health: -1 };
-  /** The vehicle that the player is in. */
-  #vehicle: Parameters<World['get']>[0] | undefined;
   #textScale = 0;
   #openMap = false;
   readonly #undo: (() => void)[] = [];
@@ -42,12 +40,13 @@ class Interface implements System {
     this.#stats = new Stats(world);
     this.#pause = new PauseScreen(root, this.#guide, this.#stats, resume);
 
-    const { events, player } = world;
+    const { events } = world;
     const onResize = (): void => {
       hud.minimap.resize();
     };
     window.addEventListener('resize', onResize);
     this.#undo.push(
+      ...readings.follow(world),
       () => {
         window.removeEventListener('resize', onResize);
       },
@@ -60,13 +59,7 @@ class Interface implements System {
       events.on('wantedChanged', ({ level }) => {
         hud.setWanted(level);
       }),
-      events.on('vehicleEntered', ({ vehicle, occupant }) => {
-        if (occupant === player) this.#vehicle = vehicle;
-      }),
-      events.on('vehicleExited', ({ occupant }) => {
-        if (occupant === player) this.#vehicle = undefined;
-      }),
-      subtitles.onLine(({ speaker, text, seconds }) => {
+      events.on('subtitle', ({ speaker, text, seconds }) => {
         hud.say(speaker, text, seconds);
       }),
       gameState.onChange((state) => {
@@ -106,6 +99,7 @@ class Interface implements System {
       else pause.update(world.input);
       return;
     }
+    readings.update(world);
     this.#readPose(world);
     const { x, z } = this.#pose;
     this.#guide.update(x, z, dt);
@@ -140,7 +134,7 @@ class Interface implements System {
     pose.x = position.x;
     pose.z = position.z;
     pose.facing = transform ? headingOf(transform.rotation, pose.facing) : pose.heading;
-    const vehicle = this.#vehicle;
+    const { vehicle } = readings;
     pose.speed = vehicle === undefined ? 0 : (world.get(vehicle, 'drivable')?.speed ?? 0);
     const body = world.get(world.player, 'damageable');
     pose.health = body ? Math.max(0, Math.min(1, body.health / body.maxHealth)) : -1;

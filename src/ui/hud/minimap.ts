@@ -105,8 +105,8 @@ export class Minimap {
 
     this.#paintRim(context, middle, rim, pose.health);
     const mark = size * 0.075;
-    for (const { kind, x, z } of readings.markers) {
-      this.#paintAt(x, z, kind, mark, inner, false);
+    for (const { kind, position } of readings.markers) {
+      this.#paintAt(position.x, position.z, kind, mark, inner, false);
     }
     const { waypoint } = guide;
     if (waypoint) this.#paintAt(waypoint[0], waypoint[1], 'waypoint', mark * 1.15, inner, true);
