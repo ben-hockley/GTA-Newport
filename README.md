@@ -82,6 +82,8 @@ None yet.
 | `npm run lint` | Checks code style and common mistakes |
 | `npm test` | Runs the unit tests |
 | `npm run assets` | Rebuilds game assets whose source changed, then checks them all. Only needed when you change an asset. See [`tools/assets/README.md`](tools/assets/README.md) |
+| `npm run map:validate` | Checks the map data in `data/map/` |
+| `npm run map:render` | Draws the map data as `data/map/map.svg` |
 | `npm run shot`, `npm run bench` | Not built yet |
 
 Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Newport/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Newport/issues/58).
