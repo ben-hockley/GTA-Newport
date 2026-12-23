@@ -14,8 +14,9 @@
       "author": "GTA Newport",
       "size": [0.22, 0.996, 0.22],
       "origin": "base",
+      "fineColor": true,
       "lods": [
-        { "triangles": 800 },
+        { "triangles": 1000 },
         { "triangles": 240 },
         { "triangles": 80 }
       ],
@@ -23,13 +24,13 @@
       "textures": { "max": 1024 },
       "output": "assets/props/cast-iron-bollard.glb",
       "built": {
-        "key": "b9a3bc86881cf4840fb0a1ce972164b0bf25ec3ff96edafd147653e8e0847f14",
-        "triangles": [780, 210, 66],
+        "key": "59b93ed3bfb9b5273fff6dbab23a4a2d83ac174449ca6b7dbe74523c3ae7665c",
+        "triangles": [936, 210, 66],
         "files": [
           {
             "path": "assets/props/cast-iron-bollard.glb",
-            "bytes": 1161960,
-            "sha256": "310158c2aab80c12284557ba8fadbf0aeb9ad9f4dea71d1a457a21970f5d0d59"
+            "bytes": 1441052,
+            "sha256": "8cc0390f94a0c294575bfe829a139a20d6fc73b590d618c692de26aedf7713c7"
           }
         ]
       }
@@ -130,6 +131,7 @@
       "licence": "CC0-1.0",
       "author": "James Ray Cock",
       "entry": "utility_box_01.gltf",
+      "turn": 180,
       "size": [0.52, 1.12, 0.432],
       "origin": "base",
       "lods": [
@@ -142,13 +144,13 @@
       "packedOcclusion": true,
       "output": "assets/props/street-cabinet.glb",
       "built": {
-        "key": "eabb7a5c654277d91ac5f219d5baa90cef3c68fa5a2f6e41905d34f84c408d0a",
-        "triangles": [4404, 1200, 300],
+        "key": "af1b6c932e33b89b913d6f53eb06816888cb4e3a833e3b45029192d07f365e93",
+        "triangles": [4404, 1200, 299],
         "files": [
           {
             "path": "assets/props/street-cabinet.glb",
-            "bytes": 2552144,
-            "sha256": "1a63c7015ffdd651b09ceeed9cb87f7fbd9bff865be7f18ccde44d9fdd01c0af"
+            "bytes": 2552216,
+            "sha256": "945362f9a8e0b4713848f53856f5aecd8ed3701beaf767fc777a67fc4a561ee6"
           }
         ]
       }

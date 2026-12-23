@@ -235,7 +235,7 @@ function textureUse(slots: string[]): TextureUse {
   return 'orm';
 }
 
-async function compressTextures(document: Document, max: number): Promise<void> {
+async function compressTextures(document: Document, max: number, fineColor: boolean): Promise<void> {
   const textures = document.getRoot().listTextures();
   if (textures.length === 0) return;
   await Promise.all(
@@ -243,11 +243,12 @@ async function compressTextures(document: Document, max: number): Promise<void> 
       const image = texture.getImage();
       if (!image) throw new Error(`texture ${texture.getName()} has no image`);
       const { width, height } = await sharp(image).metadata();
+      const use = textureUse(listTextureSlots(texture));
       const encoded = await encodeImage(
         image,
         outputSize(width, max),
         outputSize(height, max),
-        textureUse(listTextureSlots(texture)),
+        use === 'color' && fineColor ? 'fineColor' : use,
       );
       texture.setImage(encoded).setMimeType('image/ktx2').setURI('');
     }),
@@ -277,7 +278,7 @@ export async function buildModel(asset: ModelEntry, sourceFile: string): Promise
 
   addCollider(document, scene, asset);
   await document.transform(dedup(), prune());
-  await compressTextures(document, asset.textures.max);
+  await compressTextures(document, asset.textures.max, asset.fineColor ?? false);
   await document.transform(weld(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
   document.getRoot().getAsset().generator = 'GTA Newport asset pipeline';
   return io.writeBinary(document);

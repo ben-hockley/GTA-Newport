@@ -74,7 +74,7 @@ def paint():
     patches = s.noise(9)
     fine = s.noise(120, 8)
 
-    black = s.mix(s.noise(5), (0.012, 0.013, 0.014), (0.028, 0.029, 0.030))
+    black = s.mix(s.noise(5), (0.022, 0.024, 0.026), (0.048, 0.050, 0.052))
     cream = s.mix(s.noise(14), (0.46, 0.41, 0.29), (0.60, 0.55, 0.42))
     band = s.math("MULTIPLY", s.ramp(height, 0.789, 0.791), s.ramp(height, 0.841, 0.839))
     colour = s.mix(band, black, cream)
@@ -88,7 +88,7 @@ def paint():
 
     # Street dirt: splashed up from the pavement and streaked down the shaft.
     splash = s.math("MULTIPLY", s.ramp(height, 0.28, 0.0), s.ramp(s.noise(22), 0.30, 0.75))
-    streaks = s.math("MULTIPLY", s.ramp(s.noise(16, 4, (1, 1, 0.06)), 0.52, 0.78), 0.35)
+    streaks = s.math("MULTIPLY", s.ramp(s.noise(16, 4, (1, 1, 0.06)), 0.48, 0.74), 0.5)
     dirt = s.math("MAXIMUM", splash, streaks)
     colour = s.mix(s.math("MULTIPLY", dirt, 0.7), colour, (0.105, 0.092, 0.075))
 
@@ -103,7 +103,7 @@ def build(params):
     high.data.materials.append(paint())
     ground = box("ground", (2, 2, 0.02), (0, 0, -0.01))  # darkens the foot in the occlusion bake
 
-    lod0 = lathe("LOD0", PROFILE, 20)
+    lod0 = lathe("LOD0", PROFILE, 24)
     material = bake_to(high, lod0, tuple(params["texture"]), distance=0.012)
     remove(high, ground)
 
