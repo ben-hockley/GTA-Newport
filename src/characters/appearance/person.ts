@@ -1,0 +1,148 @@
+/** People in the scene: one skeleton, and one mesh per level of detail. */
+import {
+  BufferAttribute,
+  BufferGeometry,
+  type Camera,
+  Group,
+  type MeshPhysicalNodeMaterial,
+  PerspectiveCamera,
+  type Skeleton,
+  SkinnedMesh,
+  Sphere,
+  Vector3,
+  type WebGPURenderer,
+} from 'three/webgpu';
+import { type Appearance, assemble, type PersonGeometry } from './assemble.ts';
+import { type Kits, LEVELS, loadKits } from './kit.ts';
+import { createPersonMaterial, personSurface, type Surface } from './material.ts';
+import { applyPose, createSkeleton, HIPS, type Pose } from './skeleton.ts';
+import { loadCharacterTextures } from './textures.ts';
+
+/** Metres from the camera, at a 50° view, beyond which the next level takes over. */
+export const LEVEL_DISTANCE = [9, 26] as const;
+/** Beyond this, use an impostor. */
+export const IMPOSTOR_DISTANCE = 60;
+const REFERENCE_VIEW = Math.tan((25 * Math.PI) / 180);
+
+function toGeometry(from: PersonGeometry): BufferGeometry {
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(from.position, 3));
+  geometry.setAttribute('normal', new BufferAttribute(from.normal, 4, true));
+  geometry.setAttribute('uv', new BufferAttribute(from.uv, 2));
+  geometry.setAttribute('skinIndex', new BufferAttribute(from.skinIndex, 4));
+  geometry.setAttribute('skinWeight', new BufferAttribute(from.skinWeight, 4, true));
+  geometry.setAttribute('tintA', new BufferAttribute(from.tintA, 4, true));
+  geometry.setAttribute('tintB', new BufferAttribute(from.tintB, 4, true));
+  geometry.setIndex(new BufferAttribute(from.index, 1));
+  return geometry;
+}
+
+export class Person {
+  /** Put this where the person stands, turned so that -z is forward. */
+  readonly object = new Group();
+  readonly appearance: Appearance;
+  readonly skeleton: Skeleton;
+  readonly #build: (level: number) => PersonGeometry;
+  readonly #material: MeshPhysicalNodeMaterial;
+  readonly #meshes: (SkinnedMesh | undefined)[] = [];
+  readonly #hips = new Vector3();
+  #lift = 0;
+  #level = -1;
+
+  constructor(appearance: Appearance, build: (level: number) => PersonGeometry, material: MeshPhysicalNodeMaterial, level = 0) {
+    this.appearance = appearance;
+    this.#build = build;
+    this.#material = material;
+    this.skeleton = createSkeleton(appearance.kit, appearance.body);
+    const root = this.skeleton.bones[HIPS];
+    if (!root) throw new Error('the skeleton has no hips');
+    this.object.add(root);
+    this.#hips.copy(root.position);
+    this.setLevel(level);
+    this.#hips.y += this.#lift;
+    root.position.copy(this.#hips);
+  }
+
+  get level(): number {
+    return this.#level;
+  }
+
+  /** 0 is the most detailed. Builds the mesh the first time a level is asked for. */
+  setLevel(level: number): void {
+    if (level === this.#level) return;
+    let mesh = this.#meshes[level];
+    if (!mesh) {
+      const data = this.#build(level);
+      mesh = new SkinnedMesh(toGeometry(data), this.#material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      // Soles have a thickness, so shoes lift their wearer.
+      if (this.#level < 0) this.#lift = -data.floor;
+      mesh.bind(this.skeleton, mesh.matrixWorld);
+      // Working the bounds out from the pose would cost more than drawing someone just off screen.
+      mesh.boundingSphere = new Sphere(new Vector3(0, 0.95, 0), 1.35);
+      this.#meshes[level] = mesh;
+    }
+    const shown = this.#meshes[this.#level];
+    if (shown) this.object.remove(shown);
+    this.object.add(mesh);
+    this.#level = level;
+  }
+
+  /** Chooses the level by how large the person is on screen. */
+  updateLevel(camera: Camera): void {
+    const view = Math.tan(((camera instanceof PerspectiveCamera ? camera.fov : 50) * Math.PI) / 360) / REFERENCE_VIEW;
+    const distance = camera.position.distanceTo(this.object.position) * view;
+    const found = LEVEL_DISTANCE.findIndex((limit) => distance < limit);
+    this.setLevel(found < 0 ? LEVELS - 1 : found);
+  }
+
+  /** Takes a pose, or a mix of two. */
+  pose(pose: Pose, next?: Pose, share?: number): void {
+    applyPose(this.skeleton, this.#hips, pose, next, share);
+  }
+
+  /** Drawn triangles at the current level. */
+  get triangles(): number {
+    return (this.#meshes[this.#level]?.geometry.getIndex()?.count ?? 0) / 3;
+  }
+
+  dispose(): void {
+    for (const mesh of this.#meshes) mesh?.geometry.dispose();
+    this.skeleton.dispose();
+    this.object.removeFromParent();
+  }
+}
+
+/** Makes people. Load one and keep it, because it holds the kits, textures and materials. */
+export class PeopleFactory {
+  readonly kits: Kits;
+  /** What the crowd's texture layers say about each point. */
+  readonly crowdSurface: Surface;
+  readonly #materials: Record<'crowd' | 'player', MeshPhysicalNodeMaterial>;
+
+  constructor(kits: Kits, materials: Record<'crowd' | 'player', MeshPhysicalNodeMaterial>, crowdSurface: Surface) {
+    this.kits = kits;
+    this.crowdSurface = crowdSurface;
+    this.#materials = materials;
+  }
+
+  static async load(renderer: WebGPURenderer): Promise<PeopleFactory> {
+    const [kits, crowd, player] = await Promise.all([
+      loadKits(),
+      loadCharacterTextures(renderer, 'crowd'),
+      loadCharacterTextures(renderer, 'player'),
+    ]);
+    return new PeopleFactory(kits, { crowd: createPersonMaterial(crowd), player: createPersonMaterial(player) }, personSurface(crowd));
+  }
+
+  /** `level` is the first level of detail to build. */
+  create(appearance: Appearance, level = 0): Person {
+    const levels = this.kits[appearance.kit];
+    const build = (level: number): PersonGeometry => {
+      const pieces = levels[level];
+      if (!pieces) throw new Error(`no level ${String(level)}`);
+      return assemble(pieces, appearance);
+    };
+    return new Person(appearance, build, this.#materials[appearance.kit === 'player' ? 'player' : 'crowd'], level);
+  }
+}

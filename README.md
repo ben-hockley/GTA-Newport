@@ -131,6 +131,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
 
+[docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
+
 With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
 
 <http://localhost:5173/dev/terrain> measures how much graphics time the terrain takes.
