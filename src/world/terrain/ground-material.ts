@@ -182,7 +182,7 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
   material.name = 'terrain';
   material.metalness = 0;
   material.colorNode = mix(mix(mix(grass, earth, toEarth), rock, toRock), mudColor, toMud);
-  material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(0.7, 0.22, wet), toMud);
+  material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(0.7, 0.36, wet), toMud);
   const bump = mix(
     mix(bumps('grass').mul(0.9), bumps('earth').mul(0.8), toEarth),
     bumps('mud').mul(mix(0.9, 0.55, wet)),

@@ -58,8 +58,14 @@ export async function openImages(browser: Browser): Promise<Images> {
       page.evaluate(async (source) => {
         const pixels = await window.__images.pixels(source);
         const counts = new Map<number, number>();
-        for (const pixel of pixels) counts.set(pixel, (counts.get(pixel) ?? 0) + 1);
-        return Math.max(...counts.values()) / pixels.length;
+        // Not Math.max(...counts.values()): a detailed picture has too many colours for one call.
+        let most = 0;
+        for (const pixel of pixels) {
+          const count = (counts.get(pixel) ?? 0) + 1;
+          counts.set(pixel, count);
+          most = Math.max(most, count);
+        }
+        return most / pixels.length;
       }, png),
 
     difference: (a, b) =>

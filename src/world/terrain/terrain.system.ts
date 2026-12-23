@@ -21,36 +21,40 @@ import { loadTerrain } from './load.ts';
 import { createQuayWalls } from './quay-wall.ts';
 import copingColor from '../../../assets/materials/paving-granite/color.ktx2?url';
 import copingNormal from '../../../assets/materials/paving-granite/normal.ktx2?url';
-import wallColor from '../../../assets/materials/bath-stone-weathered/color.ktx2?url';
-import wallNormal from '../../../assets/materials/bath-stone-weathered/normal.ktx2?url';
+import wallColor from '../../../assets/materials/dressed-stone/color.ktx2?url';
+import wallNormal from '../../../assets/materials/dressed-stone/normal.ktx2?url';
 
-/** `tileMetres` in the manifest, the same for both. */
-const STONE_TILE = 2;
+/** `tileMetres` in the manifest. */
+const COPING_TILE = 2;
+const WALL_TILE = 2.5;
 /** TODO-ART: a still, flat river near low tide until #18 draws the real one. */
 const STAND_IN_WATER = LOW_WATER + 1;
 
 /** The coping and the wall's face, in the order of the groups in `createQuayWalls`. */
 async function createStone(): Promise<MeshStandardMaterial[]> {
   const loader = new KTX2Loader().detectSupport(graphics.renderer);
-  const load = async (url: string, colorSpace: string): Promise<Texture> => {
+  const load = async (url: string, colorSpace: string, tile: number): Promise<Texture> => {
     const loaded = await loader.loadAsync(url);
     loaded.colorSpace = colorSpace;
     loaded.wrapS = RepeatWrapping;
     loaded.wrapT = RepeatWrapping;
-    loaded.repeat.setScalar(1 / STONE_TILE);
+    loaded.repeat.setScalar(1 / tile);
     loaded.anisotropy = 4;
     return loaded;
   };
-  const stone = async (color: string, normal: string, tint: number): Promise<MeshStandardMaterial> => {
-    const [map, normalMap] = await Promise.all([load(color, SRGBColorSpace), load(normal, NoColorSpace)]);
+  const stone = async (color: string, normal: string, tile: number, tint: number): Promise<MeshStandardMaterial> => {
+    const [map, normalMap] = await Promise.all([load(color, SRGBColorSpace, tile), load(normal, NoColorSpace, tile)]);
     // The first row of the image is its top, so green has to be turned over.
     return new MeshStandardMaterial({ map, normalMap, normalScale: new Vector2(1, -1), color: tint, roughness: 0.85 });
   };
   try {
-    return await Promise.all([
-      stone(copingColor, copingNormal, 0xd8d8d4),
-      stone(wallColor, wallNormal, 0x9da19f),
+    const [coping, wall] = await Promise.all([
+      stone(copingColor, copingNormal, COPING_TILE, 0xd8d8d4),
+      stone(wallColor, wallNormal, WALL_TILE, 0xffffff),
     ]);
+    // The photograph is darker than the pale stone of a quay.
+    wall.color.setScalar(1.7);
+    return [coping, wall];
   } finally {
     loader.dispose();
   }

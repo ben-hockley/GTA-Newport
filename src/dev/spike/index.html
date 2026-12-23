@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Renderer test – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/spike/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <form id="panel" hidden></form>
+    <section id="report" hidden>
+      <h1>Finished</h1>
+      <p id="summary"></p>
+      <p>
+        <button type="button" id="copy">Copy results</button>
+        <button type="button" id="close">Close</button>
+      </p>
+      <textarea id="json" readonly aria-label="Results"></textarea>
+    </section>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/spike/main.ts"></script>
+  </body>
+</html>
