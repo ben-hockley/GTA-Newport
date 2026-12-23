@@ -36,6 +36,15 @@ test.each(['bin-litter', 'cone', 'sign-give-way', 'lamp-street', 'fence-timber']
   expect(moved[0]).toBeLessThan(45);
 });
 
+test('a car drives through a line of things without jamming one against the next', async () => {
+  const line = ['cone', 'bin-wheelie', 'aboard-barber', 'bin-litter', 'sign-give-way', 'lamp-street', 'barrier', 'bin-post'] as const;
+  for (const gap of [2.2, 5]) {
+    const { deaths, car } = await drive(line.map((prop, i) => ({ prop, x: (i % 3) * 0.5 - 0.5, z: -i * gap, turn: 0 })), 15, 5);
+    expect(deaths()).toBe(line.length);
+    expect(car.position.z).toBeLessThan(-gap * line.length);
+  }
+});
+
 test('a slow car is stopped by a lamp post, and a fast one by a stone bench', async () => {
   const slow = await drive([{ prop: 'lamp-street', x: 0, z: 0, turn: 0 }], 4, 3);
   expect(slow.deaths()).toBe(0);

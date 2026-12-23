@@ -28,6 +28,8 @@ const MAX_LOOSE = 48;
 const MAX_KICK = 24;
 /** Steps ahead that vehicles are looked for. */
 const LOOK_AHEAD = 2.5;
+/** Room that a loose thing takes up in front of a vehicle, in metres. */
+const PUSHED_DEPTH = 1.5;
 const SHARDS = 48;
 const SHARDS_PER_PANE = 16;
 const SHARD_SECONDS = 6;
@@ -243,11 +245,14 @@ export class Breakables {
     const { breaks } = prop.def;
     const { body } = prop;
     if (!breaks || !body) return;
+    let ahead = LOOK_AHEAD * this.#physics.timestep;
+    // Something the vehicle pushes along would arrive first and jam between the two.
+    if (this.#isPushed(prop)) ahead = Math.max(ahead, PUSHED_DEPTH / this.#heading.length());
     for (let i = 0; i < body.numColliders(); i++) {
       const collider = body.collider(i);
       const at = collider.translation();
       // Moving the prop towards the vehicle is the same as moving the vehicle towards the prop.
-      this.#probe.copy(at).addScaledVector(this.#heading, -LOOK_AHEAD * this.#physics.timestep);
+      this.#probe.copy(at).addScaledVector(this.#heading, -ahead);
       this.#struck = undefined;
       this.#physics.intersectionsWithShape(this.#probe, collider.rotation(), collider.shape, this.#found, undefined, VEHICLES);
       // Set by the callback, which the type checker cannot see.
@@ -271,6 +276,14 @@ export class Breakables {
       striker.applyImpulse(this.#impulse, true);
       return;
     }
+  }
+
+  /** Whether something loose is about to touch the prop. */
+  #isPushed({ home }: ActiveProp): boolean {
+    for (const { position, body } of this.#loose) {
+      if (body && Math.abs(position.x - home.x) < PUSHED_DEPTH && Math.abs(position.z - home.z) < PUSHED_DEPTH) return true;
+    }
+    return false;
   }
 
   #knockLoose(prop: ActiveProp, hit: Readonly<DamageHit>): void {

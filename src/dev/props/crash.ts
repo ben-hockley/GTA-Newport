@@ -26,7 +26,7 @@ export async function crash(field: PropField, from: Vector3, speed: number): Pro
   const breakables = new Breakables(world, field);
 
   const body = physics.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(from.x, from.y + SIZE.y + 0.02, from.z).setLinvel(0, 0, -speed).enabledRotations(false, true, false));
-  physics.createCollider(RAPIER.ColliderDesc.cuboid(SIZE.x, SIZE.y, SIZE.z).setMass(1300).setFriction(0).setCollisionGroups(collisionGroups('vehicles')), body);
+  physics.createCollider(RAPIER.ColliderDesc.cuboid(SIZE.x, SIZE.y, SIZE.z).setMass(1300).setFriction(0).setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min).setCollisionGroups(collisionGroups('vehicles')), body);
   const place = { position: new Vector3(), rotation: new Quaternion() } satisfies Transform;
   const entity = world.createEntity();
   const drivable: Drivable = {

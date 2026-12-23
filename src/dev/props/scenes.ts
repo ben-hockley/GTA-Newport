@@ -153,8 +153,9 @@ export async function crashSite(library: MaterialLibrary): Promise<View> {
   const object = new Group();
   object.add(floor(await library.get('asphalt', { mapping: 'world' }), 200, 200));
   const line: PropName[] = ['cone', 'bin-wheelie', 'aboard-barber', 'bin-litter', 'sign-give-way', 'lamp-street', 'barrier', 'bin-post'];
-  const placements = line.map((prop, i): Placement => ({ prop, x: (i % 3) * 0.5 - 0.5, z: 1 - i * 2.2, turn: Math.PI }));
-  for (const prop of ['bus-shelter', 'bus-shelter-glass'] as const) placements.push({ prop, x: 1.4, z: -20, turn: Math.PI / 2 });
-  placements.push({ prop: 'bench-stone', x: 0, z: -30, turn: 0 });
-  return { object, placements, position: [-9, 3, -2], target: [0, 1, -10], fov: 55, shadows: 50 };
+  const placements = line.map((prop, i): Placement => ({ prop, x: (i % 3) * 0.5 - 0.5, z: 1 - i * 5, turn: Math.PI }));
+  placements.push({ prop: 'bus-shelter-glass', x: 0, z: -42, turn: Math.PI });
+  for (const prop of ['bus-shelter', 'bus-shelter-glass'] as const) placements.push({ prop, x: 4, z: -46, turn: Math.PI / 2 });
+  placements.push({ prop: 'bench-stone', x: 0, z: -58, turn: 0 });
+  return { object, placements, position: [-10, 4, -30], target: [0, 1, -40], fov: 55, shadows: 50 };
 }

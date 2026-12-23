@@ -268,12 +268,13 @@ export function createSolidMaterial(buffers: PropBuffers, stream: StorageBufferA
   const soaked = albedo.mul(mix(float(1), float(0.5), look.w));
   const top = smoothstep(0.3, 0.9, normal.y);
   const rough = mix(look.x, 0.9, dirt.mul(0.7).add(spots.mul(rusts).mul(0.6)).min(1));
-  const material = new MeshStandardNodeMaterial({ name: 'props-solid' });
+  const material = new MeshStandardNodeMaterial({ name: 'props-solid', side: DoubleSide });
   material.positionNode = position;
   material.colorNode = vec4(mix(albedo, soaked, wetness).clamp(0, 0.9), 1);
   material.roughnessNode = mix(rough, mix(0.32, 0.16, top), wetness.mul(0.8));
   material.metalnessNode = look.y.mul(float(1).sub(dirt));
   material.aoNode = ao;
+  // Seen from both sides, because a bin that lies on the road shows its hollow foot.
   // Only the closest fragments show bumps: a post is a few pixels wide beyond that.
   const near = exp(positionView.z.div(9));
   const bumps = select(timber, texture(maps.timberNormal, at(TIMBER.tile).add(seed)).rgb, select(stone, texture(maps.stoneNormal, at(STONE.tile).add(seed)).rgb, texture(maps.metalNormal, at(METAL.tile).add(seed)).rgb));
