@@ -29,7 +29,7 @@ export class Surface {
       for (let i = 0; i < index.length; i += 3) {
         const [a = 0, b = 0, c = 0] = [index[i], index[i + 1], index[i + 2]];
         // Walls and undersides have no place on a map.
-        if ((normals[a * 3 + 1] ?? 0) < 0.3 && (normals[b * 3 + 1] ?? 0) < 0.3) continue;
+        if ((normals[a * 3 + 1] ?? 0) < 0.5 && (normals[b * 3 + 1] ?? 0) < 0.5) continue;
         const xs = [p[a * 3] ?? 0, p[b * 3] ?? 0, p[c * 3] ?? 0];
         const zs = [p[a * 3 + 2] ?? 0, p[b * 3 + 2] ?? 0, p[c * 3 + 2] ?? 0];
         const first = cellOf(Math.min(...xs), Math.min(...zs));
