@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment it opens a window with an empty grid and nothing to play.
+The project has only just started: at the moment it opens a window with an empty grid that you can fly over, and nothing to play.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground and a message saying that the project runs.
+Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground and a message saying that there is nothing to play yet.
 
 Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
 
@@ -58,7 +58,35 @@ npm run dev
 
 ### Controls
 
-None yet.
+These work now:
+
+| Key | What it does |
+| --- | --- |
+| Click | Lets the mouse turn the camera |
+| Esc or P | Pauses, frees the mouse and carries on again. If the mouse stays free, click the game. |
+| F3 | Shows performance figures |
+| F4 | Starts and stops the free camera. The keys are shown on screen. |
+
+These are set up, but do nothing until there is a character and a car. A gamepad with the Xbox layout works too, and can be plugged in at any time.
+
+| Key | On foot | In a vehicle |
+| --- | --- | --- |
+| W A S D | Move | Accelerate, brake and steer |
+| Mouse | Look | Look |
+| Left Shift | Sprint | |
+| Space | Jump | Handbrake |
+| Z | Crouch | |
+| Q | Take cover | Radio |
+| E | Use | Horn |
+| F | Get in | Get out |
+| Left mouse button | Fire | Fire |
+| Right mouse button | Aim | Aim |
+| R | Reload | Reload |
+| Tab | Choose a weapon | Choose a weapon |
+| H | | Headlights |
+| C | Look back | Look back |
+| V | Change camera | Change camera |
+| M | Map | Map |
 
 ### Common problems
 
