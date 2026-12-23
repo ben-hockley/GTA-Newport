@@ -16,7 +16,7 @@ import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { motionBlur } from 'three/addons/tsl/display/MotionBlur.js';
 import { sss } from 'three/addons/tsl/display/SSSNode.js';
 import { distance, exp, float, int, mix, mrt, normalize, normalView, output, packNormalToRGB, pass, renderOutput, roughness, sample, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, getViewPosition } from 'three/tsl';
-import { type DirectionalLight, type Node, type PerspectiveCamera, RenderPipeline, type Scene, type TextureNode, UnsignedByteType, type UniformNode, Vector3, type WebGPURenderer } from 'three/webgpu';
+import { type DirectionalLight, type Node, type Object3D, type PerspectiveCamera, RenderPipeline, type Scene, type TextureNode, UnsignedByteType, type UniformNode, Vector3, type WebGPURenderer } from 'three/webgpu';
 import { directLight } from '../lighting/bounce.ts';
 import { skyUniforms } from '../sky/shader.ts';
 import { AutoExposure } from './exposure.ts';
@@ -55,6 +55,7 @@ export class Pipeline {
   readonly #bloom: BloomNode | undefined;
   readonly #upscaler: Upscaler | undefined;
   readonly #setScale: (scale: number) => void;
+  readonly #compile: () => Promise<void>;
   readonly #used: { dispose(): void }[] = [];
   readonly #lastPosition = new Vector3(Infinity);
   #lastExposure = 0;
@@ -71,6 +72,7 @@ export class Pipeline {
     };
 
     const scenePass = keep(pass(scene, camera, { samples: 0 }));
+    this.#compile = () => scenePass.compileAsync(renderer);
     scenePass.setResolutionScale(scale);
     scenePass.getTexture('normal').type = UnsignedByteType;
     // Roughness and the share of direct light travel along with the movement, which needs only two of its four numbers.
@@ -142,6 +144,23 @@ export class Pipeline {
   /** Internal height divided by output height. Cheap to change. */
   set scale(scale: number) {
     this.#setScale(scale);
+  }
+
+  /**
+   * Compiles the shaders of everything in the scene in the background, in view or not. Without it the game stops
+   * for a moment when something new comes into view.
+   */
+  async prepare(): Promise<void> {
+    const culled: Object3D[] = [];
+    this.#parts.scene.traverse((object) => {
+      if (!object.frustumCulled) return;
+      object.frustumCulled = false;
+      culled.push(object);
+    });
+    // three lists what to compile before it first waits, so culling is back on before the next frame.
+    const compiled = this.#compile();
+    for (const object of culled) object.frustumCulled = true;
+    await compiled;
   }
 
   /** `dt` is in real seconds. `darkness` is the sky's. */
