@@ -123,6 +123,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
 
+[docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
+
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
 
 With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.

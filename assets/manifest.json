@@ -532,6 +532,36 @@
       }
     },
     {
+      "id": "building-kit",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/buildings/kit.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.4, 7, 5],
+      "origin": "free",
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 6000 }
+      ],
+      "collider": "none",
+      "textures": { "max": 2048 },
+      "output": "assets/buildings/kit.glb",
+      "built": {
+        "key": "9ed24d1dc5b953302119502a3d449e4d95c393a2527288747ac6d741e97c766f",
+        "triangles": [9067, 2708],
+        "files": [
+          {
+            "path": "assets/buildings/kit.glb",
+            "bytes": 288476,
+            "sha256": "1cee1914063cd76464c7cd5c1732be4d4ee16177294db0a26faabc29a5786388"
+          }
+        ]
+      }
+    },
+    {
       "id": "cast-iron-bollard",
       "kind": "model",
       "source": {
@@ -3194,6 +3224,116 @@
             "path": "assets/materials/rusted-paint/orm.ktx2",
             "bytes": 327331,
             "sha256": "6999aa2e119d34137efc2f125e9b89b2354a8babd5c1855858ed33f055921f6d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop-signs",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://fontsource.org/",
+        "files": [
+          {
+            "path": "playfair-display-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/playfair-display/-/playfair-display-5.3.1.tgz",
+            "sha256": "66323c642ed9f276e58b5adcc2055f0faeae264d39bae7f57b7bfe65017c79b7"
+          },
+          {
+            "path": "alfa-slab-one-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/alfa-slab-one/-/alfa-slab-one-5.3.1.tgz",
+            "sha256": "ac5ec11c08fc1c1dc6b27662d5e9afa7bdec95dd97a0842d607e167b27f39dea"
+          },
+          {
+            "path": "pacifico-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/pacifico/-/pacifico-5.3.1.tgz",
+            "sha256": "3302ece67d58c2ada86a33564bc4a876763aa26169075f30349f621dd900a7f6"
+          },
+          {
+            "path": "lobster-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/lobster/-/lobster-5.3.1.tgz",
+            "sha256": "d377cc7d317e7214eece4a6e0289682e1562e42d0229c6669c84c76f56052a22"
+          },
+          {
+            "path": "oswald-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/oswald/-/oswald-5.3.1.tgz",
+            "sha256": "dd99e7be32f8d077559e9cc6b8589450ff976419629330121cd2aa3a073d1322"
+          },
+          {
+            "path": "anton-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/anton/-/anton-5.3.1.tgz",
+            "sha256": "ace4b74a72ace154f9e6a661ccfce76d218770b062542da609ad87fc76f5c087"
+          },
+          {
+            "path": "fredoka-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/fredoka/-/fredoka-5.3.1.tgz",
+            "sha256": "d5b5ccdac3cb0fcce8a40fce1bdf913a0671549c08c9336b537d51948c6b6c25"
+          },
+          {
+            "path": "cinzel-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/cinzel/-/cinzel-5.3.1.tgz",
+            "sha256": "e6201038c343dc2ce5734708d07e60d6d79573c7daceb50ca8d7b1eac8d640b4"
+          },
+          {
+            "path": "montserrat-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/montserrat/-/montserrat-5.3.1.tgz",
+            "sha256": "cfb35cdcd5ac164b45681b517c9a0def1218ec4a3319a2451f525a7b49d79369"
+          },
+          {
+            "path": "josefin-sans-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/josefin-sans/-/josefin-sans-5.3.1.tgz",
+            "sha256": "efb125132662b07d88fc5b918c9361e97bc76c7e9ac25ca228bb18497421e927"
+          },
+          {
+            "path": "limelight-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/limelight/-/limelight-5.3.1.tgz",
+            "sha256": "3cca932eb9663f726773bce8681d4d4d09b9fa12993146d146d287d57730cf01"
+          }
+        ]
+      },
+      "licence": "OFL-1.1",
+      "author": "GTA Newport (names and layout), Fontsource (fonts)",
+      "fineColor": true,
+      "tileMetres": 12,
+      "atlas": [
+        {
+          "name": "sheet",
+          "at": [0, 0, 2048, 2048],
+          "art": {
+            "path": "assets/buildings/signs/art.png",
+            "sha256": "cfc70a2cf86eebfc60d55d09da519941c3324cac54477ebe6f3a9a732ad27509"
+          }
+        }
+      ],
+      "maps": {
+        "color": "atlas/color.png",
+        "normal": "atlas/normal.png",
+        "orm": "atlas/orm.png"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 64,
+        "orm": 64
+      },
+      "output": "assets/buildings/signs",
+      "built": {
+        "key": "d3e37b825aefe33564f6ed6e7da5ef48520e0d1dad3dd3dbd678021401297ac6",
+        "files": [
+          {
+            "path": "assets/buildings/signs/color.ktx2",
+            "bytes": 595961,
+            "sha256": "d139319f3886ca85538f9ba7f4c06ba42c7ff4802ae286e11970c07f49b9ab56"
+          },
+          {
+            "path": "assets/buildings/signs/normal.ktx2",
+            "bytes": 513,
+            "sha256": "b96d2e91677027e119ceab3218738f7c4a400a271f8cf94715b730eedb18f49d"
+          },
+          {
+            "path": "assets/buildings/signs/orm.ktx2",
+            "bytes": 509,
+            "sha256": "826551fddb8ea780ca0889b74702cb7dc5d7c6b426bd4e10e3de4a9036442cf6"
           }
         ]
       }
