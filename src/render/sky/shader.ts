@@ -118,7 +118,7 @@ function stars(direction: Vec3): Vec3 {
   const gap = length(normalize(place).sub(at.div(STAR_CELLS)));
   const rank = hash3(cell.add(17)).toVar();
   const size = pow(rank.x, float(9));
-  const point = smoothstep(mix(float(0.0011), float(0.0019), size), float(0.0002), gap);
+  const point = smoothstep(mix(float(0.0014), float(0.0023), size), float(0), gap);
   const tint = mix(vec3(1, 0.82, 0.66), vec3(0.72, 0.84, 1), rank.y);
   // City air hides the faint ones and everything low.
   const clear = smoothstep(0.06, 0.5, direction.y);

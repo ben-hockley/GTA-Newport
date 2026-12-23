@@ -21,8 +21,8 @@ const HANDOVER = Math.sin(-5.5 / DEGREES);
 /** Full moon on a surface that faces it. Far stronger than the real one, as in films. */
 const MOONLIGHT: Readonly<Rgb> = [0.036, 0.049, 0.072];
 const MOON_FACE: Readonly<Rgb> = [0.3, 0.29, 0.265];
-const CITY_GLOW: Readonly<Rgb> = [0.0036, 0.0026, 0.0019];
-const CLOUD_GREY: Readonly<Rgb> = [0.965, 1, 1.05];
+const CITY_GLOW: Readonly<Rgb> = [0.0074, 0.0062, 0.0054];
+const CLOUD_GREY: Readonly<Rgb> = [0.925, 1, 1.09];
 /** Average colour of the ground, for the light that it throws back up. */
 const GROUND: Readonly<Rgb> = [0.16, 0.145, 0.115];
 /** Metres per hour of the game. */
@@ -209,7 +209,7 @@ export class Sky {
     const layer = this.#layer;
     for (const i of CHANNELS) {
       const falling = i === 0 ? above.r : i === 1 ? above.g : above.b;
-      layer[i] = falling * slope * 0.17 + (look.horizon[i] * 0.55 + look.zenith[i] * 0.45) * 1.08;
+      layer[i] = falling * slope * 0.14 + (look.horizon[i] * 0.55 + look.zenith[i] * 0.45) * 0.88;
     }
     // Thick cloud takes most of the colour out of daylight.
     const mean = layer[0] * 0.2126 + layer[1] * 0.7152 + layer[2] * 0.0722;
