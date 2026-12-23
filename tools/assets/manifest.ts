@@ -80,6 +80,9 @@ export function checkEntries({ assets }: Manifest): string[] {
       for (const [map, size] of Object.entries(asset.textures)) {
         if (!Number.isInteger(Math.log2(size)) || size < 4) report(`${map} size must be a power of two`);
       }
+    } else if (asset.kind === 'animation') {
+      if (!asset.output.endsWith('.bin')) report('output of an animation must end in .bin');
+      if (source.type !== 'raw') report('animations must come from assets/raw/');
     } else {
       if (!asset.output.endsWith('.glb')) report('output of a model must end in .glb');
       if (source.type !== 'blender' && !asset.entry) report('entry must name the .gltf or .glb file');

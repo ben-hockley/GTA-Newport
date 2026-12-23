@@ -1,6 +1,350 @@
 {
   "assets": [
     {
+      "id": "animation-mixamo",
+      "kind": "animation",
+      "library": "mixamo",
+      "source": {
+        "type": "raw",
+        "page": "https://www.mixamo.com/",
+        "files": [
+          {
+            "path": "mixamo/walk/Walking.fbx",
+            "sha256": "0ac935d6e38857fc9070e183708f914af506fb43f4c9cbfe4ea101504854053f"
+          },
+          {
+            "path": "mixamo/walk-start/Start Walking.fbx",
+            "sha256": "ed7579c1f953c980d96b20d97a6a1b8913ab9dbe914e87b2e22968bdb7294f76"
+          },
+          {
+            "path": "mixamo/walk-stop/Stop Walking.fbx",
+            "sha256": "076f360de424cbb0020f50cd3531bfe3a2750675b3c20504a46e3ba9765b8037"
+          },
+          {
+            "path": "mixamo/run/Running.fbx",
+            "sha256": "7835c1907b47b6c09f0b0da1798c6c06bc018d1f3938e81f21785ecb031a3416"
+          },
+          {
+            "path": "mixamo/sprint/Sprint.fbx",
+            "sha256": "e481b87456cdfa378ba1038c780e56de818e9a1192439e02c6d91a707c304094"
+          },
+          {
+            "path": "mixamo/sneak/Crouched Walking.fbx",
+            "sha256": "20f985c0a2241445da4c8ebbb31692c848eb53fa49b4688868274360cd2cd927"
+          },
+          {
+            "path": "mixamo/turn-left/Left Turn 90.fbx",
+            "sha256": "0516e60d705c8457415be3b9d817f23c61528387b017fd0246613b7fd779ca93"
+          },
+          {
+            "path": "mixamo/turn-right/Right Turn 90.fbx",
+            "sha256": "d2309af74c832463bc174479a82452dea08cbc9cfc3152f1bf1b62a12c209bb0"
+          },
+          {
+            "path": "mixamo/jump/Jumping.fbx",
+            "sha256": "a386df420d1a4418d7863cfbe8eb55478dcd95972bc8fa61ff9ad98aa467b2dd"
+          },
+          {
+            "path": "mixamo/running-jump/Jump.fbx",
+            "sha256": "8592b540007be2d36406acd742a5166c1acbca9b240499cfaca7d584c1ab8c8c"
+          },
+          {
+            "path": "mixamo/fall-loop/Falling Idle.fbx",
+            "sha256": "12c5977acf9c22eaf5b3b34aeb0c01348a39acee051ffd517c402f82fd37dab2"
+          },
+          {
+            "path": "mixamo/land-hard/Hard Landing.fbx",
+            "sha256": "8877356c961cec142e9e5745dddfbcdb487dfcaad0ef63ab208a836df6b339fb"
+          },
+          {
+            "path": "mixamo/land-roll/Falling To Roll.fbx",
+            "sha256": "813c063d4474c7452c44e70b070529c69cbd6beae11fb03b4e276e93f03c011d"
+          },
+          {
+            "path": "mixamo/vault/Vault Over Box.fbx",
+            "sha256": "b6641326e43a213c159bcabe6484e7964c17ddf77a96ab50981f5843b2c43fd7"
+          },
+          {
+            "path": "mixamo/climb-up/Climbing Up Wall.fbx",
+            "sha256": "db09dfa325aef251baad44863acab2cc09e60943c063823d2d9cb74c9fa93c8d"
+          },
+          {
+            "path": "mixamo/ladder-up/Climbing Ladder.fbx",
+            "sha256": "7f89110527dee31a86405bad3073831c8e7f5b1eb127aea8eaf7b399a1427c80"
+          },
+          {
+            "path": "mixamo/swim/Swimming.fbx",
+            "sha256": "08bfd8de90b87c21c92f5ce00604b224d15aebf4b8769ffa39c9fa4b47c84599"
+          },
+          {
+            "path": "mixamo/car-enter/Entering Car.fbx",
+            "sha256": "426afd08dae7b9e6b2e33adb18c44724b195d5e9e563c93da6658f8802c2942c"
+          },
+          {
+            "path": "mixamo/car-exit/Exiting Car.fbx",
+            "sha256": "5247d64d17c10559b309f8da652853c40965573149f9c1490615acfed589f4e5"
+          },
+          {
+            "path": "mixamo/car-drive/Driving.fbx",
+            "sha256": "0f0f5e0fa8d76f502d6834869ed6f5ebaa632185e191de9c47c2873305821197"
+          },
+          {
+            "path": "mixamo/car-pull-out/Pull Heavy Object.fbx",
+            "sha256": "ef47f88f01b61560025397426a0dd8a5f15ecadc1db6097b8c5e6f893938d34a"
+          },
+          {
+            "path": "mixamo/car-dive/Dive Roll.fbx",
+            "sha256": "d60dd50925b9e8d655a30d23baa8bcac73264e073f6f3f28d759a5750e38269d"
+          },
+          {
+            "path": "mixamo/cover-enter/Stand To Cover.fbx",
+            "sha256": "1a03da5c5c88cefb98e8fa248678c2883a341494e33dad08851fef6f2a931934"
+          },
+          {
+            "path": "mixamo/cover-idle/Cover Idle.fbx",
+            "sha256": "f9afc156ef434cdaca6044b1a904da4aed2d15c3811a1d3a9541fd6479bbb72d"
+          },
+          {
+            "path": "mixamo/cover-move-left/Left Cover Sneak.fbx",
+            "sha256": "194e24b995eae4b2e3266961361b8ae5a03af59c4dad717b8daef6590766aea5"
+          },
+          {
+            "path": "mixamo/cover-move-right/Right Cover Sneak.fbx",
+            "sha256": "23d881a0787ece4a0e717b60cd59db9c197ee72e69b4ef98e85c639764c12d32"
+          },
+          {
+            "path": "mixamo/cover-exit/Cover To Stand.fbx",
+            "sha256": "af1e5631f38862d09ba7a50d636b6e158c8baa674cc5a0ec7669613e1f14df07"
+          },
+          {
+            "path": "mixamo/pistol-idle/Pistol Idle.fbx",
+            "sha256": "1b9cd7a7b0d3b62dc59001376fd1407e7ca8e038f674495b79a4e00dda12fb56"
+          },
+          {
+            "path": "mixamo/pistol-walk/Pistol Walk.fbx",
+            "sha256": "084316b597f74a0feef4e15f67072ee069c8742de0a837c8217d406106ad55fa"
+          },
+          {
+            "path": "mixamo/pistol-run/Pistol Run.fbx",
+            "sha256": "eb8ab4ac17e26ec955fffc690449634c0f44b32c705b44615d4a9ffee4d94c26"
+          },
+          {
+            "path": "mixamo/pistol-fire/Shooting Pistol.fbx",
+            "sha256": "f7276b21fe9172f6829ce0db1ae75f650d3c932489216863b592c41ae4f1682c"
+          },
+          {
+            "path": "mixamo/pistol-reload/Reload.fbx",
+            "sha256": "0af1f041c0c132ca4fd4a60c10d94e370e31983607189c8e9082b03dd6088249"
+          },
+          {
+            "path": "mixamo/rifle-idle/Rifle Idle.fbx",
+            "sha256": "95c2a6de4be210f40bd8ec78bf97d36b95336d002421ff9897324b50b1bc1f64"
+          },
+          {
+            "path": "mixamo/rifle-walk/Walk With Rifle.fbx",
+            "sha256": "4a9c98d7548f2e746c56e918e03fbb84099cd1d85574a83c9653951aa90beefd"
+          },
+          {
+            "path": "mixamo/rifle-run/Rifle Run.fbx",
+            "sha256": "17f981473165df8b8e8872ed0b46650a398910ae57c3973e880e40c98d78f579"
+          },
+          {
+            "path": "mixamo/rifle-fire/Firing Rifle.fbx",
+            "sha256": "e530aeaf43075da3241cdd62e3043762df2c8244fb6d3e079308ead71ea56b18"
+          },
+          {
+            "path": "mixamo/rifle-reload/Reloading.fbx",
+            "sha256": "05877fe31e3250089bf996dd3ab4e2ef8a4f1cf2e29bad04b73edbcd5570b318"
+          },
+          {
+            "path": "mixamo/throw/Toss Grenade.fbx",
+            "sha256": "44d634eaab836a9c80a73f4d51a97fe494cce36f533562f3d27b61500dfc0606"
+          },
+          {
+            "path": "mixamo/fight-idle/Fighting Idle.fbx",
+            "sha256": "c7c50a41250b4c4dfb5ea614eec4b010985c7f685568cdc7b9a6da75fdde9785"
+          },
+          {
+            "path": "mixamo/punch-left/Lead Jab.fbx",
+            "sha256": "e41b75ab4c32f7bae33c980b80627ac4aadc9a110ff0955560c4901d6e13b479"
+          },
+          {
+            "path": "mixamo/punch-right/Cross Punch.fbx",
+            "sha256": "80a2ffa501ebba39554d24b15915073bd5d55731fd0b2fdde12d1748be59493b"
+          },
+          {
+            "path": "mixamo/kick/Kicking.fbx",
+            "sha256": "ea4bb89dd85ee833a3e5f378b0aabe1821f650a38a2b3af46fe382597ed414a2"
+          },
+          {
+            "path": "mixamo/bat-swing/Baseball Strike.fbx",
+            "sha256": "47910be7e79dd16f02dea4ca2d69a880546138f5c0c8d6d232e593c0367ed89d"
+          },
+          {
+            "path": "mixamo/knife-stab/Stabbing.fbx",
+            "sha256": "b85b31999a407b01294ccefae7d57d77d148317a2dee04fcc47d38cc927f0730"
+          },
+          {
+            "path": "mixamo/block/Body Block.fbx",
+            "sha256": "469509545fe5ef68abbe3143c72872b3ad48e3bc264d37734f3aa496cf1a31af"
+          },
+          {
+            "path": "mixamo/hit-head/Head Hit.fbx",
+            "sha256": "14928b88f7c91bb10ab309f992620af0423ed19c73669d79ccfb5b964b925a19"
+          },
+          {
+            "path": "mixamo/hit-body/Stomach Hit.fbx",
+            "sha256": "00d52c720a9713af4cf410875f517fce8a009e9ee730e916f5a1c26bd74a9eea"
+          },
+          {
+            "path": "mixamo/hit-shoulder/Hit To Body.fbx",
+            "sha256": "6db71696d90ec543705882ae82a46462cffbef12d9069a09181346c00bfc2ef7"
+          },
+          {
+            "path": "mixamo/stagger/Stumble Backwards.fbx",
+            "sha256": "5b5aa5988d6c1d5aa6934343b22406a77f9f55ecdffd00a5da1d45a52beab980"
+          },
+          {
+            "path": "mixamo/knocked-down/Knocked Down.fbx",
+            "sha256": "4e13f67cba4470ecf76ad802d5e2787d04aed5f8042ce4b8f6635b3ef1722da3"
+          },
+          {
+            "path": "mixamo/get-up-back/Getting Up.fbx",
+            "sha256": "e168a64199e74e38197b0831426c9e1dc2091ab3873ee096d0831b9ec5fd2133"
+          },
+          {
+            "path": "mixamo/get-up-front/Getting Up (1).fbx",
+            "sha256": "6709f886d4894f45fce3b938b86a085464494e1f96341eff0bd6157251c2599d"
+          },
+          {
+            "path": "mixamo/death-front/Death From The Front.fbx",
+            "sha256": "96f2fe141fec3ae17bbf513bcfd73b38a79739130ae82e1e41a803ff8ceccecc"
+          },
+          {
+            "path": "mixamo/death-back/Falling Back Death.fbx",
+            "sha256": "c5a1e74d97a87a018777a57ef4ab6a1b1221d99eb4d26c67665c9e10fdc70f5f"
+          },
+          {
+            "path": "mixamo/idle/Breathing Idle.fbx",
+            "sha256": "43becca052c8713ac0ab763fbe937bcd4fc7faffb2499e785ccf75dec0f014b0"
+          },
+          {
+            "path": "mixamo/idle-bored/Bored.fbx",
+            "sha256": "580f329f44fdfe4a5676e74ada4967cd60045297891e36d0deb37802b362d667"
+          },
+          {
+            "path": "mixamo/phone-talk/Talking On A Cell Phone.fbx",
+            "sha256": "a776cc489e33a7df074daabaa429bbfacd4d240ca8874ccba5f0e86be6bc61e0"
+          },
+          {
+            "path": "mixamo/phone-text/Texting While Standing.fbx",
+            "sha256": "ddc867a9ef6c105ccc7ba3c1f0475e7bab8d28ffc06a4ec14107dd35092d6b9e"
+          },
+          {
+            "path": "mixamo/smoke/Smoking.fbx",
+            "sha256": "5bdfedd57bc33a41708f9ddbe12dd3ac4c44041d94421e7c38fe15d067709b78"
+          },
+          {
+            "path": "mixamo/sit-down/Stand To Sit.fbx",
+            "sha256": "f2064e1f5aeacfa42157b7e21e5961ccc85ed39f86363b77f489f47fe61b1dd8"
+          },
+          {
+            "path": "mixamo/sit-idle/Sitting Idle.fbx",
+            "sha256": "3a676e8d24450b1993d8c2faaa317f596bf6dd1d6b08b60e38a9d0a29f43b4a6"
+          },
+          {
+            "path": "mixamo/sit-stand/Sit To Stand.fbx",
+            "sha256": "f17f57f8af80ed3fc2346a26ffffb99ba0dc25bfb21508d80537b6da23eb305d"
+          },
+          {
+            "path": "mixamo/talk/Talking.fbx",
+            "sha256": "b3d945623f8e3ef9eadb502fee5af01e43da72920f41bc625e3a07c04fb8c21e"
+          },
+          {
+            "path": "mixamo/argue/Standing Arguing.fbx",
+            "sha256": "6813396d1b18701eb3aa221ca35f36e08f87fccdf5fef6eabb6a13acced7a975"
+          },
+          {
+            "path": "mixamo/laugh/Laughing.fbx",
+            "sha256": "27330ea41202e11932dcb3634ebe4536b489123a0172db789b53f97e90b12d60"
+          },
+          {
+            "path": "mixamo/wave/Waving.fbx",
+            "sha256": "0a6deada5198fa8425d723cf9bebb146e3d86a6fcc0170c48efe393590d52801"
+          },
+          {
+            "path": "mixamo/point/Pointing.fbx",
+            "sha256": "bccd33d2f0217e6069c77783b86716a5b06a86f158ab32cf2337c0e6a52b049f"
+          },
+          {
+            "path": "mixamo/cower/Crawl Backwards.fbx",
+            "sha256": "d58df0eff1a7dff5c2263807523472e177fb9e07285ddd60b60074ce1859bce1"
+          },
+          {
+            "path": "mixamo/hands-up/Waving (1).fbx",
+            "sha256": "8d5547b5304da8ce19fb6d1cf1ed7b478826c83ebbb043116364077dbe8726ef"
+          },
+          {
+            "path": "mixamo/panic-run/Drunk Run Forward.fbx",
+            "sha256": "9ec6fff36ba344f9a2e4fb46d679618520f41602938efda0599568a7b894af77"
+          },
+          {
+            "path": "mixamo/dodge/Standing Dive Forward.fbx",
+            "sha256": "140311ac2eff18678848d0be69a88229501de61ef17e1c9bc17b72d63c1494b3"
+          },
+          {
+            "path": "mixamo/cheer/Cheering.fbx",
+            "sha256": "545788089d8fd5669990aa8156bf17193f0867877ac8909e90c1654d726f9b9d"
+          }
+        ]
+      },
+      "licence": "LicenseRef-Mixamo",
+      "author": "Adobe Mixamo",
+      "output": "assets/animation/mixamo.bin",
+      "built": {
+        "key": "bbec239df1bf0b7ff248e760ec19b59f8fd29d40447daa053eb4a934d71ea6e7",
+        "files": [
+          {
+            "path": "assets/animation/mixamo.bin",
+            "bytes": 1652312,
+            "sha256": "d516620fff5f44a443cc775d63808d86a98db678d2ac9d06ac1a0b8caf8b417b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "animation-quaternius",
+      "kind": "animation",
+      "library": "quaternius",
+      "source": {
+        "type": "raw",
+        "page": "https://quaternius.com/",
+        "files": [
+          {
+            "path": "quaternius/animation-library-1/Universal Animation Library[Standard].zip",
+            "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724"
+          },
+          {
+            "path": "quaternius/animation-library-2/Universal Animation Library 2[Standard].zip",
+            "sha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Quaternius",
+      "output": "assets/animation/quaternius.bin",
+      "built": {
+        "key": "05b24b9a1cb5c19f0850be96c42ff0c6521517fccd34d8779bf43265ac9619aa",
+        "files": [
+          {
+            "path": "assets/animation/quaternius.bin",
+            "bytes": 194583,
+            "sha256": "dae3a5e1535437fd4731a45f8d7413f065f5a1c06fc3b8b1f65504f1c2354efd"
+          }
+        ]
+      }
+    },
+    {
       "id": "asphalt",
       "kind": "material",
       "source": {

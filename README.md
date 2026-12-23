@@ -135,6 +135,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 
+[docs/animation.md](docs/animation.md) explains how to move them. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
+
 With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
 
 <http://localhost:5173/dev/terrain> measures how much graphics time the terrain takes.
