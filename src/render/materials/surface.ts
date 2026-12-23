@@ -164,7 +164,9 @@ export function createSurface(
 
   // --- Dirt ---------------------------------------------------------------------------------------
   const orm = texture(maps.orm, spot).grad(across, down);
-  const cavity = float(1).sub(orm.r);
+  // Under a grey sky this map alone would draw the repeat, so it fades like the others.
+  const occlusion = mix(0.9, orm.r, kept);
+  const cavity = float(1).sub(occlusion);
   let dirt: Node<'float'> = cavity.mul(0.5).add(smoothstep(0.45, 0.9, local.b).mul(0.3));
   const height = world ? positionWorld.y.sub(uniform(groundY ?? 0)) : metres.y;
   if (!world || groundY !== undefined) {
@@ -173,8 +175,9 @@ export function createSurface(
     const damp = smoothstep(0, 1, float(1).sub(height.div(local.a.mul(2.2).add(0.3)))).mul(0.55);
     dirt = dirt.add(splash.add(damp).mul(vertical));
   }
-  const run = texture(maps.variation, vec2(metres.x.div(5.3), metres.y.div(110))).b
-    .add(texture(maps.variation, vec2(metres.x.div(-8.6), metres.y.div(70))).a)
+  // By world position, so that neighbours with the same mesh do not match.
+  const run = texture(maps.variation, vec2(place.x.div(5.3), metres.y.div(110))).b
+    .add(texture(maps.variation, vec2(place.x.div(-8.6), metres.y.div(70))).a)
     .mul(0.5);
   const runs = smoothstep(0.46, 0.7, run);
   if (wallTop !== undefined) {
@@ -207,14 +210,14 @@ export function createSurface(
   const fine = grain.xy.sub(0.5).mul(near).mul(settings.detail);
   // Standing water hides the bumps under it.
   const calm = float(1).sub(pool.mul(0.96)).mul(float(1).sub(film.mul(flat).mul(0.35)));
-  const tilt = bumps.xy.sub(0.5).add(fine).mul(calm);
+  const tilt = bumps.xy.sub(0.5).mul(kept).add(fine).mul(calm);
   albedo = albedo.mul(grain.z.sub(0.5).mul(near).mul(settings.detail * 0.5).add(1));
 
   const material = new MeshStandardNodeMaterial({ name });
   material.colorNode = vec4(clamp(albedo, 0, 0.9), 1);
   material.roughnessNode = roughness;
   material.metalnessNode = mix(measured.metalness, orm.b, kept).mul(float(1).sub(dirty));
-  material.aoNode = orm.r;
+  material.aoNode = occlusion;
   if (world) {
     const right = select(isFloor, vec3(1, 0, 0), along);
     const upward = select(isFloor, vec3(0, 0, -1), vec3(0, 1, 0));

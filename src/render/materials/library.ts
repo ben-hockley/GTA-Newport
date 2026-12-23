@@ -74,7 +74,7 @@ export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
 
   'bath-stone': { ...stone, albedo: '#b3a382' },
   'bath-stone-rough': { ...stone, albedo: '#a4977d', contrast: 0.75 },
-  'bath-stone-weathered': { ...stone, albedo: '#8d856f', contrast: 0.65, courses: { count: 4, first: 0.07 } },
+  'bath-stone-weathered': { ...stone, albedo: '#8d856f', contrast: 0.65, distant: 0.1, courses: { count: 4, first: 0.07 } },
   'rubble-stone': { ...stone, albedo: '#77736a' },
   'dressed-stone': { ...stone, albedo: '#756b60' },
 
