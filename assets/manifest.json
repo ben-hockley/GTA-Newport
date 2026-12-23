@@ -2870,32 +2870,25 @@
       "kind": "material",
       "source": {
         "type": "download",
-        "page": "https://polyhaven.com/a/roof_slates_03",
+        "page": "https://ambientcg.com/a/RoofingTiles003",
         "files": [
           {
-            "path": "color.jpg",
-            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_diff_2k.jpg",
-            "sha256": "955eb467fc609e4509c2354f0b88755ffa137dac352b651efed95026f4a6aa5c"
-          },
-          {
-            "path": "normal.jpg",
-            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_nor_gl_2k.jpg",
-            "sha256": "f797ad9756e6584736831cf07f79872440a6a4811c80f9bcedd3b20b05c7596d"
-          },
-          {
-            "path": "orm.jpg",
-            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_arm_2k.jpg",
-            "sha256": "d3bae518a1eb1473dc1d6636a5c9c9358e3869739de6d50453ddd9de18a98023"
+            "path": "RoofingTiles003.zip",
+            "url": "https://ambientcg.com/get?file=RoofingTiles003_1K-JPG.zip",
+            "sha256": "0fd7342268bf9e5949331a9a8e679762516605f79a3a3e4cabea1dce68ce15c4",
+            "unzip": true
           }
         ]
       },
       "licence": "CC0-1.0",
-      "author": "Rob Tuytel",
-      "tileMetres": 3,
+      "author": "ambientCG",
+      "tileMetres": 2.7,
       "maps": {
-        "color": "color.jpg",
-        "normal": "normal.jpg",
-        "orm": "orm.jpg"
+        "color": "RoofingTiles003_1K-JPG_Color.jpg",
+        "normal": "RoofingTiles003_1K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "RoofingTiles003_1K-JPG_Roughness.jpg"
+        }
       },
       "textures": {
         "color": 1024,
@@ -2904,22 +2897,22 @@
       },
       "output": "assets/materials/slate-roof",
       "built": {
-        "key": "9207db0671ee0cad19575da0edbf8775b69db8efd78cf4868804f9214e532435",
+        "key": "e55fe9c39f24720b715ad70f12764f585f645abcc1095e66f30a087ac62fb40a",
         "files": [
           {
             "path": "assets/materials/slate-roof/color.ktx2",
-            "bytes": 222373,
-            "sha256": "4c46d2feded262df3b9b48f7b2c7076322cd96e7ac790c7eab248d2e0dc8aa0f"
+            "bytes": 226801,
+            "sha256": "6300fedb6b7ba30d7e65492c1cdda61ed8aa090ef293f3931da7862c10545143"
           },
           {
             "path": "assets/materials/slate-roof/normal.ktx2",
-            "bytes": 1263601,
-            "sha256": "ca28a2bce686e4d52e5675b9f3c768bf6ed0a35be355eee6204a33265d67433f"
+            "bytes": 1352632,
+            "sha256": "fbdee7cd576641897c9acb21ffa52161ca3440531a36450d8da42de99f490851"
           },
           {
             "path": "assets/materials/slate-roof/orm.ktx2",
-            "bytes": 324250,
-            "sha256": "d3fff084bb265e4858d9c9fb331552b34374cda218686f091d61d91d5568fea3"
+            "bytes": 277307,
+            "sha256": "13592dfa259b5ab76d567b2186aa5f0a06cb3190344f018cc4858b1abb5f569c"
           }
         ]
       }

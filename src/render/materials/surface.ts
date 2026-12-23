@@ -1,11 +1,16 @@
 import {
   abs,
   attribute,
+  cameraProjectionMatrix,
   cameraViewMatrix,
   clamp,
+  dFdx,
+  dFdy,
   dot,
   exp,
   float,
+  floor,
+  fract,
   luminance,
   max,
   mix,
@@ -15,7 +20,9 @@ import {
   positionView,
   positionWorld,
   select,
+  sin,
   smoothstep,
+  step,
   texture,
   uniform,
   uv,
@@ -49,13 +56,17 @@ export interface SurfaceTextures {
   detail: Texture;
 }
 
+/** Two numbers from 0 to 1 that look random but always follow from the same whole number. */
+const scatter = (seed: Node<'float'>): Node<'vec2'> =>
+  fract(sin(vec2(seed.mul(12.99), seed.mul(78.23)).add(1)).mul(4375.85));
+
 /** Road dust, soot and algae, in linear colour. */
 const DIRT = vec3(0.052, 0.047, 0.036);
 /** Size of one repeat of the fine grain, in metres. */
 const DETAIL_METRES = 0.31;
 
 /**
- * The shader every library material shares. It reads 12 textures per pixel, or 14 for a `loose`
+ * The shader every library material shares. It reads 11 textures per pixel, or 13 for a `loose`
  * material, about half of them tiny. Everything that differs between materials is a uniform, except
  * the few switches read here in plain TypeScript, so most of them share one compiled program.
  */
@@ -87,7 +98,8 @@ export function createSurface(
   const tile = uniform(measured.tileMetres);
   // The first row of the image is its top, so v runs downwards in the texture.
   const at = metres.div(tile).mul(vec2(1, -1));
-  const distance = positionView.z.negate();
+  // In metres, as it would look through a 60 degree lens, so that a zoomed view counts as close.
+  const distance = positionView.z.negate().mul(1.73).div(cameraProjectionMatrix.mul(vec4(0, 1, 0, 0)).y);
   const near = exp(distance.div(-7));
   /** Things this far away blur into one tone, so their pattern would show only as a grid. */
   const far = smoothstep(12, 55, distance);
@@ -97,28 +109,50 @@ export function createSurface(
   const depth = dot(positionWorld, normalWorldGeometry);
   const place = plane.add(vec2(depth.mul(0.37), depth.mul(0.83)));
   const broad = texture(maps.variation, place.div(61));
-  const local = texture(maps.variation, vec2(place.y, place.x).div(13.7));
+  // Two sizes that never line up, so that no blotch comes round again. Averaging them flattens the
+  // noise, and the last step restores its strength.
+  const local = texture(maps.variation, vec2(place.y, place.x).div(13.7))
+    .add(texture(maps.variation, place.div(22.3).add(0.31)))
+    .sub(1)
+    .mul(0.72)
+    .add(0.5)
+    .clamp(0, 1);
 
   // --- Colour -------------------------------------------------------------------------------------
   const mean = uniform(new Vector3().fromArray(measured.mean));
   const target = uniform(new Color(options.color ?? settings.albedo));
   // A very small mipmap holds only the slow changes across a tile. Those are what the eye picks out
   // as a repeating pattern, so divide them out; noise that never repeats replaces them.
-  const evenly = (where: Node<'vec2'>): Node<'vec3'> => {
+  // The jumps below would confuse the automatic choice of mipmap, so it goes by the unbroken position.
+  const across = dFdx(at);
+  const down = dFdy(at);
+  const evenly = (where: Node<'vec2'>, scale = 1): Node<'vec3'> => {
     const slow = texture(maps.color, where).level(float(Math.log2(measured.colorSize) - 2.8)).rgb;
-    return texture(maps.color, where).rgb.mul(mean).div(slow.max(mean.mul(0.25)));
+    return texture(maps.color, where).grad(across.mul(scale), down.mul(scale)).rgb.mul(mean).div(slow.max(mean.mul(0.25)));
   };
-  // From about 10 m on, patches of the wall show another part of the tile. Closer than that the
-  // courses would not meet, but from there nobody can see it.
-  const patches = smoothstep(0.42, 0.58, texture(maps.variation, place.yx.div(29)).g).mul(smoothstep(8, 20, distance));
-  const level = mix(evenly(at), evenly(at.add(vec2(0.37, 0.59))), patches);
+  // From about 10 m on, each irregular patch a few metres across shows its own part of the tile.
+  // Closer than that the courses would not meet, but from there nobody can see it.
+  const patch = floor(texture(maps.variation, place.yx.div(47)).g.mul(24).add(local.g.mul(6)));
+  const [columns, rows] = settings.grid ?? [0, 0];
+  const whole = (value: Node<'float'>, parts: number): Node<'float'> =>
+    parts > 0 ? floor(value.mul(parts)).div(parts) : value;
+  const random = scatter(patch);
+  const jump = vec2(whole(random.x, columns), whole(random.y, rows));
+  const swap = step(0.5, smoothstep(8, 20, distance).mul(1.02).add(broad.a.sub(0.5).mul(0.6)));
+  let spot: Node<'vec2'> = at.add(jump.mul(swap));
+  if (settings.courses) {
+    const { count, first } = settings.courses;
+    const shift = scatter(floor(spot.y.sub(first).mul(count)));
+    spot = spot.add(vec2(shift.x, whole(shift.y, count)));
+  }
+  const level = evenly(spot);
   const relative = level.div(mean);
   const grey = luminance(level).div(luminance(mean));
   const pattern = mix(vec3(grey), relative, settings.chroma);
   let strength = mix(vec3(1), pattern, mix(settings.contrast, settings.contrast * 0.4, far));
   if (loose) {
     const turned = vec2(at.x.mul(0.8).sub(at.y.mul(0.6)), at.x.mul(0.6).add(at.y.mul(0.8))).mul(0.37).add(0.41);
-    const second = luminance(evenly(turned)).div(luminance(mean));
+    const second = luminance(evenly(turned, 0.37)).div(luminance(mean));
     strength = strength.mul(mix(float(1), second, settings.contrast * 0.55));
   }
   const tone = broad.r.sub(0.5).mul(1.3).add(local.r.sub(0.5).mul(0.7)).mul(settings.variation * 1.6);
@@ -126,7 +160,7 @@ export function createSurface(
   let albedo: Node<'vec3'> = strength.mul(target).mul(tone.add(1)).mul(vec3(warmth.add(1), 1, float(1).sub(warmth)));
 
   // --- Dirt ---------------------------------------------------------------------------------------
-  const orm = texture(maps.orm, at);
+  const orm = texture(maps.orm, spot).grad(across, down);
   const cavity = float(1).sub(orm.r);
   let dirt: Node<'float'> = cavity.mul(0.5).add(smoothstep(0.45, 0.9, local.b).mul(0.3));
   const height = world ? positionWorld.y.sub(uniform(groundY ?? 0)) : metres.y;
@@ -137,7 +171,7 @@ export function createSurface(
     dirt = dirt.add(splash.add(damp).mul(vertical));
   }
   const run = texture(maps.variation, vec2(metres.x.div(5.3), metres.y.div(110))).b
-    .add(texture(maps.variation, vec2(metres.x.div(-11.9), metres.y.div(70))).a)
+    .add(texture(maps.variation, vec2(metres.x.div(-8.6), metres.y.div(70))).a)
     .mul(0.5);
   const runs = smoothstep(0.46, 0.7, run);
   if (wallTop !== undefined) {
@@ -166,7 +200,7 @@ export function createSurface(
 
   // --- Bumps --------------------------------------------------------------------------------------
   const grain = texture(maps.detail, metres.div(DETAIL_METRES));
-  const bumps = texture(maps.normal, at).rgb;
+  const bumps = texture(maps.normal, spot).grad(across, down).rgb;
   const fine = grain.xy.sub(0.5).mul(near).mul(settings.detail);
   // Standing water hides the bumps under it.
   const calm = float(1).sub(pool.mul(0.96)).mul(float(1).sub(film.mul(flat).mul(0.35)));

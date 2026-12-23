@@ -13,6 +13,16 @@ export interface MaterialSettings {
   chroma: number;
   /** Has no courses, joints or streaks, so a second, turned copy can be mixed in to hide the repeat. */
   loose?: boolean;
+  /**
+   * How many equal parts, such as roof tiles or ribs, the picture has across and down. Far patches
+   * then move by whole parts, so that rows still meet. 0 means that this direction has none.
+   */
+  grid?: readonly [across: number, down: number];
+  /**
+   * Only for a tile whose courses are all the same height: how many there are, and where the first
+   * joint lies, from 0 to 1 down the picture. Each course then slides sideways by its own amount.
+   */
+  courses?: { count: number; first: number };
   /** Strength of the large, slow changes in tone, as a share of the colour. */
   variation: number;
   /** How much water darkens it: 0 for metal and gloss paint, 1 for bare brick. */
@@ -62,7 +72,7 @@ export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
 
   'bath-stone': { ...stone, albedo: '#b3a382' },
   'bath-stone-rough': { ...stone, albedo: '#a4977d', contrast: 0.75 },
-  'bath-stone-weathered': { ...stone, albedo: '#8d856f', contrast: 0.8 },
+  'bath-stone-weathered': { ...stone, albedo: '#8d856f', contrast: 0.65, courses: { count: 4, first: 0.07 } },
   'rubble-stone': { ...stone, albedo: '#77736a' },
   'dressed-stone': { ...stone, albedo: '#756b60' },
 
@@ -72,30 +82,30 @@ export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
   'render-worn': { ...render, albedo: '#9a978c', contrast: 0.55 },
   'concrete-board': { ...concrete, albedo: '#8b8982' },
   'concrete-cast': { ...concrete, albedo: '#96938a' },
-  'concrete-ribbed': { ...concrete, albedo: '#837f76' },
-  'concrete-block': { ...concrete, albedo: '#85837d' },
+  'concrete-ribbed': { ...concrete, albedo: '#837f76', grid: [9, 0] },
+  'concrete-block': { ...concrete, albedo: '#85837d', grid: [5, 8] },
 
-  'slate-roof': { ...roof, albedo: '#53575d', roughness: 0.6 },
-  'clay-roof': { ...roof, albedo: '#7c5042', roughness: 0.85 },
-  'concrete-tile-roof': { ...roof, albedo: '#6a5c53', roughness: 0.88 },
+  'slate-roof': { ...roof, albedo: '#53575d', roughness: 0.6, grid: [8, 8] },
+  'clay-roof': { ...roof, albedo: '#7c5042', roughness: 0.85, grid: [12, 8] },
+  'concrete-tile-roof': { ...roof, albedo: '#6a5c53', roughness: 0.88, grid: [11, 6] },
   'roofing-felt': { ...roof, albedo: '#43444a', roughness: 0.9, loose: true, contrast: 0.7 },
 
-  'corrugated-steel': { ...paint, albedo: '#8b9093', roughness: 0.5, chroma: 0.4 },
-  'corrugated-rusty': { ...paint, albedo: '#7b6f68', roughness: 0.7, contrast: 0.9, chroma: 0.9, porosity: 0.3 },
-  'steel-cladding': { ...paint, albedo: '#8d949a' },
+  'corrugated-steel': { ...paint, albedo: '#8b9093', roughness: 0.5, chroma: 0.4, grid: [14, 0] },
+  'corrugated-rusty': { ...paint, albedo: '#7a6052', roughness: 0.7, contrast: 0.8, chroma: 0.6, porosity: 0.3, grid: [16, 0] },
+  'steel-cladding': { ...paint, albedo: '#8d949a', grid: [10, 0] },
   'painted-metal': { ...paint, albedo: '#5f6b72' },
-  'rusted-paint': { ...paint, albedo: '#77645a', roughness: 0.75, contrast: 0.85, chroma: 0.85, porosity: 0.3 },
-  rust: { ...paint, albedo: '#6a4431', roughness: 0.85, contrast: 0.9, chroma: 0.8, loose: true, porosity: 0.4 },
-  'roller-shutter': { ...paint, albedo: '#8a8d8e' },
+  'rusted-paint': { ...paint, albedo: '#77645a', roughness: 0.75, contrast: 0.55, chroma: 0.6, porosity: 0.3 },
+  rust: { ...paint, albedo: '#6a4431', roughness: 0.85, contrast: 0.6, chroma: 0.6, loose: true, porosity: 0.4 },
+  'roller-shutter': { ...paint, albedo: '#8a8d8e', grid: [0, 31] },
 
   asphalt: { ...asphalt, albedo: '#4c4a47' },
   'asphalt-worn': { ...asphalt, albedo: '#625f5b' },
   'asphalt-footway': { ...asphalt, albedo: '#565250' },
-  'paving-slabs': { ...paving, albedo: '#7f7a70' },
-  'paving-granite': { ...paving, albedo: '#807e7b', roughness: 0.65, chroma: 0.4 },
-  'block-paving': { ...paving, albedo: '#726258' },
+  'paving-slabs': { ...paving, albedo: '#7f7a70', grid: [3, 6] },
+  'paving-granite': { ...paving, albedo: '#807e7b', roughness: 0.65, chroma: 0.4, grid: [5, 5] },
+  'block-paving': { ...paving, albedo: '#726258', grid: [6, 6] },
   'granite-setts': { ...paving, albedo: '#74726f', roughness: 0.7 },
-  'tactile-paving': { ...paving, albedo: '#998668' },
+  'tactile-paving': { ...paving, albedo: '#998668', grid: [8, 8] },
   'concrete-ground': { ...concrete, albedo: '#85827a', loose: true },
   gravel: { ...ground, albedo: '#6b6864', roughness: 0.92, chroma: 0.6 },
 
@@ -106,5 +116,5 @@ export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
   rock: { ...ground, albedo: '#67615a', detail: 0.3 },
 
   'timber-weathered': { ...stone, family: 'timber', albedo: '#786c5e', roughness: 0.85 },
-  'timber-painted': { ...paint, family: 'timber', albedo: '#bdb8ab', roughness: 0.6, porosity: 0.15 },
+  'timber-painted': { ...paint, family: 'timber', albedo: '#bdb8ab', roughness: 0.6, porosity: 0.15, grid: [21, 0] },
 };

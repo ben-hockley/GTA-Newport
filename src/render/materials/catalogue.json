@@ -421,14 +421,14 @@
       "metalness": 0.2125
     },
     "slate-roof": {
-      "source": "955eb467fc60",
-      "tileMetres": 3,
+      "source": "0fd7342268bf",
+      "tileMetres": 2.7,
       "colorSize": 1024,
-      "mean": [0.17, 0.1635, 0.1442],
-      "darkest": 0.0747,
-      "lightest": 0.2573,
-      "roughness": 0.5033,
-      "metalness": 0.0047
+      "mean": [0.0376, 0.0406, 0.0376],
+      "darkest": 0.0151,
+      "lightest": 0.0864,
+      "roughness": 0.6828,
+      "metalness": 0
     },
     "steel-cladding": {
       "source": "ac6136f370a9",

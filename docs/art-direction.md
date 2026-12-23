@@ -107,12 +107,12 @@ Use them where they would happen: gullies at the kerb, patches in the road, leak
 | `concrete-cast` | Panels, underpasses, modern bridges | `#96938a` | concrete | 2.7 | 0.19 to 0.27 |
 | `concrete-ribbed` | 1960s and 1970s cladding | `#837f76` | concrete | 2 | 0.05 to 0.13 |
 | `concrete-block` | Yards, garages, service walls | `#85837d` | concrete | 1.8 | 0.03 to 0.10 |
-| `slate-roof` | Default roof for terraces | `#53575d` | roof | 3 | 0.07 to 0.26 |
+| `slate-roof` | Default roof for terraces | `#53575d` | roof | 2.7 | 0.02 to 0.09 |
 | `clay-roof` | Some houses and ridge tiles | `#7c5042` | roof | 2.6 | 0.05 to 0.20 |
 | `concrete-tile-roof` | Houses since the 1950s | `#6a5c53` | roof | 2.8 | 0.07 to 0.36 |
 | `roofing-felt` | Flat roofs | `#43444a` | roof | 2.2 | 0.03 to 0.07 |
 | `corrugated-steel` | Sheds, fences | `#8b9093` | metal | 2.7 | 0.07 to 0.12 |
-| `corrugated-rusty` | Docks and steelworks | `#7b6f68` | metal | 1.8 | 0.11 to 0.29 |
+| `corrugated-rusty` | Docks and steelworks | `#7a6052` | metal | 1.8 | 0.11 to 0.29 |
 | `steel-cladding` | Retail and industrial units; set `color` | `#8d949a` | metal | 2 | 0.04 to 0.05 |
 | `painted-metal` | Doors, posts, railings, bridges; set `color` | `#5f6b72` | metal | 2.5 | 0.03 to 0.06 |
 | `rusted-paint` | Dock plant, old gates | `#77645a` | metal | 2 | 0.02 to 0.23 |
@@ -155,14 +155,15 @@ Committed pictures: [noon](../assets/materials/sheets/sheet-noon.jpg), [dusk](..
 
 1. Add it to the manifest and build it, as [`tools/assets/README.md`](../tools/assets/README.md) explains.
 2. Add its name to `src/engine/materials.ts` and its settings to `src/render/materials/library.ts`.
-3. Run `node tools/materials/measure.ts`, then `npm test`.
-4. Look at it in the `sheet`, `wall` and `along` views, dry and wet.
+3. If it is laid in even rows or ribs, such as roof tiles, set `grid` so that the rows still meet far away.
+4. Run `node tools/materials/measure.ts`, then `npm test`.
+5. Look at it in the `sheet`, `wall` and `along` views, dry and wet.
 
 ## Known limits
 
 - Wet roads look dull until the renderer adds reflections (#16).
-- The shader reads 12 textures per pixel, or 14 for loose surfaces such as asphalt. Its cost has not been measured on the reference laptop.
-- From about 10 m, patches of a wall switch to another part of the texture. Very bold patterns could show the change.
+- The shader reads 11 textures per pixel, or 13 for loose surfaces such as asphalt. Its cost has not been measured on the reference laptop.
+- From about 10 m, patches of a wall show another part of the texture, so repeats do not show from there on. Closer than that, bold materials still repeat side by side: `rusted-paint`, `rust`, `rock` and `rubble-stone`. Break up large areas of them with decals, props or a change of material.
 - The example `street-cabinet` prop carries an American-looking warning sign. Replace it with a British one before using the prop on a street.
 
 ## Reference board
