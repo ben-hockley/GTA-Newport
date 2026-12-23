@@ -194,6 +194,7 @@ async function start(status: HTMLElement): Promise<void> {
     history.replaceState(null, '', formatState(state));
     status.textContent = 'Loading…';
 
+    if (asset.kind === 'animation') throw new Error('Look at clips on /dev/animation instead.');
     const next = await (asset.kind === 'model'
       ? showModel(loader, asset, state)
       : showMaterial(loader, asset, state));

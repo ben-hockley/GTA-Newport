@@ -121,7 +121,15 @@ export interface ModelEntry extends Entry {
   output: string;
 }
 
-export type AssetEntry = MaterialEntry | ModelEntry;
+/** Clips for characters. `tools/animation/clips.ts` says which parts of the source files are used. */
+export interface AnimationEntry extends Entry {
+  kind: 'animation';
+  library: 'mixamo' | 'quaternius';
+  /** The .bin to write. */
+  output: string;
+}
+
+export type AssetEntry = MaterialEntry | ModelEntry | AnimationEntry;
 
 export interface Manifest {
   assets: AssetEntry[];
