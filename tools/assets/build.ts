@@ -9,7 +9,7 @@ import type { AssetEntry, Built } from './schema.ts';
 import { checkFiles } from './validate.ts';
 
 /** Raise this when a change to the pipeline changes its output. Every asset is then rebuilt. */
-const PIPELINE_VERSION = 1;
+const PIPELINE_VERSION = 2;
 
 /** Git may check text out with Windows line endings, which must not cause a rebuild. */
 const text = (file: string): string => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');

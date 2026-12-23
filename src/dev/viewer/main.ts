@@ -3,6 +3,7 @@ import {
   Box3,
   BufferGeometry,
   CompressedTexture,
+  DoubleSide,
   Group,
   type Material,
   MathUtils,
@@ -27,8 +28,8 @@ const manifest = json as unknown as Manifest;
 const FIELD_OF_VIEW = 35;
 
 const edges = new MeshBasicMaterial({ color: 0x00e0ff, wireframe: true });
-const solid = new MeshBasicMaterial({ color: 0x35d07f, transparent: true, opacity: 0.35, depthWrite: false });
-const outline = new MeshBasicMaterial({ color: 0x35d07f, wireframe: true });
+const solid = new MeshBasicMaterial({ color: 0x35d07f, transparent: true, opacity: 0.35, depthTest: false });
+const outline = new MeshBasicMaterial({ color: 0x35d07f, wireframe: true, depthTest: false });
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -128,6 +129,8 @@ async function showMaterial(loader: Loader, asset: MaterialEntry, state: State):
   const ball = new Mesh(tiled(new SphereGeometry(0.6, 96, 64), 3.77, 1.88, tile), material);
   ball.position.set(1, 0.6, 0.3);
   object.add(wall, ball);
+  // A plane is only one side thick, and shadows are drawn from the back.
+  material.shadowSide = DoubleSide;
   for (const mesh of [wall, ball]) {
     mesh.castShadow = true;
     mesh.receiveShadow = true;

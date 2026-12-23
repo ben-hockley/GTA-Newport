@@ -24,7 +24,7 @@
       "textures": { "max": 1024 },
       "output": "assets/props/cast-iron-bollard.glb",
       "built": {
-        "key": "59b93ed3bfb9b5273fff6dbab23a4a2d83ac174449ca6b7dbe74523c3ae7665c",
+        "key": "e35a94889f5b9810248497d2a5f25c0e05985ca16fee93cd3d00d12b18a4c762",
         "triangles": [936, 210, 66],
         "files": [
           {
@@ -74,7 +74,7 @@
       },
       "output": "assets/materials/red-brick",
       "built": {
-        "key": "9f0daf6bf70b21d611b685aa817c200e917c6d993b0a9313d38bf484cd438d0b",
+        "key": "962eb4fa39a2dc80ed2049ab4e7e12df54b616d0feaa41524b8344b5d7315c58",
         "files": [
           {
             "path": "assets/materials/red-brick/color.ktx2",
@@ -137,20 +137,20 @@
       "lods": [
         { "triangles": 4500 },
         { "triangles": 1200 },
-        { "triangles": 300 }
+        { "triangles": 400 }
       ],
       "collider": "box",
       "textures": { "max": 1024 },
       "packedOcclusion": true,
       "output": "assets/props/street-cabinet.glb",
       "built": {
-        "key": "af1b6c932e33b89b913d6f53eb06816888cb4e3a833e3b45029192d07f365e93",
-        "triangles": [4404, 1200, 299],
+        "key": "db4d4d1aba6e8908c7848b777d262a10ddf6ff462373302c8614a96bc25d6345",
+        "triangles": [4404, 1200, 399],
         "files": [
           {
             "path": "assets/props/street-cabinet.glb",
-            "bytes": 2552216,
-            "sha256": "945362f9a8e0b4713848f53856f5aecd8ed3701beaf767fc777a67fc4a561ee6"
+            "bytes": 2554620,
+            "sha256": "44c9e107d2db4ba3bf36671620fb94c0cfe556a4475ed1bb1219dc65ca11eff4"
           }
         ]
       }

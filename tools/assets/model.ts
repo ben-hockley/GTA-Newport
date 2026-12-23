@@ -123,8 +123,8 @@ function simplified(document: Document, source: Primitive, triangles: number, er
     null,
     triangles * 3,
     error,
-    // Drops small loose parts, and lets seams collapse when nothing else is left to remove.
-    ['Prune', 'Permissive'],
+    // Drops small loose parts. "Permissive" would reach lower counts, but it smears textures across UV seams.
+    ['Prune'],
   );
   const buffer = document.getRoot().listBuffers()[0] ?? document.createBuffer();
   primitive.setIndices(document.createAccessor().setType('SCALAR').setArray(kept).setBuffer(buffer));
