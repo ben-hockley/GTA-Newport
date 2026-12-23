@@ -18,9 +18,9 @@ const SLOWEST_SHOWN = 4;
 const BUDGET = {
   frameMs: 1000 / 30,
   lowFps: 25,
-  cpuMs: 16,
+  cpuMs: 24,
   gpuMs: 28,
-  drawCalls: 1500,
+  drawCalls: 400,
   triangles: 2_500_000,
   gpuMemory: 1.5 * 1024 * MEGABYTE,
   heap: 800 * MEGABYTE,

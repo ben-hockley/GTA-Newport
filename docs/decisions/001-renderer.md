@@ -1,6 +1,6 @@
 # 001: Renderer settings and limits
 
-**Status:** proposed on 23 December 2026. Waiting for the owner's approval in [#4](https://github.com/ben-hockley/GTA-Newport/issues/4).
+**Status:** approved by the owner on 23 December 2026, for [#4](https://github.com/ben-hockley/GTA-Newport/issues/4).
 
 The graphics plan fits the laptop. The test city ran at 103 fps on average at 1080p output, against a target of 40. The limit to watch is the processor's cost per draw call, not the graphics card.
 
@@ -20,17 +20,17 @@ For the Medium preset:
 
 900p with staggered shadows and bloom was not measured as one combination. Each was measured alone.
 
-## Proposed budget changes
+## Budget changes
 
-These replace the figures in `AGENTS.md` once approved.
+These are now in `AGENTS.md`.
 
-| Budget | Now | Proposed |
+| Budget | Before | Now |
 | --- | --- | --- |
 | Draw calls, including shadows | 1,500 | 400 |
 | Draw calls per district view, before characters and vehicles | 700 | 250, including shadows |
 | Main thread | 16 ms: physics 4, AI and traffic 5, animation 3, everything else 4 | 24 ms: physics 4, AI and traffic 5, animation 3, drawing 8, everything else 4 |
 
-Keep the rest: 30 fps, 1% lows above 25, 28 ms of GPU time, 2.5 million triangles and the memory limits.
+The rest stay the same: 30 fps, 1% lows above 25, 28 ms of GPU time, 2.5 million triangles and the memory limits.
 
 **Why fewer draw calls.** Drawing buildings as separate meshes added about 0.02 ms of main-thread time per draw call: 12.9 ms for 665 more calls with 600 buildings, and 32.7 ms for 1,592 more with 1,800. At that rate, 1,500 calls would take about 30 ms, almost the whole frame at 30 fps. 400 calls take about 8 ms.
 
