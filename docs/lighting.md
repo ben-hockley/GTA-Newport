@@ -59,4 +59,18 @@ lamps.remove(lamp);
 
 - Reflections only hold what is on screen. Elsewhere wet ground reflects the sky.
 - Motion blur and depth of field are only in the address until `Settings` has fields for them (#41).
-- The effects are checked on a processor that draws in software. `npm run bench` on the laptop decides whether they fit the budget.
+- The first time a street is seen, the game still pauses for up to about 0.2 s on Medium while detailed building meshes are made (#13).
+
+## Speed
+
+Measured on the reference laptop on 23 December 2026, on battery, at 1920x1080. The budget is 28 ms of GPU time, 30 fps and 1% lows above 25.
+
+| Where | GPU time | Average | 1% lows |
+| --- | --- | --- | --- |
+| `/dev/lighting`, Medium, noon | 13.1 ms | 73 fps | see below |
+| `/dev/lighting`, Medium, 21:00 in heavy rain | 13.7 ms | 70 fps | see below |
+| The game, Medium, 21:00 | 8.7 ms | 112 fps | 39 fps |
+
+On `/dev/lighting` in heavy rain, the first trip along the street has 1% lows of 7 to 9 fps because of those pauses. The second has 48 to 57 fps. On High the second trip averages 54 fps with 1% lows of 33 to 37.
+
+`Picture.prepare()` compiles the shaders of everything in the scene in the background, in view or not. The game calls it after every `chunkLoaded`. Something whose shaders are not ready yet is left out of the picture until they are.

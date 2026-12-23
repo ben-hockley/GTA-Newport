@@ -34,11 +34,18 @@ export class Picture {
   #preset: Preset | undefined;
   #quality: Quality = PRESETS.medium;
   #scale = 0;
+  #unprepared = true;
+  #preparing = false;
 
   constructor(parts: PictureParts) {
     this.#parts = parts;
     installClusters(parts.renderer);
     this.lighting = new Lighting(parts.scene, parts.sky, parts.clock, parts.cast);
+  }
+
+  /** Call it after adding things to the scene, so that seeing them for the first time does not stop the game. */
+  prepare(): void {
+    this.#unprepared = true;
   }
 
   /** Draws a frame, after everything has moved. `dt` is in seconds since the last one. */
@@ -50,11 +57,26 @@ export class Picture {
     // Damp nights and early mornings have it; the middle of the day has almost none.
     mist.density.value = 0.001 + 0.0012 * sky.darkness + 0.002 * surfaceState.wetness.value;
     this.#pipeline?.render(dt, sky.darkness);
+    if (this.#unprepared && !this.#preparing) void this.#prepare();
   }
 
   dispose(): void {
     this.#pipeline?.dispose();
     this.lighting.dispose();
+  }
+
+  async #prepare(): Promise<void> {
+    const pipeline = this.#pipeline;
+    this.#unprepared = false;
+    this.#preparing = true;
+    try {
+      await pipeline?.prepare();
+    } catch (error) {
+      // Replacing the pipeline stops its unfinished work.
+      if (pipeline === this.#pipeline) console.error(error);
+    } finally {
+      this.#preparing = false;
+    }
   }
 
   /** Builds a new pipeline for another preset or camera. */
@@ -72,6 +94,7 @@ export class Picture {
       this.#camera = camera;
       this.#pipeline?.dispose();
       this.#pipeline = new Pipeline({ renderer, scene, camera, light: sky.light, wetness: surfaceState.wetness }, this.#quality, scale);
+      this.#unprepared = true;
     } else if (scale !== this.#scale && this.#pipeline) this.#pipeline.scale = scale;
     this.#scale = scale;
   }

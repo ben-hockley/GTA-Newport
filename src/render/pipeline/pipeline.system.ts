@@ -43,6 +43,7 @@ class PictureSystem implements System {
     this.#stop = [
       world.events.on('chunkLoaded', ({ chunk }) => {
         picture.lighting.addChunk(chunk);
+        picture.prepare();
       }),
       world.events.on('chunkUnloaded', ({ chunk }) => {
         picture.lighting.removeChunk(chunk.id);
