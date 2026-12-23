@@ -48,6 +48,8 @@ interface Part {
   morph: Morph | undefined;
   /** For the body, the shape of the face. */
   face?: Morph | undefined;
+  /** Share of `SET_BACK`. The body's depends on the bone. */
+  depth: number;
   /** Moves with the neck, not with the build. */
   onHead: boolean;
   kind: Kind;
@@ -98,6 +100,7 @@ function partsOf(level: KitLevel, person: Appearance): Part[] {
       face: body.morphs[bodies.length - 1 + person.face],
       onHead: false,
       kind: Kind.skin,
+      depth: 1,
       cell: info.limbs,
       faceCell: face.look,
       tints: [skin, GREY],
@@ -106,7 +109,7 @@ function partsOf(level: KitLevel, person: Appearance): Part[] {
   ];
   const onFace = (mesh: PieceMesh): Morph | undefined => (person.face > 0 ? mesh.morphs[person.face - 1] : undefined);
   const eyes = level.get('eyes');
-  if (eyes) parts.push({ mesh: eyes, morph: onFace(eyes), onHead: true, kind: Kind.eye, cell: info.eyes, tints: [new Color(person.eyes), GREY] });
+  if (eyes) parts.push({ mesh: eyes, morph: onFace(eyes), onHead: true, depth: 0, kind: Kind.eye, cell: info.eyes, tints: [new Color(person.eyes), GREY] });
   for (const { piece, look = 'plain', colors } of person.worn) {
     const { slot, looks } = pieceInfo(person.kit, piece);
     const mesh = level.get(piece);
@@ -118,6 +121,7 @@ function partsOf(level: KitLevel, person: Appearance): Part[] {
       mesh,
       morph: head ? onFace(mesh) : person.body > 0 ? mesh.morphs[person.body - 1] : undefined,
       onHead: head,
+      depth: depthOf(person.kit, piece),
       kind: slot === 'hair' ? Kind.hair : Kind.cloth,
       cell,
       tints: slot === 'hair' ? [hair, hair] : [new Color(colors[0]), new Color(colors[1])],
@@ -130,7 +134,7 @@ function partsOf(level: KitLevel, person: Appearance): Part[] {
  * Metres. Triangles at the edge of what clothes hide have corners under the cloth. Those corners sink, so that
  * the triangle dives under the hem and cannot cut through it.
  */
-const [SUNK_SKIN, SUNK_CLOTH] = [0.016, 0.008];
+const [SUNK_DEEP, SUNK_CLOTH] = [0.018, 0.008];
 
 /** Height of the hem of this person's skirt, or infinity. */
 function hemOf(level: KitLevel, person: Appearance): number {
@@ -142,6 +146,19 @@ function hemOf(level: KitLevel, person: Appearance): number {
   let hem = Infinity;
   for (let i = 1; i < position.length; i += 3) hem = Math.min(hem, (position[i] ?? 0) + (morph?.position[i] ?? 0));
   return hem;
+}
+
+/**
+ * How far behind its place each layer is drawn, as a share of `SET_BACK`. Two layers that touch would otherwise
+ * cut through each other in some pose.
+ */
+const LAYER: Readonly<Record<Slot, number>> = { top: 0.25, over: 0, bottom: 0.4, shoes: 0.7, hat: 0, glasses: 0, hair: 0 };
+/** Bones whose skin lies in front of clothes: a hand on a knee. */
+const BARE: ReadonlySet<number> = new Set(BONES.flatMap((name, i) => (/Hand|Neck|Head/.test(name) ? [i] : [])));
+
+function depthOf(kit: KitName, name: string): number {
+  const { slot, tucked } = pieceInfo(kit, name);
+  return tucked ? 0.5 : LAYER[slot];
 }
 
 const toByte = (value: number): number => Math.round(Math.sqrt(Math.min(1, Math.max(0, value))) * 255);
@@ -203,7 +220,7 @@ export function assemble(level: KitLevel, person: Appearance): PersonGeometry {
   for (const { part, number, kept } of plans) {
     result.index.set(kept, at);
     at += kept.length;
-    const { mesh, morph, face, kind, cell, faceCell, tints, faceTints, onHead } = part;
+    const { mesh, morph, face, kind, depth, cell, faceCell, tints, faceTints, onHead } = part;
     const turned = [0, 0, 0];
     for (let vertex = 0; vertex < number.length; vertex++) {
       const to = number[vertex] ?? -1;
@@ -221,17 +238,23 @@ export function assemble(level: KitLevel, person: Appearance): PersonGeometry {
       }
       result.floor = Math.min(result.floor, result.position[to * 3 + 1] ?? 0);
       const size = Math.hypot(turned[0] ?? 0, turned[1] ?? 0, turned[2] ?? 0) || 1;
-      let sunk = hidden(mesh, vertex) ? (kind === Kind.skin ? SUNK_SKIN : SUNK_CLOTH) : 0;
+      let sunk = hidden(mesh, vertex) ? (kind === Kind.skin || depth === LAYER.shoes ? SUNK_DEEP : SUNK_CLOTH) : 0;
       if (kind === Kind.skin && LEGS.has(mesh.joints[vertex * 4] ?? 0)) {
         // Legs show a little way up a skirt, so they get slimmer there instead of touching it.
         const inside = ((result.position[to * 3 + 1] ?? 0) - hem) / 0.04;
-        sunk = Math.max(sunk, SUNK_SKIN * Math.min(1, Math.max(0, inside)));
+        sunk = Math.max(sunk, SUNK_DEEP * Math.min(1, Math.max(0, inside)));
       }
       for (let axis = 0; axis < 3; axis++) {
         const along = (turned[axis] ?? 0) / size;
         result.normal[to * 4 + axis] = Math.round(along * 127);
         result.position[to * 3 + axis] = (result.position[to * 3 + axis] ?? 0) - along * sunk;
       }
+
+      let share = depth;
+      if (kind === Kind.skin) {
+        for (let j = 0; j < 4; j++) if (BARE.has(mesh.joints[vertex * 4 + j] ?? 0)) share -= (mesh.weights[vertex * 4 + j] ?? 0) / 255;
+      }
+      result.normal[to * 4 + 3] = Math.round(Math.max(0, share) * 127);
 
       const showsFace = mesh.head !== undefined && (mesh.head[vertex * 2 + 1] ?? 0) > 0.5;
       const [layer, x, y, scale] = showsFace && faceCell ? faceCell : cell;

@@ -603,7 +603,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "female",
-          "scripts": "925b801f74acc8cf",
+          "scripts": "a1b8c4a7882d9432",
           "sources": [
             {
               "id": "mpfb",
@@ -760,13 +760,13 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/female.glb",
       "built": {
-        "key": "d90faec2f81b79fe9309e9057cab2e49465c00a8e6de613c29b104e2282e5105",
-        "triangles": [71578, 22806, 5556],
+        "key": "e6f225b3f4b6b0645529829adbeacc81874b9d503022ea7ea7bfbd3464c59e97",
+        "triangles": [71696, 22830, 5560],
         "files": [
           {
             "path": "assets/characters/female.glb",
-            "bytes": 5636620,
-            "sha256": "2320eb9cbfb3d5f27a8792c8d7d8fc54102ba6bb4f9ac477bef2c4c7b44f5b53"
+            "bytes": 5642932,
+            "sha256": "934ceb927fde6826316fc82e368207a0b9d2ce2fcb1d8d743408e17bf94210b1"
           }
         ]
       }
@@ -778,7 +778,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "male",
-          "scripts": "925b801f74acc8cf",
+          "scripts": "a1b8c4a7882d9432",
           "sources": [
             {
               "id": "mpfb",
@@ -935,7 +935,7 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/male.glb",
       "built": {
-        "key": "c0a55152ec7ad85b9a2563e673a2378b3bc438d21d848051b6eb391d84b191e9",
+        "key": "9fa8ae00ab59e21919370c73d50bdbff6a8cfe3cb39a06559fd430ebd892bd26",
         "triangles": [61470, 20413, 5088],
         "files": [
           {
@@ -953,7 +953,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "player",
-          "scripts": "925b801f74acc8cf",
+          "scripts": "a1b8c4a7882d9432",
           "sources": [
             {
               "id": "mpfb",
@@ -1110,7 +1110,7 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/player.glb",
       "built": {
-        "key": "a44d08ad91028d647aa4f453ecc33204591b31836fe347851b7adc50f080ec09",
+        "key": "45ad1ef6f534f1bb6e159f9b660e4432caa81a12bab8489869f1b659a095a68d",
         "triangles": [30849, 16093, 5379],
         "files": [
           {

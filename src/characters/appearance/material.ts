@@ -4,14 +4,17 @@
  */
 import {
   attribute,
+  cameraPosition,
   dFdx,
   dFdy,
   diffuseColor,
   float,
   mix,
+  modelWorldMatrixInverse,
   normalMap,
   normalView,
   normalViewGeometry,
+  positionLocal,
   positionView,
   positionViewDirection,
   select,
@@ -95,6 +98,9 @@ export interface Surface {
 
 const is = (kind: Float, value: number): Float => select(kind.sub(value).abs().lessThan(0.5), float(1), float(0));
 
+/** Metres. */
+const SET_BACK = 0.022;
+
 /** Reads the textures and tints. The far crowd's pictures use this too. */
 export function personSurface(textures: CharacterTextures): Surface {
   const first = attribute<'vec4'>('tintA', 'vec4');
@@ -126,9 +132,14 @@ export function createPersonMaterial(textures: CharacterTextures): MeshPhysicalN
   const skin = is(surface.kind, Kind.skin);
   const hair = is(surface.kind, Kind.hair);
   const eye = is(surface.kind, Kind.eye);
+  // Moves layers that lie under others away from the camera, straight along the line of sight, so that nothing on
+  // screen moves.
+  const camera = modelWorldMatrixInverse.mul(vec4(cameraPosition, 1)).xyz;
+  const setBack = attribute<'vec4'>('normal', 'vec4').w.mul(SET_BACK);
   // Hair cards and hems show their backs.
   const material = new PersonMaterial({ name: 'person', side: DoubleSide, alphaTest: 0.42 });
   material.model = () => new PersonLightingModel(skin, hair, surface.strand);
+  material.positionNode = positionLocal.add(positionLocal.sub(camera).normalize().mul(setBack));
   material.colorNode = surface.color;
   material.normalNode = normalMap(vec3(surface.normal)).xyz;
   material.roughnessNode = mix(surface.roughness.max(0.05), 0.75, hair);

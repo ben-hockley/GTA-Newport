@@ -54,7 +54,9 @@ async function start(status: HTMLElement): Promise<void> {
   const adapter = 'gpu' in navigator ? await navigator.gpu.requestAdapter() : null;
   if (!adapter) throw new Error('WebGPU is not available. Use an up-to-date desktop Chrome or Edge.');
   const canvas = find('#game', HTMLCanvasElement);
-  const renderer = new WebGPURenderer({ canvas, antialias: true });
+  // As planned for the game, which will smooth edges over time instead (docs/decisions/001-renderer.md). With
+  // multisampling on, single pixels at the outline of a limb show through the cloth in front of it.
+  const renderer = new WebGPURenderer({ canvas, antialias: false });
   renderer.toneMapping = AgXToneMapping;
   renderer.shadowMap.enabled = true;
   await renderer.init();

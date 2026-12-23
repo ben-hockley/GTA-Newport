@@ -93,12 +93,12 @@ def under_hat(points, tree) -> np.ndarray:
 
 
 def in_skirt(points, weights, hips, tree) -> np.ndarray:
-    """Legs under a skirt, down to a little above its hem. A raised knee shows what is further inside."""
+    """The top of the legs under a skirt. The rest stays, because a raised knee shows how far the legs go in."""
     centre = float(np.median(points[:, 2]))
     result = np.zeros(len(points), bool)
     legs = weights[:, [i for i, name in enumerate(human.bone_names()) if "Leg" in name or name == "Hips"]].sum(axis=1)
     for i in np.nonzero(legs > 0.5)[0]:
-        start = Vector((0, points[i, 1] - np.clip(hips - points[i, 1], 0, 0.055), centre))
+        start = Vector((0, points[i, 1] - np.clip(hips - points[i, 1], 0, 0.4), centre))
         out = Vector((points[i, 0], 0, points[i, 2] - centre))
         result[i] = out.length > 1e-3 and tree.ray_cast(start, out.normalized(), 0.6)[0] is not None
     return result
