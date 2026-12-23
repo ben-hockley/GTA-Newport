@@ -3,11 +3,12 @@
  *
  * The address holds what is on screen: `view` is shops, homes, pedestrian, crash, sheet, thousand or one; `name` is the prop
  * for `one`; `light` is noon, overcast or dusk; `night=1` lights the lamps; `wet` goes from 0 to 1;
- * `at` starts the crash that many seconds in; `panel=0` hides the panel. `npm run shot -- --page "/dev/props?view=shops&panel=0"` takes a
+ * `at` starts the crash that many seconds in; `cascades` sets the number of shadow maps; `panel=0` hides the panel. `npm run shot -- --page "/dev/props?view=shops&panel=0"` takes a
  * picture of it.
  */
+import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { AgXToneMapping, PerspectiveCamera, Scene, Vector3, WebGPURenderer } from 'three/webgpu';
+import { AgXToneMapping, DirectionalLight, PerspectiveCamera, Scene, Vector3, WebGPURenderer } from 'three/webgpu';
 import { exposeGame } from '../../../tools/shot/expose.ts';
 import { MaterialLibrary } from '../../render/materials/source.ts';
 import { surfaceState } from '../../render/materials/surface.ts';
@@ -92,6 +93,14 @@ async function start(status: HTMLElement): Promise<void> {
   const scene = new Scene();
   const lighting = createLighting(renderer, scene);
   lighting.set(light, view === 'sheet' || view === 'one' ? 0 : 0.25);
+  // The game's shadows, as decided in docs/decisions/001-renderer.md. The simple light has one map.
+  const cascades = Math.min(4, Math.max(1, Number(query.get('cascades')) || 1));
+  const sun = scene.children.find((child) => child instanceof DirectionalLight);
+  if (cascades > 1 && sun) {
+    const csm = new CSMShadowNode(sun, { cascades, maxFar: 220, lightMargin: 200 });
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- three's types for TSL nodes trip this rule on correct code
+    sun.shadow.shadowNode = csm;
+  }
   const camera = new PerspectiveCamera(50, 1, 0.1, 1500);
   const controls = new OrbitControls(camera, canvas);
 

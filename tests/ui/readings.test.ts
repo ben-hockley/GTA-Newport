@@ -3,6 +3,7 @@ import type { World } from '../../src/engine/contracts.ts';
 import { EventBus } from '../../src/engine/events.ts';
 import { GameWorld } from '../../src/engine/world.ts';
 import { clock, distance, duration, money } from '../../src/ui/format.ts';
+import { Readings } from '../../src/ui/hud/readings.ts';
 import { controlName } from '../../src/ui/pause/controls.ts';
 import { Stats } from '../../src/ui/pause/stats.ts';
 
@@ -61,4 +62,53 @@ test('counts only what the player does', () => {
   stats.dispose();
   world.events.emit('wantedChanged', { level: 3, previous: 0 });
   expect(stats.highestWanted).toBe(0);
+});
+
+test('the HUD takes its readings from the shared contracts', () => {
+  const world: World = new GameWorld({} as ConstructorParameters<typeof GameWorld>[0]);
+  const readings = new Readings();
+  const stop = readings.follow(world);
+  const { events, player } = world;
+
+  const body = { health: 100, maxHealth: 100, armour: 50, applyDamage: (): void => undefined };
+  world.attach(player, 'damageable', body);
+  const shop = world.createEntity();
+  const position = { x: 1, y: 0, z: 2 };
+  world.attach(shop, 'mapMarker', { kind: 'shop', label: 'Shop', position });
+  readings.update(world);
+  readings.update(world);
+  expect(readings.armour).toBe(0.5);
+  expect(readings.markers.map(({ label }) => label)).toEqual(['Shop']);
+  world.destroyEntity(shop);
+  readings.update(world);
+  expect(readings.markers).toEqual([]);
+
+  const car = world.createEntity();
+  world.attach(car, 'drivable', {
+    name: 'Saloon',
+    speed: 0,
+    locked: false,
+    occupants: [],
+    setControls: () => undefined,
+  });
+  events.emit('vehicleEntered', { vehicle: car, occupant: car, seat: 0 });
+  expect(readings.vehicleName).toBeUndefined();
+  events.emit('vehicleEntered', { vehicle: car, occupant: player, seat: 0 });
+  expect(readings.vehicleName).toBe('Saloon');
+  events.emit('vehicleExited', { vehicle: car, occupant: player, seat: 0 });
+  expect(readings.vehicle).toBeUndefined();
+
+  // Emitters may reuse their objects.
+  const centre = { x: 10, y: 0, z: 20 };
+  events.emit('searchAreaChanged', { area: { centre, radius: 30 } });
+  centre.x = 99;
+  expect(readings.search).toEqual({ x: 10, z: 20, radius: 30 });
+  events.emit('searchAreaChanged', { area: null });
+  expect(readings.search).toBeUndefined();
+
+  events.emit('weaponChanged', { weapon: 'bat', name: 'Bat', loaded: null, spare: null });
+  expect(readings.weapon).toEqual({ name: 'Bat', loaded: null, spare: null });
+  for (const end of stop) end();
+  events.emit('weaponChanged', { weapon: 'pistol', name: 'Pistol', loaded: 1, spare: 2 });
+  expect(readings.weapon?.name).toBe('Bat');
 });

@@ -353,7 +353,7 @@ export class MapScreen {
       if (!chosen) marker('landmark', place.x, place.z, 20);
     }
     this.#paintNames(ratio);
-    for (const { kind, x: mx, z: mz } of readings.markers) marker(kind, mx, mz, 22);
+    for (const { kind, position } of readings.markers) marker(kind, position.x, position.z, 22);
     const player = this.#player;
     marker('player', player.x, player.z, 26, player.facing);
     // The pin's tip marks the spot.
@@ -368,7 +368,8 @@ export class MapScreen {
     context.lineJoin = 'round';
     this.#taken = [];
     // Nothing may cover the markers.
-    for (const { x, z } of [...city.landmarks, ...readings.markers]) {
+    const markers = readings.markers.map(({ position }) => position);
+    for (const { x, z } of [...city.landmarks, ...markers]) {
       this.#taken.push([[this.#screenX(x), this.#screenY(z), 9]]);
     }
     const size = this.#text * 0.95;
@@ -381,19 +382,33 @@ export class MapScreen {
       this.#paintLine(area.english.toUpperCase(), this.#screenX(x), y, 0, size * 0.9, '#aab4b5', 500);
     }
     if (this.#scale >= 0.5) this.#paintStreetNames(size);
+    // Last, because a shop matters less than the street it is in.
+    if (this.#scale >= 0.8) {
+      for (const { label, position } of readings.markers) {
+        const name: Name = { english: label, welsh: undefined };
+        this.#paintPlace(name, this.#screenX(position.x), this.#screenY(position.z), size, true);
+      }
+    }
   }
 
   /** Below the marker if there is room, and otherwise above or beside it, or not at all. */
-  #paintPlace({ english, welsh }: Name, x: number, y: number, size: number): void {
+  #paintPlace(
+    { english, welsh }: Name,
+    x: number,
+    y: number,
+    size: number,
+    besideFirst = false,
+  ): void {
     const both = welsh !== undefined && this.#scale >= 0.8;
     this.#context.font = `600 ${String(size)}px ${FONT}`;
     const beside = this.#context.measureText(english).width / 2 + size * 0.95;
-    const spots = [
+    const spots: [x: number, y: number][] = [
       [x, y + size * 1.15],
       [x, y - size * (both ? 2.15 : 1.15)],
       [x + beside, y],
       [x - beside, y],
-    ] as const;
+    ];
+    if (besideFirst) spots.unshift(...spots.splice(2));
     for (const [atX, atY] of spots) {
       if (!this.#paintLine(english, atX, atY, 0, size, COLOURS.text, 600)) continue;
       // Even over another name: the two lines belong together.

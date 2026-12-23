@@ -1,23 +1,7 @@
-/** Map markers. Each kind has its own shape as well as its own colour. */
-export type MarkerKind =
-  | 'player'
-  | 'waypoint'
-  | 'landmark'
-  | 'objective'
-  | 'friend'
-  | 'enemy'
-  | 'police'
-  | 'shop'
-  | 'garage'
-  | 'safehouse'
-  | 'activity';
+import type { MapMarkerKind } from '../../engine/contracts.ts';
 
-export interface Marker {
-  readonly kind: MarkerKind;
-  readonly label: string;
-  readonly x: number;
-  readonly z: number;
-}
+/** Map markers. Each kind has its own shape as well as its own colour. */
+export type MarkerKind = MapMarkerKind | 'player' | 'waypoint' | 'landmark';
 
 interface Style {
   readonly label: string;

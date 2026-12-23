@@ -1,11 +1,9 @@
 import type { PerspectiveCamera } from 'three/webgpu';
-import type { EntityId, System, World } from '../engine/contracts.ts';
+import type { EntityId, MapMarker, System, World } from '../engine/contracts.ts';
 import { queryGroups } from '../engine/layers.ts';
 import { CastHit, castRay } from '../engine/physics.ts';
 import { SystemOrder, systems } from '../engine/registry.ts';
-import { readings } from './hud/readings.ts';
 import { findRoute, type Route } from './nav/route.ts';
-import { subtitles } from './subtitles.ts';
 
 /** Seconds that one round of the show takes. */
 const LENGTH = 48;
@@ -27,7 +25,7 @@ class Demo implements System {
   readonly #hit = new CastHit();
   readonly #rotation = { x: 0, y: 0, z: 0, w: 1 };
   #heading = 0;
-  readonly #body = { health: 200, maxHealth: 200, applyDamage: (): void => undefined };
+  readonly #body = { health: 200, maxHealth: 200, armour: 70, applyDamage: (): void => undefined };
   #car: EntityId | undefined;
   #route: Route | undefined;
   #driven = 0;
@@ -41,11 +39,13 @@ class Demo implements System {
     world.attach(world.player, 'damageable', this.#body);
     this.#car = world.createEntity();
     world.attach(this.#car, 'drivable', {
+      name: 'Cwmbran 1.6 GL',
       speed: SPEED,
       locked: false,
       occupants: [world.player],
       setControls: () => undefined,
     });
+    for (const marker of MARKERS) world.attach(world.createEntity(), 'mapMarker', marker);
     // From Maindee over Newport Bridge, through the centre and up Stow Hill.
     this.#route = findRoute(620, 110, -330, 330);
     this.#popView = world.camera.pushView({
@@ -63,7 +63,7 @@ class Demo implements System {
     this.#drive(dt);
     this.#climb(world, dt);
     this.#body.health = 180 - 150 * Math.min(1, this.#time / LENGTH);
-    readings.armour = Math.max(0, 0.7 - this.#time / 40);
+    this.#body.armour = Math.max(0, 70 - this.#time * 2.5);
     for (;;) {
       const next = SCRIPT[this.#step];
       if (!next || this.#time < next[0]) break;
@@ -81,15 +81,7 @@ class Demo implements System {
   }
 
   #begin(world: World): void {
-    world.events.emit('timeChanged', { hours: 17.5, day: 0 });
     world.events.emit('moneyChanged', { balance: 1250, previous: 1250 });
-    readings.markers = [
-      { kind: 'shop', label: 'Gun shop', x: 60, z: -20 },
-      { kind: 'garage', label: 'Garage', x: 330, z: -10 },
-      { kind: 'safehouse', label: 'Flat', x: -60, z: 60 },
-      { kind: 'police', label: 'Police', x: 560, z: 90 },
-      { kind: 'activity', label: 'Race', x: -90, z: 180 },
-    ];
   }
 
   #drive(dt: number): void {
@@ -134,6 +126,14 @@ class Demo implements System {
   }
 }
 
+const MARKERS: readonly MapMarker[] = [
+  { kind: 'shop', label: 'Gun shop', position: { x: 60, y: 0, z: -20 } },
+  { kind: 'garage', label: 'Garage', position: { x: 330, y: 0, z: -10 } },
+  { kind: 'safehouse', label: 'Flat', position: { x: -60, y: 0, z: 60 } },
+  { kind: 'police', label: 'Police', position: { x: 560, y: 0, z: 90 } },
+  { kind: 'activity', label: 'Race', position: { x: -90, y: 0, z: 180 } },
+];
+
 const SCRIPT: readonly (readonly [number, (world: World, car: EntityId | undefined) => void])[] = [
   [
     0.5,
@@ -141,14 +141,18 @@ const SCRIPT: readonly (readonly [number, (world: World, car: EntityId | undefin
       if (car !== undefined) {
         world.events.emit('vehicleEntered', { vehicle: car, occupant: world.player, seat: 0 });
       }
-      readings.vehicle = 'Cwmbran 1.6 GL';
-      readings.weapon = { name: 'Pistol', loaded: 12, spare: 48 };
+      world.events.emit('weaponChanged', {
+        weapon: 'pistol',
+        name: 'Pistol',
+        loaded: 12,
+        spare: 48,
+      });
     },
   ],
   [
     2,
-    () => {
-      subtitles.say({
+    (world) => {
+      world.events.emit('subtitle', {
         speaker: 'Rhys',
         text: 'Take the bridge into town and keep off the main road, will you?',
         seconds: 6,
@@ -165,21 +169,28 @@ const SCRIPT: readonly (readonly [number, (world: World, car: EntityId | undefin
     6,
     (world) => {
       world.events.emit('wantedChanged', { level: 2, previous: 0 });
-      readings.search = { x: 420, z: 60, radius: 110 };
+      world.events.emit('searchAreaChanged', {
+        area: { centre: { x: 420, y: 0, z: 60 }, radius: 110 },
+      });
     },
   ],
   [
     12,
     (world) => {
       world.events.emit('wantedChanged', { level: 3, previous: 2 });
-      readings.weapon = { name: 'Pistol', loaded: 7, spare: 48 };
+      world.events.emit('weaponChanged', {
+        weapon: 'pistol',
+        name: 'Pistol',
+        loaded: 7,
+        spare: 48,
+      });
     },
   ],
   [
     24,
     (world) => {
       world.events.emit('wantedChanged', { level: 0, previous: 3 });
-      readings.search = undefined;
+      world.events.emit('searchAreaChanged', { area: null });
     },
   ],
 ];

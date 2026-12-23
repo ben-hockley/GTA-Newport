@@ -146,11 +146,11 @@ export class Hud {
       this.#shownDistance = left;
       this.#distance.set(left < 0 ? '' : distance(guide.distance));
     }
-    if (readings.vehicle !== this.#shownVehicle) {
-      this.#shownVehicle = readings.vehicle;
+    if (readings.vehicleName !== this.#shownVehicle) {
+      this.#shownVehicle = readings.vehicleName;
       // The old name stays while it fades.
-      if (readings.vehicle) this.#vehicle.set(readings.vehicle);
-      if (readings.vehicle) this.#vehicleFader.show(LINGER);
+      if (readings.vehicleName) this.#vehicle.set(readings.vehicleName);
+      if (readings.vehicleName) this.#vehicleFader.show(LINGER);
       else this.#vehicleFader.hide();
     }
     if (readings.weapon !== this.#shownWeapon) this.#showWeapon(readings.weapon);
@@ -160,7 +160,7 @@ export class Hud {
     if (silent !== this.#subtitle.hidden) this.#subtitle.hidden = silent;
 
     this.#placeFader.update(dt, reveal);
-    this.#vehicleFader.update(dt, reveal && readings.vehicle !== undefined);
+    this.#vehicleFader.update(dt, reveal && readings.vehicleName !== undefined);
     this.#moneyFader.update(dt, reveal);
     this.#weaponFader.update(dt, reveal && readings.weapon !== undefined);
     this.#wantedFader.update(dt, this.#wanted > 0);
@@ -174,8 +174,8 @@ export class Hud {
       return;
     }
     this.#weapon.set(weapon.name);
-    this.#loaded.set(weapon.loaded === undefined ? '' : String(weapon.loaded));
-    this.#spare.set(weapon.spare === undefined ? '' : `/ ${String(weapon.spare)}`);
+    this.#loaded.set(weapon.loaded === null ? '' : String(weapon.loaded));
+    this.#spare.set(weapon.spare === null ? '' : `/ ${String(weapon.spare)}`);
     this.#weaponFader.show(LINGER);
   }
 
