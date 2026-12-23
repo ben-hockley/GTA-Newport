@@ -50,7 +50,7 @@ export function createPaintMaterial(): MeshStandardNodeMaterial {
   material.positionNode = select(look.y.mul(255).greaterThan(PUDDLE - 0.5), positionLocal, positionLocal.add(vec3(0, lift, 0)));
   material.normalNode = varying(cameraViewMatrix.mul(vec4(0, 1, 0, 0)).xyz);
   material.colorNode = vec4(mix(dry, dry.mul(0.72), wetness), clamp(tint.a.mul(alpha), 0, 1));
-  material.roughnessNode = select(isPuddle, float(0.04), mix(float(0.62), float(0.22), wetness));
+  material.roughnessNode = select(isPuddle, float(0.04), mix(select(isTrack, float(0.86), float(0.62)), float(0.22), wetness));
   material.metalnessNode = float(0);
   return material;
 }

@@ -20,6 +20,8 @@ import { buildTunnel } from './tunnel.ts';
 
 /** How far the outer edge goes down into the ground. */
 const SKIRT = 0.55;
+/** How far a kerbstone's face leans back for each metre of its height. */
+const LEAN = 0.35;
 /** Width of the dirty strip along a kerb. */
 const GUTTER_WIDTH = 0.55;
 const DECK_DEPTH = 1.1;
@@ -88,8 +90,12 @@ function buildSide(mesh: MeshBuilder, { gutter, kerb, back, footway, skirt }: Si
   });
   const width = back.length > 1 ? Math.max(...back.map(([x, z]) => nearest(gutter, x, z).away)) : 0;
   const raised = Math.max(...kerb) > 0.03;
-  const top = gutter.map(([x, y, z], i): Vertex => [x, y + (kerb[i] ?? 0), z]);
-  if (raised) mesh.wall('concrete-ground', gutter.map(([x, y, z]): Vertex => [x, y - 0.03, z]), top, 0.8);
+  const top = gutter.map(([x, y, z], i): Vertex => {
+    const [nx, nz] = away[i] ?? [0, 0];
+    const lean = (kerb[i] ?? 0) * LEAN;
+    return [x + nx * lean, y + (kerb[i] ?? 0), z + nz * lean];
+  });
+  if (raised) mesh.wall('concrete-ground', gutter.map(([x, y, z]): Vertex => [x, y - 0.03, z]), top, 0.3);
   const stone = gutter.map(([x, y, z], i): Vertex => {
     const [nx, nz] = away[i] ?? [0, 0];
     // Narrower where a pavement tapers to nothing.
@@ -367,10 +373,9 @@ export function island(
   const count = outline.length;
   const ring = (i: number): Vertex => outline[(i + count) % count] ?? [0, 0, 0];
   const closed = [...outline, ring(0)];
-  // The road is outside it, so walk anticlockwise to have the road on the right.
-  mesh.wall('concrete-ground', closed.map(([x, y, z]): Vertex => [x, y - 0.06, z]).reverse(), closed.map(([x, y, z]): Vertex => [x, y + raise.kerb, z]).reverse(), 0.8);
   const kerbs: [number[], number[], number[]] = [[], [], []];
   const tops: number[] = [];
+  const edge: Vertex[] = [];
   let u = 0;
   closed.forEach((point, i) => {
     const [a, b] = [ring(i - 1), ring(i + 1)];
@@ -378,13 +383,16 @@ export function island(
     // Clockwise, so the inside is on the right.
     const [nx, nz] = [-(b[2] - a[2]) / size, (b[0] - a[0]) / size];
     if (i > 0) u += flat(ring(i - 1), point);
+    edge.push([point[0] + nx * raise.kerb * LEAN, point[1] + raise.kerb, point[2] + nz * raise.kerb * LEAN]);
     const stone: Vertex = [point[0] + nx * KERB_WIDTH, point[1] + raise.kerb + 0.004, point[2] + nz * KERB_WIDTH];
     kerbs[0].push(mesh.vertex('concrete-ground', stone, u, KERB_WIDTH, 0.1));
-    kerbs[1].push(mesh.vertex('concrete-ground', [point[0], point[1] + raise.kerb, point[2]], u, 0, 0.25));
+    kerbs[1].push(mesh.vertex('concrete-ground', edge[i] ?? point, u, 0, 0.25));
     kerbs[2].push(mesh.vertex(top, stone, stone[0], -stone[2], 0.3));
     const [x, y, z] = inside[i % count] ?? stone;
     tops.push(mesh.vertex(top, [x, y + raise.middle, z], x, -z, 0));
   });
+  // The road is outside it, so walk anticlockwise to have the road on the right.
+  mesh.wall('concrete-ground', closed.map(([x, y, z]): Vertex => [x, y - 0.06, z]).reverse(), edge.reverse(), 0.35);
   mesh.band('concrete-ground', kerbs[0], kerbs[1]);
   for (let i = 0; i < closed.length - 1; i++) {
     const [a = 0, b = 0, c = 0, d = 0] = [tops[i], tops[i + 1], kerbs[2][i], kerbs[2][i + 1]];
