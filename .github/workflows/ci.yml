@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+    # The label events let the contract check below see a label added after opening.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -23,6 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # The contract check compares with the parent commit.
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
@@ -36,3 +40,15 @@ jobs:
         if: ${{ !cancelled() }}
       - run: npm run build
         if: ${{ !cancelled() }}
+      - name: Contract changes need the contract-change label
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'contract-change') }}
+        shell: bash
+        run: |
+          # HEAD is the pull request merged into main, so HEAD^1 is main. Adding a file is allowed;
+          # changing, moving or deleting one is not.
+          changed=$(git diff --name-only --no-renames --diff-filter=a HEAD^1 HEAD -- \
+            src/engine/contracts.ts src/engine/events.ts src/engine/registry.ts src/engine/layers.ts)
+          if [ -n "$changed" ]; then
+            echo "::error::Shared contracts changed without the contract-change label:" $changed
+            exit 1
+          fi
