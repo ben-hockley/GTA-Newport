@@ -175,13 +175,15 @@ class StatsPanel {
     fps: new Row(this.#table, 'Average fps'),
     low: new Row(this.#table, '1% low fps'),
     cpu: new Row(this.#table, 'CPU'),
+    draw: new Row(this.#table, 'CPU, drawing only'),
     gpu: new Row(this.#table, 'GPU'),
     drawCalls: new Row(this.#table, 'Draw calls'),
     triangles: new Row(this.#table, 'Triangles'),
     gpuMemory: new Row(this.#table, 'GPU memory'),
     heap: new Row(this.#table, 'JavaScript heap'),
     state: new Row(this.#table, 'Game state'),
-    position: new Row(this.#table, 'Position'),
+    camera: new Row(this.#table, 'Camera position'),
+    player: new Row(this.#table, 'Player position'),
     bodies: new Row(this.#table, 'Physics bodies'),
   };
   readonly #entities: Row;
@@ -193,6 +195,7 @@ class StatsPanel {
 
   readonly #frames = new History();
   readonly #cpu = new History();
+  readonly #draw = new History();
   readonly #gpu = new History();
   readonly #timer = new GPUTimer(graphics.renderer);
   #timing = false;
@@ -213,6 +216,7 @@ class StatsPanel {
     this.#root.hidden = !this.#root.hidden;
     this.#frames.clear();
     this.#cpu.clear();
+    this.#draw.clear();
     this.#gpu.clear();
     this.#systemMs.fill(0);
     this.#framesSinceRefresh = 0;
@@ -227,6 +231,7 @@ class StatsPanel {
       this.#frames.add(now - this.#lastBegan);
       // The timings are still those of the previous frame, as is the frame time.
       this.#cpu.add(this.#game.timings.total);
+      this.#draw.add(this.#game.timings.draw);
     }
     // The systems have already run this frame.
     const { systems } = this.#game.timings;
@@ -272,6 +277,7 @@ class StatsPanel {
     rows.low.set(low.toFixed(0), `/ at least ${String(BUDGET.lowFps)}`, low < BUDGET.lowFps);
     const cpu = this.#cpu.average();
     rows.cpu.set(cpu.toFixed(1), `/ ${String(BUDGET.cpuMs)} ms`, cpu > BUDGET.cpuMs);
+    rows.draw.set(`${this.#draw.average().toFixed(1)} ms`);
     const gpu = this.#gpu.average();
     rows.gpu.set(
       this.#gpu.count === 0 ? 'Not available' : gpu.toFixed(1),
@@ -304,9 +310,9 @@ class StatsPanel {
 
     const { world, camera, state } = this.#game;
     rows.state.set(state.current);
+    rows.camera.set(coordinates(camera.camera.position));
     const player = world.get(world.player, 'transform');
-    const { x, y, z } = player?.position ?? camera.camera.position;
-    rows.position.set(`${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}`);
+    rows.player.set(player ? coordinates(player.position) : 'No player yet');
     this.#entities.set(String(world.entityCount));
     rows.bodies.set(String(world.physics.bodies.len()));
     COMPONENTS.forEach(([kind], i) => this.#components[i]?.set(String(world.count(kind))));
@@ -353,6 +359,10 @@ class StatsPanel {
       context.fillText(label, 3, y - 3);
     }
   }
+}
+
+function coordinates({ x, y, z }: Readonly<Vec3>): string {
+  return `${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}`;
 }
 
 function megabytes(bytes: number): string {
