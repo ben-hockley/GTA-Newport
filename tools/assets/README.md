@@ -1,0 +1,81 @@
+# Asset pipeline
+
+Turns downloads and Blender scripts into small game-ready files. The results are committed, so running the game needs none of this.
+
+```bash
+npm run assets                       # build what changed, then check everything
+npm run assets -- street-cabinet     # only this asset
+npm run assets -- --force red-brick  # build even if nothing changed
+npm run assets -- --check            # only check the committed files; no downloads
+```
+
+`npm test` runs the same checks, and also fails if an asset needs rebuilding.
+
+## Add an asset
+
+1. Add an entry to [`assets/manifest.json`](../../assets/manifest.json). Copy the closest of the three examples below. Every field is explained in [`schema.ts`](schema.ts).
+2. Run `npm run assets -- <id>`. It downloads the source, converts it, checks it and fills in `built`.
+3. Commit the manifest and the output together. Never edit `built` or an output file by hand.
+
+| Example | Shows |
+| --- | --- |
+| `red-brick` | A Poly Haven material |
+| `street-cabinet` | A downloaded model with LODs made by the pipeline |
+| `cast-iron-bollard` | A Blender script that bakes its own textures and makes its own LODs |
+
+If two branches both add assets, keep both entries when you merge, then run `npm run assets`.
+
+### Downloads
+
+Each file has a fixed `url` and `sha256`, so everyone builds from the same bytes. The run fails if the file at that address changes. To get a hash:
+
+```bash
+curl -sL <url> | sha256sum
+```
+
+Poly Haven lists its files at `https://api.polyhaven.com/files/<name>`. Use the `nor_gl` normal map, not `nor_dx`. ambientCG serves zips: set `"unzip": true` and use the names inside the zip in `maps`.
+
+Files that need a login go in `assets/raw/<source>/` by hand, with a `source` of type `raw`. `assets/raw/` is not committed.
+
+Record the licence and author from the source's own page. Do not add anything whose licence forbids use in a game or requires sharing the game's code.
+
+### Blender scripts
+
+These need Python 3.13. The first run installs Blender (`bpy` 5.3.1, about 1 GB) into `.cache/`; nothing else on the computer changes. Set `PYTHON` if Python 3.13 is not found.
+
+A script lives in `tools/blender/`, defines `build(params)`, and leaves only finished objects in the scene. Work in metres, with z up and the front facing +y; the export turns that into y up and -z. Name top-level objects `LOD0`, `LOD1` and so on to supply your own LODs, and `COL` to supply a collider. Otherwise the pipeline makes them.
+
+Shared helpers are in `tools/blender/lib/`:
+
+| File | For |
+| --- | --- |
+| `scene.py` | Selecting, removing helpers, export |
+| `mesh.py` | Lathes, bevelled boxes, UVs, decimated LODs |
+| `shade.py` | Procedural paint, rust and dirt |
+| `bake.py` | Baking a detailed mesh onto a simple one |
+
+Changing anything in `lib/` rebuilds every Blender asset.
+
+## What comes out
+
+**Models** are one `.glb`:
+
+- Top-level nodes `LOD0`, `LOD1`, … and `COL`, the collider. `COL` has no material, and its `userData.shape` is `box`, `hull` or `mesh`. Never draw it.
+- Positions are quantised, so each node has its own scale and offset. Apply the node's matrix; do not take the geometry alone.
+- All LODs share the same materials.
+- Needs `KTX2Loader` and `MeshoptDecoder` set on three's `GLTFLoader`.
+
+**Materials** are a folder with `color.ktx2` (sRGB), `normal.ktx2` (OpenGL style) and `orm.ktx2`, which holds occlusion, roughness and metalness in red, green and blue. `tileMetres` in the manifest is the real size of one repeat.
+
+Colour uses ETC1S. Normals and ORM use UASTC, which is larger on disk but keeps the channels separate. Both take one byte per pixel on the graphics card, plus a third for mipmaps. A 2048 pixel UASTC map is about 5 MB on disk, so use 1024 for `orm` unless the difference shows.
+
+## What the checks reject
+
+- A size more than 3% from the manifest, or a prop that does not stand on the ground
+- A missing LOD, or one with more triangles than the manifest allows
+- A missing collider
+- A texture over its own limit, or over 2048 pixels without a `textureExemption` that says why
+- A file over 25 MB, or more than 1 GB in `assets/`
+- An output that was changed by hand or not rebuilt
+
+After changing the pipeline in a way that changes its output, raise `PIPELINE_VERSION` in `build.ts` and rebuild.
