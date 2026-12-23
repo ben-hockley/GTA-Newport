@@ -2,7 +2,7 @@
 
 `src/world/buildings/` makes every ordinary building in the game from a plot: a style, a place, a size and a seed. The same plot always gives the same building. Landmarks have models of their own.
 
-See them at <http://localhost:5173/dev/buildings> with `npm run dev` running. The panel changes the view, light, level of detail, wear and seed, and counts draw calls.
+See them at <http://localhost:5173/dev/buildings> with `npm run dev` running. The panel changes the view, light, level of detail, wear and seed, and counts draw calls. Shadows are those of the approved Medium preset: three maps out to 220 m that take turns.
 
 ## Fill a street
 
@@ -16,13 +16,13 @@ const plots = buildingRow({
 });
 const field = new BuildingField(factory, plots);
 scene.add(field.object);
-field.update(camera);            // Every frame. It swaps levels of detail, one block at a time.
+field.update(camera);            // Every frame. It swaps levels of detail, one thing at a time.
 const body = addBuildings(physics, plots);
 ```
 
 - `buildingRow` rerolls a building until it differs from its neighbour in at least three visible things. Pass one `names` set to several rows to keep shop names apart.
 - For full control, write a `Plot` yourself: storeys, shopfront, trade, sign, wear and more. `plot.ts` explains each field.
-- To stream blocks yourself, use `BuildingBlock` and its `show(level)`.
+- To stream buildings, make one `BuildingField` for each chunk, and `dispose` it with the chunk. Chunks with sides that are a multiple of 96 m make the fewest draw calls.
 
 | Style | Typical width | Notes |
 | --- | --- | --- |
@@ -38,14 +38,50 @@ const body = addBuildings(physics, plots);
 
 ## Levels of detail
 
-| Level | From a block's edge | What is drawn |
+| Level | From the nearest wall | What is drawn |
 | --- | --- | --- |
 | 0 | 0 to 26 m | Every part of the kit, one mesh per material |
 | 1 | 26 to 75 m | Simpler parts; materials that look alike share one |
-| 2 | 75 to 340 m | One mesh for the whole block, with windows as flat panes |
+| 2 | 75 to 340 m | One mesh for all, with windows as flat panes |
 | 3 | further | One mesh of plain boxes and roofs, with windows drawn by the shader |
 
-At levels 0 and 1 one more mesh, which is a level simpler and draws nothing itself, throws the shadow for the block.
+Buildings are joined by the 96 m square they stand in. A square that comes within 75 m of the camera falls into 48 m parts, each at its own level.
+
+Each mesh is drawn only in the views that need it (`ViewMesh` in `block.ts`):
+
+- **What the player sees:** the square, or its parts close by.
+- **The sharp shadow map around the camera:** at levels 0 and 1, one plain mesh for each part, which is a level simpler and never seen.
+- **Shadow maps wider than 140 m:** always the whole square at level 2.
+
+It tells the sun's shadow maps from the camera by their parallel sides, so buildings close by throw no shadow from lamps.
+
+## What it costs
+
+A district may use 250 draw calls and 1.2 million triangles in any street view, with shadows. These are the worst frames of `view=district` (1,311 buildings on nine streets), with a flat ground of 4 calls:
+
+| Camera | Draw calls | Million triangles |
+| --- | --- | --- |
+| Along a street | 139 | 0.87 |
+| Across a street, at an angle | 131 | 0.93 |
+| From the end of a street, 1,054 buildings in view | 164 | 0.93 |
+| From inside a building, which hides nothing | 162 | 1.00 |
+| Over the roofs, from 30 m up | 115 | 0.65 |
+
+That leaves about 85 draw calls and 0.2 million triangles for the ground, roads, props and landmarks. A test keeps it so.
+
+### Why merged, and not `BatchedMesh`
+
+No two buildings share a shape, and `BatchedMesh` makes a draw call for each different shape. The same 1,311 buildings, from the end of a street:
+
+| Way | Draw calls, worst frame | Main thread to draw, relative |
+| --- | --- | --- |
+| Merged blocks, as in the game | 170 | 1 |
+| One `BatchedMesh` per material, a shape per building | 3,354 | 0.7 to 1.0 |
+| A mesh per building and material | 3,354 | 6 to 7 |
+
+Calls inside a `BatchedMesh` cost the main thread little: about 3,300 took no longer than 170 ordinary ones. They still count towards the limit, and the browser's graphics process and the driver handle every one, which was not measured. So merged blocks are the only way of the three that keeps to the limit. Props that repeat a shape are different, and should be instanced.
+
+The times come from a cloud machine without a graphics card (medians of 5 to 6 ms, 4 to 5 ms and 37 to 39 ms). Only their ratio means anything. To measure on another machine, open `/dev/buildings?view=district&draw=merged`, then `batched` and `separate`: the panel shows the milliseconds.
 
 ## Windows and night
 

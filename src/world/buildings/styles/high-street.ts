@@ -195,8 +195,17 @@ function rest(d: Design, top: number, heights: readonly number[], ground: number
     for (const x of [width * 0.28, width * 0.72]) d.window(back, { x, y: level + 0.8, width: 1.0, height: 1.4, floor: level, part: 'win-sash', sill: 'sill-brick', upstairs: true, kind: i === 0 ? 'store' : undefined });
     level += height;
   });
-  if (random.chance(0.6)) back.part('duct', width * 0.5, 2.6, 0, { height: top - 2.2 });
-  for (let i = 0; i < 2; i++) if (random.chance(0.6)) back.part('air-con', random.between(1.8, width - 0.8), random.between(2.5, 3.1), 0);
+  // The kit has these for close by only. As plain blocks further off they do not vanish suddenly.
+  if (random.chance(0.6)) {
+    back.part('duct', width * 0.5, 2.6, 0, { height: top - 2.2 });
+    if (b.level === 1) b.box(back.frame, 'steel', [width * 0.5 - 0.14, width * 0.5 + 0.14], [2.6, top + 0.35], [0.16, 0.44]);
+  }
+  for (let i = 0; i < 2; i++) {
+    if (!random.chance(0.6)) continue;
+    const [x, y] = [random.between(1.8, width - 0.8), random.between(2.5, 3.1)];
+    back.part('air-con', x, y);
+    if (b.level === 1) b.box(back.frame, 'white', [x - 0.42, x + 0.42], [y, y + 0.62], [0.08, 0.4]);
+  }
   back.part('soil-pipe', width * 0.9, 0, 0, { height: top });
   back.finish();
   // A flat-roofed store behind the shop.

@@ -5,7 +5,7 @@ import { materials } from '../../engine/materials.ts';
 import { BUILDING_STYLES, type BuildingStyle, type Plot } from '../../world/buildings/plot.ts';
 import { buildingRow, type RowOptions } from '../../world/buildings/row.ts';
 
-export const VIEWS = ['terrace', 'terrace-close', 'bays', 'high-street', 'shop-close', ...BUILDING_STYLES, 'back-lane', 'roofs', 'ten-streets', 'city', 'parade'] as const;
+export const VIEWS = ['terrace', 'terrace-close', 'bays', 'high-street', 'shop-close', ...BUILDING_STYLES, 'back-lane', 'roofs', 'ten-streets', 'city', 'district', 'parade'] as const;
 export type ViewName = (typeof VIEWS)[number];
 
 export interface Street {
@@ -59,11 +59,15 @@ export function street(view: ViewName, seed: number, wear: number): Street {
       const plots = Array.from({ length: 5 }, (_, i) => pair(i * -36, 6, 110, { ...terrace, seed: seed + i * 2 }, { ...(i % 2 ? bays : terrace), seed: seed + i * 2 + 1 })).flat();
       return { ...base, plots, position: [-40, 34, 46], target: [6, 0, -50], reach: 160, shadows: 180, roads: [0, -36, -72, -108, -144] };
     }
-    case 'city': {
+    case 'city':
+    case 'district': {
+      // `district` has streets on every side, as the game will: what is behind the camera still throws shadows.
+      const [length, reach] = view === 'city' ? [150, 420] : [440, 520];
       const kinds: Row['style'][] = ['victorian-terrace', 'high-street', 'bay-terrace', 'victorian-terrace', [['high-street', 0.6], ['civic-stone', 0.15], ['modern-retail', 0.1], ['concrete-block', 0.15]], 'bay-terrace'];
       const roads = Array.from({ length: 9 }, (_, i) => i * -40);
-      const plots = roads.flatMap((z, i) => pair(z, 7, 150, { style: kinds[i % kinds.length] ?? 'high-street', seed: seed + i * 2, wear }, { style: kinds[(i + 1) % kinds.length] ?? 'high-street', seed: seed + i * 2 + 1, wear }));
-      return { ...base, front: 7, plots, position: [0, 30, 60], target: [0, 0, -90], fov: 60, reach: 420, shadows: 160, roads };
+      const plots = roads.flatMap((z, i) => pair(z, 7, length, { style: kinds[i % kinds.length] ?? 'high-street', seed: seed + i * 2, wear }, { style: kinds[(i + 1) % kinds.length] ?? 'high-street', seed: seed + i * 2 + 1, wear }));
+      const seen: Pick<Street, 'position' | 'target'> = view === 'city' ? { position: [0, 30, 60], target: [0, 0, -90] } : { position: [-60, 1.7, -157], target: [20, 4, -166] };
+      return { ...base, ...seen, front: 7, plots, fov: 60, reach, shadows: 160, roads };
     }
     case 'parade': {
       const roads = BUILDING_STYLES.map((_, i) => i * -80);
