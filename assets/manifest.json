@@ -532,6 +532,36 @@
       }
     },
     {
+      "id": "building-kit",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/buildings/kit.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.4, 7, 5],
+      "origin": "free",
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 6000 }
+      ],
+      "collider": "none",
+      "textures": { "max": 2048 },
+      "output": "assets/buildings/kit.glb",
+      "built": {
+        "key": "9ed24d1dc5b953302119502a3d449e4d95c393a2527288747ac6d741e97c766f",
+        "triangles": [9067, 2708],
+        "files": [
+          {
+            "path": "assets/buildings/kit.glb",
+            "bytes": 288476,
+            "sha256": "1cee1914063cd76464c7cd5c1732be4d4ee16177294db0a26faabc29a5786388"
+          }
+        ]
+      }
+    },
+    {
       "id": "cast-iron-bollard",
       "kind": "model",
       "source": {
@@ -1093,6 +1123,364 @@
             "path": "assets/materials/corrugated-steel/orm.ktx2",
             "bytes": 276080,
             "sha256": "bf9a0a7e598877544c543e0a2e9f2f6d2f42e2f4b0e86cb12f1edfb6922fefcf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decals",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/list?type=Decal",
+        "files": [
+          {
+            "path": "ManholeCover006.zip",
+            "url": "https://ambientcg.com/get?file=ManholeCover006_1K-JPG.zip",
+            "sha256": "060feff6d5f376798aea453beab0c5950299c3ad1715f862bc89e7737f9e4ed1",
+            "unzip": true
+          },
+          {
+            "path": "ManholeCover011.zip",
+            "url": "https://ambientcg.com/get?file=ManholeCover011_1K-JPG.zip",
+            "sha256": "d3a81f6e9dbcb64b157c77928f40d3c417d4417f8b407eda7d944a83b7268543",
+            "unzip": true
+          },
+          {
+            "path": "Grate002.zip",
+            "url": "https://ambientcg.com/get?file=Grate002_1K-JPG.zip",
+            "sha256": "704721e1d834768eecb1c5b6ba942016244da5096c5bfc8fefa2b5627cfc528e",
+            "unzip": true
+          },
+          {
+            "path": "Moss002.zip",
+            "url": "https://ambientcg.com/get?file=Moss002_1K-JPG.zip",
+            "sha256": "727d4e3134f604837c2e11aa3bf12417a022d3c668a6d7339efa572fdbb056bb",
+            "unzip": true
+          },
+          {
+            "path": "AsphaltDamage001.zip",
+            "url": "https://ambientcg.com/get?file=AsphaltDamage001_1K-JPG.zip",
+            "sha256": "140618eaa563803d9d291253dd2a945d03ad01659818a61f2b2785c73e57a765",
+            "unzip": true
+          },
+          {
+            "path": "AsphaltDamageSet001.zip",
+            "url": "https://ambientcg.com/get?file=AsphaltDamageSet001_2K-JPG.zip",
+            "sha256": "92f4a778897924dfbd560347cd5b7d4e14fa1e7448d9816273ed41fae015d031",
+            "unzip": true
+          },
+          {
+            "path": "Leaking004.zip",
+            "url": "https://ambientcg.com/get?file=Leaking004_1K-JPG.zip",
+            "sha256": "cdbf711742d3852119d623ef7bc5a9dd64e532b93419a4c65c45cbb3e5a19906",
+            "unzip": true
+          },
+          {
+            "path": "Leaking006.zip",
+            "url": "https://ambientcg.com/get?file=Leaking006_1K-JPG.zip",
+            "sha256": "9f08ba94f7b881addc0925a73aa20f02a404ac9e2bd118c8b5666eb8a883791d",
+            "unzip": true
+          },
+          {
+            "path": "Leaking010C.zip",
+            "url": "https://ambientcg.com/get?file=Leaking010C_1K-JPG.zip",
+            "sha256": "75e87c1ff3a4ac34b9edc5fd43f7b0fec444e5d7481ad2887432dbf3eb4475d1",
+            "unzip": true
+          },
+          {
+            "path": "Leaking008.zip",
+            "url": "https://ambientcg.com/get?file=Leaking008_1K-JPG.zip",
+            "sha256": "ed56d4de009532d0232333981fa11bc0ad63bcd0252771f436465c0ce393f9d9",
+            "unzip": true
+          },
+          {
+            "path": "ChewingGum001.zip",
+            "url": "https://ambientcg.com/get?file=ChewingGum001_1K-JPG.zip",
+            "sha256": "e9657f90607583a099a780d2009203dbdc4af35acb9f9db50293f9009a52ed21",
+            "unzip": true
+          },
+          {
+            "path": "ScatteredLeaves004.zip",
+            "url": "https://ambientcg.com/get?file=ScatteredLeaves004_1K-JPG.zip",
+            "sha256": "0bb16c6ae0ae5c8ac9afbd0f8cca312e8ea467a21941675723ea1a46f4c348a3",
+            "unzip": true
+          },
+          {
+            "path": "GraffitiSet001.zip",
+            "url": "https://ambientcg.com/get?file=GraffitiSet001_2K-JPG.zip",
+            "sha256": "0f47c0f022ae6603f89868cb23c6f36d9bfa0a1ccb47a7a9863a10e4a57fac47",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG (photographs), GTA Newport (cracks, patch, oil and posters)",
+      "tileMetres": 4,
+      "atlas": [
+        {
+          "name": "manhole-round",
+          "at": [0, 0, 384, 384],
+          "color": "ManholeCover006_1K-JPG_Color.jpg",
+          "opacity": "ManholeCover006_1K-JPG_Opacity.jpg",
+          "normal": "ManholeCover006_1K-JPG_NormalGL.jpg",
+          "roughness": "ManholeCover006_1K-JPG_Roughness.jpg",
+          "tone": {
+            "gain": 0.85,
+            "saturation": 0.25
+          }
+        },
+        {
+          "name": "manhole-square",
+          "at": [384, 0, 384, 384],
+          "color": "ManholeCover011_1K-JPG_Color.jpg",
+          "opacity": "ManholeCover011_1K-JPG_Opacity.jpg",
+          "normal": "ManholeCover011_1K-JPG_NormalGL.jpg",
+          "roughness": "ManholeCover011_1K-JPG_Roughness.jpg",
+          "tone": {
+            "gain": 0.72,
+            "saturation": 0.6
+          }
+        },
+        {
+          "name": "gully",
+          "at": [768, 0, 384, 256],
+          "color": "Grate002_1K-JPG_Color.jpg",
+          "opacity": "Grate002_1K-JPG_Opacity.jpg",
+          "normal": "Grate002_1K-JPG_NormalGL.jpg",
+          "roughness": "Grate002_1K-JPG_Roughness.jpg",
+          "crop": [0, 0.19, 1, 0.65],
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.5
+          }
+        },
+        {
+          "name": "oil-stain",
+          "at": [1152, 0, 384, 384],
+          "art": {
+            "path": "assets/materials/decals/art/oil-stain.png",
+            "sha256": "817ee54d4cb5154205c95624d34e8f101f7574e40042205c9315f4b530828cfe"
+          }
+        },
+        {
+          "name": "moss",
+          "at": [1536, 0, 512, 384],
+          "color": "Moss002_1K-JPG_Color.jpg",
+          "normal": "Moss002_1K-JPG_NormalGL.jpg",
+          "art": {
+            "path": "assets/materials/decals/art/moss.png",
+            "sha256": "81b6791ab3c52f5af69a46d800131d48ce9eee4040f493ee701b2fbbc38d2f22"
+          },
+          "crop": [0, 0, 1, 0.75],
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.55
+          }
+        },
+        {
+          "name": "patch",
+          "at": [0, 384, 512, 512],
+          "art": {
+            "path": "assets/materials/decals/art/patch.png",
+            "sha256": "69e214bfc4ee7914ac18eb6bb6e2cc3bebd9d17f6769cda9558cb907f9bc2255"
+          }
+        },
+        {
+          "name": "patch-worn",
+          "at": [512, 384, 512, 512],
+          "color": "AsphaltDamage001_1K-JPG_Color.jpg",
+          "opacity": "AsphaltDamage001_1K-JPG_Opacity.jpg",
+          "normal": "AsphaltDamage001_1K-JPG_NormalGL.jpg",
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.5
+          }
+        },
+        {
+          "name": "broken-strip-1",
+          "at": [1024, 384, 1024, 256],
+          "color": "AsphaltDamageSet001_2K-JPG_Color.jpg",
+          "opacity": "AsphaltDamageSet001_2K-JPG_Opacity.jpg",
+          "normal": "AsphaltDamageSet001_2K-JPG_NormalGL.jpg",
+          "crop": [0, 0, 1, 0.24],
+          "tone": {
+            "gain": 0.5,
+            "saturation": 0.4
+          }
+        },
+        {
+          "name": "broken-strip-2",
+          "at": [1024, 640, 1024, 256],
+          "color": "AsphaltDamageSet001_2K-JPG_Color.jpg",
+          "opacity": "AsphaltDamageSet001_2K-JPG_Opacity.jpg",
+          "normal": "AsphaltDamageSet001_2K-JPG_NormalGL.jpg",
+          "crop": [0, 0.5, 1, 0.22],
+          "tone": {
+            "gain": 0.5,
+            "saturation": 0.4
+          }
+        },
+        {
+          "name": "crack-long",
+          "at": [0, 896, 1024, 192],
+          "art": {
+            "path": "assets/materials/decals/art/crack-long.png",
+            "sha256": "c8f86c2dce516e429b0dab71095a42c31033f4026ab593bb0d22ae0823112099"
+          }
+        },
+        {
+          "name": "streaks",
+          "at": [0, 1088, 1024, 320],
+          "color": "Leaking004_1K-JPG_Color.jpg",
+          "opacity": "Leaking004_1K-JPG_Opacity.jpg"
+        },
+        {
+          "name": "crack-web",
+          "at": [1024, 896, 512, 512],
+          "art": {
+            "path": "assets/materials/decals/art/crack-web.png",
+            "sha256": "ccb18916c85318a58cad3cbefd6c541e6dcfae71287f501f35f0ee8a2067c0a5"
+          }
+        },
+        {
+          "name": "rust-run",
+          "at": [1536, 896, 128, 512],
+          "color": "Leaking006_1K-JPG_Color.jpg",
+          "opacity": "Leaking006_1K-JPG_Opacity.jpg",
+          "tone": {
+            "gain": 0.7,
+            "saturation": 0.8
+          }
+        },
+        {
+          "name": "leak",
+          "at": [1664, 896, 384, 512],
+          "color": "Leaking010C_1K-JPG_Color.jpg",
+          "opacity": "Leaking010C_1K-JPG_Opacity.jpg",
+          "crop": [0.15, 0, 0.7, 1]
+        },
+        {
+          "name": "damp",
+          "at": [0, 1408, 1024, 256],
+          "color": "Leaking008_1K-JPG_Color.jpg",
+          "opacity": "Leaking008_1K-JPG_Opacity.jpg"
+        },
+        {
+          "name": "gum",
+          "at": [1024, 1408, 384, 384],
+          "color": "ChewingGum001_1K-JPG_Color.jpg",
+          "opacity": "ChewingGum001_1K-JPG_Opacity.jpg",
+          "crop": [0, 0, 0.8, 0.8],
+          "tone": {
+            "gain": 0.72,
+            "saturation": 0.5
+          }
+        },
+        {
+          "name": "leaves",
+          "at": [1408, 1408, 640, 384],
+          "color": "ScatteredLeaves004_1K-JPG_Color.jpg",
+          "opacity": "ScatteredLeaves004_1K-JPG_Opacity.jpg",
+          "crop": [0.05, 0.2, 0.9, 0.6],
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.6
+          }
+        },
+        {
+          "name": "tag-1",
+          "at": [0, 1664, 340, 384],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0, 0, 0.25, 0.25],
+          "ink": "#2a2a30"
+        },
+        {
+          "name": "tag-2",
+          "at": [340, 1664, 340, 384],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0.25, 0, 0.25, 0.25],
+          "ink": "#8f2f35"
+        },
+        {
+          "name": "tag-3",
+          "at": [680, 1664, 344, 384],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0, 0.75, 0.25, 0.25],
+          "ink": "#d5d4cc"
+        },
+        {
+          "name": "tag-4",
+          "at": [1760, 1792, 288, 256],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0.75, 0, 0.25, 0.25],
+          "ink": "#35597a"
+        },
+        {
+          "name": "poster-1",
+          "at": [1024, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-1.png",
+            "sha256": "37d8cab295ea4d2cbe88727352315c18230ae64023cdb068626488578b6abbbd"
+          }
+        },
+        {
+          "name": "poster-2",
+          "at": [1208, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-2.png",
+            "sha256": "4360761380ae04d440867736ad265e0e2355af911f6be810af6a954b774f34a5"
+          }
+        },
+        {
+          "name": "poster-3",
+          "at": [1392, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-3.png",
+            "sha256": "2567e022341a2528cf71a3fac1c8f59060364264ab84e5196a4f7e5e692991e4"
+          }
+        },
+        {
+          "name": "poster-4",
+          "at": [1576, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-4.png",
+            "sha256": "03dd4c32ded5321ebf6264d7effd0be20288756273b81d14e6f58b1c1ae47d8f"
+          }
+        }
+      ],
+      "maps": {
+        "color": "atlas/color.png",
+        "normal": "atlas/normal.png",
+        "orm": "atlas/orm.png"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 2048,
+        "orm": 1024
+      },
+      "output": "assets/materials/decals",
+      "built": {
+        "key": "36d693abb352d9d88a40478d719e846d20997aad060e9b2dcbbd7e62e23a3bb6",
+        "files": [
+          {
+            "path": "assets/materials/decals/color.ktx2",
+            "bytes": 764598,
+            "sha256": "0dcdb3d96be7993582aff925ba5fb92a8ccdaa54c25c00940c74deb565150467"
+          },
+          {
+            "path": "assets/materials/decals/normal.ktx2",
+            "bytes": 1412248,
+            "sha256": "179750d593518d36eef76f601d81e746035cb34dd67e3309113d05f1513a7020"
+          },
+          {
+            "path": "assets/materials/decals/orm.ktx2",
+            "bytes": 94247,
+            "sha256": "7bde5bebf99cdd5a3650c835bf9f9d1f096b9e215ac825bdf9d798d971b65518"
           }
         ]
       }
@@ -1739,6 +2127,339 @@
           }
         ]
       }
+    },
+    {
+      "id": "prop-bark",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/view?id=Bark011",
+        "files": [
+          {
+            "path": "Bark011.zip",
+            "url": "https://ambientcg.com/get?file=Bark011_1K-JPG.zip",
+            "sha256": "5f43d90d15833646f996a76b6104af2ea7b1b6e020e0ab73d1195d752310ea88",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1,
+      "maps": {
+        "color": "Bark011_1K-JPG_Color.jpg",
+        "normal": "Bark011_1K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "Bark011_1K-JPG_Roughness.jpg"
+        }
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 4
+      },
+      "output": "assets/props/bark",
+      "built": {
+        "key": "9e69f38ed110da0d5eac444c6a003038b0e8dde18ef27728234d6c1600cc2c1b",
+        "files": [
+          {
+            "path": "assets/props/bark/color.ktx2",
+            "bytes": 87536,
+            "sha256": "865807c20e20e29234340aa0b423847fb12f495a38c3c0c11d4ee921869fe3e7"
+          },
+          {
+            "path": "assets/props/bark/normal.ktx2",
+            "bytes": 339666,
+            "sha256": "3e602c162a96f616201e6a858b59896d18c380c0c1e6155eeaaa078f8760ec61"
+          },
+          {
+            "path": "assets/props/bark/orm.ktx2",
+            "bytes": 307,
+            "sha256": "128e6cd68f6a6cdc0af03fed9ffb49b5aa5653e8f3b7843fdaab319d8212c42e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-bark-plane",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/view?id=Bark009",
+        "files": [
+          {
+            "path": "Bark009.zip",
+            "url": "https://ambientcg.com/get?file=Bark009_1K-JPG.zip",
+            "sha256": "cda06f2bf1d92a5d51806ed9128a6adbf0022e9af8dda397dd2952d920fddb11",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1,
+      "maps": {
+        "color": "Bark009_1K-JPG_Color.jpg",
+        "normal": "Bark009_1K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "Bark009_1K-JPG_Roughness.jpg"
+        }
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 4
+      },
+      "output": "assets/props/bark-plane",
+      "built": {
+        "key": "0e50082c5afacad4610b9f39866907f607f0792e6829b6450707539f180c2381",
+        "files": [
+          {
+            "path": "assets/props/bark-plane/color.ktx2",
+            "bytes": 81921,
+            "sha256": "b646e72b5bb5963fd063e16174ea9e16014434da6dd425202eb2f5e6d4b023a0"
+          },
+          {
+            "path": "assets/props/bark-plane/normal.ktx2",
+            "bytes": 339456,
+            "sha256": "8e0bf61ac305d933def1c035e727a3d19ac7e7dd0a3e2494b5c5e1650cb4aa81"
+          },
+          {
+            "path": "assets/props/bark-plane/orm.ktx2",
+            "bytes": 307,
+            "sha256": "2b0d6a2232f1b98b6c50216346eb8edb026b19ca0b177e2a462899653f761e38"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-plants",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/list?type=Atlas",
+        "files": [
+          {
+            "path": "LeafSet010.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet010_1K-JPG.zip",
+            "sha256": "b72dbfeac10c42cbe17d34b4d744c19acdc818c064159ee9258e7e77648f3792",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet004.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet004_1K-JPG.zip",
+            "sha256": "b9994984499c42cab9ac7327fe8c4821103b83f802dc76f133c5131af04372e6",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet014.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet014_1K-JPG.zip",
+            "sha256": "6608b4ebfc74fad675adea30ec1a23a53dd8905b2d9cc9435653aa7bcc00da31",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet019.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet019_1K-JPG.zip",
+            "sha256": "3654e5cd156ee99192ca0d006f08bdb6d1470f6a9686be2dfad625b37a135d55",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet002.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet002_1K-JPG.zip",
+            "sha256": "10fdeb7cbdff8b34609f4158ceca5ef9005e9d44ee17d17ad5b656849cd5925f",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet018.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet018_1K-JPG.zip",
+            "sha256": "47874a3a882a337a89fb5ebad890bf8f1449f39ccad5cd8056a48358d6568295",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet029.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet029_1K-JPG.zip",
+            "sha256": "27e0fcca8359a6669a5bd4ec990dfa70b3bf17d6d3826777d2b447ebe56aee6f",
+            "unzip": true
+          },
+          {
+            "path": "Foliage001.zip",
+            "url": "https://ambientcg.com/get?file=Foliage001_1K-JPG.zip",
+            "sha256": "9d24074827b412adcf963b073943852a07324825df60796e85bb91e5d2aceee7",
+            "unzip": true
+          },
+          {
+            "path": "Foliage002.zip",
+            "url": "https://ambientcg.com/get?file=Foliage002_1K-JPG.zip",
+            "sha256": "bdfc42d982a2b70699fb42427171253c4c233dfa424c29aa8e81d6bdca0da082",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1,
+      "maps": {
+        "color": "atlas/color.png",
+        "normal": "atlas/normal.png",
+        "orm": "atlas/orm.png"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 256,
+        "orm": 256
+      },
+      "fineColor": true,
+      "output": "assets/props/plants",
+      "built": {
+        "key": "4598881fb69e51df413fd9addf4e447b28e02ce47cbb9148c6106f5321e67198",
+        "files": [
+          {
+            "path": "assets/props/plants/color.ktx2",
+            "bytes": 1959702,
+            "sha256": "1205d5ef5fb49ac95ba0363ece0f74e05f1f61da25fdbe99028616dffc34cd94"
+          },
+          {
+            "path": "assets/props/plants/normal.ktx2",
+            "bytes": 619,
+            "sha256": "64cc08d17e519fd27c767356b9d022b1fc18bd480877345c44db745e0849ba5c"
+          },
+          {
+            "path": "assets/props/plants/orm.ktx2",
+            "bytes": 613,
+            "sha256": "e64128250cd682a28bfdf61752dc2aee5eb41db0662ca974c6fbf3c34b4eb67c"
+          }
+        ]
+      },
+      "atlas": [
+        {
+          "name": "plane-1",
+          "at": [0, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/plane-1.png",
+            "sha256": "b0f7190d3aee3a1874388b305bdd653434fb1ca840873976762b87714f68c42f"
+          }
+        },
+        {
+          "name": "plane-2",
+          "at": [512, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/plane-2.png",
+            "sha256": "ff9f6e4610eda641e72821b62990e780a51551dff22265eba40bfa134b21ea4f"
+          }
+        },
+        {
+          "name": "lime-1",
+          "at": [1024, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/lime-1.png",
+            "sha256": "f9a0804e88151755c23d7597c20764517e069c04d5a49a9470294f88375333ae"
+          }
+        },
+        {
+          "name": "lime-2",
+          "at": [1536, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/lime-2.png",
+            "sha256": "64ee23fa30f6193034398b2fe00dfbf2667645e222a3b4e34761086155336e21"
+          }
+        },
+        {
+          "name": "birch-1",
+          "at": [0, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/birch-1.png",
+            "sha256": "c21e3e7e6c5c1f04d231da201754f0070836ec6cdbc73a180e13a14fe114eece"
+          }
+        },
+        {
+          "name": "birch-2",
+          "at": [512, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/birch-2.png",
+            "sha256": "b43ad67298bd4dcb92dcdd69c1a9b714fccc585f183ed77f5a129c91da8e9ea6"
+          }
+        },
+        {
+          "name": "conifer-1",
+          "at": [1024, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/conifer-1.png",
+            "sha256": "4df76b71bf624266925a92ec6505f7764179e522a4e48d34a622e42556437592"
+          }
+        },
+        {
+          "name": "conifer-2",
+          "at": [1536, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/conifer-2.png",
+            "sha256": "58bc05faf9e2e445f4c1598d7a322a367f4cd9677f1b4af0d6461f22244de8a8"
+          }
+        },
+        {
+          "name": "hedge-1",
+          "at": [0, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/hedge-1.png",
+            "sha256": "eb32542f4ae89431307ed522037d935477cbdd910177b7d1ff0c61613270d363"
+          }
+        },
+        {
+          "name": "hedge-2",
+          "at": [512, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/hedge-2.png",
+            "sha256": "e629c5041a2c70fe3881f1de14051f1b876c8c73b152c2f398e5d1bbb025502e"
+          }
+        },
+        {
+          "name": "twigs-1",
+          "at": [1024, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/twigs-1.png",
+            "sha256": "5440ad457bce2ef364df33cb8ca6fb45930331659e6d44045f6983d9b6c4f1e1"
+          }
+        },
+        {
+          "name": "twigs-2",
+          "at": [1536, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/twigs-2.png",
+            "sha256": "4d2cda1dfdfe6526f4eb5832289b87678e48dbb11f3ac7e845cea61080f60d59"
+          }
+        },
+        {
+          "name": "grass",
+          "at": [0, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/grass.png",
+            "sha256": "c6506f5310044d08af85ce06ddc72a596c76fa9fbc3c9a1f8a10ccfbd4f4e64f"
+          }
+        },
+        {
+          "name": "stalks",
+          "at": [512, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/stalks.png",
+            "sha256": "8f3e4ca14f4a57801946c9320b0c06b52a80e3cc1a51fa0b771f50739bdb3ab6"
+          }
+        },
+        {
+          "name": "plantain",
+          "at": [1024, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/plantain.png",
+            "sha256": "d124e2fe241fa28735eee1d39eac26a9f804ffa13cd36dc357a423fc9ab181e8"
+          }
+        },
+        {
+          "name": "ivy",
+          "at": [1536, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/ivy.png",
+            "sha256": "f694b7a8868289b112d0b876780bb8532e948648433ac3c6ccfde5bfe0adfa63"
+          }
+        }
+      ]
     },
     {
       "id": "red-brick",
@@ -2508,36 +3229,139 @@
       }
     },
     {
+      "id": "shop-signs",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://fontsource.org/",
+        "files": [
+          {
+            "path": "playfair-display-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/playfair-display/-/playfair-display-5.3.1.tgz",
+            "sha256": "66323c642ed9f276e58b5adcc2055f0faeae264d39bae7f57b7bfe65017c79b7"
+          },
+          {
+            "path": "alfa-slab-one-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/alfa-slab-one/-/alfa-slab-one-5.3.1.tgz",
+            "sha256": "ac5ec11c08fc1c1dc6b27662d5e9afa7bdec95dd97a0842d607e167b27f39dea"
+          },
+          {
+            "path": "pacifico-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/pacifico/-/pacifico-5.3.1.tgz",
+            "sha256": "3302ece67d58c2ada86a33564bc4a876763aa26169075f30349f621dd900a7f6"
+          },
+          {
+            "path": "lobster-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/lobster/-/lobster-5.3.1.tgz",
+            "sha256": "d377cc7d317e7214eece4a6e0289682e1562e42d0229c6669c84c76f56052a22"
+          },
+          {
+            "path": "oswald-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/oswald/-/oswald-5.3.1.tgz",
+            "sha256": "dd99e7be32f8d077559e9cc6b8589450ff976419629330121cd2aa3a073d1322"
+          },
+          {
+            "path": "anton-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/anton/-/anton-5.3.1.tgz",
+            "sha256": "ace4b74a72ace154f9e6a661ccfce76d218770b062542da609ad87fc76f5c087"
+          },
+          {
+            "path": "fredoka-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/fredoka/-/fredoka-5.3.1.tgz",
+            "sha256": "d5b5ccdac3cb0fcce8a40fce1bdf913a0671549c08c9336b537d51948c6b6c25"
+          },
+          {
+            "path": "cinzel-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/cinzel/-/cinzel-5.3.1.tgz",
+            "sha256": "e6201038c343dc2ce5734708d07e60d6d79573c7daceb50ca8d7b1eac8d640b4"
+          },
+          {
+            "path": "montserrat-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/montserrat/-/montserrat-5.3.1.tgz",
+            "sha256": "cfb35cdcd5ac164b45681b517c9a0def1218ec4a3319a2451f525a7b49d79369"
+          },
+          {
+            "path": "josefin-sans-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/josefin-sans/-/josefin-sans-5.3.1.tgz",
+            "sha256": "efb125132662b07d88fc5b918c9361e97bc76c7e9ac25ca228bb18497421e927"
+          },
+          {
+            "path": "limelight-5.3.1.tgz",
+            "url": "https://registry.npmjs.org/@fontsource/limelight/-/limelight-5.3.1.tgz",
+            "sha256": "3cca932eb9663f726773bce8681d4d4d09b9fa12993146d146d287d57730cf01"
+          }
+        ]
+      },
+      "licence": "OFL-1.1",
+      "author": "GTA Newport (names and layout), Fontsource (fonts)",
+      "fineColor": true,
+      "tileMetres": 12,
+      "atlas": [
+        {
+          "name": "sheet",
+          "at": [0, 0, 2048, 2048],
+          "art": {
+            "path": "assets/buildings/signs/art.png",
+            "sha256": "cfc70a2cf86eebfc60d55d09da519941c3324cac54477ebe6f3a9a732ad27509"
+          }
+        }
+      ],
+      "maps": {
+        "color": "atlas/color.png",
+        "normal": "atlas/normal.png",
+        "orm": "atlas/orm.png"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 64,
+        "orm": 64
+      },
+      "output": "assets/buildings/signs",
+      "built": {
+        "key": "d3e37b825aefe33564f6ed6e7da5ef48520e0d1dad3dd3dbd678021401297ac6",
+        "files": [
+          {
+            "path": "assets/buildings/signs/color.ktx2",
+            "bytes": 595961,
+            "sha256": "d139319f3886ca85538f9ba7f4c06ba42c7ff4802ae286e11970c07f49b9ab56"
+          },
+          {
+            "path": "assets/buildings/signs/normal.ktx2",
+            "bytes": 513,
+            "sha256": "b96d2e91677027e119ceab3218738f7c4a400a271f8cf94715b730eedb18f49d"
+          },
+          {
+            "path": "assets/buildings/signs/orm.ktx2",
+            "bytes": 509,
+            "sha256": "826551fddb8ea780ca0889b74702cb7dc5d7c6b426bd4e10e3de4a9036442cf6"
+          }
+        ]
+      }
+    },
+    {
       "id": "slate-roof",
       "kind": "material",
       "source": {
         "type": "download",
-        "page": "https://polyhaven.com/a/roof_slates_03",
+        "page": "https://ambientcg.com/a/RoofingTiles003",
         "files": [
           {
-            "path": "color.jpg",
-            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_diff_2k.jpg",
-            "sha256": "955eb467fc609e4509c2354f0b88755ffa137dac352b651efed95026f4a6aa5c"
-          },
-          {
-            "path": "normal.jpg",
-            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_nor_gl_2k.jpg",
-            "sha256": "f797ad9756e6584736831cf07f79872440a6a4811c80f9bcedd3b20b05c7596d"
-          },
-          {
-            "path": "orm.jpg",
-            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_arm_2k.jpg",
-            "sha256": "d3bae518a1eb1473dc1d6636a5c9c9358e3869739de6d50453ddd9de18a98023"
+            "path": "RoofingTiles003.zip",
+            "url": "https://ambientcg.com/get?file=RoofingTiles003_1K-JPG.zip",
+            "sha256": "0fd7342268bf9e5949331a9a8e679762516605f79a3a3e4cabea1dce68ce15c4",
+            "unzip": true
           }
         ]
       },
       "licence": "CC0-1.0",
-      "author": "Rob Tuytel",
-      "tileMetres": 3,
+      "author": "ambientCG",
+      "tileMetres": 2.7,
       "maps": {
-        "color": "color.jpg",
-        "normal": "normal.jpg",
-        "orm": "orm.jpg"
+        "color": "RoofingTiles003_1K-JPG_Color.jpg",
+        "normal": "RoofingTiles003_1K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "RoofingTiles003_1K-JPG_Roughness.jpg"
+        }
       },
       "textures": {
         "color": 1024,
@@ -2546,22 +3370,22 @@
       },
       "output": "assets/materials/slate-roof",
       "built": {
-        "key": "9207db0671ee0cad19575da0edbf8775b69db8efd78cf4868804f9214e532435",
+        "key": "e55fe9c39f24720b715ad70f12764f585f645abcc1095e66f30a087ac62fb40a",
         "files": [
           {
             "path": "assets/materials/slate-roof/color.ktx2",
-            "bytes": 222373,
-            "sha256": "4c46d2feded262df3b9b48f7b2c7076322cd96e7ac790c7eab248d2e0dc8aa0f"
+            "bytes": 226801,
+            "sha256": "6300fedb6b7ba30d7e65492c1cdda61ed8aa090ef293f3931da7862c10545143"
           },
           {
             "path": "assets/materials/slate-roof/normal.ktx2",
-            "bytes": 1263601,
-            "sha256": "ca28a2bce686e4d52e5675b9f3c768bf6ed0a35be355eee6204a33265d67433f"
+            "bytes": 1352632,
+            "sha256": "fbdee7cd576641897c9acb21ffa52161ca3440531a36450d8da42de99f490851"
           },
           {
             "path": "assets/materials/slate-roof/orm.ktx2",
-            "bytes": 324250,
-            "sha256": "d3fff084bb265e4858d9c9fb331552b34374cda218686f091d61d91d5568fea3"
+            "bytes": 277307,
+            "sha256": "13592dfa259b5ab76d567b2186aa5f0a06cb3190344f018cc4858b1abb5f569c"
           }
         ]
       }

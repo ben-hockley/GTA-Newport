@@ -29,7 +29,7 @@ CI runs the check and takes shots for every pull request that can change the pic
 
 ## Cameras and routes
 
-`data/cameras.json` holds the named cameras for `--cam` and the routes for `npm run bench`. Heights are absolute, in metres. They were set before there was any terrain, on the assumption that the ground is at 0, so correct them as places are built.
+`data/cameras.json` holds the named cameras for `--cam` and the routes for `npm run bench`. Heights are absolute, in metres. Street-level cameras stand 1.7 m above the terrain, so correct them if the ground there moves.
 
 ## Benchmarks
 

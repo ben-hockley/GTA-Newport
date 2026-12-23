@@ -53,10 +53,38 @@ interface Entry {
   built?: Built;
 }
 
+/** One picture in an atlas. */
+export interface AtlasCell {
+  name: string;
+  /** Left, top, width and height in the finished colour map, in pixels. */
+  at: [x: number, y: number, width: number, height: number];
+  /** Part of the source to use: left, top, width and height, from 0 to 1. All of it by default. */
+  crop?: [x: number, y: number, width: number, height: number];
+  /** Source files. Without a normal map the cell is flat. */
+  color?: string;
+  opacity?: string;
+  normal?: string;
+  roughness?: string;
+  /**
+   * A PNG in the repository, made for this game. Without `color` it supplies colour and opacity;
+   * with it, only the opacity.
+   */
+  art?: { path: string; sha256: string };
+  /** Replaces the colour, such as for spray paint. */
+  ink?: string;
+  /** Calibrates a photograph: `gain` multiplies its brightness and `saturation` its colourfulness. */
+  tone?: { gain: number; saturation: number };
+}
+
 export interface MaterialEntry extends Entry {
   kind: 'material';
   /** Real size of one repeat, in metres. */
   tileMetres: number;
+  /**
+   * Makes this material an atlas with transparency, put together from these cells. `maps` then
+   * names files that the pipeline writes itself, and `tileMetres` is the size of the whole atlas.
+   */
+  atlas?: AtlasCell[];
   /** Source files. Normal maps are OpenGL style (green up). */
   maps: {
     color: string;

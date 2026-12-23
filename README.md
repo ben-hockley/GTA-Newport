@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment it opens a window with an empty grid that you can fly over, a minimap and a pause screen with the whole map, and nothing to play.
+The project has only just started: at the moment you can fly over Newport's hills and the River Usk, with nothing built on them. There is a minimap and a pause screen with the whole map, and nothing to play.
 
 ## Run the latest version
 
@@ -36,7 +36,9 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground, a round minimap at the bottom left and a message saying that there is nothing to play yet.
+Then open <http://localhost:5173> in Chrome or Edge. You should see open ground at Old Green on a morning with broken cloud, with street lamps, trees and other street furniture where the streets will be, hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The roads and buildings are not there yet. Press F4 to fly around.
+
+The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -114,11 +116,22 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 | `npm run lint` | Checks code style and common mistakes |
 | `npm test` | Runs the unit tests |
 | `npm run assets` | Rebuilds game assets whose source changed, then checks them all. Only needed when you change an asset. See [`tools/assets/README.md`](tools/assets/README.md) |
-| `npm run assets:register` | Lists the downloads that need a login, and records the ones you have saved in `assets/raw/` |
+| `npm run assets:register` | Lists the downloads to make by hand, and records the ones you have saved in `assets/raw/` |
 | `npm run map:validate` | Checks the map data in `data/map/` |
 | `npm run map:render` | Draws the map data as `data/map/map.svg` |
+| `npm run terrain:build` | Rebuilds the ground after a change to the map or to `data/terrain/terrain.json`. See [`data/terrain/README.md`](data/terrain/README.md) |
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
+
+[docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
+
+[docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
+
+[docs/sky.md](docs/sky.md) explains the time of day, the sky and the light, and how to look at any hour, season or weather.
+
+[docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
+
+With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
 
 [tools/shot/README.md](tools/shot/README.md) explains the shot and bench tools.
 

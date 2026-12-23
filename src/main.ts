@@ -1,12 +1,4 @@
-import {
-  Color,
-  Fog,
-  GridHelper,
-  Mesh,
-  MeshBasicMaterial,
-  PlaneGeometry,
-  WebGPURenderer,
-} from 'three/webgpu';
+import { WebGPURenderer } from 'three/webgpu';
 import { exposeGame } from '../tools/shot/expose.ts';
 import type { CameraPose } from '../tools/shot/pose.ts';
 import { installOverlay } from './dev/overlay.ts';
@@ -15,10 +7,8 @@ import { Game } from './engine/game.ts';
 import { graphics } from './engine/graphics.ts';
 import { loadSystems, systems } from './engine/registry.ts';
 import { gameState } from './engine/state.ts';
-
-const SKY = 0x9fb1bd;
-const GROUND = 0x59645f;
-const GRID = 0x7d8983;
+import { clock } from './render/sky/clock.ts';
+import { currentSky } from './render/sky/sky.system.ts';
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -38,22 +28,12 @@ async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer
   return renderer;
 }
 
-function addPlaceholderScene({ scene, camera: { camera } }: Game): void {
-  // Bare ground at Old Green, the world origin, with 10 m squares. The camera faces north.
-  scene.background = new Color(SKY);
-  scene.fog = new Fog(SKY, 10, 400);
-
-  const ground = new Mesh(new PlaneGeometry(1000, 1000), new MeshBasicMaterial({ color: GROUND }));
-  ground.rotation.x = -Math.PI / 2;
-  scene.add(ground);
-
-  // Kept in front of the camera: SwiftShader, used for headless shots, drops lines that pass behind it.
-  const grid = new GridHelper(400, 40, GRID, GRID);
-  grid.position.set(0, 0.02, -190);
-  scene.add(grid);
-
-  camera.position.set(0, 6, 17);
-  camera.lookAt(0, 0, -20);
+/** Until there is a player, the camera faces north from Old Green. */
+function placeCamera({ camera: { camera } }: Game): void {
+  camera.far = 6000;
+  camera.updateProjectionMatrix();
+  camera.position.set(0, 7, 17);
+  camera.lookAt(0, 1, -20);
 }
 
 /** For the shot and bench tools: keeps the camera at a pose until the next one. */
@@ -75,11 +55,19 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   graphics.renderer = await createRenderer(canvas);
   await loadSystems();
   const game = new Game({ systems: systems.list() });
-  addPlaceholderScene(game);
+  placeCamera(game);
   await game.start();
   installOverlay(game);
   runInBrowser(game, canvas, showError);
-  exposeGame({ renderer: graphics.renderer, teleport: holdCamera(game) });
+  exposeGame({
+    renderer: graphics.renderer,
+    teleport: holdCamera(game),
+    setTime: (hours) => {
+      clock.set(hours);
+    },
+    // Only the sky until there is weather.
+    setWeather: (weather) => currentSky()?.setWeather(weather, true),
+  });
 }
 
 const status = find('#status', HTMLParagraphElement);
