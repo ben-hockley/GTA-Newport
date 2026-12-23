@@ -98,7 +98,7 @@ def in_skirt(points, weights, hips, tree) -> np.ndarray:
     result = np.zeros(len(points), bool)
     legs = weights[:, [i for i, name in enumerate(human.bone_names()) if "Leg" in name or name == "Hips"]].sum(axis=1)
     for i in np.nonzero(legs > 0.5)[0]:
-        start = Vector((0, points[i, 1] - np.clip(hips - points[i, 1], 0, 0.09), centre))
+        start = Vector((0, points[i, 1] - np.clip(hips - points[i, 1], 0, 0.055), centre))
         out = Vector((points[i, 0], 0, points[i, 2] - centre))
         result[i] = out.length > 1e-3 and tree.ray_cast(start, out.normalized(), 0.6)[0] is not None
     return result
@@ -141,7 +141,7 @@ def in_tube(points, weights, joints, tree, margin) -> np.ndarray:
         side = next((s for s in ("Left", "Right") if name.startswith(s)), "")
         if any(word in name for word in ("Hand", "Neck", "Head", "Eye", "Jaw")):
             continue
-        start, end, reach = LIMBS.get(name.removeprefix(side), ("Hips", "Neck", 0.15))
+        start, end, reach = LIMBS.get(name.removeprefix(side), ("Hips", "Neck", 0.3))
         side = side if name.removeprefix(side) in LIMBS else ""
         a, b = joints[side + start], joints[side + end]
         for i in np.nonzero(weights.argmax(axis=1) == bone)[0]:

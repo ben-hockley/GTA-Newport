@@ -42,7 +42,7 @@ function build(view: (typeof VIEWS)[number], pose: PoseName, seed: number): View
     case 'lineup': return lineup(seed);
     case 'faces': return faces(seed);
     case 'roles': return roles(seed);
-    case 'clothes': return clothes(kit, pose, frame, number('body'), turn, number('only', -1));
+    case 'clothes': return clothes(kit, pose, frame, number('body'), turn, number('only', -1), number('level'));
     case 'player': return player(pose, frame, turn, query.has('feet'));
     case 'portrait': return portrait(kit === 'player' ? PLAYER : { ...createAppearance(seed, 'civilian', kit), ...(query.has('face') ? { face: number('face') } : {}) }, turn);
     case 'levels': return levels(seed);

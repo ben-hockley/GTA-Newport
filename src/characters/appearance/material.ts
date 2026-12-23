@@ -93,6 +93,8 @@ export interface Surface {
   strand: Float;
 }
 
+const is = (kind: Float, value: number): Float => select(kind.sub(value).abs().lessThan(0.5), float(1), float(0));
+
 /** Reads the textures and tints. The far crowd's pictures use this too. */
 export function personSurface(textures: CharacterTextures): Surface {
   const first = attribute<'vec4'>('tintA', 'vec4');
@@ -109,7 +111,8 @@ export function personSurface(textures: CharacterTextures): Surface {
   const tint = first.rgb.mul(first.rgb).mul(one).add(second.rgb.mul(second.rgb).mul(two)).mul(2);
   const tinted = color.rgb.mul(tint.add(one.add(two).oneMinus().max(0)));
   return {
-    color: vec4(tinted, color.a),
+    // Only hair is cut out. Far away, the empty space around other pieces in the texture would open their seams.
+    color: vec4(tinted, mix(float(1), color.a, is(kind, Kind.hair))),
     normal: vec3(normal.xy, normal.xy.mul(2).sub(1).lengthSq().oneMinus().max(0.01).sqrt().mul(0.5).add(0.5)),
     roughness: data.r,
     shade: normal.b,
@@ -117,8 +120,6 @@ export function personSurface(textures: CharacterTextures): Surface {
     strand: color.g,
   };
 }
-
-const is = (kind: Float, value: number): Float => select(kind.sub(value).abs().lessThan(0.5), float(1), float(0));
 
 export function createPersonMaterial(textures: CharacterTextures): MeshPhysicalNodeMaterial {
   const surface = personSurface(textures);

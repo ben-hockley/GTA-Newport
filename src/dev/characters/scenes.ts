@@ -59,7 +59,7 @@ export function roles(seed: number): View {
 const plain = (piece: string, look = 'plain'): Worn => ({ piece, look, colors: [0x5f6d80, 0xa8a49a] });
 
 /** Every top with changing legs and shoes, to look for skin or cloth that pokes through. */
-export function clothes(kit: KitName, pose: PoseName, frame: number, body: number, turn: number, only = -1): View {
+export function clothes(kit: KitName, pose: PoseName, frame: number, body: number, turn: number, only = -1, level = 0): View {
   const { pieces, faces: list } = KITS[kit];
   const of = (slot: string): string[] => Object.keys(pieces).filter((name) => pieces[name]?.slot === slot);
   const [tops, overs, bottoms, shoes, hats, hair] = (['top', 'over', 'bottom', 'shoes', 'hat', 'hair'] as const).map(of);
@@ -76,7 +76,7 @@ export function clothes(kit: KitName, pose: PoseName, frame: number, body: numbe
     return place(who, ((i % 9) - 4) * 1.15, -row * 2, pose, turn, frame);
   });
   const one = people[only];
-  if (one) return { people: [{ ...one, at: new Vector3() }], position: [0.2, 1.2, 3.1], target: [0, 0.92, 0], fov: 36, shadows: 5 };
+  if (one) return { people: [{ ...one, at: new Vector3(), level }], position: [0.2, 1.2, 3.1], target: [0, 0.92, 0], fov: 36, shadows: 5 };
   return { people, position: [0, 2.4, 9.6], target: [0, 0.75, -0.6], fov: 38, shadows: 18 };
 }
 

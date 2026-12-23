@@ -135,11 +135,11 @@ PIECES = {
     },
     "skirt": {
         "slot": "bottom", "cell": 0.5, "from": {"female": ("skirts02", "sonicteam998_maria_skirt")}, "plain_source": True,
-        "triangles": BOTTOM, "gap": 0.006, "hug": 0.009, "looks": {"plain": "tinted"}, "folds": 1.0, "rough": 0.9, "skirt": True,
+        "triangles": BOTTOM, "gap": 0.014, "hug": 0.016, "looks": {"plain": "tinted"}, "folds": 1.0, "rough": 0.9, "skirt": True,
     },
     "pencil-skirt": {
         "slot": "bottom", "cell": 0.5, "from": {"female": ("skirts02", "elvs_pencil_skirt")}, "unwrap": ("male", "female"), "plain_source": True,
-        "triangles": BOTTOM, "gap": 0.006, "hug": 0.009, "looks": {"plain": "tinted"}, "folds": 0.5, "rough": 0.88, "skirt": True,
+        "triangles": BOTTOM, "gap": 0.014, "hug": 0.016, "looks": {"plain": "tinted"}, "folds": 0.5, "rough": 0.88, "skirt": True,
     },
     # --- Shoes ---
     "trainers": {

@@ -2,7 +2,7 @@
 
 `src/characters/appearance/` dresses people from three kits in `assets/characters/`: men, women and the player. The kits hold 12 builds, 15 faces and the clothes. Everyone shares one skeleton of 52 bones and one material, and is one draw call plus shadows.
 
-With `npm run dev` running, <http://localhost:5173/dev/characters> shows them. Its views are `lineup`, `faces`, `roles`, `clothes`, `player`, `portrait`, `levels` and `far`. The address also takes `pose`, `frame`, `seed`, `kit`, `body`, `turn` and `only`, which picks one outfit in `clothes`.
+With `npm run dev` running, <http://localhost:5173/dev/characters> shows them. Its views are `lineup`, `faces`, `roles`, `clothes`, `player`, `portrait`, `levels` and `far`. The address also takes `pose`, `frame`, `seed`, `kit`, `body`, `turn` `only`, which picks one outfit in `clothes`, and `level`, its level of detail.
 
 ## Making people
 

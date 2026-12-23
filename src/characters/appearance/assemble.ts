@@ -60,6 +60,7 @@ interface Part {
 
 const GREY = new Color(0.5, 0.5, 0.5);
 const NECK = BONES.indexOf('Neck');
+const LEGS: ReadonlySet<number> = new Set(BONES.flatMap((name, i) => (name.endsWith('Leg') ? [i] : [])));
 const ON_HEAD: ReadonlySet<Slot> = new Set<Slot>(['hair', 'hat', 'glasses']);
 
 export function pieceInfo(kit: KitName, name: string): KitInfo['pieces'][string] {
@@ -125,6 +126,24 @@ function partsOf(level: KitLevel, person: Appearance): Part[] {
   return parts;
 }
 
+/**
+ * Metres. Triangles at the edge of what clothes hide have corners under the cloth. Those corners sink, so that
+ * the triangle dives under the hem and cannot cut through it.
+ */
+const [SUNK_SKIN, SUNK_CLOTH] = [0.016, 0.008];
+
+/** Height of the hem of this person's skirt, or infinity. */
+function hemOf(level: KitLevel, person: Appearance): number {
+  const name = person.worn.find(({ piece }) => piece.includes('skirt'))?.piece;
+  const mesh = name === undefined ? undefined : level.get(name);
+  if (!mesh) return Infinity;
+  const { position, morphs } = mesh;
+  const morph = person.body > 0 ? morphs[person.body - 1] : undefined;
+  let hem = Infinity;
+  for (let i = 1; i < position.length; i += 3) hem = Math.min(hem, (position[i] ?? 0) + (morph?.position[i] ?? 0));
+  return hem;
+}
+
 const toByte = (value: number): number => Math.round(Math.sqrt(Math.min(1, Math.max(0, value))) * 255);
 
 /** Builds a person at one level of detail. Takes about a millisecond, so spread many over frames. */
@@ -179,6 +198,7 @@ export function assemble(level: KitLevel, person: Appearance): PersonGeometry {
     index: new Uint32Array(corners),
     floor: 0,
   };
+  const hem = hemOf(level, person);
   let at = 0;
   for (const { part, number, kept } of plans) {
     result.index.set(kept, at);
@@ -201,7 +221,17 @@ export function assemble(level: KitLevel, person: Appearance): PersonGeometry {
       }
       result.floor = Math.min(result.floor, result.position[to * 3 + 1] ?? 0);
       const size = Math.hypot(turned[0] ?? 0, turned[1] ?? 0, turned[2] ?? 0) || 1;
-      for (let axis = 0; axis < 3; axis++) result.normal[to * 4 + axis] = Math.round(((turned[axis] ?? 0) / size) * 127);
+      let sunk = hidden(mesh, vertex) ? (kind === Kind.skin ? SUNK_SKIN : SUNK_CLOTH) : 0;
+      if (kind === Kind.skin && LEGS.has(mesh.joints[vertex * 4] ?? 0)) {
+        // Legs show a little way up a skirt, so they get slimmer there instead of touching it.
+        const inside = ((result.position[to * 3 + 1] ?? 0) - hem) / 0.04;
+        sunk = Math.max(sunk, SUNK_SKIN * Math.min(1, Math.max(0, inside)));
+      }
+      for (let axis = 0; axis < 3; axis++) {
+        const along = (turned[axis] ?? 0) / size;
+        result.normal[to * 4 + axis] = Math.round(along * 127);
+        result.position[to * 3 + axis] = (result.position[to * 3 + axis] ?? 0) - along * sunk;
+      }
 
       const showsFace = mesh.head !== undefined && (mesh.head[vertex * 2 + 1] ?? 0) > 0.5;
       const [layer, x, y, scale] = showsFace && faceCell ? faceCell : cell;
