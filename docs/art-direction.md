@@ -88,7 +88,7 @@ Use them where they would happen: gullies at the kerb, patches in the road, leak
 | Material | Use for | Target colour | Family | Tile (m) | Source range |
 | --- | --- | --- | --- | --- | --- |
 | `red-brick` | Older terraces and backs of shops | `#86604c` | brick | 2.5 | 0.02 to 0.15 |
-| `red-brick-modern` | Houses and offices since the 1960s | `#946552` | brick | 1.35 | 0.12 to 0.24 |
+| `red-brick-modern` | Houses and offices since the 1960s | `#885f4e` | brick | 1.35 | 0.12 to 0.24 |
 | `red-brick-old` | Victorian warehouses, railway walls | `#6e5145` | brick | 2 | 0.08 to 0.27 |
 | `yellow-brick` | Trim, bands and some whole terraces | `#a08a66` | brick | 1.9 | 0.08 to 0.60 |
 | `brown-brick` | 1970s and 1980s flats and car parks | `#786456` | brick | 3.8 | 0.04 to 0.17 |
@@ -163,7 +163,7 @@ Committed pictures: [noon](../assets/materials/sheets/sheet-noon.jpg), [dusk](..
 
 - Wet roads look dull until the renderer adds reflections (#16).
 - The shader reads 11 textures per pixel, or 13 for loose surfaces such as asphalt. Its cost has not been measured on the reference laptop.
-- From about 10 m, patches of a wall show another part of the texture, so repeats do not show from there on. Closer than that, bold materials still repeat side by side: `rusted-paint`, `rust`, `rock` and `rubble-stone`. Break up large areas of them with decals, props or a change of material.
+- From about 10 m, patches of a wall show another part of the texture, which hides the repeat. Closer than that, bold materials still repeat side by side: `rusted-paint`, `bath-stone-weathered`, `rust`, `rock` and `rubble-stone`. Break up large areas of them with decals, props or a change of material.
 - The example `street-cabinet` prop carries an American-looking warning sign. Replace it with a British one before using the prop on a street.
 
 ## Reference board

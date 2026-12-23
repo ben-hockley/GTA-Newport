@@ -46,6 +46,7 @@ export interface Measured {
   /** Linear average of the source. */
   mean: number[];
   roughness: number;
+  metalness: number;
 }
 
 export interface SurfaceTextures {
@@ -103,6 +104,7 @@ export function createSurface(
   const near = exp(distance.div(-7));
   /** Things this far away blur into one tone, so their pattern would show only as a grid. */
   const far = smoothstep(12, 55, distance);
+  const kept = mix(1, settings.distant ?? 0.4, far);
 
   // Noise by world position, so that no two buildings weather alike. The third axis only shifts it, to
   // keep parallel walls different without slanting the pattern.
@@ -131,8 +133,9 @@ export function createSurface(
     return texture(maps.color, where).grad(across.mul(scale), down.mul(scale)).rgb.mul(mean).div(slow.max(mean.mul(0.25)));
   };
   // From about 10 m on, each irregular patch a few metres across shows its own part of the tile.
+  // A small mipmap keeps the outlines smooth; ragged ones show up as swirls.
   // Closer than that the courses would not meet, but from there nobody can see it.
-  const patch = floor(texture(maps.variation, place.yx.div(47)).g.mul(24).add(local.g.mul(6)));
+  const patch = floor(texture(maps.variation, place.yx.div(47)).level(float(3.5)).g.mul(20));
   const [columns, rows] = settings.grid ?? [0, 0];
   const whole = (value: Node<'float'>, parts: number): Node<'float'> =>
     parts > 0 ? floor(value.mul(parts)).div(parts) : value;
@@ -149,7 +152,7 @@ export function createSurface(
   const relative = level.div(mean);
   const grey = luminance(level).div(luminance(mean));
   const pattern = mix(vec3(grey), relative, settings.chroma);
-  let strength = mix(vec3(1), pattern, mix(settings.contrast, settings.contrast * 0.4, far));
+  let strength = mix(vec3(1), pattern, kept.mul(settings.contrast));
   if (loose) {
     const turned = vec2(at.x.mul(0.8).sub(at.y.mul(0.6)), at.x.mul(0.6).add(at.y.mul(0.8))).mul(0.37).add(0.41);
     const second = luminance(evenly(turned, 0.37)).div(luminance(mean));
@@ -193,7 +196,7 @@ export function createSurface(
   const pool = flat.mul(smoothstep(0.42, 0.6, broad.b.mul(0.45).add(local.a.mul(0.4)).add(cavity.mul(0.25)).add(wetness.mul(0.3)).sub(0.22))).mul(smoothstep(0.45, 0.9, wetness));
   albedo = mix(albedo, soaked, film);
 
-  const dry = clamp(orm.g.mul(settings.roughness / measured.roughness), 0.08, 1);
+  const dry = clamp(mix(measured.roughness, orm.g, kept).mul(settings.roughness / measured.roughness), 0.08, 1);
   const dusty = mix(dry, 0.95, dirty.mul(0.7));
   const wet = mix(dusty, mix(0.45, 0.3, flat), film.mul(0.85));
   const roughness = mix(wet, 0.05, pool);
@@ -210,7 +213,7 @@ export function createSurface(
   const material = new MeshStandardNodeMaterial({ name });
   material.colorNode = vec4(clamp(albedo, 0, 0.9), 1);
   material.roughnessNode = roughness;
-  material.metalnessNode = orm.b.mul(float(1).sub(dirty));
+  material.metalnessNode = mix(measured.metalness, orm.b, kept).mul(float(1).sub(dirty));
   material.aoNode = orm.r;
   if (world) {
     const right = select(isFloor, vec3(1, 0, 0), along);

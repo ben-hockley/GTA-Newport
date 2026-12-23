@@ -9,6 +9,8 @@ export interface MaterialSettings {
   roughness: number;
   /** Strength of the source's light and dark, 1 being as photographed. */
   contrast: number;
+  /** Share of that strength left from about 55 m on. 0.4 by default; less for a blotchy source. */
+  distant?: number;
   /** How much of the source's own colour differences to keep. 0 makes it one hue, for paint. */
   chroma: number;
   /** Has no courses, joints or streaks, so a second, turned copy can be mixed in to hide the repeat. */
@@ -62,7 +64,7 @@ const ground = { family: 'ground', roughness: 0.95, contrast: 0.9, chroma: 0.85,
 
 export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
   'red-brick': { ...brick, albedo: '#86604c', chroma: 0.55 },
-  'red-brick-modern': { ...brick, albedo: '#946552' },
+  'red-brick-modern': { ...brick, albedo: '#885f4e' },
   'red-brick-old': { ...brick, albedo: '#6e5145' },
   'yellow-brick': { ...brick, albedo: '#a08a66' },
   'brown-brick': { ...brick, albedo: '#786456' },
@@ -85,7 +87,7 @@ export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
   'concrete-ribbed': { ...concrete, albedo: '#837f76', grid: [9, 0] },
   'concrete-block': { ...concrete, albedo: '#85837d', grid: [5, 8] },
 
-  'slate-roof': { ...roof, albedo: '#53575d', roughness: 0.6, grid: [8, 8] },
+  'slate-roof': { ...roof, albedo: '#53575d', distant: 0.2, roughness: 0.6, grid: [8, 8] },
   'clay-roof': { ...roof, albedo: '#7c5042', roughness: 0.85, grid: [12, 8] },
   'concrete-tile-roof': { ...roof, albedo: '#6a5c53', roughness: 0.88, grid: [11, 6] },
   'roofing-felt': { ...roof, albedo: '#43444a', roughness: 0.9, loose: true, contrast: 0.7 },
@@ -94,7 +96,7 @@ export const LIBRARY: Readonly<Record<MaterialName, MaterialSettings>> = {
   'corrugated-rusty': { ...paint, albedo: '#7a6052', roughness: 0.7, contrast: 0.8, chroma: 0.6, porosity: 0.3, grid: [16, 0] },
   'steel-cladding': { ...paint, albedo: '#8d949a', grid: [10, 0] },
   'painted-metal': { ...paint, albedo: '#5f6b72' },
-  'rusted-paint': { ...paint, albedo: '#77645a', roughness: 0.75, contrast: 0.55, chroma: 0.6, porosity: 0.3 },
+  'rusted-paint': { ...paint, albedo: '#77645a', roughness: 0.75, contrast: 0.55, distant: 0.05, chroma: 0.6, porosity: 0.3 },
   rust: { ...paint, albedo: '#6a4431', roughness: 0.85, contrast: 0.6, chroma: 0.6, loose: true, porosity: 0.4 },
   'roller-shutter': { ...paint, albedo: '#8a8d8e', grid: [0, 31] },
 
