@@ -36,6 +36,7 @@ export class GameWorld implements World {
     damageable: new Map(),
     interactable: new Map(),
     drivable: new Map(),
+    mapMarker: new Map(),
   };
 
   constructor(parts: WorldParts) {
@@ -69,6 +70,7 @@ export class GameWorld implements World {
     this.#stores.damageable.delete(entity);
     this.#stores.interactable.delete(entity);
     this.#stores.drivable.delete(entity);
+    this.#stores.mapMarker.delete(entity);
     this.#entities.delete(entity);
   }
 

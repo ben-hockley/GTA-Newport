@@ -53,6 +53,7 @@ export interface Components {
   damageable: Damageable;
   interactable: Interactable;
   drivable: Drivable;
+  mapMarker: MapMarker;
 }
 
 /** The shared state that every system receives in `init`. */
@@ -176,6 +177,8 @@ export interface Damageable {
   /** 0 is dead or destroyed. */
   readonly health: number;
   readonly maxHealth: number;
+  /** 0 to 100. Left out by things that cannot wear armour. */
+  readonly armour?: number;
   /**
    * The only way to hurt something. The implementation emits `damage`, and `death` when health
    * reaches 0, so callers must not. Does nothing if health is already 0.
@@ -209,6 +212,8 @@ export type SeatIndex = number;
 
 /** A vehicle, whoever drives it: the player, traffic or police. */
 export interface Drivable {
+  /** The invented make and model, shown to the player on getting in. */
+  readonly name?: string;
   /** Forward speed in m/s. Negative in reverse. */
   readonly speed: number;
   readonly locked: boolean;
@@ -216,6 +221,25 @@ export interface Drivable {
   readonly occupants: readonly (EntityId | null)[];
   /** The values are copied, and stay in force until the next call. */
   setControls(controls: Readonly<DriveControls>): void;
+}
+
+export type MapMarkerKind =
+  | 'objective'
+  | 'friend'
+  | 'enemy'
+  | 'police'
+  | 'shop'
+  | 'garage'
+  | 'safehouse'
+  | 'activity';
+
+/** Shows an entity on the minimap and the pause map for as long as it is attached. */
+export interface MapMarker {
+  readonly kind: MapMarkerKind;
+  /** Such as the shop's name. */
+  readonly label: string;
+  /** Read every frame, so it may move. */
+  readonly position: Readonly<Vec3>;
 }
 
 /** A square of the map. Its colliders and navigation data exist while it is loaded. */
