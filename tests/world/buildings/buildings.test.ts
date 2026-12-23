@@ -1,10 +1,10 @@
-import { Frustum, Matrix4, PerspectiveCamera, Sphere, Vector3 } from 'three/webgpu';
+import { type Camera, Frustum, Matrix4, Mesh, MeshStandardNodeMaterial, OrthographicCamera, PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { street } from '../../../src/dev/buildings/scenes.ts';
 import { queryGroups } from '../../../src/engine/layers.ts';
 import { CastHit, castRay, createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { LIBRARY } from '../../../src/render/materials/library.ts';
-import { divide, levelAt } from '../../../src/world/buildings/block.ts';
+import { BuildingFactory, BuildingField, distanceTo } from '../../../src/world/buildings/block.ts';
 import { type Level, stretch } from '../../../src/world/buildings/builder.ts';
 import { addBuildings, solidsOf } from '../../../src/world/buildings/collision.ts';
 import { differences, generateBuilding, triangles } from '../../../src/world/buildings/generate.ts';
@@ -96,38 +96,92 @@ test('from a distance a block is one mesh', () => {
   expect([...mergeBuildings(buildings, [0, 0, 0]).keys()]).toEqual(['far']);
 });
 
-test('300 buildings in view cost under 150 draw calls, with their shadows', PATIENT, () => {
-  const plots = street('city', 1, 0.45).plots.slice(0, 330);
-  const blocks = divide(plots).map((own) => {
-    const x = own.reduce((sum, plot) => sum + plot.x, 0) / own.length;
-    const z = own.reduce((sum, plot) => sum + plot.z, 0) / own.length;
-    const radius = Math.max(...own.map((plot) => Math.hypot(plot.x - x, plot.z - z) + Math.hypot(plot.width / 2, plot.depth)));
-    return { own, x, z, radius };
+/** Draw calls and triangles of all that a camera or a shadow map would draw. */
+function cost(field: BuildingField, camera: Camera, shadows: boolean): { calls: number; triangles: number } {
+  camera.updateMatrixWorld();
+  const view = new Frustum().setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  let [calls, triangles] = [0, 0];
+  field.object.updateMatrixWorld(true);
+  field.object.traverseVisible((object) => {
+    if (!(object instanceof Mesh) || (shadows && !object.castShadow)) return;
+    const mesh = object as Mesh;
+    if (!mesh.intersectsFrustum(view)) return;
+    calls++;
+    triangles += (mesh.geometry.index?.count ?? 0) / 3;
   });
+  return { calls, triangles };
+}
+
+/** The sun's three shadow maps in docs/decisions/001-renderer.md: how far off their middles are, and how wide. */
+const CASCADES = [[19, 88], [60, 193], [151, 518]] as const;
+const sun = (at: Vector3, width: number): OrthographicCamera => {
+  const camera = new OrthographicCamera(-width / 2, width / 2, width / 2, -width / 2, 1, 700);
+  camera.position.copy(at).add(new Vector3(-0.55, 0.75, 0.6).setLength(350));
+  camera.lookAt(at);
+  return camera;
+};
+
+const plain = { get: () => Promise.resolve(new MeshStandardNodeMaterial()), dispose: () => undefined };
+
+test('a street view keeps well inside the limits of a district, with its shadows', PATIENT, async () => {
+  const field = new BuildingField(new BuildingFactory(kit, plain), street('district', 1, 0.45).plots);
   const camera = new PerspectiveCamera(60, 16 / 9, 0.1, 1500);
-  const views: [Vector3, Vector3][] = [
-    [new Vector3(0, 30, 60), new Vector3(0, 0, -90)],
-    [new Vector3(0, 1.7, 8), new Vector3(0, 3, -90)],
-    [new Vector3(70, 1.7, 0), new Vector3(-10, 3, -80)],
-  ];
-  const costs = views.map(([position, target]) => {
-    camera.position.copy(position);
-    camera.lookAt(target);
-    camera.updateMatrixWorld();
-    const view = new Frustum().setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    const sees = (x: number, z: number, radius: number): boolean => view.intersectsSphere(new Sphere(new Vector3(x, 4, z), radius));
-    let [buildings, calls] = [0, 0];
-    for (const { own, x, z, radius } of blocks) {
-      const level = levelAt(Math.max(0, Math.hypot(x - camera.position.x, z - camera.position.z) - radius));
-      calls++; // Its shadow, even from behind the camera.
-      if (!sees(x, z, radius)) continue;
-      buildings += own.filter((plot) => sees(plot.x, plot.z, Math.hypot(plot.width, plot.depth) / 2)).length;
-      calls += new Set(own.flatMap((plot) => [...generateBuilding(plot, level, kit).batches.keys()])).size + (level < 2 ? 1 : 0);
-    }
-    return { buildings, calls };
-  });
-  for (const { buildings } of costs) expect(buildings).toBeGreaterThanOrEqual(250);
-  expect(costs.filter(({ calls }) => calls >= 150)).toEqual([]);
+  const views = [[-60, 1.7, -157, 20, -166], [70, 1.7, -160, -10, -240], [-215, 1.7, -160, 0, -160], [-150, 1.7, -100, 60, -260], [0, 30, 60, 0, -90]] as const;
+  for (const [x, y, z, toX, toZ] of views) {
+    camera.position.set(x, y, z);
+    camera.lookAt(toX, 3, toZ);
+    await field.settle(camera);
+    const ahead = camera.getWorldDirection(new Vector3());
+    const scene = cost(field, camera, false);
+    const [near, middle, far] = CASCADES.map(([distance, width]) => cost(field, sun(camera.position.clone().addScaledVector(ahead, distance), width), true));
+    if (!near || !middle || !far) throw new Error('unreachable');
+    // The second and third map are never drawn in the same frame.
+    const worst = (of: 'calls' | 'triangles'): number => scene[of] + near[of] + Math.max(middle[of], far[of]);
+    expect(near.calls).toBeGreaterThan(0);
+    // A district may use 250 and 1.2 million. Its ground, roads and props need the rest.
+    expect(worst('calls')).toBeLessThan(180);
+    expect(worst('triangles')).toBeLessThan(1_050_000);
+  }
+});
+
+test('each building is drawn once, in every kind of view, wherever the camera has been', PATIENT, async () => {
+  const plots = row('victorian-terrace', 60);
+  const field = new BuildingField(new BuildingFactory(kit, plain), plots);
+  const camera = new PerspectiveCamera(60, 16 / 9, 0.1, 5000);
+  const look = async (z: number): Promise<{ calls: number; triangles: number }[]> => {
+    camera.position.set(130, 2, z);
+    camera.lookAt(130, 2, 0);
+    await field.settle(camera);
+    return [cost(field, camera, false), cost(field, sun(new Vector3(130, 0, 0), 100), true), cost(field, sun(new Vector3(130, 0, 0), 600), true)];
+  };
+  const close = await look(-20);
+  const away = await look(-250);
+  const blocks = field.blocks.length;
+  // From afar, one mesh for each block, and so in the wide shadow map even close by.
+  expect(away[0]?.calls).toBe(blocks);
+  expect(away[2]?.calls).toBe(blocks);
+  expect(close[2]).toEqual(away[2]);
+  expect(close[0]?.triangles).toBeGreaterThan((away[0]?.triangles ?? 0) * 2);
+  expect(await look(-20)).toEqual(close);
+  // One thing at a time, as in the game. Never empty, and it ends up the same.
+  camera.position.z = -250;
+  for (let frame = 0; frame < 400; frame++) {
+    field.update(camera);
+    expect(cost(field, camera, false).calls).toBeGreaterThan(0);
+    await new Promise(setImmediate);
+  }
+  expect(cost(field, camera, false)).toEqual(away[0]);
+  field.dispose();
+  expect(field.object.children).toEqual([]);
+});
+
+test('distances are to the nearest wall', () => {
+  const plot = { style: 'warehouse', seed: 1, x: 10, y: 0, z: 20, turn: 0, width: 12, depth: 18 } as const;
+  expect(distanceTo([plot], 10, 15)).toBeCloseTo(5);
+  expect(distanceTo([plot], 10, 30)).toBe(0);
+  expect(distanceTo([plot], 10, 41)).toBeCloseTo(3);
+  expect(distanceTo([plot], 20, 25)).toBeCloseTo(4);
+  expect(distanceTo([{ ...plot, turn: Math.PI / 2 }], 31, 20)).toBeCloseTo(3);
 });
 
 test('buildings stand on their plots, facing the way they are turned', () => {
