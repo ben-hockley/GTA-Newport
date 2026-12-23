@@ -87,7 +87,7 @@ export async function checkFiles(asset: AssetEntry, files: Map<string, Uint8Arra
     if (length > LIMITS.fileBytes) problems.push(`${name} is ${(length / 2 ** 20).toFixed(1)} MB, over 25 MB`);
   }
   if (asset.kind === 'material') problems.push(...checkMaterial(asset, files));
-  else {
+  else if (asset.kind === 'model') {
     const data = files.get(path.posix.basename(asset.output));
     problems.push(...(data ? await checkModel(asset, data) : ['has no .glb']));
   }
