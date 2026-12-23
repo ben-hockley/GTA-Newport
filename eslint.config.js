@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import { folderBoundaries } from './tools/lint/folder-boundaries.ts';
 
 export default defineConfig(
-  globalIgnores(['dist/', '.shots/']),
+  globalIgnores(['dist/', '.shots/', '.cache/', 'assets/raw/']),
   js.configs.recommended,
   {
     files: ['**/*.ts'],
