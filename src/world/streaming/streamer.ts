@@ -6,6 +6,7 @@ import { Focus } from './focus.ts';
 import { allChunks, chunkIndex, COLUMNS, FAR_CHUNKS } from './grid.ts';
 import { Looks } from './looks.ts';
 import { Pieces } from './pieces.ts';
+import { Samples } from './samples.ts';
 import { type ChunkSource, Solids } from './solids.ts';
 import { Uploads } from './uploads.ts';
 import { ChunkView, FADE } from './view.ts';
@@ -48,6 +49,7 @@ export class Streamer {
   readonly #pieces: Pieces;
   readonly #looks: Looks;
   readonly #uploads = new Uploads();
+  readonly #samples = new Samples();
   readonly #queue: BuildQueue;
   readonly #views = new Map<number, ChunkView>();
   readonly #far: FarBlock[] = [];
@@ -90,8 +92,15 @@ export class Streamer {
     return this.#views.get(chunkIndex(x, z))?.own ?? true;
   }
 
+  /** Loads every material, so that none has to be made ready during play. */
+  async prepare(): Promise<void> {
+    await this.#samples.load(this.#looks);
+    this.object.add(this.#samples.group);
+  }
+
   /** Once per frame, before it is drawn. */
   update(x: number, z: number, dt: number): void {
+    this.#samples.update();
     if (this.#arriving > 0 || this.#awaits(x, z)) return;
     this.eye.move(x, z, dt);
     this.#uploads.update();
@@ -141,6 +150,7 @@ export class Streamer {
 
   dispose(): void {
     this.solids.dispose();
+    this.#samples.dispose();
     this.#pieces.dispose();
     this.#looks.dispose();
     this.#queue.dispose();

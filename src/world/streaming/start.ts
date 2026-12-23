@@ -13,6 +13,7 @@ export async function startStreamer(world: World, { plots, sources }: { plots: r
   const factory = plots.length > 0 ? await BuildingFactory.load() : undefined;
   const builders = factory ? startWorkers({ kit: factory.kit, decals: decalCells }) : [];
   const streamer = new Streamer({ world, builders, materials: factory?.materials ?? NOTHING, plots, sources });
+  if (factory) await streamer.prepare();
   return {
     streamer,
     dispose: () => {

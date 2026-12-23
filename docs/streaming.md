@@ -80,5 +80,6 @@ Ten laps of the ring road at 180 km/h, without drawing, on a machine with no gra
 
 - **Workers** turn plots into meshes, one to three of them depending on the processor. The most urgent mesh comes first, and what lies ahead counts as nearer than what lies behind.
 - **Uploads** are spread out: at most 3 MB and 6 meshes a frame. three.js uploads a mesh when it first draws it, so each is drawn once with no triangles.
+- **Materials** are all loaded and drawn once before play starts (`samples.ts`), with a triangle that has no size. The first use of a material compiles its shader and uploads its textures, which took 180 to 220 ms on the laptop. A new kind of building material has to be in `BASE_COLOURS`, or be added to `NAMES` there.
 - **Colliders** are made for at most 1.2 ms a step.
 - **Memory:** the copy in main memory goes after the upload. Meshes that nobody needs stay until there are 150 MB of them (100 on Low and 220 on High). Then the ones that were not needed for longest go first.
