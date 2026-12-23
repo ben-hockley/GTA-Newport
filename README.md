@@ -120,6 +120,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 
+With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
+
 [tools/shot/README.md](tools/shot/README.md) explains the shot and bench tools.
 
 Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Newport/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Newport/issues/58).
