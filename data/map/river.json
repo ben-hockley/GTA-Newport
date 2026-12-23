@@ -1,0 +1,28 @@
+{
+  "name": "River Usk",
+  "centreline": [
+    { "x": 760, "z": -800, "width": 110 },
+    { "x": 700, "z": -600, "width": 110 },
+    { "x": 480, "z": -400, "width": 115 },
+    { "x": 300, "z": -300, "width": 120 },
+    { "x": 150, "z": -180, "width": 125 },
+    { "x": 105, "z": 0, "width": 130 },
+    { "x": 170, "z": 180, "width": 130 },
+    { "x": 220, "z": 330, "width": 130 },
+    { "x": 230, "z": 520, "width": 130 },
+    { "x": 400, "z": 760, "width": 140 },
+    { "x": 400, "z": 900, "width": 150 },
+    { "x": 310, "z": 1060, "width": 160 },
+    { "x": 158, "z": 1230, "width": 180 },
+    { "x": 90, "z": 1550, "width": 240 }
+  ],
+  "crossings": [
+    { "id": "m4-usk-bridge", "name": "M4", "z": -380, "carries": "road" },
+    { "id": "rail-bridge", "name": "Rail bridge", "z": -130, "carries": "rail" },
+    { "id": "newport-bridge", "name": "Newport Bridge", "z": 0, "carries": "road" },
+    { "id": "city-footbridge", "name": "Footbridge", "z": 330, "carries": "foot" },
+    { "id": "george-street-bridge", "name": "George Street Bridge", "z": 520, "carries": "road" },
+    { "id": "city-bridge", "name": "City Bridge", "z": 800, "carries": "road" },
+    { "id": "transporter-bridge", "name": "Transporter Bridge", "z": 1230, "carries": "gondola" }
+  ]
+}

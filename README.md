@@ -81,6 +81,8 @@ None yet.
 | `npm run typecheck` | Checks types |
 | `npm run lint` | Checks code style and common mistakes |
 | `npm test` | Runs the unit tests |
+| `npm run map:validate` | Checks the map data in `data/map/` |
+| `npm run map:render` | Draws the map data as `data/map/map.svg` |
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 | `npm run assets` | Not built yet |
