@@ -1,0 +1,36 @@
+{
+  "name": "gta-newport",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A free-roam driving and city sandbox set in Newport, Wales. Runs in the browser with WebGPU.",
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "shot": "node tools/shot/index.ts",
+    "bench": "node tools/bench/index.ts",
+    "assets": "node tools/assets/index.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "recast-navigation": "0.44.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "@types/three": "0.188.0",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

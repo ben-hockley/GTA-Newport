@@ -1,0 +1,9 @@
+{
+  // Node code: root config files, tools and tests. The game has its own config in src/.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": ["*.config.ts", "tools", "tests"]
+}

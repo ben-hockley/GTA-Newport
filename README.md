@@ -1,2 +1,86 @@
-# GTA-Newport
-GTA style game based in the welsh city of Newport.
+# GTA Newport
+
+A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
+
+The project has only just started: at the moment it opens a window with an empty grid and nothing to play.
+
+## Run the latest version
+
+These steps are for Windows. They also work on macOS and Linux.
+
+### What you need
+
+- **Node.js 24 LTS**, from [nodejs.org](https://nodejs.org/en/download). Node 22.18 or newer 22.x, and 26 or newer, also work.
+- **Git**, from [git-scm.com](https://git-scm.com/downloads).
+- **Google Chrome or Microsoft Edge**, up to date, on a desktop or laptop. Other browsers are not supported.
+
+Accept the default options in both installers, then open a new **Command Prompt** (press Start, type `cmd`, press Enter).
+
+### First time
+
+Run these one at a time:
+
+```bash
+git clone https://github.com/ben-hockley/GTA-Newport.git
+```
+
+```bash
+cd GTA-Newport
+```
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground and a message saying that the project runs.
+
+Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
+
+### Update to the latest version
+
+Stop the game with `Ctrl+C` if it is running. In the `GTA-Newport` folder, run:
+
+```bash
+git pull
+```
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+### Controls
+
+None yet.
+
+### Common problems
+
+| Problem | Fix |
+| --- | --- |
+| `'git'` or `'npm' is not recognized` | Install Git or Node.js, then open a new Command Prompt. |
+| PowerShell says `running scripts is disabled on this system` | Use Command Prompt instead of PowerShell. |
+| `Unsupported engine` warning, or `npm run dev` fails with a syntax error | Run `node -v`. If the version is not one listed above, install Node.js 24 LTS. |
+| `npm ci` fails with `EPERM` or `EBUSY` | The game is still running in another window. Stop it with `Ctrl+C`, then run `npm ci` again. |
+| `Port 5173 is already in use` | The game is already running in another window. Use that one, or stop it with `Ctrl+C`. |
+| The page says WebGPU is not available | Update Chrome or Edge and your graphics driver. In the browser's settings, under System, turn on graphics acceleration and restart the browser. |
+| `git pull` says local changes would be overwritten | Run `git stash`, then `git pull` again. This sets your changes aside; `git stash pop` brings them back. |
+
+## Development
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Runs the game and reloads it when a file changes |
+| `npm run build` | Builds the game into `dist/` |
+| `npm run typecheck` | Checks types |
+| `npm run lint` | Checks code style and common mistakes |
+| `npm test` | Runs the unit tests |
+| `npm run shot`, `npm run bench`, `npm run assets` | Not built yet |
+
+Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Newport/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Newport/issues/58).
