@@ -1,0 +1,62 @@
+# Lighting and post-processing
+
+`src/render/lighting/` lights the scene and `src/render/pipeline/` turns it into the finished picture. The sky and the sun come from `src/render/sky/`: see [sky.md](sky.md).
+
+## Look at it
+
+With the game running, <http://localhost:5173/dev/lighting> shows a street of generated buildings with everything switched on. Add these to its address:
+
+| Part | Values |
+| --- | --- |
+| `view` | `street`, `corner`, `sun`, `above` or `car` |
+| `time`, `season`, `weather` | Hours such as `20.5`, a season, and a name from `Weather` in `src/engine/events.ts` |
+| `wet` | 0 to 1. Follows the weather if left out |
+| `car=1` | Sends a plain car past at 100 km/h, to look for trails |
+
+These work here and in the game:
+
+| Part | Values |
+| --- | --- |
+| `graphics` | `low`, `medium` or `high` |
+| `with`, `without` | Names of effects with commas between them: `shadows`, `lamp-shadows`, `lamps`, `occlusion`, `reflections`, `bounce`, `contact-shadows`, `bloom`, `upscaling`, `motion-blur`, `depth-of-field` |
+
+For example, <http://localhost:5173/dev/lighting?time=21&weather=heavyRain&car=1&view=car&without=bloom>. To measure what an effect costs, run `npm run bench` with and without it.
+
+## Add a lamp
+
+Any folder can do this. It is meant for street lamps, headlights and lit signs:
+
+```ts
+import { lamps } from '../../engine/lamps.ts';
+
+const lamp = lamps.add({ position: [4, 6, -2], colour: '#ffd9a0', candela: 30, range: 25 });
+lamp.on = false;
+lamps.remove(lamp);
+```
+
+- Move `lamp.position` and `lamp.direction` as often as needed. Give a headlight a narrow `angle` and a direction.
+- There may be thousands. The closest 192 are lit on Medium, and the two closest cast shadows. Keep `range` short, because each pixel pays for every lamp that reaches it.
+- Lamps go out by day unless `always` is set.
+- Do not add lights with `castShadow` to the scene. Each one makes three rebuild every shader. Plain point and spot lights are fine for a flash.
+
+`src/street-lamps.ts` gives every lamp post its light. A post that is knocked over keeps its light for now.
+
+## How it works
+
+- **Sun shadows** (`cascades.ts`): three maps reach 220 m. The first is drawn every frame, the second every other frame and the third every fourth.
+- **Lamps** (`lamp-lights.ts`): a fixed set of lights moves from lamp to lamp. three sorts them into clusters, so a pixel only counts those near it.
+- **Bounced light** (`probe-bake.ts`, `probe-field.ts`, `bounce.ts`): when `chunkLoaded` is sent, rays through the chunk's colliders find how much sky each place sees and how much sunlight the walls around it throw back, for five times of day. This takes 1 ms per frame until it is done. The game blends the times by the clock. Solid ground and walls must therefore be in the `static` collision group before `chunkLoaded`.
+- **The picture** (`pipeline.ts`): its first comment lists the steps in order. `quality.ts` holds the presets.
+
+## Rules for materials
+
+- **A material can read 16 textures**, and this uses about 6 of them: sun shadows, lamp shadows, probes, clusters, the sky's light and haze. `shadow-layers.ts` keeps each kind of shadow map in one texture for that reason. A material with more than 10 textures of its own fails to compile in some views.
+- **Movement**: materials with a `positionNode` count as standing still. One that moves its vertices a lot smears a little.
+- **Wet ground** reflects if it is flat, `surfaceState.wetness` is above 0 and its roughness is below about 0.4.
+- Draw without multisampling. The upscaler smooths edges.
+
+## Known limits
+
+- Reflections only hold what is on screen. Elsewhere wet ground reflects the sky.
+- Motion blur and depth of field are only in the address until `Settings` has fields for them (#41).
+- The effects are checked on a processor that draws in software. `npm run bench` on the laptop decides whether they fit the budget.
