@@ -36,7 +36,9 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see open ground at Old Green under a grey-blue sky, with street lamps, trees and other street furniture where the streets will be, hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The roads and buildings are not there yet. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see open ground at Old Green on a morning with broken cloud, with street lamps, trees and other street furniture where the streets will be, hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The roads and buildings are not there yet. Press F4 to fly around.
+
+The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -124,6 +126,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
 
 [docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
+
+[docs/sky.md](docs/sky.md) explains the time of day, the sky and the light, and how to look at any hour, season or weather.
 
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
 
