@@ -14,7 +14,12 @@ import {
   type WebGPURenderer,
 } from 'three/webgpu';
 import {
+  cameraPosition,
+  dFdx,
+  dFdy,
   float,
+  Fn,
+  If,
   luminance,
   mix,
   normalize,
@@ -25,6 +30,7 @@ import {
   uniform,
   vec2,
   vec3,
+  vec4,
 } from 'three/tsl';
 import type { Node } from 'three/webgpu';
 import { HIGH_WATER } from './format.ts';
@@ -44,6 +50,11 @@ const LAYERS = {
   earth: { id: 'earth', tile: 2, target: '#61503f', photo: [0.1264, 0.0861, 0.0494] },
   rock: { id: 'rock', tile: 2, target: '#67615a', photo: [0.0987, 0.0696, 0.0441] },
 } as const;
+
+/** Grass brighter than this, about the brightness of bare earth, spreads where the two meet. */
+const GRASS_WINS = 0.066;
+/** Metres from the camera at which the bumps have faded out. They are too small to see beyond. */
+const BUMPS_END = 90;
 
 type LayerName = keyof typeof LAYERS;
 
@@ -139,7 +150,6 @@ export interface Surface {
 /** Blends grass, soil, mud and rock by slope and by the cover map. */
 export function createGroundMaterial(textures: GroundTextures, surface: Surface): MeshStandardNodeMaterial {
   const { x, y, z } = positionWorld;
-  const plan = vec2(x, z);
   const { normal, mud, urban } = surface;
 
   const tint = (name: LayerName): Color => {
@@ -147,56 +157,86 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
     const color = new Color(target);
     return color.setRGB(color.r / photo[0], color.g / photo[1], color.b / photo[2]);
   };
-  const color = (name: LayerName, at: Node<'vec2'>): Node<'vec3'> =>
-    texture(textures[name].color, at.div(LAYERS[name].tile)).rgb.mul(uniform(tint(name)));
+  // Textures inside a branch need their gradients from outside it.
+  const across = dFdx(positionWorld).toVar();
+  const down = dFdy(positionWorld).toVar();
+  type Flatten = (v: Node<'vec3'>) => Node<'vec2'>;
+  const sample = (map: Texture, tile: number, flatten: Flatten): Node<'vec3'> =>
+    texture(map, flatten(positionWorld).div(tile)).grad(flatten(across).div(tile), flatten(down).div(tile)).rgb;
+  const above: Flatten = (v) => vec2(v.x, v.z);
+  // Seen from the side: from above, a photograph would be stretched down a steep face.
+  const facesEast = normal.x.abs().greaterThan(normal.z.abs());
+  const aside: Flatten = (v) => facesEast.select(vec2(v.z, v.y.negate()), vec2(v.x, v.y.negate()));
+  const turned: Flatten = (v) => vec2(v.x.mul(0.8).sub(v.z.mul(0.6)), v.x.mul(0.6).add(v.z.mul(0.8))).mul(0.31);
+
+  const color = (name: LayerName, flatten: Flatten): Node<'vec3'> =>
+    sample(textures[name].color, LAYERS[name].tile, flatten).mul(uniform(tint(name)));
   /** East and south parts of the bumps. The image's green points up, which is north. */
   const bumps = (name: LayerName): Node<'vec2'> =>
-    texture(textures[name].normal, plan.div(LAYERS[name].tile)).xy.mul(2).sub(1).mul(vec2(1, -1));
+    sample(textures[name].normal, LAYERS[name].tile, above).xy.mul(2).sub(1).mul(vec2(1, -1));
 
   // Turned and at sizes that do not divide each other, so that no repeat shows from afar.
   const broad = texture(textures.variation, vec2(x.mul(0.94).sub(z.mul(0.34)), x.mul(0.34).add(z.mul(0.94))).div(613));
-  const patches = texture(textures.variation, vec2(z, x).div(97));
-
-  const grassNear = color('grass', plan);
-  const grassFar = color('grass', vec2(x.mul(0.8).sub(z.mul(0.6)), x.mul(0.6).add(z.mul(0.8))).mul(0.31));
-  const lush = vec3(0.78, 0.92, 0.76);
-  const dry = vec3(1.08, 1.04, 0.9);
-  const meadow = mix(grassNear, grassFar, 0.45)
-    .mul(mix(lush, dry, smoothstep(0.3, 0.72, broad.x)))
-    .mul(mix(0.72, 1.2, patches.x));
-  const woods = surface.distant
-    ? smoothstep(0.5, 0.56, broad.y.add(patches.y.mul(0.25)).add(float(1).sub(normal.y).mul(1.2)).sub(0.12))
-    : float(0);
-  const grass = mix(meadow, vec3(0.028, 0.042, 0.02).mul(patches.x.add(0.6)), woods);
-  const earth = color('earth', plan).mul(mix(0.8, 1.2, patches.y));
-  const silt = color('mud', plan);
-  // Seen from the side: from above, a photograph would be stretched down a steep face.
-  const side = normal.x.abs().greaterThan(normal.z.abs()).select(vec2(z, y.negate()), vec2(x, y.negate()));
-  const rock = color('rock', side);
+  const patches = texture(textures.variation, vec2(z, x).div(97)).toVar();
+  const grassNear = color('grass', above).toVar();
 
   const slope = float(1).sub(normal.y);
   // Grain decides who wins where two covers meet, so edges are ragged and not a smooth fade.
-  // The added constant favours grass a little.
-  const grain = luminance(grassNear).sub(luminance(earth)).mul(1.5).add(patches.y.sub(0.5).mul(0.5)).add(0.03);
+  const grain = luminance(grassNear).sub(GRASS_WINS).mul(1.5).add(patches.y.sub(0.5).mul(0.5));
   const worn = urban.mul(0.78).add(smoothstep(0.1, 0.3, slope).mul(0.55));
-  const toEarth = smoothstep(0.12, 0.88, worn.sub(grain)).mul(0.85);
-  const toMud = smoothstep(0.3, 0.7, mud.add(grain.mul(0.4)));
-  const toRock = smoothstep(0.3, 0.42, slope.add(grain.mul(0.05))).mul(toMud.oneMinus());
-
+  const toEarth = smoothstep(0.12, 0.88, worn.sub(grain)).mul(0.85).toVar();
+  const toMud = smoothstep(0.3, 0.7, mud.add(grain.mul(0.4))).toVar();
+  const toRock = smoothstep(0.3, 0.42, slope.add(grain.mul(0.05))).mul(toMud.oneMinus()).toVar();
   // The tide wets the mud: dark and shining low down, paler where it dries at the top.
-  const wet = smoothstep(HIGH_WATER + 0.3, HIGH_WATER - 1.2, y.add(patches.x.sub(0.5).mul(1.2)));
-  const mudColor = silt.mul(mix(1.2, 0.8, wet));
+  const wet = smoothstep(HIGH_WATER + 0.3, HIGH_WATER - 1.2, y.add(patches.x.sub(0.5).mul(1.2))).toVar();
 
   const material = new MeshStandardNodeMaterial();
   material.name = 'terrain';
   material.metalness = 0;
-  material.colorNode = mix(mix(mix(grass, earth, toEarth), rock, toRock), mudColor, toMud);
+  // Most of the ground shows one or two covers, so the others are not read.
+  material.colorNode = Fn(() => {
+    const lush = vec3(0.78, 0.92, 0.76);
+    const dry = vec3(1.08, 1.04, 0.9);
+    const meadow = mix(grassNear, color('grass', turned), 0.45)
+      .mul(mix(lush, dry, smoothstep(0.3, 0.72, broad.x)))
+      .mul(mix(0.72, 1.2, patches.x));
+    const woods = surface.distant
+      ? smoothstep(0.5, 0.56, broad.y.add(patches.y.mul(0.25)).add(slope.mul(1.2)).sub(0.12))
+      : float(0);
+    const ground = mix(meadow, vec3(0.028, 0.042, 0.02).mul(patches.x.add(0.6)), woods).toVar();
+    // Everything the branches share has to exist before the first of them.
+    const weights = vec4(toEarth, toMud, toRock, wet).toVar();
+    If(weights.x.greaterThan(0), () => {
+      ground.assign(mix(ground, color('earth', above).mul(mix(0.8, 1.2, patches.y)), weights.x));
+    });
+    If(weights.z.greaterThan(0), () => {
+      ground.assign(mix(ground, color('rock', aside), weights.z));
+    });
+    If(weights.y.greaterThan(0), () => {
+      ground.assign(mix(ground, color('mud', above).mul(mix(1.2, 0.8, weights.w)), weights.y));
+    });
+    return ground;
+  })();
   material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(0.8, 0.6, wet), toMud);
-  const bump = mix(
-    mix(bumps('grass').mul(0.9), bumps('earth').mul(0.8), toEarth),
-    bumps('mud').mul(mix(0.9, 0.55, wet)),
-    toMud,
-  ).add(bumps('rock').mul(toRock).mul(0.5));
-  material.normalNode = transformNormalToView(normalize(normal.add(vec3(bump.x, 0, bump.y))));
+  const bend = Fn(() => {
+    const bump = vec2(0).toVar();
+    const weights = vec4(toEarth, toMud, toRock, wet).toVar();
+    const detail = smoothstep(BUMPS_END, BUMPS_END * 0.6, positionWorld.distance(cameraPosition)).toVar();
+    If(detail.greaterThan(0), () => {
+      bump.assign(bumps('grass').mul(0.9));
+      If(weights.x.greaterThan(0), () => {
+        bump.assign(mix(bump, bumps('earth').mul(0.8), weights.x));
+      });
+      If(weights.y.greaterThan(0), () => {
+        bump.assign(mix(bump, bumps('mud').mul(mix(0.9, 0.55, weights.w)), weights.y));
+      });
+      If(weights.z.greaterThan(0), () => {
+        bump.addAssign(bumps('rock').mul(weights.z).mul(0.5));
+      });
+      bump.mulAssign(detail);
+    });
+    return bump;
+  })();
+  material.normalNode = transformNormalToView(normalize(normal.add(vec3(bend.x, 0, bend.y))));
   return material;
 }

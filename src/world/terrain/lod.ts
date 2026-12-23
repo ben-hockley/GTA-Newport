@@ -5,10 +5,12 @@ import type { HeightField } from './heights.ts';
 /** Squares along a chunk's side at full detail. Each level has half as many as the one before. */
 export const CHUNK_CELLS = 64;
 export const LEVELS = 5;
-/** How far a simpler level may be from the true ground, per metre of distance: about a pixel. */
-const TOLERANCE = 0.002;
+/** How far a simpler level may be from the true ground, per metre of distance: about two pixels. */
+const TOLERANCE = 0.003;
 /** Chunks this close are drawn even behind the camera, because their shadows may be in view. */
 const ALWAYS_DRAWN = 200;
+/** Error allowed out of view, where only the shadow counts, in metres. */
+const UNSEEN_ERROR = 0.15;
 
 /** Numbers per chunk in a `ChunkList`: the first sample's column and row, and the skirt's depth. */
 export const STRIDE = 3;
@@ -53,11 +55,16 @@ export class ChunkSelector {
   readonly #frustum = new Frustum();
   readonly #matrix = new Matrix4();
   readonly #eye = new Vector3();
+  /** Every chunk, nearest first, and how far away each is. Kept between frames, so it needs little sorting. */
+  readonly #order: Uint16Array;
+  readonly #distances: Float32Array;
 
   constructor(field: HeightField) {
     const count = CHUNK_COLUMNS * CHUNK_ROWS;
     this.lists = Array.from({ length: LEVELS }, () => ({ data: new Float32Array(count * STRIDE), count: 0 }));
     this.#errors = new Float32Array(count * LEVELS);
+    this.#order = Uint16Array.from({ length: count }, (_, chunk) => chunk);
+    this.#distances = new Float32Array(count);
     const { minX, minZ } = field.shape;
     for (let chunk = 0; chunk < count; chunk++) {
       const column = chunk % CHUNK_COLUMNS;
@@ -83,7 +90,7 @@ export class ChunkSelector {
     }
   }
 
-  /** Fills `lists` for a camera whose matrices are up to date. */
+  /** Fills `lists` for a camera whose matrices are up to date, nearest first, so that near ground hides far ground. */
   select(camera: PerspectiveCamera): void {
     this.#matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.#frustum.setFromProjectionMatrix(this.#matrix, camera.coordinateSystem);
@@ -92,13 +99,16 @@ export class ChunkSelector {
     const tolerance = (TOLERANCE * 1.7) / camera.projectionMatrix.elements[5];
     for (const list of this.lists) list.count = 0;
 
-    for (let chunk = 0; chunk < this.#spheres.length; chunk++) {
+    this.#sort();
+    for (const chunk of this.#order) {
       const sphere = this.#spheres[chunk];
       if (!sphere) continue;
-      const distance = Math.max(0, sphere.center.distanceTo(this.#eye) - sphere.radius);
-      if (distance > ALWAYS_DRAWN && !this.#frustum.intersectsSphere(sphere)) continue;
+      const distance = Math.max(0, (this.#distances[chunk] ?? 0) - sphere.radius);
+      const seen = this.#frustum.intersectsSphere(sphere);
+      if (distance > ALWAYS_DRAWN && !seen) continue;
+      const allowed = seen ? distance * tolerance : Math.max(distance * tolerance, UNSEEN_ERROR);
       let level = LEVELS - 1;
-      while (level > 0 && (this.#errors[chunk * LEVELS + level] ?? 0) > distance * tolerance) level--;
+      while (level > 0 && (this.#errors[chunk * LEVELS + level] ?? 0) > allowed) level--;
       const list = this.lists[level];
       if (!list) continue;
       const at = list.count * STRIDE;
@@ -107,6 +117,19 @@ export class ChunkSelector {
       // Deep enough for the worst gap to a neighbour, which may be a chunk further away.
       list.data[at + 2] = 0.1 + 2 * tolerance * (distance + 3 * sphere.radius);
       list.count++;
+    }
+  }
+
+  #sort(): void {
+    this.#spheres.forEach(({ center }, chunk) => {
+      this.#distances[chunk] = center.distanceTo(this.#eye);
+    });
+    for (let i = 1; i < this.#order.length; i++) {
+      const chunk = this.#order[i] ?? 0;
+      const distance = this.#distances[chunk] ?? 0;
+      let j = i - 1;
+      for (; j >= 0 && (this.#distances[this.#order[j] ?? 0] ?? 0) > distance; j--) this.#order[j + 1] = this.#order[j] ?? 0;
+      this.#order[j + 1] = chunk;
     }
   }
 }

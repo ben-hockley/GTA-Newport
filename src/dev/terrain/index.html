@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrain speed test – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 32px auto; max-width: 720px; padding: 0 16px; color: #e8e6e1; font: 16px/1.5 system-ui, sans-serif; background: #1d1f20; }
+      button { padding: 8px 16px; font: inherit; }
+      pre { padding: 12px; overflow: auto; font-size: 13px; background: #2a2d2e; }
+      canvas { display: block; width: 320px; height: 180px; margin: 16px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Terrain speed test</h1>
+    <p>Plug the laptop in and close other programs. The test takes about a minute. Keep this window in front.</p>
+    <button id="start" type="button">Start</button>
+    <button id="copy" type="button" hidden>Copy the results</button>
+    <p id="status" role="status"></p>
+    <canvas id="game" width="320" height="180"></canvas>
+    <pre id="results" hidden></pre>
+    <script type="module" src="/src/dev/terrain/main.ts"></script>
+  </body>
+</html>
