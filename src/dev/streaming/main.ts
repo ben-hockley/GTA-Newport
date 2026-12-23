@@ -5,8 +5,8 @@
  * `depth` is how many rows of houses stand behind those on the roads: 0 to 3, normally 1. `laps`
  * starts driving at once. `draw=0` leaves out the drawing, so that a computer without a graphics
  * card can test the loading alone at full speed. `without` leaves out systems, such as `render/sky`,
- * to find out what they cost. `shadows=1` adds the shadows of the approved Medium preset, until #16
- * does. `panel=0` hides the panel. For example:
+ * to find out what they cost. `panel=0` hides the panel. `graphics`, `with` and the names of effects
+ * in `without` work as in docs/lighting.md. For example:
  * `npm run shot -- --page "/dev/streaming?panel=0" --cam city-aerial`.
  */
 import { WebGPURenderer } from 'three/webgpu';
@@ -24,11 +24,12 @@ import { runInBrowser } from '../../engine/browser.ts';
 import { Game } from '../../engine/game.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { loadSystems, SystemOrder, systems } from '../../engine/registry.ts';
+import { settings } from '../../engine/settings.ts';
 import { clock } from '../../render/sky/clock.ts';
 import { currentSky } from '../../render/sky/sky.system.ts';
 import { streaming } from '../../world/streaming/index.ts';
+import { lightStreets } from '../../street-lamps.ts';
 import { loadTerrain } from '../../world/terrain/load.ts';
-import { addCascades } from '../buildings/shadows.ts';
 import { installOverlay } from '../overlay.ts';
 import { city, ringRoad } from './city.ts';
 import { drive } from './drive.ts';
@@ -69,9 +70,11 @@ async function start(): Promise<void> {
   const adapter = 'gpu' in navigator ? await navigator.gpu.requestAdapter() : null;
   if (!adapter) throw new Error('WebGPU is not available. Use an up-to-date desktop Chrome or Edge.');
   const canvas = find('#game', HTMLCanvasElement);
-  const renderer = new WebGPURenderer({ canvas, antialias: true });
+  const renderer = new WebGPURenderer({ canvas, antialias: false });
   await renderer.init();
   graphics.renderer = renderer;
+  const preset = query.get('graphics');
+  if (preset === 'low' || preset === 'medium' || preset === 'high') settings.graphics.preset = preset;
   find('#panel', HTMLDivElement).hidden = query.get('panel') === '0';
 
   await loadSystems();
@@ -85,15 +88,8 @@ async function start(): Promise<void> {
   camera.lookAt(0, 1, -20);
   camera.updateProjectionMatrix();
   await game.start();
+  if (drawn) await lightStreets();
   installOverlay(game);
-  const beforeDraw = query.get('shadows') === '1' ? addCascades(game.scene) : undefined;
-  renderer.shadowMap.enabled = beforeDraw !== undefined;
-  if (beforeDraw) {
-    graphics.setDraw((own, scene, eye) => {
-      beforeDraw();
-      own.render(scene, eye);
-    });
-  }
   if (!drawn) graphics.setDraw(() => undefined);
   runInBrowser(game, canvas, fail);
 

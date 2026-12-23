@@ -65,12 +65,14 @@ There is none. Close to a street, what is hidden behind the first row costs litt
 
 ## What it costs
 
-The made-up city of `/dev/streaming` has 13,996 buildings. These are the worst frames with the three shadow maps of [decision 001](decisions/001-renderer.md), and with the ground, props and sky, against a limit of 250 draw calls and 1.2 million triangles for a district:
+The made-up city of `/dev/streaming` has 13,941 buildings. These are the worst frames on Medium, with all shadow maps, the ground, props and sky:
 
-| Camera | Draw calls | Million triangles |
-| --- | --- | --- |
-| Along a terrace in Pill | 105 | 1.19 |
-| Westgate Square | 104 | 0.91 |
+| Camera | Draw calls | Million triangles | The same without buildings |
+| --- | --- | --- | --- |
+| Along a terrace in Pill | 181 | 2.24 | 50 and 0.96 |
+| Westgate Square | 175 | 1.83 | 54 and 0.85 |
+
+The whole frame may have 400 draw calls and 2.5 million triangles. A district may have 250 and 1.2 million before characters and vehicles, so these views have too many triangles for that. Most of the excess is the ground: 0.35 million in the picture, and 0.29 million more in each shadow map.
 
 Ten laps of the ring road at 180 km/h, without drawing, on a machine with no graphics card: no chunk was missing under the car or 100 m ahead of it, no frame passed 34 ms, meshes stayed at 150 MB, and the JavaScript heap moved between 186 and 223 MB without growing. Uploads to a real graphics card are not measured yet. The buttons on `/dev/streaming` do that.
 
