@@ -4,6 +4,7 @@
  */
 import { Break, dot, float, Fn, fract, If, interleavedGradientNoise, Loop, max, mix, normalize, perspectiveDepthToViewZ, pow, reflect, screenCoordinate, smoothstep, uniform, uv, vec2, vec3, vec4, getScreenPosition, getViewPosition } from 'three/tsl';
 import type { Node, TextureNode, UniformNode } from 'three/webgpu';
+import { colourTowards } from './height-fog.ts';
 import type { View } from './view.ts';
 
 export interface ReflectionInput {
@@ -23,7 +24,7 @@ const REFINE = 4;
 /** Changes every frame, so that upscaling averages the noise away. */
 export const reflectionNoise = uniform(0);
 
-/** Colour that the ground reflects, and in alpha how much of the ground's own colour it replaces. */
+/** What to add to the ground's colour. It is negative where something darker than the sky is reflected. */
 export function wetReflections({ picture, depth, normalAt, roughnessAt, view, steps }: ReflectionInput, wetness: UniformNode<'float'>): Node<'vec4'> {
   const viewZAt = (at: Node<'vec2'>): Node<'float'> => perspectiveDepthToViewZ(depth.sample(at).level(float(0)).r, view.near, view.far);
   return Fn(() => {
@@ -84,7 +85,12 @@ export function wetReflections({ picture, depth, normalAt, roughnessAt, view, st
         // One lamp must not turn into a few glaring dots.
         const seen = picture.sample(spot).level(float(0)).rgb;
         const limited = seen.div(max(max(seen.r, seen.g), seen.b).div(view.white.mul(6)).max(1));
-        result.assign(vec4(limited.mul(amount), amount));
+        // The material already reflects the sky. What stands in front of the sky takes that away again, so that walls
+        // and posts leave dark reflections.
+        const sky = colourTowards(normalize(view.world.mul(vec4(direction, 0)).xyz));
+        // Rough ground has a weaker sky in it than this, so not all of it goes.
+        const change = limited.sub(sky);
+        result.assign(vec4(change.max(0).add(change.min(0).mul(0.6)).mul(amount), amount));
       });
     });
     return result;

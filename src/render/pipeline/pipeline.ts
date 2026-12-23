@@ -200,8 +200,7 @@ export class Pipeline {
       colour = colour.mul(isSky.select(float(1), lost.oneMinus()));
     }
     if (reflections) {
-      const seen = reflections.sample(at);
-      colour = colour.mul(seen.a.oneMinus()).add(seen.rgb);
+      colour = colour.add(reflections.sample(at).rgb).max(colour.mul(0.3));
     }
     const direction = normalize(view.world.mul(vec4(normalize(inView), 0)).xyz).toVar();
     const { colour: fog, share } = mistTowards(view.position, direction, isSky.select(float(9000), away));

@@ -11,7 +11,7 @@ export const mist = {
 };
 
 /** Same colour as the sky's haze, so that both end in the horizon behind them. See `hazeColour` in `shader.ts`. */
-function colourTowards(direction: Node<'vec3'>): Node<'vec3'> {
+export function colourTowards(direction: Node<'vec3'>): Node<'vec3'> {
   const u = skyUniforms;
   const across = dot(direction.xz, u.sunAcross).toVar();
   return mix(mix(u.hazeAway, u.hazeSide, clamp(across.add(1), 0, 1)), u.hazeSun, pow(clamp(across, 0, 1), float(7)));

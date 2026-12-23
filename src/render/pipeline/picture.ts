@@ -48,7 +48,7 @@ export class Picture {
     this.#limitOutput();
     this.lighting.update(camera, lamps, dt);
     // Damp nights and early mornings have it; the middle of the day has almost none.
-    mist.density.value = 0.0006 + 0.0016 * sky.darkness + 0.002 * surfaceState.wetness.value;
+    mist.density.value = 0.001 + 0.0012 * sky.darkness + 0.002 * surfaceState.wetness.value;
     this.#pipeline?.render(dt, sky.darkness);
   }
 
