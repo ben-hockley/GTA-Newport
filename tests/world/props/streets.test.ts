@@ -1,7 +1,11 @@
+import { PerspectiveCamera } from 'three/webgpu';
 import { describe, expect, test } from 'vitest';
+import { PROP_LIST } from '../../../src/world/props/catalogue.ts';
 import type { DistrictProps } from '../../../src/world/props/districts.ts';
 import { checked, override } from '../../../src/world/props/districts.ts';
-import { dress, Dresser, groundOf, isSolid, type Look, type Strip, WALKWAY } from '../../../src/world/props/scatter.ts';
+import { type DrawList, PropField } from '../../../src/world/props/field.ts';
+import { buildMeshes, CLUSTER_INDICES, LAYERS } from '../../../src/world/props/library.ts';
+import { dress, Dresser, groundOf, isSolid, type Look, Path, type Strip, WALKWAY } from '../../../src/world/props/scatter.ts';
 import { Carriageways, dressStreets, signalState } from '../../../src/world/props/streets.ts';
 import { distanceToLine, roadPoints } from '../../../tools/map/geometry.ts';
 import { map, profiles } from './data.ts';
@@ -66,6 +70,46 @@ describe('the whole map', () => {
     }
     expect([...seen].sort()).toEqual([0, 1, 2, 3]);
   });
+});
+
+test('from any street, props leave most of the district budget to everything else', () => {
+  const meshes = buildMeshes(PROP_LIST);
+  const field = new PropField(meshes, () => 0);
+  field.add(all);
+  const camera = new PerspectiveCamera(60, 16 / 9, 0.1, 1500);
+  // docs/decisions/001-renderer.md
+  const CASCADES = 3;
+  const QUALITY_HIGH = 1.4;
+  const most = { draws: 0, triangles: 0 };
+  const passes = new Map<string, number>();
+  let clusters = 0;
+  const list: DrawList = {
+    add(layer, near, _slot, _first, count) {
+      // Glass casts no shadow, and neither does anything far away.
+      const times = near && LAYERS[layer] !== 'glass' ? 1 + CASCADES : 1;
+      passes.set(`${String(layer)} ${String(near)}`, times);
+      clusters += count * times;
+    },
+  };
+  for (const road of map.roads.roads) {
+    const path = new Path(roadPoints(road, map.roads) ?? []);
+    for (let s = 5; s < path.length; s += 40) {
+      for (const way of [1, -1]) {
+        const { x, z, tx, tz } = path.at(s);
+        camera.position.set(x, 1.7, z);
+        camera.lookAt(x + tx * way, 1.7, z + tz * way);
+        passes.clear();
+        clusters = 0;
+        field.collect(camera, QUALITY_HIGH, list);
+        most.draws = Math.max(most.draws, [...passes.values()].reduce((sum, times) => sum + times, 0));
+        most.triangles = Math.max(most.triangles, (clusters * CLUSTER_INDICES) / 3);
+      }
+    }
+  }
+  // Of 250 draw calls and 1.2 million triangles for a district.
+  expect(most.draws).toBeGreaterThan(0);
+  expect(most.draws).toBeLessThanOrEqual(12);
+  expect(most.triangles).toBeLessThan(300_000);
 });
 
 const LOOKS: Look[] = ['pedestrian', 'shops', 'homes', 'main', 'verge', 'garden', 'yard'];

@@ -1,10 +1,4 @@
-import {
-  Color,
-  DirectionalLight,
-  Fog,
-  HemisphereLight,
-  WebGPURenderer,
-} from 'three/webgpu';
+import { WebGPURenderer } from 'three/webgpu';
 import { exposeGame } from '../tools/shot/expose.ts';
 import type { CameraPose } from '../tools/shot/pose.ts';
 import { installOverlay } from './dev/overlay.ts';
@@ -13,8 +7,8 @@ import { Game } from './engine/game.ts';
 import { graphics } from './engine/graphics.ts';
 import { loadSystems, systems } from './engine/registry.ts';
 import { gameState } from './engine/state.ts';
-
-const SKY = 0x9fb1bd;
+import { clock } from './render/sky/clock.ts';
+import { currentSky } from './render/sky/sky.system.ts';
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -34,15 +28,8 @@ async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer
   return renderer;
 }
 
-/** TODO-ART: plain light and haze until #15 adds the sky and the sun. The camera faces north from Old Green. */
-function addPlaceholderScene({ scene, camera: { camera } }: Game): void {
-  scene.background = new Color(SKY);
-  scene.fog = new Fog(SKY, 120, 3600);
-
-  const sun = new DirectionalLight(0xfff1dc, 2.6);
-  sun.position.set(-0.6, 0.75, 0.55);
-  scene.add(sun, new HemisphereLight(0xc3d2de, 0x6b6250, 1.5));
-
+/** Until there is a player, the camera faces north from Old Green. */
+function placeCamera({ camera: { camera } }: Game): void {
   camera.far = 6000;
   camera.updateProjectionMatrix();
   camera.position.set(0, 7, 17);
@@ -68,11 +55,19 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   graphics.renderer = await createRenderer(canvas);
   await loadSystems();
   const game = new Game({ systems: systems.list() });
-  addPlaceholderScene(game);
+  placeCamera(game);
   await game.start();
   installOverlay(game);
   runInBrowser(game, canvas, showError);
-  exposeGame({ renderer: graphics.renderer, teleport: holdCamera(game) });
+  exposeGame({
+    renderer: graphics.renderer,
+    teleport: holdCamera(game),
+    setTime: (hours) => {
+      clock.set(hours);
+    },
+    // Only the sky until there is weather.
+    setWeather: (weather) => currentSky()?.setWeather(weather, true),
+  });
 }
 
 const status = find('#status', HTMLParagraphElement);

@@ -1,4 +1,5 @@
-import { BoxGeometry, Group, type Material, Mesh, MeshStandardMaterial, PlaneGeometry } from 'three/webgpu';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { BoxGeometry, type BufferGeometry, Group, type Material, Mesh, MeshStandardMaterial, PlaneGeometry } from 'three/webgpu';
 import type { MaterialName } from '../../engine/materials.ts';
 import type { MaterialLibrary } from '../../render/materials/source.ts';
 import { PROP_NAMES, type PropName } from '../../world/props/catalogue.ts';
@@ -73,11 +74,9 @@ const LENGTH = 130;
 async function fronts(library: MaterialLibrary, object: Group, x: number, out: 1 | -1, height: number, brick: MaterialName): Promise<void> {
   const [wall, stone, paint] = await Promise.all([library.get(brick, { mapping: 'world' }), library.get('dressed-stone', { mapping: 'world' }), library.get('painted-metal', { mapping: 'world' })]);
   const dark = new MeshStandardMaterial({ color: 0x15181a, roughness: 0.12 });
+  const parts = new Map<Material, BufferGeometry[]>();
   const add = (material: Material, w: number, h: number, d: number, dx: number, y: number, z: number): void => {
-    const mesh = new Mesh(new BoxGeometry(d, h, w), material);
-    mesh.position.set(x - out * dx, y, z);
-    mesh.castShadow = mesh.receiveShadow = true;
-    object.add(mesh);
+    parts.set(material, [...(parts.get(material) ?? []), new BoxGeometry(d, h, w).translate(x - out * dx, y, z)]);
   };
   add(wall, LENGTH, height, 8, -4, height / 2, -LENGTH / 2);
   for (const { at } of DOORS) {
@@ -89,6 +88,12 @@ async function fronts(library: MaterialLibrary, object: Group, x: number, out: 1
       add(dark, 1.1, 1.6, 0.04, 0, y, -at - dz - 1.4);
       add(stone, 1.4, 0.12, 0.12, 0, y - 0.88, -at - dz - 1.4);
     }
+  }
+  // One mesh per material, or the stand-ins would cost far more draw calls than the props.
+  for (const [material, boxes] of parts) {
+    const mesh = new Mesh(mergeGeometries(boxes), material);
+    mesh.castShadow = mesh.receiveShadow = true;
+    object.add(mesh);
   }
 }
 
