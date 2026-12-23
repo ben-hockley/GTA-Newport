@@ -1,6 +1,8 @@
 import {
   abs,
   attribute,
+  cameraPosition,
+  clamp,
   float,
   floor,
   Fn,
@@ -9,6 +11,7 @@ import {
   interleavedGradientNoise,
   max,
   mix,
+  normalWorldGeometry,
   positionLocal,
   positionWorld,
   screenCoordinate,
@@ -66,6 +69,27 @@ function patchState(): Node<'float'> {
 /** How bright a wall is whose lit windows are too small to tell apart, compared with their average. */
 const VEIL = 0.2;
 
+/** How deep glass sits in a wall close by, and how wide a usual window is, in metres. */
+const RECESS = 0.15;
+const PANE = 0.9;
+
+/** One lit window in eight or so is wide or shallow enough to be seen from any side, though only a strip of it. */
+const WIDE = 0.07;
+const STRIP = 0.6;
+
+/**
+ * How much of a window can be seen from the camera's side. From level 2 on the glass is flush with the
+ * wall, so along a street it would shine where the same window close by is hidden in its recess.
+ * `chance` is what decides when the window is lit, from 0 to 1.
+ */
+function inRecess(chance: Node<'float'>): Node<'float'> {
+  const view = positionWorld.sub(cameraPosition);
+  const out = normalWorldGeometry;
+  const across = abs(view.x.mul(out.z).sub(view.z.mul(out.x)));
+  const into = max(abs(view.x.mul(out.x).add(view.z.mul(out.z))), 0.01);
+  return clamp(float(1).sub(across.div(into).mul(RECESS / PANE)), step(chance, WIDE).mul(STRIP), 1);
+}
+
 /**
  * Light from the windows that the shader draws on walls in the far ring. `far.ts` spreads it over the
  * whole wall as soon as windows get small, which is right on average, but night scenes are shown so
@@ -82,10 +106,10 @@ function farWindows(others: Node<'vec3'>): Node<'vec3'> {
   const place = vec2(floor(at.x).add(floor(positionWorld.x.div(9))), floor(at.y).add(floor(positionWorld.z.div(9))));
   const chance = fract(sin(place.x.mul(12.99).add(place.y.mul(78.23))).mul(4375.85));
   const small = smoothstep(0.55, 1.2, max(fwidth(at.x), fwidth(at.y)));
-  const lit = mix(drawn.mul(step(chance, share)), share.mul(0.24 * VEIL), small);
+  const lit = mix(drawn.mul(step(chance, share)).mul(inRecess(chance)), share.mul(0.24 * VEIL).mul(inRecess(float(1))), small);
   const warm = select(group.lessThan(0.5), vec3(1, 0.62, 0.32), vec3(0.9, 0.92, 0.85));
   const light = warm.mul(lit).mul(mix(float(0.05), float(0.42), windowLight.dark));
-  return select(code.greaterThan(FarKind.pattern - 0.001), light, others);
+  return select(code.greaterThan(FarKind.pattern - 0.001), light, others.mul(inRecess(fract(code))));
 }
 
 function withMask(material: Material, mask: Node<'bool'>): NodeMaterial {

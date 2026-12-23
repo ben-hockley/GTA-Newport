@@ -57,7 +57,7 @@ The two outer rings are meshes with *patches*. A patch is a part or a chunk that
 
 In the far ring a building is a few boxes and a roof, 30 to 70 triangles, and the shader draws its windows by day and night. Pieces that are less than 1 m thick, such as garden walls and gutters, are left out. This takes the place of flat pictures of whole blocks. Pictures would be wrong as soon as the player climbs a hill or drives along the ring road, and a block of real shapes is already a single draw call.
 
-At night, streaming uses its own window light for the far ring (`farWindows` in `looks.ts`). The one in the buildings folder spreads some light over the whole wall, which from a hill turned terraces into solid glowing bars.
+At night, streaming uses its own window light for the far ring (`farWindows` in `looks.ts`). The one in the buildings folder spreads some light over the whole wall, which from a hill turned terraces into solid glowing bars. It also dims windows seen from the side, in both outer rings: close by they sit 0.15 m deep in the wall and are hidden from there, but their simpler versions are flush with it.
 
 ### Occlusion culling
 
