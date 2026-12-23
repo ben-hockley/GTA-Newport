@@ -14,7 +14,7 @@ body {
 
 #status {
   position: fixed;
-  left: 24px;
+  right: 24px; /* The figures shown by F3 are on the left. */
   bottom: 24px;
   max-width: min(32rem, calc(100vw - 80px));
   margin: 0;
@@ -23,4 +23,6 @@ body {
   background: rgb(16 22 26 / 85%);
   color: #fff;
   font: 16px/1.5 system-ui, sans-serif;
+  /* Clicks go to the game underneath. */
+  pointer-events: none;
 }

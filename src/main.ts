@@ -4,11 +4,15 @@ import {
   GridHelper,
   Mesh,
   MeshBasicMaterial,
-  PerspectiveCamera,
   PlaneGeometry,
-  Scene,
   WebGPURenderer,
 } from 'three/webgpu';
+import { installOverlay } from './dev/overlay.ts';
+import { runInBrowser } from './engine/browser.ts';
+import { Game } from './engine/game.ts';
+import { graphics } from './engine/graphics.ts';
+import { loadSystems, systems } from './engine/registry.ts';
+import { gameState } from './engine/state.ts';
 
 const SKY = 0x9fb1bd;
 const GROUND = 0x59645f;
@@ -20,7 +24,7 @@ function find<T extends Element>(selector: string, type: new () => T): T {
   return element;
 }
 
-async function start(canvas: HTMLCanvasElement): Promise<void> {
+async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer> {
   // WebGPURenderer would silently fall back to WebGL2, which the game does not support.
   const adapter = 'gpu' in navigator ? await navigator.gpu.requestAdapter() : null;
   if (!adapter) {
@@ -29,11 +33,13 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
 
   const renderer = new WebGPURenderer({ canvas, antialias: true });
   await renderer.init();
+  return renderer;
+}
 
+function addPlaceholderScene({ scene, camera: { camera } }: Game): void {
   // Bare ground at Old Green, the world origin, with 10 m squares. The camera faces north.
-  const scene = new Scene();
   scene.background = new Color(SKY);
-  scene.fog = new Fog(SKY, 10, 140);
+  scene.fog = new Fog(SKY, 10, 400);
 
   const ground = new Mesh(new PlaneGeometry(1000, 1000), new MeshBasicMaterial({ color: GROUND }));
   ground.rotation.x = -Math.PI / 2;
@@ -44,29 +50,44 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   grid.position.set(0, 0.02, -190);
   scene.add(grid);
 
-  const camera = new PerspectiveCamera(60, 1, 0.1, 500);
   camera.position.set(0, 6, 17);
   camera.lookAt(0, 0, -20);
+}
 
-  const resize = (): void => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-  };
-  window.addEventListener('resize', resize);
-  resize();
-
-  await renderer.setAnimationLoop(() => {
-    renderer.render(scene, camera);
-  });
+async function start(canvas: HTMLCanvasElement): Promise<void> {
+  graphics.renderer = await createRenderer(canvas);
+  await loadSystems();
+  const game = new Game({ systems: systems.list() });
+  addPlaceholderScene(game);
+  await game.start();
+  installOverlay(game);
+  runInBrowser(game, canvas, showError);
 }
 
 const status = find('#status', HTMLParagraphElement);
-try {
-  await start(find('#game', HTMLCanvasElement));
-  status.textContent = 'GTA Newport: the project runs. There is nothing to play yet.';
-} catch (error) {
+
+function showError(error: unknown): void {
   console.error(error);
   status.textContent = error instanceof Error ? error.message : String(error);
+  status.hidden = false;
+}
+
+// Out of the way once the player has clicked into the game.
+document.addEventListener('pointerlockchange', () => {
+  status.hidden = document.pointerLockElement !== null;
+});
+
+gameState.onChange((state) => {
+  if (state === 'playing') {
+    status.textContent =
+      'There is nothing to play yet. Press F4 to fly around and F3 for performance figures.';
+  } else if (state === 'paused') {
+    status.textContent = 'Paused. Click the game or press Esc to carry on.';
+  }
+});
+
+try {
+  await start(find('#game', HTMLCanvasElement));
+} catch (error) {
+  showError(error);
 }
