@@ -3,7 +3,6 @@ import { hex } from '../colour.ts';
 import type { Design } from '../design.ts';
 import { room } from '../facade.ts';
 import { surface } from '../looks.ts';
-import { chooseSign } from '../signs.ts';
 import { flatRoof, FLAT, roofClutter } from '../roof.ts';
 import { shopfront } from './shopfront.ts';
 
@@ -93,7 +92,7 @@ export function concreteBlock(d: Design): void {
       }
       for (let s = 1; s <= storeys; s++) b.box(f.frame, 'stone', [0, width], [ground + (s - 1) * storey - 0.12, ground + (s - 1) * storey + 0.14], [0, 0.16], 0.55);
     }
-    if (wear > 0.3 && face === 'front') for (let i = 0; i < 3; i++) b.decal(f.frame, random.pick(['streaks', 'leak', 'rust-run']), random.between(1, width - 1), roof - 0.35, 0, 1.4);
+    if (wear > 0.3 && face === 'front') for (let i = 0; i < 3; i++) f.decal(random.pick(['streaks', 'leak', 'rust-run']), random.between(1, width - 1), roof - 0.35, 0, 1.4);
     f.finish();
   }
   for (const side of ['left', 'right'] as const) {
@@ -145,6 +144,8 @@ export function modernRetail(d: Design): void {
   const brand = random.pick(['#20466a', '#7a2622', '#2f5a45', '#b07a2a', '#4a3560', '#2b2e31']);
   d.set('fascia', surface('painted-metal', brand));
   d.note('brand', brand);
+  d.note('storeys', storeys);
+  d.note('height', Math.round(top * 2));
 
   const f = d.front(0, top, { group: 'shop' });
   const units = Math.max(1, Math.round(width / 14));
@@ -166,11 +167,12 @@ export function modernRetail(d: Design): void {
     b.box(f.frame, 'fascia', [at - 1.5, at - 1.25], [0, head + 0.25], [0, 0.45], 0.2);
     b.box(f.frame, 'fascia', [at + 1.25, at + 1.5], [0, head + 0.25], [0, 0.45], 0.2);
     b.box(f.frame, 'fascia', [at - 1.25, at + 1.25], [head, head + 0.25], [0, 0.45], 0.2);
-    const sign = chooseSign(random, d.plot.trade ?? 'retail', units === 1 ? d.plot.sign : undefined);
+    const sign = d.sign(d.plot.trade ?? random.pick(['retail', 'retail', 'fashion', 'shop']), units === 1 ? d.plot.sign : undefined);
     const tall = Math.min(1.7, (wide * 0.7) / sign.aspect);
     const w = tall * sign.aspect;
     const y = head + 0.45;
     const board = Math.min(tall + 0.3, first - y - 0.1 + (storeys === 1 ? 0.5 : 0));
+    d.note(`sign ${String(u)}`, sign.id);
     b.box(f.frame, 'fascia', [at - w / 2 - 0.6, at + w / 2 + 0.6], [y, y + board], [0, 0.16], 0.2);
     b.picture(f.frame, 'sign', [at - (board * 0.86 * sign.aspect) / 2, y + board * 0.07, board * 0.86 * sign.aspect, board * 0.86], 0.18, sign.uv, hex('#dcd9ce'), 1.2);
     for (let s = 1; s < storeys; s++) {

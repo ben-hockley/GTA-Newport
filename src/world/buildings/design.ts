@@ -4,6 +4,7 @@ import { Facade, homeKind, room } from './facade.ts';
 import { type Look, type Slot, surface, type Surface } from './looks.ts';
 import type { LightGroup, Plot } from './plot.ts';
 import { mix, Random } from './random.ts';
+import { chooseSign, type Sign } from './signs.ts';
 
 export interface WindowOptions {
   /** Middle of the opening. */
@@ -111,6 +112,14 @@ export class Design {
 
   wall(slot: Slot, origin: Point, right: Point, width: number, heights: readonly [number, number], options: { eaves?: boolean; raised?: boolean; group?: LightGroup } = {}): Facade {
     return new Facade(this.b, slot, origin, right, width, heights, { wear: this.wear, drop: this.drop, ...options });
+  }
+
+  /** A sign for a trade that this building does not show yet. */
+  sign(trade: string, wanted?: string): Sign {
+    let sign = chooseSign(this.random, trade, wanted);
+    for (let tries = 0; tries < 8 && this.b.signs.has(sign.id); tries++) sign = chooseSign(this.random, trade);
+    this.b.signs.add(sign.id);
+    return sign;
   }
 
   /** A window with everything around it. */

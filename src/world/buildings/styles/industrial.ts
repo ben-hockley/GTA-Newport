@@ -5,7 +5,7 @@ import { room } from '../facade.ts';
 import { surface } from '../looks.ts';
 import { GUTTERS } from '../palettes.ts';
 import { FLAT } from '../roof.ts';
-import { chooseSign, signsFor } from '../signs.ts';
+import { signsFor } from '../signs.ts';
 
 interface RidgeBack {
   eaves: number;
@@ -13,6 +13,9 @@ interface RidgeBack {
   wall: 'wall' | 'rear';
   over: number;
 }
+
+/** A gable starts this far below the wall's top, so that no light shows between them. */
+const LAP = 0.02;
 
 /** A roof whose gables face the street and the yard. */
 function gabledToStreet(d: Design, { eaves, rise, wall, over }: RidgeBack): void {
@@ -29,8 +32,8 @@ function gabledToStreet(d: Design, { eaves, rise, wall, over }: RidgeBack): void
     b.quad(frame, 'roof', [[0, 0, 0], [long, 0, 0], [long, reach, 0], [0, reach, 0]], { grime: [wear * 0.7, wear * 0.7, wear * 0.2, wear * 0.2] });
     b.part({ ...wallFrame([frame.origin[0], low, (f + k) / 2], frame.right) }, 'gutter', 0, 0, -0.04, { width: long });
   }
-  b.polygon(FLAT, wall, [[0, eaves, 0], [width, eaves, 0], [m, eaves + rise, 0]], { grime: [0.2, 0.2, 0.4] });
-  b.polygon(FLAT, 'rear', [[width, eaves, -depth], [0, eaves, -depth], [m, eaves + rise, -depth]], { grime: [0.2, 0.2, 0.4] });
+  b.polygon(FLAT, wall, [[0, eaves - LAP, 0], [width, eaves - LAP, 0], [m, eaves + rise, 0]], { grime: [0.2, 0.2, 0.4] });
+  b.polygon(FLAT, 'rear', [[width, eaves - LAP, -depth], [0, eaves - LAP, -depth], [m, eaves + rise, -depth]], { grime: [0.2, 0.2, 0.4] });
   if (b.level > 1) return;
   b.part(wallFrame([m, eaves + rise + 0.07, (f + k) / 2], [0, 0, 1]), 'ridge', 0, 0, 0, { width: long });
   // Boards along the slopes of both gables, and the underside of the roof's edge.
@@ -91,13 +94,13 @@ export function warehouse(d: Design): void {
   if (b.level < 3) {
     for (let i = 0; i <= bays; i++) {
       const x = Math.min(Math.max(i * bay, 0.24), width - 0.24);
-      b.box(f.frame, 'wall', [x - 0.24, x + 0.24], [-d.drop, eaves], [0, 0.13], 0.25 + wear * 0.2);
+      b.box(f.frame, 'wall', [x - 0.25, x + 0.25], [-d.drop, eaves], [0, 0.13], 0.25 + wear * 0.2);
     }
     for (let s = 1; s < storeys; s++) b.box(f.frame, 'band', [0, width], [s * storey - 0.12, s * storey + 0.06], [0, 0.04], 0.4);
     b.box(f.frame, 'wall', [0, width], [eaves - 0.25, eaves], [0, 0.17], 0.4);
   }
   for (let x = 0.15; x < width; x += 0.3) f.part('dentil', x, eaves - 0.35, 0.1);
-  for (const x of [bay, width - bay]) if (storeys > 2) f.part('tie-plate', x, storey * 2 - 0.4, 0.14);
+  for (const x of [bay, width - bay]) if (storeys > 2) f.part('tie-plate', x, storey * 2 - 0.55, 0.17);
   b.part(f.frame, 'hoist', width / 2, eaves + rise * 0.28, 0);
   // Painted long ago, and still just readable.
   if (random.chance(0.6)) {
@@ -152,6 +155,8 @@ export function industrialShed(d: Design): void {
   d.set('shutter', surface('roller-shutter', random.pick(['#7b8082', '#4f6473', '#6f6a5c'])));
   d.set('stone', surface('concrete-cast'));
   d.note('trim', trim);
+  d.note('height', Math.round(eaves));
+  d.note('base', base);
 
   const plinth = (f: ReturnType<Design['front']>, length: number, gaps: readonly (readonly [number, number])[]): void => {
     let from = 0;
@@ -185,7 +190,8 @@ export function industrialShed(d: Design): void {
     f.open({ ...opening, reveal: 'frame', glass: room(random, opening, 0, 'office', 'office') });
     f.part('win-office', opening.x + 0.8, opening.y, 0.02, { width: 1.6, height: 1.1 });
   }
-  const sign = chooseSign(random, d.plot.trade ?? 'trade', d.plot.sign);
+  const sign = d.sign(d.plot.trade ?? 'trade', d.plot.sign);
+  d.note('sign', sign.id);
   const tall = Math.min(1.5, (width * 0.5) / sign.aspect, eaves + rise * 0.4 - h - 0.4);
   if (tall > 0.4) {
     const w = tall * sign.aspect;

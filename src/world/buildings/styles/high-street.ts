@@ -90,7 +90,7 @@ export function highStreet(d: Design): void {
     }
   }
   if (random.chance(0.4)) f.part('alarm', random.between(0.4, width - 0.4), ground + 0.12, 0);
-  if (wear > 0.35 && random.chance(wear)) b.decal(f.frame, random.pick(['leak', 'rust-run', 'streaks']), random.between(0.5, width - 0.5), wallTop - 0.8, 0);
+  if (wear > 0.35 && random.chance(wear)) f.decal(random.pick(['leak', 'rust-run', 'streaks']), random.between(0.5, width - 0.5), wallTop - 0.8, 0);
   if (random.chance(0.5)) f.part('downpipe', d.at(0.12), ground - 0.2, 0, { height: wallTop - ground });
   if (random.chance(wear * 0.2)) {
     f.part('bracket-sign', d.at(width - 0.4), ground + 0.4);
@@ -200,12 +200,23 @@ function rest(d: Design, top: number, heights: readonly number[], ground: number
   back.part('soil-pipe', width * 0.9, 0, 0, { height: top });
   back.finish();
   // A flat-roofed store behind the shop.
-  if (depth < 9) return;
-  const [z, deep, high] = [-depth, 3.2, 3.1];
-  const wall = d.back(0, high, { z: z - deep, x: [width * 0.35, width] });
+  if (depth < 9 || random.chance(0.15)) return;
+  const [z, deep, high] = [-depth, random.between(2, 6), random.pick([2.7, 3.1, 3.4, 5.6])];
+  const from = width * random.pick([0.02, 0.35, 0.35, 0.55]);
+  const wall = d.back(0, high, { z: z - deep, x: [from, width] });
+  const wide = width - from;
+  if (random.chance(0.6)) d.door(wall, { x: wide * 0.3, y: 0.05, part: 'door-plank', height: 2.1, fill: 'planks', step: false });
+  if (wide > 2.8 && random.chance(0.6)) d.window(wall, { x: wide * 0.72, y: 1.1, width: 0.9, height: 1.0, floor: 0, part: 'win-upvc', kind: 'store', group: 'shop' });
+  if (high > 5) d.window(wall, { x: wide * 0.5, y: 3.7, width: 1.0, height: 1.2, floor: 2.9, part: 'win-sash', sill: 'sill-brick', upstairs: true });
   wall.finish();
-  d.end('left', 0, high, { x: width * 0.35, z: [z, z - deep] }).finish();
+  d.end('left', 0, high, { x: from, z: [z, z - deep] }).finish();
   d.end('right', 0, high, { z: [z, z - deep] }).finish();
-  b.polygon(FLAT, 'flat', [[width * 0.35, high, z], [width, high, z], [width, high, z - deep], [width * 0.35, high, z - deep]]);
-  b.solidBox([width * 0.35, -d.drop, z - deep], [width, high, z]);
+  // Felt or slates that fall to the yard.
+  const fall = random.chance(0.5) ? 0 : 0.9;
+  b.polygon(FLAT, fall ? 'roof' : 'flat', [[width, high + fall, z], [width, high, z - deep], [from, high, z - deep], [from, high + fall, z]]);
+  if (fall) {
+    b.polygon(FLAT, 'rear', [[from, high - 0.02, z - deep], [from, high - 0.02, z], [from, high + fall, z]]);
+    b.polygon(FLAT, 'rear', [[width, high - 0.02, z], [width, high - 0.02, z - deep], [width, high + fall, z]]);
+  }
+  b.solidBox([from, -d.drop, z - deep], [width, high, z]);
 }

@@ -1,5 +1,7 @@
 import { type Builder, type Frame, type Glass, type PartOptions, type Point, type RoomKind, wallFrame } from './builder.ts';
+import type { DecalName } from '../../engine/materials.ts';
 import type { Rgb } from './colour.ts';
+import { decalCells } from './decals.ts';
 import type { Slot } from './looks.ts';
 import type { LightGroup } from './plot.ts';
 import type { Random } from './random.ts';
@@ -35,6 +37,16 @@ interface WallOptions {
 }
 
 const SPREAD = 0.22;
+/** Behind every window and door, but in front of the back of a parapet. */
+const BACKING = -0.28;
+
+interface Stain {
+  name: DecalName;
+  x: number;
+  y: number;
+  z: number;
+  scale: number;
+}
 
 /** One flat wall: say what is in it, then `finish` to make the wall around the openings. */
 export class Facade {
@@ -46,6 +58,7 @@ export class Facade {
   readonly #slot: Slot;
   readonly #options: WallOptions;
   readonly #openings: Opening[] = [];
+  readonly #decals: Stain[] = [];
 
   constructor(builder: Builder, slot: Slot, origin: Point, right: Point, width: number, [bottom, top]: readonly [number, number], options: WallOptions) {
     this.#builder = builder;
@@ -65,6 +78,28 @@ export class Facade {
     this.#builder.part(this.frame, name, x, y, z, { grime: this.#options.wear * 0.25, ...options });
   }
 
+  /** A stain or notice on the wall itself. It keeps clear of the openings, and is left out where there is no room. */
+  decal(name: DecalName, x: number, y: number, z: number, scale = 1): void {
+    this.#decals.push({ name, x, y, z, scale });
+  }
+
+  #place({ name, x, y, z, scale }: Stain): void {
+    const cell = decalCells.get(name);
+    if (!cell) return;
+    const half = (cell.height * scale) / 2;
+    let [left, right] = [0, this.width];
+    for (const o of this.#openings) {
+      if (y + half < o.y - 0.1 || y - half > o.y + o.height + 0.3) continue;
+      if (x > o.x - 0.12 && x < o.x + o.width + 0.12) return;
+      if (o.x > x) right = Math.min(right, o.x - 0.12);
+      else left = Math.max(left, o.x + o.width + 0.12);
+    }
+    const width = Math.min(cell.width * scale, right - left);
+    if (width < 0.3) return;
+    const middle = Math.min(Math.max(x, left + width / 2), right - width / 2);
+    this.#builder.decal(this.frame, name, middle, y, z, width / cell.width);
+  }
+
   finish(): void {
     const { drop = 0, group = 'home', raised = false } = this.#options;
     const builder = this.#builder;
@@ -78,6 +113,12 @@ export class Facade {
       return;
     }
     this.#wall(bottom);
+    for (const stain of this.#decals) this.#place(stain);
+    // Where walls, frames and sills meet, a pixel can fall between them. This is what it shows.
+    if (builder.level < 2 && width > 0.5) {
+      const [x0, x1, y1] = [0.01, width - 0.01, top - 0.02];
+      builder.quad(frame, this.#slot, [[x0, bottom, BACKING], [x1, bottom, BACKING], [x1, y1, BACKING], [x0, y1, BACKING]], { grime: [1, 1, 1, 1], shade: [0.3, 0.3, 0.3, 0.3] });
+    }
     for (const opening of this.#openings) this.#opening(opening);
   }
 

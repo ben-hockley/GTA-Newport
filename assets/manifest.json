@@ -550,13 +550,13 @@
       "textures": { "max": 2048 },
       "output": "assets/buildings/kit.glb",
       "built": {
-        "key": "cb2065433afa1345b1f782784d9770bf11fc6f385d6d0c2374cc84c52d983d04",
-        "triangles": [9003, 2644],
+        "key": "9ed24d1dc5b953302119502a3d449e4d95c393a2527288747ac6d741e97c766f",
+        "triangles": [9067, 2708],
         "files": [
           {
             "path": "assets/buildings/kit.glb",
-            "bytes": 287044,
-            "sha256": "270ce245652eeae3c4393f25856546ec0f8ffd339e2cd2d4765d6aa884cf3c1d"
+            "bytes": 288476,
+            "sha256": "1cee1914063cd76464c7cd5c1732be4d4ee16177294db0a26faabc29a5786388"
           }
         ]
       }

@@ -1,4 +1,4 @@
-import { differences, generateBuilding } from './generate.ts';
+import { type Building, differences, generateBuilding } from './generate.ts';
 import type { BuildingStyle, Plot } from './plot.ts';
 import { mix, Random } from './random.ts';
 import { chooseSign } from './signs.ts';
@@ -60,6 +60,15 @@ export const LEAST_DIFFERENCES = 3;
 
 const NO_KIT = new Map<never, never>();
 
+/** Doors are at eye level, so a second one of the same kind and colour is noticed at once. */
+function alike(before: Building | undefined, { features }: Building): boolean {
+  if (!before) return false;
+  const door = (from: Building['features']): string => `${from.get('door') ?? ''} ${from.get('door type') ?? ''}`;
+  return differences(before.features, features) < LEAST_DIFFERENCES || (features.has('door') && door(before.features) === door(features));
+}
+
+const repeats = ({ signs }: Building, names: ReadonlySet<string>, own?: string): boolean => [...signs].some((sign) => sign !== own && names.has(sign));
+
 /** Fills one side of a street. No two neighbours look the same, and no two shops share a name. */
 export function buildingRow({ from, to, style, seed, width, depth, ground = () => 0, wear = 0.45, storeys, names = new Set() }: RowOptions): Plot[] {
   const random = new Random(mix(seed, 11));
@@ -87,7 +96,7 @@ export function buildingRow({ from, to, style, seed, width, depth, ground = () =
 
   const plots: Plot[] = [];
   let at = 0;
-  let before: ReadonlyMap<string, string> | undefined;
+  let before: Building | undefined;
   lots.forEach((lot, i) => {
     const full = (lot.width + lot.gap) * scale;
     const own = full - lot.gap * scale;
@@ -122,12 +131,13 @@ export function buildingRow({ from, to, style, seed, width, depth, ground = () =
       }
       if (plot.sign !== undefined) names.add(plot.sign);
     }
-    let { features } = generateBuilding(plot, 3, NO_KIT);
-    for (let tries = 0; before && differences(before, features) < LEAST_DIFFERENCES && tries < 20; tries++) {
+    let building = generateBuilding(plot, 3, NO_KIT);
+    for (let tries = 0; tries < 30 && (alike(before, building) || repeats(building, names, plot.sign)); tries++) {
       plot.seed = mix(plot.seed, 13);
-      ({ features } = generateBuilding(plot, 3, NO_KIT));
+      building = generateBuilding(plot, 3, NO_KIT);
     }
-    before = features;
+    for (const sign of building.signs) names.add(sign);
+    before = building;
     plots.push(plot);
   });
   return plots;

@@ -113,6 +113,8 @@ export class Builder {
   readonly batches: Batches = new Map();
   readonly windows: LitWindow[] = [];
   readonly solids: Solid[] = [];
+  /** The ids of its shop signs. */
+  readonly signs = new Set<string>();
   readonly level: Level;
   readonly #kit: Kit;
   readonly #look: Look;

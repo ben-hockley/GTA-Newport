@@ -38,6 +38,8 @@ export interface Building {
   solids: Solid[];
   /** What a passer-by would notice, for telling neighbours apart. */
   features: ReadonlyMap<string, string>;
+  /** The names over its doors, as ids in signs.json. */
+  signs: ReadonlySet<string>;
 }
 
 /** The same plot always gives the same building, and its levels match each other. */
@@ -47,8 +49,8 @@ export function generateBuilding(plot: Plot, level: Level, kit: Kit): Building {
   const slide = new Random(mix(plot.seed, 4)).between(0, 50);
   const builder = new Builder(level, kit, look, slide);
   STYLES[plot.style](new Design(plot, builder, look, features));
-  const { batches, windows, solids } = builder;
-  return { plot, level, batches, windows, solids, features };
+  const { batches, windows, solids, signs } = builder;
+  return { plot, level, batches, windows, solids, features, signs };
 }
 
 /** How many features of two buildings differ. */

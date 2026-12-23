@@ -29,8 +29,11 @@ export function semiDetached(d: Design): void {
     const x0 = side * half;
     const from = (x: number): number => (side === 0 ? half - x : half + x);
     d.set('wall', d.aged(brick));
-    d.set('frame', surface('painted-metal', random.pick(['#cbc9c2', '#cbc9c2', '#c6c4bb', '#4a3428'])));
-    d.set('door', surface('painted-metal', random.pick(DOORS)));
+    const [frame, door] = [random.pick(['#cbc9c2', '#cbc9c2', '#c6c4bb', '#4a3428']), random.pick(DOORS)];
+    d.set('frame', surface('painted-metal', frame));
+    d.set('door', surface('painted-metal', door));
+    d.note(`frame ${String(side)}`, frame);
+    d.note(`door ${String(side)}`, door);
     const colour = random.pick(WALLS);
     d.note(`upper ${String(side)}`, `${upper} ${colour}`);
     const lower = d.front(0, split, { x: [x0, x0 + half] });
@@ -72,6 +75,7 @@ export function semiDetached(d: Design): void {
     d.set('wall', d.aged(brick));
     const garden = 4.5;
     const drive = random.chance(0.5);
+    d.note(`drive ${String(side)}`, String(drive));
     const gap = [from(half - 0.3), from(half - (drive ? 3.1 : 1.5))].toSorted((a, c) => a - c) as [number, number];
     gardenWall(d, x0 + (side === 1 ? 0.12 : 0), gap[0], garden, 0.7);
     gardenWall(d, gap[1], x0 + half - (side === 0 ? 0.12 : 0), garden, 0.7);

@@ -5,7 +5,7 @@ import { type Facade, room } from '../facade.ts';
 import { surface } from '../looks.ts';
 import { SHOPFRONTS } from '../palettes.ts';
 import type { Trade } from '../plot.ts';
-import { chooseSign, SIGNS } from '../signs.ts';
+import { SIGNS } from '../signs.ts';
 
 export interface ShopfrontOptions {
   /** Left and right ends on the wall. */
@@ -25,7 +25,7 @@ export function shopfront(d: Design, f: Facade, { x: [x0, x1], head, old, trade:
   const { random, b, wear } = d;
   const trade = wanted ?? random.weighted(TRADES);
   const [front, fascia, ink] = random.pick(SHOPFRONTS);
-  const sign = chooseSign(random, trade, named);
+  const sign = d.sign(trade, named);
   const bare = random.chance(0.35);
   d.set('shopfront', surface('painted-metal', old ? front : random.pick(['#6c7274', '#33373a', '#aeada6', front])));
   d.set('fascia', surface('painted-metal', fascia));

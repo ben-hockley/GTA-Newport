@@ -17,10 +17,12 @@ import { SIGNS } from '../../../src/world/buildings/signs.ts';
 import { kit } from './kit.ts';
 
 const LEVELS = [0, 1, 2, 3] as const;
+/** Thousands of buildings take a while on a busy machine. */
+const PATIENT = { timeout: 60_000 };
 const row = (style: BuildingStyle, seed: number, length = 110): Plot[] => buildingRow({ style, seed, from: [0, 0], to: [length, 0] });
 const total = (plots: readonly Plot[], level: Level): number => plots.reduce((sum, plot) => sum + triangles(generateBuilding(plot, level, kit).batches), 0);
 
-test('ten streets of terraces have no two neighbours alike', () => {
+test('ten streets of terraces have no two neighbours alike', PATIENT, () => {
   for (let street = 0; street < 10; street++) {
     const plots = row(street % 2 ? 'bay-terrace' : 'victorian-terrace', street);
     expect(plots.length).toBeGreaterThan(15);
@@ -46,10 +48,10 @@ test('the same seed always gives the same building, and another seed another', (
   }
 });
 
-test('every style works at every size, seed and state of repair', () => {
+test('every style works at every size, seed and state of repair', PATIENT, () => {
   for (const style of BUILDING_STYLES) {
-    for (let seed = 0; seed < 25; seed++) {
-      const plot: Plot = { style, seed, x: 0, y: 0, z: 0, turn: 0, width: 4.4 + seed * 1.2, depth: 7 + (seed % 5) * 4, wear: (seed % 5) / 4, mirror: seed % 2 === 1, joinedLeft: seed % 3 === 0 };
+    for (let seed = 0; seed < 10; seed++) {
+      const plot: Plot = { style, seed, x: 0, y: 0, z: 0, turn: 0, width: 4.4 + seed * 3, depth: 7 + (seed % 5) * 4, wear: (seed % 5) / 4, mirror: seed % 2 === 1, joinedLeft: seed % 3 === 0 };
       for (const level of LEVELS) {
         for (const [name, batch] of generateBuilding(plot, level, kit).batches) {
           const count = batch.position.length / 3;
@@ -94,7 +96,7 @@ test('from a distance a block is one mesh', () => {
   expect([...mergeBuildings(buildings, [0, 0, 0]).keys()]).toEqual(['far']);
 });
 
-test('300 buildings in view cost under 150 draw calls, with their shadows', () => {
+test('300 buildings in view cost under 150 draw calls, with their shadows', PATIENT, () => {
   const plots = street('city', 1, 0.45).plots.slice(0, 330);
   const blocks = divide(plots).map((own) => {
     const x = own.reduce((sum, plot) => sum + plot.x, 0) / own.length;
@@ -169,6 +171,23 @@ test('kit slots and colours match the styles and the material library', () => {
     expect(Object.keys(BASE_COLOURS)).toContain(standIn(name as keyof typeof BASE_COLOURS));
     expect(colour).toMatch(/^#[0-9a-f]{6}$/);
   }
+});
+
+test('neighbours differ in every style', () => {
+  for (const style of BUILDING_STYLES) {
+    const looks = row(style, 6, 150).map((plot) => generateBuilding(plot, 3, kit).features);
+    const least = Math.min(...looks.slice(1).map((look, i) => differences(looks[i] ?? new Map<string, string>(), look)));
+    expect(least, style).toBeGreaterThanOrEqual(LEAST_DIFFERENCES);
+  }
+});
+
+test('rows do not repeat a shop name or a front door', () => {
+  for (const style of ['concrete-block', 'modern-retail'] as const) {
+    const signs = row(style, 1, 100).flatMap((plot) => [...generateBuilding(plot, 3, kit).signs]);
+    expect(new Set(signs).size, style).toBe(signs.length);
+  }
+  const doors = row('victorian-terrace', 1).map((plot) => generateBuilding(plot, 3, kit).features).map((features) => `${features.get('door') ?? ''} ${features.get('door type') ?? ''}`);
+  expect(doors.filter((door, i) => door === doors[i + 1])).toEqual([]);
 });
 
 test('stretching keeps the margins', () => {

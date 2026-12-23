@@ -2,7 +2,6 @@ import { type Point, wallFrame } from '../builder.ts';
 import { hex } from '../colour.ts';
 import type { Design } from '../design.ts';
 import { surface } from '../looks.ts';
-import { chooseSign } from '../signs.ts';
 import { flatRoof, FLAT, hippedRoof } from '../roof.ts';
 
 /** Banks, halls, libraries and offices in Bath stone. */
@@ -20,7 +19,9 @@ export function civicStone(d: Design): void {
   d.set('rear', d.aged(surface(random.chance(0.6) ? 'red-brick-old' : 'yellow-brick')));
   d.set('stone', d.aged(surface('bath-stone'), 0.08));
   d.set('plinth', d.aged(surface('bath-stone-rough')));
-  d.set('frame', surface('painted-metal', random.pick(['#c6c4bb', '#3a3431', '#2c3a34'])));
+  const frame = random.pick(['#c6c4bb', '#3a3431', '#2c3a34']);
+  d.set('frame', surface('painted-metal', frame));
+  d.note('frame', frame);
   d.set('planks', surface('timber-painted', random.pick(['#4a2f22', '#24382f', '#22314a'])));
   d.set('door', surface('painted-metal', random.pick(['#4a2f22', '#24382f', '#22314a'])));
 
@@ -32,6 +33,8 @@ export function civicStone(d: Design): void {
   const round = random.chance(0.55);
   d.note('portico', String(portico));
   d.note('round', String(round));
+  d.note('order', String(order));
+  d.note('storeys', storeys);
   const floor = portico ? 0.9 : 0.45;
 
   // A rusticated ground floor, whose courses stand out as bands.
@@ -95,7 +98,7 @@ export function civicStone(d: Design): void {
   if (b.level < 3) b.box(high.frame, 'stone', [0, width], [roof - 0.45, roof - 0.15], [0, order ? 0.2 : 0.06], 0.3);
   high.part('cornice', width / 2, roof - 0.15, order ? 0.16 : 0, { width: width + (order ? 0.3 : 0) });
   for (let x = 0.25; x < width; x += 0.5) high.part('modillion', x, roof - 0.03, order ? 0.2 : 0.05);
-  const name = chooseSign(random, 'civic', d.plot.sign);
+  const name = d.sign('civic', d.plot.sign);
   d.note('name', name.id);
   high.finish();
 
@@ -126,6 +129,8 @@ export function civicStone(d: Design): void {
       if (b.level > 1) b.box(low.frame, 'stone', [at - 0.28, at + 0.28], [floor, columnTop], [out - 0.75, out - 0.15]);
     }
     b.box(low.frame, 'stone', [l, r], [columnTop, columnTop + 0.95], [0, out], 0.35);
+    // Carries the entablature up to the edges of the roof.
+    b.box(low.frame, 'stone', [l, r], [columnTop + 0.95, columnTop + 1.32], [0, out - 0.12], 0.2);
     const lettering = Math.min(0.62, (wide - 0.6) / name.aspect);
     b.picture(low.frame, 'sign', [x - (lettering * name.aspect) / 2, columnTop + 0.42 - lettering / 2, lettering * name.aspect, lettering], out + 0.006, name.uv, hex('#3a3428'));
     b.part(wallFrame([x, columnTop + 0.9, out], [1, 0, 0]), 'cornice-small', 0, 0, 0, { width: wide + 0.3 });
@@ -137,6 +142,11 @@ export function civicStone(d: Design): void {
       const h = (at: number): number => y + rise * (1 - Math.abs(at - x) / (wide / 2));
       b.polygon(FLAT, 'stone', [[a, h(a) - 0.05, out + 0.14], [c, h(c) - 0.05, out + 0.14], [c, h(c) + 0.2, out + 0.14], [a, h(a) + 0.2, out + 0.14]]);
       b.polygon(FLAT, 'lead', [[a, h(a) + 0.2, out + 0.14], [c, h(c) + 0.2, out + 0.14], [c, h(c) + 0.2, -0.05], [a, h(a) + 0.2, -0.05]]);
+      // Its underside, and the edge along the eaves.
+      b.polygon(FLAT, 'stone', [[a, h(a) + 0.12, -0.05], [c, h(c) + 0.12, -0.05], [c, h(c) + 0.12, out + 0.14], [a, h(a) + 0.12, out + 0.14]], { shade: [0.5, 0.5, 0.5, 0.5] });
+      const [edge, y1] = [s < 0 ? a : c, h(s < 0 ? a : c)];
+      const side: Point[] = [[edge, y1 - 0.05, -0.05], [edge, y1 - 0.05, out + 0.14], [edge, y1 + 0.2, out + 0.14], [edge, y1 + 0.2, -0.05]];
+      b.polygon(FLAT, 'stone', s < 0 ? side : side.toReversed());
     }
     const steps = 5;
     for (let i = 0; i < steps && b.level < 3; i++) b.box(low.frame, 'stone', [l + 0.2, r - 0.2], [i === 0 ? -d.drop : 0, floor - (floor * (i + 0.0)) / steps - floor / steps], [out, out + 0.32 * (i + 1)], 0.35);

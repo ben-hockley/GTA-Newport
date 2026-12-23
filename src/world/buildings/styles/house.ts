@@ -50,8 +50,8 @@ export function houseClutter(d: Design, f: Facade, { free, top }: { free: readon
   if (random.chance(0.3)) f.part('meter-box', first, 0.45);
   if (random.chance(0.5)) f.part('vent', random.pick(free), 0.3);
   // Leaking gutters, rusty fixings and rising damp.
-  if (random.chance(d.wear)) d.b.decal(f.frame, random.pick(['leak', 'rust-run', 'streaks']), random.pick(free), top - random.between(0.9, 1.6), 0);
-  for (const x of [f.width * 0.25, f.width * 0.5, f.width * 0.75]) if (random.chance(d.wear * 0.8)) d.b.decal(f.frame, 'damp', x + random.between(-0.2, 0.2), 0.42, 0.021, random.between(0.8, 1.1));
+  if (random.chance(d.wear)) f.decal(random.pick(['leak', 'rust-run', 'streaks']), random.pick(free), top - random.between(0.9, 1.6), 0);
+  for (const x of [f.width * 0.25, f.width * 0.5, f.width * 0.75]) if (random.chance(d.wear * 0.8)) f.decal('damp', x + random.between(-0.2, 0.2), 0.42, 0.021, random.between(0.8, 1.1));
 }
 
 /** The narrow part at the back of a terraced house, with a yard beside it. */
