@@ -184,7 +184,7 @@ function createMaterial({ colour, normal, orm }: TextureSet): MeshStandardNodeMa
   material.normalNode = mix(bumps, normalView, glass).normalize();
   material.roughnessNode = mix(packed.g, 0.08, glass);
   material.metalnessNode = float(0);
-  material.aoNode = packed.r;
+  material.aoNode = mix(packed.r, 1, glass);
   material.emissiveNode = vec3(1, 0.62, 0.3).mul(lit).mul(lamp.mul(12).add(0.9)).mul(night);
   return material;
 }

@@ -3,7 +3,7 @@ import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { taau } from 'three/addons/tsl/display/TAAUNode.js';
-import { mrt, normalView, output, packNormalToRGB, pass, rtt, sample, unpackRGBToNormal, velocity } from 'three/tsl';
+import { mrt, normalView, output, packNormalToRGB, pass, rtt, sample, unpackRGBToNormal, vec4, velocity } from 'three/tsl';
 import {
   type DirectionalLight,
   type Node,
@@ -51,7 +51,9 @@ export function createPipeline(
     occlusion.samples.value = 12;
     occlusion.useTemporalFiltering = temporal;
     // The game should darken only indirect light. This costs about the same and is simpler.
-    picture = rtt(picture.mul(occlusion.getTextureNode().r), null, null, { resolutionScale: scale });
+    // Not the alpha: the canvas would divide by it again, and the shading would vanish.
+    const shaded = vec4(picture.rgb.mul(occlusion.getTextureNode().r), 1);
+    picture = rtt(shaded, null, null, { resolutionScale: scale });
   }
   if (temporal) {
     picture = taau(picture, depth, scenePass.getTextureNode('velocity'), camera).getTextureNode();
