@@ -34,6 +34,7 @@ function section(top: number): readonly (readonly [out: number, y: number])[] {
  */
 export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
   const positions: number[] = [];
+  // In metres, as the material library wants: u to the right as seen from the river, v up from the foot.
   const uvs: number[] = [];
   const coping: number[] = [];
   const face: number[] = [];
@@ -58,7 +59,10 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       if (side > 0) index.push(a, b, c, b, d, c);
       else index.push(a, c, b, b, c, d);
     };
-    let down = 0;
+    let up = profile.slice(1).reduce((sum, [out, y], i) => {
+      const [before = 0, beforeY = 0] = profile[i] ?? [];
+      return sum + Math.hypot(out - before, y - beforeY);
+    }, 0);
     for (let part = 0; part + 1 < profile.length; part++) {
       const [out0, y0] = profile[part] ?? [0, 0];
       const [out1, y1] = profile[part + 1] ?? [0, 0];
@@ -67,9 +71,9 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       // Every face has its own corners, so that the edges stay sharp.
       for (const { x, z, outX, outZ, along: u } of stations) {
         positions.push(x + outX * out0, y0, z + outZ * out0, x + outX * out1, y1, z + outZ * out1);
-        uvs.push(u, down, u, down + height);
+        uvs.push(-side * u, up, -side * u, up - height);
       }
-      down += height;
+      up -= height;
       for (let i = 0; i + 1 < stations.length; i++) {
         const a = first + i * 2;
         quad(part + 2 < profile.length ? coping : face, a, a + 2, a + 1, a + 3);
@@ -81,7 +85,7 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       const first = positions.length / 3;
       for (const [out, y] of [[0, WALL_FOOT], [WALL_OFFSET, WALL_FOOT], [WALL_OFFSET, top], [0, top]] as const) {
         positions.push(station.x + station.outX * out, y, station.z + station.outZ * out);
-        uvs.push(out, -y);
+        uvs.push(-turn * side * out, y - WALL_FOOT);
       }
       if (turn * side > 0) face.push(first, first + 2, first + 1, first, first + 3, first + 2);
       else face.push(first, first + 1, first + 2, first, first + 2, first + 3);
