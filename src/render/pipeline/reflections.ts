@@ -40,7 +40,7 @@ export function wetReflections({ picture, depth, normalAt, roughnessAt, view, st
       const noise = interleavedGradientNoise(screenCoordinate.xy.add(reflectionNoise.mul(5.588))).toVar();
       const other = fract(noise.mul(7.13).add(reflectionNoise.mul(0.618))).toVar();
       // A rough film stretches lights towards the viewer much more than sideways.
-      const spread = vec3(noise.sub(0.5).mul(0.35), 0, other.sub(0.5)).mul(roughness).mul(0.32);
+      const spread = vec3(noise.sub(0.5).mul(0.3), 0, other.sub(0.5)).mul(roughness).mul(0.6);
       const direction = normalize(reflect(eye, normalize(normal.add(spread)))).toVar();
       // Stops short of the camera, behind which nothing has a place on the screen.
       const toCamera = direction.z.greaterThan(0.001).select(from.z.add(view.near.mul(2)).negate().div(direction.z.max(0.001)), float(REACH));

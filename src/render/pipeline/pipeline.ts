@@ -167,7 +167,7 @@ export class Pipeline {
       this.#upscaler?.forget();
     }
     this.#exposure.exposure.value = toneMappingExposure;
-    this.#exposure.goal.value = 0.2 * (1 - darkness) + 0.05 * darkness;
+    this.#exposure.goal.value = 0.15 * (1 - darkness) + 0.05 * darkness;
     this.#exposure.advance(dt);
     this.#pipeline.render();
   }

@@ -27,7 +27,9 @@ clock.set(7);    // Jump to a time of the same day
 clock.skip(8);   // Sleep for eight hours
 ```
 
-## For the lighting pipeline (#16)
+## For the lighting pipeline
+
+[lighting.md](lighting.md) describes what uses these.
 
 `currentSky()` in `sky.system.ts` gives the running sky.
 
