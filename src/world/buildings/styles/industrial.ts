@@ -36,10 +36,19 @@ function gabledToStreet(d: Design, { eaves, rise, wall, over }: RidgeBack): void
   b.polygon(FLAT, 'rear', [[width, eaves - LAP, -depth], [0, eaves - LAP, -depth], [m, eaves + rise, -depth]], { grime: [0.2, 0.2, 0.4] });
   if (b.level > 1) return;
   b.part(wallFrame([m, eaves + rise + 0.07, (f + k) / 2], [0, 0, 1]), 'ridge', 0, 0, 0, { width: long });
-  // Boards along the slopes of both gables, and the underside of the roof's edge.
+  const y = (x: number): number => eaves + rise * (1 - Math.abs(x - m) / m);
+  // The underside of the roof's edge, all the way round.
+  const under = (x0: number, x1: number, z0: number, z1: number): void => {
+    b.polygon(FLAT, 'frame', [[x0, y(x0) - 0.02, z0], [x1, y(x1) - 0.02, z0], [x1, y(x1) - 0.02, z1], [x0, y(x0) - 0.02, z1]], { shade: [0.5, 0.5, 0.5, 0.5] });
+  };
+  for (const [x0, x1] of [[-over, 0], [width, width + over]] as const) under(x0, x1, k, f);
+  for (const [x0, x1] of [[0, m], [m, width]] as const) {
+    under(x0, x1, 0, f);
+    under(x0, x1, k, -depth);
+  }
+  // Boards along the slopes of both gables.
   for (const [z, front] of [[f, true], [k, false]] as const) {
     for (const [x0, x1] of [[-over, m], [m, width + over]] as const) {
-      const y = (x: number): number => eaves + rise * (1 - Math.abs(x - m) / m);
       const board: Point[] = [[x0, y(x0) - 0.16, z], [x1, y(x1) - 0.16, z], [x1, y(x1) + 0.08, z], [x0, y(x0) + 0.08, z]];
       b.polygon(FLAT, 'frame', front ? board : board.toReversed());
     }

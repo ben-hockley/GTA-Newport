@@ -112,7 +112,7 @@ export function buildingRow({ from, to, style, seed, width, depth, ground = () =
       z,
       turn,
       // Walls that touch overlap by a hair, or the sky would show between them.
-      width: own + (lot.gap === 0 ? 0.008 : 0),
+      width: own + (lot.gap === 0 ? 0.003 : 0),
       depth: depth ?? DEPTHS[lot.style],
       seed: mix(seed, 100 + i),
       street: mix(seed, 7),
