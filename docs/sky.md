@@ -51,4 +51,5 @@ Emit `weatherChanged`. The sky then turns towards that weather's row of `WEATHER
 - The light that the sky gives (`scene.environment`) reads the same map. It is redrawn one small piece at a time, every other frame. A full round takes 72 frames.
 - After a jump in time or an instant change of weather, the map and the light are redrawn at once. With a short `day-minutes`, more tiles are drawn per frame.
 - The sky is drawn after everything solid, so hidden parts cost nothing.
+- To measure it, time `Sky.update` and the picture separately. `GPUTimer` counts from the first pass to the last, and the pieces are drawn early in the frame, so one timer around both also counts the wait between them.
 - The clouds are flat patterns shaded as if they had depth. They cannot be flown through, and they cast no shadows on the ground.
