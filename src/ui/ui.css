@@ -141,7 +141,7 @@
 .ui-tabs button:hover { color: var(--paper); }
 .ui-tabs button[aria-selected='true'] { border-color: var(--amber); color: var(--paper); }
 .ui-pause .ui-resume, .ui-pause .ui-buttons button {
-  padding: 0.4em 1em;
+  padding: 0.4em 0.75em;
   border-radius: 0.2em;
   background: #344044;
   font-weight: 600;
@@ -158,9 +158,10 @@
 .ui-pause .ui-map-frame canvas:focus-visible { outline: 2px solid var(--quiet); outline-offset: -2px; }
 .ui-credit { position: absolute; right: 0; bottom: 0; padding: 0.2em 0.6em; background: rgb(17 22 26 / 80%); color: var(--quiet); font-size: 0.8em; pointer-events: none; }
 .ui-side { display: flex; flex-direction: column; width: 18.5em; }
+.ui-side .ui-note { margin-bottom: 1em; }
 .ui-lists { flex: 1; min-height: 0; overflow: auto; }
 .ui-map-status { margin-bottom: 0.6em; font-size: 1.1em; }
-.ui-buttons { display: flex; gap: 0.6em; margin-bottom: 1.2em; }
+.ui-buttons { display: flex; gap: 0.4em; margin-bottom: 0.5em; }
 .ui-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3em 0.8em; margin-bottom: 1.2em; }
 .ui-legend li { display: flex; align-items: center; gap: 0.5em; }
 .ui-legend canvas { width: 1.7em; height: 1.7em; }

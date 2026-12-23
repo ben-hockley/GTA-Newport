@@ -73,5 +73,5 @@ export function buildSettings(parent: HTMLElement): void {
   slider(looking, 'Camera shake', [0, 1, 0.1], camera.shake, (value) => {
     camera.shake = value;
   });
-  add(parent, 'p', 'ui-note', 'Settings go back to these values when you close the game.');
+  add(parent, 'p', 'ui-note', 'Changes are lost when you close the game.');
 }

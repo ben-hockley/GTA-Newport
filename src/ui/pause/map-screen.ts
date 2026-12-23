@@ -91,6 +91,13 @@ export class MapScreen {
       created.addEventListener('click', action);
       return created;
     };
+    const zoom = (label: string, name: string, factor: number): void => {
+      button(label, () => {
+        this.#zoom(factor, this.#width / 2, this.#height / 2);
+      }).setAttribute('aria-label', name);
+    };
+    zoom('+', 'Zoom in', ZOOM_STEP);
+    zoom('−', 'Zoom out', 1 / ZOOM_STEP);
     button('Find me', () => {
       this.#look(this.#player.x, this.#player.z);
     });
@@ -100,6 +107,7 @@ export class MapScreen {
       this.#canvas.focus();
     });
 
+    add(side, 'p', 'ui-note', 'Drag to move, scroll to zoom');
     const lists = add(side, 'div', 'ui-lists');
     add(lists, 'h2', '', 'Key');
     this.#legend = add(lists, 'ul', 'ui-legend');
@@ -323,6 +331,15 @@ export class MapScreen {
     const { route, waypoint, next, x, z } = this.#guide;
     if (route) {
       const rest = trace([[x, z], ...route.points.slice(next)]);
+      const end = route.points.at(-1);
+      if (end && waypoint) {
+        // On foot from the street to a waypoint away from it.
+        context.setLineDash([4 / this.#scale, 5 / this.#scale]);
+        context.strokeStyle = COLOURS.route;
+        context.lineWidth = 3 / this.#scale;
+        context.stroke(trace([end, waypoint]));
+        context.setLineDash([]);
+      }
       paintRoute(context, rest, Math.max(3, 4.5 / this.#scale));
     }
 
@@ -363,7 +380,7 @@ export class MapScreen {
       const y = this.#screenY(z);
       this.#paintLine(area.english.toUpperCase(), this.#screenX(x), y, 0, size * 0.9, '#aab4b5', 500);
     }
-    if (this.#scale >= 0.5) this.#paintStreetNames(size * 0.9);
+    if (this.#scale >= 0.5) this.#paintStreetNames(size);
   }
 
   /** Below the marker if there is room, and otherwise above or beside it, or not at all. */
@@ -451,7 +468,7 @@ export class MapScreen {
     context.translate(x, y);
     context.rotate(angle);
     context.strokeStyle = COLOURS.outline;
-    context.lineWidth = size * 0.28;
+    context.lineWidth = size * 0.36;
     context.strokeText(text, 0, 0);
     context.fillStyle = colour;
     context.fillText(text, 0, 0);
@@ -491,6 +508,7 @@ export class MapScreen {
         }
       };
     line('Route', stroke(COLOURS.route, 12));
+    if (readings.search) line('Police search', stroke('#56b4e9', 12));
     line('Main road', stroke(COLOURS.motorway, 16));
     line('Street', stroke(COLOURS.street, 12));
     line('No cars', stroke(COLOURS.pedestrian, 10, [12, 7]));
