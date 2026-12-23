@@ -1,0 +1,157 @@
+{
+  "assets": [
+    {
+      "id": "cast-iron-bollard",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/props/bollard.py",
+        "params": {
+          "texture": [512, 1024]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [0.22, 0.996, 0.22],
+      "origin": "base",
+      "lods": [
+        { "triangles": 800 },
+        { "triangles": 240 },
+        { "triangles": 80 }
+      ],
+      "collider": "hull",
+      "textures": { "max": 1024 },
+      "output": "assets/props/cast-iron-bollard.glb",
+      "built": {
+        "key": "b9a3bc86881cf4840fb0a1ce972164b0bf25ec3ff96edafd147653e8e0847f14",
+        "triangles": [780, 210, 66],
+        "files": [
+          {
+            "path": "assets/props/cast-iron-bollard.glb",
+            "bytes": 1161960,
+            "sha256": "310158c2aab80c12284557ba8fadbf0aeb9ad9f4dea71d1a457a21970f5d0d59"
+          }
+        ]
+      }
+    },
+    {
+      "id": "red-brick",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/red_bricks_04",
+        "files": [
+          {
+            "path": "color.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_bricks_04/red_bricks_04_diff_2k.jpg",
+            "sha256": "6f6961031e8a85dc1a09cb6e6891d63d3c9baed8a0598f917856aa863d813828"
+          },
+          {
+            "path": "normal.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_bricks_04/red_bricks_04_nor_gl_2k.jpg",
+            "sha256": "408b1e35c676257d7186db82b457c669e4187a2dd7497c3d6d56b586410cc130"
+          },
+          {
+            "path": "orm.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_bricks_04/red_bricks_04_arm_2k.jpg",
+            "sha256": "b4a0bb6761ffa73074c75664f1f4ee3cc98e0bda226644aafe7239417cd56e56"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "tileMetres": 2.5,
+      "maps": {
+        "color": "color.jpg",
+        "normal": "normal.jpg",
+        "orm": "orm.jpg"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 2048,
+        "orm": 1024
+      },
+      "output": "assets/materials/red-brick",
+      "built": {
+        "key": "9f0daf6bf70b21d611b685aa817c200e917c6d993b0a9313d38bf484cd438d0b",
+        "files": [
+          {
+            "path": "assets/materials/red-brick/color.ktx2",
+            "bytes": 944129,
+            "sha256": "5e20e47e47b3b8c9a4f9f7b659d0fb05733c48ea057ada27bd4640b6453c20c7"
+          },
+          {
+            "path": "assets/materials/red-brick/normal.ktx2",
+            "bytes": 5254236,
+            "sha256": "929021e4005e7b526fd8030547c122c6c820332dfc628ddff0e6e084fe8bb8d9"
+          },
+          {
+            "path": "assets/materials/red-brick/orm.ktx2",
+            "bytes": 1279763,
+            "sha256": "fb70448e38c677ce76e28ff2302c3efd27ba045169296412c70dc7c9c948ec1c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "street-cabinet",
+      "kind": "model",
+      "source": {
+        "type": "download",
+        "page": "https://polyhaven.com/a/utility_box_01",
+        "files": [
+          {
+            "path": "utility_box_01.gltf",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/utility_box_01/utility_box_01_1k.gltf",
+            "sha256": "5b9f8c45f2640c9dd831dc3450529e45b24c987208ddcf73010fe717ce8c454e"
+          },
+          {
+            "path": "textures/utility_box_01_diff_1k.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/utility_box_01/utility_box_01_diff_1k.jpg",
+            "sha256": "6a703a4cdf20c3fc3d0400fa815e5a1834836c96c207bdb57ba9e4a5db3a5532"
+          },
+          {
+            "path": "textures/utility_box_01_nor_gl_1k.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/utility_box_01/utility_box_01_nor_gl_1k.jpg",
+            "sha256": "1c4e377906c13e864c9c7ffbd31a7d86075f28b948bf54872d6ad3ab38a08124"
+          },
+          {
+            "path": "textures/utility_box_01_arm_1k.jpg",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/utility_box_01/utility_box_01_arm_1k.jpg",
+            "sha256": "e65428774e94b6a8aeb7a23802e0af8f1568952ea79e21a7a3475b957e34956b"
+          },
+          {
+            "path": "utility_box_01.bin",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/utility_box_01/utility_box_01.bin",
+            "sha256": "e4249eb754d7802154eed36bb12070dc24c90fc331f355d60ef7570d61fc0f5c"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "James Ray Cock",
+      "entry": "utility_box_01.gltf",
+      "size": [0.52, 1.12, 0.432],
+      "origin": "base",
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 1200 },
+        { "triangles": 300 }
+      ],
+      "collider": "box",
+      "textures": { "max": 1024 },
+      "packedOcclusion": true,
+      "output": "assets/props/street-cabinet.glb",
+      "built": {
+        "key": "eabb7a5c654277d91ac5f219d5baa90cef3c68fa5a2f6e41905d34f84c408d0a",
+        "triangles": [4404, 1200, 300],
+        "files": [
+          {
+            "path": "assets/props/street-cabinet.glb",
+            "bytes": 2552144,
+            "sha256": "1a63c7015ffdd651b09ceeed9cb87f7fbd9bff865be7f18ccde44d9fdd01c0af"
+          }
+        ]
+      }
+    }
+  ]
+}
