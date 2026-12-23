@@ -56,7 +56,7 @@ export function createPipeline(
   if (temporal) {
     picture = taau(picture, depth, scenePass.getTextureNode('velocity'), camera).getTextureNode();
   }
-  const finished = options.bloom === 'on' ? picture.add(bloom(picture, 0.2, 0.4, 1)) : picture;
+  const finished = options.bloom === 'on' ? picture.add(bloom(picture, 0.06, 0.4, 1)) : picture;
   return new RenderPipeline(renderer, finished);
 }
 

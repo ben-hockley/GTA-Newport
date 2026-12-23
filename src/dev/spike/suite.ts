@@ -10,6 +10,7 @@ import { OPTION_NAMES, RUNS, type Options } from './options.ts';
 
 const STORE = 'spike-results';
 const WARMUP = 4;
+const FIRST_FRAMES = 10;
 
 interface Outcome {
   name: string;
@@ -89,6 +90,8 @@ export async function measureCurrent(
   });
   const progress = `Test ${String(index + 1)} of ${String(RUNS.length)}: ${run.name}.`;
   say(`${progress} Leave this window in front.`);
+  // The first frames wait for shaders and textures, which must not use up the warm-up.
+  for (let i = 0; i < FIRST_FRAMES; i++) await new Promise(requestAnimationFrame);
   for (;;) {
     const samples = await measure({ poses, seconds: run.seconds, warmup: WARMUP });
     // The browser stops drawing pages it does not show, so those figures would be wrong.

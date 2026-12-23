@@ -40,15 +40,15 @@ function createCar(): BufferGeometry {
     fill(fill(geometry, 'color', new Color(colour).toArray()), 'glow', glow);
   const [paint, glass, black] = [0xffffff, 0x0b0e10, 0x0a0a0a];
   const parts = [
-    part(new RoundedBoxGeometry(1.78, 0.62, 4.3, 3, 0.2).translate(0, 0.62, 0), paint),
-    part(new RoundedBoxGeometry(1.52, 0.62, 2.3, 3, 0.24).translate(0, 1.1, 0.25), glass),
-    part(new RoundedBoxGeometry(1.36, 0.12, 1.5, 3, 0.05).translate(0, 1.4, 0.3), paint),
+    part(new RoundedBoxGeometry(1.78, 0.62, 4.3, 2, 0.2).translate(0, 0.62, 0), paint),
+    part(new RoundedBoxGeometry(1.52, 0.62, 2.3, 2, 0.24).translate(0, 1.1, 0.25), glass),
+    part(new RoundedBoxGeometry(1.36, 0.12, 1.5, 2, 0.05).translate(0, 1.4, 0.3), paint),
   ];
   for (const x of [-0.6, 0.6]) {
     parts.push(part(new BoxGeometry(0.36, 0.14, 0.06).translate(x, 0.72, -2.14), 0xffffff, [9, 8.4, 7]));
     parts.push(part(new BoxGeometry(0.36, 0.14, 0.06).translate(x, 0.76, 2.14), 0x700808, [4, 0.1, 0.05]));
     for (const z of [-1.35, 1.35]) {
-      const wheel = new CylinderGeometry(0.33, 0.33, 0.24, 28).rotateZ(Math.PI / 2);
+      const wheel = new CylinderGeometry(0.33, 0.33, 0.24, 20).rotateZ(Math.PI / 2);
       parts.push(part(wheel.translate(x * 1.32, 0.33, z), black));
     }
   }
@@ -72,8 +72,9 @@ export function createCars(count: number): Movers {
   mesh.receiveShadow = true;
   // The city is all around the camera, so culling them as one never helps.
   mesh.frustumCulled = false;
+  const random = seeded(5);
   cars.forEach((_, i) => {
-    mesh.setColorAt(i, new Color(PAINTS[(i * 5) % PAINTS.length]));
+    mesh.setColorAt(i, new Color(PAINTS[Math.floor(random() * PAINTS.length)]));
   });
   const group = new Group();
   group.add(mesh);

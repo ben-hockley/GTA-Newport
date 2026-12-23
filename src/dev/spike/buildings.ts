@@ -123,9 +123,9 @@ function bay(faces: Faces, wall: Point, x: number, y: number, w: number, lit: bo
   strip(side, sill + tall / 2 - 0.03, wide, 0.06);
   strip(side, sill, 0.06, tall);
   strip(side + wide - 0.06, sill, 0.06, tall);
-  const [end, start] = [at(side - 0.1, sill - 0.12, -0.1), at(side + wide + 0.1, sill, 0)];
-  const low = end.map((value, i) => Math.min(value, start[i] ?? 0)) as Point;
-  faces.box(low, [wide + 0.2, 0.12, 0.1]);
+  // The front and top of the sill. Its other sides hardly show.
+  faces.add(at(side - 0.1, sill - 0.12, -0.1), right(wide + 0.2), [0, 0.12, 0]);
+  faces.add(at(side - 0.1, sill, -0.1), right(wide + 0.2), inward(0.1));
 }
 
 function createHouse(random: () => number): BufferGeometry {

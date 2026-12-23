@@ -80,7 +80,7 @@ function surface(pattern: Pattern): (u: number, v: number) => Surface {
     const grain = medium(u, v) * 0.4 + fine(u, v) * 0.6;
     if (pattern === 'render' || pattern === 'asphalt') {
       const rough = pattern === 'asphalt' ? 1 : 0.35;
-      const shade = 0.86 + coarse(u, v) * 0.14 + (grain - 0.5) * 0.35 * rough;
+      const shade = 0.9 + coarse(u, v) * 0.05 + (grain - 0.5) * 0.35 * rough;
       return { height: grain * rough * 0.5, shade, roughness: 0.82 + grain * 0.14, joint: 0 };
     }
     const [across, up, gapX, gapY] = courses[pattern];
