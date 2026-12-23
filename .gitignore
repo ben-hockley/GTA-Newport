@@ -1,6 +1,9 @@
 node_modules/
 dist/
 .shots/
+.cache/
+assets/raw/
+__pycache__/
 *.log
 *.local
 .DS_Store
