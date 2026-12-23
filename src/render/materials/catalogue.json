@@ -1,0 +1,515 @@
+{
+  "materials": {
+    "asphalt": {
+      "source": "35f41f618a43",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.0591, 0.0478, 0.0384],
+      "darkest": 0.02,
+      "lightest": 0.106,
+      "roughness": 0.8319,
+      "metalness": 0.003
+    },
+    "asphalt-footway": {
+      "source": "10fe1dafe34f",
+      "tileMetres": 2.08,
+      "colorSize": 1024,
+      "mean": [0.1015, 0.0808, 0.0626],
+      "darkest": 0.0591,
+      "lightest": 0.1118,
+      "roughness": 0.7704,
+      "metalness": 0.0083
+    },
+    "asphalt-worn": {
+      "source": "e02ac16d23ea",
+      "tileMetres": 4,
+      "colorSize": 2048,
+      "mean": [0.2434, 0.2275, 0.2154],
+      "darkest": 0.1411,
+      "lightest": 0.3745,
+      "roughness": 0.9316,
+      "metalness": 0.0033
+    },
+    "bath-stone": {
+      "source": "da2f453c7c36",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.3774, 0.2892, 0.1766],
+      "darkest": 0.269,
+      "lightest": 0.3364,
+      "roughness": 0.5058,
+      "metalness": 0.0025
+    },
+    "bath-stone-rough": {
+      "source": "46c0be03ddf9",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.4511, 0.3507, 0.2482],
+      "darkest": 0.1196,
+      "lightest": 0.5913,
+      "roughness": 0.8328,
+      "metalness": 0.0045
+    },
+    "bath-stone-weathered": {
+      "source": "87e5f9404e8a",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.3015, 0.2466, 0.151],
+      "darkest": 0.1079,
+      "lightest": 0.4263,
+      "roughness": 0.8777,
+      "metalness": 0.0069
+    },
+    "block-paving": {
+      "source": "bf07387a99b4",
+      "tileMetres": 2.4,
+      "colorSize": 1024,
+      "mean": [0.0578, 0.0452, 0.0324],
+      "darkest": 0.0239,
+      "lightest": 0.0796,
+      "roughness": 0.8674,
+      "metalness": 0.0071
+    },
+    "blue-brick": {
+      "source": "7a01acd1f4ec",
+      "tileMetres": 1.5,
+      "colorSize": 1024,
+      "mean": [0.0683, 0.0416, 0.0311],
+      "darkest": 0.0161,
+      "lightest": 0.1323,
+      "roughness": 0.7868,
+      "metalness": 0.0029
+    },
+    "brown-brick": {
+      "source": "fff777f2c557",
+      "tileMetres": 3.8,
+      "colorSize": 2048,
+      "mean": [0.1542, 0.105, 0.0643],
+      "darkest": 0.0396,
+      "lightest": 0.1714,
+      "roughness": 0.963,
+      "metalness": 0.0021
+    },
+    "clay-roof": {
+      "source": "9b9543b06de9",
+      "tileMetres": 2.6,
+      "colorSize": 512,
+      "mean": [0.2796, 0.0961, 0.041],
+      "darkest": 0.0513,
+      "lightest": 0.2017,
+      "roughness": 0.8499,
+      "metalness": 0.0026
+    },
+    "concrete-block": {
+      "source": "c9159f6bb871",
+      "tileMetres": 1.8,
+      "colorSize": 1024,
+      "mean": [0.0631, 0.0504, 0.035],
+      "darkest": 0.0259,
+      "lightest": 0.105,
+      "roughness": 0.9258,
+      "metalness": 0.0018
+    },
+    "concrete-board": {
+      "source": "f70070187573",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.2071, 0.1965, 0.177],
+      "darkest": 0.147,
+      "lightest": 0.2544,
+      "roughness": 0.8218,
+      "metalness": 0.0028
+    },
+    "concrete-cast": {
+      "source": "a3eb7b24c5cf",
+      "tileMetres": 2.7,
+      "colorSize": 1024,
+      "mean": [0.2663, 0.2374, 0.1615],
+      "darkest": 0.189,
+      "lightest": 0.269,
+      "roughness": 0.7372,
+      "metalness": 0.0032
+    },
+    "concrete-ground": {
+      "source": "78b3a3431d28",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.2034, 0.1487, 0.0932],
+      "darkest": 0.1157,
+      "lightest": 0.1899,
+      "roughness": 0.7673,
+      "metalness": 0.0028
+    },
+    "concrete-ribbed": {
+      "source": "cc7e549a367f",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.0962, 0.0787, 0.0561],
+      "darkest": 0.0464,
+      "lightest": 0.1265,
+      "roughness": 0.9478,
+      "metalness": 0.003
+    },
+    "concrete-tile-roof": {
+      "source": "09c72186e278",
+      "tileMetres": 2.8,
+      "colorSize": 1024,
+      "mean": [0.2559, 0.1876, 0.131],
+      "darkest": 0.0688,
+      "lightest": 0.3628,
+      "roughness": 0.7524,
+      "metalness": 0.0116
+    },
+    "corrugated-rusty": {
+      "source": "523a3d07e3d5",
+      "tileMetres": 1.8,
+      "colorSize": 1024,
+      "mean": [0.1942, 0.1886, 0.1821],
+      "darkest": 0.106,
+      "lightest": 0.2866,
+      "roughness": 0.6165,
+      "metalness": 0.0041
+    },
+    "corrugated-steel": {
+      "source": "1bd2b9900e06",
+      "tileMetres": 2.7,
+      "colorSize": 1024,
+      "mean": [0.0997, 0.0981, 0.0831],
+      "darkest": 0.0737,
+      "lightest": 0.1226,
+      "roughness": 0.5213,
+      "metalness": 0.1986
+    },
+    "dressed-stone": {
+      "source": "2374d49b7de8",
+      "tileMetres": 2.5,
+      "colorSize": 1024,
+      "mean": [0.0779, 0.0569, 0.0321],
+      "darkest": 0.0249,
+      "lightest": 0.106,
+      "roughness": 0.8381,
+      "metalness": 0.0061
+    },
+    "earth": {
+      "source": "126d3e4886cc",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.1264, 0.0861, 0.0494],
+      "darkest": 0.0669,
+      "lightest": 0.1255,
+      "roughness": 0.9442,
+      "metalness": 0.003
+    },
+    "granite-setts": {
+      "source": "a68cc3efd25b",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.1649, 0.1473, 0.1237],
+      "darkest": 0.0444,
+      "lightest": 0.3013,
+      "roughness": 0.9218,
+      "metalness": 0.0043
+    },
+    "grass": {
+      "source": "d7d3f08e8bb1",
+      "tileMetres": 1.4,
+      "colorSize": 1024,
+      "mean": [0.1294, 0.1635, 0.0353],
+      "darkest": 0.0425,
+      "lightest": 0.2593,
+      "roughness": 0.2631,
+      "metalness": 0
+    },
+    "grass-rough": {
+      "source": "8e1c6d21365d",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.3238, 0.2387, 0.1086],
+      "darkest": 0.1284,
+      "lightest": 0.4312,
+      "roughness": 0.6851,
+      "metalness": 0.0085
+    },
+    "gravel": {
+      "source": "cacad132d399",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.0816, 0.0805, 0.0758],
+      "darkest": 0.0464,
+      "lightest": 0.144,
+      "roughness": 0.7804,
+      "metalness": 0.0059
+    },
+    "painted-brick": {
+      "source": "9df7f0c55f14",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.3855, 0.327, 0.2703],
+      "darkest": 0.1812,
+      "lightest": 0.4429,
+      "roughness": 0.9292,
+      "metalness": 0.0027
+    },
+    "painted-metal": {
+      "source": "82855f6297ad",
+      "tileMetres": 2.5,
+      "colorSize": 1024,
+      "mean": [0.0235, 0.0494, 0.0736],
+      "darkest": 0.0308,
+      "lightest": 0.0649,
+      "roughness": 0.285,
+      "metalness": 0.002
+    },
+    "paving-granite": {
+      "source": "e8fb34e086e1",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.1689, 0.133, 0.0967],
+      "darkest": 0.0747,
+      "lightest": 0.2222,
+      "roughness": 0.77,
+      "metalness": 0.01
+    },
+    "paving-slabs": {
+      "source": "e5a1cecfe776",
+      "tileMetres": 1.8,
+      "colorSize": 1024,
+      "mean": [0.217, 0.179, 0.1372],
+      "darkest": 0.1118,
+      "lightest": 0.2485,
+      "roughness": 0.8623,
+      "metalness": 0.0058
+    },
+    "pebbledash": {
+      "source": "f2066eb136df",
+      "tileMetres": 1.56,
+      "colorSize": 1024,
+      "mean": [0.3272, 0.2803, 0.2219],
+      "darkest": 0.0845,
+      "lightest": 0.6548,
+      "roughness": 0.7252,
+      "metalness": 0.0049
+    },
+    "red-brick": {
+      "source": "6f6961031e8a",
+      "tileMetres": 2.5,
+      "colorSize": 1024,
+      "mean": [0.1263, 0.0511, 0.02],
+      "darkest": 0.0239,
+      "lightest": 0.1528,
+      "roughness": 0.7971,
+      "metalness": 0.0087
+    },
+    "red-brick-modern": {
+      "source": "a1ae5ba7e630",
+      "tileMetres": 1.35,
+      "colorSize": 1024,
+      "mean": [0.2772, 0.1384, 0.0861],
+      "darkest": 0.1157,
+      "lightest": 0.2397,
+      "roughness": 0.9232,
+      "metalness": 0.0037
+    },
+    "red-brick-old": {
+      "source": "6115ef3edd7c",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.2279, 0.1338, 0.0887],
+      "darkest": 0.0757,
+      "lightest": 0.27,
+      "roughness": 0.9374,
+      "metalness": 0.0036
+    },
+    "render": {
+      "source": "6fd812ed8dd5",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.4083, 0.3673, 0.352],
+      "darkest": 0.2856,
+      "lightest": 0.437,
+      "roughness": 0.9188,
+      "metalness": 0.0022
+    },
+    "render-rough": {
+      "source": "794a309cd768",
+      "tileMetres": 1.8,
+      "colorSize": 1024,
+      "mean": [0.4255, 0.4203, 0.4019],
+      "darkest": 0.3394,
+      "lightest": 0.4829,
+      "roughness": 0.8876,
+      "metalness": 0.0052
+    },
+    "render-worn": {
+      "source": "b55a5ac7b045",
+      "tileMetres": 1.8,
+      "colorSize": 1024,
+      "mean": [0.2454, 0.2242, 0.186],
+      "darkest": 0.064,
+      "lightest": 0.3618,
+      "roughness": 0.854,
+      "metalness": 0.0045
+    },
+    "river-mud": {
+      "source": "9c502efd588a",
+      "tileMetres": 1.87,
+      "colorSize": 1024,
+      "mean": [0.1096, 0.0928, 0.0611],
+      "darkest": 0.0522,
+      "lightest": 0.1343,
+      "roughness": 0.9137,
+      "metalness": 0.0073
+    },
+    "rock": {
+      "source": "297035d0c9c9",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.0987, 0.0696, 0.0441],
+      "darkest": 0.0259,
+      "lightest": 0.1528,
+      "roughness": 0.9579,
+      "metalness": 0.0032
+    },
+    "roller-shutter": {
+      "source": "0aa6835b7da5",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.2179, 0.2316, 0.2426],
+      "darkest": 0.1304,
+      "lightest": 0.2954,
+      "roughness": 0.6327,
+      "metalness": 0.0039
+    },
+    "roofing-felt": {
+      "source": "e0555303a794",
+      "tileMetres": 2.2,
+      "colorSize": 512,
+      "mean": [0.0528, 0.0465, 0.0384],
+      "darkest": 0.0308,
+      "lightest": 0.0737,
+      "roughness": 0.8602,
+      "metalness": 0.0096
+    },
+    "rubble-stone": {
+      "source": "47d50ed57e11",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.2682, 0.2338, 0.1646],
+      "darkest": 0.0894,
+      "lightest": 0.5405,
+      "roughness": 0.7822,
+      "metalness": 0.0089
+    },
+    "rust": {
+      "source": "5b8801674fa5",
+      "tileMetres": 2.2,
+      "colorSize": 1024,
+      "mean": [0.1297, 0.044, 0.0155],
+      "darkest": 0.0259,
+      "lightest": 0.1108,
+      "roughness": 0.7771,
+      "metalness": 0.0061
+    },
+    "rusted-paint": {
+      "source": "dc17baa7c113",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.1066, 0.0746, 0.0572],
+      "darkest": 0.0151,
+      "lightest": 0.2251,
+      "roughness": 0.7035,
+      "metalness": 0.2125
+    },
+    "slate-roof": {
+      "source": "0fd7342268bf",
+      "tileMetres": 2.7,
+      "colorSize": 1024,
+      "mean": [0.0376, 0.0406, 0.0376],
+      "darkest": 0.0151,
+      "lightest": 0.0864,
+      "roughness": 0.6828,
+      "metalness": 0
+    },
+    "steel-cladding": {
+      "source": "ac6136f370a9",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.1448, 0.0192, 0.0087],
+      "darkest": 0.0386,
+      "lightest": 0.0503,
+      "roughness": 0.4461,
+      "metalness": 0.0044
+    },
+    "tactile-paving": {
+      "source": "9898dcfa700f",
+      "tileMetres": 0.8,
+      "colorSize": 512,
+      "mean": [0.5008, 0.4973, 0.3944],
+      "darkest": 0.3999,
+      "lightest": 0.6499,
+      "roughness": 0.5604,
+      "metalness": 0
+    },
+    "timber-painted": {
+      "source": "bc2959b06eb2",
+      "tileMetres": 1.8,
+      "colorSize": 1024,
+      "mean": [0.4606, 0.3853, 0.341],
+      "darkest": 0.3062,
+      "lightest": 0.4536,
+      "roughness": 0.5242,
+      "metalness": 0.0035
+    },
+    "timber-weathered": {
+      "source": "04191d71093d",
+      "tileMetres": 2,
+      "colorSize": 1024,
+      "mean": [0.1232, 0.0918, 0.0641],
+      "darkest": 0.0591,
+      "lightest": 0.1313,
+      "roughness": 0.6742,
+      "metalness": 0.0041
+    },
+    "yellow-brick": {
+      "source": "cf61bcbf52e5",
+      "tileMetres": 1.9,
+      "colorSize": 1024,
+      "mean": [0.4051, 0.2794, 0.1754],
+      "darkest": 0.0776,
+      "lightest": 0.604,
+      "roughness": 0.8408,
+      "metalness": 0.0156
+    }
+  },
+  "decals": {
+    "pixelsPerMetre": 512,
+    "size": 2048,
+    "cells": {
+      "manhole-round": [0, 0, 384, 384],
+      "manhole-square": [384, 0, 384, 384],
+      "gully": [768, 0, 384, 256],
+      "oil-stain": [1152, 0, 384, 384],
+      "moss": [1536, 0, 512, 384],
+      "patch": [0, 384, 512, 512],
+      "patch-worn": [512, 384, 512, 512],
+      "broken-strip-1": [1024, 384, 1024, 256],
+      "broken-strip-2": [1024, 640, 1024, 256],
+      "crack-long": [0, 896, 1024, 192],
+      "streaks": [0, 1088, 1024, 320],
+      "crack-web": [1024, 896, 512, 512],
+      "rust-run": [1536, 896, 128, 512],
+      "leak": [1664, 896, 384, 512],
+      "damp": [0, 1408, 1024, 256],
+      "gum": [1024, 1408, 384, 384],
+      "leaves": [1408, 1408, 640, 384],
+      "tag-1": [0, 1664, 340, 384],
+      "tag-2": [340, 1664, 340, 384],
+      "tag-3": [680, 1664, 344, 384],
+      "tag-4": [1760, 1792, 288, 256],
+      "poster-1": [1024, 1792, 184, 256],
+      "poster-2": [1208, 1792, 184, 256],
+      "poster-3": [1392, 1792, 184, 256],
+      "poster-4": [1576, 1792, 184, 256]
+    }
+  }
+}
