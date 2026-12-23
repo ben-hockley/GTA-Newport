@@ -163,7 +163,10 @@ Committed pictures: [noon](../assets/materials/sheets/sheet-noon.jpg), [dusk](..
 
 - Wet roads look dull until the renderer adds reflections (#16).
 - The shader reads 11 textures per pixel, or 13 for loose surfaces such as asphalt. Its cost has not been measured on the reference laptop.
-- From about 10 m, patches of a wall show another part of the texture, which hides the repeat. Closer than that, bold materials still repeat side by side: `rusted-paint`, `bath-stone-weathered`, `rust`, `rock` and `rubble-stone`. Break up large areas of them with decals, props or a change of material.
+- Between about 10 and 20 m, patches of a wall start to show other parts of the texture, which hides the repeat. Closer than that, bold materials repeat side by side: `bath-stone-weathered`, `rusted-paint`, `rust`, `rock` and `rubble-stone`. Break up large areas of them with decals, props or a change of material.
+- `rock` keeps the most contrast at 50 m, and one pale mark can be found again if you look for it.
+- `bath-stone-weathered` and `rubble-stone` lose their joints with distance and look like stained render at 50 m. `bath-stone-rough` keeps its courses.
+- `red-brick` in clear noon sun leans towards orange. Check it again once the final sky and lighting are in (#15, #16).
 - The example `street-cabinet` prop carries an American-looking warning sign. Replace it with a British one before using the prop on a street.
 
 ## Reference board
