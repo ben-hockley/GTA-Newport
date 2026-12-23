@@ -6,6 +6,7 @@ import type { MapData, Point } from '../map/types.ts';
 import { blur, clamp, fill, mix, smoothstep } from './grid.ts';
 import { fractal } from './noise.ts';
 import type { Profile } from './profiles.ts';
+import { fitRoads } from './roads.ts';
 import { bankFinder, bedAt, type Quay } from './river.ts';
 
 /** Level ground for a landmark. Its height follows from the hill it stands on. */
@@ -292,7 +293,18 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
       }
     }
   }
-  slump(heights, shape, (i) => demands.fixed(i) || (depths[i] ?? 0) > -6);
+  const railways = new Demands(shape);
+  for (const { kind, samples, halfWidth } of profiles) {
+    if (kind !== 'rail') continue;
+    samples.forEach((sample, i) => {
+      const next = samples[i + 1];
+      if (next && sample.support === 'ground' && next.support === 'ground') {
+        railways.add([{ a: [sample.x, sample.z], b: [next.x, next.z], from: sample.y, to: next.y }], halfWidth, false);
+      }
+    });
+  }
+  const roads = fitRoads(heights, shape, map, profiles, (i) => railways.fixed(i) || (depths[i] ?? 0) > -3);
+  slump(heights, shape, (i) => roads[i] !== 0 || demands.fixed(i) || (depths[i] ?? 0) > -6);
 
   const borders = map.districts.districts.map((district) => ({
     urban: URBAN[district.id] ?? 0,

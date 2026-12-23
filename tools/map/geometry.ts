@@ -154,10 +154,77 @@ export function borderPoints(border: readonly string[], map: MapData): Point[] {
   return points;
 }
 
-/** A road's whole line, from its first node to its last. Undefined if a node is missing. */
+/** The radius each class of road turns with where there is room, in metres. */
+const BEND_RADIUS: Readonly<Record<Road['class'], number>> = {
+  motorway: 400,
+  trunk: 180,
+  primary: 120,
+  secondary: 60,
+  residential: 40,
+  service: 25,
+  pedestrian: 20,
+};
+/** How far a rounded bend may cut inside its corner. */
+const MOST_CUT = 7;
+/** Straight road that a bend leaves before a junction, if the road is long enough. */
+const JUNCTION_STRAIGHT = 35;
+/** Largest turn, in radians, and largest length of each piece of a bend. */
+const BEND_STEP = { turn: 0.06, length: 6 };
+
+/** Replaces each corner with an arc that touches both of its sides. The ends stay where they are. */
+export function roundCorners(corners: readonly Point[], radius: number): Point[] {
+  const rounded: Point[] = [];
+  corners.forEach((corner, i) => {
+    const before = corners[i - 1];
+    const after = corners[i + 1];
+    if (!before || !after) {
+      rounded.push(corner);
+      return;
+    }
+    const lengthIn = Math.hypot(corner[0] - before[0], corner[1] - before[1]);
+    const lengthOut = Math.hypot(after[0] - corner[0], after[1] - corner[1]);
+    const [ux, uz] = [(corner[0] - before[0]) / lengthIn, (corner[1] - before[1]) / lengthIn];
+    const [vx, vz] = [(after[0] - corner[0]) / lengthOut, (after[1] - corner[1]) / lengthOut];
+    const turn = Math.atan2(ux * vz - uz * vx, ux * vx + uz * vz);
+    if (Math.abs(turn) < 1e-3) {
+      rounded.push(corner);
+      return;
+    }
+    // Two bends share the side between them. A bend may take more of a side that ends at a junction.
+    const room = (side: number, end: boolean): number =>
+      end ? Math.max(side / 2, side - JUNCTION_STRAIGHT) : side / 2;
+    const half = Math.abs(turn) / 2;
+    const r = Math.min(
+      radius,
+      MOST_CUT / (1 / Math.cos(half) - 1),
+      Math.min(room(lengthIn, i === 1), room(lengthOut, i === corners.length - 2)) / Math.tan(half),
+    );
+    const tangent = r * Math.tan(half);
+    const [startX, startZ] = [corner[0] - ux * tangent, corner[1] - uz * tangent];
+    const steps = Math.max(2, Math.ceil(Math.abs(turn) / Math.min(BEND_STEP.turn, BEND_STEP.length / r)));
+    const side = Math.sign(turn);
+    for (let step = 0; step <= steps; step++) {
+      const angle = (Math.abs(turn) * step) / steps;
+      const [along, aside] = [r * Math.sin(angle), side * r * (1 - Math.cos(angle))];
+      const x = startX + ux * along - uz * aside;
+      const z = startZ + uz * along + ux * aside;
+      rounded.push([Number(x.toFixed(3)), Number(z.toFixed(3))]);
+    }
+  });
+  return rounded.filter((point, i) => {
+    const last = rounded[i - 1];
+    return !last || Math.hypot(point[0] - last[0], point[1] - last[1]) > 0.01;
+  });
+}
+
+/**
+ * The line along the middle of a road, from its first node to its last, with its bends rounded. The
+ * ground, the roads, the street furniture and the map all follow this line. Undefined if a node is
+ * missing.
+ */
 export function roadPoints(road: Road, { nodes }: Roads): Point[] | undefined {
   const from = nodes.find((node) => node.id === road.from);
   const to = nodes.find((node) => node.id === road.to);
   if (!from || !to) return undefined;
-  return [[from.x, from.z], ...(road.via ?? []), [to.x, to.z]];
+  return roundCorners([[from.x, from.z], ...(road.via ?? []), [to.x, to.z]], BEND_RADIUS[road.class]);
 }

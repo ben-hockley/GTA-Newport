@@ -73,11 +73,11 @@ test('skirts are deeper than any gap between neighbouring chunks', () => {
       camera.lookAt(0, 0, 300);
       camera.updateMatrixWorld();
       selector.select(camera);
-      const drawn = new Map<string, { step: number; skirt: number }>();
+      const drawn = new Map<string, { step: number; skirt: number; sunk: number }>();
       selector.lists.forEach(({ data, count }, level) => {
         for (let i = 0; i < count; i++) {
-          const [column = 0, row = 0, skirt = 0] = data.subarray(i * STRIDE, (i + 1) * STRIDE);
-          drawn.set(`${String(column)},${String(row)}`, { step: 2 ** level, skirt });
+          const [column = 0, row = 0, skirt = 0, sunk = 0] = data.subarray(i * STRIDE, (i + 1) * STRIDE);
+          drawn.set(`${String(column)},${String(row)}`, { step: 2 ** level, skirt, sunk });
         }
       });
       expect(drawn.size).toBeGreaterThan(0);
@@ -94,7 +94,7 @@ test('skirts are deeper than any gap between neighbouring chunks', () => {
             return at(first) + ((along - first) / step) * (at(first + step) - at(first));
           };
           for (let n = 0; n < CHUNK_CELLS; n++) {
-            const gap = edge(n, chunk.step) - edge(n, other.step);
+            const gap = edge(n, chunk.step) - chunk.sunk - edge(n, other.step) + other.sunk;
             // The higher side hangs its skirt over the gap.
             if (gap >= chunk.skirt || -gap >= other.skirt) cracks.push(`${key} at ${String(n)}`);
           }
