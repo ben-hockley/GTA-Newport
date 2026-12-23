@@ -61,7 +61,9 @@ export class Backdrop {
       }
     }
 
-    this.#bounds = corners.map((points) => new Sphere().setFromPoints(points));
+    this.#bounds = corners.map((points) =>
+      points.length > 0 ? new Sphere().setFromPoints(points) : new Sphere().makeEmpty(),
+    );
     const starts = [0];
     for (const slice of [...slices, ...slices]) starts.push((starts.at(-1) ?? 0) + slice.length);
     this.#starts = starts;

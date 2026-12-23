@@ -121,9 +121,9 @@ export class ChunkSelector {
   }
 
   #sort(): void {
-    this.#spheres.forEach(({ center }, chunk) => {
-      this.#distances[chunk] = center.distanceTo(this.#eye);
-    });
+    for (let chunk = 0; chunk < this.#spheres.length; chunk++) {
+      this.#distances[chunk] = this.#spheres[chunk]?.center.distanceTo(this.#eye) ?? 0;
+    }
     for (let i = 1; i < this.#order.length; i++) {
       const chunk = this.#order[i] ?? 0;
       const distance = this.#distances[chunk] ?? 0;

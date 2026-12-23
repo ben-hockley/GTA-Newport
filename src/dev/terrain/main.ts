@@ -2,7 +2,9 @@
  * /dev/terrain: measures the GPU time of the terrain alone, without the rest of the frame.
  *
  * Each picture is drawn `REPEATS` times in a frame, so that the graphics card is busy enough to run
- * at full speed. The time for an empty picture is taken off. `?quick` measures a few tiny
+ * at full speed. `average` and `worstView` are the whole picture, so they are upper limits.
+ * `withoutEmpty` takes off the time for an empty picture. That can be too much, because the time
+ * includes any waiting between pictures, so it is a lower limit. Shadows are not included. `?quick` measures a few tiny
  * frames of one view, to check that the page works. Its figures mean nothing.
  */
 import {
@@ -149,8 +151,9 @@ async function run(show: (text: string) => void): Promise<object> {
         const empty = times.get(`${name}/empty`) ?? [];
         const rows = CASES.map((look) => {
           const own = times.get(`${name}/${look}`) ?? [];
-          const added = own.map((time, view) => time - (look === 'empty' ? 0 : (empty[view] ?? 0)));
-          return [look, { average: round(mean(added)), worstView: round(Math.max(...added)) }];
+          const average = mean(own);
+          const withoutEmpty = round(average - mean(empty));
+          return [look, { average: round(average), worstView: round(Math.max(...own)), withoutEmpty }];
         });
         return [name, Object.fromEntries(rows) as object];
       }),
