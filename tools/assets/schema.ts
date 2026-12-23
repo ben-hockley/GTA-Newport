@@ -43,6 +43,11 @@ interface Entry {
   /** SPDX licence id, such as `CC0-1.0`, or `original` for work made for this game. */
   licence: string;
   author: string;
+  /**
+   * Stores colour as UASTC, six times larger on disk. Use it when close shots show square blotches,
+   * which happens on dark or smooth surfaces.
+   */
+  fineColor?: boolean;
   /** Why this asset may use textures over 2048 pixels. */
   textureExemption?: string;
   built?: Built;
