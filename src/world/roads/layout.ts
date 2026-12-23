@@ -278,7 +278,9 @@ export class Junction {
         }
         return true;
       };
-      const least = this.arms.length === 2 && this.radius === 0 ? 8 : 5;
+      // Where a road only changes its width, it does so gently.
+      const taper = Math.abs(next.way.road.width - arm.way.road.width) * (arm.way.road.speedLimitMph > 40 ? 6 : 3);
+      const least = this.arms.length === 2 && this.radius === 0 ? clamp(taper, 8, arm.way.line.length * 0.3) : 5;
       let cut = least;
       for (let s = least; s < limit; s += 0.5) {
         if (!plain(s)) cut = s + 0.5;

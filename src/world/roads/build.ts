@@ -15,11 +15,9 @@ import {
   wayHeight,
 } from './layout.ts';
 import { type Layer, MeshBuilder, type Vertex } from './mesh.ts';
+import { stations, sweep } from './strips.ts';
+import { buildTunnel } from './tunnel.ts';
 
-/** Longest piece of road between two cross-sections. */
-const STATION = 16;
-/** How far the road may be from its own line between two cross-sections, sideways and up. */
-const SLACK = { aside: 0.02, up: 0.012 };
 /** How far the outer edge goes down into the ground. */
 const SKIRT = 0.55;
 /** Width of the dirty strip along a kerb. */
@@ -27,7 +25,6 @@ const GUTTER_WIDTH = 0.55;
 const DECK_DEPTH = 1.1;
 const PARAPET = { height: 1.15, width: 0.3 };
 const BARRIER = { height: 0.85, foot: 0.3, top: 0.1 };
-const TUNNEL = { height: 5.6, margin: 1.2 };
 const ISLAND_HEIGHT = 0.12;
 
 /** Everything the surface of one road is made of. */
@@ -48,57 +45,6 @@ export function crossSection(road: Road, half: number): number[] {
   return [...left, ...left.toReversed().map((d) => -d)];
 }
 
-/** Where cross-sections go: at every bend in the line or its height, and wherever a kerb changes. */
-export function stations(way: Way): number[] {
-  const { line, start, end, drops, arms } = way;
-  const breaks = [start, end];
-  const drop = (from: number, to: number): void => {
-    breaks.push(from - 0.7, from, to, to + 0.7);
-  };
-  for (const { from, to } of drops) drop(from, to);
-  for (const arm of arms) {
-    if (!arm.crossing) continue;
-    const [a, b] = [arm.along(arm.crossing.from), arm.along(arm.crossing.to)];
-    drop(Math.min(a, b), Math.max(a, b));
-  }
-  const sorted = breaks.filter((s) => s >= start && s <= end).sort((a, b) => a - b);
-  const result: number[] = [];
-  for (const s of sorted) {
-    const last = result.at(-1);
-    if (last === undefined) {
-      result.push(s);
-      continue;
-    }
-    if (s - last < 0.05) continue;
-    fit(line, last, s, result);
-  }
-  // Both ends have to stay exact, or the road would not meet the junction.
-  if (result.length > 1) result[result.length - 1] = end;
-  return result;
-}
-
-/** Adds cross-sections up to `to`, close enough together that straight lines between them fit the road. */
-function fit(line: Way['line'], from: number, to: number, result: number[]): void {
-  const [a, b] = [line.at(from), line.at(to)];
-  const length = to - from;
-  let split = length > STATION || line.supportAt(from + 0.01) !== line.supportAt(to - 0.01);
-  for (const t of [0.17, 0.33, 0.5, 0.67, 0.83]) {
-    if (split) break;
-    const spot = line.at(from + length * t);
-    const mix = (p: number, q: number): number => p + (q - p) * t;
-    split =
-      Math.abs(spot.y - mix(a.y, b.y)) > SLACK.up ||
-      Math.hypot(spot.x - mix(a.x, b.x), spot.z - mix(a.z, b.z)) > SLACK.aside ||
-      // Tight bends need more, because the kerbs are further out than the line.
-      spot.tx * a.tx + spot.tz * a.tz < 0.9985;
-  }
-  if (split && length > 1.6) {
-    fit(line, from, from + length / 2, result);
-    fit(line, from + length / 2, to, result);
-  } else {
-    result.push(to);
-  }
-}
 
 /** The kerb and footway behind a line of gutter points, drawn clockwise around the road. */
 interface Side {
@@ -256,7 +202,40 @@ function buildWay(mesh: MeshBuilder, way: Way): void {
       });
     }
     if (run.support === 'bridge') buildDeck(mesh, way, run.along);
-    if (run.support === 'tunnel') buildTunnel(mesh, way, run.along);
+  }
+  buildTactile(mesh, way);
+}
+
+/** The bumpy slabs that tell people who cannot see it that a kerb is lowered. */
+function buildTactile(mesh: MeshBuilder, way: Way): void {
+  const { road, half } = way;
+  const crossings = [...way.drops, ...way.arms.flatMap((arm) => (arm.crossing ? [turned(arm, arm.crossing)] : []))];
+  for (const { from, to } of crossings) {
+    if (from < way.start || to > way.end) continue;
+    for (const side of [1, -1] as const) {
+      const pavement = side === 1 ? road.pavement.left : road.pavement.right;
+      if (pavement < 1.6) continue;
+      const usual = kerbHeight(road, pavement);
+      const rows = [0, 0.8].map((depth) =>
+        [from + 0.1, (from + to) / 2, to - 0.1].map((s) => {
+          const { x, z, tx, tz } = way.line.at(s);
+          const left = side * (half + KERB_WIDTH + depth + 0.01);
+          const kerb = kerbAt(way, s, usual);
+          const y = wayHeight(way, s, side * half) + kerb + depth * FOOTWAY_FALL + (usual - kerb) * (depth / 1.6);
+          return mesh.vertex('tactile-paving', [x + tz * left, y + 0.012, z - tx * left], s, depth);
+        }),
+      );
+      for (let i = 0; i < 2; i++) {
+        const [a = 0, b = 0, c = 0, d = 0] = [rows[0]?.[i], rows[0]?.[i + 1], rows[1]?.[i], rows[1]?.[i + 1]];
+        if (side === 1) {
+          mesh.up('tactile-paving', a, b, c);
+          mesh.up('tactile-paving', b, d, c);
+        } else {
+          mesh.up('tactile-paving', a, c, b);
+          mesh.up('tactile-paving', b, c, d);
+        }
+      }
+    }
   }
 }
 
@@ -265,51 +244,6 @@ function paved(layer: Layer, s: number, d: number, [x, , z]: Vertex): [number, n
   return layer === 'paving-granite' ? [s, d] : [x, -z];
 }
 
-/** Sweeps an outline along a road. Points of the outline are metres left and up, clockwise as seen looking along it. */
-function sweep(
-  mesh: MeshBuilder,
-  layer: Layer,
-  way: Way,
-  along: readonly number[],
-  outline: readonly (readonly [left: number, up: number])[],
-  options: { closed?: boolean; caps?: boolean; base?: (s: number) => number; grime?: number } = {},
-): void {
-  const { closed = true, caps = false, base = (s: number) => way.line.at(s).y, grime = 0.2 } = options;
-  const count = closed ? outline.length : outline.length - 1;
-  const place = (s: number, [left, up]: readonly [number, number]): Vertex => {
-    const { x, z, tx, tz } = way.line.at(s);
-    return [x + tz * left, base(s) + up, z - tx * left];
-  };
-  let v = 0;
-  for (let i = 0; i < count; i++) {
-    const [p, q] = [outline[i], outline[(i + 1) % outline.length]];
-    if (!p || !q) continue;
-    const size = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    let before: [number, number] | undefined;
-    for (const s of along) {
-      const pair: [number, number] = [
-        mesh.vertex(layer, place(s, p), s, v, grime),
-        mesh.vertex(layer, place(s, q), s, v + size, grime),
-      ];
-      if (before) {
-        mesh.triangle(layer, before[0], before[1], pair[0]);
-        mesh.triangle(layer, pair[0], before[1], pair[1]);
-      }
-      before = pair;
-    }
-    v += size;
-  }
-  if (!caps) return;
-  const [first = 0, last = 0] = [along[0], along.at(-1)];
-  for (const [s, forwards] of [[first, false], [last, true]] as const) {
-    const ring = outline.map((p) => mesh.vertex(layer, place(s, p), p[0], p[1], grime));
-    for (let i = 1; i < ring.length - 1; i++) {
-      const [a = 0, b = 0, c = 0] = [ring[0], ring[i], ring[i + 1]];
-      if (forwards) mesh.triangle(layer, a, c, b);
-      else mesh.triangle(layer, a, b, c);
-    }
-  }
-}
 
 /** A plain concrete bridge: underside, edges and parapets. Landmark bridges get their towers and arches elsewhere. */
 function buildDeck(mesh: MeshBuilder, way: Way, along: readonly number[]): void {
@@ -329,25 +263,6 @@ function buildDeck(mesh: MeshBuilder, way: Way, along: readonly number[]): void 
   for (const [side, edge] of [[1, left], [-1, right]] as const) {
     const outline: [number, number][] = [[side * edge, -0.1], [side * edge, height + top], [side * (edge + width), height + top]];
     sweep(mesh, 'concrete-cast', way, along, side === 1 ? outline.toReversed().map((p) => p) : outline, { closed: false });
-  }
-}
-
-/** The lining of a tunnel, seen from inside. The hill above it is made from the terrain. */
-function buildTunnel(mesh: MeshBuilder, way: Way, along: readonly number[]): void {
-  const wide = way.half + TUNNEL.margin;
-  const outline: [number, number][] = [
-    [-wide, -0.2],
-    [-wide, TUNNEL.height * 0.72],
-    [-wide * 0.72, TUNNEL.height],
-    [wide * 0.72, TUNNEL.height],
-    [wide, TUNNEL.height * 0.72],
-    [wide, -0.2],
-  ];
-  sweep(mesh, 'concrete-cast', way, along, outline, { closed: false, grime: 0.7 });
-  // Between the kerb and the wall.
-  for (const side of [1, -1] as const) {
-    const ledge: [number, number][] = [[side * way.half, 0.15], [side * wide, 0.15]];
-    sweep(mesh, 'concrete-ground', way, along, side === 1 ? ledge.toReversed() : ledge, { closed: false });
   }
 }
 
@@ -580,9 +495,11 @@ function buildCentre(mesh: MeshBuilder, junction: Junction): void {
   });
 }
 
-export function buildRoads(layout: Layout): MeshBuilder {
+/** `ground` gives the height of the terrain. Tunnels are left out without it, as they have to fit the hill. */
+export function buildRoads(layout: Layout, ground?: (x: number, z: number) => number): MeshBuilder {
   const mesh = new MeshBuilder();
   for (const way of layout.ways) {
+    if (way.road.tunnel && ground) buildTunnel(mesh, way, ground);
     mesh.begin(way.road.id);
     buildWay(mesh, way);
     mesh.begin(`${way.road.id}/reserve`);

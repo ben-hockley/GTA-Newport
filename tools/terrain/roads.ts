@@ -47,7 +47,7 @@ export function fitRoads(
       let lowest = Infinity;
       /** The lowest bridge. */
       let ceiling = Infinity;
-      let over = false;
+      let over = false as boolean;
       for (const [dx, dz] of OFFSETS) {
         surface.visit(x + dx, z + dz, (y, _layer, piece) => {
           if (y >= lowest && (over || dx !== 0 || dz !== 0)) return;

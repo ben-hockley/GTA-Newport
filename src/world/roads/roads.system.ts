@@ -4,8 +4,13 @@ import type { System, World } from '../../engine/contracts.ts';
 import { collisionGroups } from '../../engine/layers.ts';
 import { materials, type MaterialName, type MaterialOptions } from '../../engine/materials.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
-import { loadRoads } from './load.ts';
+import { type BuiltRoads, loadRoads } from './load.ts';
+import { parkingStrips } from './lanes.ts';
+import { Painter } from './markings.ts';
 import type { Layer, Shape } from './mesh.ts';
+import { createPaintMaterial, paintState } from './paint-material.ts';
+import { Paint } from './paint.ts';
+import { paintWear, placeDecals } from './wear.ts';
 
 /** What tyres and feet touch, found through `userData` on the rigid body that a ray or a wheel hits. */
 export interface SurfaceBody {
@@ -91,30 +96,65 @@ class RoadPhysics implements System {
   }
 }
 
+/** Paint and wear, in the order they lie on the road. */
+async function dress({ layout, surface }: BuiltRoads): Promise<Mesh[]> {
+  const parking = parkingStrips(layout);
+  const { positions, normals, uvs, index } = placeDecals(layout, parking, surface, (name) => materials.decal(name));
+  const decals = new BufferGeometry();
+  decals.setAttribute('position', new BufferAttribute(Float32Array.from(positions), 3));
+  decals.setAttribute('normal', new BufferAttribute(Float32Array.from(normals), 3));
+  decals.setAttribute('uv', new BufferAttribute(Float32Array.from(uvs), 2));
+  decals.setIndex(new BufferAttribute(Uint32Array.from(index), 1));
+  const paint = new Paint();
+  paintWear(paint, layout, parking, surface);
+  new Painter(paint, layout, parking, surface).run();
+  const flat = new BufferGeometry();
+  flat.setAttribute('position', new BufferAttribute(Float32Array.from(paint.positions), 3));
+  flat.setAttribute('tint', new BufferAttribute(Uint8Array.from(paint.colours), 4, true));
+  flat.setAttribute('look', new BufferAttribute(Uint8Array.from(paint.looks), 4, true));
+  flat.setIndex(new BufferAttribute(Uint32Array.from(paint.index), 1));
+  const meshes = [new Mesh(decals, await materials.decals()), new Mesh(flat, createPaintMaterial())];
+  meshes.forEach((mesh, i) => {
+    mesh.name = i === 0 ? 'roads-decals' : 'roads-paint';
+    mesh.renderOrder = -10 + i;
+  });
+  return meshes;
+}
+
 class RoadView implements System {
   readonly #meshes: Mesh[] = [];
+  #unsubscribe: (() => void) | undefined;
 
   async init(world: World): Promise<void> {
-    const { mesh } = await loadRoads();
-    const made = await Promise.all(
+    const roads = await loadRoads();
+    const { mesh } = roads;
+    const made: Mesh[] = await Promise.all(
       [...mesh.layers].map(async ([layer, shape]) => {
         const { name, options } = LOOKS[layer];
         const drawn = new Mesh(geometryOf(shape), await materials.get(name, options));
         drawn.name = `roads-${layer}`;
         drawn.castShadow = CASTS_SHADOW.includes(layer);
-        drawn.receiveShadow = true;
-        // One draw call each for the whole map, so there is nothing to leave out.
-        drawn.frustumCulled = false;
         return drawn;
       }),
     );
+    made.push(...(await dress(roads)));
+    for (const drawn of made) {
+      drawn.receiveShadow = true;
+      // One draw call each for the whole map, so there is nothing to leave out.
+      drawn.frustumCulled = false;
+    }
     this.#meshes.push(...made);
     world.scene.add(...made);
+    this.#unsubscribe = world.events.on('weatherChanged', ({ wetness }) => {
+      paintState.wetness.value = wetness;
+    });
   }
 
   dispose(): void {
-    // The materials belong to the library.
+    this.#unsubscribe?.();
+    // The other materials belong to the library.
     for (const mesh of this.#meshes) {
+      if (mesh.name === 'roads-paint') for (const material of [mesh.material].flat()) material.dispose();
       mesh.removeFromParent();
       mesh.geometry.dispose();
     }

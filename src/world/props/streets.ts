@@ -3,7 +3,8 @@
  * and the signs and signals at junctions. Leaves buildings' own ground to the districts.
  */
 import { banks, borderPoints, bounds, contains, distanceToLine, roadPoints, water } from '../../../tools/map/geometry.ts';
-import type { MapData, Road, RoadNode } from '../../../tools/map/types.ts';
+import type { MapData, Road } from '../../../tools/map/types.ts';
+import { type Arm, layOut, type Profiles, RANK } from '../roads/layout.ts';
 import type { PropName } from './catalogue.ts';
 import type { Placement } from './field.ts';
 import { hash, seeded } from './random.ts';
@@ -11,7 +12,7 @@ import { Dresser, isSolid, type Look, Path, type Point, type Strip } from './sca
 
 /** A traffic light and what it answers to. */
 export interface SignalPlace extends Placement {
-  /** Id of the junction in `roads.json`. */
+  /** Id of the junction in `roads.json`, or of the crossing in `walk.json` where there is no junction. */
   node: string;
   /** Id of the road it stops. */
   road: string;
@@ -25,17 +26,12 @@ export interface Dressing {
   signals: SignalPlace[];
 }
 
-/** Every 5 m or so along a road: x, z, height and what carries it. The format of `profiles.json`. */
-export interface Profiles {
-  lines: readonly { id: string; samples: readonly (readonly (number | string)[])[] }[];
-}
+export type { Profiles } from '../roads/layout.ts';
 
-/** From a junction's middle to where things may stand again. */
-const ROUNDABOUT_CLEAR = 34;
-const MINI_CLEAR = 13;
+/** From the edge of a crossing to the pole beside it. */
+const POLE = 0.8;
 /** Between a kerb and anything solid, on roads that a strip does not belong to. */
 const LANE_MARGIN = 0.35;
-const RANK: Record<Road['class'], number> = { motorway: 6, trunk: 5, primary: 4, secondary: 3, residential: 2, service: 1, pedestrian: 0 };
 
 interface Lane {
   a: Point;
@@ -105,7 +101,7 @@ function lookOf(road: Road, pavement: number): Look | undefined {
 const speedSign = (road: Road): PropName | undefined =>
   road.speedLimitMph === 20 ? 'sign-20' : road.speedLimitMph === 30 ? 'sign-30' : road.speedLimitMph === 40 ? 'sign-40' : undefined;
 
-export function dressStreets(map: MapData, profiles: Profiles): Dressing {
+export function dressStreets(map: MapData, profiles: Profiles, layout = layOut(map.roads, profiles)): Dressing {
   const { roads, districts, river, rail } = map;
   const lanes = new Carriageways(map);
   const areas = districts.districts.map(({ id, border }) => ({ id, border: borderPoints(border, map) }));
@@ -123,21 +119,18 @@ export function dressStreets(map: MapData, profiles: Profiles): Dressing {
   const wet = (p: Point): boolean => contains(river2d, p) || distanceToLine(p, west) < 6 || distanceToLine(p, east) < 6;
   const onRails = (p: Point): boolean => rail.lines.some((line) => distanceToLine(p, line.points) < 3 + line.tracks * 2.5);
 
-  /** Metres from a junction's middle, along `road`, that its strips must leave clear. */
-  const clearOf = (node: RoadNode, road: Road): number => {
-    if (node.junction === 'end' || node.junction === 'bend') return 4;
-    if (node.junction === 'roundabout') return ROUNDABOUT_CLEAR;
-    if (node.junction === 'mini-roundabout') return MINI_CLEAR;
-    const others = (at.get(node.id) ?? []).filter((other) => other !== road);
-    const widest = Math.max(0, ...others.map((other) => other.width / 2 + Math.max(other.pavement.left, other.pavement.right)));
-    // Corners are rounded, and people cross just outside them. Drivers must see round them too.
-    return widest + (node.junction === 'signals' ? 9 : 6);
+  /** Metres from a junction's middle that a road's strips must leave clear: the corner, and the way over the road. */
+  const clearOf = (arm: Arm): number => {
+    const { junction } = arm.node;
+    if (junction === 'end' || junction === 'bend') return Math.max(4, arm.cut);
+    return Math.max(arm.cut, arm.crossing?.to ?? 0, arm.stop) + 1.5;
   };
 
   for (const road of roads.roads) {
     const line = roadPoints(road, roads);
     const [from, to] = [nodes.get(road.from), nodes.get(road.to)];
-    if (!line || !from || !to || road.tunnel) continue;
+    const way = layout.way(road.id);
+    if (!line || !from || !to || !way || road.tunnel) continue;
     const path = new Path(line);
     const samples = carried.get(road.id) ?? [];
     const middle = path.at(path.length / 2);
@@ -149,7 +142,10 @@ export function dressStreets(map: MapData, profiles: Profiles): Dressing {
       const reach = road.width * 0.5 * Math.tan(angle / 2) + 3;
       gaps.push([s - reach, s + reach]);
     }
-    const [start, end] = [clearOf(from, road), path.length - clearOf(to, road)];
+    // People step off the kerb at crossings, and drivers must see them.
+    for (const drop of way.drops) gaps.push(drop.kind === undefined ? [drop.from - 1, drop.to + 1] : [drop.from - 3, drop.to + 3]);
+    const [start, end] = [clearOf(way.arms[0]), path.length - clearOf(way.arms[1])];
+    if (end - start < 4) continue;
     const busy = road.class === 'secondary' || road.class === 'primary';
 
     for (const side of [1, -1] as const) {
@@ -227,31 +223,40 @@ export function dressStreets(map: MapData, profiles: Profiles): Dressing {
     }
   }
 
-  for (const node of roads.nodes) {
+  const signal = (place: Omit<SignalPlace, 'turn'>, tx: number, tz: number): void => {
+    if (!lanes.over([place.x, place.z], 0.3)) signals.push({ ...place, turn: Math.atan2(tx, tz) });
+  };
+  for (const { node, arms } of layout.junctions) {
     if (node.junction !== 'signals') continue;
-    const arms = (at.get(node.id) ?? []).filter(({ class: c }) => c !== 'pedestrian');
-    /** Direction of travel towards the junction, one entry per phase. */
-    const axes: number[] = [];
-    for (const road of arms) {
-      const line = roadPoints(road, roads);
-      if (!line) continue;
-      const arriving = road.to === node.id;
-      if (road.oneWay && !arriving) continue;
-      const path = new Path(arriving ? line : [...line].reverse());
-      const s = path.length - clearOf(node, road) + 2.5;
-      const { tx, tz } = path.at(s);
-      const angle = Math.atan2(tz, tx);
-      let phase = axes.findIndex((axis) => Math.abs(Math.sin(axis - angle)) < 0.5);
-      if (phase < 0) phase = axes.push(angle) - 1;
-      const pavement = arriving ? road.pavement : { left: road.pavement.right, right: road.pavement.left };
-      for (const [side, width, prop] of [[1, pavement.left, 'signal-crossing'], [-1, pavement.right, 'signal']] as const) {
+    for (const arm of arms) {
+      const { way, crossing, phase, phases, pavement } = arm;
+      if (arm.control !== 'signals' || (way.road.oneWay && arm.outward)) continue;
+      // Between the stop line and the crossing. Traffic comes in against `outwards`.
+      const s = (crossing?.to ?? arm.stop) + POLE;
+      const [ox, oz] = arm.at(s, 0);
+      const [px, pz] = arm.at(s + 1, 0);
+      // The clockwise side is the left of traffic coming in.
+      for (const [side, width, prop] of [[1, pavement.cw, 'signal-crossing'], [-1, pavement.ccw, 'signal']] as const) {
         if (width < 1.4) continue;
-        const { x, z } = path.at(s, side * (road.width / 2 + 0.52));
-        if (lanes.over([x, z], 0.3)) continue;
-        signals.push({ prop, x, z, turn: Math.atan2(tx, tz), node: node.id, road: road.id, phase, phases: 0 });
+        const [x, z] = arm.at(s, side * (way.half + 0.52));
+        signal({ prop, x, z, node: node.id, road: way.road.id, phase, phases }, ox - px, oz - pz);
       }
     }
-    for (const signal of signals) if (signal.node === node.id) signal.phases = Math.max(1, axes.length);
+  }
+  for (const { road, line, half, drops } of layout.ways) {
+    for (const { from, to, kind } of drops) {
+      if (!kind) continue;
+      // `left` is 1 for traffic that runs along the line and -1 for traffic against it.
+      for (const left of road.oneWay ? [1] : [1, -1]) {
+        const s = left === 1 ? from - POLE : to + POLE;
+        const { x, z, tx, tz } = line.at(s);
+        for (const side of kind === 'zebra' ? [left] : [left, -left]) {
+          const place = { x: x + tz * side * (half + 0.52), z: z - tx * side * (half + 0.52) };
+          if (kind === 'zebra') placements.push({ prop: 'belisha', ...place, turn: Math.atan2(tx * left, tz * left) });
+          else signal({ prop: side === left ? 'signal-crossing' : 'signal', ...place, node: `${road.id}/crossing`, road: road.id, phase: 0, phases: 2 }, tx * left, tz * left);
+        }
+      }
+    }
   }
 
   return { placements, signals };
