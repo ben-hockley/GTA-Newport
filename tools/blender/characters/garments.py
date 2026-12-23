@@ -205,7 +205,7 @@ PIECES = {
 }
 for _piece in PIECES.values():
     if _piece["slot"] == "hair":
-        _piece.update(cell=0.5, triangles=HAIR, rough=0.55, gap=0.002)
+        _piece.update(cell=0.5, triangles=HAIR, rough=0.55, gap=0.005)
 
 # These are placed by the head, not by the body.
 HEAD_SLOTS = ("hair", "hat", "glasses")

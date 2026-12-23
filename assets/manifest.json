@@ -603,7 +603,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "female",
-          "scripts": "351b8139dd4edb6b",
+          "scripts": "b68dde7cc1fffff0",
           "sources": [
             {
               "id": "mpfb",
@@ -760,13 +760,13 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/female.glb",
       "built": {
-        "key": "48e19f764d0f2700cc09280bf344928a3e704994df73c84cc6f75adbe87a55fc",
-        "triangles": [71535, 22800, 5551],
+        "key": "0502a2e4cec0548950396542bcf3d239e29b61c64d03ad8a14c05fc333afa664",
+        "triangles": [71605, 22819, 5552],
         "files": [
           {
             "path": "assets/characters/female.glb",
-            "bytes": 5626048,
-            "sha256": "0df572bc19283cdcd1fc3a9c96c9fb231874f90f0dc91e021239a71526045537"
+            "bytes": 5632340,
+            "sha256": "3c7370ebedce336ae61f837e36cd6a619dba44abd7e54679f97de25f3eae0324"
           }
         ]
       }
@@ -778,7 +778,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "male",
-          "scripts": "351b8139dd4edb6b",
+          "scripts": "b68dde7cc1fffff0",
           "sources": [
             {
               "id": "mpfb",
@@ -935,13 +935,13 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/male.glb",
       "built": {
-        "key": "5bf7a3aee27c4ab8fd030f33d20145179938dbfa81f8303dbcf9967d38b48283",
-        "triangles": [61481, 20413, 5087],
+        "key": "89ef48073b8dd3d817077c6ab2b44d2fe22b49591e938404e08b1175cd5d0fa5",
+        "triangles": [61471, 20411, 5088],
         "files": [
           {
             "path": "assets/characters/male.glb",
-            "bytes": 4940436,
-            "sha256": "96389e8ab415a37470f96db75ed43b66ff8a5d9d96ee517f8ca20c6499dca2b7"
+            "bytes": 4943388,
+            "sha256": "91ec34008dcc2a6e53538f617c86c0fbb5cd4da60d59dc4e2ebe5b4d1bfd17a1"
           }
         ]
       }
@@ -953,7 +953,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "player",
-          "scripts": "351b8139dd4edb6b",
+          "scripts": "b68dde7cc1fffff0",
           "sources": [
             {
               "id": "mpfb",
@@ -1110,13 +1110,13 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/player.glb",
       "built": {
-        "key": "5de9533168536a77a60b9dbc457cb7368912456666d4f098e409dd46513ab962",
-        "triangles": [30861, 16138, 5377],
+        "key": "4fdc4d5e0fb33dc7ed2100215674d3fce5641d161c832e07db769a8a6356cb87",
+        "triangles": [30856, 16134, 5376],
         "files": [
           {
             "path": "assets/characters/player.glb",
-            "bytes": 757136,
-            "sha256": "8de9aebe3200d8cee2451f468671302a6c0adb379d4f249a39746f5afbb2073f"
+            "bytes": 757000,
+            "sha256": "ab72ccc71973ba62ad67d4c5fdf9c4345ca5b89885cdd9d573db56274c8bfe08"
           }
         ]
       }

@@ -412,16 +412,16 @@ def build(sex: str, name: str, output: str):
         fits, weights, uvs, faces, face_uvs = subdivide(fits, weights, uvs, faces, face_uvs)
         source_uvs, source_faces = uvs, face_uvs
 
-    # Skirts follow the hips more than each leg, or they would split between the knees.
+    # Skirts follow each thigh all the way down, or a raised knee would come through the front. Between the legs
+    # they follow both.
     if spec.get("skirt"):
-        legs = [BONE[side + part] for side in ("Left", "Right") for part in ("UpLeg", "Leg")]
-        both = weights[:, legs]
-        centre = np.exp(-((fits[0][:, 0] / 0.07) ** 2))[:, None]
-        swapped = both[:, [2, 3, 0, 1]]
-        weights[:, legs] = both * (1 - 0.5 * centre) + swapped * 0.5 * centre
-        shin = [BONE["LeftLeg"], BONE["RightLeg"]]
-        weights[:, [BONE["LeftUpLeg"], BONE["RightUpLeg"]]] += weights[:, shin] * 0.6
-        weights[:, shin] *= 0.4
+        x, y = fits[0][:, 0], fits[0][:, 1]
+        leg = paint.smooth(bones["Hips"][1] + 0.02, bones["Hips"][1] - 0.2, y)
+        right = paint.smooth(-0.09, 0.09, x)
+        weights[:] = 0
+        weights[:, BONE["Hips"]] = 1 - leg
+        weights[:, BONE["LeftUpLeg"]] = leg * (1 - right)
+        weights[:, BONE["RightUpLeg"]] = leg * right
     weights = human.tidy_weights(weights)
 
     # Keeps every fit clear of the skin.

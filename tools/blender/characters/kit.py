@@ -70,7 +70,7 @@ def hides(outer: str, inner: str) -> bool:
     order = {"shoes": 1, "bottom": 2, "top": 3, "over": 4}
     slot = PIECES[outer]["slot"]
     if inner == "body":
-        return slot in order
+        return slot in order or slot == "hair"
     if inner in layout.SKIN:
         return False
     under = PIECES[inner]["slot"]
@@ -92,14 +92,13 @@ def under_hat(points, tree) -> np.ndarray:
     return np.array([tree.ray_cast(centre, (Vector(p) - centre).normalized(), 0.3)[0] is not None for p in points])
 
 
-def in_skirt(points, weights, tree) -> np.ndarray:
-    """Legs under a skirt, down to just above its hem. A stride would push them through the cloth."""
+def in_skirt(points, weights, hips, tree) -> np.ndarray:
+    """Legs under a skirt, down to a little above its hem. A raised knee shows what is further inside."""
     centre = float(np.median(points[:, 2]))
     result = np.zeros(len(points), bool)
     legs = weights[:, [i for i, name in enumerate(human.bone_names()) if "Leg" in name or name == "Hips"]].sum(axis=1)
     for i in np.nonzero(legs > 0.5)[0]:
-        # Aims a little below the vertex, so that the last row above the hem still shows.
-        start = Vector((0, points[i, 1] - 0.015, centre))
+        start = Vector((0, points[i, 1] - np.clip(hips - points[i, 1], 0, 0.09), centre))
         out = Vector((points[i, 0], 0, points[i, 2] - centre))
         result[i] = out.length > 1e-3 and tree.ray_cast(start, out.normalized(), 0.6)[0] is not None
     return result
@@ -114,6 +113,20 @@ LIMBS = {
     "Arm": ("Arm", "ForeArm", 0.07),
     "ForeArm": ("ForeArm", "Hand", 0.07),
 }
+
+
+def _surrounded(point, a, b, tree, margin, reach, beyond=np.inf) -> bool:
+    """Whether cloth lies outwards of a point, as seen from the bone from `a` to `b`, and on both sides along it.
+
+    Cloth nearer to the bone than the point counts too, but only up to `beyond` metres nearer.
+    """
+    axis = (b - a) / np.linalg.norm(b - a)
+    middle = a + axis * np.clip((point - a) @ axis, 0, np.linalg.norm(b - a))
+    out = Vector(point - middle)
+    if out.length < 1e-4:
+        return False
+    hits = [tree.ray_cast(Vector(middle + axis * shift), out.normalized(), out.length + reach)[3] for shift in (-margin, margin)]
+    return all(hit is not None and hit > out.length - beyond for hit in hits)
 
 
 def in_tube(points, weights, joints, tree, margin) -> np.ndarray:
@@ -131,13 +144,10 @@ def in_tube(points, weights, joints, tree, margin) -> np.ndarray:
         start, end, reach = LIMBS.get(name.removeprefix(side), ("Hips", "Neck", 0.15))
         side = side if name.removeprefix(side) in LIMBS else ""
         a, b = joints[side + start], joints[side + end]
-        axis = (b - a) / np.linalg.norm(b - a)
         for i in np.nonzero(weights.argmax(axis=1) == bone)[0]:
-            middle = a + axis * np.clip((points[i] - a) @ axis, 0, np.linalg.norm(b - a))
-            out = Vector(points[i] - middle)
-            hidden[i] = out.length > 1e-4 and all(
-                tree.ray_cast(Vector(middle + axis * shift), out.normalized(), out.length + reach)[0] is not None for shift in (-margin, margin)
-            )
+            hidden[i] = _surrounded(points[i], a, b, tree, margin, reach)
+            if start == "Arm" and not hidden[i]:  # Armpits lie between the sleeve and the side of a jacket.
+                hidden[i] = _surrounded(points[i], joints["Hips"], joints["Neck"], tree, margin, reach, beyond=0.03)
     return hidden
 
 
@@ -165,7 +175,7 @@ def in_leg(points, legs, tree) -> np.ndarray:
         middle[1] = p[1]
         out = Vector(p - middle)
         # Looks from a little lower, so that the boot goes on for a bit inside the hem.
-        hidden[i] = out.length > 1e-4 and tree.ray_cast(Vector(middle) - Vector((0, 0.03, 0)), out.normalized(), 0.16)[0] is not None
+        hidden[i] = out.length > 1e-4 and tree.ray_cast(Vector(middle) - Vector((0, 0.012, 0)), out.normalized(), 0.16)[0] is not None
     return hidden
 
 
@@ -177,10 +187,14 @@ def cover_bits(kit: str, name: str, points, normals, faces, weights, trees, join
     for i, outer in enumerate(layout.pieces(kit)):
         if not hides(outer, name):
             continue
-        if PIECES[outer]["slot"] == "hat":
+        if PIECES[outer]["slot"] == "hair":  # Only the crown, because strands further down have gaps.
+            hidden = under_hat(points, trees[outer]) & (points[:, 1] > points[:, 1].max() - 0.07)
+        elif PIECES[outer]["slot"] == "hat":
             hidden = under_hat(points, trees[outer])
         elif name != "body" and PIECES[name]["slot"] == "shoes":
             hidden = in_leg(points, legs, trees[outer])
+        elif name == "body" and PIECES[outer].get("skirt"):
+            hidden = in_skirt(points, weights, joints["Hips"][1], trees[outer])
         else:
             reach, back = (0.08, 0.025) if name == "body" else (0.08, 0.03)
             tucked = name != "body" and PIECES[name].get("tucked")
@@ -189,8 +203,6 @@ def cover_bits(kit: str, name: str, points, normals, faces, weights, trees, join
             hidden = in_tube(points, weights, joints, trees[outer], 0.003 if close else 0.012)
             if not tucked:
                 hidden |= mesh.covered(points, normals, faces, trees[outer], reach, back, 1)
-        if name == "body" and PIECES[outer].get("skirt"):
-            hidden |= in_skirt(points, weights, trees[outer])
         if name == "body":
             hidden = without_islands(points, faces, hidden)
         bits[hidden, i // 16] |= np.uint16(1 << (i % 16))
