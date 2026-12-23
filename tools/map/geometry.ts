@@ -1,4 +1,4 @@
-import type { Bank, Districts, Point, River, Road, Roads } from './types.ts';
+import type { Bank, MapData, Point, River, Road, Roads } from './types.ts';
 
 /** From issue #58. */
 export const bounds = { minX: -1150, maxX: 1350, minZ: -800, maxZ: 1550 };
@@ -106,29 +106,51 @@ export function bankOf(river: River, [x, z]: Point): Bank {
   return x < riverAt(river, z).x ? 'west' : 'east';
 }
 
-/** Turns a district's border into points, following the river between `river@` corners. */
-export function borderPoints(border: readonly string[], { vertices }: Districts, river: River): Point[] {
+/** Turns a district's border into points. See `data/map/README.md` for the kinds of corner. */
+export function borderPoints(border: readonly string[], map: MapData): Point[] {
+  const { districts, river, roads } = map;
+  const points: Point[] = [];
+  const add = (...more: Point[]): void => {
+    for (const point of more) {
+      const last = points.at(-1);
+      if (last?.[0] !== point[0] || last[1] !== point[1]) points.push(point);
+    }
+  };
   const riverZ = (corner: string | undefined): number | undefined =>
     corner?.startsWith('river@') ? Number(corner.slice('river@'.length)) : undefined;
 
-  const points: Point[] = [];
   border.forEach((corner, i) => {
-    const z = riverZ(corner);
-    if (z === undefined) {
-      const vertex = vertices[corner];
-      if (!vertex) throw new Error(`No vertex called ${corner}`);
-      points.push(vertex);
-      return;
+    if (corner.startsWith('node:')) {
+      const node = roads.nodes.find(({ id }) => `node:${id}` === corner);
+      if (!node) throw new Error(`No road node for the corner ${corner}`);
+      add([node.x, node.z]);
+    } else if (corner.startsWith('road:')) {
+      const backwards = corner.startsWith('road:-');
+      const id = corner.slice(backwards ? 'road:-'.length : 'road:'.length);
+      const road = roads.roads.find((r) => r.id === id);
+      const line = road && roadPoints(road, roads);
+      if (!line) throw new Error(`No road for the corner ${corner}`);
+      add(...(backwards ? line.reverse() : line));
+    } else {
+      const z = riverZ(corner);
+      if (z === undefined) {
+        const vertex = districts.vertices[corner];
+        if (!vertex) throw new Error(`No vertex called ${corner}`);
+        add(vertex);
+        return;
+      }
+      add([riverAt(river, z).x, z]);
+      const next = riverZ(border[i + 1] ?? border[0]);
+      if (next === undefined) return;
+      const between = river.centreline
+        .filter((p) => p.z > Math.min(z, next) && p.z < Math.max(z, next))
+        .map((p): Point => [p.x, p.z]);
+      add(...(next > z ? between : between.reverse()));
     }
-    points.push([riverAt(river, z).x, z]);
-
-    const next = riverZ(border[i + 1] ?? border[0]);
-    if (next === undefined) return;
-    const between = river.centreline
-      .filter((p) => p.z > Math.min(z, next) && p.z < Math.max(z, next))
-      .map((p): Point => [p.x, p.z]);
-    points.push(...(next > z ? between : between.reverse()));
   });
+  const first = points[0];
+  const last = points.at(-1);
+  if (first && last && first[0] === last[0] && first[1] === last[1]) points.pop();
   return points;
 }
 
