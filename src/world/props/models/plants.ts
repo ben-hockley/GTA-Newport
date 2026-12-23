@@ -162,9 +162,9 @@ const dome = (t: number): number => Math.sqrt(Math.max(0, 1 - (t * 1.25 - 0.35) 
 const egg = (t: number): number => Math.sin(Math.PI * Math.min(1, 0.22 + t * 0.78)) ** 0.7;
 const spire = (t: number): number => (1 - t) ** 0.85 * 0.98 + 0.03;
 
-const PLANE: TreeShape = { seed: 3, height: 13, trunk: 0.3, clear: 3.4, spread: 5, crown: dome, branches: 17, rise: 18, droop: 0.1, cards: 760, cardSize: 1.5, cells: ['plane-1', 'plane-2'], leaf: '#c9d0b4', bark: '#85816c', barkKind: 0.5 };
+const PLANE: TreeShape = { seed: 3, height: 13, trunk: 0.3, clear: 3.4, spread: 5, crown: dome, branches: 17, rise: 18, droop: 0.1, cards: 760, cardSize: 1.5, cells: ['plane-1', 'plane-2'], leaf: '#c9d0b4', bark: '#6f6c5a', barkKind: 0.5 };
 const LIME: TreeShape = { seed: 8, height: 11, trunk: 0.22, clear: 2.6, spread: 3.5, crown: egg, branches: 18, rise: 30, droop: 0.12, cards: 700, cardSize: 1.15, cells: ['lime-1', 'lime-2'], leaf: '#ccd0b2', bark: '#6e675a', barkKind: 0 };
-const BIRCH: TreeShape = { seed: 21, height: 9.5, trunk: 0.13, clear: 2, spread: 2.5, crown: egg, branches: 17, rise: 42, droop: 0.42, cards: 560, cardSize: 0.95, cells: ['birch-1', 'birch-2'], leaf: '#d3d4b0', bark: '#ffffff', barkKind: 1 };
+const BIRCH: TreeShape = { seed: 21, height: 9.5, trunk: 0.13, clear: 2, spread: 2.5, crown: egg, branches: 17, rise: 42, droop: 0.42, cards: 560, cardSize: 0.95, cells: ['birch-1', 'birch-2'], leaf: '#d3d4b0', bark: '#dcd8cc', barkKind: 1 };
 const CONIFER: TreeShape = { seed: 5, height: 12, trunk: 0.2, clear: 0.6, spread: 2.5, crown: spire, branches: 34, rise: -4, droop: 0.22, cards: 900, cardSize: 1.0, cells: ['conifer-1', 'conifer-2'], leaf: '#a9b59c', bark: '#5d4c3e', barkKind: 0 };
 const bare = (shape: TreeShape, leaf: string): TreeShape => ({ ...shape, cells: ['twigs-1', 'twigs-2'], cards: Math.round(shape.cards * 0.62), leaf, bare: true });
 

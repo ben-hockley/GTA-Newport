@@ -110,7 +110,8 @@ export function gritBin(b: Builder): void {
   const row = (w: number, d: number, y: number): P3[] => [[-w / 2, y, d / 2], [w / 2, y, d / 2], [w / 2, y, -d / 2], [-w / 2, y, -d / 2]];
   b.solids(row(0.86, 0.5, 0), row(1.02, 0.66, 0.6));
   b.at([0, 0.61, 0.34], () => b.box([0, 0.06, -0.35], [1.08, 0.13, 0.74], 0.05, 0.86), [6, 0, 0]);
-  b.sign('grit', [0, 0.36, -0.302], 0.5, 0.19);
+  // The front leans out towards the top.
+  b.at([0, 0.36, -0.298], () => b.sign('grit', [0, 0, -0.006], 0.5, 0.19), [-7.6, 0, 0]);
 }
 
 /** Timber slats on scrolled iron ends. */
@@ -367,7 +368,7 @@ export function trolley(b: Builder): void {
 /** A tied sack: `n` picks its slump. */
 export function binBag(b: Builder, n: number): void {
   b.look(n === 1 ? '#24303c' : '#131416', 'plastic');
-  const sides = b.sides(11, 5);
+  const sides = b.sides(16, 7);
   const profile = [[0.18, 0], [0.29, 0.07], [0.3, 0.2], [0.23, 0.34], [0.1, 0.44], [0.035, 0.49], [0.07, 0.56], [0, 0.57]] as const;
   b.lump(profile, sides, 0.13, n * 7 + 3);
 }

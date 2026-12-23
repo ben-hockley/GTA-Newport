@@ -335,7 +335,7 @@ export class Dresser {
     if (!solid) return true;
     const walk = this.#walkway;
     // Pieces of a fence touch.
-    const room = this.#strip.look === 'garden' ? -0.01 : 0.12;
+    const room = this.#strip.look === 'garden' ? -0.01 : 0.3;
     // People pass on one side or the other.
     if (walk > 0 && patch.d0 < walk && width - patch.d1 < walk) return false;
     for (const other of this.#patches) {

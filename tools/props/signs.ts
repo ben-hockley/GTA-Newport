@@ -170,4 +170,5 @@ export const SIGNS = {
   hazard: stripes(YELLOW, INK, 256, 64, 64, 64),
   bilingual: { width: 256, height: 128, svg: box(0, 0, 256, 128, WHITE) + text('DIM BEICIO', 128, 54, 36, 236, INK) + text('NO CYCLING', 128, 102, 36, 236, INK) },
   number: label(64, 64, WHITE, INK, ['27']),
+  'number-2': label(64, 64, WHITE, INK, ['114']),
 } as const satisfies Record<string, Picture>;

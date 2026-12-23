@@ -316,7 +316,7 @@ function plantColour({ uv, color, surface, glow, height, state }: Fetched, maps:
   const flakes = texture(maps.planeColor, down.mul(0.6)).rgb.div(vec3(0.5, 0.48, 0.32));
   // Birch: white bark, with black scars across it that thicken towards the foot.
   const scars = texture(maps.barkColor, vec2(down.x.mul(0.35), down.y.mul(2.6))).g;
-  const birch = mix(vec3(0.05), vec3(0.47, 0.455, 0.41), smoothstep(0.2, 0.32, scars.sub(exp(height.mul(-0.9)).mul(0.13))));
+  const birch = mix(vec3(0.05), vec3(0.38, 0.366, 0.33), smoothstep(0.2, 0.32, scars.sub(exp(height.mul(-0.9)).mul(0.13))));
   const bark = select(glow.greaterThan(0.75), birch, color.mul(select(glow.greaterThan(0.25), flakes, furrows)));
   // Each tree is a slightly different green.
   const seed = fract(state);
