@@ -190,10 +190,9 @@ export function fromMap(place: Vec2): Vec3 {
 
 /** Reads the map. Its clouds move on with the wind until the next map is ready. */
 function readMap(map: TextureNode, direction: Vec3): Node<'vec4'> {
-  const above = normalize(vec3(direction.x, max(direction.y, 0), direction.z));
-  const moved = above.xz.mul(reach(above.y, HEAPS.base)).add(u.since);
-  const height = above.y.mul(reach(above.y, HEAPS.base));
-  return map.sample(toMap(normalize(vec3(moved.x, height, moved.y)))).level(float(0));
+  const up = max(direction.y, 0).toVar();
+  const moved = direction.xz.add(u.since.div(reach(up, HEAPS.base)));
+  return map.sample(toMap(vec3(moved.x, up, moved.y))).level(float(0));
 }
 
 /** What the camera sees: the map, with the sharp things behind its clouds. */
@@ -204,9 +203,13 @@ export function skyDome(direction: Vec3, map: TextureNode, noise: DataTexture): 
     const colour = seen.rgb.toVar();
     If(seen.a.greaterThan(0.002), () => {
       const beyond = float(1).sub(clamp(dot(ray, u.sun), -1, 1)).toVar();
-      const disc = smoothstep(1.1, 0.9, sqrt(beyond.mul(2)).div(SUN_RADIUS));
-      const corona = exp(beyond.mul(-900)).mul(0.05).add(exp(beyond.mul(-60)).mul(0.008));
-      const behind = u.sunDisc.mul(disc.add(corona)).toVar();
+      const behind = vec3(0).toVar();
+      // Further out the glow is too weak to see.
+      If(beyond.lessThan(0.16), () => {
+        const disc = smoothstep(1.1, 0.9, sqrt(beyond.mul(2)).div(SUN_RADIUS));
+        const corona = exp(beyond.mul(-900)).mul(0.05).add(exp(beyond.mul(-60)).mul(0.008));
+        behind.addAssign(u.sunDisc.mul(disc.add(corona)));
+      });
       If(u.stars.greaterThan(0.001), () => {
         behind.addAssign(stars(ray));
       });
