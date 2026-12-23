@@ -597,6 +597,531 @@
       }
     },
     {
+      "id": "characters-female",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/characters/kit.py",
+        "params": {
+          "kit": "female",
+          "scripts": "351b8139dd4edb6b",
+          "sources": [
+            {
+              "id": "mpfb",
+              "page": "https://extensions.blender.org/add-ons/mpfb/",
+              "licence": "CC0-1.0",
+              "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad"
+            },
+            {
+              "id": "system",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+              "licence": "CC0-1.0",
+              "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+            },
+            {
+              "id": "hair01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+              "licence": "CC0-1.0",
+              "sha256": "49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9"
+            },
+            {
+              "id": "hair02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hair02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "c681e5efd37df4007a52253a8d071aedbfe3b614f199d8dae4ae76d5bd7d95c9"
+            },
+            {
+              "id": "hats01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats01.html",
+              "licence": "CC0-1.0",
+              "sha256": "97b70d7bd90e74ee87a49faeb7c4a1b2762b311902974db575851daaae05b50e"
+            },
+            {
+              "id": "hats03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "2702d58fa04e57235881551c45adcda36a6eafde8043c2695375bc0b4b79f550"
+            },
+            {
+              "id": "hats04",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats04.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "7badd55ce80df6ed2528cc9c95bd2843ee5721b33eca15bf503c120ecbfbe2dc"
+            },
+            {
+              "id": "shirts01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html",
+              "licence": "CC0-1.0",
+              "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3"
+            },
+            {
+              "id": "shirts02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "d711ca9f73212de855257ac08422e1e0ccb802e5231315c2a360d0fcfea5033e"
+            },
+            {
+              "id": "shirts03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "b3ff3596723dbc87cb07389895da760b667cf413f2c67869ccb0cdfb82a79a8a"
+            },
+            {
+              "id": "pants01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html",
+              "licence": "CC0-1.0",
+              "sha256": "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9"
+            },
+            {
+              "id": "pants02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "9dbcd65e03ab100977079b6960e91c334bed92e948aeda5423f11997a133904a"
+            },
+            {
+              "id": "pants03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "8753f0cd79a9987a6f490ec5621a4a392df90647ca504fa2c1a500f9c3c2f26a"
+            },
+            {
+              "id": "shoes01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes01.html",
+              "licence": "CC0-1.0",
+              "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada"
+            },
+            {
+              "id": "shoes02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "1b544d87dd8b3d3a9c8317e4f059be456491be979cbc9984fc53f403046f5061"
+            },
+            {
+              "id": "shoes03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "7818b43a520a90bb0286aaa1e137ddb9bbe59640c3edbdf4d9d849064ec2761b"
+            },
+            {
+              "id": "skirts02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skirts02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "20958a4669d88efc8295e2a4f5c97677f97ca47607478ee99e1a141525cff5b3"
+            },
+            {
+              "id": "suits01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/suits01.html",
+              "licence": "CC0-1.0",
+              "sha256": "2b1d8676f3863b188e9eea98c1d8f234543d54c440e791d92b819f8ee1861f19"
+            },
+            {
+              "id": "suits03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/suits03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "74ace28794d27186a3f3ee26058f16906fe3c46f9f7e35a9ac7f622cd5e821eb"
+            },
+            {
+              "id": "equipment03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/equipment03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "9513ab6059363778f8f657375dee56f6329b86b0fb3ccad04f8c42dbd658420a"
+            },
+            {
+              "id": "skins01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+              "licence": "CC0-1.0",
+              "sha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9"
+            },
+            {
+              "id": "skins02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+              "licence": "CC0-1.0",
+              "sha256": "1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae"
+            },
+            {
+              "id": "glasses01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html",
+              "licence": "CC0-1.0",
+              "sha256": "f215c58e09e31b7ee568c814067cb47704cee6da1f6fc01cffb8e9fca37bafdd"
+            }
+          ]
+        }
+      },
+      "licence": "CC-BY-4.0",
+      "author": "MakeHuman community and GTA Newport. assets/characters/CREDITS.md lists everyone",
+      "kind": "model",
+      "size": [0.985, 1.675, 0.506],
+      "origin": "free",
+      "lods": [
+        { "triangles": 300000 },
+        { "triangles": 120000 },
+        { "triangles": 40000 }
+      ],
+      "collider": "none",
+      "textures": { "max": 2048 },
+      "output": "assets/characters/female.glb",
+      "built": {
+        "key": "48e19f764d0f2700cc09280bf344928a3e704994df73c84cc6f75adbe87a55fc",
+        "triangles": [71535, 22800, 5551],
+        "files": [
+          {
+            "path": "assets/characters/female.glb",
+            "bytes": 5626048,
+            "sha256": "0df572bc19283cdcd1fc3a9c96c9fb231874f90f0dc91e021239a71526045537"
+          }
+        ]
+      }
+    },
+    {
+      "id": "characters-male",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/characters/kit.py",
+        "params": {
+          "kit": "male",
+          "scripts": "351b8139dd4edb6b",
+          "sources": [
+            {
+              "id": "mpfb",
+              "page": "https://extensions.blender.org/add-ons/mpfb/",
+              "licence": "CC0-1.0",
+              "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad"
+            },
+            {
+              "id": "system",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+              "licence": "CC0-1.0",
+              "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+            },
+            {
+              "id": "hair01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+              "licence": "CC0-1.0",
+              "sha256": "49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9"
+            },
+            {
+              "id": "hair02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hair02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "c681e5efd37df4007a52253a8d071aedbfe3b614f199d8dae4ae76d5bd7d95c9"
+            },
+            {
+              "id": "hats01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats01.html",
+              "licence": "CC0-1.0",
+              "sha256": "97b70d7bd90e74ee87a49faeb7c4a1b2762b311902974db575851daaae05b50e"
+            },
+            {
+              "id": "hats03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "2702d58fa04e57235881551c45adcda36a6eafde8043c2695375bc0b4b79f550"
+            },
+            {
+              "id": "hats04",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats04.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "7badd55ce80df6ed2528cc9c95bd2843ee5721b33eca15bf503c120ecbfbe2dc"
+            },
+            {
+              "id": "shirts01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html",
+              "licence": "CC0-1.0",
+              "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3"
+            },
+            {
+              "id": "shirts02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "d711ca9f73212de855257ac08422e1e0ccb802e5231315c2a360d0fcfea5033e"
+            },
+            {
+              "id": "shirts03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "b3ff3596723dbc87cb07389895da760b667cf413f2c67869ccb0cdfb82a79a8a"
+            },
+            {
+              "id": "pants01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html",
+              "licence": "CC0-1.0",
+              "sha256": "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9"
+            },
+            {
+              "id": "pants02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "9dbcd65e03ab100977079b6960e91c334bed92e948aeda5423f11997a133904a"
+            },
+            {
+              "id": "pants03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "8753f0cd79a9987a6f490ec5621a4a392df90647ca504fa2c1a500f9c3c2f26a"
+            },
+            {
+              "id": "shoes01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes01.html",
+              "licence": "CC0-1.0",
+              "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada"
+            },
+            {
+              "id": "shoes02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "1b544d87dd8b3d3a9c8317e4f059be456491be979cbc9984fc53f403046f5061"
+            },
+            {
+              "id": "shoes03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "7818b43a520a90bb0286aaa1e137ddb9bbe59640c3edbdf4d9d849064ec2761b"
+            },
+            {
+              "id": "skirts02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skirts02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "20958a4669d88efc8295e2a4f5c97677f97ca47607478ee99e1a141525cff5b3"
+            },
+            {
+              "id": "suits01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/suits01.html",
+              "licence": "CC0-1.0",
+              "sha256": "2b1d8676f3863b188e9eea98c1d8f234543d54c440e791d92b819f8ee1861f19"
+            },
+            {
+              "id": "suits03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/suits03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "74ace28794d27186a3f3ee26058f16906fe3c46f9f7e35a9ac7f622cd5e821eb"
+            },
+            {
+              "id": "equipment03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/equipment03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "9513ab6059363778f8f657375dee56f6329b86b0fb3ccad04f8c42dbd658420a"
+            },
+            {
+              "id": "skins01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+              "licence": "CC0-1.0",
+              "sha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9"
+            },
+            {
+              "id": "skins02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+              "licence": "CC0-1.0",
+              "sha256": "1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae"
+            },
+            {
+              "id": "glasses01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html",
+              "licence": "CC0-1.0",
+              "sha256": "f215c58e09e31b7ee568c814067cb47704cee6da1f6fc01cffb8e9fca37bafdd"
+            }
+          ]
+        }
+      },
+      "licence": "CC-BY-4.0",
+      "author": "MakeHuman community and GTA Newport. assets/characters/CREDITS.md lists everyone",
+      "kind": "model",
+      "size": [1.135, 1.804, 0.536],
+      "origin": "free",
+      "lods": [
+        { "triangles": 300000 },
+        { "triangles": 120000 },
+        { "triangles": 40000 }
+      ],
+      "collider": "none",
+      "textures": { "max": 2048 },
+      "output": "assets/characters/male.glb",
+      "built": {
+        "key": "5bf7a3aee27c4ab8fd030f33d20145179938dbfa81f8303dbcf9967d38b48283",
+        "triangles": [61481, 20413, 5087],
+        "files": [
+          {
+            "path": "assets/characters/male.glb",
+            "bytes": 4940436,
+            "sha256": "96389e8ab415a37470f96db75ed43b66ff8a5d9d96ee517f8ca20c6499dca2b7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "characters-player",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/characters/kit.py",
+        "params": {
+          "kit": "player",
+          "scripts": "351b8139dd4edb6b",
+          "sources": [
+            {
+              "id": "mpfb",
+              "page": "https://extensions.blender.org/add-ons/mpfb/",
+              "licence": "CC0-1.0",
+              "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad"
+            },
+            {
+              "id": "system",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+              "licence": "CC0-1.0",
+              "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+            },
+            {
+              "id": "hair01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html",
+              "licence": "CC0-1.0",
+              "sha256": "49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9"
+            },
+            {
+              "id": "hair02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hair02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "c681e5efd37df4007a52253a8d071aedbfe3b614f199d8dae4ae76d5bd7d95c9"
+            },
+            {
+              "id": "hats01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats01.html",
+              "licence": "CC0-1.0",
+              "sha256": "97b70d7bd90e74ee87a49faeb7c4a1b2762b311902974db575851daaae05b50e"
+            },
+            {
+              "id": "hats03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "2702d58fa04e57235881551c45adcda36a6eafde8043c2695375bc0b4b79f550"
+            },
+            {
+              "id": "hats04",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/hats04.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "7badd55ce80df6ed2528cc9c95bd2843ee5721b33eca15bf503c120ecbfbe2dc"
+            },
+            {
+              "id": "shirts01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html",
+              "licence": "CC0-1.0",
+              "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3"
+            },
+            {
+              "id": "shirts02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "d711ca9f73212de855257ac08422e1e0ccb802e5231315c2a360d0fcfea5033e"
+            },
+            {
+              "id": "shirts03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shirts03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "b3ff3596723dbc87cb07389895da760b667cf413f2c67869ccb0cdfb82a79a8a"
+            },
+            {
+              "id": "pants01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html",
+              "licence": "CC0-1.0",
+              "sha256": "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9"
+            },
+            {
+              "id": "pants02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "9dbcd65e03ab100977079b6960e91c334bed92e948aeda5423f11997a133904a"
+            },
+            {
+              "id": "pants03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/pants03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "8753f0cd79a9987a6f490ec5621a4a392df90647ca504fa2c1a500f9c3c2f26a"
+            },
+            {
+              "id": "shoes01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes01.html",
+              "licence": "CC0-1.0",
+              "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada"
+            },
+            {
+              "id": "shoes02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "1b544d87dd8b3d3a9c8317e4f059be456491be979cbc9984fc53f403046f5061"
+            },
+            {
+              "id": "shoes03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/shoes03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "7818b43a520a90bb0286aaa1e137ddb9bbe59640c3edbdf4d9d849064ec2761b"
+            },
+            {
+              "id": "skirts02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skirts02.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "20958a4669d88efc8295e2a4f5c97677f97ca47607478ee99e1a141525cff5b3"
+            },
+            {
+              "id": "suits01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/suits01.html",
+              "licence": "CC0-1.0",
+              "sha256": "2b1d8676f3863b188e9eea98c1d8f234543d54c440e791d92b819f8ee1861f19"
+            },
+            {
+              "id": "suits03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/suits03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "74ace28794d27186a3f3ee26058f16906fe3c46f9f7e35a9ac7f622cd5e821eb"
+            },
+            {
+              "id": "equipment03",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/equipment03.html",
+              "licence": "CC-BY-4.0",
+              "sha256": "9513ab6059363778f8f657375dee56f6329b86b0fb3ccad04f8c42dbd658420a"
+            },
+            {
+              "id": "skins01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+              "licence": "CC0-1.0",
+              "sha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9"
+            },
+            {
+              "id": "skins02",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+              "licence": "CC0-1.0",
+              "sha256": "1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae"
+            },
+            {
+              "id": "glasses01",
+              "page": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html",
+              "licence": "CC0-1.0",
+              "sha256": "f215c58e09e31b7ee568c814067cb47704cee6da1f6fc01cffb8e9fca37bafdd"
+            }
+          ]
+        }
+      },
+      "licence": "CC-BY-4.0",
+      "author": "MakeHuman community and GTA Newport. assets/characters/CREDITS.md lists everyone",
+      "kind": "model",
+      "size": [1.175, 1.858, 0.54],
+      "origin": "free",
+      "lods": [
+        { "triangles": 300000 },
+        { "triangles": 120000 },
+        { "triangles": 40000 }
+      ],
+      "collider": "none",
+      "textures": { "max": 2048 },
+      "output": "assets/characters/player.glb",
+      "built": {
+        "key": "5de9533168536a77a60b9dbc457cb7368912456666d4f098e409dd46513ab962",
+        "triangles": [30861, 16138, 5377],
+        "files": [
+          {
+            "path": "assets/characters/player.glb",
+            "bytes": 757136,
+            "sha256": "8de9aebe3200d8cee2451f468671302a6c0adb379d4f249a39746f5afbb2073f"
+          }
+        ]
+      }
+    },
+    {
       "id": "clay-roof",
       "kind": "material",
       "source": {

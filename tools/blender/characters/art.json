@@ -1,0 +1,17 @@
+{
+  "police-back": [0,0,512,160],
+  "police-front": [512,0,256,80],
+  "ambulance-back": [0,160,512,160],
+  "ambulance-front": [512,80,256,80],
+  "crest-football": [768,0,128,128],
+  "crest-rugby": [896,0,128,128],
+  "sponsor-football": [512,160,384,96],
+  "nine": [0,320,256,256],
+  "ten": [256,320,256,256],
+  "dock-back": [512,256,512,160],
+  "shop-front": [512,416,256,96],
+  "brand": [768,416,128,96],
+  "print-hoodie": [0,576,384,256],
+  "print-tee": [384,576,384,384],
+  "badge-police": [768,512,128,128]
+}

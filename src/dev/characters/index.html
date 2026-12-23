@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>People – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <form id="panel">
+      <label>View <select name="view"></select></label>
+      <label>Light <select name="light"></select></label>
+      <label>Pose <select name="pose"></select></label>
+      <label>Seed <input name="seed" type="number" min="1" /></label>
+      <p>Drag to turn, scroll to zoom, right-drag to move.</p>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/characters/main.ts"></script>
+  </body>
+</html>
