@@ -27,6 +27,12 @@ The address holds everything on screen, so a link always shows the same picture:
 | `zoom` | `1` fits the asset in the picture |
 | `panel` | `0` hides the panel |
 
+To take a picture without a graphics card, pass the same address to the shot tool. It says that the page has a fixed camera, which is expected: the address sets the camera.
+
+```bash
+npm run shot -- --page "/dev/viewer?asset=street-cabinet&light=night"
+```
+
 ## Add an asset
 
 1. Add an entry to [`assets/manifest.json`](../../assets/manifest.json). Copy the closest of the three examples below. Every field is explained in [`schema.ts`](schema.ts).

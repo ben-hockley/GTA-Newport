@@ -19,6 +19,7 @@ import {
 } from 'three/webgpu';
 import type { AssetEntry, Manifest, MaterialEntry, ModelEntry } from '../../../tools/assets/schema.ts';
 import json from '../../../assets/manifest.json';
+import { exposeGame } from '../../../tools/shot/expose.ts';
 import { createLoader, type Loader, texturesOf } from './load.ts';
 import { createStage, LIGHTS } from './stage.ts';
 import { formatState, parseState, type State, VIEWS } from './state.ts';
@@ -255,7 +256,17 @@ async function start(status: HTMLElement): Promise<void> {
   window.addEventListener('resize', resize);
   resize();
 
-  await update(true);
+  const ready = update(true);
+  // For `npm run shot`. There is no teleport: the address sets the camera, so that it always fits the asset.
+  exposeGame({
+    renderer,
+    ready,
+    setTime: (hours) => {
+      state.light = hours >= 7 && hours < 19 ? 'noon' : 'night';
+      return update(false);
+    },
+  });
+  await ready;
   await renderer.setAnimationLoop(() => {
     renderer.render(stage.scene, camera);
   });
