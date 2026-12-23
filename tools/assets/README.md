@@ -58,7 +58,11 @@ curl -sL <url> | sha256sum
 
 Poly Haven lists its files at `https://api.polyhaven.com/files/<name>`. Use the `nor_gl` normal map, not `nor_dx`. ambientCG serves zips: set `"unzip": true` and use the names inside the zip in `maps`.
 
-Some sites need a login, so the owner downloads from them by hand. [`wishlist.json`](wishlist.json) lists what is wanted. `npm run assets:register` makes a folder in `assets/raw/` for each item, prints a search link for each one still missing, and records the `sha256` of every file it finds. To use such a file, give the asset a `source` of type `raw` and copy the file's `path` and `sha256` from the list. `assets/raw/` is not committed. To ask for something new, add a line to the list.
+Some sites need a login or do not allow automatic downloads, so the owner downloads from them by hand. [`wishlist.json`](wishlist.json) lists what is wanted. `npm run assets:register` makes a folder in `assets/raw/` for each item, prints a link for each one still missing, and records the `sha256` of every file it finds. To use such a file, give the asset a `source` of type `raw` and copy the file's `path` and `sha256` from the list. `assets/raw/` is not committed.
+
+Sounds come from [BigSoundBank](https://bigsoundbank.com/licenses.html): CC0, no account. Its `robots.txt` keeps automatic tools away from the audio files, so never fetch them with a script. Each sound on the list has a `page`, which is recorded with the file as its source. If you download a different sound, change `page` first.
+
+To ask for something new, add a line to the list.
 
 Record the licence and author from the source's own page. Do not add anything whose licence forbids use in a game or requires sharing the game's code.
 

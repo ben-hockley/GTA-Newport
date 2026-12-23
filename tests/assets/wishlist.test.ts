@@ -6,9 +6,9 @@ import { afterAll, expect, test } from 'vitest';
 import { sha256 } from '../../tools/assets/manifest.ts';
 import {
   isOpen,
+  itemLink,
   readWishlist,
   register,
-  searchLink,
   type Wishlist,
   WISHLIST,
   writeWishlist,
@@ -25,7 +25,7 @@ test('the committed list has unique folders, and rewriting it changes nothing', 
   expect(new Set(folders).size).toBe(folders.length);
   for (const item of wishlist.items) {
     expect(item.id).toMatch(/^[a-z0-9-]+$/);
-    expect(() => new URL(searchLink(item))).not.toThrow();
+    expect(() => new URL(itemLink(item))).not.toThrow();
   }
   const copy = path.join(raw, 'copy.json');
   writeWishlist(wishlist, copy);
@@ -35,7 +35,7 @@ test('the committed list has unique folders, and rewriting it changes nothing', 
 test('files dropped in the folders are registered, with their page or licence', () => {
   const wishlist: Wishlist = {
     items: [
-      { id: 'gulls', source: 'freesound', search: 'gulls' },
+      { id: 'gulls', source: 'bigsoundbank', search: 'gulls', page: 'https://bigsoundbank.com/s2573.html' },
       { id: 'van', source: 'sketchfab', search: 'van', unavailable: 'not found' },
       { id: 'walk', source: 'mixamo', search: 'walking' },
     ],
@@ -43,17 +43,17 @@ test('files dropped in the folders are registered, with their page or licence', 
   register(wishlist, raw); // makes the folders
   expect(wishlist.items.filter(isOpen).map(({ id }) => id)).toEqual(['gulls', 'walk']);
 
-  writeFileSync(path.join(raw, 'freesound/gulls/1234__someone__gulls.wav'), 'sound');
-  writeFileSync(path.join(raw, 'freesound/gulls/.DS_Store'), '');
+  writeFileSync(path.join(raw, 'bigsoundbank/gulls/gulls.wav'), 'sound');
+  writeFileSync(path.join(raw, 'bigsoundbank/gulls/.DS_Store'), '');
   writeFileSync(path.join(raw, 'sketchfab/van/van.zip'), zipSync({ 'license.txt': strToU8('CC-BY-4.0, by A. Maker\n') }));
   register(wishlist, raw);
 
   const [gulls, van, walk] = wishlist.items;
   expect(gulls?.files).toEqual([
     {
-      path: 'freesound/gulls/1234__someone__gulls.wav',
+      path: 'bigsoundbank/gulls/gulls.wav',
       sha256: sha256('sound'),
-      page: 'https://freesound.org/s/1234/',
+      page: 'https://bigsoundbank.com/s2573.html',
     },
   ]);
   expect(van?.files?.[0]?.licence).toBe('CC-BY-4.0, by A. Maker');

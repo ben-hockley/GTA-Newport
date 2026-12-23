@@ -114,13 +114,15 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 | `npm run lint` | Checks code style and common mistakes |
 | `npm test` | Runs the unit tests |
 | `npm run assets` | Rebuilds game assets whose source changed, then checks them all. Only needed when you change an asset. See [`tools/assets/README.md`](tools/assets/README.md) |
-| `npm run assets:register` | Lists the downloads that need a login, and records the ones you have saved in `assets/raw/` |
+| `npm run assets:register` | Lists the downloads to make by hand, and records the ones you have saved in `assets/raw/` |
 | `npm run map:validate` | Checks the map data in `data/map/` |
 | `npm run map:render` | Draws the map data as `data/map/map.svg` |
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
+
+With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
 
 [tools/shot/README.md](tools/shot/README.md) explains the shot and bench tools.
 

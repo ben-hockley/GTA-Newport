@@ -3,14 +3,14 @@ import path from 'node:path';
 import { unzipSync } from 'fflate';
 import { RAW, sha256 } from './manifest.ts';
 
-/** Sites that need a free account, so the owner downloads from them by hand. */
-export type SourceId = 'mixamo' | 'sketchfab' | 'quaternius' | 'freesound';
+/** Sites that need a free account or do not allow automatic downloads, so the owner uses them by hand. */
+export type SourceId = 'mixamo' | 'sketchfab' | 'quaternius' | 'bigsoundbank';
 
 export interface RegisteredFile {
   /** Relative to `assets/raw/`, as a `raw` source in the manifest expects. */
   path: string;
   sha256: string;
-  /** Page the file came from, where the file itself says so. */
+  /** Page the file came from, where the list names one. */
   page?: string;
   /** Licence and credit text packed with the file. */
   licence?: string;
@@ -22,6 +22,8 @@ export interface WishlistItem {
   source: SourceId;
   /** What to type in the site's search box. */
   search: string;
+  /** The exact page to download from, where one has been picked. */
+  page?: string;
   note?: string;
   /** Why the item cannot be had. Whoever needs it uses a fallback. */
   unavailable?: string;
@@ -42,7 +44,9 @@ export function writeWishlist({ items }: Wishlist, file = WISHLIST): void {
   writeFileSync(file, `{\n  "items": [\n${lines}\n  ]\n}\n`);
 }
 
-export function searchLink({ source, search }: WishlistItem): string {
+/** The picked page, or else a search. */
+export function itemLink({ source, search, page }: WishlistItem): string {
+  if (page) return page;
   const words = encodeURIComponent(search);
   switch (source) {
     case 'mixamo':
@@ -51,17 +55,13 @@ export function searchLink({ source, search }: WishlistItem): string {
       return `https://sketchfab.com/search?type=models&features=downloadable&q=${words}`;
     case 'quaternius':
       return 'https://quaternius.com/';
-    case 'freesound':
-      return `https://freesound.org/search/?f=${encodeURIComponent('license:"Creative Commons 0"')}&q=${words}`;
+    case 'bigsoundbank':
+      return `https://bigsoundbank.com/search?q=${words}`;
   }
 }
 
-function details(source: SourceId, name: string, data: Uint8Array): Pick<RegisteredFile, 'page' | 'licence'> {
-  if (source === 'freesound') {
-    // Downloads are named <sound id>__<user>__<title>.
-    const id = /^(\d+)__/.exec(name)?.[1];
-    return id ? { page: `https://freesound.org/s/${id}/` } : {};
-  }
+function details({ source, page }: WishlistItem, name: string, data: Uint8Array): Pick<RegisteredFile, 'page' | 'licence'> {
+  if (page) return { page };
   if (source === 'sketchfab' && name.endsWith('.zip')) {
     const text = unzipSync(data, { filter: (file) => /(^|\/)license\.txt$/i.test(file.name) });
     const [licence] = Object.values(text);
@@ -89,7 +89,7 @@ export function register(wishlist: Wishlist, raw = RAW): void {
       return {
         path: `${item.source}/${item.id}/${name}`,
         sha256: sha256(data),
-        ...details(item.source, name, data),
+        ...details(item, name, data),
       };
     });
   }
