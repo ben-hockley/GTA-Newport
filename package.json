@@ -17,6 +17,7 @@
     "shot": "node tools/shot/index.ts",
     "bench": "node tools/bench/index.ts",
     "assets": "node tools/assets/index.ts",
+    "assets:register": "node tools/assets/register.ts",
     "map:validate": "node tools/map/validate.ts",
     "map:render": "node tools/map/render.ts"
   },
