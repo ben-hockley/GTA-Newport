@@ -1,10 +1,8 @@
 import {
   Color,
+  DirectionalLight,
   Fog,
-  GridHelper,
-  Mesh,
-  MeshBasicMaterial,
-  PlaneGeometry,
+  HemisphereLight,
   WebGPURenderer,
 } from 'three/webgpu';
 import { exposeGame } from '../tools/shot/expose.ts';
@@ -17,8 +15,6 @@ import { loadSystems, systems } from './engine/registry.ts';
 import { gameState } from './engine/state.ts';
 
 const SKY = 0x9fb1bd;
-const GROUND = 0x59645f;
-const GRID = 0x7d8983;
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -38,22 +34,19 @@ async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer
   return renderer;
 }
 
+/** TODO-ART: plain light and haze until #15 adds the sky and the sun. The camera faces north from Old Green. */
 function addPlaceholderScene({ scene, camera: { camera } }: Game): void {
-  // Bare ground at Old Green, the world origin, with 10 m squares. The camera faces north.
   scene.background = new Color(SKY);
-  scene.fog = new Fog(SKY, 10, 400);
+  scene.fog = new Fog(SKY, 120, 3600);
 
-  const ground = new Mesh(new PlaneGeometry(1000, 1000), new MeshBasicMaterial({ color: GROUND }));
-  ground.rotation.x = -Math.PI / 2;
-  scene.add(ground);
+  const sun = new DirectionalLight(0xfff1dc, 2.6);
+  sun.position.set(-0.6, 0.75, 0.55);
+  scene.add(sun, new HemisphereLight(0xc3d2de, 0x6b6250, 1.5));
 
-  // Kept in front of the camera: SwiftShader, used for headless shots, drops lines that pass behind it.
-  const grid = new GridHelper(400, 40, GRID, GRID);
-  grid.position.set(0, 0.02, -190);
-  scene.add(grid);
-
-  camera.position.set(0, 6, 17);
-  camera.lookAt(0, 0, -20);
+  camera.far = 6000;
+  camera.updateProjectionMatrix();
+  camera.position.set(0, 7, 17);
+  camera.lookAt(0, 1, -20);
 }
 
 /** For the shot and bench tools: keeps the camera at a pose until the next one. */
