@@ -17,6 +17,7 @@
     "shot": "node tools/shot/index.ts",
     "bench": "node tools/bench/index.ts",
     "assets": "node tools/assets/index.ts",
+    "assets:register": "node tools/assets/register.ts",
     "map:validate": "node tools/map/validate.ts",
     "map:render": "node tools/map/render.ts"
   },
@@ -37,6 +38,7 @@
     "fflate": "0.8.4",
     "ktx2-encoder": "0.6.0",
     "meshoptimizer": "1.3.0",
+    "playwright-core": "1.63.0",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",

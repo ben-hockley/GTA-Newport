@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asset viewer – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <form id="panel">
+      <label>Asset <select name="asset"></select></label>
+      <label>Light <select name="light"></select></label>
+      <label>View <select name="view"></select></label>
+      <label>LOD <select name="lod"></select></label>
+      <dl id="facts"></dl>
+      <p>Drag to turn, scroll to zoom, right-drag to move.</p>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/viewer/main.ts"></script>
+  </body>
+</html>

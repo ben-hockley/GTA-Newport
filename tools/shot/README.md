@@ -1,0 +1,56 @@
+# Shots and benchmarks
+
+## Shots
+
+`npm run shot` draws the game on the processor and saves PNGs in `.shots/`. It needs no graphics card. Use it to judge looks, never speed.
+
+Once per computer, install the browser it uses:
+
+```bash
+npx playwright-core install chromium
+```
+
+```bash
+npm run shot -- --cam old-green --time 17:30 --weather rain
+npm run shot -- --cam old-green,castle --compare main
+npm run shot -- --pos 0,1.7,40 --target 0,6,-60
+npm run shot -- --page "/dev/viewer?asset=bus"
+npm run shot -- --help
+```
+
+- `--compare main` puts this version next to GitHub's `main`, as last fetched. Run `git fetch` first. Uncommitted changes are included on this version's side.
+- The clock and `Math.random` are fixed, so two runs give the same picture. `--steps` sets how many frames are drawn first. Raise it for effects that build up over several frames.
+- Only the canvas is in the picture. HTML on top of it, such as menus, is not.
+- The command fails if the picture is blank, and prints errors from the page.
+- `npm run shot -- --check` tests the tool on its own scene, `tools/shot/scene/`.
+- SwiftShader, which does the drawing, drops lines that pass behind the camera.
+
+CI runs the check and takes shots for every pull request that can change the picture. They are in the `shots` artifact at the bottom of the run's page.
+
+## Cameras and routes
+
+`data/cameras.json` holds the named cameras for `--cam` and the routes for `npm run bench`. Heights are absolute, in metres. They were set before there was any terrain, on the assumption that the ground is at 0, so correct them as places are built.
+
+## Benchmarks
+
+`npm run bench` opens Chrome or Edge, flies the camera along a fixed route for a minute, prints the results and saves them in `.shots/`. Plug the laptop in, close other programs and leave the window in front.
+
+- `fps.low1Percent` is the frame rate over the slowest 1% of frames.
+- The frame rate cannot pass the screen's refresh rate. `cpuMs` and `gpuMs` show how much room is left.
+- `cpuMs` covers the work done in animation frames, not in timers or events.
+- `gpuMs` is `null` if the browser cannot measure it.
+- `--browser software` runs without a graphics card. It tests the tool only.
+
+## Making a page work with both
+
+Call `exposeGame` from `tools/shot/expose.ts` once, after creating the renderer. It sets `window.__game`:
+
+| Member | What it does |
+| --- | --- |
+| `ready` | Promise that resolves when the page has loaded and can be drawn |
+| `setTime(hours)`, `setWeather(weather)` | Resolve to `false` if the page has none |
+| `teleport({ position, target, fov })` | Holds the camera there until the next call |
+| `step(n)` | Draws `n` frames |
+| `stats()` | Draw calls, triangles and memory of the latest frame |
+
+Draw only from `requestAnimationFrame` or `renderer.setAnimationLoop`, and take the time from the callback or `performance.now()`. The tools replace these before the page's code runs.

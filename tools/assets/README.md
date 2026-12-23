@@ -11,11 +11,34 @@ npm run assets -- --check            # only check the committed files; no downlo
 
 `npm test` runs the same checks, and also fails if an asset needs rebuilding.
 
+## Look at an asset
+
+Run `npm run dev` and open <http://localhost:5173/dev/viewer>. The panel picks the asset, the light, the LOD and a wireframe or collider view. The striped pole is 1.8 m tall with a band every 20 cm; ground lines are 1 m and 10 cm apart.
+
+The address holds everything on screen, so a link always shows the same picture:
+
+| Part | Values |
+| --- | --- |
+| `asset` | An id from the manifest |
+| `light` | `neutral`, `noon`, `night` |
+| `view` | `lit`, `wireframe`, `collider` |
+| `lod` | `0`, `1`, … or `all` for every level side by side |
+| `yaw`, `pitch` | Camera direction in degrees. `yaw=0` looks at the front |
+| `zoom` | `1` fits the asset in the picture |
+| `panel` | `0` hides the panel |
+
+To take a picture without a graphics card, pass the same address to the shot tool. It says that the page has a fixed camera, which is expected: the address sets the camera.
+
+```bash
+npm run shot -- --page "/dev/viewer?asset=street-cabinet&light=night"
+```
+
 ## Add an asset
 
 1. Add an entry to [`assets/manifest.json`](../../assets/manifest.json). Copy the closest of the three examples below. Every field is explained in [`schema.ts`](schema.ts).
 2. Run `npm run assets -- <id>`. It downloads the source, converts it, checks it and fills in `built`.
-3. Commit the manifest and the output together. Never edit `built` or an output file by hand.
+3. Look at it in the viewer: from the front, at each LOD, and at night.
+4. Commit the manifest and the output together. Never edit `built` or an output file by hand.
 
 | Example | Shows |
 | --- | --- |
@@ -35,7 +58,7 @@ curl -sL <url> | sha256sum
 
 Poly Haven lists its files at `https://api.polyhaven.com/files/<name>`. Use the `nor_gl` normal map, not `nor_dx`. ambientCG serves zips: set `"unzip": true` and use the names inside the zip in `maps`.
 
-Files that need a login go in `assets/raw/<source>/` by hand, with a `source` of type `raw`. `assets/raw/` is not committed.
+Some sites need a login, so the owner downloads from them by hand. [`wishlist.json`](wishlist.json) lists what is wanted. `npm run assets:register` makes a folder in `assets/raw/` for each item, prints a search link for each one still missing, and records the `sha256` of every file it finds. To use such a file, give the asset a `source` of type `raw` and copy the file's `path` and `sha256` from the list. `assets/raw/` is not committed. To ask for something new, add a line to the list.
 
 Record the licence and author from the source's own page. Do not add anything whose licence forbids use in a game or requires sharing the game's code.
 
@@ -63,11 +86,11 @@ Changing anything in `lib/` rebuilds every Blender asset.
 - Top-level nodes `LOD0`, `LOD1`, … and `COL`, the collider. `COL` has no material, and its `userData.shape` is `box`, `hull` or `mesh`. Never draw it.
 - Positions are quantised, so each node has its own scale and offset. Apply the node's matrix; do not take the geometry alone.
 - All LODs share the same materials.
-- Needs `KTX2Loader` and `MeshoptDecoder` set on three's `GLTFLoader`.
+- Needs `KTX2Loader` and `MeshoptDecoder` set on three's `GLTFLoader`. `src/dev/viewer/load.ts` shows how.
 
-**Materials** are a folder with `color.ktx2` (sRGB), `normal.ktx2` (OpenGL style) and `orm.ktx2`, which holds occlusion, roughness and metalness in red, green and blue. `tileMetres` in the manifest is the real size of one repeat.
+**Materials** are a folder with `color.ktx2` (sRGB), `normal.ktx2` (OpenGL style) and `orm.ktx2`, which holds occlusion, roughness and metalness in red, green and blue. The first row of each image is its top, as in glTF, so v has to run downwards; `src/dev/viewer/` shows how to set the UVs and `normalScale`. `tileMetres` in the manifest is the real size of one repeat.
 
-Colour uses ETC1S. Normals and ORM use UASTC, which is larger on disk but keeps the channels separate. Both take one byte per pixel on the graphics card, plus a third for mipmaps. A 2048 pixel UASTC map is about 5 MB on disk, so use 1024 for `orm` unless the difference shows.
+Colour uses ETC1S, unless the asset sets `fineColor`. Normals and ORM use UASTC, which is larger on disk but keeps the channels separate. Both take one byte per pixel on the graphics card, plus a third for mipmaps. A 2048 pixel UASTC map is about 5 MB on disk, so use 1024 for `orm` unless the difference shows.
 
 ## What the checks reject
 

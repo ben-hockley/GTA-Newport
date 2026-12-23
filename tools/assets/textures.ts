@@ -2,7 +2,7 @@ import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import sharp from 'sharp';
 
-export type TextureUse = 'color' | 'normal' | 'orm';
+export type TextureUse = 'color' | 'fineColor' | 'normal' | 'orm';
 
 export interface EncodeJob {
   data: Uint8Array;

@@ -9,7 +9,7 @@ export async function buildMaterial(asset: MaterialEntry): Promise<Map<string, U
   const { orm } = maps;
 
   const [color, normal, packed] = await Promise.all([
-    encodeImage(raw(maps.color), textures.color, textures.color, 'color'),
+    encodeImage(raw(maps.color), textures.color, textures.color, asset.fineColor ? 'fineColor' : 'color'),
     encodeImage(raw(maps.normal), textures.normal, textures.normal, 'normal'),
     typeof orm === 'string'
       ? encodeImage(raw(orm), textures.orm, textures.orm, 'orm')
