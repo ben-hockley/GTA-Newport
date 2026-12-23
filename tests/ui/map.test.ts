@@ -46,6 +46,12 @@ test('finds the street and district the player is in', () => {
   expect(areaAt(-70, 110)?.english).toBe('City centre');
 });
 
+test('knows the size of every roundabout', () => {
+  expect(city.roundabouts.length).toBeGreaterThan(5);
+  const green = city.roundabouts.find(({ x, z }) => x === 0 && z === 0);
+  expect(green).toMatchObject({ radius: 22, island: 12.5, class: 'primary' });
+});
+
 test('every street with a name has a Welsh one', () => {
   const missing = city.streets.filter(({ english, welsh }) => english !== '' && !welsh);
   expect(missing.map(({ english }) => english)).toEqual([]);

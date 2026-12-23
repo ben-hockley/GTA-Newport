@@ -193,6 +193,8 @@ export interface ShapeInput {
 export function shapeGround({ shape, natural, map, profiles, pads, quays }: ShapeInput): {
   heights: Float32Array;
   cover: Cover;
+  /** Not zero under a road. */
+  roads: Uint8Array;
 } {
   const demands = new Demands(shape);
   const { columns } = shape;
@@ -331,7 +333,7 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
     cover.urban[i] = Math.round(smoothstep(0.1, 1, patchy) * (1 - mud) * 255);
     return 0;
   });
-  return { heights, cover };
+  return { heights, cover, roads };
 }
 
 /** Points of the quay's edge, north to south, for the wall the game builds along it. */

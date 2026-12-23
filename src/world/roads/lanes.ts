@@ -266,7 +266,7 @@ function corner(from: End, to: End, surface: Surface, radius = Infinity): Place[
   const tangent = Math.min(ahead, behind, radius * Math.tan(turn / 2));
   const move = (end: End, by: number): Pick<End, 'at' | 'tx' | 'tz'> => {
     const [x, z] = [end.at[0] + end.tx * by, end.at[2] + end.tz * by];
-    return { at: by === 0 ? end.at : [x, surface.heightAt(x, z, end.at[1] + 1) ?? end.at[1], z], tx: end.tx, tz: end.tz };
+    return { at: by === 0 ? end.at : [x, surface.heightAt(x, z, end.at[1] + 2.5) ?? end.at[1], z], tx: end.tx, tz: end.tz };
   };
   const [start, end] = [move(from, ahead - tangent), move(to, tangent - behind)];
   const straight = (a: Place, b: Place): Place[] => {

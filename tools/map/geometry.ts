@@ -1,4 +1,4 @@
-import type { Bank, MapData, Point, River, Road, Roads } from './types.ts';
+import type { Bank, MapData, Point, River, Road, RoadNode, Roads } from './types.ts';
 
 /** From issue #58. */
 export const bounds = { minX: -1150, maxX: 1350, minZ: -800, maxZ: 1550 };
@@ -227,4 +227,12 @@ export function roadPoints(road: Road, { nodes }: Roads): Point[] | undefined {
   const to = nodes.find((node) => node.id === road.to);
   if (!from || !to) return undefined;
   return roundCorners([[from.x, from.z], ...(road.via ?? []), [to.x, to.z]], BEND_RADIUS[road.class]);
+}
+
+/** Outer radius of the road round a roundabout, and that of the island in the middle. Both are 0 at other junctions. */
+export function roundaboutSize({ junction }: RoadNode, arms: readonly Road[]): { radius: number; island: number } {
+  const wide = arms.some(({ lanes }) => lanes.forward + lanes.backward > 2);
+  if (junction === 'roundabout') return wide ? { radius: 22, island: 12.5 } : { radius: 17, island: 10.5 };
+  if (junction === 'mini-roundabout') return { radius: 9.5, island: 2 };
+  return { radius: 0, island: 0 };
 }

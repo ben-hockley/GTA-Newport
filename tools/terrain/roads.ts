@@ -1,6 +1,6 @@
 /** Fits the ground to the finished roads: just under them, and level with their edges. */
 import { buildRoads } from '../../src/world/roads/build.ts';
-import { layOut, type Way } from '../../src/world/roads/layout.ts';
+import { layOut, type Way, wayHeight } from '../../src/world/roads/layout.ts';
 import { GROUND_LAYERS, Surface } from '../../src/world/roads/surface.ts';
 import type { GridShape } from '../../src/world/terrain/format.ts';
 import type { MapData } from '../map/types.ts';
@@ -31,6 +31,8 @@ export function fitRoads(
     lines: profiles.map(({ id, samples }) => ({ id, samples: samples.map(({ x, z, y, support }) => [x, z, y, support]) })),
   });
   const mesh = buildRoads(layout);
+  /** Roads that leave the map. The ground carries on under where they would be. */
+  const leaving = layout.ways.flatMap((way) => way.arms.filter(({ node }) => node.deadEnd === 'map-edge'));
   const surface = new Surface(mesh, GROUND_LAYERS);
   const ways = new Map(layout.ways.map((way) => [way.road.id, way]));
   /** A bridge needs no ground, and a tunnel's is dug below. */
@@ -40,8 +42,8 @@ export function fitRoads(
   };
 
   const fixed = new Uint8Array(heights.length);
-  for (let row = 1; row < rows - 1; row++) {
-    for (let column = 1; column < columns - 1; column++) {
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
       const i = row * columns + column;
       const [x, z] = [minX + column * step, minZ + row * step];
       let lowest = Infinity;
@@ -63,6 +65,24 @@ export function fitRoads(
       if (lowest === Infinity || keep(i)) continue;
       heights[i] = lowest - (over ? BELOW : BELOW / 2);
       fixed[i] = 1;
+    }
+  }
+
+  for (const arm of leaving) {
+    const { way } = arm;
+    const reach = way.half + 4;
+    const [x0, z0] = arm.at(0, 0);
+    const near = (from: number, value: number): number => Math.round((value - from) / step);
+    const around = Math.ceil((reach + 8) / step);
+    for (let row = Math.max(0, near(minZ, z0) - around); row <= Math.min(rows - 1, near(minZ, z0) + around); row++) {
+      for (let column = Math.max(0, near(minX, x0) - around); column <= Math.min(columns - 1, near(minX, x0) + around); column++) {
+        const { s, e } = arm.project(minX + column * step, minZ + row * step);
+        const i = row * columns + column;
+        if (s >= 0 || s < -8 || Math.abs(e) > reach || keep(i)) continue;
+        const edge = Math.min(wayHeight(way, arm.along(0), way.half), wayHeight(way, arm.along(0), -way.half)) - BELOW * 3;
+        heights[i] = fixed[i] ? Math.min(edge, heights[i] ?? edge) : edge;
+        fixed[i] = 1;
+      }
     }
   }
 

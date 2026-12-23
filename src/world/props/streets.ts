@@ -130,7 +130,7 @@ export function dressStreets(map: MapData, profiles: Profiles, layout = layOut(m
     const line = roadPoints(road, roads);
     const [from, to] = [nodes.get(road.from), nodes.get(road.to)];
     const way = layout.way(road.id);
-    if (!line || !from || !to || !way || road.tunnel) continue;
+    if (!line || !from || !to || road.tunnel) continue;
     const path = new Path(line);
     const samples = carried.get(road.id) ?? [];
     const middle = path.at(path.length / 2);
@@ -226,8 +226,10 @@ export function dressStreets(map: MapData, profiles: Profiles, layout = layOut(m
   const signal = (place: Omit<SignalPlace, 'turn'>, tx: number, tz: number): void => {
     if (!lanes.over([place.x, place.z], 0.3)) signals.push({ ...place, turn: Math.atan2(tx, tz) });
   };
-  for (const { node, arms } of layout.junctions) {
+  for (const junction of layout.junctions) {
+    const { node, arms } = junction;
     if (node.junction !== 'signals') continue;
+    const kerbs = arms.flatMap((_, i) => junction.edge(i).inner);
     for (const arm of arms) {
       const { way, crossing, phase, phases, pavement } = arm;
       if (arm.control !== 'signals' || (way.road.oneWay && arm.outward)) continue;
@@ -238,7 +240,10 @@ export function dressStreets(map: MapData, profiles: Profiles, layout = layOut(m
       // The clockwise side is the left of traffic coming in.
       for (const [side, width, prop] of [[1, pavement.cw, 'signal-crossing'], [-1, pavement.ccw, 'signal']] as const) {
         if (width < 1.4) continue;
-        const [x, z] = arm.at(s, side * (way.half + 0.52));
+        // Near the corner the kerb curves away from the road.
+        let e = way.half + 0.52;
+        while (e < way.half + 6 && contains(kerbs, arm.at(s, side * (e - 0.45)))) e += 0.2;
+        const [x, z] = arm.at(s, side * e);
         signal({ prop, x, z, node: node.id, road: way.road.id, phase, phases }, ox - px, oz - pz);
       }
     }

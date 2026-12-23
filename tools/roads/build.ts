@@ -3,12 +3,12 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { buildRoads } from '../../src/world/roads/build.ts';
 import { buildLanes, parkingStrips } from '../../src/world/roads/lanes.ts';
-import { layOut, type Profiles } from '../../src/world/roads/layout.ts';
+import { type Layout, layOut, type Profiles } from '../../src/world/roads/layout.ts';
 import { buildPlaces, buildWalk } from '../../src/world/roads/places.ts';
 import { GROUND_LAYERS, Surface } from '../../src/world/roads/surface.ts';
 import { loadMap } from '../map/load.ts';
 
-export const navFolder = new URL('../../data/generated/nav/', import.meta.url);
+const navFolder = new URL('../../data/generated/nav/', import.meta.url);
 
 /** One entry to a line, so that changes can be read. */
 function text(file: object): string {
@@ -20,16 +20,20 @@ function text(file: object): string {
 }
 
 /** The files by name. */
-export async function buildNav(): Promise<Record<string, string>> {
-  const profiles = JSON.parse(await readFile(new URL('../../data/terrain/profiles.json', import.meta.url), 'utf8')) as Profiles;
-  const layout = layOut(loadMap().roads, profiles);
-  const surface = new Surface(buildRoads(layout), GROUND_LAYERS);
+export function navFiles(layout: Layout, surface: Surface): Record<string, string> {
   const parking = parkingStrips(layout);
   return {
     'lanes.json': text(buildLanes(layout, parking, surface)),
     'walk.json': text(buildWalk(layout, surface)),
     'places.json': text(buildPlaces(layout, parking)),
   };
+}
+
+async function buildNav(): Promise<Record<string, string>> {
+  const profiles = JSON.parse(await readFile(new URL('../../data/terrain/profiles.json', import.meta.url), 'utf8')) as Profiles;
+  const layout = layOut(loadMap().roads, profiles);
+  const surface = new Surface(buildRoads(layout), GROUND_LAYERS);
+  return navFiles(layout, surface);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

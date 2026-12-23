@@ -178,7 +178,12 @@ export class MeshBuilder {
     for (const [layer, own] of places) {
       const { positions: p, normals } = this.shape(layer);
       own.forEach(({ n }, i) => {
-        const size = Math.hypot(...n) || 1;
+        const size = Math.hypot(...n);
+        // Left over from a triangle that turned out to be empty.
+        if (size < 1e-9) {
+          normals.push(0, 1, 0);
+          return;
+        }
         const sum: [number, number, number] = [0, 0, 0];
         for (const { n: m } of corners.get(key(p[i * 3] ?? 0, p[i * 3 + 1] ?? 0, p[i * 3 + 2] ?? 0)) ?? []) {
           const other = Math.hypot(...m);
@@ -186,7 +191,7 @@ export class MeshBuilder {
           for (const axis of [0, 1, 2] as const) sum[axis] += m[axis];
         }
         const length = Math.hypot(...sum) || 1;
-        normals.push(...(length > 1e-9 && size > 1e-12 ? ([sum[0] / length, sum[1] / length, sum[2] / length] as const) : ([0, 1, 0] as const)));
+        normals.push(sum[0] / length, sum[1] / length, sum[2] / length);
       });
     }
   }

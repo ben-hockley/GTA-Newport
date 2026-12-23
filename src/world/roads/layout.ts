@@ -6,6 +6,7 @@
  * `Arm`: `s` counts metres away from the junction's middle, and `e` metres clockwise of the arm, which
  * is to the right when looking away from the junction.
  */
+import { roundaboutSize } from '../../../tools/map/geometry.ts';
 import type { Point, Road, RoadNode, Roads } from '../../../tools/map/types.ts';
 import { Line, type ProfileSample } from './line.ts';
 
@@ -78,6 +79,8 @@ export class Arm {
   readonly outward: boolean;
   /** Direction away from the junction. */
   readonly angle: number;
+  /** Metres it climbs for each metre away from the junction. */
+  readonly slope: number;
   /** Pavement widths on the clockwise and anticlockwise sides. */
   readonly pavement: { cw: number; ccw: number };
   /** Where the junction ends and the plain road starts. */
@@ -106,6 +109,7 @@ export class Arm {
     const { road, line } = way;
     const [a, b] = [this.at(0, 0), this.at(8, 0)];
     this.angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    this.slope = line.at(this.along(0.5)).y * 2 - line.at(this.along(0)).y * 2;
     const { left, right } = road.pavement;
     this.pavement = outward ? { cw: right, ccw: left } : { cw: left, ccw: right };
     this.#reach = Math.min(line.length, 130);
@@ -201,15 +205,18 @@ export class Junction {
   readonly island: number;
   /** Width of the footway around a roundabout. */
   readonly #ring: number;
+  /** The two arms whose road keeps its own shape through the junction. */
+  readonly #through: readonly Arm[] = [];
 
   constructor(node: RoadNode, arms: Arm[]) {
     this.node = node;
     this.arms = arms.toSorted((a, b) => a.angle - b.angle);
-    const wide = arms.some(({ way }) => way.road.lanes.forward + way.road.lanes.backward > 2);
-    this.radius = node.junction === 'roundabout' ? (wide ? 22 : 17) : node.junction === 'mini-roundabout' ? 9.5 : 0;
-    this.island = node.junction === 'roundabout' ? this.radius - (wide ? 9.5 : 6.5) : node.junction === 'mini-roundabout' ? 2 : 0;
+    const { radius, island } = roundaboutSize(node, arms.map(({ way }) => way.road));
+    this.radius = radius;
+    this.island = island;
     this.#ring = arms.some(({ pavement }) => pavement.cw + pavement.ccw > 0) ? 2.5 : 0;
     if (arms.length > 1) this.#place();
+    if (this.radius === 0) this.#through = this.#main();
   }
 
   /** Distance to the edge of the carriageway, or of the pavement, seen from between two arms. Negative inside. */
@@ -330,7 +337,7 @@ export class Junction {
         const from = arm.mouth + 6;
         if (from + 12 < arm.way.line.length / 2) arm.crossing = { from, to: from + CROSSING_DEPTH };
       }
-      if (arm.control === 'roundabout' && junction === 'roundabout' && !road.oneWay && road.centralReserve === undefined && road.class !== 'pedestrian') {
+      if (arm.control === 'roundabout' && junction === 'roundabout' && road.lanes.forward === road.lanes.backward && road.centralReserve === undefined && road.class !== 'pedestrian') {
         arm.splitter = { from: arm.mouth + 0.9, to: arm.mouth + 5.2 };
       }
       arm.stop = arm.control === 'signals' ? back + (arm.crossing ? 1.9 : 1) : arm.mouth + 0.35;
@@ -353,21 +360,7 @@ export class Junction {
 
   /** The two arms whose traffic does not wait at a priority junction. */
   #main(): Arm[] {
-    let best: Arm[] = [];
-    let score = -Infinity;
-    const cars = this.arms.filter(({ way }) => way.road.class !== 'pedestrian');
-    cars.forEach((a, i) => {
-      for (const b of cars.slice(i + 1)) {
-        const bend = Math.abs(Math.PI - gapBetween(a, b));
-        const same = a.way.road.name === b.way.road.name ? 1 : 0;
-        const value = (RANK[a.way.road.class] + RANK[b.way.road.class]) * 1.2 + same - bend * 1.6;
-        if (value > score) {
-          score = value;
-          best = [a, b];
-        }
-      }
-    });
-    return best;
+    return mainPair(this.arms.map((arm) => ({ arm, road: arm.way.road, angle: arm.angle }))).map(({ arm }) => arm);
   }
 
   /** The two arms that have right of way, or none where everybody waits. */
@@ -375,19 +368,27 @@ export class Junction {
     return this.node.junction === 'priority' || this.arms.length === 2 ? this.#main() : [];
   }
 
-  /** Height of the road's surface. Meets every arm exactly, slope included. */
+  /**
+   * Height of the road's surface. Meets every arm exactly, slope included. The bigger road runs through
+   * undisturbed, and the others bend up or down to its edge.
+   */
   height(x: number, z: number): number {
     let sum = 0;
     let total = 0;
+    const main = this.#through;
+    const beside = Math.max(0, Math.min(...main.map((arm) => arm.distance(x, z, false))));
     for (const arm of this.arms) {
       const { s, e } = arm.project(x, z);
-      const height = wayHeight(arm.way, arm.along(Math.max(0, s)), arm.left(e));
+      // Past the middle of the junction a road carries on at the same slope.
+      const beyond = this.radius === 0 ? Math.min(0, s) * arm.slope : 0;
+      const height = wayHeight(arm.way, arm.along(Math.max(0, s)), arm.left(e)) + beyond;
       const across = clamp(e, -arm.way.half - arm.pavement.ccw, arm.way.half + arm.pavement.cw);
       const away = Math.hypot(s - arm.cut, e - across);
       if (s >= arm.cut || away < 1e-3) {
         if (e === across || Math.abs(e - across) < 1e-3) return height;
       }
-      const weight = 1 / away ** 2;
+      const share = main.length === 0 || main.includes(arm) ? 1 : (beside / (beside + 2)) ** 2;
+      const weight = share / away ** 2;
       sum += weight * height;
       total += weight;
     }
@@ -476,6 +477,26 @@ export class Junction {
   }
 }
 
+/** The two roads at a junction that carry on through it: the biggest ones that are nearly in line. */
+export function mainPair<T extends { road: Road; angle: number }>(arms: readonly T[]): T[] {
+  let best: T[] = [];
+  let score = -Infinity;
+  const cars = arms.filter(({ road }) => road.class !== 'pedestrian');
+  cars.forEach((a, i) => {
+    for (const b of cars.slice(i + 1)) {
+      const turn = Math.abs(a.angle - b.angle) % (Math.PI * 2);
+      const bend = Math.PI - Math.min(turn, Math.PI * 2 - turn);
+      const same = a.road.name === b.road.name ? 1 : 0;
+      const value = (RANK[a.road.class] + RANK[b.road.class]) * 1.2 + same - bend * 1.6;
+      if (value > score) {
+        score = value;
+        best = [a, b];
+      }
+    }
+  });
+  return best;
+}
+
 /** Clockwise angle from one arm to another, from 0 to a full turn. */
 export function gapBetween(a: Arm, b: Arm): number {
   let turn = b.angle - a.angle;
@@ -532,10 +553,19 @@ function addCrossings(ways: readonly Way[]): void {
     // The straightest and flattest place near the middle.
     const middle = (start + end) / 2;
     let best = { from: Infinity, cost: Infinity };
+    // Not in the dark under a bridge.
+    const under = (from: number): boolean => {
+      const at = line.at(from + depth / 2);
+      return ways.some((other) => {
+        if (other === way) return false;
+        const over = other.line.project(at.x, at.z);
+        return Math.abs(over.left) < other.half + 14 && over.along > 0 && over.along < other.line.length && other.line.at(over.along).y - at.y > 3;
+      });
+    };
     for (let from = middle - 25; from < middle + 25; from += 5) {
       const [a, b] = [line.at(from - 12), line.at(from + 12)];
       const grounded = [-15, 0, 15].every((s) => line.supportAt(from + s) === 'ground');
-      const cost = Math.abs(from - middle) / 40 + (1 - a.tx * b.tx - a.tz * b.tz) * 60 + Math.abs(b.y - a.y) + (grounded ? 0 : 100);
+      const cost = Math.abs(from - middle) / 40 + (1 - a.tx * b.tx - a.tz * b.tz) * 60 + Math.abs(b.y - a.y) + (grounded && !under(from) ? 0 : 100);
       if (cost < best.cost) best = { from, cost };
     }
     if (best.cost < 50) way.drops.push({ from: best.from, to: best.from + depth, kind });

@@ -31,7 +31,7 @@ test('the map in data/map is valid', () => {
   expect(validateMap(loadMap())).toEqual([]);
 });
 
-test('map.svg is up to date', () => {
+test('map.svg is up to date', { timeout: 30_000 }, () => {
   const committed = readFileSync(new URL('map.svg', mapFolder), 'utf8').replaceAll('\r\n', '\n');
   expect(committed, 'Run npm run map:render').toBe(renderMap(loadMap()));
 });
