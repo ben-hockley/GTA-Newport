@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabout at Old Green on a morning with broken cloud, with streets, traffic lights, street lamps and trees around it, hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The buildings are not there yet. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabout at Old Green on a morning with broken cloud, with streets leading off it, street lamps, the river and hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The buildings are not there yet. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 

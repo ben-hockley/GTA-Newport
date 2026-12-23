@@ -472,7 +472,7 @@ function buildCentre(mesh: MeshBuilder, junction: Junction): void {
   const { node, island: radius } = junction;
   if (radius <= 0) return;
   const mini = node.junction === 'mini-roundabout';
-  const count = mini ? 24 : 40;
+  const count = mini ? 24 : 72;
   const circle = (r: number, up = 0): Vertex[] =>
     Array.from({ length: count }, (_, i) => {
       const angle = (i / count) * Math.PI * 2;

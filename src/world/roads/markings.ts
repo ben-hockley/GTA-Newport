@@ -273,9 +273,6 @@ export class Painter {
     if (node.junction === 'end' || control === 'none') return;
     const on = this.onArm(arm);
     if (arm.crossing && control === 'signals') this.#studs(on, arm.crossing, half, style);
-    if (arm.crossing && control === 'roundabout' && road.speedLimitMph <= 30 && way.half < 6 && road.centralReserve === undefined) {
-      this.#bars(on, arm.crossing.from, arm.crossing.to, half, style);
-    }
     const arriving = strips.filter(({ forward }) => forward !== arm.outward);
     if (arriving.length === 0) return;
     const middle = road.oneWay ? -half + 0.3 : arm.splitter ? 0.75 : road.centralReserve === undefined ? 0.12 : road.centralReserve / 2 + 0.3;
