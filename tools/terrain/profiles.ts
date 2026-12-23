@@ -20,6 +20,8 @@ const ROAD_CLEARANCE = 6.2;
 const RAIL_CLEARANCE = 6.8;
 const TUNNEL_COVER = 11;
 const RIVER_CLEARANCE = 4;
+/** Room beside the lower road for the bank that carries the upper one to slope down. */
+const ABUTMENT = 9;
 
 /** Steepest slope, and the radius in metres of the tightest hump or dip. */
 const LIMITS: Readonly<Record<Road['class'] | 'rail', { grade: number; radius: number }>> = {
@@ -30,7 +32,7 @@ const LIMITS: Readonly<Record<Road['class'] | 'rail', { grade: number; radius: n
   residential: { grade: 0.13, radius: 180 },
   service: { grade: 0.13, radius: 180 },
   pedestrian: { grade: 0.1, radius: 180 },
-  rail: { grade: 0.02, radius: 3000 },
+  rail: { grade: 0.025, radius: 3000 },
 };
 
 interface Line {
@@ -150,10 +152,11 @@ class Solver {
     this.#steps.push({ a, b, rise: grade * this.#distance(a, b) });
   }
 
+  /** A sample with no ground below it is kept straight, so that bridges do not ripple. */
   bend(a: number, b: number, c: number, radius: number): void {
     const toA = this.#distance(a, b);
     const toC = this.#distance(b, c);
-    this.#bends.push({ a, b, c, toA, toC, limit: (toA * toC) / (2 * radius) });
+    this.#bends.push({ a, b, c, toA, toC, limit: Number.isNaN(this.target[b]) ? 0 : (toA * toC) / (2 * radius) });
   }
 
   gap(upper: number, lower: number, gap: number): void {
@@ -228,6 +231,8 @@ export function solveProfiles(
   map: MapData,
   ground: (x: number, z: number) => number,
   minimum: number,
+  /** Whether a place is over the river, or on the part of its bank that is carved away. */
+  overRiver: (x: number, z: number) => boolean,
 ): { profiles: Profile[]; worst: { grade: number; clearance: number } } {
   const lines = toLines(map);
   const meetings = findMeetings(lines);
@@ -314,7 +319,7 @@ export function solveProfiles(
     const clearance = lower.kind === 'rail' ? RAIL_CLEARANCE : ROAD_CLEARANCE;
     const buried = lower.tunnel(onLower.segment);
     solver.gap(top.index, bottom.index, buried ? TUNNEL_COVER : clearance);
-    if (!buried) spans.push({ line: upper, along: top.along, half: (lower.halfWidth + 2) / Math.max(sine, 0.3) });
+    if (!buried) spans.push({ line: upper, along: top.along, half: (lower.halfWidth + ABUTMENT) / Math.max(sine, 0.3) });
   }
   solver.run(12000);
 
@@ -326,7 +331,7 @@ export function solveProfiles(
       const x = solver.x[index] ?? 0;
       const z = solver.z[index] ?? 0;
       const bridge =
-        contains(river, [x, z]) ||
+        overRiver(x, z) ||
         spans.some((span) => span.line === line && Math.abs(span.along - along) < span.half);
       const support = bridge ? 'bridge' : line.tunnel(segment) ? 'tunnel' : 'ground';
       return { x, z, y: solver.y[index] ?? 0, support };

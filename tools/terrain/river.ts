@@ -17,8 +17,7 @@ export interface Quay {
 const BED = LOW_WATER - 3;
 /** Distance from the bank to the foot of the mud. */
 const SLOPE_WIDTH = 30;
-/** The ground drops within this distance behind the face of a quay wall. */
-const QUAY_EDGE = 1;
+/** Low enough that no mud climbs the wall. */
 const QUAY_FOOT = -7;
 /** How far a quay takes to turn into a mud bank at its ends. */
 const QUAY_END = 8;
@@ -111,6 +110,12 @@ export function bankFinder(river: River): (x: number, z: number) => BankPosition
   };
 }
 
+/** The highest the hills may be near the river, so that it lies in a valley and not a gorge. */
+export function valleyAt({ inside }: BankPosition): number {
+  const away = Math.max(0, -inside - 20);
+  return HIGH_WATER + 2.5 + 0.22 * away + 0.0006 * away * away;
+}
+
 /** The river's floor at a place inside the banks. */
 export function bedAt({ inside, bank, along, z }: BankPosition, quays: readonly Quay[]): number {
   const side = bank === 'west' ? 0 : 1000;
@@ -122,7 +127,7 @@ export function bedAt({ inside, bank, along, z }: BankPosition, quays: readonly 
   // Steep under the grass, a rounded shoulder of mud, then a long flat foot.
   const edge = inside + 2 * fractal(along / 23, side, 15) - 1;
   const lip = mix(3, HIGH_WATER + 0.4, smoothstep(-3, 3, edge));
-  const mud = mix(lip, BED + 0.6, 1 - (1 - t) ** 1.7);
+  const mud = mix(lip, BED + 0.6, 1 - (1 - t) ** 1.25);
   const carved = Math.sin(Math.PI * clamp(t * 1.1, 0, 1));
   const bumps = carved * (1.1 * (1 - creek) ** 6 + 0.35 * (1 - furrow) ** 3);
   const middle = -0.6 * smoothstep(SLOPE_WIDTH, SLOPE_WIDTH + 25, inside);
@@ -134,7 +139,7 @@ export function bedAt({ inside, bank, along, z }: BankPosition, quays: readonly 
     const share = smoothstep(quay.fromZ - QUAY_END, quay.fromZ, z) * (1 - smoothstep(quay.toZ, quay.toZ + QUAY_END, z));
     if (share === 0) continue;
     const foot = mix(QUAY_FOOT, natural, smoothstep(0, SLOPE_WIDTH, inside));
-    bed = mix(bed, inside < QUAY_EDGE ? quay.top : Math.min(foot, natural), share);
+    bed = mix(bed, inside < 0 ? quay.top : Math.min(foot, natural), share);
   }
   return bed;
 }

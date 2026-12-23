@@ -50,7 +50,7 @@ export interface Area {
 export class Cog {
   readonly #url: string;
   readonly #etag: string;
-  #header = Buffer.alloc(0);
+  #header: Buffer = Buffer.alloc(0);
 
   /** Fails if the file no longer has this `etag`, so that everyone builds from the same data. */
   constructor(url: string, etag: string) {

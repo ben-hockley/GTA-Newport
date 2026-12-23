@@ -23,9 +23,10 @@ const REACH = 100;
 /** How deep plots beside a road are, and how much they may slope. */
 const PLOT_DEPTH = 22;
 const PLOT_SLOPE = 0.07;
-const BANK_SLOPE = 0.5;
+const BANK_SLOPE = 0.55;
 const TUNNEL_COVER = 10;
 const PORTAL_LENGTH = 14;
+const SLUMP_ROUNDS = 60;
 
 /** How far the ground may be above or below a road, by distance from its edge. */
 function allowance(distance: number, plots: boolean): number {
@@ -124,6 +125,11 @@ class Demands {
     return (low * toLow + high * toHigh) / (toLow + toHigh);
   }
 
+  /** Whether a road or a pad fixes this sample's height. */
+  fixed(i: number): boolean {
+    return (this.#weight[i] ?? 0) > 0;
+  }
+
   /** 1 on roads and pads, falling to 0 over `fade` metres. */
   touched(i: number, fade: number): number {
     if ((this.#weight[i] ?? 0) > 0) return 1;
@@ -132,6 +138,29 @@ class Demands {
       Number.isFinite(this.#high[i]) ? (this.#highAt[i] ?? fade) : fade,
     );
     return 1 - smoothstep(0, fade, away);
+  }
+}
+
+/**
+ * Lets steep ground slump until it can be drawn on this grid. Without it, cliffs between two
+ * demands come out as rows of ribs.
+ */
+function slump(heights: Float32Array, { columns, rows, step }: GridShape, fixed: (i: number) => boolean): void {
+  const slope = (i: number): number =>
+    Math.hypot(
+      (heights[i + 1] ?? 0) - (heights[i - 1] ?? 0),
+      (heights[i + columns] ?? 0) - (heights[i - columns] ?? 0),
+    ) / (2 * step);
+  for (let round = 0; round < SLUMP_ROUNDS; round++) {
+    for (let row = 1; row < rows - 1; row++) {
+      for (let i = row * columns + 1; i < (row + 1) * columns - 1; i++) {
+        const share = smoothstep(0.6, 1, slope(i));
+        if (share === 0 || fixed(i)) continue;
+        const around =
+          (heights[i + 1] ?? 0) + (heights[i - 1] ?? 0) + (heights[i + columns] ?? 0) + (heights[i - columns] ?? 0);
+        heights[i] = mix(heights[i] ?? 0, around / 4, share);
+      }
+    }
   }
 }
 
@@ -188,7 +217,16 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
     flush();
   }
   for (const { x, z, radius } of pads) {
-    const height = Math.max(at(x, z), LAND_FLOOR);
+    let height = Math.max(at(x, z), LAND_FLOOR);
+    // A pad may not stand on a cliff above the road beside it, or in a pit below.
+    for (const { samples, halfWidth } of profiles) {
+      for (const sample of samples) {
+        const gap = Math.hypot(sample.x - x, sample.z - z) - radius - halfWidth;
+        if (sample.support !== 'ground' || gap > PLOT_DEPTH) continue;
+        const slack = allowance(Math.max(gap, 0), false) * 0.5 + 0.2;
+        height = clamp(height, sample.y - slack, sample.y + slack);
+      }
+    }
     demands.add([{ a: [x, z], b: [x, z], from: height, to: height }], radius, true);
   }
 
@@ -236,6 +274,26 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
     return place.inside > -3 ? Math.min(height, bedAt(place, quays)) : height;
   });
 
+  // Where roads of different slopes meet, the blend can miss the junction by a few centimetres.
+  const ground = new HeightField(shape, heights);
+  for (const node of map.roads.nodes) {
+    const sample = profiles
+      .flatMap(({ samples }) => [samples[0], samples.at(-1)])
+      .find((end) => end?.x === node.x && end.z === node.z);
+    if (!sample) continue;
+    const off = sample.y - ground.heightAt(node.x, node.z);
+    const column = Math.round((node.x - shape.minX) / shape.step);
+    const row = Math.round((node.z - shape.minZ) / shape.step);
+    for (let j = row - 7; j <= row + 7; j++) {
+      for (let i = column - 7; i <= column + 7; i++) {
+        const away = Math.hypot(shape.minX + i * shape.step - node.x, shape.minZ + j * shape.step - node.z);
+        const at = j * columns + i;
+        heights[at] = (heights[at] ?? 0) + off * (1 - smoothstep(3, 14, away));
+      }
+    }
+  }
+  slump(heights, shape, (i) => demands.fixed(i) || (depths[i] ?? 0) > -6);
+
   const borders = map.districts.districts.map((district) => ({
     urban: URBAN[district.id] ?? 0,
     border: borderPoints(district.border, map),
@@ -256,9 +314,9 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
     const inside = depths[i] ?? 0;
     const ragged = 0.5 * fractal(x / 11, z / 11, 21);
     const mud = smoothstep(-1, 2, inside) * (1 - smoothstep(HIGH_WATER + 0.1, HIGH_WATER + 0.7, height + ragged));
-    const patchy = clamp(urban.heightAt(x, z) + 0.45 * fractal(x / 45, z / 45, 22), 0, 1);
+    const patchy = clamp(urban.heightAt(x, z) + 0.7 * fractal(x / 40, z / 40, 22, 5), 0, 1);
     cover.mud[i] = Math.round(mud * 255);
-    cover.urban[i] = Math.round(smoothstep(0.35, 0.75, patchy) * (1 - mud) * 255);
+    cover.urban[i] = Math.round(smoothstep(0.1, 1, patchy) * (1 - mud) * 255);
     return 0;
   });
   return { heights, cover };
