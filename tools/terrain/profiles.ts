@@ -1,6 +1,7 @@
 /** Gives every road and railway a height along its length that a vehicle can drive. */
 import { contains, roadPoints, segments, water } from '../map/geometry.ts';
 import type { MapData, Point, Road } from '../map/types.ts';
+import { mainPair } from '../../src/world/roads/layout.ts';
 import { HIGH_WATER } from '../../src/world/terrain/format.ts';
 
 /** What carries the line: the terrain itself, or a structure that others build. */
@@ -22,6 +23,10 @@ const TUNNEL_COVER = 11;
 const RIVER_CLEARANCE = 4;
 /** Room beside the lower road for the bank that carries the upper one to slope down. */
 const ABUTMENT = 9;
+/** How far from a junction its roads still have to fit each other, and the slope allowed between them. Slip roads run alongside. */
+const JUNCTION = { reach: 95, gap: 4, grade: 0.06, alongside: 0.025 };
+/** Side roads are nearly level where they meet a bigger one, and so is every road at a roundabout. */
+const APPROACH = { grade: 0.04, side: 20, roundabout: 38 };
 
 /** Steepest slope, and the radius in metres of the tightest hump or dip. */
 const LIMITS: Readonly<Record<Road['class'] | 'rail', { grade: number; radius: number }>> = {
@@ -133,6 +138,7 @@ class Solver {
   readonly target: number[] = [];
   readonly floor: number[] = [];
   readonly #steps: { a: number; b: number; rise: number }[] = [];
+  readonly #levels: { a: number; b: number; rise: number }[] = [];
   readonly #bends: { a: number; b: number; c: number; toA: number; toC: number; limit: number }[] = [];
   readonly #gaps: { upper: number; lower: number; gap: number }[] = [];
 
@@ -159,12 +165,18 @@ class Solver {
     this.#bends.push({ a, b, c, toA, toC, limit: Number.isNaN(this.target[b]) ? 0 : (toA * toC) / (2 * radius) });
   }
 
+  /** Two samples of different roads that share a junction's surface. */
+  level(a: number, b: number, grade: number): void {
+    this.#levels.push({ a, b, rise: grade * this.#distance(a, b) });
+  }
+
   gap(upper: number, lower: number, gap: number): void {
     this.#gaps.push({ upper, lower, gap });
   }
 
   /** Pulls towards the ground while keeping the rules, then only keeps the rules. */
   run(rounds: number): void {
+    const steps = [...this.#steps, ...this.#levels];
     for (let round = 0; round < rounds * 1.5; round++) {
       if (round < rounds) {
         const pull = 0.03 * (1 - round / rounds);
@@ -181,7 +193,7 @@ class Solver {
         this.#move(a, (0.5 * excess * toC) / (toA + toC));
         this.#move(c, (0.5 * excess * toA) / (toA + toC));
       }
-      for (const { a, b, rise } of this.#steps) {
+      for (const { a, b, rise } of steps) {
         const change = this.#at(b) - this.#at(a);
         const excess = change - Math.min(rise, Math.max(-rise, change));
         this.#move(a, excess / 2);
@@ -307,6 +319,52 @@ export function solveProfiles(
     });
   }
 
+  for (const { id, junction } of map.roads.nodes) {
+    const ends = placed.flatMap(({ line, samples }) => {
+      if (!line.road) return [];
+      const { road } = line;
+      return [...(line.from === id ? [samples] : []), ...(line.to === id ? [samples.toReversed()] : [])].flatMap((from) => {
+        const [first, next] = from;
+        if (!first || !next) return [];
+        const angle = Math.atan2((solver.z[next.index] ?? 0) - (solver.z[first.index] ?? 0), (solver.x[next.index] ?? 0) - (solver.x[first.index] ?? 0));
+        return [{ road, angle, samples: from, start: first.along }];
+      });
+    });
+    const round = /roundabout/.test(junction);
+    if (junction === 'grade-separated' || ends.length < 3) continue;
+    const main = round ? [] : mainPair(ends);
+    for (const end of ends) {
+      if (main.includes(end)) continue;
+      end.samples.forEach(({ index, along }, i) => {
+        const before = end.samples[i - 1];
+        if (before && Math.abs(along - end.start) <= (round ? APPROACH.roundabout : APPROACH.side)) solver.step(before.index, index, APPROACH.grade);
+      });
+    }
+  }
+
+  // Two roads that leave a junction side by side must not be at different heights there.
+  for (const node of nodes.keys()) {
+    const sides = placed.flatMap(({ line, samples }) => {
+      const width = (line.road?.width ?? 0) / 2;
+      const fast = line.road?.class === 'motorway';
+      return [...(line.from === node ? [{ width, fast, samples }] : []), ...(line.to === node ? [{ width, fast, samples: samples.toReversed() }] : [])];
+    });
+    sides.forEach((a, i) => {
+      for (const [j, b] of sides.entries()) {
+        if (j === i) continue;
+        const start = a.samples[0]?.along ?? 0;
+        for (const { index, along } of a.samples.slice(1)) {
+          if (Math.abs(along - start) > JUNCTION.reach) break;
+          const away = (other: number): number => Math.hypot((solver.x[index] ?? 0) - (solver.x[other] ?? 0), (solver.z[index] ?? 0) - (solver.z[other] ?? 0));
+          const near = b.samples.reduce((best, sample) => (away(sample.index) < away(best.index) ? sample : best));
+          if (near === b.samples[0] || away(near.index) > a.width + b.width + JUNCTION.gap) continue;
+          const slip = (a.fast || b.fast) && a.fast !== b.fast;
+          solver.level(index, near.index, slip ? JUNCTION.alongside : JUNCTION.grade);
+        }
+      }
+    });
+  }
+
   const find = (line: Line, at: Break): { index: number; along: number } | undefined =>
     placed
       .find((p) => p.line === line)
@@ -322,6 +380,21 @@ export function solveProfiles(
     if (!buried) spans.push({ line: upper, along: top.along, half: (lower.halfWidth + ABUTMENT) / Math.max(sine, 0.3) });
   }
   solver.run(12000);
+
+  // The rules leave a sharp crest where a road climbs over another. Round it off, at the cost of a few centimetres.
+  for (const { line, samples } of placed) {
+    if (line.kind !== 'road') continue;
+    for (let pass = 0; pass < (line.limits.radius > 300 ? 10 : 7); pass++) {
+      const heights = samples.map(({ index }) => solver.y[index] ?? 0);
+      samples.forEach(({ index }, i) => {
+        const [before, after] = [samples[i - 1], samples[i + 1]];
+        if (!before || !after) return;
+        const share = (samples[i] ?? before).along - before.along;
+        const straight = (heights[i - 1] ?? 0) + (((heights[i + 1] ?? 0) - (heights[i - 1] ?? 0)) * share) / (after.along - before.along);
+        solver.y[index] = Math.max(solver.floor[index] ?? -Infinity, ((heights[i] ?? 0) + straight) / 2);
+      });
+    }
+  }
 
   const profiles = placed.map(({ line, samples }): Profile => ({
     id: line.id,

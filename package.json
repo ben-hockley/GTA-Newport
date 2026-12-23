@@ -20,7 +20,8 @@
     "assets:register": "node tools/assets/register.ts",
     "map:validate": "node tools/map/validate.ts",
     "map:render": "node tools/map/render.ts",
-    "terrain:build": "node tools/terrain/build.ts"
+    "terrain:build": "node tools/terrain/build.ts",
+    "roads:build": "node tools/roads/build.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

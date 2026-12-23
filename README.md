@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can fly over Newport's hills and the River Usk, with nothing built on them. There is a minimap and a pause screen with the whole map, and nothing to play.
+The project has only just started: at the moment you can fly over Newport's hills, streets and the River Usk, with no buildings yet. There is a minimap and a pause screen with the whole map, and nothing to play.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see open ground at Old Green on a morning with broken cloud, with street lamps, trees and other street furniture where the streets will be, hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The roads and buildings are not there yet. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabout at Old Green on a morning with broken cloud, with streets leading off it, street lamps, the river and hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The buildings are not there yet. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -124,10 +124,13 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 | `npm run map:validate` | Checks the map data in `data/map/` |
 | `npm run map:render` | Draws the map data as `data/map/map.svg` |
 | `npm run terrain:build` | Rebuilds the ground after a change to the map or to `data/terrain/terrain.json`. See [`data/terrain/README.md`](data/terrain/README.md) |
+| `npm run roads:build` | Rebuilds the lanes and paths that traffic and people follow. Run it after `npm run terrain:build`. See [docs/roads.md](docs/roads.md) |
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
+
+[docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 
 [docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
 

@@ -16,7 +16,7 @@ Create `data/districts/<id>/props.json`. Everything in it is optional:
 ```
 
 - `clear` empties circles that the rules filled. Leave out `props` to clear every kind.
-- `add` places props exactly, without checking for doors or lanes. `turn` is in degrees, clockwise from north: 0 faces north and 90 faces east. A prop's front is what people use, or what drivers read. `y`, `scale` and `tint` are optional; without `y` the prop stands on the terrain.
+- `add` places props exactly, without checking for doors or lanes. `turn` is in degrees, clockwise from north: 0 faces north and 90 faces east. A prop's front is what people use, or what drivers read. `y`, `scale` and `tint` are optional; without `y` the prop stands on the road or the terrain, whichever is higher.
 - A bus shelter is two props in the same place: `bus-shelter` and `bus-shelter-glass`.
 
 Names are the keys of `PROPS` in `src/world/props/catalogue.ts`. A wrong name stops the game with a message that names the file.
@@ -44,7 +44,7 @@ The comments on `Strip` in `scatter.ts` explain each field. `look` is `pedestria
 - Every pavement keeps 1.2 m clear for walking past anything solid.
 - The same map always gives the same props.
 
-`tests/world/props/` checks these over the whole map. Bridges and tunnels have no props yet, because their decks are not built.
+`tests/world/props/` checks these over the whole map. Bridges and tunnels have no props yet.
 
 ## Breaking things
 
@@ -54,7 +54,7 @@ For bullets, a breakable prop's rigid body has `userData.entity`, which has a `d
 
 ## Traffic lights
 
-`dressStreets` puts signals at every junction marked `signals`. `signalState(signal, seconds)` says what each shows, so traffic can use the same answer: 0 red, 1 red and amber, 2 green, 3 amber.
+`dressStreets` puts signals at every junction marked `signals` and at pelican crossings, and beacons at zebra crossings. Where they stand comes from the [road layout](roads.md). `signalState(signal, seconds)` says what each shows, so traffic can use the same answer: 0 red, 1 red and amber, 2 green, 3 amber.
 
 ## Adding a prop
 

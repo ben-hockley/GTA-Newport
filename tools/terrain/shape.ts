@@ -6,6 +6,7 @@ import type { MapData, Point } from '../map/types.ts';
 import { blur, clamp, fill, mix, smoothstep } from './grid.ts';
 import { fractal } from './noise.ts';
 import type { Profile } from './profiles.ts';
+import { fitRoads } from './roads.ts';
 import { bankFinder, bedAt, type Quay } from './river.ts';
 
 /** Level ground for a landmark. Its height follows from the hill it stands on. */
@@ -192,6 +193,8 @@ export interface ShapeInput {
 export function shapeGround({ shape, natural, map, profiles, pads, quays }: ShapeInput): {
   heights: Float32Array;
   cover: Cover;
+  /** Not zero under a road. */
+  roads: Uint8Array;
 } {
   const demands = new Demands(shape);
   const { columns } = shape;
@@ -292,7 +295,18 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
       }
     }
   }
-  slump(heights, shape, (i) => demands.fixed(i) || (depths[i] ?? 0) > -6);
+  const railways = new Demands(shape);
+  for (const { kind, samples, halfWidth } of profiles) {
+    if (kind !== 'rail') continue;
+    samples.forEach((sample, i) => {
+      const next = samples[i + 1];
+      if (next && sample.support === 'ground' && next.support === 'ground') {
+        railways.add([{ a: [sample.x, sample.z], b: [next.x, next.z], from: sample.y, to: next.y }], halfWidth, false);
+      }
+    });
+  }
+  const roads = fitRoads(heights, shape, map, profiles, (i) => railways.fixed(i) || (depths[i] ?? 0) > -3);
+  slump(heights, shape, (i) => roads[i] !== 0 || demands.fixed(i) || (depths[i] ?? 0) > -6);
 
   const borders = map.districts.districts.map((district) => ({
     urban: URBAN[district.id] ?? 0,
@@ -319,7 +333,7 @@ export function shapeGround({ shape, natural, map, profiles, pads, quays }: Shap
     cover.urban[i] = Math.round(smoothstep(0.1, 1, patchy) * (1 - mud) * 255);
     return 0;
   });
-  return { heights, cover };
+  return { heights, cover, roads };
 }
 
 /** Points of the quay's edge, north to south, for the wall the game builds along it. */
