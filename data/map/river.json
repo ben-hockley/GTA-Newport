@@ -17,6 +17,7 @@
     { "x": 90, "z": 1550, "width": 240 }
   ],
   "crossings": [
+    { "id": "caerleon-bridge", "name": "Caerleon Bridge", "z": -560, "carries": "road" },
     { "id": "m4-usk-bridge", "name": "M4", "z": -380, "carries": "road" },
     { "id": "rail-bridge", "name": "Rail bridge", "z": -130, "carries": "rail" },
     { "id": "newport-bridge", "name": "Newport Bridge", "z": 0, "carries": "road" },
