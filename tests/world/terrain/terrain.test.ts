@@ -1,0 +1,131 @@
+import { expect, test } from 'vitest';
+import { PerspectiveCamera } from 'three/webgpu';
+import { queryGroups } from '../../../src/engine/layers.ts';
+import { CastHit, castRay, createPhysicsWorld } from '../../../src/engine/physics.ts';
+import { addGround } from '../../../src/world/terrain/collision.ts';
+import { FAR, NEAR, pack, unpack } from '../../../src/world/terrain/format.ts';
+import { createPatch } from '../../../src/world/terrain/ground-mesh.ts';
+import { HeightField } from '../../../src/world/terrain/heights.ts';
+import { CHUNK_CELLS, ChunkSelector, STRIDE } from '../../../src/world/terrain/lod.ts';
+import { createQuayWalls, WALL_OFFSET } from '../../../src/world/terrain/quay-wall.ts';
+import { ground, quays, terrain } from './data.ts';
+
+/** The same points on every run, spread over the map. */
+const places = Array.from({ length: 400 }, (_, i): [number, number] => [
+  -1150 + ((i * 0.618034) % 1) * 2500,
+  -800 + ((i * 0.754878) % 1) * 2350,
+]);
+
+test('heights survive being packed', () => {
+  const again = unpack(pack(terrain));
+  expect(again.near).toEqual(terrain.near);
+  expect(again.far).toEqual(terrain.far);
+  expect(again.cover.mud).toEqual(terrain.cover.mud);
+  expect(() => unpack(new Uint8Array(10))).toThrow('terrain:build');
+});
+
+test('the backdrop meets the edge of the near ground', () => {
+  const far = new HeightField(FAR, terrain.far);
+  const { minX, minZ, step, columns, rows } = NEAR;
+  for (let i = 0; i < columns; i++) {
+    for (const row of [0, rows - 1]) {
+      const gap = ground.sample(i, row) - far.heightAt(minX + i * step, minZ + row * step);
+      expect(Math.abs(gap)).toBeLessThan(0.02);
+    }
+  }
+});
+
+test('physics stands on the same surface that is drawn, and on the quays', async () => {
+  const world = await createPhysicsWorld();
+  const walls = createQuayWalls(quays);
+  addGround(world, ground, walls);
+  world.step();
+  const hit = new CastHit();
+  const drop = (x: number, z: number): number => {
+    const down = { x: 0, y: -1, z: 0 };
+    expect(castRay(world, { x, y: 200, z }, down, 400, queryGroups('static'), hit)).toBe(true);
+    return hit.point.y;
+  };
+  const byQuay = (x: number, z: number): boolean =>
+    quays.some(({ points }) => points.some(([px = 0, pz = 0]) => Math.hypot(px - x, pz - z) < 8));
+  // Also at whole metres, which lie on the lines of the grid.
+  for (const [x, z] of [...places, ...places.map(([x, z]) => [Math.round(x), Math.round(z)] as const)]) {
+    if (!byQuay(x, z)) expect(drop(x, z)).toBeCloseTo(ground.heightAt(x, z), 1);
+  }
+  for (const { points, top, bank } of quays) {
+    const [x = 0, z = 0] = points[Math.floor(points.length / 2)] ?? [];
+    const out = bank === 'west' ? 1 : -1;
+    expect(drop(x + out, z)).toBeCloseTo(top + 0.14, 1);
+    // Just past the wall there is only mud, far below.
+    expect(drop(x + out * (WALL_OFFSET + 1), z)).toBeLessThan(top - 5);
+  }
+  world.free();
+});
+
+test('skirts are deeper than any gap between neighbouring chunks', () => {
+  const selector = new ChunkSelector(ground);
+  const camera = new PerspectiveCamera(60, 16 / 9, 0.1, 6000);
+  const cracks: string[] = [];
+  let pairs = 0;
+  for (const [x, z] of places.filter((_, i) => i % 16 === 0)) {
+    for (const height of [2, 150]) {
+      camera.position.set(x, Math.max(ground.heightAt(x, z), -5) + height, z);
+      camera.lookAt(0, 0, 300);
+      camera.updateMatrixWorld();
+      selector.select(camera);
+      const drawn = new Map<string, { step: number; skirt: number }>();
+      selector.lists.forEach(({ data, count }, level) => {
+        for (let i = 0; i < count; i++) {
+          const [column = 0, row = 0, skirt = 0] = data.subarray(i * STRIDE, (i + 1) * STRIDE);
+          drawn.set(`${String(column)},${String(row)}`, { step: 2 ** level, skirt });
+        }
+      });
+      expect(drawn.size).toBeGreaterThan(0);
+      for (const [key, chunk] of drawn) {
+        const [column = 0, row = 0] = key.split(',').map(Number);
+        for (const [dx, dz] of [[1, 0], [0, 1]] as const) {
+          const other = drawn.get(`${String(column + dx * CHUNK_CELLS)},${String(row + dz * CHUNK_CELLS)}`);
+          if (!other || other.step === chunk.step) continue;
+          pairs++;
+          const edge = (along: number, step: number): number => {
+            const at = (n: number): number =>
+              ground.sample(column + dx * CHUNK_CELLS + dz * n, row + dz * CHUNK_CELLS + dx * n);
+            const first = Math.floor(along / step) * step;
+            return at(first) + ((along - first) / step) * (at(first + step) - at(first));
+          };
+          for (let n = 0; n < CHUNK_CELLS; n++) {
+            const gap = edge(n, chunk.step) - edge(n, other.step);
+            // The higher side hangs its skirt over the gap.
+            if (gap >= chunk.skirt || -gap >= other.skirt) cracks.push(`${key} at ${String(n)}`);
+          }
+        }
+      }
+    }
+  }
+  expect(cracks).toEqual([]);
+  expect(pairs).toBeGreaterThan(500);
+});
+
+test('chunks far away are drawn with fewer triangles', () => {
+  const selector = new ChunkSelector(ground);
+  const camera = new PerspectiveCamera(60, 16 / 9, 0.1, 6000);
+  camera.position.set(330, 220, 620);
+  camera.lookAt(0, 0, 60);
+  selector.lists.forEach((list) => (list.count = 0));
+  camera.updateMatrixWorld();
+  selector.select(camera);
+  const triangles = selector.lists.reduce((sum, { count }, level) => sum + count * 2 * (CHUNK_CELLS >> level) ** 2, 0);
+  expect(triangles).toBeLessThan(600_000);
+});
+
+test.each([64, 4])('a patch of %i squares faces up and has a skirt all round', (cells) => {
+  const { positions, index } = createPatch(cells);
+  expect(index.length / 3).toBe(2 * cells * cells + 8 * cells);
+  for (let i = 0; i < cells * cells * 6; i += 3) {
+    const [a = 0, b = 0, c = 0] = index.subarray(i, i + 3);
+    const at = (vertex: number, axis: number): number => positions[vertex * 3 + axis] ?? 0;
+    const up = (at(b, 2) - at(a, 2)) * (at(c, 0) - at(a, 0)) - (at(b, 0) - at(a, 0)) * (at(c, 2) - at(a, 2));
+    expect(up).toBeGreaterThan(0);
+  }
+  expect(Math.max(...index)).toBe(positions.length / 3 - 1);
+});

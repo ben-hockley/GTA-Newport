@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment it opens a window with an empty grid that you can fly over, a minimap and a pause screen with the whole map, and nothing to play.
+The project has only just started: at the moment you can fly over Newport's hills and the River Usk, with nothing built on them. There is a minimap and a pause screen with the whole map, and nothing to play.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see a grey-blue sky, a grid on the ground, a round minimap at the bottom left and a message saying that there is nothing to play yet.
+Then open <http://localhost:5173> in Chrome or Edge. You should see bare ground at Old Green under a grey-blue sky, with hills behind it, a round minimap at the bottom left and a message saying that there is nothing to play yet. Press F4 to fly around.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -117,6 +117,7 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 | `npm run assets:register` | Lists the downloads to make by hand, and records the ones you have saved in `assets/raw/` |
 | `npm run map:validate` | Checks the map data in `data/map/` |
 | `npm run map:render` | Draws the map data as `data/map/map.svg` |
+| `npm run terrain:build` | Rebuilds the ground after a change to the map or to `data/terrain/terrain.json`. See [`data/terrain/README.md`](data/terrain/README.md) |
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 

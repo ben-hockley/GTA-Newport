@@ -1,5 +1,7 @@
 import type { PerspectiveCamera } from 'three/webgpu';
 import type { EntityId, System, World } from '../engine/contracts.ts';
+import { queryGroups } from '../engine/layers.ts';
+import { CastHit, castRay } from '../engine/physics.ts';
 import { SystemOrder, systems } from '../engine/registry.ts';
 import { readings } from './hud/readings.ts';
 import { findRoute, type Route } from './nav/route.ts';
@@ -8,6 +10,11 @@ import { subtitles } from './subtitles.ts';
 /** Seconds that one round of the show takes. */
 const LENGTH = 48;
 const SPEED = 15;
+const DOWN = { x: 0, y: -1, z: 0 };
+const GROUND = queryGroups('static');
+/** Ground below this is the river, which has no bridges yet, so the player floats across. */
+const RIVER_BELOW = -2;
+const BRIDGE_HEIGHT = 2;
 
 /**
  * Drives an invented player around the centre so that every part of the interface has something to
@@ -16,6 +23,8 @@ const SPEED = 15;
 class Demo implements System {
   #world: World | undefined;
   readonly #position = { x: 0, y: 0.5, z: 40 };
+  readonly #sky = { x: 0, y: 200, z: 0 };
+  readonly #hit = new CastHit();
   readonly #rotation = { x: 0, y: 0, z: 0, w: 1 };
   #heading = 0;
   readonly #body = { health: 200, maxHealth: 200, applyDamage: (): void => undefined };
@@ -52,6 +61,7 @@ class Demo implements System {
     if (this.#time === 0) this.#begin(world);
     this.#time += dt;
     this.#drive(dt);
+    this.#climb(world, dt);
     this.#body.health = 180 - 150 * Math.min(1, this.#time / LENGTH);
     readings.armour = Math.max(0, 0.7 - this.#time / 40);
     for (;;) {
@@ -107,12 +117,20 @@ class Demo implements System {
     }
   }
 
+  #climb(world: World, dt: number): void {
+    this.#sky.x = this.#position.x;
+    this.#sky.z = this.#position.z;
+    if (!castRay(world.physics, this.#sky, DOWN, 400, GROUND, this.#hit)) return;
+    const ground = this.#hit.point.y < RIVER_BELOW ? BRIDGE_HEIGHT : this.#hit.point.y;
+    this.#position.y += (ground + 0.5 - this.#position.y) * Math.min(1, dt * 4);
+  }
+
   #follow(camera: PerspectiveCamera): void {
-    const { x, z } = this.#position;
+    const { x, y, z } = this.#position;
     const east = Math.sin(this.#heading);
     const south = -Math.cos(this.#heading);
-    camera.position.set(x - east * 8, 3, z - south * 8);
-    camera.lookAt(x + east * 10, 1, z + south * 10);
+    camera.position.set(x - east * 8, y + 3, z - south * 8);
+    camera.lookAt(x + east * 10, y + 1, z + south * 10);
   }
 }
 
