@@ -79,7 +79,7 @@ async function run(show: (text: string) => void): Promise<object> {
   const meshes = ground.object.children.filter((child): child is Mesh => child instanceof Mesh);
   const looks = meshes.map((mesh) => ({ mesh, full: mesh.material as Material, flat: flatten(mesh) }));
 
-  // The game's stand-in light, from src/main.ts.
+  // Plain light, so that the sky's cost is not counted with the ground's.
   const scene = new Scene();
   scene.background = new Color(0x9fb1bd);
   scene.fog = new Fog(0x9fb1bd, 120, 3600);
