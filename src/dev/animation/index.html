@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animation – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <form id="panel">
+      <label>View <select name="view"></select></label>
+      <label>Light <select name="light"></select></label>
+      <label>Clip <select name="clip"></select></label>
+      <p id="help" hidden>W A S D to move, Shift to run, Ctrl to crouch, Space to jump, Q to turn round. 1 to 4 change what is held, right mouse button aims, left mouse button uses it, R reloads. T phones, G gets hit, X falls.</p>
+      <p>Drag to turn, scroll to zoom, right-drag to move.</p>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/animation/main.ts"></script>
+  </body>
+</html>
