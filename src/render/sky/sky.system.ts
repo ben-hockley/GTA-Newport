@@ -43,12 +43,9 @@ export function currentSky(): Sky | undefined {
 
 /** Draws the sky and lights the scene. */
 class SkySystem implements System {
-  #world: World | undefined;
   #unsubscribe: (() => void) | undefined;
 
-  async init(world: World): Promise<void> {
-    this.#world = world;
-    const { scene, events } = world;
+  async init({ scene, events }: World): Promise<void> {
     // Loaded here so that importing this file stays quick: it brings in most of three.js.
     const { Sky } = await import('./sky.ts');
     const created = new Sky(graphics.renderer, scene, clock);
@@ -61,7 +58,7 @@ class SkySystem implements System {
   }
 
   update(dt: number): void {
-    if (this.#world) sky?.update(dt, this.#world.camera.camera);
+    sky?.update(dt);
   }
 
   dispose(): void {

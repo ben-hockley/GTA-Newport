@@ -1,7 +1,7 @@
 /** The sky, the sun and moon, the haze and the light that the sky gives, all from the clock. */
-import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
-import { cameraPosition, float, fog, positionWorld, positionWorldDirection } from 'three/tsl';
-import { type Color, DataTexture, DirectionalLight, LinearFilter, LinearMipmapLinearFilter, Matrix4, type Node, type PerspectiveCamera, RepeatWrapping, type Scene, Vector3, type WebGPURenderer } from 'three/webgpu';
+import { sky as clearAir, SkyMesh } from 'three/addons/objects/SkyMesh.js';
+import { cameraPosition, fog, positionWorld, positionWorldDirection, texture, uv } from 'three/tsl';
+import { type Color, DataTexture, DirectionalLight, LinearFilter, LinearMipmapLinearFilter, Matrix4, RepeatWrapping, type Scene, Vector2, Vector3, type WebGPURenderer } from 'three/webgpu';
 import type { Weather } from '../../engine/events.ts';
 import { hourAngle, moonDirection, moonPhase, POLE, starAngle, sunDirection } from './astronomy.ts';
 import { type Air, CHANNELS, clearSky, type Rgb } from './atmosphere.ts';
@@ -9,8 +9,9 @@ import { type Clock, SEASONS } from './clock.ts';
 import { SkyEnvironment } from './environment.ts';
 import { grade, installGrade } from './grade.ts';
 import { createLook, easeWeather, readLook, WEATHER_LOOKS, type WeatherLook } from './look.ts';
+import { SkyMap } from './map.ts';
 import { createCloudNoise, NOISE_SIZE } from './noise.ts';
-import { BEND, sceneHaze, skyColour, skyUniforms } from './shader.ts';
+import { BEND, fromMap, sceneHaze, skyColour, skyDome, skyLight, skyUniforms } from './shader.ts';
 
 const AIR: Readonly<Air> = { rayleigh: 1.1, mie: 0.006, mieG: 0.76 };
 const DEGREES = 180 / Math.PI;
@@ -48,7 +49,12 @@ export class Sky {
   readonly #scene: Scene;
   readonly #clock: Clock;
   readonly #mesh = new SkyMesh();
-  readonly #captured = new SkyMesh();
+  readonly #air = clearAir(fromMap(uv()));
+  readonly #map: SkyMap;
+  /** Reads the finished map, for the picture and for the light. */
+  readonly #seen = texture();
+  readonly #drift = new Vector2();
+  readonly #shownDrift = new Vector2();
   readonly #noise: DataTexture;
   readonly #environment: SkyEnvironment;
   readonly #removeGrade: () => void;
@@ -80,13 +86,14 @@ export class Sky {
     this.#noise.generateMipmaps = true;
     this.#noise.needsUpdate = true;
 
-    for (const { skyNode } of [this.#mesh, this.#captured]) {
-      skyNode.rayleigh.value = AIR.rayleigh;
-      skyNode.mieCoefficient.value = AIR.mie;
-      skyNode.mieDirectionalG.value = AIR.mieG;
-      skyNode.cloudCoverage.value = 0;
-      skyNode.showSunDisc.value = 0;
-    }
+    const air = this.#air;
+    air.rayleigh.value = AIR.rayleigh;
+    air.mieCoefficient.value = AIR.mie;
+    air.mieDirectionalG.value = AIR.mieG;
+    air.cloudCoverage.value = 0;
+    air.showSunDisc.value = 0;
+    this.#map = new SkyMap(renderer, skyColour(fromMap(uv()), air, this.#noise));
+    this.#seen.value = this.#map.texture;
     const { colour, share } = sceneHaze();
     scene.fogNode = fog(colour, share);
 
@@ -97,12 +104,10 @@ export class Sky {
     mesh.frustumCulled = false;
     // After the solid things, so that nothing hidden is worked out.
     mesh.renderOrder = 1000;
-    mesh.material.colorNode = skyColour(positionWorld.sub(cameraPosition).normalize(), mesh.skyNode, this.#noise, { pixel: skyUniforms.pixel, environment: false });
+    mesh.material.colorNode = skyDome(positionWorld.sub(cameraPosition).normalize(), this.#seen, this.#noise);
     scene.add(mesh);
 
-    this.#captured.skyNode.directionNode = positionWorldDirection;
-    const captured: Node = skyColour(positionWorldDirection, this.#captured.skyNode, this.#noise, { pixel: float(Math.PI / 2 / 128), environment: true });
-    this.#environment = new SkyEnvironment(renderer, captured);
+    this.#environment = new SkyEnvironment(renderer, skyLight(positionWorldDirection, this.#seen));
     scene.environment = this.#environment.texture;
 
     this.light.name = 'Sun and moon';
@@ -118,9 +123,7 @@ export class Sky {
   }
 
   /** Runs once per frame. `dt` is in real seconds, and 0 while the game is paused. */
-  update(dt: number, camera: PerspectiveCamera): void {
-    const { domElement } = this.#renderer;
-    skyUniforms.pixel.value = (2 * Math.tan(camera.fov / DEGREES / 2)) / Math.max(1, domElement.height);
+  update(dt: number): void {
     easeWeather(this.#weather, this.#goal, 1 - Math.exp((-dt * 3) / WEATHER_SECONDS));
     const { total } = this.#clock;
     const jumped = !(Math.abs(total - this.#lastTotal) < JUMP_HOURS);
@@ -129,12 +132,32 @@ export class Sky {
     this.#shade();
     if (jumped || this.#stale) {
       this.#stale = false;
+      this.#begin();
+      this.#map.refresh();
+      this.#show();
       this.#environment.refresh();
     } else {
-      // Every other frame is often enough: the map then trails the sky by about a second.
+      // More at once if the days are set to pass quickly.
+      const tiles = Math.min(16, Math.ceil(48 / this.#clock.dayMinutes));
+      for (let i = 0; i < tiles; i++) {
+        if (this.#map.starting) this.#begin();
+        if (this.#map.step()) this.#show();
+      }
+      // Every other frame is often enough for the light.
       this.#resting = !this.#resting;
       if (!this.#resting) this.#environment.step();
     }
+    skyUniforms.since.value.copy(this.#drift).sub(this.#shownDrift);
+  }
+
+  /** Fixes the clouds for the next map, so that its tiles fit together. */
+  #begin(): void {
+    skyUniforms.drift.value.copy(this.#drift);
+  }
+
+  #show(): void {
+    this.#seen.value = this.#map.texture;
+    this.#shownDrift.copy(skyUniforms.drift.value);
   }
 
   dispose(): void {
@@ -143,7 +166,8 @@ export class Sky {
     scene.fogNode = null;
     scene.environment = null;
     this.#mesh.dispose();
-    this.#captured.dispose();
+    this.#air.dispose();
+    this.#map.dispose();
     this.#environment.dispose();
     this.#noise.dispose();
     this.light.dispose();
@@ -160,10 +184,9 @@ export class Sky {
     u.sun.value.copy(this.#sun);
     u.moon.value.copy(this.#moon);
     u.sunAcross.value.set(this.#sun.x, this.#sun.z).normalize();
-    this.#mesh.sunPosition.value.copy(this.#sun);
-    this.#captured.sunPosition.value.copy(this.#sun);
+    this.#air.sunPosition.value.copy(this.#sun);
     u.starTurn.value.setFromMatrix4(this.#turn.makeRotationAxis(this.#pole, starAngle(hours, date)));
-    u.drift.value.set(total * WIND.x, total * WIND.z);
+    this.#drift.set(total * WIND.x, total * WIND.z);
   }
 
   /** How bright and which colour everything is. */
