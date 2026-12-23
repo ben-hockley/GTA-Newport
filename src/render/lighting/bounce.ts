@@ -1,0 +1,111 @@
+/**
+ * Puts the baked probes to work: darkens the sky's light in narrow streets and adds the sunlight that walls
+ * throw back. It is a light in the scene, so every material gets it without knowing about it.
+ */
+import { float, luminance, max, normalWorld, positionWorld, property, smoothstep, texture3D, uniform, vec2, vec3 } from 'three/tsl';
+import { AnalyticLightNode, Color, Data3DTexture, DataUtils, HalfFloatType, Light, LinearFilter, type Node, type NodeBuilder, RGBAFormat, Vector2 } from 'three/webgpu';
+import { HEIGHTS, SPACING } from './probe-bake.ts';
+import { type ProbeField, WINDOW } from './probe-field.ts';
+
+const LAYERS = HEIGHTS.length;
+const STACK = LAYERS * 2 + 1;
+const SIDE = WINDOW * SPACING;
+
+/** Share of a pixel's light that came straight from the sun or a lamp with shadows. `pipeline/` reads it. */
+export const directLight = property('float', 'directLight');
+
+/** What walls and streets do to the colour of light. */
+const TINT = new Color(1.1, 0.98, 0.84);
+
+/** The parts of three's lighting that a light may change. */
+interface LightingContext {
+  ambientOcclusion: Node<'float'>;
+  irradiance: Node<'vec3'>;
+  reflectedLight: { directDiffuse: Node<'vec3'>; directSpecular: Node<'vec3'> };
+}
+
+export class Bounce extends Light {
+  readonly corner = uniform(new Vector2(0, 0));
+  /** 0 as if everything stood in the open, 1 as baked. */
+  readonly strength = uniform(0);
+  /** Direct sun or moon on a surface that faces it. */
+  readonly sun = uniform(new Color(0, 0, 0));
+  /**
+   * All of the probes. Upwards it holds the sky's layers, then those of the sun, then the height of the ground. One
+   * texture, because a material can only read a few.
+   */
+  readonly map: Data3DTexture;
+
+  constructor() {
+    super();
+    this.name = 'Bounced light';
+    this.map = new Data3DTexture(new Uint16Array(WINDOW * WINDOW * STACK * 4), WINDOW, STACK, WINDOW);
+    this.map.format = RGBAFormat;
+    this.map.type = HalfFloatType;
+    this.map.minFilter = this.map.magFilter = LinearFilter;
+    this.map.needsUpdate = true;
+  }
+
+  /** Sends the field to the graphics card. */
+  load({ corner, sky, sun, ground }: ProbeField): void {
+    this.corner.value.set(corner.x, corner.z);
+    const into = this.map.image.data as Uint16Array;
+    const part = WINDOW * LAYERS * 4;
+    for (let row = 0; row < WINDOW; row++) {
+      const start = row * WINDOW * STACK * 4;
+      for (let i = 0; i < part; i++) {
+        into[start + i] = DataUtils.toHalfFloat(sky[row * part + i] ?? 0);
+        into[start + part + i] = DataUtils.toHalfFloat(sun[row * part + i] ?? 0);
+      }
+      for (let i = 0; i < WINDOW; i++) into[start + part * 2 + i * 4] = DataUtils.toHalfFloat(ground[row * WINDOW + i] ?? 0);
+    }
+    this.map.needsUpdate = true;
+  }
+
+  override dispose(): void {
+    this.map.dispose();
+    super.dispose();
+  }
+}
+
+class BounceNode extends AnalyticLightNode<Bounce> {
+  static get type(): string {
+    return 'BounceNode';
+  }
+
+  override setup(builder: NodeBuilder): undefined {
+    const light = this.light as Bounce;
+    const { ambientOcclusion, irradiance, reflectedLight } = builder.context as LightingContext;
+    // Lights are handled in the order they were made, so by now the sun is counted.
+    directLight.assign(luminance(reflectedLight.directDiffuse.add(reflectedLight.directSpecular)));
+
+    // A little off the surface, so that a wall reads the street in front of it.
+    const at = positionWorld.add(normalWorld.mul(SPACING * 0.3));
+    const flat = at.xz.sub(light.corner).div(SIDE).toVar();
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- three's types for TSL nodes trip this rule on correct code
+    const read = (layer: Node<'float'>): Node<'vec4'> => texture3D(light.map, vec3(flat.x, layer.add(0.5).div(STACK), flat.y)).level(float(0));
+    const above = at.y.sub(read(float(LAYERS * 2)).r).toVar();
+    const [low, middle, high] = HEIGHTS;
+    const layer = smoothstep(low, middle, above).add(smoothstep(middle, high, above));
+    const sky = read(layer);
+    const sun = read(layer.add(LAYERS));
+    const open = float(sky.r).add(sky.gba.dot(normalWorld)).clamp(0.05, 1);
+    const back = float(sun.r).add(sun.gba.dot(normalWorld));
+
+    // Fades out towards the edge of the block, high above the roofs and below ground, where nothing is baked.
+    const edge = vec2(0.5).sub(flat.sub(0.5).abs());
+    const here = smoothstep(0, 0.08, edge.x.min(edge.y))
+      .mul(float(1).sub(smoothstep(high, high * 2.2, above)))
+      .mul(light.strength)
+      .toVar();
+    const seen = open.mul(here).add(here.oneMinus()).toVar();
+    ambientOcclusion.mulAssign(seen);
+    // three multiplies everything indirect by the occlusion, which is not meant for the light added here.
+    irradiance.assign(max(irradiance.add(light.sun.mul(back).mul(here).div(seen)), vec3(0)));
+    return undefined;
+  }
+}
+
+Bounce.registerNode(BounceNode);
+
+export { TINT as BOUNCE_TINT };

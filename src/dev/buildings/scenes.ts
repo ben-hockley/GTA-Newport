@@ -104,7 +104,8 @@ export async function ground({ reach, roads, front }: Street): Promise<Group> {
   const [asphalt, slabs, kerb, yard] = await Promise.all([get('asphalt-worn'), get('paving-slabs'), get('concrete-cast'), get('concrete-ground')]);
   const footway = 2;
   const half = front - footway;
-  const flat = (width: number, depth: number, y: number, z: number): BufferGeometry => new PlaneGeometry(width, depth).rotateX(-Math.PI / 2).translate(0, y, z);
+  // In pieces, because drawing without a graphics card sometimes loses a triangle that reaches far behind the camera.
+  const flat = (width: number, depth: number, y: number, z: number): BufferGeometry => new PlaneGeometry(width, depth, Math.ceil(width / 30), Math.ceil(depth / 30)).rotateX(-Math.PI / 2).translate(0, y, z);
   const sides = roads.flatMap((z) => [-1, 1].map((side) => ({ z, side })));
   const layers: [Material, BufferGeometry[]][] = [
     // Sunken roads need the yard below them.
