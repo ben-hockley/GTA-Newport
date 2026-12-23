@@ -46,6 +46,9 @@ Emit `weatherChanged`. The sky then turns towards that weather's row of `WEATHER
 
 ## How it stays cheap
 
-- The light that the sky gives (`scene.environment`) is redrawn one small piece at a time, every other frame. A full round takes 72 frames. After a jump in time it is redrawn at once.
+- The air and the clouds are drawn into a flat map of the whole sky, one of 64 tiles per frame (`map.ts`). The last finished map is on show meanwhile, so the dome only reads a picture. It moves the clouds on between maps, so they do not jump when a new one arrives. All the layers cross the view at the same speed for this reason.
+- The sun, the moon and the stars are drawn afresh every frame, to keep them sharp.
+- The light that the sky gives (`scene.environment`) reads the same map. It is redrawn one small piece at a time, every other frame. A full round takes 72 frames.
+- After a jump in time or an instant change of weather, the map and the light are redrawn at once. With a short `day-minutes`, more tiles are drawn per frame.
 - The sky is drawn after everything solid, so hidden parts cost nothing.
 - The clouds are flat patterns shaded as if they had depth. They cannot be flown through, and they cast no shadows on the ground.
