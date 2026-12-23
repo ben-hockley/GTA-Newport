@@ -2129,6 +2129,339 @@
       }
     },
     {
+      "id": "prop-bark",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/view?id=Bark011",
+        "files": [
+          {
+            "path": "Bark011.zip",
+            "url": "https://ambientcg.com/get?file=Bark011_1K-JPG.zip",
+            "sha256": "5f43d90d15833646f996a76b6104af2ea7b1b6e020e0ab73d1195d752310ea88",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1,
+      "maps": {
+        "color": "Bark011_1K-JPG_Color.jpg",
+        "normal": "Bark011_1K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "Bark011_1K-JPG_Roughness.jpg"
+        }
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 4
+      },
+      "output": "assets/props/bark",
+      "built": {
+        "key": "9e69f38ed110da0d5eac444c6a003038b0e8dde18ef27728234d6c1600cc2c1b",
+        "files": [
+          {
+            "path": "assets/props/bark/color.ktx2",
+            "bytes": 87536,
+            "sha256": "865807c20e20e29234340aa0b423847fb12f495a38c3c0c11d4ee921869fe3e7"
+          },
+          {
+            "path": "assets/props/bark/normal.ktx2",
+            "bytes": 339666,
+            "sha256": "3e602c162a96f616201e6a858b59896d18c380c0c1e6155eeaaa078f8760ec61"
+          },
+          {
+            "path": "assets/props/bark/orm.ktx2",
+            "bytes": 307,
+            "sha256": "128e6cd68f6a6cdc0af03fed9ffb49b5aa5653e8f3b7843fdaab319d8212c42e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-bark-plane",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/view?id=Bark009",
+        "files": [
+          {
+            "path": "Bark009.zip",
+            "url": "https://ambientcg.com/get?file=Bark009_1K-JPG.zip",
+            "sha256": "cda06f2bf1d92a5d51806ed9128a6adbf0022e9af8dda397dd2952d920fddb11",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1,
+      "maps": {
+        "color": "Bark009_1K-JPG_Color.jpg",
+        "normal": "Bark009_1K-JPG_NormalGL.jpg",
+        "orm": {
+          "roughness": "Bark009_1K-JPG_Roughness.jpg"
+        }
+      },
+      "textures": {
+        "color": 512,
+        "normal": 512,
+        "orm": 4
+      },
+      "output": "assets/props/bark-plane",
+      "built": {
+        "key": "0e50082c5afacad4610b9f39866907f607f0792e6829b6450707539f180c2381",
+        "files": [
+          {
+            "path": "assets/props/bark-plane/color.ktx2",
+            "bytes": 81921,
+            "sha256": "b646e72b5bb5963fd063e16174ea9e16014434da6dd425202eb2f5e6d4b023a0"
+          },
+          {
+            "path": "assets/props/bark-plane/normal.ktx2",
+            "bytes": 339456,
+            "sha256": "8e0bf61ac305d933def1c035e727a3d19ac7e7dd0a3e2494b5c5e1650cb4aa81"
+          },
+          {
+            "path": "assets/props/bark-plane/orm.ktx2",
+            "bytes": 307,
+            "sha256": "2b0d6a2232f1b98b6c50216346eb8edb026b19ca0b177e2a462899653f761e38"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-plants",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/list?type=Atlas",
+        "files": [
+          {
+            "path": "LeafSet010.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet010_1K-JPG.zip",
+            "sha256": "b72dbfeac10c42cbe17d34b4d744c19acdc818c064159ee9258e7e77648f3792",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet004.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet004_1K-JPG.zip",
+            "sha256": "b9994984499c42cab9ac7327fe8c4821103b83f802dc76f133c5131af04372e6",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet014.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet014_1K-JPG.zip",
+            "sha256": "6608b4ebfc74fad675adea30ec1a23a53dd8905b2d9cc9435653aa7bcc00da31",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet019.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet019_1K-JPG.zip",
+            "sha256": "3654e5cd156ee99192ca0d006f08bdb6d1470f6a9686be2dfad625b37a135d55",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet002.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet002_1K-JPG.zip",
+            "sha256": "10fdeb7cbdff8b34609f4158ceca5ef9005e9d44ee17d17ad5b656849cd5925f",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet018.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet018_1K-JPG.zip",
+            "sha256": "47874a3a882a337a89fb5ebad890bf8f1449f39ccad5cd8056a48358d6568295",
+            "unzip": true
+          },
+          {
+            "path": "LeafSet029.zip",
+            "url": "https://ambientcg.com/get?file=LeafSet029_1K-JPG.zip",
+            "sha256": "27e0fcca8359a6669a5bd4ec990dfa70b3bf17d6d3826777d2b447ebe56aee6f",
+            "unzip": true
+          },
+          {
+            "path": "Foliage001.zip",
+            "url": "https://ambientcg.com/get?file=Foliage001_1K-JPG.zip",
+            "sha256": "9d24074827b412adcf963b073943852a07324825df60796e85bb91e5d2aceee7",
+            "unzip": true
+          },
+          {
+            "path": "Foliage002.zip",
+            "url": "https://ambientcg.com/get?file=Foliage002_1K-JPG.zip",
+            "sha256": "bdfc42d982a2b70699fb42427171253c4c233dfa424c29aa8e81d6bdca0da082",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG",
+      "tileMetres": 1,
+      "maps": {
+        "color": "atlas/color.png",
+        "normal": "atlas/normal.png",
+        "orm": "atlas/orm.png"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 256,
+        "orm": 256
+      },
+      "fineColor": true,
+      "output": "assets/props/plants",
+      "built": {
+        "key": "4598881fb69e51df413fd9addf4e447b28e02ce47cbb9148c6106f5321e67198",
+        "files": [
+          {
+            "path": "assets/props/plants/color.ktx2",
+            "bytes": 1959702,
+            "sha256": "1205d5ef5fb49ac95ba0363ece0f74e05f1f61da25fdbe99028616dffc34cd94"
+          },
+          {
+            "path": "assets/props/plants/normal.ktx2",
+            "bytes": 619,
+            "sha256": "64cc08d17e519fd27c767356b9d022b1fc18bd480877345c44db745e0849ba5c"
+          },
+          {
+            "path": "assets/props/plants/orm.ktx2",
+            "bytes": 613,
+            "sha256": "e64128250cd682a28bfdf61752dc2aee5eb41db0662ca974c6fbf3c34b4eb67c"
+          }
+        ]
+      },
+      "atlas": [
+        {
+          "name": "plane-1",
+          "at": [0, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/plane-1.png",
+            "sha256": "b0f7190d3aee3a1874388b305bdd653434fb1ca840873976762b87714f68c42f"
+          }
+        },
+        {
+          "name": "plane-2",
+          "at": [512, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/plane-2.png",
+            "sha256": "ff9f6e4610eda641e72821b62990e780a51551dff22265eba40bfa134b21ea4f"
+          }
+        },
+        {
+          "name": "lime-1",
+          "at": [1024, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/lime-1.png",
+            "sha256": "f9a0804e88151755c23d7597c20764517e069c04d5a49a9470294f88375333ae"
+          }
+        },
+        {
+          "name": "lime-2",
+          "at": [1536, 0, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/lime-2.png",
+            "sha256": "64ee23fa30f6193034398b2fe00dfbf2667645e222a3b4e34761086155336e21"
+          }
+        },
+        {
+          "name": "birch-1",
+          "at": [0, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/birch-1.png",
+            "sha256": "c21e3e7e6c5c1f04d231da201754f0070836ec6cdbc73a180e13a14fe114eece"
+          }
+        },
+        {
+          "name": "birch-2",
+          "at": [512, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/birch-2.png",
+            "sha256": "b43ad67298bd4dcb92dcdd69c1a9b714fccc585f183ed77f5a129c91da8e9ea6"
+          }
+        },
+        {
+          "name": "conifer-1",
+          "at": [1024, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/conifer-1.png",
+            "sha256": "4df76b71bf624266925a92ec6505f7764179e522a4e48d34a622e42556437592"
+          }
+        },
+        {
+          "name": "conifer-2",
+          "at": [1536, 512, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/conifer-2.png",
+            "sha256": "58bc05faf9e2e445f4c1598d7a322a367f4cd9677f1b4af0d6461f22244de8a8"
+          }
+        },
+        {
+          "name": "hedge-1",
+          "at": [0, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/hedge-1.png",
+            "sha256": "eb32542f4ae89431307ed522037d935477cbdd910177b7d1ff0c61613270d363"
+          }
+        },
+        {
+          "name": "hedge-2",
+          "at": [512, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/hedge-2.png",
+            "sha256": "e629c5041a2c70fe3881f1de14051f1b876c8c73b152c2f398e5d1bbb025502e"
+          }
+        },
+        {
+          "name": "twigs-1",
+          "at": [1024, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/twigs-1.png",
+            "sha256": "5440ad457bce2ef364df33cb8ca6fb45930331659e6d44045f6983d9b6c4f1e1"
+          }
+        },
+        {
+          "name": "twigs-2",
+          "at": [1536, 1024, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/twigs-2.png",
+            "sha256": "4d2cda1dfdfe6526f4eb5832289b87678e48dbb11f3ac7e845cea61080f60d59"
+          }
+        },
+        {
+          "name": "grass",
+          "at": [0, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/grass.png",
+            "sha256": "c6506f5310044d08af85ce06ddc72a596c76fa9fbc3c9a1f8a10ccfbd4f4e64f"
+          }
+        },
+        {
+          "name": "stalks",
+          "at": [512, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/stalks.png",
+            "sha256": "8f3e4ca14f4a57801946c9320b0c06b52a80e3cc1a51fa0b771f50739bdb3ab6"
+          }
+        },
+        {
+          "name": "plantain",
+          "at": [1024, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/plantain.png",
+            "sha256": "d124e2fe241fa28735eee1d39eac26a9f804ffa13cd36dc357a423fc9ab181e8"
+          }
+        },
+        {
+          "name": "ivy",
+          "at": [1536, 1536, 512, 512],
+          "art": {
+            "path": "assets/props/plants/art/ivy.png",
+            "sha256": "f694b7a8868289b112d0b876780bb8532e948648433ac3c6ccfde5bfe0adfa63"
+          }
+        }
+      ]
+    },
+    {
       "id": "red-brick",
       "kind": "material",
       "source": {

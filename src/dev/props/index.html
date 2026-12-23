@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Props – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <form id="panel">
+      <label>View <select name="view"></select></label>
+      <label>Light <select name="light"></select></label>
+      <label>Night <input name="night" type="checkbox" value="1" /></label>
+      <label>Wetness <input name="wet" type="range" min="0" max="1" step="0.05" /></label>
+      <label>Prop <select name="name"></select></label>
+      <p>Drag to turn, scroll to zoom, right-drag to move.</p>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/props/main.ts"></script>
+  </body>
+</html>
