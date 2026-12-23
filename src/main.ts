@@ -7,6 +7,8 @@ import {
   PlaneGeometry,
   WebGPURenderer,
 } from 'three/webgpu';
+import { exposeGame } from '../tools/shot/expose.ts';
+import type { CameraPose } from '../tools/shot/pose.ts';
 import { installOverlay } from './dev/overlay.ts';
 import { runInBrowser } from './engine/browser.ts';
 import { Game } from './engine/game.ts';
@@ -54,6 +56,21 @@ function addPlaceholderScene({ scene, camera: { camera } }: Game): void {
   camera.lookAt(0, 0, -20);
 }
 
+/** For the shot and bench tools: keeps the camera at a pose until the next one. */
+function holdCamera({ camera: rig }: Game): (pose: CameraPose) => void {
+  let release: (() => void) | undefined;
+  return ({ position, target, fov = 60 }) => {
+    release?.();
+    release = rig.pushView({
+      update(camera) {
+        camera.position.set(...position);
+        camera.lookAt(...target);
+        camera.fov = fov;
+      },
+    });
+  };
+}
+
 async function start(canvas: HTMLCanvasElement): Promise<void> {
   graphics.renderer = await createRenderer(canvas);
   await loadSystems();
@@ -62,6 +79,7 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   await game.start();
   installOverlay(game);
   runInBrowser(game, canvas, showError);
+  exposeGame({ renderer: graphics.renderer, teleport: holdCamera(game) });
 }
 
 const status = find('#status', HTMLParagraphElement);
