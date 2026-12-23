@@ -36,7 +36,8 @@ export type Weather =
 /**
  * Every event and its payload.
  *
- * `wantedChanged`, `moneyChanged`, `timeChanged` and `weatherChanged` describe a current value.
+ * `wantedChanged`, `searchAreaChanged`, `weaponChanged`, `moneyChanged`, `timeChanged` and
+ * `weatherChanged` describe a current value.
  * Their emitters also send them once in their first update, so that every system gets the starting
  * value after subscribing in `init`.
  */
@@ -74,6 +75,26 @@ export interface GameEvents {
     position: Readonly<Vec3>;
   };
   wantedChanged: { level: WantedLevel; previous: WantedLevel };
+  /** The circle that the police search, shown on the map. Null when they are not searching. */
+  searchAreaChanged: { area: { readonly centre: Readonly<Vec3>; readonly radius: number } | null };
+  /** The player changed weapon, fired or reloaded. */
+  weaponChanged: {
+    /** Id from `data/weapons.json`. */
+    weapon: string;
+    /** Shown to the player. */
+    name: string;
+    /** Rounds in the weapon, or null if it uses none. */
+    loaded: number | null;
+    /** Rounds carried besides, or null if it uses none. */
+    spare: number | null;
+  };
+  /** Someone the player can hear says something. Shown if subtitles are on. */
+  subtitle: {
+    /** Empty if unknown. */
+    speaker: string;
+    text: string;
+    seconds: number;
+  };
   /** The occupant is seated. */
   vehicleEntered: { vehicle: EntityId; occupant: EntityId; seat: SeatIndex };
   /** The occupant has left the seat, on foot, by bailing out or by being pulled out. */

@@ -77,3 +77,12 @@ test('the player always exists, and destroyed entities stay gone', async () => {
   }).toThrow('does not exist');
   expect(world.createEntity()).not.toBe(entity);
 });
+
+test('a destroyed entity leaves the map', async () => {
+  const world = await createWorld();
+  const shop = world.createEntity();
+  world.attach(shop, 'mapMarker', { kind: 'shop', label: 'Shop', position: transform.position });
+  expect(world.count('mapMarker')).toBe(1);
+  world.destroyEntity(shop);
+  expect(world.count('mapMarker')).toBe(0);
+});
