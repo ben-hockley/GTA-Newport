@@ -34,12 +34,15 @@ const files = import.meta.glob<string>(
   { query: '?url', import: 'default', eager: true },
 );
 
-/** `tile` is `tileMetres` in the manifest. `tint` multiplies the photographed colour. */
+/**
+ * `tile` is `tileMetres` in the manifest, `target` the average colour in docs/art-direction.md, and
+ * `photo` the photograph's own average, which is `mean` in src/render/materials/catalogue.json.
+ */
 const LAYERS = {
-  grass: { id: 'grass-rough', tile: 2, tint: 0x9fb39a },
-  mud: { id: 'river-mud', tile: 1.87, tint: 0xfff6ea },
-  earth: { id: 'earth', tile: 2, tint: 0xd2d2cc },
-  rock: { id: 'rock', tile: 2, tint: 0xffffff },
+  grass: { id: 'grass-rough', tile: 2, target: '#625f3d', photo: [0.3238, 0.2387, 0.1086] },
+  mud: { id: 'river-mud', tile: 1.87, target: '#6b6052', photo: [0.1096, 0.0928, 0.0611] },
+  earth: { id: 'earth', tile: 2, target: '#61503f', photo: [0.1264, 0.0861, 0.0494] },
+  rock: { id: 'rock', tile: 2, target: '#67615a', photo: [0.0987, 0.0696, 0.0441] },
 } as const;
 
 type LayerName = keyof typeof LAYERS;
@@ -139,8 +142,13 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
   const plan = vec2(x, z);
   const { normal, mud, urban } = surface;
 
+  const tint = (name: LayerName): Color => {
+    const { target, photo } = LAYERS[name];
+    const color = new Color(target);
+    return color.setRGB(color.r / photo[0], color.g / photo[1], color.b / photo[2]);
+  };
   const color = (name: LayerName, at: Node<'vec2'>): Node<'vec3'> =>
-    texture(textures[name].color, at.div(LAYERS[name].tile)).rgb.mul(uniform(new Color(LAYERS[name].tint)));
+    texture(textures[name].color, at.div(LAYERS[name].tile)).rgb.mul(uniform(tint(name)));
   /** East and south parts of the bumps. The image's green points up, which is north. */
   const bumps = (name: LayerName): Node<'vec2'> =>
     texture(textures[name].normal, plan.div(LAYERS[name].tile)).xy.mul(2).sub(1).mul(vec2(1, -1));
@@ -176,13 +184,13 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
 
   // The tide wets the mud: dark and shining low down, paler where it dries at the top.
   const wet = smoothstep(HIGH_WATER + 0.3, HIGH_WATER - 1.2, y.add(patches.x.sub(0.5).mul(1.2)));
-  const mudColor = silt.mul(mix(1.5, 1, wet));
+  const mudColor = silt.mul(mix(1.2, 0.8, wet));
 
   const material = new MeshStandardNodeMaterial();
   material.name = 'terrain';
   material.metalness = 0;
   material.colorNode = mix(mix(mix(grass, earth, toEarth), rock, toRock), mudColor, toMud);
-  material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(0.7, 0.36, wet), toMud);
+  material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(0.8, 0.6, wet), toMud);
   const bump = mix(
     mix(bumps('grass').mul(0.9), bumps('earth').mul(0.8), toEarth),
     bumps('mud').mul(mix(0.9, 0.55, wet)),
