@@ -1,3 +1,4 @@
+import { composeAtlas } from './atlas.ts';
 import { inside, rawFolder } from './manifest.ts';
 import type { MaterialEntry } from './schema.ts';
 import { encodeImage, encodeOrm } from './textures.ts';
@@ -7,6 +8,7 @@ export async function buildMaterial(asset: MaterialEntry): Promise<Map<string, U
   const { maps, textures } = asset;
   const raw = (file: string): string => inside(rawFolder(asset), file);
   const { orm } = maps;
+  if (asset.atlas) await composeAtlas(asset, asset.atlas);
 
   const [color, normal, packed] = await Promise.all([
     encodeImage(raw(maps.color), textures.color, textures.color, asset.fineColor ? 'fineColor' : 'color'),

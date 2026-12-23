@@ -1,0 +1,213 @@
+import {
+  abs,
+  attribute,
+  cameraViewMatrix,
+  clamp,
+  dot,
+  exp,
+  float,
+  luminance,
+  max,
+  mix,
+  normalMap,
+  normalWorldGeometry,
+  normalize,
+  positionView,
+  positionWorld,
+  select,
+  smoothstep,
+  texture,
+  uniform,
+  uv,
+  vec2,
+  vec3,
+  vec4,
+} from 'three/tsl';
+import { Color, MeshStandardNodeMaterial, type Node, type Texture, Vector3 } from 'three/webgpu';
+import type { MaterialOptions } from '../../engine/materials.ts';
+import type { MaterialSettings } from './library.ts';
+
+/** Shared by every material. The weather writes to it. */
+export const surfaceState = {
+  /** 0 is dry, 1 soaked with standing water on the flat. */
+  wetness: uniform(0),
+};
+
+export interface Measured {
+  tileMetres: number;
+  colorSize: number;
+  /** Linear average of the source. */
+  mean: number[];
+  roughness: number;
+}
+
+export interface SurfaceTextures {
+  color: Texture;
+  normal: Texture;
+  orm: Texture;
+  variation: Texture;
+  detail: Texture;
+}
+
+/** Road dust, soot and algae, in linear colour. */
+const DIRT = vec3(0.052, 0.047, 0.036);
+/** Size of one repeat of the fine grain, in metres. */
+const DETAIL_METRES = 0.31;
+
+/**
+ * The shader every library material shares. It reads 12 textures per pixel, or 14 for a `loose`
+ * material, about half of them tiny. Everything that differs between materials is a uniform, except
+ * the few switches read here in plain TypeScript, so most of them share one compiled program.
+ */
+export function createSurface(
+  name: string,
+  settings: MaterialSettings,
+  measured: Measured,
+  maps: SurfaceTextures,
+  options: Readonly<MaterialOptions> = {},
+): MeshStandardNodeMaterial {
+  const { mapping = 'uv', groundY, wallTop, grime = 1, grimeAttribute = false } = options;
+  const world = mapping === 'world';
+  const loose = settings.loose === true;
+
+  // --- Where on the surface ---------------------------------------------------------------------
+  const up = normalWorldGeometry.y;
+  /** 1 on the ground, 0 on walls and pitched roofs, which drain. */
+  const flat = smoothstep(0.8, 0.97, up);
+  const vertical = float(1).sub(smoothstep(0.3, 0.6, abs(up)));
+  const isFloor = abs(up).greaterThan(0.7);
+  // Along the wall, to the right as seen from in front of it.
+  const along = normalize(vec3(normalWorldGeometry.z, 0, normalWorldGeometry.x.negate()).add(vec3(1e-5, 0, 0)));
+  const plane = select(
+    isFloor,
+    vec2(positionWorld.x, positionWorld.z.negate()),
+    vec2(dot(positionWorld, along), positionWorld.y),
+  );
+  const metres = world ? plane : uv();
+  const tile = uniform(measured.tileMetres);
+  // The first row of the image is its top, so v runs downwards in the texture.
+  const at = metres.div(tile).mul(vec2(1, -1));
+  const distance = positionView.z.negate();
+  const near = exp(distance.div(-7));
+  /** Things this far away blur into one tone, so their pattern would show only as a grid. */
+  const far = smoothstep(12, 55, distance);
+
+  // Noise by world position, so that no two buildings weather alike. The third axis only shifts it, to
+  // keep parallel walls different without slanting the pattern.
+  const depth = dot(positionWorld, normalWorldGeometry);
+  const place = plane.add(vec2(depth.mul(0.37), depth.mul(0.83)));
+  const broad = texture(maps.variation, place.div(61));
+  const local = texture(maps.variation, vec2(place.y, place.x).div(13.7));
+
+  // --- Colour -------------------------------------------------------------------------------------
+  const mean = uniform(new Vector3().fromArray(measured.mean));
+  const target = uniform(new Color(options.color ?? settings.albedo));
+  // A very small mipmap holds only the slow changes across a tile. Those are what the eye picks out
+  // as a repeating pattern, so divide them out; noise that never repeats replaces them.
+  const evenly = (where: Node<'vec2'>): Node<'vec3'> => {
+    const slow = texture(maps.color, where).level(float(Math.log2(measured.colorSize) - 2.8)).rgb;
+    return texture(maps.color, where).rgb.mul(mean).div(slow.max(mean.mul(0.25)));
+  };
+  // From about 10 m on, patches of the wall show another part of the tile. Closer than that the
+  // courses would not meet, but from there nobody can see it.
+  const patches = smoothstep(0.42, 0.58, texture(maps.variation, place.yx.div(29)).g).mul(smoothstep(8, 20, distance));
+  const level = mix(evenly(at), evenly(at.add(vec2(0.37, 0.59))), patches);
+  const relative = level.div(mean);
+  const grey = luminance(level).div(luminance(mean));
+  const pattern = mix(vec3(grey), relative, settings.chroma);
+  let strength = mix(vec3(1), pattern, mix(settings.contrast, settings.contrast * 0.4, far));
+  if (loose) {
+    const turned = vec2(at.x.mul(0.8).sub(at.y.mul(0.6)), at.x.mul(0.6).add(at.y.mul(0.8))).mul(0.37).add(0.41);
+    const second = luminance(evenly(turned)).div(luminance(mean));
+    strength = strength.mul(mix(float(1), second, settings.contrast * 0.55));
+  }
+  const tone = broad.r.sub(0.5).mul(1.3).add(local.r.sub(0.5).mul(0.7)).mul(settings.variation * 1.6);
+  const warmth = broad.g.sub(0.5).add(local.g.sub(0.5).mul(0.6)).mul(settings.variation * 0.45);
+  let albedo: Node<'vec3'> = strength.mul(target).mul(tone.add(1)).mul(vec3(warmth.add(1), 1, float(1).sub(warmth)));
+
+  // --- Dirt ---------------------------------------------------------------------------------------
+  const orm = texture(maps.orm, at);
+  const cavity = float(1).sub(orm.r);
+  let dirt: Node<'float'> = cavity.mul(0.5).add(smoothstep(0.45, 0.9, local.b).mul(0.3));
+  const height = world ? positionWorld.y.sub(uniform(groundY ?? 0)) : metres.y;
+  if (!world || groundY !== undefined) {
+    // Splashes to about knee height, and rising damp in uneven patches above them.
+    const splash = exp(height.max(0).div(-0.3)).mul(0.75);
+    const damp = smoothstep(0, 1, float(1).sub(height.div(local.a.mul(2.2).add(0.3)))).mul(0.55);
+    dirt = dirt.add(splash.add(damp).mul(vertical));
+  }
+  const run = texture(maps.variation, vec2(metres.x.div(5.3), metres.y.div(110))).b
+    .add(texture(maps.variation, vec2(metres.x.div(-11.9), metres.y.div(70))).a)
+    .mul(0.5);
+  const runs = smoothstep(0.46, 0.7, run);
+  if (wallTop !== undefined) {
+    const below = uniform(wallTop).sub(height).max(0);
+    dirt = dirt.add(exp(below.div(-1.3)).mul(runs.mul(0.8).add(0.12)).mul(vertical));
+  }
+  if (grimeAttribute) dirt = dirt.add(attribute<'float'>('grime', 'float').mul(runs.mul(0.6).add(0.5)));
+  const dirty = clamp(dirt.mul(uniform(grime)), 0, 0.9);
+  albedo = mix(albedo, albedo.mul(0.3).add(DIRT.mul(0.45)), dirty);
+
+  // --- Water --------------------------------------------------------------------------------------
+  const wetness = surfaceState.wetness;
+  // Walls get less rain than the ground, and get it unevenly.
+  const film = clamp(wetness.mul(mix(local.a.mul(0.7).add(0.35), float(1), flat)), 0, 1);
+  const porous = settings.porosity;
+  // Water fills the pores of a rough surface, so less light comes back out, and its colour deepens.
+  const soaked = albedo.mul(mix(1, 0.5, porous)).mul(mix(vec3(1), albedo.div(max(luminance(albedo), 0.001)), 0.2 * porous));
+  // Water stands where the ground dips, once there is enough of it.
+  const pool = flat.mul(smoothstep(0.42, 0.6, broad.b.mul(0.45).add(local.a.mul(0.4)).add(cavity.mul(0.25)).add(wetness.mul(0.3)).sub(0.22))).mul(smoothstep(0.45, 0.9, wetness));
+  albedo = mix(albedo, soaked, film);
+
+  const dry = clamp(orm.g.mul(settings.roughness / measured.roughness), 0.08, 1);
+  const dusty = mix(dry, 0.95, dirty.mul(0.7));
+  const wet = mix(dusty, mix(0.45, 0.3, flat), film.mul(0.85));
+  const roughness = mix(wet, 0.05, pool);
+
+  // --- Bumps --------------------------------------------------------------------------------------
+  const grain = texture(maps.detail, metres.div(DETAIL_METRES));
+  const bumps = texture(maps.normal, at).rgb;
+  const fine = grain.xy.sub(0.5).mul(near).mul(settings.detail);
+  // Standing water hides the bumps under it.
+  const calm = float(1).sub(pool.mul(0.96)).mul(float(1).sub(film.mul(flat).mul(0.35)));
+  const tilt = bumps.xy.sub(0.5).add(fine).mul(calm);
+  albedo = albedo.mul(grain.z.sub(0.5).mul(near).mul(settings.detail * 0.5).add(1));
+
+  const material = new MeshStandardNodeMaterial({ name });
+  material.colorNode = vec4(clamp(albedo, 0, 0.9), 1);
+  material.roughnessNode = roughness;
+  material.metalnessNode = orm.b.mul(float(1).sub(dirty));
+  material.aoNode = orm.r;
+  if (world) {
+    const right = select(isFloor, vec3(1, 0, 0), along);
+    const upward = select(isFloor, vec3(0, 0, -1), vec3(0, 1, 0));
+    const tangent = tilt.mul(2);
+    const normal = right.mul(tangent.x).add(upward.mul(tangent.y)).add(normalWorldGeometry.mul(bumps.z.mul(2).sub(1)));
+    material.normalNode = normalize(cameraViewMatrix.mul(vec4(normal, 0)).xyz);
+  } else {
+    material.normalNode = normalMap(vec3(tilt.add(0.5), bumps.z)).xyz;
+  }
+  return material;
+}
+
+/** The decal atlas: laid just over a surface, it darkens and shines in the rain with everything else. */
+export function createDecalSurface(maps: Pick<SurfaceTextures, 'color' | 'normal' | 'orm'>): MeshStandardNodeMaterial {
+  const picture = texture(maps.color, uv());
+  const orm = texture(maps.orm, uv());
+  const flat = smoothstep(0.55, 0.85, normalWorldGeometry.y);
+  const film = surfaceState.wetness.mul(mix(0.6, 1, flat));
+  const material = new MeshStandardNodeMaterial({
+    name: 'decals',
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+  material.colorNode = vec4(picture.rgb.mul(mix(1, 0.6, film)), picture.a);
+  material.roughnessNode = mix(orm.g, mix(0.42, 0.2, flat), film.mul(0.85));
+  material.metalnessNode = orm.b;
+  // The atlas is stored top row first and its UVs run downwards, so turn the green channel over.
+  material.normalNode = normalMap(texture(maps.normal, uv()).rgb, vec2(1, -1)).xyz;
+  return material;
+}

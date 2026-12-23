@@ -1098,6 +1098,364 @@
       }
     },
     {
+      "id": "decals",
+      "kind": "material",
+      "source": {
+        "type": "download",
+        "page": "https://ambientcg.com/list?type=Decal",
+        "files": [
+          {
+            "path": "ManholeCover006.zip",
+            "url": "https://ambientcg.com/get?file=ManholeCover006_1K-JPG.zip",
+            "sha256": "060feff6d5f376798aea453beab0c5950299c3ad1715f862bc89e7737f9e4ed1",
+            "unzip": true
+          },
+          {
+            "path": "ManholeCover011.zip",
+            "url": "https://ambientcg.com/get?file=ManholeCover011_1K-JPG.zip",
+            "sha256": "d3a81f6e9dbcb64b157c77928f40d3c417d4417f8b407eda7d944a83b7268543",
+            "unzip": true
+          },
+          {
+            "path": "Grate002.zip",
+            "url": "https://ambientcg.com/get?file=Grate002_1K-JPG.zip",
+            "sha256": "704721e1d834768eecb1c5b6ba942016244da5096c5bfc8fefa2b5627cfc528e",
+            "unzip": true
+          },
+          {
+            "path": "Moss002.zip",
+            "url": "https://ambientcg.com/get?file=Moss002_1K-JPG.zip",
+            "sha256": "727d4e3134f604837c2e11aa3bf12417a022d3c668a6d7339efa572fdbb056bb",
+            "unzip": true
+          },
+          {
+            "path": "AsphaltDamage001.zip",
+            "url": "https://ambientcg.com/get?file=AsphaltDamage001_1K-JPG.zip",
+            "sha256": "140618eaa563803d9d291253dd2a945d03ad01659818a61f2b2785c73e57a765",
+            "unzip": true
+          },
+          {
+            "path": "AsphaltDamageSet001.zip",
+            "url": "https://ambientcg.com/get?file=AsphaltDamageSet001_2K-JPG.zip",
+            "sha256": "92f4a778897924dfbd560347cd5b7d4e14fa1e7448d9816273ed41fae015d031",
+            "unzip": true
+          },
+          {
+            "path": "Leaking004.zip",
+            "url": "https://ambientcg.com/get?file=Leaking004_1K-JPG.zip",
+            "sha256": "cdbf711742d3852119d623ef7bc5a9dd64e532b93419a4c65c45cbb3e5a19906",
+            "unzip": true
+          },
+          {
+            "path": "Leaking006.zip",
+            "url": "https://ambientcg.com/get?file=Leaking006_1K-JPG.zip",
+            "sha256": "9f08ba94f7b881addc0925a73aa20f02a404ac9e2bd118c8b5666eb8a883791d",
+            "unzip": true
+          },
+          {
+            "path": "Leaking010C.zip",
+            "url": "https://ambientcg.com/get?file=Leaking010C_1K-JPG.zip",
+            "sha256": "75e87c1ff3a4ac34b9edc5fd43f7b0fec444e5d7481ad2887432dbf3eb4475d1",
+            "unzip": true
+          },
+          {
+            "path": "Leaking008.zip",
+            "url": "https://ambientcg.com/get?file=Leaking008_1K-JPG.zip",
+            "sha256": "ed56d4de009532d0232333981fa11bc0ad63bcd0252771f436465c0ce393f9d9",
+            "unzip": true
+          },
+          {
+            "path": "ChewingGum001.zip",
+            "url": "https://ambientcg.com/get?file=ChewingGum001_1K-JPG.zip",
+            "sha256": "e9657f90607583a099a780d2009203dbdc4af35acb9f9db50293f9009a52ed21",
+            "unzip": true
+          },
+          {
+            "path": "ScatteredLeaves004.zip",
+            "url": "https://ambientcg.com/get?file=ScatteredLeaves004_1K-JPG.zip",
+            "sha256": "0bb16c6ae0ae5c8ac9afbd0f8cca312e8ea467a21941675723ea1a46f4c348a3",
+            "unzip": true
+          },
+          {
+            "path": "GraffitiSet001.zip",
+            "url": "https://ambientcg.com/get?file=GraffitiSet001_2K-JPG.zip",
+            "sha256": "0f47c0f022ae6603f89868cb23c6f36d9bfa0a1ccb47a7a9863a10e4a57fac47",
+            "unzip": true
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "ambientCG (photographs), GTA Newport (cracks, patch, oil and posters)",
+      "tileMetres": 4,
+      "atlas": [
+        {
+          "name": "manhole-round",
+          "at": [0, 0, 384, 384],
+          "color": "ManholeCover006_1K-JPG_Color.jpg",
+          "opacity": "ManholeCover006_1K-JPG_Opacity.jpg",
+          "normal": "ManholeCover006_1K-JPG_NormalGL.jpg",
+          "roughness": "ManholeCover006_1K-JPG_Roughness.jpg",
+          "tone": {
+            "gain": 0.85,
+            "saturation": 0.25
+          }
+        },
+        {
+          "name": "manhole-square",
+          "at": [384, 0, 384, 384],
+          "color": "ManholeCover011_1K-JPG_Color.jpg",
+          "opacity": "ManholeCover011_1K-JPG_Opacity.jpg",
+          "normal": "ManholeCover011_1K-JPG_NormalGL.jpg",
+          "roughness": "ManholeCover011_1K-JPG_Roughness.jpg",
+          "tone": {
+            "gain": 0.72,
+            "saturation": 0.6
+          }
+        },
+        {
+          "name": "gully",
+          "at": [768, 0, 384, 256],
+          "color": "Grate002_1K-JPG_Color.jpg",
+          "opacity": "Grate002_1K-JPG_Opacity.jpg",
+          "normal": "Grate002_1K-JPG_NormalGL.jpg",
+          "roughness": "Grate002_1K-JPG_Roughness.jpg",
+          "crop": [0, 0.19, 1, 0.65],
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.5
+          }
+        },
+        {
+          "name": "oil-stain",
+          "at": [1152, 0, 384, 384],
+          "art": {
+            "path": "assets/materials/decals/art/oil-stain.png",
+            "sha256": "817ee54d4cb5154205c95624d34e8f101f7574e40042205c9315f4b530828cfe"
+          }
+        },
+        {
+          "name": "moss",
+          "at": [1536, 0, 512, 384],
+          "color": "Moss002_1K-JPG_Color.jpg",
+          "normal": "Moss002_1K-JPG_NormalGL.jpg",
+          "art": {
+            "path": "assets/materials/decals/art/moss.png",
+            "sha256": "81b6791ab3c52f5af69a46d800131d48ce9eee4040f493ee701b2fbbc38d2f22"
+          },
+          "crop": [0, 0, 1, 0.75],
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.55
+          }
+        },
+        {
+          "name": "patch",
+          "at": [0, 384, 512, 512],
+          "art": {
+            "path": "assets/materials/decals/art/patch.png",
+            "sha256": "69e214bfc4ee7914ac18eb6bb6e2cc3bebd9d17f6769cda9558cb907f9bc2255"
+          }
+        },
+        {
+          "name": "patch-worn",
+          "at": [512, 384, 512, 512],
+          "color": "AsphaltDamage001_1K-JPG_Color.jpg",
+          "opacity": "AsphaltDamage001_1K-JPG_Opacity.jpg",
+          "normal": "AsphaltDamage001_1K-JPG_NormalGL.jpg",
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.5
+          }
+        },
+        {
+          "name": "broken-strip-1",
+          "at": [1024, 384, 1024, 256],
+          "color": "AsphaltDamageSet001_2K-JPG_Color.jpg",
+          "opacity": "AsphaltDamageSet001_2K-JPG_Opacity.jpg",
+          "normal": "AsphaltDamageSet001_2K-JPG_NormalGL.jpg",
+          "crop": [0, 0, 1, 0.24],
+          "tone": {
+            "gain": 0.5,
+            "saturation": 0.4
+          }
+        },
+        {
+          "name": "broken-strip-2",
+          "at": [1024, 640, 1024, 256],
+          "color": "AsphaltDamageSet001_2K-JPG_Color.jpg",
+          "opacity": "AsphaltDamageSet001_2K-JPG_Opacity.jpg",
+          "normal": "AsphaltDamageSet001_2K-JPG_NormalGL.jpg",
+          "crop": [0, 0.5, 1, 0.22],
+          "tone": {
+            "gain": 0.5,
+            "saturation": 0.4
+          }
+        },
+        {
+          "name": "crack-long",
+          "at": [0, 896, 1024, 192],
+          "art": {
+            "path": "assets/materials/decals/art/crack-long.png",
+            "sha256": "c8f86c2dce516e429b0dab71095a42c31033f4026ab593bb0d22ae0823112099"
+          }
+        },
+        {
+          "name": "streaks",
+          "at": [0, 1088, 1024, 320],
+          "color": "Leaking004_1K-JPG_Color.jpg",
+          "opacity": "Leaking004_1K-JPG_Opacity.jpg"
+        },
+        {
+          "name": "crack-web",
+          "at": [1024, 896, 512, 512],
+          "art": {
+            "path": "assets/materials/decals/art/crack-web.png",
+            "sha256": "ccb18916c85318a58cad3cbefd6c541e6dcfae71287f501f35f0ee8a2067c0a5"
+          }
+        },
+        {
+          "name": "rust-run",
+          "at": [1536, 896, 128, 512],
+          "color": "Leaking006_1K-JPG_Color.jpg",
+          "opacity": "Leaking006_1K-JPG_Opacity.jpg",
+          "tone": {
+            "gain": 0.7,
+            "saturation": 0.8
+          }
+        },
+        {
+          "name": "leak",
+          "at": [1664, 896, 384, 512],
+          "color": "Leaking010C_1K-JPG_Color.jpg",
+          "opacity": "Leaking010C_1K-JPG_Opacity.jpg",
+          "crop": [0.15, 0, 0.7, 1]
+        },
+        {
+          "name": "damp",
+          "at": [0, 1408, 1024, 256],
+          "color": "Leaking008_1K-JPG_Color.jpg",
+          "opacity": "Leaking008_1K-JPG_Opacity.jpg"
+        },
+        {
+          "name": "gum",
+          "at": [1024, 1408, 384, 384],
+          "color": "ChewingGum001_1K-JPG_Color.jpg",
+          "opacity": "ChewingGum001_1K-JPG_Opacity.jpg",
+          "crop": [0, 0, 0.8, 0.8],
+          "tone": {
+            "gain": 0.72,
+            "saturation": 0.5
+          }
+        },
+        {
+          "name": "leaves",
+          "at": [1408, 1408, 640, 384],
+          "color": "ScatteredLeaves004_1K-JPG_Color.jpg",
+          "opacity": "ScatteredLeaves004_1K-JPG_Opacity.jpg",
+          "crop": [0.05, 0.2, 0.9, 0.6],
+          "tone": {
+            "gain": 0.55,
+            "saturation": 0.6
+          }
+        },
+        {
+          "name": "tag-1",
+          "at": [0, 1664, 340, 384],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0, 0, 0.25, 0.25],
+          "ink": "#2a2a30"
+        },
+        {
+          "name": "tag-2",
+          "at": [340, 1664, 340, 384],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0.25, 0, 0.25, 0.25],
+          "ink": "#8f2f35"
+        },
+        {
+          "name": "tag-3",
+          "at": [680, 1664, 344, 384],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0, 0.75, 0.25, 0.25],
+          "ink": "#d5d4cc"
+        },
+        {
+          "name": "tag-4",
+          "at": [1760, 1792, 288, 256],
+          "color": "GraffitiSet001_2K-JPG_Color.jpg",
+          "opacity": "GraffitiSet001_2K-JPG_Opacity.jpg",
+          "crop": [0.75, 0, 0.25, 0.25],
+          "ink": "#35597a"
+        },
+        {
+          "name": "poster-1",
+          "at": [1024, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-1.png",
+            "sha256": "37d8cab295ea4d2cbe88727352315c18230ae64023cdb068626488578b6abbbd"
+          }
+        },
+        {
+          "name": "poster-2",
+          "at": [1208, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-2.png",
+            "sha256": "4360761380ae04d440867736ad265e0e2355af911f6be810af6a954b774f34a5"
+          }
+        },
+        {
+          "name": "poster-3",
+          "at": [1392, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-3.png",
+            "sha256": "2567e022341a2528cf71a3fac1c8f59060364264ab84e5196a4f7e5e692991e4"
+          }
+        },
+        {
+          "name": "poster-4",
+          "at": [1576, 1792, 184, 256],
+          "art": {
+            "path": "assets/materials/decals/art/poster-4.png",
+            "sha256": "03dd4c32ded5321ebf6264d7effd0be20288756273b81d14e6f58b1c1ae47d8f"
+          }
+        }
+      ],
+      "maps": {
+        "color": "atlas/color.png",
+        "normal": "atlas/normal.png",
+        "orm": "atlas/orm.png"
+      },
+      "textures": {
+        "color": 2048,
+        "normal": 2048,
+        "orm": 1024
+      },
+      "output": "assets/materials/decals",
+      "built": {
+        "key": "36d693abb352d9d88a40478d719e846d20997aad060e9b2dcbbd7e62e23a3bb6",
+        "files": [
+          {
+            "path": "assets/materials/decals/color.ktx2",
+            "bytes": 764598,
+            "sha256": "0dcdb3d96be7993582aff925ba5fb92a8ccdaa54c25c00940c74deb565150467"
+          },
+          {
+            "path": "assets/materials/decals/normal.ktx2",
+            "bytes": 1412248,
+            "sha256": "179750d593518d36eef76f601d81e746035cb34dd67e3309113d05f1513a7020"
+          },
+          {
+            "path": "assets/materials/decals/orm.ktx2",
+            "bytes": 94247,
+            "sha256": "7bde5bebf99cdd5a3650c835bf9f9d1f096b9e215ac825bdf9d798d971b65518"
+          }
+        ]
+      }
+    },
+    {
       "id": "dressed-stone",
       "kind": "material",
       "source": {
