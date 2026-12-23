@@ -6,6 +6,7 @@ import { runInBrowser } from './engine/browser.ts';
 import { Game } from './engine/game.ts';
 import { graphics } from './engine/graphics.ts';
 import { loadSystems, systems } from './engine/registry.ts';
+import { settings } from './engine/settings.ts';
 import { gameState } from './engine/state.ts';
 import { clock } from './render/sky/clock.ts';
 import { currentSky } from './render/sky/sky.system.ts';
@@ -23,9 +24,16 @@ async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer
     throw new Error('WebGPU is not available. Use an up-to-date desktop Chrome or Edge.');
   }
 
-  const renderer = new WebGPURenderer({ canvas, antialias: true });
+  // No multisampling: the picture is drawn into textures first, and upscaling smooths the edges.
+  const renderer = new WebGPURenderer({ canvas, antialias: false });
   await renderer.init();
   return renderer;
+}
+
+/** `/?graphics=low`, until there is a settings screen. */
+function readGraphics(): void {
+  const wanted = new URLSearchParams(window.location.search).get('graphics');
+  if (wanted === 'low' || wanted === 'medium' || wanted === 'high') settings.graphics.preset = wanted;
 }
 
 /** Until there is a player, the camera faces north from Old Green. */
@@ -53,10 +61,12 @@ function holdCamera({ camera: rig }: Game): (pose: CameraPose) => void {
 
 async function start(canvas: HTMLCanvasElement): Promise<void> {
   graphics.renderer = await createRenderer(canvas);
+  readGraphics();
   await loadSystems();
   const game = new Game({ systems: systems.list() });
   placeCamera(game);
-  await game.start();
+  const [{ lightStreets }] = await Promise.all([import('./street-lamps.ts'), game.start()]);
+  await lightStreets();
   installOverlay(game);
   runInBrowser(game, canvas, showError);
   exposeGame({
