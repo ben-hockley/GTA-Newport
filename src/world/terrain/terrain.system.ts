@@ -1,4 +1,5 @@
 import {
+  type BufferGeometry,
   Mesh,
   MeshStandardMaterial,
   NoColorSpace,
@@ -18,15 +19,18 @@ import { loadGroundTextures } from './ground-material.ts';
 import { GroundMesh } from './ground-mesh.ts';
 import { loadTerrain } from './load.ts';
 import { createQuayWalls } from './quay-wall.ts';
-import stoneColor from '../../../assets/materials/dressed-stone/color.ktx2?url';
-import stoneNormal from '../../../assets/materials/dressed-stone/normal.ktx2?url';
+import copingColor from '../../../assets/materials/paving-granite/color.ktx2?url';
+import copingNormal from '../../../assets/materials/paving-granite/normal.ktx2?url';
+import wallColor from '../../../assets/materials/bath-stone-weathered/color.ktx2?url';
+import wallNormal from '../../../assets/materials/bath-stone-weathered/normal.ktx2?url';
 
-/** `tileMetres` in the manifest. */
-const STONE_TILE = 2.5;
+/** `tileMetres` in the manifest, the same for both. */
+const STONE_TILE = 2;
 /** TODO-ART: a still, flat river near low tide until #18 draws the real one. */
 const STAND_IN_WATER = LOW_WATER + 1;
 
-async function createStone(): Promise<MeshStandardMaterial> {
+/** The coping and the wall's face, in the order of the groups in `createQuayWalls`. */
+async function createStone(): Promise<MeshStandardMaterial[]> {
   const loader = new KTX2Loader().detectSupport(graphics.renderer);
   const load = async (url: string, colorSpace: string): Promise<Texture> => {
     const loaded = await loader.loadAsync(url);
@@ -37,16 +41,22 @@ async function createStone(): Promise<MeshStandardMaterial> {
     loaded.anisotropy = 4;
     return loaded;
   };
-  try {
-    const [map, normalMap] = await Promise.all([load(stoneColor, SRGBColorSpace), load(stoneNormal, NoColorSpace)]);
+  const stone = async (color: string, normal: string, tint: number): Promise<MeshStandardMaterial> => {
+    const [map, normalMap] = await Promise.all([load(color, SRGBColorSpace), load(normal, NoColorSpace)]);
     // The first row of the image is its top, so green has to be turned over.
-    return new MeshStandardMaterial({ map, normalMap, normalScale: new Vector2(1, -1), roughness: 0.85 });
+    return new MeshStandardMaterial({ map, normalMap, normalScale: new Vector2(1, -1), color: tint, roughness: 0.85 });
+  };
+  try {
+    return await Promise.all([
+      stone(copingColor, copingNormal, 0xd8d8d4),
+      stone(wallColor, wallNormal, 0x9da19f),
+    ]);
   } finally {
     loader.dispose();
   }
 }
 
-function createStandInWater(): Mesh {
+function createStandInWater(): PlainMesh {
   // Dry land is higher everywhere, so one sheet can lie under the whole map.
   const geometry = new PlaneGeometry(9000, 9000);
   geometry.rotateX(-Math.PI / 2);
@@ -59,11 +69,13 @@ function createStandInWater(): Mesh {
   return water;
 }
 
+type PlainMesh = Mesh<BufferGeometry, MeshStandardMaterial | MeshStandardMaterial[]>;
+
 /** Draws the ground, the quay walls and, for now, the river. Runs once the camera has moved. */
 class TerrainView implements System {
   #camera: PerspectiveCamera | undefined;
   #ground: GroundMesh | undefined;
-  readonly #meshes: Mesh[] = [];
+  readonly #meshes: PlainMesh[] = [];
 
   async init(world: World): Promise<void> {
     const [terrain, textures, stone] = await Promise.all([
@@ -90,7 +102,11 @@ class TerrainView implements System {
     for (const mesh of this.#meshes) {
       mesh.removeFromParent();
       mesh.geometry.dispose();
-      (mesh.material as MeshStandardMaterial).dispose();
+      for (const material of [mesh.material].flat()) {
+        material.map?.dispose();
+        material.normalMap?.dispose();
+        material.dispose();
+      }
     }
   }
 }

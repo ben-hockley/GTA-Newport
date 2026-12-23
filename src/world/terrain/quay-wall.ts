@@ -29,12 +29,14 @@ function section(top: number): readonly (readonly [out: number, y: number])[] {
 
 /**
  * A stone wall with a coping along each quay. It covers the step in the ground, which the 2 m grid
- * cannot make upright. The same shape is used for collisions.
+ * cannot make upright. The same shape is used for collisions. Group 0 is the coping and group 1 the
+ * wall's face.
  */
 export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
   const positions: number[] = [];
   const uvs: number[] = [];
-  const index: number[] = [];
+  const coping: number[] = [];
+  const face: number[] = [];
 
   for (const { points, top, bank } of quays) {
     const profile = section(top);
@@ -52,7 +54,7 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       stations.push({ x, z, outX: (side * dz) / length, outZ: (-side * dx) / length, along });
     });
 
-    const quad = (a: number, b: number, c: number, d: number): void => {
+    const quad = (index: number[], a: number, b: number, c: number, d: number): void => {
       if (side > 0) index.push(a, b, c, b, d, c);
       else index.push(a, c, b, b, c, d);
     };
@@ -70,7 +72,7 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       down += height;
       for (let i = 0; i + 1 < stations.length; i++) {
         const a = first + i * 2;
-        quad(a, a + 2, a + 1, a + 3);
+        quad(part + 2 < profile.length ? coping : face, a, a + 2, a + 1, a + 3);
       }
     }
     // Caps at both ends.
@@ -81,15 +83,17 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
         positions.push(station.x + station.outX * out, y, station.z + station.outZ * out);
         uvs.push(out, -y);
       }
-      if (turn * side > 0) index.push(first, first + 2, first + 1, first, first + 3, first + 2);
-      else index.push(first, first + 1, first + 2, first, first + 2, first + 3);
+      if (turn * side > 0) face.push(first, first + 2, first + 1, first, first + 3, first + 2);
+      else face.push(first, first + 1, first + 2, first, first + 2, first + 3);
     }
   }
 
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(Float32Array.from(positions), 3));
   geometry.setAttribute('uv', new BufferAttribute(Float32Array.from(uvs), 2));
-  geometry.setIndex(index);
+  geometry.setIndex([...coping, ...face]);
+  geometry.addGroup(0, coping.length, 0);
+  geometry.addGroup(coping.length, face.length, 1);
   geometry.computeVertexNormals();
   return geometry;
 }
