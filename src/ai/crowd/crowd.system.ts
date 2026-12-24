@@ -15,7 +15,7 @@ import type { Town } from './town.ts';
 import districts from '../../../data/map/districts.json';
 
 /** Most pedestrians, by the graphics setting. */
-const MOST = { low: 90, medium: 190, high: 220 } as const;
+const MOST = { low: 100, medium: 230, high: 260 } as const;
 /** Metres from the middle within which there are people, and beyond which they go. */
 const REACH = 105;
 const GONE = 125;
@@ -27,7 +27,7 @@ const SPACING = 7;
 const PLACED = 0.3;
 const INDOORS = 0.2;
 /** How many walk with a friend. */
-const PAIRS = 0.22;
+const PAIRS = 0.32;
 /** Seconds after something terrible in which nobody new comes near. */
 const FEAR = 40;
 /** Metres that the camera has to be from the player for the crowd to follow it instead. */
@@ -279,6 +279,11 @@ class PedestrianCrowd implements System, CrowdControl {
           const each = this.#make(Kind, town, this.#districtOf(goal.spot.node));
           if (door) each.startFrom(goal);
           else each.startAt(goal);
+          // Nobody chats alone.
+          for (let more = goal.spot.kind === 'chat' ? 1 + Math.floor(random() * 2) : 0; more > 0; more--) {
+            const seat = town.take(goal.spot);
+            if (seat) this.#make(Kind, town, this.#districtOf(goal.spot.node)).startAt(seat);
+          }
           return;
         }
         town.leave(goal);

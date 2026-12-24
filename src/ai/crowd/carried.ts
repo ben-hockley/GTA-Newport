@@ -1,5 +1,5 @@
 /** What pedestrians hold: umbrellas in the rain, and phones. All of one kind are one draw call. */
-import { BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, DynamicDrawUsage, Group, InstancedMesh, Matrix4, MeshStandardNodeMaterial, Quaternion, Vector3 } from 'three/webgpu';
+import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, DynamicDrawUsage, Group, InstancedMesh, Matrix4, MeshStandardNodeMaterial, Quaternion, SphereGeometry, Vector3 } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Pedestrian } from './pedestrian.ts';
 
@@ -11,8 +11,8 @@ const SMALL = 35;
 const COLOURS = [0x101114, 0x101114, 0x15171c, 0x16243d, 0x4a1420, 0x1d3a2c, 0x5b5f66, 0x7a2430] as const;
 
 function umbrella(): BufferGeometry {
-  // Eight flat panels, open below. The hand is at the origin.
-  const cover = new ConeGeometry(0.5, 0.2, 8, 1, true).translate(0, 0.82, 0);
+  // Eight panels, open below. The handle ends at the origin.
+  const cover = new SphereGeometry(0.62, 8, 3, 0, Math.PI * 2, 0, 0.92).translate(0, 0.31, 0);
   const rod = new CylinderGeometry(0.006, 0.006, 1, 5, 1).translate(0, 0.43, 0);
   const merged = mergeGeometries([cover, rod]);
   merged.computeVertexNormals();
@@ -56,6 +56,8 @@ export class Carried {
       place.setFromMatrixPosition(hand);
       if (open && umbrellas < ROOM) {
         // Upright whatever the hand does, and tipped a little forwards.
+        // Clear of their head, even when the arm swings.
+        place.y = Math.max(place.y - 0.08, each.position.y + TOP);
         turn.copy(object.quaternion).multiply(lean.setFromAxisAngle(ACROSS, -0.12));
         this.#umbrellas.setMatrixAt(umbrellas, hand.compose(place, turn, size));
         this.#umbrellas.setColorAt(umbrellas++, tint.setHex(COLOURS[each.entity % COLOURS.length] ?? 0));
@@ -77,6 +79,8 @@ export class Carried {
   }
 }
 
+/** Metres from someone's feet to the end of the handle, at least: the cover is 0.93 above it. */
+const TOP = 1.1;
 const ACROSS = new Vector3(1, 0, 0);
 /** From the wrist to the middle of a phone in the hand. */
 const GRIP = new Matrix4().makeTranslation(0, -0.1, -0.03);

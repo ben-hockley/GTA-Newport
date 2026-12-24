@@ -118,6 +118,8 @@ export class Pedestrian implements Watcher, Damageable {
   #playing: { name: PersonClip; frame: number; rate: number; then: () => void } | undefined;
   readonly #thrown = new Vector3();
   #doing: PersonClip | undefined;
+  /** Whether an arm holds up an umbrella. */
+  #open = false;
   /** Seconds until they mind being bumped into again. */
   #sore = 0;
   readonly #unwatch: () => void;
@@ -372,6 +374,7 @@ export class Pedestrian implements Watcher, Damageable {
     const near = far < (this.#agent ? NEAR.out : NEAR.in) || this.mode === 'flee' || this.mode === 'fight';
     this.person.solid = near && this.mode !== 'dead' && this.mode !== 'enter' && this.mode !== 'exit';
     this.#carry(near);
+    if (this.#open !== this.sheltered) this.#raise(!this.#open);
     if (near && !this.#vehicles()) return;
     this.#timer -= BEAT;
     switch (this.mode) {
@@ -658,14 +661,25 @@ export class Pedestrian implements Watcher, Damageable {
       else this.#undo();
       return;
     }
-    const list = DOINGS[kind];
+    // Nobody talks to themselves.
+    const list = DOINGS[kind === 'chat' && this.#goal && this.town.alone(this.#goal.spot) ? 'phone' : kind];
     this.#undo();
     const doing = list?.[Math.floor(this.random() * list.length)];
     if (doing) this.#do(doing);
   }
 
-  /** Something for the arms, on top of whatever the legs do. */
+  /** Puts an umbrella up or away. The hand is where it would be with a phone. */
+  #raise(open: boolean): void {
+    this.#open = open;
+    this.#undo();
+    if (open) this.person.animator.play('phone-text', { over: 'upper', blend: 0.4 });
+    else this.person.animator.stop('layer');
+  }
+
+  /** Something for the arms, on top of whatever the legs do. Not while one of them is busy. */
   #do(clip: PersonClip): void {
+    if (this.sheltered) return;
+    this.#open = false;
     this.#doing = clip;
     this.holds = clip === 'phone-talk' || clip === 'phone-text' ? 'phone' : undefined;
     this.person.animator.play(clip, { over: 'upper', blend: 0.4 });
@@ -843,8 +857,12 @@ export class Pedestrian implements Watcher, Damageable {
     this.mode = 'cower';
     this.#timer = between(this.random, 2.5, 7);
     const { animator } = this.person;
-    animator.stance = 'panic';
-    animator.crouched = true;
+    // Most go down on their knees with their head low, and some only duck.
+    if (this.random() < 0.7) animator.play('kneel', { hold: true, rate: 1.6 });
+    else {
+      animator.stance = 'panic';
+      animator.crouched = true;
+    }
     this.#face = this.#towards(danger.position) + Math.PI;
   }
 

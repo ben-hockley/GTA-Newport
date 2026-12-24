@@ -108,6 +108,12 @@ export class Town {
     return taken === (1 << room) - 1;
   }
 
+  /** Whether no more than one person is there or on the way. */
+  alone(spot: StreetSpot): boolean {
+    const taken = this.#taken.get(spot) ?? 0;
+    return (taken & (taken - 1)) === 0;
+  }
+
   take(spot: StreetSpot): Goal | undefined {
     if (this.#full(spot)) return undefined;
     const taken = this.#taken.get(spot) ?? 0;
