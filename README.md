@@ -134,6 +134,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 
 [docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
 
+[docs/streaming.md](docs/streaming.md) explains how the city loads around the player, and how to put things on the map. <http://localhost:5173/dev/streaming> fills the map with made-up streets and drives round the ring road at 180 km/h to test it.
+
 [docs/sky.md](docs/sky.md) explains the time of day, the sky and the light, and how to look at any hour, season or weather.
 
 [docs/lighting.md](docs/lighting.md) explains shadows, lamps, bounced light and post-processing, and how to add a lamp.

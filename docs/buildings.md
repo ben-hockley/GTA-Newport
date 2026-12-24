@@ -22,7 +22,7 @@ const body = addBuildings(physics, plots);
 
 - `buildingRow` rerolls a building until it differs from its neighbour in at least three visible things. Pass one `names` set to several rows to keep shop names apart.
 - For full control, write a `Plot` yourself: storeys, shopfront, trade, sign, wear and more. `plot.ts` explains each field.
-- To stream buildings, make one `BuildingField` for each chunk, and `dispose` it with the chunk. Chunks with sides that are a multiple of 96 m make the fewest draw calls.
+- In the game, districts do none of this themselves: they pass their plots to `streaming.addBuildings`, which draws them and makes them solid as the player comes near. See [streaming.md](streaming.md). `BuildingField` is for pages that show a few streets.
 
 | Style | Typical width | Notes |
 | --- | --- | --- |

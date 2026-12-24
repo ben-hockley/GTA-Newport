@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loading test – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 300px; max-height: calc(100vh - 48px); overflow: auto; }
+      #panel pre { margin: 0; font-size: 12px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>A made-up city along the real roads. The test drives round the ring road at 180 km/h. Plug the laptop in, close other programs and keep this window in front.</p>
+      <button id="start" type="button" disabled>Drive ten laps (20 minutes)</button>
+      <button id="short" type="button" disabled>Drive one lap (2 minutes)</button>
+      <button id="copy" type="button" hidden>Copy the results</button>
+      <p id="status" role="status">Loading…</p>
+      <pre id="results" hidden></pre>
+    </div>
+    <script type="module" src="/src/dev/streaming/main.ts"></script>
+  </body>
+</html>
