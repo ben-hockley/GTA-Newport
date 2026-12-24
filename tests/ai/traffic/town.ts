@@ -1,9 +1,17 @@
 /** Newport's roads with traffic on them, without a page. */
 import RAPIER from '@dimforge/rapier3d-compat';
 import nav from '../../../data/generated/nav/lanes.json';
+import places from '../../../data/generated/nav/places.json';
+import districts from '../../../data/map/districts.json';
+import landmarks from '../../../data/map/landmarks.json';
+import rail from '../../../data/map/rail.json';
+import river from '../../../data/map/river.json';
 import roads from '../../../data/map/roads.json';
 import type { Car } from '../../../src/ai/traffic/car.ts';
+import { Demand } from '../../../src/ai/traffic/demand.ts';
 import { Network } from '../../../src/ai/traffic/network.ts';
+import { Parking } from '../../../src/ai/traffic/parking.ts';
+import { Population, type View } from '../../../src/ai/traffic/population.ts';
 import { Simulation, type Surroundings } from '../../../src/ai/traffic/simulation.ts';
 import type { EntityId } from '../../../src/engine/contracts.ts';
 import { collisionGroups } from '../../../src/engine/layers.ts';
@@ -11,10 +19,40 @@ import { FIXED_STEP } from '../../../src/engine/loop.ts';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { Fleet } from '../../../src/vehicles/physics/fleet.ts';
 import { signalState } from '../../../src/engine/signals.ts';
-import type { LaneFile } from '../../../tools/roads/types.ts';
+import type { MapData } from '../../../tools/map/types.ts';
+import type { LaneFile, PlaceFile } from '../../../tools/roads/types.ts';
 
 export const createNetwork = (): Network =>
   new Network(nav as unknown as LaneFile, new Set(roads.roads.filter((road) => (road.centralReserve ?? 0) > 0).map(({ id }) => id)));
+
+export const createDemand = (network: Network): Demand =>
+  new Demand(network, { landmarks: landmarks.landmarks, river, districts, roads, rail } as unknown as MapData);
+
+export const createParking = (network: Network): Parking => new Parking(network, places as unknown as PlaceFile);
+
+/** Somebody who stands there and looks around slowly. Nothing is ever hidden from them. */
+export class Watcher implements View {
+  x: number;
+  z: number;
+  playerX: number;
+  playerZ: number;
+  speed = 0;
+  angle = 0;
+
+  constructor(x: number, z: number) {
+    this.x = this.playerX = x;
+    this.z = this.playerZ = z;
+  }
+
+  frames(x: number, _: number, z: number): boolean {
+    const [dx, dz] = [x - this.x, z - this.z];
+    return dx * Math.cos(this.angle) + dz * Math.sin(this.angle) > 0.6 * Math.hypot(dx, dz);
+  }
+
+  hides(): boolean {
+    return false;
+  }
+}
 
 export function randomFrom(seed: number): () => number {
   let state = seed >>> 0;
@@ -30,6 +68,8 @@ export class Town {
   readonly physics: RAPIER.World;
   readonly fleet: Fleet;
   readonly simulation: Simulation;
+  population: Population | undefined;
+  watcher: Watcher | undefined;
   seconds = 0;
   readonly outside: { -readonly [K in keyof Surroundings]: Surroundings[K] } = {
     signal: (signal) => signalState(signal, this.seconds),
@@ -63,10 +103,24 @@ export class Town {
     return town;
   }
 
+  /** Fills the roads around someone. Without `solid` roads no car may be in full physics, so the player is far away. */
+  fill(watcher: Watcher, hours: number, seed: number): Population {
+    const { network } = this.simulation;
+    const parking = createParking(network);
+    this.simulation.parking = parking;
+    this.simulation.hooks.end = (car) => { this.simulation.remove(car); };
+    const population = new Population(this.simulation, createDemand(network), parking, this.fleet.models, randomFrom(seed));
+    population.hours = hours;
+    this.population = population;
+    this.watcher = watcher;
+    return population;
+  }
+
   run(seconds: number, each?: () => void): void {
     const steps = Math.round(seconds / FIXED_STEP);
     for (let i = 0; i < steps; i++) {
       this.seconds += FIXED_STEP;
+      if (this.watcher) this.population?.step(this.watcher);
       this.simulation.step(FIXED_STEP);
       this.fleet.step(FIXED_STEP);
       this.physics.step();

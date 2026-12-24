@@ -10,6 +10,9 @@ const [FAR, FAR_AT_CORNER, TURNED] = [2.2, 3.6, Math.cos(1.15)];
 /** Turns in a little more than the circle asks for, because the wheels take time to turn. */
 const EAGER = 1.18;
 
+/** At walking pace round a parked car: as far over as the wheels go. */
+const HARD = 3;
+
 const spot = createSpot();
 const controls: DriveControls = { throttle: 0, brake: 0, steer: 0, handbrake: false };
 
@@ -86,7 +89,7 @@ export class Steering {
     }
     track.at(s, spot);
     // The plan moves aside on the way.
-    const side = car.side + car.sideSpeed * Math.min(1, distance / Math.max(car.v, 2));
+    const side = car.passing && car.v < 3 ? car.offset + (car.wantedSide - car.offset) * HARD : car.side + car.sideSpeed * Math.min(1, distance / Math.max(car.v, 2));
     const { x: qx, y: qy, z: qz, w: qw } = vehicle.rotation;
     const [fx, fz] = [-2 * (qx * qz + qw * qy), -(1 - 2 * (qx * qx + qy * qy))];
     const dx = spot.x - spot.tz * side - vehicle.position.x + (fx * size.wheelbase) / 2;

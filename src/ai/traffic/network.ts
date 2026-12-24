@@ -88,6 +88,10 @@ export class Track {
   readonly holders: Car[] = [];
   readonly coming: Coming[] = [];
   comingCount = 0;
+  /** Until this step nobody relies on cars moving on after the start of the lane, because something stands there. */
+  narrow = 0;
+  /** An oncoming car that wants to drive round something on this lane, from which metre on, and until which step. */
+  readonly claim: { car: Car | undefined; from: number; until: number } = { car: undefined, from: 0, until: 0 };
 
   /** The speed in its tightest bend. */
   slowest = 0;

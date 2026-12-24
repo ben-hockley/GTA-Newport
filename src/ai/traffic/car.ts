@@ -59,6 +59,8 @@ export class Car {
   stuck = 0;
   /** Seconds at a line with nothing but other cars in the way. */
   waited = 0;
+  /** It could go into the junction, if only there were a gap in the traffic with right of way. */
+  starved = false;
   /** What it waits for. */
   reason: 'nothing' | 'signal' | 'turn' | 'car' | 'thing' = 'nothing';
   /** Has decided to drive round something on the other side of the road. */
@@ -79,6 +81,8 @@ export class Car {
   /** Seconds left of swerving away from something, and to which side: 1 is right. */
   dodge = 0;
   dodgeSide = 0;
+  /** Seconds left of going past something with too little room. */
+  squeeze = 0;
   /** The parking bay that it is in, or on its way to, and the seconds before it leaves again. Infinity if it stays. */
   bay: Bay | undefined;
   parked = 0;

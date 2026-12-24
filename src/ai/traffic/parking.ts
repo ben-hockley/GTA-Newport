@@ -46,7 +46,7 @@ export class Parking {
       for (const track of roads.get(road) ?? []) {
         const s = track.nearest(x, z, track.length / 2, track.length);
         const side = track.aside(x, z, s, spot);
-        if (side > -1.4 || side < -4.5 || spot.tx * fx + spot.tz * fz < 0.95 || s < 14 || s > track.length - 16) continue;
+        if (side > -1.4 || side < -4.5 || spot.tx * fx + spot.tz * fz < 0.95 || s < 20 || s > track.length - 16) continue;
         if (Math.hypot(x - spot.x, z - spot.z) > 4.6 || (found && found.side > side)) continue;
         found = { x, y, z, heading: -turn, track, s, side, ahead: [], behind: [], car: undefined, taken: false };
       }
