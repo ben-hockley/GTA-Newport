@@ -1,0 +1,67 @@
+# Pedestrians
+
+`src/ai/crowd/` fills the pavements around the player, and `src/ai/perception/` tells people and the police what there is to see, hear and be afraid of.
+
+## Try it
+
+Stand in Commercial Street or John Frost Square at midday. Run into someone, drive at them, or change the hour and the weather. From the console of a page opened with `npm run dev`:
+
+```js
+const { crowd } = await import('/src/ai/crowd/index.ts');
+crowd.stats; // How many people there are, how many are near, and milliseconds in the last step.
+```
+
+## How people move
+
+| Where | How |
+| --- | --- |
+| Within 58 m of the player | Detour's crowd on a navigation mesh. They walk round each other, props, walls and vehicles, and are solid. |
+| Further away | In a straight line along their pavement. |
+| Beyond 105 m of a point ahead of the camera | Nobody. People come and go where the camera does not look, or through doors. |
+
+`streets.json` is a graph of pavements, crossings and 464 places: doors, benches, bus stops, shop windows, corners to chat, smoke or shelter on. Someone picks a place by the hour and the weather, walks there with A* (`router.ts`), does something, and picks the next. They cross roads at crossings only, when the lights or the traffic allow.
+
+`demand.ts` holds how many people each district has at each hour and in each weather. The graphics setting caps them at 100, 260 or 300.
+
+`pedestrian.ts` is one person: a state with one method for each thing they can be doing.
+
+| What happens | What people do |
+| --- | --- |
+| A shot or an explosion within earshot | Run away from it, or into a shop near by. Some go down on their knees first. Nobody new comes for 40 seconds. |
+| A fight, a crime or a body in view | Some film it, some run, some call the police |
+| A gun pointed at them | Hands up, or run |
+| A punch | One in three hits back, and the rest run |
+| A vehicle that comes for them | Step aside or dive. Those it hits fall, and are hurt by how fast it was. |
+| The player runs into them | Stumble, and may complain |
+| Rain | Umbrellas, shelters, a quicker pace, and nobody on benches |
+
+Until [#33](https://github.com/ben-hockley/GTA-Newport/issues/33) gives people health of their own, `Pedestrian` is their `damageable` with 100 points. It leaves an entity that already has one alone.
+
+## What other folders can use
+
+| From `src/engine/` | For |
+| --- | --- |
+| `people.adopt(person)` | Hands someone to the crowd for good, such as a driver who was pulled out. They run off. |
+| `crossings.busy(id)` | Whether someone is on a crossing, by its id in `walk.json` |
+| `witnesses.see(position)` | How many people see a place now |
+| `witnesses.onCall(handler)` | Someone who saw a crime has reached the police. Those stopped before that tell nobody. |
+
+Emit `shotFired`, `explosion` and `crime` as `src/engine/events.ts` describes, and people react by themselves. Vehicles need a `drivable` and an entry in `src/engine/vehicles.ts` to be seen.
+
+Everything under `src/ai/` can use `perception` directly: `notice` for what happens, `sees` and `hears` for one person, and `dangers` for what is still frightening. `sees` casts a ray, so ask now and then.
+
+## Navigation data
+
+`npm run crowd:build` writes `data/generated/crowd/` in under a minute. **Run it after changing roads, terrain, buildings, props or a district's `spots.json`**, and commit the result. Tests fail if the roads or places have changed since. Nothing notices a new wall or bench, so people walk through it until then. [tools/crowd/README.md](../tools/crowd/README.md) explains how it works.
+
+## Cost
+
+Processor time for each frame in Commercial Street at midday on Medium, over 1,200 frames:
+
+| | Milliseconds |
+| --- | --- |
+| Thinking and moving, 239 people, 163 of them near | 1.15 |
+| Animating, 113 of them in view | 0.76 |
+| Drawing them | 0.51 |
+
+Everyone but the nearest few is in one mesh (`src/characters/people/crowd-mesh.ts`): one draw call, and one for each shadow map. It keeps room for 340 people.

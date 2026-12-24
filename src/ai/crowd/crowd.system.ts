@@ -15,7 +15,7 @@ import type { Town } from './town.ts';
 import districts from '../../../data/map/districts.json';
 
 /** Most pedestrians, by the graphics setting. */
-const MOST = { low: 100, medium: 230, high: 260 } as const;
+const MOST = { low: 100, medium: 260, high: 300 } as const;
 /** Metres from the middle within which there are people, and beyond which they go. */
 const REACH = 105;
 const GONE = 125;
@@ -32,6 +32,8 @@ const PAIRS = 0.32;
 const FEAR = 40;
 /** Metres that the camera has to be from the player for the crowd to follow it instead. */
 const AWAY = 80;
+/** Metres in front of the camera at which people gather round, because those behind it are wasted. */
+const AHEAD = 32;
 /** Seconds that a body stays while nobody looks. */
 const BURIED = 25;
 
@@ -78,6 +80,8 @@ class PedestrianCrowd implements System, CrowdControl {
   #welcome = 0;
   readonly #all: Pedestrian[] = [];
   readonly #middle = new Vector3(Infinity, 0, 0);
+  /** The middle of the crowd: a little ahead of `#middle`. */
+  readonly #focus = new Vector3(Infinity, 0, 0);
   readonly #looked = new Vector3(Infinity, 0, 0);
   #odd = false;
   #seeds = 1;
@@ -129,6 +133,9 @@ class PedestrianCrowd implements System, CrowdControl {
     const eye = world.camera.camera.position;
     const at = world.get(world.player, 'transform')?.position;
     this.#middle.copy(at && Math.hypot(at.x - eye.x, at.z - eye.z) < AWAY ? at : fallback);
+    world.camera.camera.getWorldDirection(ahead).setY(0);
+    this.#focus.copy(this.#middle);
+    if (ahead.lengthSq() > 0.01) this.#focus.addScaledVector(ahead.normalize(), AHEAD);
   }
 
   fixedUpdate(dt: number): void {
@@ -141,11 +148,11 @@ class PedestrianCrowd implements System, CrowdControl {
       town.playerVelocity.copy(player).sub(town.player).divideScalar(dt);
       town.player.copy(player);
     }
-    if ((this.#sinceLook += dt) > 1 || this.#looked.distanceToSquared(this.#middle) > 400) this.#look(town);
+    if ((this.#sinceLook += dt) > 1 || this.#looked.distanceToSquared(this.#focus) > 400) this.#look(town);
 
     this.#odd = !this.#odd;
     if (this.#odd) {
-      town.cars.look(world, this.#middle, GONE);
+      town.cars.look(world, this.#middle, GONE + AHEAD);
       town.navigation.step(parts.BEAT);
       this.#player(world, town);
       let near = 0;
@@ -184,13 +191,13 @@ class PedestrianCrowd implements System, CrowdControl {
   /** Works out who should be here. */
   #look(town: Town): void {
     this.#sinceLook = 0;
-    this.#looked.copy(this.#middle);
-    town.look(this.#middle);
+    this.#looked.copy(this.#focus);
+    town.look(this.#focus);
     if (!this.#loading) {
       this.#loading = true;
       town.navigation.follow(this.#middle.x, this.#middle.z).catch(console.error).finally(() => { this.#loading = false; });
     }
-    const { x, z } = this.#middle;
+    const { x, z } = this.#focus;
     this.#local.length = 0;
     let [wanted, welcome] = [0, 0];
     const rates = town.streets.districts.map((name) => density(name, town.hour, town.weather));
@@ -214,7 +221,7 @@ class PedestrianCrowd implements System, CrowdControl {
     for (let i = this.#all.length - 1; i >= 0; i--) {
       const each = this.#all[i];
       if (!each) continue;
-      const far = Math.hypot(each.position.x - this.#middle.x, each.position.z - this.#middle.z);
+      const far = Math.hypot(each.position.x - this.#focus.x, each.position.z - this.#focus.z);
       let gone = each.done || (far > GONE && each.mode !== 'held');
       if (each.mode === 'dead') {
         const seconds = (this.#dead.get(each) ?? 0) + dt;
@@ -270,7 +277,7 @@ class PedestrianCrowd implements System, CrowdControl {
     const lot = random();
     if (lot < PLACED || (!anywhere && lot < PLACED + INDOORS)) {
       const inside = !anywhere && lot >= PLACED;
-      const goal = town.choose(this.#middle, random, [0, REACH], inside);
+      const goal = town.choose(this.#focus, random, [0, REACH], inside);
       if (goal) {
         const door = goal.spot.kind === 'door';
         // Someone who comes through a door may be seen.
@@ -338,12 +345,13 @@ class PedestrianCrowd implements System, CrowdControl {
     this.#early = true;
     await town.navigation.follow(x, z);
     this.#middle.set(x, 0, z);
+    this.#focus.copy(this.#middle);
     for (const each of this.#all.splice(0)) each.dispose();
     this.#look(town);
     this.#filling = true;
     this.#populate(town);
     // Gives them time to spread out, and to stop looking as if they had all just started.
-    town.cars.look(world, this.#middle, GONE);
+    town.cars.look(world, this.#middle, GONE + AHEAD);
     for (let i = 0; i < 90; i++) {
       town.navigation.step(parts.BEAT);
       for (const each of this.#all) {
