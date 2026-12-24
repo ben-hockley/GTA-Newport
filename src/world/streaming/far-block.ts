@@ -23,9 +23,9 @@ export class FarBlock {
   /** After its chunks. */
   update(frame: number): void {
     this.piece.want(0, frame);
-    const { state, meshes } = this.piece;
-    const [mesh] = meshes;
-    if (state !== 'ready' || !(mesh instanceof PatchMesh)) return;
+    if (this.piece.state !== 'ready') return;
+    const mesh = this.piece.meshes[0];
+    if (!(mesh instanceof PatchMesh)) return;
     if (!mesh.shown) this.piece.show(true);
     for (let i = 0; i < this.#chunks.length; i++) mesh.setPatch(i, this.#chunks[i]?.far ?? 0);
   }
