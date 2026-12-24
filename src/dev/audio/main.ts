@@ -125,11 +125,13 @@ function accelerate(done: () => void): void {
   requestAnimationFrame(frame);
 }
 
-function describe({ verdict, cost, metres, mostVoices }: DriveReport): string {
-  const { clicks, peak, quietest, middle, loudest } = verdict;
+function describe({ verdict, ticks, cost, metres, mostVoices }: DriveReport, tones: DriveReport): string {
+  const { peak, quietest, middle, loudest } = verdict;
+  const clicks = [...verdict.clicks, ...tones.verdict.clicks];
   return [
     `${String(Math.round(metres / 100) / 10)} km driven in ${String(Math.round(verdict.seconds / 60))} minutes.`,
     clicks.length === 0 ? 'No clicks.' : `${String(clicks.length)} possible clicks, the first at ${clicks.slice(0, 8).map(({ at }) => `${at.toFixed(2)} s`).join(', ')}.`,
+    ticks.length === 0 ? 'Every loop closes without a tick.' : `These loops tick: ${ticks.join(', ')}.`,
     `Highest peak ${(peak * 100).toFixed(0)}% of the limit. Volume by the second: ${quietest.toFixed(0)} dB at the quietest, ${middle.toFixed(0)} usually and ${loudest.toFixed(0)} at the loudest.`,
     `Main thread: ${cost.average.toFixed(2)} ms per frame, ${cost.slowest1Percent.toFixed(2)} in the slowest 1%. The limit is 1 ms.`,
     `Up to ${String(mostVoices)} voices at once.`,
@@ -202,13 +204,18 @@ async function start(): Promise<void> {
       for (const other of buttons) other.disabled = true;
       const progress = (share: number): void => { result.textContent = `Driving: ${String(Math.round(share * 100))}%`; };
       progress(0);
-      recordDrive({ seconds: i === 0 ? 600 : 60, car: choice.value, traffic: 12, start: 'm4-3/f0', progress })
-        .then((report) => {
+      const drive = { seconds: i === 0 ? 600 : 60, car: choice.value, traffic: 12, start: 'm4-1/f0' };
+      const both = async (): Promise<[DriveReport, DriveReport]> => [
+        await recordDrive({ ...drive, progress: (share) => { progress(share / 2); } }),
+        await recordDrive({ ...drive, tones: true, progress: (share) => { progress(0.5 + share / 2); } }),
+      ];
+      both()
+        .then(([report, tones]) => {
           const link = document.createElement('a');
           link.href = URL.createObjectURL(report.wav);
           link.download = 'drive.wav';
           link.textContent = 'Download the recording';
-          result.textContent = `${describe(report)}\n`;
+          result.textContent = `${describe(report, tones)}\n`;
           result.append(link);
         })
         .catch(fail)

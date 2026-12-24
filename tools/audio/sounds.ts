@@ -25,6 +25,10 @@ export interface LoopRecipe extends Filters {
   readonly grain?: number;
   /** How long one piece fades into the next. */
   readonly seam: number;
+  /** How far the last join may move to make the loop fit. Half a period of the pitch, unless it says otherwise. */
+  readonly slack?: number;
+  /** Picks other pieces. */
+  readonly seed?: number;
   /** Evens out the volume over about this long. */
   readonly level?: number;
   /** Rounds off peaks higher than this many times the average volume. */
@@ -72,11 +76,11 @@ export const SOUNDS = {
     pitch: { hertz: 50, guide: [[4.3, 30], [4.76, 38], [5, 46], [5.4, 50], [6.2, 31], [6.44, 37], [6.68, 43], [6.92, 49], [7.16, 55], [7.4, 61], [7.64, 64], [7.88, 66]] },
   },
   'engine-pull-mid': {
-    kind: 'loop', seconds: 4, from: [[0.7, 1.35], [2.8, 3.4]], grain: 0.26, seam: 0.06, level: 0.12, highpass: 40,
+    kind: 'loop', seconds: 4, from: [[0.7, 1.35], [2.8, 3.4]], grain: 0.26, seam: 0.06, seed: 3, level: 0.12, highpass: 40,
     pitch: { hertz: 105, guide: [[0.7, 79], [0.8, 83], [0.9, 87], [1, 92], [1.1, 98], [1.2, 103], [1.3, 110], [1.4, 119], [2.8, 91], [2.9, 102], [3, 109], [3.1, 114], [3.2, 119], [3.3, 123], [3.4, 131]] },
   },
   'engine-pull-high': {
-    kind: 'loop', seconds: 4, from: [[1.35, 1.72], [3.35, 3.82]], grain: 0.2, seam: 0.05, level: 0.12, highpass: 40,
+    kind: 'loop', seconds: 4, from: [[1.35, 1.63], [3.35, 3.8]], grain: 0.16, seam: 0.04, level: 0.12, highpass: 40,
     pitch: { hertz: 148, guide: [[1.3, 110], [1.4, 119], [1.5, 130], [1.6, 141], [1.75, 138], [3.3, 123], [3.4, 131], [3.5, 142], [3.6, 151], [3.7, 159], [3.85, 162]] },
   },
   'engine-coast': {
@@ -89,11 +93,11 @@ export const SOUNDS = {
   // Tyres and air.
   'tyre-road': { kind: 'loop', seconds: 9, from: [[16, 34]], seam: 0.6, level: 0.8, highpass: 60 },
   'tyre-wet': { kind: 'loop', seconds: 6, from: [[4.8, 7.4], [22.6, 25]], grain: 0.9, seam: 0.3, level: 0.3, highpass: 200 },
-  'tyre-squeal': { kind: 'loop', seconds: 4, from: [[4.75, 6]], grain: 0.4, seam: 0.1, level: 0.15, highpass: 250 },
+  'tyre-squeal': { kind: 'loop', seconds: 4, from: [[4.75, 6]], grain: 0.25, seam: 0.06, slack: 0.002, level: 0.15, highpass: 250 },
   'wind': { kind: 'loop', seconds: 20, from: [[2, 48]], seam: 2, level: 6, highpass: 30, stereo: true },
 
   // Vehicles, once.
-  'car-horn': { kind: 'loop', seconds: 0.6, from: [[0.025, 0.165]], grain: 0.09, seam: 0.03 },
+  'car-horn': { kind: 'loop', seconds: 0.6, from: [[0.025, 0.165]], grain: 0.09, seam: 0.03, slack: 0.002 },
   'car-door-open': shot(0.75, [1.95, 6.02, 10.24], 0.1),
   'car-door-close': shot(0.9, [0.26, 4.36, 8.4, 12.62], 0.2),
   'crash-light': shot(0.35, [0], 0.1),

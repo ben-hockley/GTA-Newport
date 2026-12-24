@@ -40,7 +40,7 @@ const scale = (channels: readonly Float32Array[], gain: number): void => {
 
 /** The loop itself, without its margins. */
 export function makeLoop(recipe: LoopRecipe, recording: readonly Float32Array[]): Float32Array[] {
-  const { pitch, grain, level, soft, from } = recipe;
+  const { pitch, grain, level, soft, from, slack = pitch ? 0.5 / pitch.hertz : 0, seed = 7 } = recipe;
   const [length, seam] = [samples(recipe.seconds), samples(recipe.seam)];
   const parts = from.map(([start, end]) => {
     const [first] = recording;
@@ -53,7 +53,7 @@ export function makeLoop(recipe: LoopRecipe, recording: readonly Float32Array[])
   for (const part of parts) scale(part, LOOP_LEVEL / Math.max(1e-6, rms(part[0] ?? new Float32Array())));
   const loop = grain === undefined
     ? closeLoop(parts[0] ?? [], length, seam)
-    : [weaveLoop(parts.map(([only]) => only ?? new Float32Array()), length, samples(grain), seam, randomFrom(7))];
+    : [weaveLoop(parts.map(([only]) => only ?? new Float32Array()), length, samples(grain), seam, samples(slack), randomFrom(seed))];
   const loud = Math.max(...loop.map(rms));
   scale(loop, Math.min(LOOP_LEVEL / loud, LOUDEST / peak(loop)));
   return loop;

@@ -12,7 +12,7 @@ const FADERS: Readonly<Record<SoundBus, 'effects' | 'voices' | 'radio'>> = {
 const amplitude = (setting: number): number => setting ** 1.7;
 
 /** Above this the limiter holds back, in decibels. */
-const THRESHOLD = -12;
+const THRESHOLD = -4;
 const RATIO = 12;
 /** Browsers make compressed sound louder by themselves, by this much. It is taken off again. */
 const MADE_UP = 10 ** ((0.6 * -THRESHOLD * (1 - 1 / RATIO)) / 20);

@@ -206,8 +206,11 @@ interface Piece {
   readonly size: number;
 }
 
-/** Pieces from anywhere in `parts`, each picked to fit the last one, in a ring. */
-export function weaveLoop(parts: readonly Float32Array[], length: number, grain: number, seam: number, random: () => number): Float32Array {
+/**
+ * Pieces from anywhere in `parts`, each picked to fit the last one, in a ring. The start of the last piece may move by
+ * `slack`, because it has to fit on both sides: half a period of the sound is enough.
+ */
+export function weaveLoop(parts: readonly Float32Array[], length: number, grain: number, seam: number, slack: number, random: () => number): Float32Array {
   const count = Math.max(2, Math.round(length / (grain - seam)));
   const places = Array.from({ length: count + 1 }, (_, i) => Math.round((i * length) / count));
 
@@ -229,20 +232,53 @@ export function weaveLoop(parts: readonly Float32Array[], length: number, grain:
   // Follow the best fits for a while. They settle on the kind of sound that the recording has most of, and the loop
   // starts from there. Otherwise its first piece could stand out in every round.
   let settled: Piece | undefined;
-  for (let i = 0; i < 8; i++) settled = rank(places[1] ?? 0, settled, undefined)[0]?.piece;
+  const size = places[1] ?? 0;
+  for (let i = 0; i < 7; i++) settled = rank(size, settled, undefined)[0]?.piece;
+  // Of the best fits then, the one that most pieces can lead up to, because one of them has to close the loop.
+  const firsts: Piece[] = [];
+  for (const { piece } of rank(size, settled, undefined)) {
+    if (firsts.length === 8) break;
+    if (!firsts.some((other) => isNear(piece, other, grain / 10))) firsts.push(piece);
+  }
+  let easiest = -1;
+  for (const first of firsts) {
+    const leaders = rank(size, undefined, first).filter(({ piece }) => !isNear(piece, first, grain / 5));
+    const score = leaders[Math.min(leaders.length, 100) - 1]?.score ?? 0;
+    if (score > easiest) [easiest, settled] = [score, first];
+  }
 
   const pieces: Piece[] = settled ? [settled] : [];
-  while (pieces.length < count) {
+  while (pieces.length < count - 1) {
     const i = pieces.length;
-    const options = rank((places[i + 1] ?? 0) - (places[i] ?? 0), pieces.at(-1), i === count - 1 ? pieces[0] : undefined);
+    const options = rank((places[i + 1] ?? 0) - (places[i] ?? 0), pieces.at(-1), undefined);
+    const good = Math.min(0.75, (options[0]?.score ?? 0) * 0.9);
     // One that is far from every piece so far, or at least from the latest, if that is still a good fit.
     const clear = (others: readonly Piece[], gap: number): typeof options =>
-      options.filter(({ piece, score }) => score > 0.75 && !others.some((other) => isNear(piece, other, gap)));
+      options.filter(({ piece, score }) => score > good && !others.some((other) => isNear(piece, other, gap)));
     const fresh = [clear(pieces, grain / 3), clear(pieces, grain / 10), clear(pieces.slice(-6), grain / 5), clear(pieces.slice(-3), grain / 5)].find((some) => some.length > 0);
     const best = (fresh ?? options).slice(0, 12);
     const pick = best[Math.floor(random() * best.length)];
     if (!pick) break;
     pieces.push(pick.piece);
+  }
+
+  // The last one, between the latest and the first.
+  const latest = pieces.at(-1);
+  if (latest) {
+    const [start, before] = [places[count - 1] ?? 0, pieces.at(-2)];
+    let best: { score: number; shift: number; piece: Piece } | undefined;
+    for (let step = -20; step <= 20; step++) {
+      const shift = Math.round((step * slack) / 20);
+      const moved = { ...latest, size: latest.size + shift };
+      if (moved.at + moved.size + seam > moved.part.length) continue;
+      const option = rank(length - start - shift, moved, pieces[0]).find(({ piece }) => !isNear(piece, latest, grain / 5) && !(before && isNear(piece, before, grain / 5)));
+      if (option && option.score > (best?.score ?? -1)) best = { ...option, shift };
+      if (slack === 0) break;
+    }
+    if (!best) throw new Error('no piece closes the loop');
+    pieces[pieces.length - 1] = { ...latest, size: latest.size + best.shift };
+    places[count - 1] = start + best.shift;
+    pieces.push(best.piece);
   }
 
   const ring = new Float32Array(length);

@@ -25,14 +25,15 @@ export interface Verdict {
 const BLOCK = 64;
 /** Blocks on each side that a click is compared with: about 13 ms. */
 const AROUND = 10;
-/** Sharper than this and larger than that is a click. A drum or a slammed door goes on for a while and is not one. */
-const [SHARP, LARGE] = [14, 0.02];
+/** A click is sharper than this. A drum or a slammed door goes on for a while and is not one. */
+const SHARP = 14;
 
 /**
  * A click is a jump that the sound around it does not explain: the curve breaks in one place and is as smooth as before
- * right after it.
+ * right after it. Hiss from tyres and rain covers small ones here, as it does for ears. `large` leaves out what is
+ * smaller, and `sharp` what is less sharp.
  */
-export function findClicks(channel: Float32Array, rate: number): Click[] {
+export function findClicks(channel: Float32Array, rate: number, large = 0.02, sharp = SHARP): Click[] {
   const count = Math.floor(channel.length / BLOCK);
   const sharpest = new Float32Array(count);
   const place = new Uint32Array(count);
@@ -49,21 +50,21 @@ export function findClicks(channel: Float32Array, rate: number): Click[] {
   const near: number[] = [];
   for (let b = 1; b < count - 1; b++) {
     const size = sharpest[b] ?? 0;
-    if (size < LARGE) continue;
+    if (size < large) continue;
     near.length = 0;
     for (let k = Math.max(0, b - AROUND); k <= Math.min(count - 1, b + AROUND); k++) if (Math.abs(k - b) > 1) near.push(sharpest[k] ?? 0);
     near.sort((x, y) => x - y);
     // Compared with the louder blocks around it.
     const usual = near[Math.floor(near.length * 0.75)] ?? 0;
     const sharpness = size / Math.max(usual, 1e-5);
-    if (sharpness > SHARP) clicks.push({ at: (place[b] ?? 0) / rate, sharpness, size });
+    if (sharpness > sharp) clicks.push({ at: (place[b] ?? 0) / rate, sharpness, size });
   }
   return clicks;
 }
 
 const decibels = (value: number): number => 20 * Math.log10(Math.max(value, 1e-6));
 
-export function judge(channels: readonly Float32Array[], rate: number): Verdict {
+export function judge(channels: readonly Float32Array[], rate: number, large?: number): Verdict {
   const [first = new Float32Array()] = channels;
   let [peak, bent] = [0, 0];
   const seconds: number[] = [];
@@ -87,7 +88,7 @@ export function judge(channels: readonly Float32Array[], rate: number): Verdict 
     quietest: decibels(seconds[0] ?? 0),
     middle: decibels(seconds[Math.floor(seconds.length / 2)] ?? 0),
     loudest: decibels(seconds.at(-1) ?? 0),
-    clicks: channels.flatMap((channel) => findClicks(channel, rate)).toSorted((a, b) => a.at - b.at),
+    clicks: channels.flatMap((channel) => findClicks(channel, rate, large)).toSorted((a, b) => a.at - b.at),
   };
 }
 

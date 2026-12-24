@@ -3,21 +3,21 @@
  * than real time.
  */
 import { AudioEngine } from '../../audio/audio-engine.ts';
-import { type Bank, loadBank } from '../../audio/bank.ts';
+import { type Bank, type Clip, loadBank } from '../../audio/bank.ts';
 import type { System, World } from '../../engine/contracts.ts';
 import type { Weather } from '../../engine/events.ts';
 import { Game } from '../../engine/game.ts';
 import { lightning, rainState } from '../../engine/rain.ts';
 import { loadSystems, type SystemDefinition, SystemOrder, systems } from '../../engine/registry.ts';
 import { GameStateMachine } from '../../engine/state.ts';
-import { sounds } from '../../engine/sounds.ts';
+import { type SoundHandle, sounds } from '../../engine/sounds.ts';
 import { vehicles } from '../../engine/vehicles.ts';
 import { currentClimate, holdWeather } from '../../render/weather/weather.system.ts';
 import { clock } from '../../render/sky/clock.ts';
 import { HANDLING } from '../../vehicles/physics/handling.ts';
 import { ChaseView } from '../track/chase.ts';
 import { Follower, Racer, Way } from './autopilot.ts';
-import { judge, toWav, type Verdict } from './judge.ts';
+import { findClicks, judge, toWav, type Verdict } from './judge.ts';
 
 const RATE = 48_000;
 const FRAME = 1 / 60;
@@ -33,11 +33,18 @@ export interface DriveOptions {
   readonly traffic: number;
   /** A lane in `data/generated/nav/lanes.json`. */
   readonly start: string;
+  /**
+   * Plays pure tones instead of the recordings. Nothing covers a click then, so this finds the smallest that starting,
+   * stopping, fading and swapping sounds could make. It says nothing about the recordings.
+   */
+  readonly tones?: boolean;
   readonly progress?: (share: number) => void;
 }
 
 export interface DriveReport {
   readonly verdict: Verdict;
+  /** Loops that tick where their end meets their start. */
+  readonly ticks: readonly string[];
   /** Main-thread time of the sound in one frame, in milliseconds. */
   readonly cost: { readonly average: number; readonly slowest1Percent: number; readonly worst: number };
   /** Sounds at the same time, without vehicles and ambience. */
@@ -49,11 +56,43 @@ export interface DriveReport {
   readonly wav: Blob;
 }
 
+/** The same bank with a smooth tone in place of each recording. */
+function toTones(context: BaseAudioContext, bank: Bank): Bank {
+  const names = Object.keys(bank) as (keyof Bank)[];
+  const clips = names.map((name, n): [keyof Bank, Clip] => {
+    const clip = bank[name];
+    const { length, numberOfChannels, sampleRate } = clip.buffer;
+    const buffer = context.createBuffer(numberOfChannels, length, sampleRate);
+    // A whole number of waves in a loop.
+    const waves = Math.round((90 + n * 7) * clip.seconds);
+    const tone = Float32Array.from({ length }, (_, i) => {
+      const along = (i / sampleRate - clip.start) / clip.seconds;
+      return 0.17 * Math.sin(2 * Math.PI * waves * along) * (clip.loop ? 1 : 2 * Math.sin(Math.PI * along) ** 2);
+    });
+    for (let c = 0; c < numberOfChannels; c++) buffer.copyToChannel(tone, c);
+    return [name, { ...clip, buffer }];
+  });
+  return Object.fromEntries(clips) as unknown as Bank;
+}
+
+/** Loops that tick where their end meets their start. */
+function findTicks(bank: Bank): string[] {
+  return Object.entries(bank).filter(([, { loop, buffer, start, seconds }]) => {
+    if (!loop) return false;
+    const half = Math.round((buffer.sampleRate * Math.min(seconds, 0.5)) / 2);
+    const [from, to] = [Math.round(start * buffer.sampleRate), Math.round((start + seconds) * buffer.sampleRate)];
+    const channel = buffer.getChannelData(0);
+    const around = Float32Array.from({ length: 2 * half }, (_, i) => channel[i < half ? to - half + i : from + i - half] ?? 0);
+    return findClicks(around, buffer.sampleRate, 0.0005, 3).some(({ at }) => Math.abs(at * buffer.sampleRate - half) < 8);
+  }).map(([name]) => name);
+}
+
 export async function recordDrive(options: DriveOptions): Promise<DriveReport> {
-  const { seconds, traffic, progress } = options;
+  const { seconds, traffic, tones = false, progress } = options;
   await loadSystems();
   const context = new OfflineAudioContext(2, Math.round(seconds * RATE), RATE);
-  const bank: Bank = await loadBank(context);
+  const loaded = await loadBank(context);
+  const bank = tones ? toTones(context, loaded) : loaded;
 
   let engine: AudioEngine | undefined;
   let racer: Racer | undefined;
@@ -110,16 +149,31 @@ export async function recordDrive(options: DriveOptions): Promise<DriveReport> {
   const log: { at: number; rpm: number; gear: number; load: number; mph: number; tunnel: number; roof: number }[] = [];
   let [mostVoices, metres, frames] = [0, 0, 0];
   const timing = game.timings.systems.find(({ id }) => id === 'dev/listening');
+  /** Whether something is due that happens every so many seconds. */
+  const due = (every: number, first: number): boolean => frames % Math.round(every / FRAME) === Math.round(first / FRAME);
+  let horn: SoundHandle | undefined;
   const frame = (): void => {
-    if (frames % (120 / FRAME) === 0) holdWeather(WEATHERS[(frames * FRAME) / 120] ?? 'clear');
+    const second = frames * FRAME;
+    if (due(120, 0)) holdWeather(WEATHERS[Math.round(second / 120)] ?? 'clear');
     // What the pictures of the rain would do.
     rainState.rain.value = currentClimate().rain;
-    if (currentClimate().weather === 'storm' && frames % (15 / FRAME) === 0) lightning.count++;
-    const second = frames * FRAME;
+    if (currentClimate().weather === 'storm' && due(15, 5)) lightning.count++;
+
     // Things that happen on the way.
     const car = racer?.car;
-    if (car && frames % (50 / FRAME) === 30 / FRAME) sounds.play('car-horn', { at: car.position }).stop(0.4);
-    if (car && frames % (140 / FRAME) === 100 / FRAME) game.world.events.emit('explosion', { position: { x: car.position.x + 30, y: car.position.y, z: car.position.z + 20 }, radius: 8, damage: 0, source: null });
+    if (car) {
+      const { x, y, z } = car.position;
+      if (due(50, 30)) horn = sounds.play('car-horn', { at: car.position });
+      if (due(50, 30.6)) horn?.stop();
+      if (due(140, 100)) game.world.events.emit('explosion', { position: { x: x + 30, y, z: z + 20 }, radius: 8, damage: 0, source: null });
+      // More at once than there are voices, all around the car.
+      if ((second + 25) % 60 < 0.5) {
+        for (let i = 0; i < 2; i++) {
+          const [angle, away] = [frames + i * Math.PI, 4 + (frames % 30)];
+          sounds.play('crash-heavy', { at: { x: x + Math.cos(angle) * away, y, z: z + Math.sin(angle) * away } });
+        }
+      }
+    }
     game.frame(1000 + second * 1000);
     if (frames > 0 && timing) cost.push(timing.ms);
     mostVoices = Math.max(mostVoices, engine?.voices.active ?? 0);
@@ -163,7 +217,8 @@ export async function recordDrive(options: DriveOptions): Promise<DriveReport> {
   const last = sorted.slice(Math.floor(sorted.length * 0.99));
   const average = (values: readonly number[]): number => values.reduce((a, b) => a + b, 0) / Math.max(1, values.length);
   return {
-    verdict: judge(recording, RATE),
+    verdict: judge(recording, RATE, tones ? 0.002 : undefined),
+    ticks: findTicks(loaded),
     cost: { average: average(cost), slowest1Percent: average(last), worst: sorted.at(-1) ?? 0 },
     mostVoices,
     metres,

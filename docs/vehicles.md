@@ -1,6 +1,6 @@
 # Vehicles
 
-`src/vehicles/physics/` makes vehicles drive. It has no models or sounds: it says where the body and wheels are, and what the engine and tyres are doing.
+`src/vehicles/physics/` makes vehicles drive. It has no models or sounds of its own: it says where the body and wheels are, and what the engine and tyres are doing.
 
 ## Try it
 
@@ -42,7 +42,7 @@ vehicles.remove(car.entity);
 | --- | --- |
 | Models (#23) | `applyBody`, `applyWheel` and `lights` |
 | The player (#24) | `readControls` in `driver.ts` turns input into controls. Also set `occupants`, `locked` and `lights.head` |
-| Sound (#27) | `engine.rpm`, `engine.load`, `engine.shifting`, and each wheel's `slip` and `surface` |
+| Sound ([audio.md](audio.md)) | Nothing: every vehicle sounds by itself, from `engine`, each wheel's `slip` and `surface`, and sudden changes of speed |
 | Damage (#34) | `power`. A `slip` above about 2 m/s should squeal and leave marks |
 | Traffic (#30) | `setKinematic` and `follow`, below |
 

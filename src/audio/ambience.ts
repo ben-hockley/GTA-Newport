@@ -69,7 +69,7 @@ export function levelsOf({ hours, weather, rain }: Conditions, { character, road
   const people = smoothstep(7, 11, hours) * (1 - smoothstep(18, 23, hours));
   const shore = 1 - smoothstep(40, 350, river);
   out.gulls = 0.34 * Math.max(character.gulls, shore * 0.7) * (0.04 + 0.96 * daylight(hours)) * dry * calm * cabin * (1 - 0.7 * roof);
-  out.crowd = 0.3 * character.crowd * people * dry * cabin * (1 - 0.5 * roof);
+  out.crowd = 0.22 * character.crowd * people * dry * cabin * (1 - 0.5 * roof);
   out.traffic = 0.5 * Math.max(roads, character.traffic * 0.45) * trafficAt(hours) * cabin * (1 - 0.6 * roof);
   out.wind = 0.42 * WINDS[weather] * (0.35 + 0.65 * character.wind) * cabin * (1 - 0.7 * roof);
   const falling = Math.sqrt(rain);
