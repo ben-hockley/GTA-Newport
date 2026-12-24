@@ -1,0 +1,59 @@
+# Traffic
+
+`src/ai/traffic/` drives everyone else's cars. It is registered as `ai/traffic` and runs before the vehicles.
+
+| File | What it does |
+| --- | --- |
+| `network.ts` | The lanes of `data/generated/nav/lanes.json`, evenly spaced, with safe speeds in bends, and who gives way to whom |
+| `simulation.ts` | Where every car goes and how fast: distances, signals, junctions, overtaking, things in the way, bays and jams |
+| `following.ts` | The arithmetic of pulling away, following and stopping |
+| `steering.ts` | Pedals and steering wheel of a car in full physics |
+| `things.ts` | What stands or walks about and is not in the traffic: people, the player, parked cars |
+| `demand.ts` | How many cars belong on each road, and which kinds, by district and hour |
+| `population.ts` | Adds and removes cars where nobody sees it, and decides which have full physics |
+| `parking.ts` | The bays at the kerb |
+| `drivers.ts` | The people at the wheel |
+| `reactions.ts` | What they do about horns, crashes, shots and explosions |
+| `traffic.system.ts` | Connects all this to the game |
+
+## How many, and where
+
+`target` is the number that the roads within 280 m should have at that hour, up to the limit of the graphics preset: 36 on Low, 60 on Medium and 76 on High. Main roads have their rush at 8 and at 17:30, and streets are busiest in the afternoon. At 3 at night there are few. The mix of vehicles comes from `vehicles` in `data/map/districts.json`. Kinds without a model yet are drawn as the closest one there is, see `models.ts`.
+
+When there would be more cars than the limit, the circle gets smaller instead of the streets emptier. When many wait for long, fewer new ones come.
+
+Cars appear outside the picture, behind something, or so far away that they are a few pixels. After a teleport and at the start, 22 seconds of traffic pass at once, so that the roundabouts are full in the first picture.
+
+Within about 55 m of the player, more when they drive fast, cars have full physics. The others follow their line with `follow`. At most about 24 are in full physics.
+
+## How they drive
+
+- They keep the speed limit more or less, slow down for bends and wet roads, and keep more distance in rain and fog.
+- At a junction a car asks for leave to go. It gets it when the paths it crosses are free for long enough and there is room behind the junction. Whoever has waited long gets more daring.
+- They drive round what stands in their lane when the other side is free. If it never is, oncoming drivers wait for them.
+- Some pull in to a bay and stay for a while.
+
+A car that gets nowhere backs out and tries again. After 60 seconds it follows its line without physics for a few seconds, past whatever holds it up. This is the last resort: in half an hour of rush hour at Old Green it happens to about one car in a hundred.
+
+## What others can use
+
+| | |
+| --- | --- |
+| Stop a car | Stand in front of it where it has no way round, or put a vehicle there |
+| Frighten drivers | Emit `shotFired` or `explosion`. They speed off, back away, or get out and run |
+| Take a car | Taking seat 0 takes it out of the traffic. Whoever was in it is handed to `people.adopt` |
+| Find the driver | `occupants[0]` is always an entity. Only those within 38 m of the camera have a person |
+| Wreck a car | A `death` event for it. It stands there until nobody looks |
+
+Police cars (#36) can drive with their own `Simulation` or, simpler, be added to this one.
+
+## Tests
+
+`npx vitest run tests/ai/traffic` runs two minutes of the rush hour at Old Green with real physics. `SOAK=1 npx vitest run tests/ai/traffic/soak` runs half an hour at each of four places, and fails when somebody waits longer than two minutes, when cars crash more than once in five minutes, or when most of them stand.
+
+## Known limits
+
+- Only the hatchback, the saloon and the van drive about until #37 brings more.
+- Lines are written as subtitles until #38 brings voices.
+- Buses do not run, and the bus lanes stay empty.
+- In the rush hour a few cars at Old Green get round the parked ones in Upper Dock Street only with the last resort above.
