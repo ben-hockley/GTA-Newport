@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can fly over Newport's hills, streets and the River Usk, with no buildings yet. There is a minimap and a pause screen with the whole map, and nothing to play.
+The project has only just started: at the moment you can fly over Newport's hills, streets and the River Usk, and round its rebuilt city centre: High Street, Commercial Street, Friars Walk and John Frost Square. The rest of the city has no buildings yet. There is a minimap and a pause screen with the whole map, and nothing to play.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabout at Old Green on a morning with broken cloud, with streets leading off it, street lamps, the river and hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The buildings are not there yet. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabout at Old Green on a morning with broken cloud, with the shops of High Street and Upper Dock Street leading off it, street lamps, the river and hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. Press F4 to fly around. The city centre lies south-west of the roundabout; other districts have streets but no buildings yet.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -46,7 +46,7 @@ The River Usk rises and falls 6 metres with the game's clock. High water is at 0
 
 The picture is set for a laptop. If it is slow, add `graphics=low` to the address, for example <http://localhost:5173/?graphics=low>. On a strong computer, try `graphics=high`.
 
-To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>. The game itself has no streets to light yet.
+To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>.
 
 To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels.
 
@@ -135,6 +135,8 @@ These are set up, but do nothing in the game until there is a character and a ca
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
+
+[docs/centre.md](docs/centre.md) explains how the city centre is laid out and how to change it: edit `data/districts/centre/plan.json`, then run `node tools/districts/centre.ts`.
 
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 

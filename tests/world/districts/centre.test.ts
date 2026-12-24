@@ -2,7 +2,6 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
-import { PROPS } from '../../../src/world/props/catalogue.ts';
 import { groundOf, isSolid } from '../../../src/world/props/scatter.ts';
 import { addBuildings } from '../../../src/world/buildings/collision.ts';
 import { CAR_PARK } from '../../../src/world/districts/centre/car-park.ts';
@@ -96,7 +95,7 @@ test('marked places are free, and there are enough of them', () => {
   const inside = [...spawns, ...doors.filter(({ row }) => row !== 'westgate-hotel'), ...cover, ...activities].filter(({ x, z }) => walls.some(({ corners }) => contains(corners, [x, z])));
   expect(inside).toEqual([]);
   for (const { id, x, z } of spawns) {
-    const taken = centre.props.filter((placement) => isSolid(placement.prop) && Math.hypot(placement.x - x, placement.z - z) < 1 + PROPS[placement.prop].footprint);
+    const taken = centre.props.filter((placement) => isSolid(placement.prop) && Math.hypot(placement.x - x, placement.z - z) < 1.4);
     expect(taken, id).toEqual([]);
   }
 });

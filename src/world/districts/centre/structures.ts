@@ -47,7 +47,7 @@ export function buildStructures(plan: Plan, site: Site, doorsteps: readonly Door
 
   buildCanopy(works, lamps, plan, site);
   buildClock(works, lamps, plan, site);
-  buildColumn(works, plan, site);
+  buildColumn(works, lamps, plan, site);
   for (const wall of plan.walls) buildWall(works, wall, site);
   for (const walkway of plan.walkways) buildWalkway(works, walkway, site);
   for (const row of plan.parking) paintBays(works, row, site);
@@ -199,7 +199,7 @@ function buildClock(works: Works, lamps: LampOptions[], { clock: { x, z } }: Pla
 }
 
 /** A stone column on steps, for Westgate Square. */
-function buildColumn(works: Works, { column: { x, z } }: Plan, site: Site): void {
+function buildColumn(works: Works, lamps: LampOptions[], { column: { x, z } }: Plan, site: Site): void {
   const f = works.at([x, site.groundAt(x, z), z], [0.95, -0.3]);
   for (const [size, top] of [[1.9, 0.17], [1.5, 0.34], [1.1, 0.51]] as const) f.box('dressed-stone', [-size, size], [-0.6, top], [-size, size]);
   f.box('bath-stone-weathered', [-0.65, 0.65], [0.5, 2.1], [-0.65, 0.65]);
@@ -213,6 +213,12 @@ function buildColumn(works: Works, { column: { x, z } }: Plan, site: Site): void
   f.box('bath-stone-weathered', [-0.4, 0.4], [6.7, 7.2], [-0.4, 0.4]);
   f.beam('painted-metal #3f5a4c', [0, 7.2, 0], [0, 8.5, 0], 0.12, 0.12, { ghost: true });
   f.box('painted-metal #3f5a4c', [-0.4, 0.4], [7.95, 8.07], [-0.05, 0.05], { ghost: true });
+  // Floodlights in the top step.
+  for (const [side, along] of [[-1, -0.6], [1, 0.6], [-1, 0.6]] as const) {
+    f.box(STEEL, [along - 0.12, along + 0.12], [0.51, 0.63], [side * 0.95 - 0.08, side * 0.95 + 0.08], { ghost: true });
+    const [dx, dz] = f.heading(-along * 0.12, -side * 0.14);
+    lamps.push({ position: f.world(along * 1.4, 0.75, side * 1.45), direction: [dx, 1, dz], colour: '#ffd6a0', candela: 16, range: 9, angle: 0.6, shadows: false });
+  }
 }
 
 function buildWall(works: Works, { from, to, height, finish }: Plan['walls'][number], site: Site): void {
