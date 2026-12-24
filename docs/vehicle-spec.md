@@ -96,5 +96,6 @@ Lamps follow `vehicle.lights`.
 - **Reflections** are of the sky, with a made-up skyline that keeps the sides dark. Cars do not reflect the real street or each other.
 - **The shade under a car** is a flat sheet on the road. On a sharp crest it can float or sink by a few centimetres.
 - **Glass writes its depth**, unlike most see-through things here. Otherwise the picture's ambient occlusion would speckle the seats behind it.
+- **Seats lean back**, so their tops are further to the rear than their cushions. People sit in them as `cabins.ts` says, so change both together.
 - **Seats and dashboards** are for looking in from outside. They are not detailed enough for a camera at the driver's eyes.
 - **Normals matter more than shape.** Too few triangles on a panel show as broken reflections long before the outline looks wrong. `OUTSIDE` in `vehicle.py` says which materials keep more.

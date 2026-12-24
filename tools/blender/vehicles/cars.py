@@ -8,7 +8,7 @@ import numpy as np
 
 from body import Panel, Shape, cut_body
 from fittings import along_end, along_side, along_top, around, badge, dashboard, grille, handle, headlamp, mirror, plate, seat, steering_wheel, strip, twice, wheel, wiper
-from parts import box, placed, tube
+from parts import box, pitch, placed, tube
 from surface import both, either, end, grown, side, top
 
 HATCHBACK = {
@@ -88,8 +88,8 @@ def hatchback(mesh, detail):
         engine(mesh, -1.68, -0.98, 0.68, 0.56)
         load_floor(mesh, spec, 0.4, 1.3, 1.86)
     if detail < 2:
-        interior(mesh, detail, dash={"half": 0.71, "front": -0.72, "y": 0.93, "driver_x": 0.36, "floor": 0.24, "seat_z": 0.45, "rear": 1.6, "tub": 0.74, "tub_top": 0.9, "depth": 0.4}, seats=[(0.36, 0.47, 0.32), (-0.36, 0.47, 0.32)], bench=(0.5, 1.2, 1.22), shelf=(1.32, 1.74, 0.93, 0.6))
-        steering_wheel(mesh, "steer", (0.36, 0.9, -0.2), 24, detail=detail)
+        interior(mesh, detail, dash={"half": 0.71, "front": -0.72, "y": 0.93, "driver_x": 0.36, "floor": 0.24, "seat_z": 0.36, "rear": 1.6, "tub": 0.74, "tub_top": 0.9, "depth": 0.37}, seats=[(0.36, 0.37, 0.23), (-0.36, 0.37, 0.23)], bench=(0.42, 1.18, 1.22), shelf=(1.42, 1.74, 0.93, 0.6))
+        steering_wheel(mesh, "steer", (0.36, 0.9, -0.23), 24, detail=detail)
         mirror(mesh, shape, -0.52, 0.985, (0.195, 0.13, 0.1), detail=detail)
         for z in (0.18, 1.0):
             handle(mesh, "door-front-*" if z < 0.24 else "door-rear-*", shape, z, 0.835, "trim")
@@ -202,8 +202,8 @@ def saloon(mesh, detail):
         engine(mesh, -2.05, -0.95, 0.74, 0.62)
         load_floor(mesh, spec, 0.4, 1.3, 2.25)
     if detail < 2:
-        interior(mesh, detail, dash={"half": 0.76, "front": -0.62, "y": 0.94, "driver_x": 0.38, "floor": 0.24, "seat_z": 0.55, "rear": 1.55, "tub": 0.8, "tub_top": 0.92, "depth": 0.42}, seats=[(0.38, 0.47, 0.4), (-0.38, 0.47, 0.4)], bench=(0.5, 1.22, 1.34), shelf=(1.3, 1.66, 0.955, 0.66))
-        steering_wheel(mesh, "steer", (0.38, 0.92, -0.1), 24, 0.195, detail=detail)
+        interior(mesh, detail, dash={"half": 0.76, "front": -0.62, "y": 0.94, "driver_x": 0.38, "floor": 0.24, "seat_z": 0.45, "rear": 1.55, "tub": 0.8, "tub_top": 0.92, "depth": 0.36}, seats=[(0.38, 0.37, 0.3), (-0.38, 0.37, 0.3)], bench=(0.38, 1.05, 1.34), shelf=(1.35, 1.66, 0.955, 0.66))
+        steering_wheel(mesh, "steer", (0.38, 0.92, -0.14), 24, 0.195, detail=detail)
         mirror(mesh, shape, -0.49, 0.985, (0.19, 0.12, 0.085), detail=detail)
         for z in (0.24, 1.08):
             handle(mesh, "door-front-*" if z < 0.3 else "door-rear-*", shape, z, 0.862, "chrome", 0.16)
@@ -305,10 +305,10 @@ def van(mesh, detail):
         engine(mesh, -2.32, -1.86, 0.93, 0.66)
         load_floor(mesh, spec, 0.53, -0.23, 2.52)
     if detail < 2:
-        interior(mesh, detail, dash={"half": 0.86, "front": -1.72, "y": 1.2, "driver_x": 0.46, "floor": 0.42, "seat_z": -1.0, "rear": -0.28, "tub": 0.89, "tub_top": 1.14, "depth": 0.5}, seats=[(0.46, 0.76, -0.55), (-0.2, 0.76, -0.55), (-0.62, 0.76, -0.55)] if detail == 0 else [(0.46, 0.76, -0.55), (-0.45, 0.76, -0.55)])
+        interior(mesh, detail, dash={"half": 0.86, "front": -1.72, "y": 1.2, "driver_x": 0.46, "floor": 0.42, "seat_z": -1.06, "rear": -0.28, "tub": 0.89, "tub_top": 1.14, "depth": 0.5}, seats=[(0.46, 0.76, -0.61), (-0.2, 0.76, -0.61), (-0.62, 0.76, -0.61)] if detail == 0 else [(0.46, 0.76, -0.61), (-0.45, 0.76, -0.61)])
         for low, high, half in ((0.42, 1.6, 0.915), (1.6, 2.0, 0.865)):
             mesh.add("body", *box((0, (low + high) / 2, -0.24), (half * 2, high - low, 0.02)), "dash")
-        steering_wheel(mesh, "steer", (0.46, 1.17, -1.13), 38, 0.205, detail=detail)
+        steering_wheel(mesh, "steer", (0.46, 1.17, -1.11), 38, 0.205, detail=detail)
         mirror(mesh, shape, -1.3, 1.36, (0.17, 0.27, 0.1), "trim", 0.1, detail, arm=(-0.07, 0.1))
         handle(mesh, "door-front-*", shape, -0.5, 1.02, "trim", 0.18)
         handle(mesh, "door-side-left", FlippedSide(shape), -0.24, 1.02, "trim", 0.18, both_sides=False)
@@ -372,6 +372,9 @@ def interior(mesh, detail, dash, seats, bench=None, shelf=None):
     chair = seat(0.5, 0.58, 20, size=size)
     for x, y, z in seats:
         mesh.add("body", *placed(chair, (x, y, z)), "cloth")
+        if detail == 0:  # The posts of the headrest.
+            for side in (-0.05, 0.05):
+                mesh.add("body", *placed(tube([(side, 0.56, 0.02), (side, 0.72, -0.08)], [0.007, 0.007], 5), (x, y, z), pitch(20)), "chrome")
         mesh.add("body", *box((x, dash["floor"] + 0.08, z - 0.22), (0.4, 0.16, 0.42)), "rubber")
     if bench:
         y, z, width = bench
