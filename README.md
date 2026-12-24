@@ -40,6 +40,8 @@ Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabo
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
+The weather changes by itself too, and it often rains. To keep one weather, add it to the address, for example <http://localhost:5173/?weather=heavyRain&time=21:00>. The others are `clear`, `brokenCloud`, `overcast`, `drizzle`, `fog` and `storm`.
+
 The River Usk rises and falls 6 metres with the game's clock. High water is at 07:30 and low water at about 13:45 on the first day. To hold it at one height, add `tide=high` or `tide=low`, for example <http://localhost:5173/?tide=low>.
 
 The picture is set for a laptop. If it is slow, add `graphics=low` to the address, for example <http://localhost:5173/?graphics=low>. On a strong computer, try `graphics=high`.
@@ -141,6 +143,8 @@ These are set up, but do nothing in the game until there is a character and a ca
 [docs/streaming.md](docs/streaming.md) explains how the city loads around the player, and how to put things on the map. <http://localhost:5173/dev/streaming> fills the map with made-up streets and drives round the ring road at 180 km/h to test it.
 
 [docs/sky.md](docs/sky.md) explains the time of day, the sky and the light, and how to look at any hour, season or weather.
+
+[docs/weather.md](docs/weather.md) explains how the weather changes, how rain and wet streets are drawn, and how to make other things wet.
 
 [docs/water.md](docs/water.md) explains the river, its tide, and how things float, swim and climb out. <http://localhost:5173/dev/water> lets you throw a car, a person or a crate into it, and measures how much graphics time it takes.
 

@@ -6,7 +6,7 @@
  * 3. One step that puts them together and adds low mist.
  * 4. Upscaling to the output size over several frames.
  * 5. Motion blur and depth of field, if switched on.
- * 6. Bloom and automatic exposure, then tone mapping and the sky's colour grade.
+ * 6. Rain (`air.ts`), bloom and automatic exposure, then tone mapping and the sky's colour grade.
  * 7. Sharpening and grain.
  */
 import type BloomNode from 'three/addons/tsl/display/BloomNode.js';
@@ -19,6 +19,7 @@ import { distance, exp, float, int, mix, mrt, normalize, normalView, output, pac
 import { type DirectionalLight, type Node, type Object3D, type PerspectiveCamera, RenderPipeline, type Scene, type TextureNode, UnsignedByteType, type UniformNode, Vector3, type WebGPURenderer } from 'three/webgpu';
 import { directLight } from '../lighting/bounce.ts';
 import { skyUniforms } from '../sky/shader.ts';
+import { AirPass } from './air.ts';
 import { AutoExposure } from './exposure.ts';
 import { finish, sharpenAndGrain } from './finish.ts';
 import { mistTowards } from './height-fog.ts';
@@ -128,7 +129,8 @@ export class Pipeline {
     }
 
     const exposure = (this.#exposure = keep(new AutoExposure(picture)));
-    let shown: Node<'vec3'> = picture.rgb;
+    const drops = keep(new AirPass(depth, view, camera)).getTextureNode().sample(uv());
+    let shown: Node<'vec3'> = picture.rgb.mul(drops.a.oneMinus()).add(drops.rgb);
     if (quality.bloom) {
       const glow = keep(bloom(picture, 0.07, 0.55, 1));
       glow.smoothWidth.value = 0.6;

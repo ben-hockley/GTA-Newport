@@ -16,7 +16,8 @@ import { Game } from '../../engine/game.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { systems } from '../../engine/registry.ts';
 import { clock } from '../../render/sky/clock.ts';
-import { currentSky } from '../../render/sky/sky.system.ts';
+import '../../render/sky/sky.system.ts';
+import { holdWeather } from '../../render/weather/weather.system.ts';
 import '../../render/materials/materials.system.ts';
 import '../../render/pipeline/pipeline.system.ts';
 import '../../world/roads/roads.system.ts';
@@ -111,7 +112,7 @@ async function start(status: HTMLElement): Promise<void> {
     setTime: (hours) => {
       clock.set(hours);
     },
-    setWeather: (weather) => currentSky()?.setWeather(weather, true),
+    setWeather: holdWeather,
     teleport: (pose) => {
       if (pose.position[0] !== 0 || pose.position[2] !== 40) look(pose); // The shot tool's default camera.
     },
@@ -145,6 +146,7 @@ async function start(status: HTMLElement): Promise<void> {
   const measure = async (): Promise<void> => {
     if (measuring) return;
     measuring = true;
+    if (!query.has('weather')) holdWeather('clear');
     await renderer.setAnimationLoop(null);
     panel.hidden = true;
     const report = await measureRiver({ renderer, look, advance, show: (text) => { status.textContent = text; }, gpu: [adapter.info.vendor, adapter.info.architecture, adapter.info.description].filter(Boolean).join(' ') });

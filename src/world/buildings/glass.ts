@@ -26,6 +26,7 @@ import {
   vec4,
 } from 'three/tsl';
 import { MeshPhysicalNodeMaterial, type Node } from 'three/webgpu';
+import { trickles } from '../../engine/rain.ts';
 import { ROOM_KINDS, type RoomKind, SEEDS } from './builder.ts';
 import { TINT_RANGE } from './merge.ts';
 import { windowLight } from './night.ts';
@@ -84,7 +85,9 @@ export function createGlass(): MeshPhysicalNodeMaterial {
   const raw = normalize(vec3(dot(view, along), view.y, dot(view, out).negate().max(0.02)));
   const safe = (v: Float): Float => select(abs(v).lessThan(1e-4), float(1e-4), v);
   const ray = vec3(safe(raw.x), safe(raw.y), raw.z);
-  const start = uv();
+  // Rain on the glass bends what is seen through it.
+  const rain = trickles(uv(), seed);
+  const start = uv().add(rain.slope.mul(0.035));
 
   // What a shop sells: goods on shelves, a few things on show, or coffee at tables.
   const shelves = shop.mul(step(r4, 0.55));
@@ -224,15 +227,15 @@ export function createGlass(): MeshPhysicalNodeMaterial {
   const film = exp(edge.mul(-14)).mul(0.35).add(0.035).mul(mix(float(1), float(2.2), store));
   const material = new MeshPhysicalNodeMaterial({ name: 'building-glass' });
   material.colorNode = vec4(mix(byDay.mul(0.8), vec3(0.2, 0.19, 0.17), film), 1);
-  material.emissiveNode = byLamp.mul(lit).mul(strength).mul(float(1).sub(film));
-  material.roughnessNode = film.mul(0.9).add(0.06).min(0.6);
+  material.emissiveNode = byLamp.mul(lit).mul(strength).mul(float(1).sub(film)).mul(float(1).sub(rain.water.mul(0.4)));
+  material.roughnessNode = mix(film.mul(0.9).add(0.06).min(0.6), float(0.04), rain.water);
   material.metalnessNode = float(0);
   // Two or four surfaces reflect, not one, so more than plain glass would.
   material.ior = 1.95;
   const wave = vec2(
     sin(start.y.mul(3.1).add(seed.mul(50))).add(sin(start.x.mul(5.3).add(start.y.mul(2)))),
     sin(start.x.mul(2.7).add(seed.mul(70))).add(sin(start.y.mul(4.9).sub(start.x))),
-  ).mul(0.006).add(vec2(r1.sub(0.5), r2.sub(0.5)).mul(0.03));
+  ).mul(0.006).add(vec2(r1.sub(0.5), r2.sub(0.5)).mul(0.03)).add(rain.slope.mul(0.4));
   material.normalNode = transformNormalToView(normalize(out.add(along.mul(wave.x)).add(vec3(0, wave.y, 0))));
   return material;
 }

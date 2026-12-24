@@ -10,6 +10,7 @@ import {
   viewportTexture, cameraWorldMatrix,
 } from 'three/tsl';
 import { Color, type DataTexture, MeshStandardNodeMaterial, type Node, type Texture, type TextureNode } from 'three/webgpu';
+import { rings } from '../../engine/rain.ts';
 import { discardInsideHulls } from './hulls.ts';
 import { FLOW_AREA } from './maps.ts';
 import { waterState } from './state.ts';
@@ -76,7 +77,7 @@ export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptio
   const rough = smoothstep(0.28, 0.72, patches.mul(0.6).add(boils.mul(0.4))).toVar();
   const slope = long.xy.sub(0.5).mul(0.2).add(turned(short.xy.sub(0.5), -0.6).mul(0.2)).mul(mix(0.3, 1.15, rough)).toVar();
   const calm = smoothstep(0, 0.5, depth);
-  const bend = slope.mul(calm.mul(0.8).add(0.2));
+  const bend = slope.mul(calm.mul(0.8).add(0.2)).add(rings(positionWorld));
   // From afar only the sides of the ripples that face the eye can be seen, so there is more silt and less sky.
   const towards = cameraPosition.xz.sub(place).div(distance).mul(smoothstep(10, 160, distance)).mul(rough.mul(0.1).add(0.05));
   const normal = normalize(vec3(bend.x.negate(), 1, bend.y.negate()).add(vec3(towards.x, 0, towards.y)));

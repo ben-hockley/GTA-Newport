@@ -9,7 +9,7 @@ import { loadSystems, systems } from './engine/registry.ts';
 import { settings } from './engine/settings.ts';
 import { gameState } from './engine/state.ts';
 import { clock } from './render/sky/clock.ts';
-import { currentSky } from './render/sky/sky.system.ts';
+import { holdWeather } from './render/weather/weather.system.ts';
 import { streaming } from './world/streaming/index.ts';
 
 function find<T extends Element>(selector: string, type: new () => T): T {
@@ -80,8 +80,7 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
     setTime: (hours) => {
       clock.set(hours);
     },
-    // Only the sky until there is weather.
-    setWeather: (weather) => currentSky()?.setWeather(weather, true),
+    setWeather: holdWeather,
   });
 }
 

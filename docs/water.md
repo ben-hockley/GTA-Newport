@@ -35,10 +35,12 @@ The bridges in the game are still plain decks without piers. The landmark bridge
 
 One flat sheet lies under the whole map, and dry land is higher everywhere. Its material lights it as silt with a mirror on top. Ripples are carried by a flow map made from the river's course and bed when the game starts. Rays through the finished picture add the banks and bridges to the sky's reflection. This happens within 230 m of the river and not on the `low` setting. It fades out in the wet, because the picture's own wet reflections cover the river then.
 
+Raindrops make rings on the water, with `rings` from `src/engine/rain.ts`.
+
 Reflections can only show what is on the screen, so they fade near its edges.
 
 The mud just above the water is darker and shinier than the rest. `src/world/terrain/ground-material.ts` reads the water's height for that.
 
 ## What it costs
 
-`/dev/water?measure` draws every view with and without the river in turns and shows the difference. `worstRiverMs` must stay under 1.5.
+`/dev/water?measure` draws every view with and without the river in turns, in clear weather unless the address names another, and shows the difference. `worstRiverMs` must stay under 1.5.
