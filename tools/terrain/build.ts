@@ -9,6 +9,7 @@ import { readNatural, shapeFar, shapeNear, type Summit } from './natural.ts';
 import { solveProfiles } from './profiles.ts';
 import { bankFinder, bedAt, extend, valleyAt, type Quay } from './river.ts';
 import { LAND_FLOOR, quayEdge, shapeGround, type Pad } from './shape.ts';
+import { digUnderpass, type Underpass } from './underpass.ts';
 import { createWarp, type ControlPoint } from './warp.ts';
 
 interface Settings {
@@ -16,6 +17,7 @@ interface Settings {
   summits: Summit[];
   pads: Pad[];
   quays: Quay[];
+  underpasses: Underpass[];
 }
 
 const DATA = new URL('../../data/terrain/', import.meta.url);
@@ -65,6 +67,7 @@ const near = fill(NEAR, (x, z, i) => {
   const met = mix(outer.heightAt(x, z), height, smoothstep(0, SEAM, edge));
   return roads[i] ? Math.min(met, height) : met;
 });
+for (const underpass of settings.underpasses) digUnderpass(near, NEAR, underpass);
 
 const bytes = deflateRawSync(pack({ near, far, cover }), { level: 9 });
 await writeFile(new URL('heights.bin', DATA), bytes);

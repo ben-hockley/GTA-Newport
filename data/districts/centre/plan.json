@@ -13,7 +13,8 @@
   "props": {
     "clear": [
       {"x": -37.6, "z": 415, "radius": 3.2},
-      {"x": -24.8, "z": 440.6, "radius": 1.2}
+      {"x": -24.8, "z": 440.6, "radius": 1.2},
+      {"x": -84.4, "z": 230.5, "radius": 0.5, "props": ["tree-birch"]}
     ],
     "add": [
       {"prop": "tree-lime", "x": -197.7, "z": 30.92, "turn": 309, "scale": 1.14},
@@ -88,7 +89,6 @@
       {"prop": "tree-birch", "x": 59.63, "z": 171.47, "turn": 94, "scale": 0.88},
       {"prop": "grass-long", "x": 56.86, "z": 59.07, "turn": 255, "scale": 0.86},
       {"prop": "tree-birch", "x": -1.51, "z": -60.82, "turn": 256, "scale": 1.19},
-      {"prop": "tree-lime", "x": -8.83, "z": -101.57, "turn": 160, "scale": 0.8},
       {"prop": "shrub", "x": 17.84, "z": -91.18, "turn": 48, "scale": 0.87},
       {"prop": "tree-birch", "x": 1.66, "z": -98.57, "turn": 216, "scale": 0.89},
       {"prop": "shrub", "x": 33.21, "z": -92.0, "turn": 332, "scale": 1.16},
@@ -187,7 +187,7 @@
       {"prop": "crates", "x": -47.5, "z": 103, "turn": 173},
       {"prop": "pallets", "x": -90, "z": 140.5, "turn": 127},
       {"prop": "pallets", "x": -55, "z": 98.5, "turn": 23},
-      {"prop": "pallets", "x": -40, "z": 112, "turn": 264},
+      {"prop": "pallets", "x": -58, "z": 100, "turn": 264},
       {"prop": "bin-wheelie-full", "x": -50.46, "z": 53.89, "turn": 156},
       {"prop": "tyres", "x": -52.04, "z": 54.93, "turn": 159},
       {"prop": "gas-bottles", "x": -57.3, "z": 58.14, "turn": 144},
@@ -383,7 +383,7 @@
   "rows": [
     {"id": "high-east", "road": "high-street", "side": "left", "from": 50, "to": 243, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.45, 0.35], "seed": 11, "gaps": [[78, 81.6], [140, 146], [206, 209.4]]},
     {"id": "high-west", "road": "high-street", "side": "right", "from": 50, "to": 222, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.4, 0.35], "seed": 12, "gaps": [[112, 115.6], [190, 193.6]]},
-    {"id": "dock-west", "road": "upper-dock-street", "side": "right", "from": 46, "to": 156, "style": [["high-street", 0.8], ["concrete-block", 0.2]], "wear": [0.5, 0.6], "seed": 13, "gaps": [[66, 71]], "depth": 10},
+    {"id": "dock-west", "road": "upper-dock-street", "side": "right", "from": 46, "to": 156, "style": [["high-street", 0.8], ["concrete-block", 0.2]], "wear": [0.5, 0.6], "seed": 13, "gaps": [[66, 71], [104, 134]], "depth": 10},
     {"id": "dock-east", "road": "upper-dock-street", "side": "left", "from": 40, "to": 86, "style": [["high-street", 1]], "wear": [0.5, 0.55], "seed": 14, "depth": 7.5},
     {"id": "dock-roofs", "road": "upper-dock-street", "side": "left", "from": 101, "to": 150, "style": [["high-street", 1]], "wear": [0.5, 0.55], "seed": 140, "depth": 7.5, "storeys": 3, "flat": true},
     {"id": "skinner-north", "road": "skinner-1", "side": "left", "from": 34, "to": 66, "style": [["high-street", 1]], "wear": [0.4, 0.4], "seed": 15},
@@ -416,7 +416,7 @@
   "singles": [
     {"id": "library", "style": "concrete-block", "x": -34, "z": 297, "faces": 163, "width": 30, "depth": 14, "seed": 5, "storeys": 4, "shopfront": false, "wear": 0.35},
     {"id": "kingsway-house", "style": "concrete-block", "x": 15.45, "z": 82.23, "faces": 74, "width": 26, "depth": 12, "seed": 8, "storeys": 4, "wear": 0.5},
-    {"id": "dock-tower", "style": "concrete-block", "x": -24.9, "z": 134, "faces": 90, "width": 22, "depth": 15, "seed": 21, "storeys": 10, "wear": 0.45},
+    {"id": "dock-tower", "style": "concrete-block", "x": -25.2, "z": 143.7, "faces": 90, "width": 22, "depth": 15, "seed": 21, "storeys": 10, "wear": 0.45},
     {"id": "old-green-corner", "style": "civic-stone", "x": -25.3, "z": 30, "faces": 59, "width": 13, "depth": 12.6, "seed": 6, "storeys": 3, "wear": 0.3},
     {"id": "old-green-west", "style": "civic-stone", "x": -38.5, "z": 8.2, "faces": 59, "width": 13, "depth": 12.6, "seed": 9, "storeys": 3, "wear": 0.35},
     {"id": "square-corner", "style": "civic-stone", "x": -40.1, "z": 348.93, "faces": 258.7, "width": 13, "depth": 6, "seed": 15, "storeys": 3, "wear": 0.6},
@@ -433,6 +433,10 @@
     {"id": "south-store", "style": "warehouse", "x": -1, "z": 386, "faces": 100, "width": 16, "depth": 12, "seed": 35, "wear": 0.8}
   ],
   "reserved": [
+    {"id": "underpass-bridge-north", "corners": [[33.4, -38], [42.6, -38], [42.6, -11], [33.4, -11]]},
+    {"id": "underpass-bridge-south", "corners": [[33.4, 9], [42.6, 9], [42.6, 28], [33.4, 28]]},
+    {"id": "underpass-station-west", "corners": [[-71, -102.6], [-59, -102.6], [-59, -93.4], [-71, -93.4]]},
+    {"id": "underpass-station-east", "corners": [[-36, -102.6], [-7, -102.6], [-7, -93.4], [-36, -93.4]]},
     {"id": "newport-market", "corners": [[-49.6, 138.9], [-41.7, 109.4], [-87.3, 97.2], [-95.2, 126.7]]},
     {"id": "westgate-hotel", "corners": [[-85.7, 246.7], [-92.7, 223.7], [-107.4, 228.1], [-100.3, 251.2]]},
     {"id": "hotel-porch", "corners": [[-85.8, 239.0], [-86.9, 235.2], [-89.2, 235.9], [-88.1, 239.7]]},

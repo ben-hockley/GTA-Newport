@@ -137,14 +137,14 @@ export function shadowOf(parts: readonly Part[]): { position: Float32Array; inde
   return { position, index };
 }
 
-/** The middle of every lantern, found from its glass. Panes less than half a metre apart belong together. */
+/** The middle of every lantern and tube, found from its glass. What is less than 0.8 m apart belongs together. */
 export function lanterns(parts: readonly Part[]): [x: number, y: number, z: number][] {
   const found: { sum: [number, number, number]; count: number }[] = [];
   for (const { slot, position } of parts) {
-    if (!slot.startsWith('light-lantern')) continue;
+    if (!slot.startsWith('light-lantern') && !slot.startsWith('light-tube')) continue;
     for (let i = 0; i < position.length; i += 3) {
       const [x = 0, y = 0, z = 0] = position.subarray(i, i + 3);
-      const near = found.find(({ sum, count }) => Math.hypot(sum[0] / count - x, sum[1] / count - y, sum[2] / count - z) < 0.5);
+      const near = found.find(({ sum, count }) => Math.hypot(sum[0] / count - x, sum[1] / count - y, sum[2] / count - z) < 0.8);
       if (near) {
         near.sum = [near.sum[0] + x, near.sum[1] + y, near.sum[2] + z];
         near.count++;

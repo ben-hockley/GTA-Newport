@@ -15,7 +15,7 @@ from parts import Model, arch, build_levels, rect  # noqa: E402
 
 STONE = "rubble-stone #75655a"
 PALE = "bath-stone #bfb196"
-BRICK = "red-brick #7c3b2c"
+BRICK = "red-brick #7d4b3b"
 WHITE = "painted-metal #d5d3c8"
 CREAM = "painted-metal #d8cfb2"
 BLUE = "painted-metal #1f3a7d"
@@ -135,7 +135,8 @@ def tower(m: Model) -> None:
         for side in (-1, 1):
             quoins(m, PALE, side * t, 0, top, -side)
         if not m.far:
-            m.text(SIGN, "NEWPORT MARKET", 0.36, 0, DOOR_HIGH + 0.5, 0.17, 0.05)
+            m.box(BLUE, -2.35, 2.35, DOOR_HIGH + 0.42, DOOR_HIGH + 0.98, 0.1, 0.2, skip="k")
+            m.text(SIGN, "NEWPORT MARKET", 0.34, 0, DOOR_HIGH + 0.53, 0.2, 0.04)
     # The other three sides, above the roofs around them.
     for turn, x, z, width in ((90, t, 0.6 - deep / 2, deep), (-90, -t, 0.6 - deep / 2, deep), (180, 0, 0.6 - deep, 2 * t)):
         with m.at(x, 0, z, turn):
@@ -243,7 +244,7 @@ def aisle(m: Model) -> None:
         m.box(PALE, -half, half, 3.9, 4.1, -0.05, 0.08, skip="k")
         m.box(PALE, -half, half, wall_top - 0.2, wall_top + 0.1, -0.3, 0.18, skip="")
         if not m.far:
-            for i in range(9):
+            for i in range(6):
                 x = -half + 0.5 + BAY * i
                 m.box(BRICK, max(-half, x - 0.35), min(half, x + 0.35), 0, wall_top - 0.2, 0, 0.22, skip="kbt")
     if not m.far:
@@ -341,7 +342,7 @@ def frames(m: Model) -> None:
     if m.far:
         return
     cells = 20
-    for k in range(9):
+    for k in range(6):
         z = bay(k) - (0.25 if k == 0 else -0.25 if k == 8 else 0)
         for side in (-1, 1):
             m.box(BLUE, side * NAVE - 0.17, side * NAVE + 0.17, 0, SPRING, z - 0.17, z + 0.17, skip="bt", chamfer=0.03)
@@ -469,10 +470,10 @@ def stalls(m: Model) -> None:
                         if not m.near:
                             m.box(good, x0 + 0.03, x1 - 0.03, 1.0, 1.0 + h, 0.5, d - 0.13, skip="b")
                             continue
-                        for _ in range(9):
+                        for _ in range(6):
                             px, pz = m.random.uniform(x0 + 0.08, x1 - 0.08), m.random.uniform(0.52, d - 0.16)
                             r = 0.05 + 0.03 * m.random.random()
-                            m.turned(good, [(r * 0.7, 0.98), (r, 1.0 + r), (0, 1.0 + 2 * r)], 5, px, pz)
+                            m.turned(good, [(r * 0.8, 0.98), (r, 1.0 + r * 0.8), (r * 0.62, 1.0 + r * 1.6), (0, 1.0 + 1.85 * r)], 5, px, pz)
             for sx in (-0.8, 0.8):
                 m.turned("light-lantern" if m.near else "light-tube", [(0.13, 2.4), (0.1, 2.5), (0, 2.55)], 8 if m.near else 4, sx, 0)
                 m.rod(DARK, [(sx, 2.5, 0), (sx, 3.1, 0)], 0.01, 3, up=(0, 0, 1))
@@ -545,7 +546,7 @@ def solid(m: Model) -> None:
             way = [on_barrel(1 - i / 4) for i in range(5)]
             for a, b in zip(way, way[1:]):
                 m.add(s, [(*a, -RANGE), (*a, END), (*b, END), (*b, -RANGE)], [(0, 1, 2, 3), (3, 2, 1, 0)])
-            for k in range(9):
+            for k in range(6):
                 z = bay(k)
                 m.box(s, NAVE - 0.24, NAVE + 0.24, 0, GALLERY - 0.3, z - 0.24, z + 0.24, skip="bt")
                 m.box(s, NAVE - 0.2, NAVE + 0.2, GALLERY, SPRING, z - 0.2, z + 0.2, skip="bt")

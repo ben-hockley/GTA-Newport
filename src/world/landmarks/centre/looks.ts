@@ -1,5 +1,8 @@
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { attribute, uniform, vec4 } from 'three/tsl';
-import { DoubleSide, type Material, MeshStandardNodeMaterial } from 'three/webgpu';
+import { DoubleSide, type Material, MeshStandardNodeMaterial, SRGBColorSpace, type Texture } from 'three/webgpu';
+import muralUrl from '../../../../assets/landmarks/centre/mural.ktx2?url';
+import { graphics } from '../../../engine/graphics.ts';
 import { materials } from '../../../engine/materials.ts';
 import { storedTint } from '../../buildings/glass.ts';
 import { BuildingMaterials } from '../../buildings/materials.ts';
@@ -11,6 +14,9 @@ export class Looks {
   readonly dark = uniform(0);
   readonly #buildings = new BuildingMaterials();
   readonly #own = new Map<string, Material>();
+  readonly #loader = new KTX2Loader();
+  #mural: Promise<Material> | undefined;
+  #picture: Texture | undefined;
 
   get({ kind, name }: Drawn): Promise<Material> {
     switch (kind) {
@@ -20,6 +26,9 @@ export class Looks {
         return this.#buildings.get(name);
       case 'window':
         return this.#buildings.get('glass');
+      case 'mural':
+        this.#mural ??= this.#makeMural();
+        return this.#mural;
       case 'pane':
       case 'glow': {
         const made = this.#own.get(kind) ?? this.#glowing(kind);
@@ -27,6 +36,17 @@ export class Looks {
         return Promise.resolve(made);
       }
     }
+  }
+
+  /** Glazed tiles, drawn by `tools/landmarks/mural.ts`. */
+  async #makeMural(): Promise<Material> {
+    const map = await this.#loader.detectSupport(graphics.renderer).loadAsync(muralUrl);
+    map.colorSpace = SRGBColorSpace;
+    map.anisotropy = Math.min(8, graphics.renderer.getMaxAnisotropy());
+    this.#picture = map;
+    const material = new MeshStandardNodeMaterial({ name: 'landmark-mural', map, roughness: 0.4 });
+    this.#own.set('mural', material);
+    return material;
   }
 
   #glowing(kind: 'pane' | 'glow'): Material {
@@ -42,5 +62,7 @@ export class Looks {
   dispose(): void {
     this.#buildings.dispose();
     for (const material of this.#own.values()) material.dispose();
+    this.#picture?.dispose();
+    this.#loader.dispose();
   }
 }

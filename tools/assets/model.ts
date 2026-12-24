@@ -277,7 +277,7 @@ export async function buildModel(asset: ModelEntry, sourceFile: string): Promise
   }
 
   addCollider(document, scene, asset);
-  await document.transform(dedup(), prune());
+  await document.transform(dedup(), prune({ keepAttributes: asset.keepUvs ?? false }));
   await compressTextures(document, asset.textures.max, asset.fineColor ?? false);
   await document.transform(weld(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
   document.getRoot().getAsset().generator = 'GTA Newport asset pipeline';

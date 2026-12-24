@@ -232,7 +232,7 @@ def hotel(m: Model) -> None:
             m.box(BLUE, px - 0.012, px + 0.012, SECOND + 0.5, SECOND + 1.25, 0.68, 0.704, skip="bt")
         m.box(BLUE, PORCH - 0.92, PORCH + 0.92, SECOND + 1.25, SECOND + 1.3, 0.66, 0.73)
         for i, x in enumerate((X0 + 2.0, 5.7)):
-            m.text(SIGN, ("GWENT BOOKS", "STATUE & SON")[i], 0.42, x, 3.62, 0.045, 0.04)
+            m.text("painted-metal #2b3140", ("GWENT BOOKS", "STATUE & SON")[i], 0.42, x, 3.62, 0.045, 0.04)
     porch(m)
     roof(m)
     m.prism("concrete-cast", [(X0, 0.02), (X1 - CURVE, 0.02), (X1 - 1.2, -1.2), (X1 + 0.02, -CURVE), (X1 + 0.02, BACK), (X0, BACK)], -2.2, 0.02, top=False)

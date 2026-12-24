@@ -10,6 +10,7 @@ import { BASE_COLOURS, baseColour, standIn } from '../../buildings/looks.ts';
  */
 export type Drawn =
   | { readonly kind: 'building' | 'library'; readonly name: MaterialName; readonly colour: Rgb }
+  | { readonly kind: 'mural'; readonly name: 'mural'; readonly colour: Rgb }
   | { readonly kind: 'window'; readonly name: 'home' | 'shop' | 'office' | 'store'; readonly colour: Rgb }
   | { readonly kind: 'pane' | 'glow'; readonly name: string; readonly colour: Rgb; readonly alpha: number; /** By day and by night. */ readonly glow: readonly [number, number] };
 
@@ -48,6 +49,7 @@ export function drawn(slot: string, level: number): Drawn {
   const [name = '', colour] = slot.split(' ');
   const special = SPECIAL[name];
   if (special) return { kind: special.kind, name: special.kind, colour: hex(colour ?? special.colour), alpha: special.alpha ?? 1, glow: special.glow ?? [0, 0] };
+  if (name === 'mural') return { kind: 'mural', name, colour: [1, 1, 1] };
   if (name.startsWith('glass-') && name !== 'glass-none') {
     const room = name.slice(6);
     if (room !== 'home' && room !== 'shop' && room !== 'office' && room !== 'store') throw new Error(`No glass is called ${name}`);

@@ -94,6 +94,8 @@ Changing anything in `lib/` rebuilds every Blender asset.
 
 **Materials** are a folder with `color.ktx2` (sRGB), `normal.ktx2` (OpenGL style) and `orm.ktx2`, which holds occlusion, roughness and metalness in red, green and blue. The first row of each image is its top, as in glTF, so v has to run downwards; `src/dev/viewer/` shows how to set the UVs and `normalScale`. `tileMetres` in the manifest is the real size of one repeat.
 
+A model that the game covers with library materials has no textures of its own. Set `keepUvs` for it, or its UVs are thrown away as unused.
+
 Colour uses ETC1S, unless the asset sets `fineColor`. Normals and ORM use UASTC, which is larger on disk but keeps the channels separate. Both take one byte per pixel on the graphics card, plus a third for mipmaps. A 2048 pixel UASTC map is about 5 MB on disk, so use 1024 for `orm` unless the difference shows.
 
 An `animation` is a set of clips from many downloads, moved onto the game's skeleton by `tools/animation/`. [docs/animation.md](../../docs/animation.md#adding-or-changing-a-clip) explains how to add one.

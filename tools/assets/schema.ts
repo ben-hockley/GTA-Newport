@@ -52,6 +52,8 @@ interface Entry {
    * which happens on dark or smooth surfaces.
    */
   fineColor?: boolean;
+  /** Keeps a model's UVs although its file has no textures, because the game gives it library materials. */
+  keepUvs?: boolean;
   /** Why this asset may use textures over 2048 pixels. */
   textureExemption?: string;
   built?: Built;
