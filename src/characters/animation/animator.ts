@@ -385,12 +385,12 @@ export class CharacterAnimator {
     if (this.mode === 'ladder') return 'ladder';
     if (this.mode === 'seat') return 'drive';
     if (this.mode === 'cover') {
-      if (this.crouched) return this.#side < 0 ? 'coverLeft' : 'coverRight';
-      return this.#side < 0 ? 'coverTallLeft' : 'coverTallRight';
+      const gait = this.crouched ? (this.#side < 0 ? 'coverLeft' : 'coverRight') : this.#side < 0 ? 'coverTallLeft' : 'coverTallRight';
+      return this.stance === 'rifle' && !this.hands[1] ? `${gait}Ready` : gait;
     }
     if (this.mode === 'air') return 'fall';
     if (this.crouched) {
-      if (!this.aim.active) return 'crouch';
+      if (!this.aim.active) return this.stance === 'rifle' ? 'crouchReady' : 'crouch';
       return this.stance === 'pistol' ? 'crouchPistol' : this.stance === 'rifle' ? 'crouchRifle' : 'crouch';
     }
     if (this.stance === 'rifle') return this.aim.active ? 'rifleAim' : 'rifle';

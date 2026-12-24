@@ -111,11 +111,11 @@ const PAINTS: Readonly<Record<MarkKind, Paint>> = {
   // A dark hole in a pale, broken patch.
   chip: (away, angle, grit) => {
     const edge = 0.5 + wobble(angle, 1) * 0.24;
-    const hole = 0.15 + wobble(angle, 4) * 0.035;
+    const hole = 0.26 + wobble(angle, 4) * 0.05;
     const pale = between(edge + 0.05, edge - 0.05, away);
     const dust = between(1, 0.35, away) * 0.3 * grit;
     const inside = between(hole + 0.05, hole - 0.03, away);
-    const grey = (0.6 + grit * 0.14 - between(edge - 0.16, edge, away) * 0.22) * (1 - inside) + 0.07 * inside;
+    const grey = (0.6 + grit * 0.14 - between(edge - 0.16, edge, away) * 0.22) * (1 - inside) + 0.04 * inside;
     return [grey, Math.max(pale * 0.92, dust)];
   },
   // Bare, bright metal round a black hole.

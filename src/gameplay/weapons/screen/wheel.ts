@@ -92,6 +92,7 @@ export class Wheel {
   close(): void {
     this.open = this.#shown = false;
     this.#element.classList.remove('arms-open');
+    delete document.body.dataset.choosing;
   }
 
   #has({ id }: WeaponDef): boolean {
@@ -101,6 +102,7 @@ export class Wheel {
   #show(): void {
     this.#shown = true;
     this.#element.classList.add('arms-open');
+    document.body.dataset.choosing = '';
     const carried = new Map(this.#arsenal.carried().map((each) => [each.weapon, each]));
     WEAPONS.forEach(({ id }, i) => {
       const own = carried.get(id);

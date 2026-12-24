@@ -35,6 +35,8 @@ export const DEMOS: Readonly<Record<string, Demo>> = {
   peek: { at: [...LOW, 0, 0], weapon: 'pistol', keys: [['KeyQ', 0.1, 0.2], ['Mouse2', 1.8, ever], ...shots(2.8, 3.2)] },
   blind: { at: [...LOW, 0, 0], weapon: 'smg', keys: [['KeyQ', 0.1, 0.2], [FIRE, 1.8, 4]] },
   corner: { at: [...TALL, 0, 0], weapon: 'rifle', keys: [['KeyQ', 0.1, 0.2]] },
+  'cover-rifle': { at: [...LOW, 0, 0], weapon: 'rifle', keys: [['KeyQ', 0.1, 0.2]] },
+  'crouch-rifle': { at: [0, 0, 0, 0], weapon: 'rifle', keys: [['KeyZ', 0.1, 0.2]] },
   'corner-peek': { at: [...TALL, 0, 0], weapon: 'rifle', keys: [['KeyQ', 0.1, 0.2], ['Mouse2', 1.8, ever], [FIRE, 2.8, 3.4]] },
   'corner-blind': { at: [...TALL, 0, 0], weapon: 'smg', keys: [['KeyQ', 0.1, 0.2], [FIRE, 1.8, 4]] },
   'car-cover': { at: [-9.5, 1.6, 0, 0], weapon: 'pistol', keys: [['KeyQ', 0.1, 0.2], ['Mouse2', 1.8, ever], ...shots(2.8)] },

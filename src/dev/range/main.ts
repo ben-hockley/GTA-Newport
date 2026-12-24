@@ -69,6 +69,8 @@ const SIDES: Readonly<Record<string, readonly [at: readonly [number, number, num
   hands: [[0.9, 1.65, 1.1], [0, 1.4, 0.3], 34],
   fist: [[1.3, 1.1, 0.9], [0.25, 0.95, 0.1], 34],
   wide: [[5, 2.4, 3], [0, 0.9, 0.5], 45],
+  // Over the roof, to see an arm out of the right window. Shots go where the camera looks.
+  over: [[-1.9, 2.9, 0.4], [1.1, 1.1, 0], 45],
   top: [[1.2, 5.4, -0.6], [0, 0, 0.6], 40],
 };
 

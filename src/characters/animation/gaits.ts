@@ -39,6 +39,12 @@ export const GAITS = {
   // Against something as tall as they are.
   coverTallLeft: { idle: 'idle', moves: [{ clip: 'cover-left' }] },
   coverTallRight: { idle: 'idle', moves: [{ clip: 'cover-right' }] },
+  // With a gun that takes both hands, held low across the body.
+  crouchReady: { idle: 'crouch-idle', moves: [{ clip: 'sneak' }], upper: 'rifle-idle' },
+  coverLeftReady: { idle: 'cover-idle', moves: [{ clip: 'cover-left' }], upper: 'rifle-idle' },
+  coverRightReady: { idle: 'cover-idle', moves: [{ clip: 'cover-right' }], upper: 'rifle-idle' },
+  coverTallLeftReady: { idle: 'rifle-idle', moves: [{ clip: 'cover-left' }], upper: 'rifle-idle' },
+  coverTallRightReady: { idle: 'rifle-idle', moves: [{ clip: 'cover-right' }], upper: 'rifle-idle' },
   drive: { idle: 'drive', moves: [] },
   fall: { idle: 'fall', moves: [] },
 } as const satisfies Record<string, Gait>;
