@@ -29,7 +29,9 @@ const SPECIAL: Record<string, Special> = {
   etfe: { kind: 'glow', colour: '#c3cbce', glow: [0, 0.3] },
   'light-lantern': { kind: 'glow', colour: '#ffe3b8', glow: [0.12, 4] },
   'light-tube': { kind: 'glow', colour: '#fff1d6', glow: [1.2, 3] },
-  'light-sign': { kind: 'glow', colour: '#e6e1d2', glow: [0, 0.8] },
+  'light-sign': { kind: 'glow', colour: '#e6e1d2', glow: [0.3, 0.8] },
+  /** For signs in deep shade. They are dimmer at night, when eyes are used to the dark. */
+  'light-board': { kind: 'glow', colour: '#f2efe4', glow: [1.2, -0.8] },
 };
 
 /** Slots whose own material would cost a draw call for a few triangles. */

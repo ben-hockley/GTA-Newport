@@ -2813,13 +2813,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/market.glb",
       "built": {
-        "key": "2ea5c27982b3fc39b8c590ade122937391735762ac9020ccbec57a2056ad0c49",
-        "triangles": [56093, 12027, 1258],
+        "key": "69b2b0be66f49778077d9a611a093c7ba97b463deb30d5b33ffe943de5a40710",
+        "triangles": [56621, 12139, 1258],
         "files": [
           {
             "path": "assets/landmarks/centre/market.glb",
-            "bytes": 1618416,
-            "sha256": "c5277003f52c4c9d1ea1bef0cacf3c8b54757b022188a9078a3f2681f81ba043"
+            "bytes": 1632324,
+            "sha256": "184ceddb6b302ec2919208c9b12063f016e5af95843c605301e484ed2d3559e9"
           }
         ]
       }
@@ -2845,13 +2845,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/station.glb",
       "built": {
-        "key": "5f46f4bf0801680b5916cbea67f9b72af8d29b67322f0580a99e5935275a38f3",
+        "key": "c143424251ef5ce1f1b0cae6da78340527f0f04e2f2da5a2dc0249eccdc26f40",
         "triangles": [20096, 6834, 1366],
         "files": [
           {
             "path": "assets/landmarks/centre/station.glb",
-            "bytes": 590112,
-            "sha256": "0e680f1ae7508d2a39a398e6f1c967d3af13d820199c024392b4d4c66ad18415"
+            "bytes": 590124,
+            "sha256": "6c93117d367fcbdb8b876d0fc2f1a533b8ee9c112a234a0b8b692d64d7f0fb2f"
           }
         ]
       }
@@ -3003,13 +3003,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-bridge.glb",
       "built": {
-        "key": "5070071bb6cece5e5d715918e81638f79f9106d574f42f1d422536d3c65bfd96",
+        "key": "66df239c5ca062225db5782f88d6b6f9192cb3a99921a18e4c8a1620b2b3f440",
         "triangles": [5889, 1832, 1388],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-bridge.glb",
-            "bytes": 148800,
-            "sha256": "2f81716f04a59c60f7d9be262a306a20fdc0bffa59c6af74a17805014f031768"
+            "bytes": 150140,
+            "sha256": "f1462b62e6ab9da9451a93ec9a7df7838385954456c14ba49ef1e884516f9b0f"
           }
         ]
       }
@@ -3130,13 +3130,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-station.glb",
       "built": {
-        "key": "a79bf2b75799f153733a407d9aeb4dff7df95cf9760541c3c4847cd93b590a12",
+        "key": "0d262fcd544b4b596b529f4ff04abf1dc54330e92938537055b33dac53f0c9de",
         "triangles": [4868, 1928, 1416],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-station.glb",
-            "bytes": 130924,
-            "sha256": "5ed0ba19743e559f5897178864c36440d76ff0a38ffbc9ba052d6c0dece8f15e"
+            "bytes": 131204,
+            "sha256": "8f11b7ac950116f2b8fda79075f0a41bcd2c239e07be80bcea9aba56e317f64c"
           }
         ]
       }

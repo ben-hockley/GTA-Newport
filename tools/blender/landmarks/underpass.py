@@ -147,8 +147,8 @@ def underpass(m: Model, p: dict, solid: bool = False) -> None:
             y = soffit + 0.22
             m.box(BOARD, -1.45, 1.45, y, y + 0.62, 0, 0.03, skip="k")
             if m.near:
-                m.text(SIGN, words[0], 0.17, 0, y + 0.35, 0.03, 0.008)
-                m.text(SIGN, words[1], 0.13, 0, y + 0.11, 0.03, 0.008)
+                m.text("light-board", words[0], 0.22, 0, y + 0.335, 0.03, 0.02)
+                m.text("light-board", words[1], 0.17, 0, y + 0.09, 0.03, 0.02)
     if solid:
         return
     count = max(2, round((high - low) / 4.2))

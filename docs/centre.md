@@ -54,6 +54,20 @@ Worst street views on Medium, all shadow maps included. The ground, roads, sky a
 
 So the centre itself adds at most 160 draw calls and 0.8 million triangles. For about a second after a jump there are up to 370 draw calls, while levels of detail fade. In heavy rain the map of what the rain reaches is drawn too, which adds about 80 draw calls and 0.8 million triangles to any place; at night in heavy rain the worst view had 2.9 million triangles.
 
-## Still to come
+## Landmarks
 
-`TODO-ART`: the market hall and the Westgate Hotel are ordinary buildings that hold the place of the models from issue #26. They are the singles with `until` in `plan.json`.
+Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market, the Westgate Hotel and two underpasses at Old Green stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
+
+| To change | Edit | Then run |
+| --- | --- | --- |
+| A model | `tools/blender/landmarks/` | `npm run assets -- landmark-castle`, for example |
+| Where one stands | `PLACES` in `src/world/landmarks/centre/places.ts`, and `reserved` in `plan.json` | `node tools/districts/centre.ts` |
+| An underpass | `underpasses` in `data/terrain/terrain.json`, and the same floor in the params of its model in `assets/manifest.json` | `npm run terrain:build`, then the model |
+| The mural | `tools/landmarks/mural.ts` | `node tools/landmarks/mural.ts` |
+
+- **`reserved`** lists the sites in `plan.json`. No building or prop is put there.
+- A part's material name says how it is drawn: see `slots.ts`. The names are the game's shared materials with a colour, and a few for glass and lights.
+- Each model has three levels, which change at 45 m and 170 m, and one mesh for shadows only.
+- `tests/world/landmarks/` walks through the market, the castle and both underpasses with the player's own body. It fails if a place that can be reached has no way out on foot.
+
+The trench of an underpass is dug into the terrain under the road as well, because the terrain cannot have holes. The road above has its own collider.

@@ -135,8 +135,8 @@ def tower(m: Model) -> None:
         for side in (-1, 1):
             quoins(m, PALE, side * t, 0, top, -side)
         if not m.far:
-            m.box(BLUE, -2.35, 2.35, DOOR_HIGH + 0.42, DOOR_HIGH + 0.98, 0.1, 0.2, skip="k")
-            m.text(SIGN, "NEWPORT MARKET", 0.34, 0, DOOR_HIGH + 0.53, 0.2, 0.04)
+            m.box(BLUE, -2.75, 2.75, DOOR_HIGH + 0.38, DOOR_HIGH + 1.06, 0.1, 0.2, skip="k")
+            m.text(SIGN, "NEWPORT MARKET", 0.42, 0, DOOR_HIGH + 0.51, 0.2, 0.04)
     # The other three sides, above the roofs around them.
     for turn, x, z, width in ((90, t, 0.6 - deep / 2, deep), (-90, -t, 0.6 - deep / 2, deep), (180, 0, 0.6 - deep, 2 * t)):
         with m.at(x, 0, z, turn):
@@ -287,6 +287,8 @@ def aisle(m: Model) -> None:
 
 STAIR_START = -12.0
 STAIR_END = -20.4
+STAIR_OPEN = 0.68
+"""The part of the stairs with room above them for a railing on the side of the shops."""
 """Along z. The stairs climb away from Dock Street and land on a small platform beside the gallery."""
 
 SHOPS_RIGHT = [(RED, "SGLODION"), (GREEN, "GWENT VEG"), (BLUE, "USK FISH"), (RED, "BARA BRITH"), (GREEN, "BUTTONS"), ("painted-metal #6a4a86", "TWICE READ"), (BLUE, "KEYS CUT"), (RED, "CAFFI CLOC")]
@@ -333,6 +335,7 @@ def stairs(m: Model) -> None:
         m.sweep(BLUE, line(x, -0.1), [(-0.04, -0.22), (0.04, -0.22), (0.04, 0.24), (-0.04, 0.24)])
     m.box(BLUE, x0, x1 + 0.05, GALLERY - 0.3, GALLERY, STAIR_END - 1.5, STAIR_END, chamfer=0.02)
     railing(m, line(x0, 0.05))
+    railing(m, [(x1, 0.05, STAIR_START), (x1, GALLERY * STAIR_OPEN + 0.05, STAIR_START + (STAIR_END - STAIR_START) * STAIR_OPEN)])
     railing(m, [(x0, GALLERY, STAIR_END), (x0, GALLERY, STAIR_END - 1.5)])
     railing(m, [(x0, GALLERY, STAIR_END - 1.5), (x1, GALLERY, STAIR_END - 1.5)])
 
@@ -539,6 +542,9 @@ def solid(m: Model) -> None:
             m.add(s, [(x0, 0, STAIR_START), (x1, 0, STAIR_START), (x1, GALLERY, STAIR_END), (x0, GALLERY, STAIR_END), (x0, 0, STAIR_END), (x1, 0, STAIR_END)], [(0, 1, 2, 3), (0, 3, 4), (1, 5, 2)])
             m.box(s, x0, x1, 0, GALLERY, STAIR_END - 1.5, STAIR_END, skip="bf")
             m.add(s, [(x0, 0, STAIR_START), (x0, GALLERY, STAIR_END), (x0, GALLERY + 1.1, STAIR_END), (x0, 1.1, STAIR_START)], [(0, 1, 2, 3), (3, 2, 1, 0)])
+            # Without this one, people fall into the slot between the stairs and the shops.
+            z, y = STAIR_START + (STAIR_END - STAIR_START) * STAIR_OPEN, GALLERY * STAIR_OPEN
+            m.add(s, [(x1, 0, STAIR_START), (x1, y, z), (x1, y + 1.1, z), (x1, 1.1, STAIR_START)], [(0, 1, 2, 3), (3, 2, 1, 0)])
             m.box(s, x0 - 0.04, x0 + 0.04, GALLERY, GALLERY + 1.1, STAIR_END - 1.5, STAIR_END, skip="b")
             m.box(s, x0, x1, GALLERY, GALLERY + 1.1, STAIR_END - 1.54, STAIR_END - 1.46, skip="b")
             # Roofs: the lean-to and half of the barrel, as thick plates.
