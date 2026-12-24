@@ -113,6 +113,8 @@ On foot:
 
 Walk up to a ladder to climb it. Up and down are W and S.
 
+At the Transporter Bridge, at the end of Brunel Street in Pill, walk or drive on to the gondola and wait for the gates to close. Press E at the bell on either bank to call it, or at the desk on board to send it off or stop it. The stairs lead to the walkway across the top. For now cars slide on it, as far as the gates, while it moves.
+
 In a vehicle:
 
 | Key | What it does |
@@ -169,6 +171,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
 
 [docs/centre.md](docs/centre.md) explains how the city centre is laid out and how to change it: edit `data/districts/centre/plan.json`, then run `node tools/districts/centre.ts`.
+
+[docs/transporter.md](docs/transporter.md) explains the Transporter Bridge: how its gondola runs, and how to draw thin steel that does not flicker.
 
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 
