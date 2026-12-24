@@ -105,6 +105,8 @@ export interface Doorstep {
 export type SpotKind = 'phone' | 'smoke' | 'sit' | 'window-shop' | 'chat' | 'busk' | 'shelter' | 'lean';
 
 export interface Plan {
+  /** The five views that the centre is judged by, each by day, in rain and at night. */
+  views: { id: string; position: [number, number, number]; target: [number, number, number]; fov: number }[];
   /** Where the car park's north-east corner is, and which way Kingsway runs from there. */
   carPark: { x: number; z: number; heading: [number, number]; y: number };
   /** The stretch of Friars Walk under the glass roof, in metres along the road. */
