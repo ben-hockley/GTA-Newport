@@ -227,9 +227,24 @@ class Traffic implements System, Surroundings {
 
   #listenToPlayer(world: World, reactions: Reactions): void {
     const car = this.#ownCar;
-    if (!car || !world.input.held('horn')) return;
+    if (!car) {
+      this.#walkUp(world);
+      return;
+    }
+    if (!world.input.held('horn')) return;
     const { x, y, z, w } = car.rotation;
     reactions.horn(car.position, -2 * (x * z + w * y), -(1 - 2 * (x * x + y * y)));
+  }
+
+  /** Nobody drives off, or backs away, in the moment when the player walks up to a car that stands. */
+  #walkUp(world: World): void {
+    const feet = actors.of(world.player)?.feet;
+    if (!feet) return;
+    for (const car of this.#simulation?.cars ?? []) {
+      const { x, y, z } = car.vehicle.position;
+      if (car.v > 1.2 || car.panic > 0 || car.courage <= 0 || Math.hypot(x - feet.x, z - feet.z) > car.half + 1.6 || Math.abs(y - feet.y) > 2) continue;
+      car.wary = 0.5;
+    }
   }
 
   #isPlayerAt({ vehicle, half }: Car): boolean {

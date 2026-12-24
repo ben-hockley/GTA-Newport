@@ -309,7 +309,7 @@ export class Simulation {
     const hurry = car.panic > 0;
     const track = car.track;
     this.#plan(car);
-    if (car.backing > 0 && !this.#isFreeBehind(car, 0.7)) car.backing = 0;
+    if (car.backing > 0 && (car.wary > 0 || !this.#isFreeBehind(car, 0.7))) car.backing = 0;
     const reach = track.nearest(car.vehicle.position.x, car.vehicle.position.z, car.s, 1);
     // The limit, bends on this lane and the next ones, and the weather.
     const pace = temper.pace * this.pace * (hurry ? 1.45 : 1);
@@ -345,6 +345,7 @@ export class Simulation {
     if (car.bay) accel = Math.min(accel, this.#dock(car, car.bay));
     else if (car.nudged > 0 && car.wantedSide === 0 && !car.from && !track.isJunction) car.wantedSide = -0.5;
     if (car.dodge > 0) car.wantedSide = car.dodgeSide * Math.min(1.3, (track.width - car.size.width) / 2 + 0.5);
+    if (car.wary > 0 && v < 1.5) accel = Math.min(accel, -2);
     car.accel = accel;
     if (!car.bay) this.#overtake(car, lead, gap, wanted);
     this.#signalTurns(car);
@@ -1024,6 +1025,7 @@ export class Simulation {
 
   /** Backs out if it drives against something, or has stood nose to nose with a car for a while. */
   #free(car: Car, dt: number): void {
+    if (car.wary > 0) return;
     const pushes = car.accel > 0.3 && car.aim > 0.5;
     // Too close to get round it, or half in the way of those who come towards it.
     const awkward = car.close < 3 || (!car.passing && Math.abs(car.offset) > 0.9);
@@ -1112,6 +1114,10 @@ export class Simulation {
     if (car.mood === 'parked') return;
     car.panic = Math.max(0, car.panic - dt);
     car.nudged = Math.max(0, car.nudged - dt);
+    if (car.wary > 0) {
+      car.wary -= dt;
+      car.courage -= dt;
+    } else car.courage = Math.min(6, car.courage + dt * 0.2);
     car.dodge = Math.max(0, car.dodge - dt);
     car.squeeze = Math.max(0, car.squeeze - dt);
     car.freed = Math.max(0, car.freed - dt);

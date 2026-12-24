@@ -84,6 +84,9 @@ export class Car {
   lost = 0;
   /** Seconds left of making room for someone behind who sounds the horn. */
   nudged = 0;
+  /** Seconds for which it stays where it is, because someone has walked up to the door, and how many it has left for that. */
+  wary = 0;
+  courage = 6;
   /** Seconds left of swerving away from something, and to which side: 1 is right. */
   dodge = 0;
   dodgeSide = 0;
