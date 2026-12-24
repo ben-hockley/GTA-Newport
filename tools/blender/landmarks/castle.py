@@ -5,10 +5,14 @@ green behind it. The foot goes far down, because the bank falls away in front.
 """
 
 import math
+import sys
+from pathlib import Path
 
 from mathutils import Vector
 
-from parts import Model, Point, arch, build_levels, grown, rect
+sys.path.insert(0, str(Path(__file__).parent))
+
+from parts import Model, Point, arch, build_levels, grown, rect  # noqa: E402
 
 STONE = "rubble-stone #6f5c54"
 FOOT = "rubble-stone #857c6d"

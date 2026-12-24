@@ -5,8 +5,12 @@ y is the height in the game's world, because the two terminals stand on very dif
 """
 
 import math
+import sys
+from pathlib import Path
 
-from parts import Model, build_levels
+sys.path.insert(0, str(Path(__file__).parent))
+
+from parts import Model, build_levels  # noqa: E402
 
 CLAD = "steel-cladding #aab1b4"
 FIN = "painted-metal #c3c8c9"
@@ -21,8 +25,8 @@ SIGN = "light-sign"
 RADIUS = 9.0
 NORTH = -54.0
 """The other terminal's place along z."""
-SOUTH_FLOOR, NORTH_FLOOR = 7.0, 18.3
-DECK = 17.6
+SOUTH_FLOOR, NORTH_FLOOR = 7.5, 18.5
+DECK = 17.8
 """Floor of the bridge, high enough for trains and their wires."""
 WAY = RADIUS - 2.75
 
@@ -136,7 +140,7 @@ def pylon(m: Model, solid: bool) -> None:
 def wing(m: Model, z: float, floor: float, solid: bool) -> None:
     """A low block of offices beside each drum."""
     x0, x1, z0, z1, top = RADIUS - 1.2, RADIUS + 14, z - 5.6, z + 1.2, floor + 4.3
-    m.box(CONCRETE, x0, x1, floor - 6, floor + 0.3, z0, z1, skip="bl")
+    m.box(CONCRETE, x0, x1, floor - 8, floor + 0.3, z0, z1, skip="bl")
     m.box(NAVY, x0, x1, floor + 0.3, top, z0, z1, skip="btl")
     m.box(FIN, x0, x1 + 0.7, top, top + 0.5, z0 - 0.7, z1 + 0.7, chamfer=0.06)
     if solid:

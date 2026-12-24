@@ -4,10 +4,14 @@ x runs along the river, from the ring to the feet of the two legs, and y 0 is th
 """
 
 import math
+import sys
+from pathlib import Path
 
 from mathutils import Matrix, Vector
 
-from parts import Model, build_levels
+sys.path.insert(0, str(Path(__file__).parent))
+
+from parts import Model, build_levels  # noqa: E402
 
 RED = "painted-metal #b8301f"
 YELLOW = "painted-metal #c7a52c"

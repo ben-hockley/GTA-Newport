@@ -1,13 +1,17 @@
 """The front of the Westgate Hotel (1886) on its corner of Westgate Square.
 
 z 0 is the Commercial Street front, which looks towards +z. The square lies at the right-hand end, round a
-curved corner. y 0 is the pavement.
+curved corner. y 0 is the pavement near that corner.
 """
 
 import math
+import sys
+from pathlib import Path
 
-from fronts import Opening, chimney, front
-from parts import Model, build_levels, rect
+sys.path.insert(0, str(Path(__file__).parent))
+
+from fronts import Opening, chimney, front  # noqa: E402
+from parts import Model, build_levels, rect  # noqa: E402
 
 STONE = "rubble-stone #6a6660"
 PALE = "bath-stone #cdbf9f"
@@ -26,6 +30,8 @@ CURVE = 4.0
 FACETS = 3
 FIRST, SECOND, THIRD, EAVES, TOP = 4.4, 8.0, 11.3, 14.2, 17.5
 PORCH = -2.6
+PORCH_FOOT = -0.82
+"""Height of the pavement at the door."""
 
 
 def storeys(xs, narrow: bool = False) -> list[Opening]:
@@ -40,28 +46,31 @@ def storeys(xs, narrow: bool = False) -> list[Opening]:
     return result
 
 
-def shopfront(m: Model, x0: float, x1: float, door: bool, last: bool = False) -> None:
-    """A deep fascia, large panes and a pale pilaster on the left, or on both sides of the `last` one in a row."""
-    m.box(SHOP, x0, x1, 0, 0.55, -0.4, 0.02, skip="kblr")
-    m.glass("shop", x0 + 0.2, x1 - 0.2, 0.55, 3.35, -0.22, 0)
+def shopfront(m: Model, x0: float, x1: float, door: bool, last: bool = False, foot: float = 0) -> None:
+    """A deep fascia, large panes and a pale pilaster on the left, or on both sides of the `last` one in a row.
+
+    `foot` is the height of the pavement, which climbs along the front.
+    """
+    m.box(SHOP, x0, x1, foot - 0.4, foot + 0.55, -0.4, 0.02, skip="kblr")
+    m.glass("shop", x0 + 0.2, x1 - 0.2, foot + 0.55, 3.35, -0.22, foot)
     m.box(SHOP, x0, x1, 3.35, FIRST, -0.4, 0.04, skip="klr")
     if m.far:
         return
     for x in (x0, x1) if last else (x0,):
-        m.box(PALE, x - 0.2, x + 0.2, 0, 3.55, -0.3, 0.14, skip="kb")
+        m.box(PALE, x - 0.2, x + 0.2, foot - 0.4, 3.55, -0.3, 0.14, skip="kb")
         if m.near:
-            m.box(PALE, x - 0.26, x + 0.26, 0, 0.45, -0.3, 0.2, skip="kb")
+            m.box(PALE, x - 0.26, x + 0.26, foot - 0.4, foot + 0.45, -0.3, 0.2, skip="kb")
             m.box(PALE, x - 0.24, x + 0.24, 3.55, 4.1, -0.1, 0.28, skip="k", chamfer=0.05)
     bars = max(2, round((x1 - x0) / 1.25))
     for i in range(1, bars):
         x = x0 + (x1 - x0) * i / bars
-        m.box(PAINT, x - 0.04, x + 0.04, 0.55, 3.35, -0.24, -0.14, skip="kbt")
+        m.box(PAINT, x - 0.04, x + 0.04, foot + 0.55, 3.35, -0.24, -0.14, skip="kbt")
     if m.near:
         m.box(PAINT, x0 + 0.2, x1 - 0.2, 2.65, 2.73, -0.24, -0.14, skip="klr")
     if door:
         x = x1 - 1.0
-        m.box(DOOR, x - 0.5, x + 0.5, 0.02, 2.65, -0.2, -0.1, skip="kb")
-        m.glass("shop", x - 0.34, x + 0.34, 0.9, 2.45, -0.085, 0)
+        m.box(DOOR, x - 0.5, x + 0.5, foot, min(3.3, foot + 2.65), -0.2, -0.1, skip="kb")
+        m.glass("shop", x - 0.34, x + 0.34, foot + 0.9, min(3.1, foot + 2.45), -0.085, foot)
 
 
 def bands(m: Model, x0: float, x1: float, skip: str = "k") -> None:
@@ -93,8 +102,8 @@ def wall(m: Model, x0: float, x1: float, xs, shops, dormers) -> None:
     """One straight face, from the pavement to the eaves."""
     front(m, STONE, PALE, PAINT, rect(x0, x1, FIRST, EAVES), storeys(xs))
     bands(m, x0, x1)
-    for a, b, door in shops:
-        shopfront(m, a, b, door, last=b != X1 - CURVE and all(b != other[0] for other in shops))
+    for a, b, door, foot in shops:
+        shopfront(m, a, b, door, last=b != X1 - CURVE and all(b != other[0] for other in shops), foot=foot)
     for x in dormers:
         dormer(m, x)
     if m.near:
@@ -112,7 +121,7 @@ def curve(m: Model) -> None:
             with m.at(0, 0, CURVE):
                 front(m, STONE, PALE, PAINT, rect(-half, half, FIRST, EAVES), storeys([0], narrow=True))
                 bands(m, -half - 0.09, half + 0.09)
-                shopfront(m, -half, half, i == 1)
+                shopfront(m, -half, half, i == 1, foot=0.25 + 0.2 * i)
                 if i == 1:
                     dormer(m, 0)
 
@@ -134,9 +143,9 @@ def roof(m: Model) -> None:
 def porch(m: Model) -> None:
     """Blue ironwork over the doorway: four posts, a glazed roof and an arched name board."""
     out, w, high = 2.2, 1.9, 3.6
-    with m.at(PORCH, 0, 0):
+    with m.at(PORCH, PORCH_FOOT, 0):
         # The doorway between carved brackets.
-        m.box(PALE, -1.5, 1.5, 0, FIRST - 0.2, -0.4, 0.06, skip="kb")
+        m.box(PALE, -1.5, 1.5, -0.4, FIRST - 0.2 - PORCH_FOOT, -0.4, 0.06, skip="kb")
         m.box(DOOR, -0.95, 0.95, 0.05, 2.75, 0.06, 0.1, skip="kb")
         m.glass("home", -0.75, -0.1, 1.0, 2.5, 0.11, 0)
         m.glass("home", 0.1, 0.75, 1.0, 2.5, 0.11, 0)
@@ -148,7 +157,7 @@ def porch(m: Model) -> None:
             return
         for side in (-1, 1):
             x = side * (w - 0.14)
-            m.turned(BLUE, [(0.13, 0), (0.13, 0.5), (0.09, 0.56), (0.075, 0.7), (0.07, 2.6), (0.13, 2.68), (0.07, 2.76), (0.07, high)], 10 if m.near else 6, x, out - 0.16)
+            m.turned(BLUE, [(0.13, -0.3), (0.13, 0.5), (0.09, 0.56), (0.075, 0.7), (0.07, 2.6), (0.13, 2.68), (0.07, 2.76), (0.07, high)], 10 if m.near else 6, x, out - 0.16)
             for z in (0.16,):
                 m.box(PALE, x - 0.16, x + 0.16, 2.5, high, 0, 0.55, skip="k", chamfer=0.06)
             m.bar(BLUE, (x, high, 0), (x, high, out), 0.1, 0.2)
@@ -193,16 +202,17 @@ def area(points) -> float:
 
 def hotel(m: Model) -> None:
     flat = X1 - CURVE
-    wall(m, X0, flat, [-10.6, -8.0, -5.4, -2.6, 0.2, 3.0, 5.8], [(X0 + 0.2, -8.1, True), (-8.1, PORCH - 1.55, False), (PORCH + 1.55, 3.4, True), (3.4, flat, False)], [-10.6, -8.0, -5.4, PORCH, 0.2, 3.0, 5.8])
+    wall(m, X0, flat, [-10.6, -8.0, -5.4, -2.6, 0.2, 3.0, 5.8], [(X0 + 0.2, -8.1, True, -1.3), (-8.1, PORCH - 1.55, False, -1.1), (PORCH + 1.55, 3.4, True, -0.4), (3.4, flat, False, 0.0)], [-10.6, -8.0, -5.4, PORCH, 0.2, 3.0, 5.8])
     curve(m)
     with m.at(X1, 0, 0, 90):
-        # Seen from the square: this face runs from the back (left... right) to the curve.
-        wall(m, CURVE, -BACK, [5.6, 8.2, 10.8, 13.4], [(CURVE, 7.0, False), (7.0, 11.0, True), (11.0, -BACK - 0.2, False)], [5.6, 8.2, 10.8, 13.4])
+        # Stow Hill climbs along this face, so past the first shop it is a plain wall.
+        m.box(STONE, 7.0, -BACK, 0, FIRST, -0.4, 0, skip="kbt")
+        wall(m, CURVE, -BACK, [5.6, 8.2, 10.8, 13.4], [(CURVE, 7.0, False, 1.2)], [5.6, 8.2, 10.8, 13.4])
     with m.at(0, 0, BACK, 180):
-        # Stow Hill side.
+        # Towards the yards behind, where the ground is higher.
         wall(m, X0, X1, [-10.4, -7.4, -4.4, -1.4, 1.6, 4.6, 7.6, 10.4], [], [-7.4, -1.4, 4.6])
         m.box(BUFF, X0, X1, -0.5, FIRST - 0.2, -0.3, 0, skip="kbt")
-        for x in (-8.5, -3.0, 2.5, 8.0):
+        for x in (4.6, 8.0):
             m.glass("store", x - 0.7, x + 0.7, 1.2, 2.9, 0.02, 0)
             if not m.far:
                 m.frame(PALE, rect(x - 0.7, x + 0.7, 1.2, 2.9), 0.14, 0, 0.08)
@@ -225,18 +235,18 @@ def hotel(m: Model) -> None:
             m.text(SIGN, ("GWENT BOOKS", "STATUE & SON")[i], 0.42, x, 3.62, 0.045, 0.04)
     porch(m)
     roof(m)
-    m.prism("concrete-cast", [(X0, 0.02), (X1 - CURVE, 0.02), (X1 - 1.2, -1.2), (X1 + 0.02, -CURVE), (X1 + 0.02, BACK), (X0, BACK)], -1.2, 0.02, top=False)
+    m.prism("concrete-cast", [(X0, 0.02), (X1 - CURVE, 0.02), (X1 - 1.2, -1.2), (X1 + 0.02, -CURVE), (X1 + 0.02, BACK), (X0, BACK)], -2.2, 0.02, top=False)
 
 
 def solid(m: Model) -> None:
     rounded = [(X1 - CURVE + CURVE * math.sin(math.radians(a)), -CURVE + CURVE * math.cos(math.radians(a))) for a in (0, 30, 60, 90)]
     plan = [(X0, 0.05), *[(x + 0.03, z + 0.05) for x, z in rounded], (X1 + 0.05, BACK), (X0, BACK)]
-    m.prism("solid", plan, -1.2, EAVES + 0.2)
+    m.prism("solid", plan, -2.2, EAVES + 0.2)
     m.prism("solid", plan, EAVES + 0.2, TOP, taper=[(min(x, X1 - 1.3), max(BACK + 1.3, min(z, -1.3))) for x, z in plan])
     for side in (-1, 1):
         x = PORCH + side * 1.76
-        m.box("solid", x - 0.1, x + 0.1, 0, 3.6, 1.94, 2.14, skip="b")
-    m.box("solid", PORCH - 1.9, PORCH + 1.9, 3.6, 4.1, 0, 2.2, skip="k")
+        m.box("solid", x - 0.1, x + 0.1, PORCH_FOOT - 0.3, 3.6 + PORCH_FOOT, 1.94, 2.14, skip="b")
+    m.box("solid", PORCH - 1.9, PORCH + 1.9, 3.6 + PORCH_FOOT, 4.1 + PORCH_FOOT, 0, 2.2, skip="k")
 
 
 def build(_params: dict) -> None:

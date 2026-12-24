@@ -1,5 +1,4 @@
 [
-{"x":-91,"y":0.995,"z":112,"turn":-4.9742,"width":30,"depth":46,"seed":3,"style":"warehouse","wear":0.4,"drop":1.0889},
 {"x":-34,"y":4.4231,"z":297,"turn":-2.8449,"width":30,"depth":14,"seed":5,"style":"concrete-block","storeys":4,"shopfront":false,"wear":0.35,"drop":1.2798},
 {"x":15.45,"y":0.1795,"z":82.23,"turn":-1.2915,"width":26,"depth":12,"seed":8,"style":"concrete-block","storeys":4,"wear":0.5,"drop":0.7143},
 {"x":-24.9,"y":0.2232,"z":134,"turn":-1.5708,"width":22,"depth":15,"seed":21,"style":"concrete-block","storeys":10,"wear":0.45,"drop":0.6713},
@@ -17,7 +16,6 @@
 {"x":-196,"y":3.9533,"z":48,"turn":-1.0821,"width":26,"depth":12,"seed":33,"style":"concrete-block","storeys":6,"shopfront":false,"wear":0.55,"drop":0.6},
 {"x":12,"y":1.44,"z":424,"turn":-0.3491,"width":20,"depth":17,"seed":34,"style":"warehouse","wear":0.8,"drop":0.8065},
 {"x":-1,"y":2.38,"z":386,"turn":-1.7453,"width":16,"depth":12,"seed":35,"style":"warehouse","wear":0.8,"drop":0.7425},
-{"x":-89.4,"y":7.3872,"z":235.3,"turn":-1.2741,"width":24,"depth":15,"seed":2,"style":"civic-stone","storeys":3,"wear":0.15,"drop":1.471},
 {"style":"high-street","x":-42.8493,"y":2.3519,"z":32.8469,"turn":0.5404,"width":7.2883,"depth":11,"seed":397705028,"street":-208244010,"wear":0.2842,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":1.2334,"trade":"service","sign":"fferyllfa-r-bont"},
 {"style":"high-street","x":-49.1001,"y":2.3494,"z":36.5974,"turn":0.5404,"width":7.297,"depth":11,"seed":-346519037,"street":-208244010,"wear":0.5426,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":1.1308,"trade":"service","sign":"nimbus-travel"},
 {"style":"high-street","x":-55.0369,"y":2.321,"z":40.1595,"turn":0.5404,"width":6.5559,"depth":11,"seed":150693552,"street":-208244010,"wear":0.4063,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":1.119,"trade":"shop","sign":"needle-thimble"},
@@ -30,7 +28,7 @@
 {"style":"high-street","x":-94.4802,"y":1.8049,"z":91.2845,"turn":1.0497,"width":5.846,"depth":8.3259,"seed":2146934990,"street":798577112,"wear":0.3699,"joinedLeft":true,"joinedRight":false,"mirror":true,"drop":1.4099,"trade":"food","sign":"happy-lantern"},
 {"style":"high-street","x":-100.3347,"y":2.0814,"z":101.5037,"turn":1.0521,"width":5.7149,"depth":8.3259,"seed":-1151084711,"street":545846880,"wear":0.451,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":1.6864,"trade":"cafe","sign":"cwtch"},
 {"style":"high-street","x":-103.6778,"y":2.1403,"z":107.3604,"turn":1.0521,"width":7.7785,"depth":8.3259,"seed":-1173452339,"street":545846880,"wear":0.5066,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":1.6971,"trade":"food","sign":"pizza-pronto-gwent"},
-{"style":"high-street","x":-107.09,"y":2.6913,"z":113.3382,"turn":1.0521,"width":5.9938,"depth":9.57,"seed":-898454668,"street":545846880,"wear":0.4986,"joinedLeft":true,"joinedRight":false,"mirror":false,"drop":2.1982,"trade":"food","sign":"chick-a-dee-s"},
+{"style":"high-street","x":-107.09,"y":2.6913,"z":113.3382,"turn":1.0521,"width":5.9938,"depth":8.3259,"seed":-898454668,"street":545846880,"wear":0.4986,"joinedLeft":true,"joinedRight":false,"mirror":false,"drop":1.8091,"trade":"food","sign":"chick-a-dee-s"},
 {"style":"high-street","x":-109.2665,"y":2.8731,"z":118.6042,"turn":1.3169,"width":5.5087,"depth":11,"seed":-550323514,"street":-214516648,"wear":0.3281,"joinedLeft":false,"joinedRight":false,"mirror":false,"drop":2.0265,"trade":"food","sign":"the-golden-haddock"},
 {"style":"high-street","x":-108.2504,"y":3.4363,"z":129.2845,"turn":1.9068,"width":6.7207,"depth":8.3259,"seed":162623123,"street":145587027,"wear":0.4297,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":1.5214,"trade":"service","sign":"steelworks-tattoo"},
 {"style":"high-street","x":-106.1717,"y":3.8952,"z":135.2372,"turn":1.9068,"width":5.8957,"depth":11,"seed":-1264408952,"street":145587027,"wear":0.4523,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":2.3261,"trade":"fashion","sign":"marlowe-usk"},

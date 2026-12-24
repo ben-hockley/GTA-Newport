@@ -2703,6 +2703,218 @@
       }
     },
     {
+      "id": "landmark-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/bridge.py",
+        "params": {
+          "deck": [
+            [0, 0.975],
+            [10, 0.918],
+            [20.01, 1.066],
+            [30.01, 1.418],
+            [40.01, 1.882],
+            [50.01, 2.384],
+            [60.02, 2.862],
+            [70.02, 3.283],
+            [80.02, 3.624],
+            [90.02, 3.863],
+            [100.03, 3.983],
+            [110.03, 3.977],
+            [120.03, 3.844],
+            [130.04, 3.59],
+            [140.04, 3.23],
+            [150.04, 2.783],
+            [160.04, 2.256],
+            [170.05, 1.603],
+            [180.05, 0.758],
+            [190.05, -0.167],
+            [200.05, -0.91],
+            [210.06, -1.352]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [144, 23.03, 26.3],
+      "origin": "free",
+      "lods": [
+        { "triangles": 50000 },
+        { "triangles": 20000 },
+        { "triangles": 5000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/bridge.glb",
+      "built": {
+        "key": "d034896b1850ae55f4964fd18f4aa9cee7113397d404996b465d646c855816bb",
+        "triangles": [43792, 17908, 4096],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/bridge.glb",
+            "bytes": 644752,
+            "sha256": "7216d4e8ac94eac5f44672c2934970f6d3c53dc9a0bf16017e14027e5d164519"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-castle",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/castle.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [54.6, 22.83, 23.47],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 10000 },
+        { "triangles": 3000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/castle.glb",
+      "built": {
+        "key": "c50e14ed4c4b92751ec55cb28d86c7ff92a8afb2979d8e22c4ad57a22e8e9158",
+        "triangles": [29918, 7638, 1618],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/castle.glb",
+            "bytes": 490916,
+            "sha256": "c2afa62333188efea8bdb07048e98b5277da3a039ed94c6f31c140de7fa36caa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-market",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/market.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [30.58, 43.6, 48.78],
+      "origin": "free",
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 14000 },
+        { "triangles": 2000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/market.glb",
+      "built": {
+        "key": "ad33eb074c6d5cb8c5b8113152014752b86b43764104206e2190b9ce62bccb63",
+        "triangles": [56419, 12473, 1258],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/market.glb",
+            "bytes": 879824,
+            "sha256": "2c2d25d99f063d2f01da24034e93dfdc7e23be048f2525fd8e6fb8283cad6080"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-station",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [33.2, 28.95, 77.55],
+      "origin": "free",
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 9000 },
+        { "triangles": 2000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/station.glb",
+      "built": {
+        "key": "16a7b8661a9b14a53e38491b8e8f94d3047d6ed4ff4d36db0d899f8d121b6f31",
+        "triangles": [20096, 6834, 1366],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/station.glb",
+            "bytes": 325824,
+            "sha256": "a4d39fd1153f31864a0adb673d0c10a501a9e239e7d7a2fa3418492835c086a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-steel-wave",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/wave.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [35.51, 14.7, 16.84],
+      "origin": "free",
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 2000 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/steel-wave.glb",
+      "built": {
+        "key": "826ae598b4e8fd25ef83d48009d33665479fed22eff31978ce6efb7ce1c82ad2",
+        "triangles": [2538, 1188, 512],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/steel-wave.glb",
+            "bytes": 63528,
+            "sha256": "488760f11fcde730cea62bcde9f4ad37bd9a06d7ab658439e8b0c35dbd287302"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-westgate-hotel",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/hotel.py"
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.78, 23.1, 17.73],
+      "origin": "free",
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 7000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/westgate-hotel.glb",
+      "built": {
+        "key": "c791c799c40911adf26431443e24a51a59fd025e2b2cb0f742f11f721bf26ceb",
+        "triangles": [13477, 5742, 751],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/westgate-hotel.glb",
+            "bytes": 271432,
+            "sha256": "e6fb7b52a40f78b5f4b7185910f690e8101b6a982a3f3855765e55f65907f712"
+          }
+        ]
+      }
+    },
+    {
       "id": "painted-brick",
       "kind": "material",
       "source": {

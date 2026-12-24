@@ -5,9 +5,13 @@ doors on the High Street side at z = -46.
 """
 
 import math
+import sys
+from pathlib import Path
 
-from fronts import Opening, chimney, front, quoins, window  # noqa: F401
-from parts import Model, arch, build_levels, rect
+sys.path.insert(0, str(Path(__file__).parent))
+
+from fronts import Opening, chimney, front, quoins, window  # noqa: E402
+from parts import Model, arch, build_levels, rect  # noqa: E402
 
 STONE = "rubble-stone #75655a"
 PALE = "bath-stone #bfb196"
@@ -507,6 +511,8 @@ def market(m: Model) -> None:
     m.box(FLOOR, -DOOR / 2, DOOR / 2, -0.02, 0.0, -RANGE, 0.6, skip="blrfk")
     m.box("concrete-cast", -HALF - 0.05, HALF + 0.05, -1.4, 0.0, END - 0.05, 0.0, skip="tb")
     m.box("concrete-cast", -HALF - 0.05, HALF + 0.05, -1.4, 0.0, -0.1, 0.62, skip="bk")
+    # The yard lies a little lower than the floor.
+    m.add("concrete-cast", [(-2.6, -0.62, 2.7), (2.6, -0.62, 2.7), (2.3, 0, 0.6), (-2.3, 0, 0.6), (-2.6, -0.9, 0.6), (2.6, -0.9, 0.6)], [(0, 1, 2, 3), (4, 0, 3), (1, 5, 2)])
     stalls(m)
     lights(m)
 
@@ -516,7 +522,7 @@ def solid(m: Model) -> None:
     s = "solid"
     m.box(s, -HALF - 0.1, HALF + 0.1, -1.4, 0.0, END - 0.1, 0.65, skip="b")
     # Ramps up to the floor at the doors, so that nobody has to jump over the edge.
-    m.add(s, [(-half, -0.35, 1.9), (half, -0.35, 1.9), (half, 0, 0.6), (-half, 0, 0.6)], [(0, 1, 2, 3)])
+    m.add(s, [(-2.6, -0.62, 2.7), (2.6, -0.62, 2.7), (2.3, 0, 0.6), (-2.3, 0, 0.6), (-2.6, -0.9, 0.6), (2.6, -0.9, 0.6)], [(0, 1, 2, 3), (4, 0, 3), (1, 5, 2)])
     m.add(s, [(-7, -0.35, END - 1.4), (7, -0.35, END - 1.4), (7, 0, END), (-7, 0, END)], [(3, 2, 1, 0)])
     for side in (-1, 1):
         with m.at(mirror=side < 0):

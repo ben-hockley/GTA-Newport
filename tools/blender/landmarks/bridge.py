@@ -7,8 +7,12 @@ and a test compares it with `data/terrain/profiles.json`.
 """
 
 import math
+import sys
+from pathlib import Path
 
-from parts import Model, arch, build_levels
+sys.path.insert(0, str(Path(__file__).parent))
+
+from parts import Model, arch, build_levels  # noqa: E402
 
 STONE = "dressed-stone #7d7264"
 ROCK = "rubble-stone #6f675b"

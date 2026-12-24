@@ -11,6 +11,7 @@ a library material, with a colour if not its own ("painted-metal #1f3f8f"), or o
 
 import math
 import random
+import zlib
 from collections.abc import Callable, Sequence
 from contextlib import contextmanager
 
@@ -198,7 +199,8 @@ class Model:
         """Draws a section along a path. The section is (right, up) as seen looking along the path, anticlockwise."""
         n, count = len(section), len(path)
         way = [Vector(p) for p in path]
-        points, along = [], [0.0]
+        # Not from 0, where materials expect the ground and its splashes.
+        points, along = [], [20.0]
         for k, here in enumerate(way):
             before = way[k - 1] if closed or k > 0 else here
             after = way[(k + 1) % count] if closed or k < count - 1 else here
@@ -376,9 +378,11 @@ def material(slot: str) -> bpy.types.Material:
     if found is None:
         found = bpy.data.materials.new(slot)
         found.use_backface_culling = True
-        colour = slot.partition("#")[2]
+        # The asset pipeline joins materials that look the same, so each name needs a colour of its own.
+        colour = slot.partition("#")[2] or f"{zlib.crc32(slot.encode()) & 0x3F3F3F | 0x808080:06x}"
+        surface = found.node_tree.nodes["Principled BSDF"]
+        surface.inputs["Roughness"].default_value = 0.4 + (zlib.crc32(slot.encode()) % 997) / 2000
         if len(colour) == 6:
-            surface = found.node_tree.nodes["Principled BSDF"]
             surface.inputs["Base Color"].default_value = (*((int(colour[i : i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)), 1)
     return found
 
