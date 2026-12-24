@@ -41,6 +41,7 @@ export class LastPicture extends Node<'float'> {
   readonly #nextView = new Matrix4();
   readonly #nextProjection = new Matrix4();
   #source: RenderTarget | null = null;
+  #shape = 0;
   #state: State | undefined;
 
   constructor() {
@@ -74,7 +75,7 @@ export class LastPicture extends Node<'float'> {
     return this.#output.load(ivec2(spot.mul(this.size))).a;
   }
 
-  /** As a number it is `known`, which also brings the picture up to date: multiply by it. */
+  /** As a number it is `known`, which also brings the picture up to date. */
   override setup(): Node {
     return this.known;
   }
@@ -87,10 +88,13 @@ export class LastPicture extends Node<'float'> {
     // While shaders are compiled ahead of time nothing is drawn. The types lack this.
     if (!renderer || !camera || (renderer as unknown as { _precompilationState: unknown })._precompilationState !== null) return;
     const source = renderer.getRenderTarget();
-    if (source !== this.#source) {
+    const size = source ? source.width * 65536 + source.height : 0;
+    if (source !== this.#source || size !== this.#shape) {
       this.#source?.removeEventListener('dispose', this.#forget);
       source?.addEventListener('dispose', this.#forget);
       this.#source = source;
+      // Nothing has been drawn at a new size yet.
+      this.#shape = size;
       this.known.value = 0;
     } else if (source?.depthTexture) {
       this.#take(renderer, source, source.depthTexture);

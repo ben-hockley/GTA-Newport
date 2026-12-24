@@ -121,7 +121,7 @@ function bankReflections(environment: Texture, last: LastPicture, strength: Node
   return Fn(() => {
     const eye = normalize(positionView).toVar();
     const facing = max(dot(eye.negate(), normalView), 0).toVar();
-    const mirror = mix(float(0.03), float(0.95), pow(facing.oneMinus(), 5)).mul(strength).mul(last as unknown as Node<'float'>).toVar();
+    const mirror = mix(float(0.03), float(0.95), pow(facing.oneMinus(), 5)).mul(strength).toVar();
     const result = vec3(0).toVar();
     If(mirror.greaterThan(0.03), () => {
       const noise = interleavedGradientNoise(screenCoordinate.xy.add(fract(waterState.time.mul(7.77)).mul(64))).toVar();
@@ -166,7 +166,7 @@ function bankReflections(environment: Texture, last: LastPicture, strength: Node
         dim.assign(skyLight(world).mul(float(1).div(waterState.skyFill).sub(1)));
       });
       result.assign(dim.mul(mirror));
-      If(found.greaterThan(0.5), () => {
+      If(found.mul(last as unknown as Node<'float'>).greaterThan(0.5), () => {
         Loop(REFINE, () => {
           const middle = past.add(reached).mul(0.5).toVar();
           const point = from.add(direction.mul(middle)).toVar();
