@@ -21,6 +21,9 @@ const LIFT = 0.1;
 const TUCK = 0.04;
 /** How far the sheet takes to come down from a pavement to its usual height, in steps of the grid. */
 const FADE = 4;
+/** Parts that each side of a triangle is cut into where pavements may leave a gap: 0.5 m each. */
+const PARTS = 4;
+const AROUND = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]] as const;
 /** Each zone lies this much above the sheet, and above the zones before it. */
 const LAYER = 0.012;
 
@@ -102,14 +105,50 @@ export class Ground {
     return se + (1 - u) * (sw - se) + (1 - v) * (ne - se);
   }
 
-  /** The two triangles of a square of the grid. None where a road hides all of it. */
+  /** The two triangles of a square of the grid. Where roads cover all their corners, only the parts beside a gap. */
   #square(i: number, j: number): Corner[][] {
     const corner = (di: number, dj: number): Corner & { covered: boolean } => {
       const { y, covered } = this.#vertex(i + di, j + dj);
       return { x: NEAR.minX + (i + di) * STEP, y, z: NEAR.minZ + (j + dj) * STEP, covered };
     };
     const [nw, ne, sw, se] = [corner(0, 0), corner(1, 0), corner(0, 1), corner(1, 1)];
-    return [[nw, sw, ne], [ne, sw, se]].filter((corners) => corners.some(({ covered }) => !covered));
+    return ([[nw, sw, ne], [ne, sw, se]] as const).flatMap(([a, b, c]) => (a.covered && b.covered && c.covered ? this.#gaps(a, b, c) : [[a, b, c]]));
+  }
+
+  /**
+   * The small parts of a triangle that touch a place without a road. Pavements can meet round a gap that is
+   * narrower than the grid. They slope up to the road's own edge.
+   */
+  #gaps(a: Corner, b: Corner, c: Corner): Corner[][] {
+    const row = (u: number): { corner: Corner; open: boolean }[] => Array.from({ length: PARTS - u + 1 }, (_, v) => {
+      const mix = (axis: 'x' | 'y' | 'z'): number => a[axis] + ((b[axis] - a[axis]) * u + (c[axis] - a[axis]) * v) / PARTS;
+      const [x, z] = [mix('x'), mix('z')];
+      const road = this.#heights.road(x, z, this.#heights.terrain(x, z) + 1.5);
+      return { corner: { x, y: road === undefined ? mix('y') : road - TUCK, z }, open: road === undefined };
+    });
+    const rows = Array.from({ length: PARTS + 1 }, (_, u) => row(u));
+    if (!rows.some((points) => points.some(({ open }) => open))) return [];
+    // Inside the triangle, the gap is as high as the road beside it. On its sides it has to meet its neighbours.
+    for (let u = 1; u < PARTS; u++) {
+      for (let v = 1; u + v < PARTS; v++) {
+        const point = rows[u]?.[v];
+        if (!point?.open) continue;
+        const beside = AROUND.flatMap(([du, dv]) => rows[u + du]?.[v + dv] ?? []).filter(({ open }) => !open);
+        if (beside.length > 0) point.corner.y = beside.reduce((sum, { corner }) => sum + corner.y, 0) / beside.length;
+      }
+    }
+    const parts: Corner[][] = [];
+    const add = (...at: (readonly [u: number, v: number])[]): void => {
+      const points = at.flatMap(([u, v]) => rows[u]?.[v] ?? []);
+      if (points.length === 3 && points.some(({ open }) => open)) parts.push(points.map(({ corner }) => corner));
+    };
+    for (let u = 0; u < PARTS; u++) {
+      for (let v = 0; u + v < PARTS; v++) {
+        add([u, v], [u + 1, v], [u, v + 1]);
+        add([u, v + 1], [u + 1, v], [u + 1, v + 1]);
+      }
+    }
+    return parts;
   }
 
   /** The asphalt inside an outline. Squares count if their middle is inside. */

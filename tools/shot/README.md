@@ -31,6 +31,8 @@ CI runs the check and takes shots for every pull request that can change the pic
 
 `data/cameras.json` holds the named cameras for `--cam` and the routes for `npm run bench`. Heights are absolute, in metres. Street-level cameras stand 1.7 m above the terrain, so correct them if the ground there moves.
 
+The benchmark follows the route `streets`: over Newport Bridge, down High Street and Commercial Street, and back up Friars Walk and Upper Dock Street. `centre` is older than the buildings and runs through some of them. Only `/dev/spike` and `/dev/terrain` use it.
+
 ## Benchmarks
 
 `npm run bench` opens Chrome or Edge, flies the camera along a fixed route for a minute, prints the results and saves them in `.shots/`. Plug the laptop in, close other programs and leave the window in front.

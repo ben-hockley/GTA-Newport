@@ -25,7 +25,7 @@ describe('data/cameras.json', () => {
 
   it('has the defaults of both tools', () => {
     expect(cameras).toHaveProperty('old-green');
-    expect(routes).toHaveProperty('centre');
+    expect(routes).toHaveProperty('streets');
   });
 });
 
