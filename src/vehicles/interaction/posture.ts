@@ -5,7 +5,7 @@ import type { Vec3 } from '../../engine/contracts.ts';
 import type { Vehicle } from '../../engine/vehicles.ts';
 import { isModel, type Look, LOOKS } from '../visual/catalogue.ts';
 import { type Cabin, CABINS } from './cabins.ts';
-import { seated, seatedHips, type Stand } from './paths.ts';
+import { footwell, seated, seatedHips, type Stand } from './paths.ts';
 
 /** Where the hands hold the rim while the wheel is straight, in radians up from the middle: ten to two. */
 const HOLD = 0.42;
@@ -77,13 +77,22 @@ export class Posture {
 
   /** Both feet on the floor in front of the seat. */
   plant(animator: Actor['animator'], cabin: Cabin, body: Object3D, seat: number): void {
-    const [own, first] = [cabin.seats[seat], cabin.seats[0]];
-    if (!own || !first) return;
-    const [left, right] = this.#ankles;
-    this.#put(left.position, cabin.rest, own.x - first.x, body, own.z - first.z);
-    this.#put(right.position, cabin.pedal, own.x - first.x, body, own.z - first.z);
-    animator.ankles[0] = left;
-    animator.ankles[1] = right;
+    for (const foot of [0, 1] as const) {
+      footwell(cabin, seat, foot, this.#ankles[foot].position);
+      this.step(animator, foot, body);
+    }
+  }
+
+  /** A place of the vehicle's space to work out for a foot, for `step`. */
+  ankle(foot: 0 | 1): Vector3 {
+    return this.#ankles[foot].position;
+  }
+
+  /** Puts a foot where `ankle` says. */
+  step(animator: Actor['animator'], foot: 0 | 1, body: Object3D): void {
+    const ankle = this.#ankles[foot];
+    ankle.position.applyQuaternion(body.quaternion).add(body.position);
+    animator.ankles[foot] = ankle;
   }
 
   /** Lets go of everything. */
@@ -134,7 +143,7 @@ export class Posture {
     });
   }
 
-  #put(out: Vector3, at: Readonly<Vec3>, x: number, body: Object3D, z = 0): void {
-    out.set(at.x + x, at.y, at.z + z).applyQuaternion(body.quaternion).add(body.position);
+  #put(out: Vector3, at: Readonly<Vec3>, x: number, body: Object3D): void {
+    out.set(at.x + x, at.y, at.z).applyQuaternion(body.quaternion).add(body.position);
   }
 }

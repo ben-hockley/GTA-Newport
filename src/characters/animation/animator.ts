@@ -157,6 +157,9 @@ export class CharacterAnimator {
   /** Where the character was last time. */
   readonly #was = new Vector3();
   #upright = 0;
+  #reclined = 0;
+  /** How far someone in a seat comes off its back to reach the wheel, from 0 to 1. */
+  #stretch = 0;
   #gripping = 0;
   #calling = 0;
 
@@ -766,6 +769,11 @@ export class CharacterAnimator {
     this.#upright = smooth(this.#upright, eased ? 1 : 0, eased ? 4 : 9, dt);
     rig.shift[1] = this.#dip + this.#upright * UPRIGHT * rig.height;
     rig.shift[2] = 0;
+    // Before the first frame there is nothing to change over from.
+    const settles = this.#action?.clip.name === 'car-enter' && this.#action.frame > SETTLES;
+    const reclines = this.mode === 'seat' && (this.#state === 'gait' || settles) ? 1 : 0;
+    this.#reclined = dt > 0 ? smooth(this.#reclined, reclines, 7, dt) : reclines;
+    if (this.#reclined > 1e-3) for (const [index, angle] of RECLINE) rig.addTurn(index, 1, 0, 0, angle * this.#reclined * (1 - this.#stretch));
     if (Math.abs(this.#roll) > 1e-3) rig.addTurn(0, 0, 0, 1, this.#roll);
     if (Math.abs(this.#tilt) > 1e-3) rig.addTurn(0, 1, 0, 0, -this.#tilt);
     if (this.#dip < -0.01) rig.addTurn(SPINE, 1, 0, 0, this.#dip * 0.9);
@@ -864,6 +872,7 @@ export class CharacterAnimator {
       rig.reach(upper, lower, foot, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, 0, 1, -0.5);
     });
     if (this.support && this.stance === 'rifle' && !this.hands[0]) this.#steady(this.support);
+    let short = -0.1;
     ARMS.forEach(({ upper, lower, hand }, side) => {
       const target = this.hands[side];
       const share = smooth(this.#reach[side] ?? 0, target ? 1 : 0, 12, dt);
@@ -877,6 +886,9 @@ export class CharacterAnimator {
         holdRound(own, fist.along, fist.thumb, held).premultiply(spin);
         local.sub(knuckles.copy(own.middle).applyQuaternion(held));
       }
+      const u = upper * 3;
+      const far = Math.hypot(local.x - (rig.at[u] ?? 0), local.y - (rig.at[u + 1] ?? 0), local.z - (rig.at[u + 2] ?? 0));
+      short = Math.max(short, far - (rig.length(lower) + rig.length(hand)) * 0.98);
       const h = hand * 3;
       const [x, y, z] = [rig.at[h] ?? 0, rig.at[h + 1] ?? 0, rig.at[h + 2] ?? 0];
       rig.reach(upper, lower, hand, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, side === 0 ? -0.5 : 0.5, -1, 0.5);
@@ -899,6 +911,8 @@ export class CharacterAnimator {
       rig.swing(hand, work, 8);
       if (target.grip) this.#close(hand);
     });
+    // Those with short arms lean towards what they hold, until they can.
+    this.#stretch = this.mode === 'seat' ? clamp(this.#stretch + short * 60 * Math.min(dt, 1 / 30), 0, 1) : 0;
   }
 
   /** Brings a phone to the ear: heads are not all where the clip's was. */
@@ -959,6 +973,13 @@ export class CharacterAnimator {
 const UNIT = new Vector3(1, 1, 1);
 /** In hips' heights. */
 const UPRIGHT = 0.026;
+/**
+ * Radians by which each bone of someone who sits leans back, on top of what the bones below it do. The clip's driver
+ * bends over the wheel; this puts the back against a seat that leans 20 degrees, with the head up and level.
+ */
+const RECLINE = [[SPINE, 0.1], [SPINE1, 0.21], [SPINE2, 0.14], [NECK, -0.24], [HEAD, -0.31]] as const;
+/** The frame of `car-enter` at which they begin to lean back: the door is on its way shut. */
+const SETTLES = 120;
 /** The palm of a hand that holds a phone, from the joint of the head. Metres. */
 const EAR = new Vector3(0.115, 0.065, -0.035);
 const EYES = [[NECK, 0.4], [HEAD, 1]] as const;

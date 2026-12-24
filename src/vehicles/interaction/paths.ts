@@ -58,6 +58,10 @@ export function entering(actor: Actor, cabin: Cabin, side: Side, frame: number, 
   out.heading = began + root.turn * flip;
   carry(out, began, (root.x - end.x) * flip, root.z - end.z);
   out.y = MathUtils.lerp(ground, out.y, MathUtils.smoothstep(frame, ENTER.lift, ENTER.inside));
+  // Most of it under the edge of the roof, and less while they lean out again for the door.
+  const under = MathUtils.smoothstep(frame, 72, 84) * (1 - 0.35 * MathUtils.smoothstep(frame, 92, 102)) * (1 - MathUtils.smoothstep(frame, 118, 140));
+  out.y -= cabin.duck.down * under;
+  out.z += cabin.duck.back * under;
   return out;
 }
 
@@ -70,7 +74,59 @@ export function leaving(actor: Actor, cabin: Cabin, side: Side, frame: number, g
   out.heading = (root.turn - end.turn) * flip;
   carry(out, -end.turn * flip, (root.x - end.x) * flip, root.z - end.z);
   out.y = MathUtils.lerp(out.y, ground, MathUtils.smoothstep(frame, EXIT.lower, EXIT.down));
+  const under = MathUtils.smoothstep(frame, 26, 44) * (1 - MathUtils.smoothstep(frame, 60, 72));
+  out.y -= cabin.duck.down * under;
+  out.z += cabin.duck.back * under;
   return out;
+}
+
+/** Height of an ankle above what the foot stands on, and how high a foot is lifted over the sill. */
+const [ANKLE, OVER] = [0.1, 0.26];
+
+/** Where the ankle is of someone who sits there with both feet on the floor. `foot` is 0 for the left one. */
+export function footwell(cabin: Cabin, seat: number, foot: 0 | 1, out: Vector3): Vector3 {
+  const [own, first] = [cabin.seats[seat], cabin.seats[0]];
+  const { x, y, z } = foot === 0 ? cabin.rest : cabin.pedal;
+  return out.set(x + (own?.x ?? 0) - (first?.x ?? 0), y, z + (own?.z ?? 0) - (first?.z ?? 0));
+}
+
+const outside = new Vector3();
+/** Moves `out` this share of the way to `outside`, in an arc. */
+function stride(out: Vector3, share: number, over: number): void {
+  out.lerp(outside, share).y += Math.sin(share * Math.PI) * over;
+}
+
+/**
+ * Where a foot is while its owner gets in. The clip was made for a higher car: left to it, feet would go through the
+ * road and the floor. Returns false while the clip decides.
+ */
+export function footEntering(cabin: Cabin, side: Side, foot: 0 | 1, frame: number, ground: number, out: Vector3): boolean {
+  const seat = cabin.seats[seatOn(side)];
+  // The foot away from the door goes first.
+  const leads = (foot === 0) === side > 0;
+  if (!seat || frame < (leads ? 74 : 70)) return false;
+  footwell(cabin, seatOn(side), foot, out);
+  if (leads) return true;
+  outside.set(seat.x + side * 0.67, ground + ANKLE, seat.z - 0.18);
+  stride(out, 1 - MathUtils.smoothstep(frame, 88, 104), OVER);
+  return true;
+}
+
+/** The same for getting out. `x` and `z` are how far the place to stand is from where the clip ends. */
+export function footLeaving(cabin: Cabin, side: Side, foot: 0 | 1, frame: number, ground: number, x: number, z: number, out: Vector3): boolean {
+  const seat = cabin.seats[seatOn(side)];
+  const last = (foot === 0) === side > 0;
+  if (!seat || frame > (last ? 74 : 80)) return false;
+  footwell(cabin, seatOn(side), foot, out);
+  if (last) {
+    // Up to where the clip has it by then, on its way over the sill.
+    outside.set(seat.x + side * 0.29 + x, ground + 0.38, seat.z - 0.4 + z);
+    stride(out, MathUtils.smoothstep(frame, 60, 74), 0);
+  } else {
+    outside.set(seat.x + side * 0.73 + x, ground + ANKLE, seat.z + z);
+    stride(out, MathUtils.smoothstep(frame, 44, 60), OVER);
+  }
+  return true;
 }
 
 /** How wide the door is open, from 0 to 1. */

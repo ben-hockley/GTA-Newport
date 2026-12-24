@@ -21,7 +21,7 @@ import { visuals } from '../visual/visuals.ts';
 import { type Cabin, CABINS, doorOn, seatOn, type Side, SIDES } from './cabins.ts';
 import { Doors } from './doors.ts';
 import { ExitFinder } from './exits.ts';
-import { doorEntering, doorLeaving, ENTER, entering, EXIT, leaving, type Stand } from './paths.ts';
+import { doorEntering, doorLeaving, ENTER, entering, EXIT, footEntering, footLeaving, leaving, type Stand } from './paths.ts';
 import { Posture } from './posture.ts';
 import { DRAG, Pulled } from './pulled.ts';
 import { type Footprint, nextStep, type Point } from './route.ts';
@@ -715,9 +715,8 @@ export class Boarding {
       const frame = next('car-exit', EXIT_RATE, EXIT.to, this.#frame);
       leaving(actor, cabin, this.#side, frame, this.#ground, path);
       // To the place that was found to be free.
-      const share = MathUtils.smoothstep(frame, EXIT.lower, EXIT.push);
-      path.x += this.#goal.x * share;
-      path.z += this.#goal.z * share;
+      path.x += this.#shifted(this.#goal.x, frame);
+      path.z += this.#shifted(this.#goal.z, frame);
       return 1 - MathUtils.smoothstep(frame, EXIT.lower, EXIT.down);
     }
     if (this.stage === 'smash') {
@@ -742,6 +741,11 @@ export class Boarding {
     const at = this.#inside(vehicle, other);
     [path.x, path.y, path.z] = [at.x, at.y + Math.sin(share * Math.PI) * 0.3, at.z];
     return 1 - share;
+  }
+
+  /** How much of the way from where the clip of getting out ends to where the player will stand is done. */
+  #shifted(way: number, frame = this.#frame): number {
+    return way * MathUtils.smoothstep(frame, EXIT.lower, EXIT.push);
   }
 
   /** Draws the player there. Where one path does not begin at the end of the last, the gap closes by itself. */
@@ -775,9 +779,14 @@ export class Boarding {
     hands[0] = hands[1] = undefined;
     const frame = this.#frame;
     const { door } = cabin;
-    // The feet stay on the floor until the door is open.
-    if (this.stage === 'leave' && frame < EXIT.open + 10) this.posture.plant(actor.animator, cabin, this.#body, this.#seat);
-    else actor.animator.ankles[0] = actor.animator.ankles[1] = undefined;
+    for (const foot of [0, 1] as const) {
+      const ankle = this.posture.ankle(foot);
+      const placed =
+        this.stage === 'enter' ? footEntering(cabin, this.#side, foot, frame, this.#ground, ankle)
+        : this.stage === 'leave' && footLeaving(cabin, this.#side, foot, frame, this.#ground, this.#shifted(this.#goal.x), this.#shifted(this.#goal.z), ankle);
+      if (placed) this.posture.step(actor.animator, foot, this.#body);
+      else actor.animator.ankles[foot] = undefined;
+    }
     if (this.stage === 'smash') {
       if (frame > 13 && frame < 22) hands[1] = this.#hold(vehicle, door.window, 0);
       return;
