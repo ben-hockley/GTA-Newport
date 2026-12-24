@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, and take one of the parked cars for a drive. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park and a way over the roofs. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no other people or moving traffic. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, and take one of the parked cars for a drive. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market to walk through and the Westgate Hotel. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no other people or moving traffic. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the river and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Three vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon and a van. Walk up to one and press F to drive it. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Three vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon and a van. Walk up to one and press F to drive it. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 

@@ -64,5 +64,9 @@
   "quays": [
     { "id": "riverfront", "bank": "west", "fromZ": 25, "toZ": 500, "top": -0.6 },
     { "id": "clarence-wharf", "bank": "east", "fromZ": 30, "toZ": 190, "top": -0.8 }
+  ],
+  "underpasses": [
+    { "id": "bridge", "from": [38, -36], "to": [38, 26], "floor": [[1, 1.17], [23, -1.1], [47, -1.1], [60, -0.2]] },
+    { "id": "station", "from": [-68, -98], "to": [-6, -98], "floor": [[0.4, 1.62], [6.8, -1.75], [35, -1.75], [58, 1.27]] }
   ]
 }

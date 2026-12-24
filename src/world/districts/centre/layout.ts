@@ -72,7 +72,7 @@ export class Layout {
   constructor(plan: Plan, roads: Roads, ground: Ground, onRoad: (x: number, z: number) => boolean, keepClear: readonly { id: string; corners: readonly Point[] }[] = []) {
     this.#ground = ground;
     this.#onRoad = onRoad;
-    for (const { id, corners } of keepClear) this.#taken.push({ id, shape: { corners: [...corners], top: 0 } });
+    for (const { id, corners } of [...plan.reserved, ...keepClear]) this.#taken.push({ id, shape: { corners: [...corners], top: 0 } });
     for (const single of plan.singles) this.#single(single);
     const names = new Set<string>();
     for (const row of plan.rows) {
@@ -104,8 +104,7 @@ export class Layout {
 
   #single({ id, x, z, faces, width, depth, seed, y, ...rest }: Single): void {
     const turn = (-faces * Math.PI) / 180;
-    const plot: Plot & Pick<Single, 'until'> = { x, y: y ?? this.#ground.heightAt(x, z), z, turn, width, depth, seed, ...rest };
-    delete plot.until;
+    const plot: Plot = { x, y: y ?? this.#ground.heightAt(x, z), z, turn, width, depth, seed, ...rest };
     if (!this.#free(id, plot)) this.clashes.push(id);
     this.#add(id, plot, y !== undefined);
   }

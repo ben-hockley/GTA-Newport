@@ -1,14 +1,26 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { HIGH_WATER, LOW_WATER } from '../../../src/world/terrain/format.ts';
 import { bounds, riverAt } from '../../../tools/map/geometry.ts';
 import { loadMap } from '../../../tools/map/load.ts';
 import { bankFinder } from '../../../tools/terrain/river.ts';
+import { floorAt, type Underpass } from '../../../tools/terrain/underpass.ts';
 import { createWarp } from '../../../tools/terrain/warp.ts';
 import { wayHeight } from '../../../src/world/roads/layout.ts';
 import { layout } from '../../world/roads/data.ts';
 import { ground, lines } from '../../world/terrain/data.ts';
 
 const map = loadMap();
+
+const { underpasses } = JSON.parse(readFileSync('data/terrain/terrain.json', 'utf8')) as { underpasses: Underpass[] };
+/** Whether a subway is dug out here. Its own tests are in `tests/world/landmarks/`. */
+const inTrench = (x: number, z: number): boolean => underpasses.some((underpass) => {
+  const { from: [x0, z0], to: [x1, z1] } = underpass;
+  const length = Math.hypot(x1 - x0, z1 - z0);
+  const along = ((x - x0) * (x1 - x0) + (z - z0) * (z1 - z0)) / length;
+  const aside = Math.abs((x - x0) * (z1 - z0) - (z - z0) * (x1 - x0)) / length;
+  return aside < 4 && floorAt(underpass, along) !== undefined;
+});
 
 test('the ground lies just under the road at every node', () => {
   for (const { id, x, z } of map.roads.nodes) {
@@ -31,7 +43,7 @@ test('the ground follows just under every road and railway that lies on it', () 
     samples.flatMap(([x, z, y, support], i) =>
       // The ground lies below the edges of the road, which are lower than its middle.
       // Next to a bridge or tunnel the ground is already falling away.
-      [samples[i - 1], samples[i + 1]].every((next) => !next || next[3] === 'ground') && support === 'ground'
+      [samples[i - 1], samples[i + 1]].every((next) => !next || next[3] === 'ground') && support === 'ground' && !inTrench(x, z)
         ? [{ id, x, z, off: top(id, x, z, y) - ground.heightAt(x, z) }]
         : [],
     ),
@@ -55,7 +67,7 @@ test('dry land is above high water and the river bed is below low water', () => 
   const findBank = bankFinder(map.river);
   for (let x = bounds.minX; x <= bounds.maxX; x += 10) {
     for (let z = bounds.minZ; z <= bounds.maxZ; z += 10) {
-      if (findBank(x, z).inside < -6) expect(ground.heightAt(x, z)).toBeGreaterThan(HIGH_WATER + 0.5);
+      if (findBank(x, z).inside < -6 && !inTrench(x, z)) expect(ground.heightAt(x, z)).toBeGreaterThan(HIGH_WATER + 0.5);
     }
   }
   for (let z = bounds.minZ + 40; z < bounds.maxZ - 40; z += 10) {

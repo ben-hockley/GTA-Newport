@@ -65,8 +65,8 @@ const box = (x: number, z: number, [ax, az]: Point, along: number, out: number):
 ];
 
 /** Everything at street level that a prop must keep out of. */
-function obstacles(layout: Layout, { works }: Built, ground: Ground): Obstacle[] {
-  const found: Obstacle[] = [];
+function obstacles(plan: Plan, layout: Layout, { works }: Built, ground: Ground): Obstacle[] {
+  const found: Obstacle[] = plan.reserved.map(({ id, corners }) => ({ what: id, corners }));
   for (const { id, plot, doors } of layout.placed) {
     for (const { corners } of footprints(plot)) found.push({ what: id, corners });
     for (const { x, z, outX, outZ, width } of doors) found.push({ what: `a door of ${id}`, corners: box(x, z, [outX, outZ], width / 2 + DOORWAY.aside, DOORWAY.out) });
@@ -213,7 +213,7 @@ export function buildCentre(): CentreFiles {
   const plots: Plot[] = layout.placed.map(({ plot }) => plot);
   const doorsteps = doorstepsOf(layout.placed.flatMap(({ plot, doors }) => doors.map((door) => ({ ...door, style: plot.style }))), (x, z) => ground.heightAt(x, z));
   const built = buildStructures(plan, siteOf(ground, plots), doorsteps);
-  const hits = finder(obstacles(layout, built, ground));
+  const hits = finder(obstacles(plan, layout, built, ground));
   const { file, kept, misplaced } = dressing(plan, dressStreets(map, profiles, streets).placements, inTraffic, hits);
   const spots = markSpots(plan, ground, layout, kept, built, hits);
   const groups = (value: object): string => `{\n${Object.entries(value).map(([name, list]) => `"${name}": ${lines(list as object[]).trimEnd()}`).join(',\n')}\n}\n`;

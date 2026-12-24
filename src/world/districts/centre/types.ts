@@ -45,8 +45,6 @@ export interface Single {
   shopfront?: boolean;
   /** Height of the ground floor, where the ground's own will not do. */
   y?: number;
-  /** It stands in for a landmark. Whoever builds that issue takes it away. */
-  until?: number;
 }
 
 export type Paving = 'asphalt-worn' | 'paving-slabs' | 'paving-granite' | 'block-paving' | 'granite-setts' | 'grass';
@@ -118,6 +116,8 @@ export interface Plan {
   stairs: Stairs[];
   rows: Row[];
   singles: Single[];
+  /** Convex places where a landmark of `src/world/landmarks/centre/` stands. Buildings and props keep out. */
+  reserved: { id: string; corners: Point[] }[];
   /** Props by hand, as in `docs/props.md`. `tools/districts/centre.ts` adds what stands in a doorway or in a wall to `clear`. */
   props: {
     clear: { x: number; z: number; radius: number; props?: string[] }[];

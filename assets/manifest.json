@@ -2703,6 +2703,503 @@
       }
     },
     {
+      "id": "landmark-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/bridge.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "deck": [
+            [0, 0.975],
+            [10, 0.918],
+            [20.01, 1.066],
+            [30.01, 1.418],
+            [40.01, 1.882],
+            [50.01, 2.384],
+            [60.02, 2.862],
+            [70.02, 3.283],
+            [80.02, 3.624],
+            [90.02, 3.863],
+            [100.03, 3.983],
+            [110.03, 3.977],
+            [120.03, 3.844],
+            [130.04, 3.59],
+            [140.04, 3.23],
+            [150.04, 2.783],
+            [160.04, 2.256],
+            [170.05, 1.603],
+            [180.05, 0.758],
+            [190.05, -0.167],
+            [200.05, -0.91],
+            [210.06, -1.352]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [144, 23.03, 26.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 50000 },
+        { "triangles": 20000 },
+        { "triangles": 5000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/bridge.glb",
+      "built": {
+        "key": "1b3b6c4c046b83acc2d423ff5abefedf5918477aced935611cfa3c60d481cb9f",
+        "triangles": [43792, 17908, 4096],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/bridge.glb",
+            "bytes": 1214176,
+            "sha256": "4b6cabb37b4684afbc1b9711282cc14f80f7db93fc48f6f118baef7b07c74951"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-castle",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/castle.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [54.6, 22.83, 23.47],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 10000 },
+        { "triangles": 3000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/castle.glb",
+      "built": {
+        "key": "5b06e6b283ed0d9dfcd90eabecd1f4cc7b2d663963c55544b1347f0fa447c192",
+        "triangles": [28988, 7212, 1618],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/castle.glb",
+            "bytes": 977372,
+            "sha256": "a4de44b32b736145b7f13c257f532b8d8aebc1b7d1018da2fa9fd5fb065ad29d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-market",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/market.py",
+        "modules": [
+          "parts.py",
+          "fronts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [30.58, 43.6, 48.78],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 14000 },
+        { "triangles": 2000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/market.glb",
+      "built": {
+        "key": "c245937f0141e6df7a3c9dabf261ac5f18cd0564c2a14760beea18f7c52f476f",
+        "triangles": [56629, 12147, 1266],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/market.glb",
+            "bytes": 1632860,
+            "sha256": "8e49698347d870f737c62993abf5510bdaa1731c5e5e43037e91f293dba715e9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-station",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [33.2, 28.95, 77.55],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 9000 },
+        { "triangles": 2000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/station.glb",
+      "built": {
+        "key": "74eb70066be97c5ac1344d36b2554d6736e0db57441bd09a423e5f091e888b5f",
+        "triangles": [20096, 6834, 1366],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/station.glb",
+            "bytes": 590124,
+            "sha256": "6c93117d367fcbdb8b876d0fc2f1a533b8ee9c112a234a0b8b692d64d7f0fb2f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-steel-wave",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/wave.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [35.51, 14.7, 16.84],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 2000 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/steel-wave.glb",
+      "built": {
+        "key": "023fcc8899c7c4df97ca4005831021577b558eb3333c100d43f81fbb88bdc341",
+        "triangles": [2546, 1196, 512],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/steel-wave.glb",
+            "bytes": 114768,
+            "sha256": "04c11e127f60bc6fad34809eb0aa5f318daede3fa5f4c43698e4f7531315f5c3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-underpass-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/underpass.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "floor": [
+            [1, 1.17],
+            [23, -1.1],
+            [47, -1.1],
+            [60, -0.2]
+          ],
+          "roof": [25, 45],
+          "soffit": 1.37,
+          "road": 1.66,
+          "paved": [],
+          "ground": {
+            "left": [
+              [0, 1.32],
+              [2, 1.22],
+              [4, 1.13],
+              [6, 1.02],
+              [8, 0.93],
+              [10, 0.82],
+              [12, 0.79],
+              [14, 0.93],
+              [16, 1.07],
+              [18, 1.2],
+              [20, 1.36],
+              [22, 1.51],
+              [24, 1.75],
+              [26, 1.68],
+              [28, 1.53],
+              [30, 1.61],
+              [32, 1.66],
+              [34, 1.69],
+              [36, 1.69],
+              [38, 1.66],
+              [40, 1.61],
+              [42, 1.53],
+              [44, 1.65],
+              [46, 1.71],
+              [48, 1.52],
+              [50, 1.35],
+              [52, 1.2],
+              [54, 1.02],
+              [56, 0.62],
+              [58, 0.14],
+              [60, -0.14],
+              [62, -0.21]
+            ],
+            "right": [
+              [0, 0.86],
+              [2, 0.78],
+              [4, 0.7],
+              [6, 0.63],
+              [8, 0.77],
+              [10, 0.92],
+              [12, 1.05],
+              [14, 1.19],
+              [16, 1.33],
+              [18, 1.47],
+              [20, 1.66],
+              [22, 1.85],
+              [24, 2.03],
+              [26, 2.06],
+              [28, 1.92],
+              [30, 2],
+              [32, 2.05],
+              [34, 2.07],
+              [36, 2.07],
+              [38, 2.05],
+              [40, 1.99],
+              [42, 1.91],
+              [44, 2.04],
+              [46, 2.02],
+              [48, 1.85],
+              [50, 1.67],
+              [52, 1.48],
+              [54, 1.28],
+              [56, 0.69],
+              [58, -0.07],
+              [60, -0.54],
+              [62, -0.6]
+            ]
+          },
+          "signs": [
+            [
+              "OLD GREEN",
+              "Y BONT · THE BRIDGE"
+            ],
+            [
+              "OLD GREEN",
+              "Y CASTELL · THE CASTLE"
+            ]
+          ],
+          "mural": [26, 44],
+          "ends": [1.2, -0.4]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.8, 4.7, 62.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 5000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/underpass-bridge.glb",
+      "built": {
+        "key": "e617b633614b7658a59a0d54abcc1de8169f6f47e5552a0a6ea2d808832b7279",
+        "triangles": [5889, 1832, 1388],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/underpass-bridge.glb",
+            "bytes": 150140,
+            "sha256": "f1462b62e6ab9da9451a93ec9a7df7838385954456c14ba49ef1e884516f9b0f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-underpass-station",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/underpass.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "floor": [
+            [0.4, 1.62],
+            [6.8, -1.75],
+            [35, -1.75],
+            [58, 1.27]
+          ],
+          "stairs": [0.4, 6.8],
+          "roof": [8.5, 33],
+          "soffit": 0.68,
+          "road": 0.97,
+          "paved": [
+            [8.5, 13],
+            [28.5, 33]
+          ],
+          "ground": {
+            "left": [
+              [0, 1.72],
+              [2, 1.59],
+              [4, 1.46],
+              [6, 1.35],
+              [8, 1.23],
+              [10, 1.26],
+              [12, 1.18],
+              [14, 1.05],
+              [16, 0.99],
+              [18, 1.05],
+              [20, 1.1],
+              [22, 1.28],
+              [24, 1.15],
+              [26, 1.12],
+              [28, 1.1],
+              [30, 1.07],
+              [32, 1.21],
+              [34, 1.33],
+              [36, 1.29],
+              [38, 1.43],
+              [40, 1.56],
+              [42, 1.7],
+              [44, 1.73],
+              [46, 1.63],
+              [48, 1.52],
+              [50, 1.42],
+              [52, 1.33],
+              [54, 1.23],
+              [56, 1.28],
+              [58, 1.35],
+              [60, 1.4]
+            ],
+            "right": [
+              [0, 1.73],
+              [2, 1.46],
+              [4, 1.3],
+              [6, 1.3],
+              [8, 1.19],
+              [10, 1.15],
+              [12, 1.04],
+              [14, 0.98],
+              [16, 1.03],
+              [18, 1.2],
+              [20, 1.2],
+              [22, 1.03],
+              [24, 0.99],
+              [26, 0.94],
+              [28, 1.04],
+              [30, 1.09],
+              [32, 1.2],
+              [34, 1.19],
+              [36, 1.33],
+              [38, 1.46],
+              [40, 1.6],
+              [42, 1.69],
+              [44, 1.59],
+              [46, 1.49],
+              [48, 1.39],
+              [50, 1.3],
+              [52, 1.21],
+              [54, 1.11],
+              [56, 1.02],
+              [58, 0.93],
+              [60, 0.87]
+            ]
+          },
+          "signs": [
+            [
+              "OLD GREEN",
+              "Y CASTELL · THE CASTLE"
+            ],
+            [
+              "OLD GREEN",
+              "YR ORSAF · THE STATION"
+            ]
+          ],
+          "ends": [1.8, 1.22]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.8, 5.06, 60.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 5000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/underpass-station.glb",
+      "built": {
+        "key": "ebfda0e2d38a8bca47e0f6bba1b740388dd8376b6348d26290206a0bb9311080",
+        "triangles": [4868, 1928, 1416],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/underpass-station.glb",
+            "bytes": 131204,
+            "sha256": "8f11b7ac950116f2b8fda79075f0a41bcd2c239e07be80bcea9aba56e317f64c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-westgate-hotel",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/hotel.py",
+        "modules": [
+          "parts.py",
+          "fronts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.78, 23.1, 17.73],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 7000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/westgate-hotel.glb",
+      "built": {
+        "key": "9f0f3265869fcd9de1689d95220ed27d277c1780781d81df6d68dd4b71de980d",
+        "triangles": [13477, 5742, 751],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/westgate-hotel.glb",
+            "bytes": 492352,
+            "sha256": "22b006702656f17c172bba9a73475ccb2bffc645d10e108a50445435d067c506"
+          }
+        ]
+      }
+    },
+    {
       "id": "painted-brick",
       "kind": "material",
       "source": {

@@ -21,12 +21,14 @@ const text = (file: string): string => readFileSync(file, 'utf8').replaceAll('\r
 export function keyOf(asset: AssetEntry): string {
   const parts: unknown[] = [PIPELINE_VERSION, { ...asset, built: undefined }];
   if (asset.source.type === 'blender') {
+    const { script } = asset.source;
     const lib = path.join(ROOT, 'tools/blender/lib');
     const modules = readdirSync(lib).filter((name) => name.endsWith('.py')).toSorted();
     const files = [
-      inside(ROOT, asset.source.script),
+      inside(ROOT, script),
       path.join(ROOT, 'tools/blender/run.py'),
       ...modules.map((name) => path.join(lib, name)),
+      ...(asset.source.modules ?? []).map((name) => inside(ROOT, path.join(path.dirname(script), name))),
     ];
     parts.push(...files.map(text));
   }

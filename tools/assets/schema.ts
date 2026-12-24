@@ -26,8 +26,8 @@ export type Source =
   | { type: 'download'; page: string; files: DownloadedFile[] }
   /** Files the owner put in `assets/raw/` by hand, because they need a login. Paths start there. */
   | { type: 'raw'; page: string; files: SourceFile[] }
-  /** A Blender script in `tools/blender/`, run with `params`. */
-  | { type: 'blender'; script: string; params?: Record<string, unknown> }
+  /** A Blender script in `tools/blender/`, run with `params`. `modules` are files beside it that it imports. */
+  | { type: 'blender'; script: string; modules?: string[]; params?: Record<string, unknown> }
   /** Made by the pipeline itself, from nothing. Sounds only. */
   | { type: 'script'; script: string; files: [] };
 
@@ -52,6 +52,8 @@ interface Entry {
    * which happens on dark or smooth surfaces.
    */
   fineColor?: boolean;
+  /** Keeps a model's UVs although its file has no textures, because the game gives it library materials. */
+  keepUvs?: boolean;
   /** Why this asset may use textures over 2048 pixels. */
   textureExemption?: string;
   built?: Built;
