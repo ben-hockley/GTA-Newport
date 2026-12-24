@@ -19,7 +19,7 @@ STONE = "rubble-stone #6a6660"
 PALE = "bath-stone #cdbf9f"
 SHOP = "render #cfc6ae"
 PAINT = "painted-metal #dcd9cd"
-BLUE = "painted-metal #2b459a"
+BLUE = "painted-metal #2a4189"
 GOLD = "painted-metal #a98a45"
 SLATE = "slate-roof"
 LEAD = "painted-metal #62686b"
@@ -384,7 +384,7 @@ def porch(m: Model) -> None:
                         r = size * scale * (1 - q / 760)
                         angle = -a - math.pi / 2 + side * turn * math.radians(q)
                         path.append((cx + r * math.cos(angle), cy + r * math.sin(angle), face))
-                    m.rod(SCROLL, path, 0.02, 4, up=(0, 0, 1))
+                    m.rod(SCROLL, path, 0.03, 4, up=(0, 0, 1))
         top = base + rise
         m.rod(SCROLL, [(0, top, face), (0, top + 1.35, face)], 0.03, 5, up=(0, 0, 1))
         m.turned(SCROLL, [(0.03, top + 0.95), (0.1, top + 1.05), (0.03, top + 1.15), (0.02, top + 1.35), (0, top + 1.6)], 6, 0, face)

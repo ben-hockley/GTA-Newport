@@ -2861,13 +2861,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/chartists.glb",
       "built": {
-        "key": "9633e7917818cab9e9a619a85b00b39f33489386ff41256a8f98f9e070ec7652",
+        "key": "a915a2b8efccc84cd2ca9b116460f172e6d61da2906e36cdb6cc84bf16ce9e27",
         "triangles": [41970, 12476, 2995],
         "files": [
           {
             "path": "assets/landmarks/centre/chartists.glb",
-            "bytes": 1004204,
-            "sha256": "fb439618d2da92e31751a7f5c7503173c444b111489b73142636269fd17f4304"
+            "bytes": 1004260,
+            "sha256": "cb44f05e5e2b2b98894f453ae0a09ff1c07ba9fe9c4989f2840d87bd4db94a5e"
           }
         ]
       }
@@ -3130,13 +3130,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/morgan.glb",
       "built": {
-        "key": "660801bb7c6806afe2470833e1c060b1b25922b92c98d45d920ffc714cc2dc5d",
+        "key": "2e882b6b0cbd58e9eb97ff74bd983ff797d8ac865e5cb99647377b7f44675288",
         "triangles": [12402, 3291, 930],
         "files": [
           {
             "path": "assets/landmarks/centre/morgan.glb",
             "bytes": 295180,
-            "sha256": "4f854a6b97b4724f9f59559fca2c3eb8dc0eaf4333045579619f1f10d86582a8"
+            "sha256": "12f2b50042368e0f29eb0be8c7728007d50afd682fa30ef353ab0323c1f3feee"
           }
         ]
       }
@@ -3385,13 +3385,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/transporter-clock.glb",
       "built": {
-        "key": "3afbc2ed79313ab2c8db63f1e1f2ca5f7a0512e49a7958ffc4f8416147c13232",
+        "key": "41e1d3fe2ab7ad0e849d59d4ce904f5d236b429b8fcf0e66ccc11e237e07eb91",
         "triangles": [7802, 3634, 292],
         "files": [
           {
             "path": "assets/landmarks/centre/transporter-clock.glb",
-            "bytes": 263892,
-            "sha256": "e378665ec3b5eb97f83b75efc76e2fa559b26036ad69e3c161b357535fb9ef7f"
+            "bytes": 266824,
+            "sha256": "5096ccb06262729d279c78ecac53738f031ea437f1186892248ee7a881c4e734"
           }
         ]
       }
@@ -3719,13 +3719,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/westgate-hotel.glb",
       "built": {
-        "key": "7d9f4ad8cffb8feae586fda478ab86a21e9c16e10512fc152793dc9ce3a7afb9",
+        "key": "49b8fa8a520f4db408e7bd30cd7090d49c7c4bd7e02055027ba8429fae454deb",
         "triangles": [26041, 7101, 807],
         "files": [
           {
             "path": "assets/landmarks/centre/westgate-hotel.glb",
-            "bytes": 793992,
-            "sha256": "b2beeb6694afde3fe4a1400574aa04c7273df7d2cd93a9b673f831f43dda83f8"
+            "bytes": 794524,
+            "sha256": "9a38b75d3a5b306a6c1ca0d15a796fdaf9d2a07c5d4cd9ac529b33fb67385c6b"
           }
         ]
       }

@@ -13,7 +13,7 @@ from figures import joint, person  # noqa: E402
 from mathutils import Matrix  # noqa: E402
 from parts import Model, build_levels  # noqa: E402
 
-BRONZE = "painted-metal #5b8a7b"
+BRONZE = "painted-metal #48695f"
 """Green with age."""
 GRANITE = "dressed-stone"
 CUT = "painted-metal #1c1e1e"

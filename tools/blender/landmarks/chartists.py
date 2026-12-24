@@ -13,8 +13,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from figures import gown, joint, person  # noqa: E402
 from parts import Model, build_levels  # noqa: E402
 
-BRONZE = "painted-metal #7a6146"
-WORN = "painted-metal #e6c88c"
+BRONZE = "painted-metal #94784f"
+WORN = "painted-metal #f0d8a0"
 """Where hands have rubbed the bronze bright."""
 STONE = "dressed-stone"
 SCALE = 1.4
@@ -46,9 +46,9 @@ def plinth(m: Model) -> None:
     m.add(BRONZE, points, faces)
     if m.far:
         return
-    m.box(BRONZE, -1.5, 1.5, 0.4, 0.78, 1.42, 1.475, skip="k", chamfer=0.015)
-    m.text(WORN, "THE PEOPLE'S CHARTER 1839", 0.13, 0, 0.6, 1.475, 0.015)
-    m.text(WORN, "SIARTER Y BOBL", 0.11, 0, 0.45, 1.475, 0.015)
+    m.box(BRONZE, -1.75, 1.75, 0.36, 0.82, 1.42, 1.475, skip="k", chamfer=0.015)
+    m.text(WORN, "THE PEOPLE'S CHARTER 1839", 0.165, 0, 0.61, 1.475, 0.015)
+    m.text(WORN, "SIARTER Y BOBL", 0.13, 0, 0.42, 1.475, 0.015)
 
 
 def banner(m: Model, foot, top) -> None:

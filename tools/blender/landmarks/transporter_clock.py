@@ -14,6 +14,7 @@ from parts import Model, build_levels  # noqa: E402
 
 STEEL = "painted-metal #c9cfd2"
 BLUE = "painted-metal #3f6f93"
+CREAM = "painted-metal #ece6d4"
 DARK = "painted-metal #23282c"
 FACE = "light-sign"
 BASE = "dressed-stone"
@@ -103,7 +104,7 @@ def clock(m: Model) -> None:
     if not m.far:
         for dx in (-0.85, 0.85):
             for dz in (-0.42, 0.42):
-                m.rod(DARK, [(x + dx, floor + 0.05, dz), (x + dx * 0.35, BOOM - 0.65, dz * 0.7)], 0.014, 3, up=(0, 0, 1))
+                m.rod(DARK, [(x + dx, floor + 0.05, dz), (x + dx * 0.35, BOOM - 0.65, dz * 0.7)], 0.024, 3, up=(0, 0, 1))
         for dz in (-0.47, 0.47):
             m.bar(STEEL, (x - 0.93, floor + 0.5, dz), (x + 0.93, floor + 0.5, dz), 0.03)
             if m.near:
@@ -113,7 +114,7 @@ def clock(m: Model) -> None:
         m.box("light-lantern", x - 0.2, x + 0.2, floor + 0.86, floor + 0.93, -0.36, 0.36)
         for side in (-1, 1):
             with m.at(side * HALF, 0, 0):
-                m.text(DARK, "1839" if side > 0 else "FROST", 0.24, 0, 0.16, 1.15, 0.012)
+                m.text(CREAM, "1839" if side > 0 else "FROST", 0.3, 0, 0.12, 1.15, 0.012)
 
 
 def solid(m: Model) -> None:
