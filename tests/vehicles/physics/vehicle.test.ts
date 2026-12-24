@@ -84,6 +84,16 @@ describe.each(MODELS)('the %s on flat ground', (model) => {
       return undefined;
     });
     expect(roll).toBeGreaterThan(3.5);
+    // Outwards: to the left in a right-hand bend.
+    expect(new Vector3(1, 0, 0).applyQuaternion(car.rotation).y).toBeGreaterThan(0.04);
+    // The nose goes down under the brakes and up under power.
+    const nose = (): number => new Vector3(0, 0, -1).applyQuaternion(car.rotation).y;
+    car.setControls(controls({ throttle: 1 }));
+    ground.run(2);
+    expect(nose()).toBeGreaterThan(0.004);
+    car.setControls(controls({ brake: 1 }));
+    ground.run(0.5);
+    expect(nose()).toBeLessThan(-0.025);
   });
 
   it('steers right for right, and back to straight', async () => {
