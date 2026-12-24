@@ -72,13 +72,13 @@ function clump(x: number, z: number, radius: number, count: number, kinds: reado
 const BANKS: readonly Box[] = [[-75, 1140, 58, 1312], [258, 1140, 415, 1312]];
 for (const [x0, z0, x1, z1] of BANKS) {
   const spot = (): [number, number] => [x0 + random() * (x1 - x0), z0 + random() * (z1 - z0)];
-  for (let i = 0; i < 40; i++) clump(...spot(), 3 + random() * 7, 17, ['grass-long', 'grass-long', 'grass', 'weeds-tall']);
-  for (let i = 0; i < 9; i++) clump(...spot(), 3 + random() * 4, 6, ['shrub', 'shrub', 'weeds-tall', 'hedge-low'], 1.5);
-  for (let i = 0; i < 9; i++) clump(...spot(), 5, 2, ['tree-birch', 'shrub', 'tree-birch-bare'], 3.5);
+  for (let i = 0; i < 24; i++) clump(...spot(), 3 + random() * 6, 10, ['grass-long', 'grass-long', 'grass', 'weeds-tall']);
+  for (let i = 0; i < 7; i++) clump(...spot(), 3 + random() * 3, 4, ['shrub', 'shrub', 'weeds-tall', 'hedge-low'], 1.5);
+  for (let i = 0; i < 7; i++) clump(...spot(), 5, 2, ['tree-birch', 'shrub', 'tree-birch-bare'], 3.5);
 }
 // Along the feet of the walls, where nobody mows.
 for (const side of [-1, 1]) {
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 14; i++) {
     put(random() < 0.4 ? 'weeds-tall' : 'grass-long', 8 - random() * 55, 1225 + side * (9 + random() * 4), random() * 360, 0.3, 0.7 + random() * 0.4);
     put(random() < 0.4 ? 'weeds-tall' : 'grass-long', 336 + random() * 45, 1225 + side * (9 + random() * 4), random() * 360, 0.3, 0.7 + random() * 0.4);
   }
@@ -92,10 +92,9 @@ function fence(prop: PropName, from: readonly [number, number], to: readonly [nu
   for (let i = 0; i < n; i++) if (random() > gaps) put(prop, from[0] + (dx * (i + 0.5)) / n, from[1] + (dz * (i + 0.5)) / n, turn, 0.2);
 }
 // The works yards north of both landings, with what the docks left behind.
-fence('fence-palisade', [-34, 1196], [44, 1196], 2.03);
+fence('fence-palisade', [-34, 1196], [24, 1196], 2.03);
 fence('fence-palisade', [-34, 1160], [-34, 1196], 2.03);
-fence('fence-palisade', [342, 1200], [402, 1200], 2.03);
-fence('fence-palisade', [342, 1160], [342, 1200], 2.03);
+fence('fence-palisade', [342, 1200], [380, 1200], 2.03);
 for (const [x, z] of [[-22, 1184], [6, 1178], [30, 1186], [356, 1186], [382, 1178]] as const) {
   const kinds: readonly PropName[] = ['cable-drum', 'pallets', 'oil-drum', 'tyres', 'pallets', 'barrier-concrete', 'skip'];
   for (let i = 0; i < 6; i++) {
