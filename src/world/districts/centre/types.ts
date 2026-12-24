@@ -89,6 +89,19 @@ export interface Stairs {
   top: number;
 }
 
+/** Steps up to a door, which `tools/districts/centre.ts` works out. */
+export interface Doorstep {
+  /** Middle of the door, at the height of the floor. */
+  x: number;
+  y: number;
+  z: number;
+  /** Out of the door, a unit vector. */
+  out: [number, number];
+  width: number;
+  /** From the pavement up to the floor. */
+  rise: number;
+}
+
 export type SpotKind = 'phone' | 'smoke' | 'sit' | 'window-shop' | 'chat' | 'busk' | 'shelter' | 'lean';
 
 export interface Plan {

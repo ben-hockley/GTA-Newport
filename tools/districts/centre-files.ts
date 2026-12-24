@@ -6,7 +6,7 @@ import { Ground } from '../../src/world/districts/centre/ground.ts';
 import { footprints, Layout, overlap } from '../../src/world/districts/centre/layout.ts';
 import { siteOf } from '../../src/world/districts/centre/site.ts';
 import type { Spots } from '../../src/world/districts/centre/spots.ts';
-import { baysOf, buildStructures, type Built, carParkOutline } from '../../src/world/districts/centre/structures.ts';
+import { baysOf, buildStructures, type Built, carParkOutline, doorstepsOf } from '../../src/world/districts/centre/structures.ts';
 import { bays as carParkBays } from '../../src/world/districts/centre/car-park.ts';
 import type { Plan, Point } from '../../src/world/districts/centre/types.ts';
 import { PROPS } from '../../src/world/props/catalogue.ts';
@@ -206,14 +206,15 @@ export function buildCentre(): CentreFiles {
   const onRoad = (x: number, z: number): boolean => surface.heightAt(x, z, terrain.heightAt(x, z) + 1.5) !== undefined;
   const layout = new Layout(plan, map.roads, ground, onRoad, [{ id: 'car-park', corners: carParkOutline(plan) }]);
   const plots: Plot[] = layout.placed.map(({ plot }) => plot);
-  const built = buildStructures(plan, siteOf(ground, plots));
+  const doorsteps = doorstepsOf(layout.placed.flatMap(({ plot, doors }) => doors.map((door) => ({ ...door, style: plot.style }))), (x, z) => ground.heightAt(x, z));
+  const built = buildStructures(plan, siteOf(ground, plots), doorsteps);
   const hits = finder(obstacles(layout, built, ground));
   const { file, kept, misplaced } = dressing(plan, dressStreets(map, profiles, streets).placements, hits);
   const spots = markSpots(plan, ground, layout, kept, built, hits);
   const groups = (value: object): string => `{\n${Object.entries(value).map(([name, list]) => `"${name}": ${lines(list as object[]).trimEnd()}`).join(',\n')}\n}\n`;
   return {
     plan, ground, onRoad, layout, built, props: kept, spots, misplaced,
-    files: { 'buildings.json': lines(plots), 'props.json': groups(file), 'spots.json': groups(spots) },
+    files: { 'buildings.json': lines(plots), 'doorsteps.json': lines(doorsteps), 'props.json': groups(file), 'spots.json': groups(spots) },
     dropped: layout.dropped,
   };
 }

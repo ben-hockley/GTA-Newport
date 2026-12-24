@@ -2,6 +2,7 @@ import RAPIER, { type RigidBody } from '@dimforge/rapier3d-compat';
 import { BufferAttribute, BufferGeometry, Color, DoubleSide, type Material, Mesh, MeshStandardNodeMaterial } from 'three/webgpu';
 import { uniform, vec3 } from 'three/tsl';
 import buildings from '../../../../data/districts/centre/buildings.json';
+import doorstepsJson from '../../../../data/districts/centre/doorsteps.json';
 import planJson from '../../../../data/districts/centre/plan.json';
 import type { System, World } from '../../../engine/contracts.ts';
 import { type Lamp, lamps } from '../../../engine/lamps.ts';
@@ -15,12 +16,13 @@ import { loadTerrain } from '../../terrain/load.ts';
 import { Ground, type Piece } from './ground.ts';
 import { alleys, siteOf } from './site.ts';
 import { buildStructures } from './structures.ts';
-import type { Paving, Plan } from './types.ts';
+import type { Doorstep, Paving, Plan } from './types.ts';
 import type { Batch, Finish, Works } from './works.ts';
 
 // The JSON's strings and pairs are wider than the types, which `tests/world/districts/centre.test.ts` checks.
 const plan = planJson as unknown as Plan;
 const plots = buildings as unknown as readonly Plot[];
+const doorsteps = doorstepsJson as unknown as readonly Doorstep[];
 
 const SURFACE: Record<Paving, 'asphalt' | 'paving' | 'grass'> = {
   'asphalt-worn': 'asphalt',
@@ -85,7 +87,7 @@ class Centre implements System {
     this.#world = world;
     const [{ near }, { surface }] = await Promise.all([loadTerrain(), loadRoads()]);
     const ground = new Ground({ terrain: (x, z) => near.heightAt(x, z), road: (x, z, ceiling) => surface.heightAt(x, z, ceiling) });
-    const { works, lamps: lights } = buildStructures(plan, siteOf(ground, plots));
+    const { works, lamps: lights } = buildStructures(plan, siteOf(ground, plots), doorsteps);
     const pieces = [...plan.blocks.map(({ corners }) => ground.sheet(corners)), ...[...alleys(plan), ...plan.zones].map((zone, i) => ground.zone(zone, i % 4))];
 
     this.#makeGroundSolid(world, pieces);

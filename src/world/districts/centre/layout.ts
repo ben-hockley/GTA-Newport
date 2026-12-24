@@ -102,9 +102,10 @@ export class Layout {
     }
   }
 
-  #single({ id, x, z, faces, width, depth, seed, y, until: _, ...rest }: Single): void {
+  #single({ id, x, z, faces, width, depth, seed, y, ...rest }: Single): void {
     const turn = (-faces * Math.PI) / 180;
-    const plot: Plot = { x, y: y ?? this.#ground.heightAt(x, z), z, turn, width, depth, seed, ...rest };
+    const plot: Plot & Pick<Single, 'until'> = { x, y: y ?? this.#ground.heightAt(x, z), z, turn, width, depth, seed, ...rest };
+    delete plot.until;
     if (!this.#free(id, plot)) this.clashes.push(id);
     this.#add(id, plot, y !== undefined);
   }

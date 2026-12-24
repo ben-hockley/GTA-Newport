@@ -149,11 +149,12 @@ export function buildCarPark(f: Frame, { street, back }: { street: number; back:
 
   buildStairs(f, top);
   lights.push(...buildSign(f, top));
-  // Two lamps on the top deck.
-  for (const x of [12, 46]) {
-    f.box(STEEL, [x - 0.07, x + 0.07], [top, top + 5], [middle - 0.07, middle + 0.07]);
-    f.box(STEEL, [x - 0.12, x + 0.12], [top + 4.95, top + 5.05], [middle - 1.5, middle + 1.5], { ghost: true });
-    for (const z of [middle - 1.4, middle + 1.4]) lights.push({ position: f.world(x, top + 4.9, z), colour: '#ffd9a0', candela: 20, range: 22, angle: 1.3 });
+  // Two lamps on the top deck, on the walls at the ends of the ramp's opening, out of the way of cars.
+  for (const x of [ramp.x[0] - 0.09, ramp.x[1] - 1]) {
+    const foot = x < ramp.x[0] ? middle : ramp.z[1] + 0.09;
+    f.box(STEEL, [x - 0.07, x + 0.07], [top, top + 5], [foot - 0.07, foot + 0.07]);
+    f.box(STEEL, [x - 0.12, x + 0.12], [top + 4.95, top + 5.05], [foot - 1.5, foot + 1.5], { ghost: true });
+    for (const z of [foot - 1.4, foot + 1.4]) lights.push({ position: f.world(x, top + 4.9, z), colour: '#ffd9a0', candela: 20, range: 22, angle: 1.3 });
   }
   return lights;
 }
@@ -195,7 +196,9 @@ export function flight(f: Frame, [ax, ay]: Range, [bx, by]: Range, [z0, z1]: Ran
     const y = ay + dy * (i + 1);
     f.box(finish, [Math.min(xa, xb), Math.max(xa, xb)], [y - 0.2, y], [z0, z1], { ghost: true });
   }
-  f.beam(finish, [ax, ay, (z0 + z1) / 2], [bx, by, (z0 + z1) / 2], z1 - z0, 0.15, { top: true, hidden: true });
+  // It starts a little lower, so that there is no edge to climb where the ground is uneven.
+  const lead = 0.4 / Math.abs(bx - ax);
+  f.beam(finish, [ax - (bx - ax) * lead, ay - (by - ay) * lead, (z0 + z1) / 2], [bx, by, (z0 + z1) / 2], z1 - z0, 0.15, { top: true, hidden: true });
 }
 
 /** A tall lit P over the way in. */

@@ -1,8 +1,10 @@
 /** Everything in the centre that is neither a generated building nor a prop: car park, glass roof, walkways, stairs, walls and monuments. */
 import type { LampOptions } from '../../../engine/lamps.ts';
+import type { BuildingStyle } from '../../buildings/plot.ts';
 import { Path } from '../../props/scatter.ts';
 import { buildCarPark, CAR_PARK, flight } from './car-park.ts';
-import type { Plan, Point } from './types.ts';
+import type { Door } from './doors.ts';
+import type { Doorstep, Plan, Point } from './types.ts';
 import { type Finish, Works } from './works.ts';
 
 /** What these stand on. */
@@ -31,7 +33,7 @@ export function carParkOutline({ carPark }: Pick<Plan, 'carPark'>): Point[] {
   });
 }
 
-export function buildStructures(plan: Plan, site: Site): Built {
+export function buildStructures(plan: Plan, site: Site, doorsteps: readonly Doorstep[]): Built {
   const works = new Works();
   const lamps: LampOptions[] = [];
 
@@ -50,7 +52,28 @@ export function buildStructures(plan: Plan, site: Site): Built {
   for (const walkway of plan.walkways) buildWalkway(works, walkway, site);
   for (const row of plan.parking) paintBays(works, row, site);
   for (const stairs of plan.stairs) buildStairs(works, stairs, site);
+  for (const doorstep of doorsteps) buildDoorstep(works, doorstep);
   return { works, lamps };
+}
+
+const STEP = { rise: 0.19, tread: 0.3 };
+
+/** Stone steps where a street falls away below a door. Most of the way down is steps, and the floor is the last. */
+function buildDoorstep(works: Works, { x, y, z, out, width, rise }: Doorstep): void {
+  const f = works.at([x, y, z], out);
+  const count = Math.ceil(rise / STEP.rise) - 1;
+  for (let i = 1; i <= count; i++) {
+    f.box('render #a09c90', [0, STEP.tread * i], [-rise - 0.4, (-rise * i) / (count + 1)], [-width / 2 - 0.15, width / 2 + 0.15]);
+  }
+}
+
+/** The doors that need steps. */
+export function doorstepsOf(doors: readonly (Door & { style: BuildingStyle })[], groundAt: Site['groundAt']): Doorstep[] {
+  return doors.flatMap(({ x, y, z, outX, outZ, width, style }) => {
+    const rise = y - groundAt(x + outX * 0.5, z + outZ * 0.5);
+    // Stone buildings bring their own.
+    return rise <= STEP.rise || style === 'civic-stone' ? [] : [{ x, y, z, out: [outX, outZ], width, rise }];
+  });
 }
 
 export const BAY = { width: 2.5, length: 4.8 };
