@@ -33,7 +33,7 @@ The bridges in the game are still plain decks without piers. The landmark bridge
 
 ## How it is drawn
 
-One flat sheet lies under the whole map, and dry land is higher everywhere. Its material lights it as silt with a mirror on top. Ripples are carried by a flow map made from the river's course and bed when the game starts. Rays through the finished picture add the banks and bridges to the sky's reflection. This happens within 230 m of the river and not on the `low` setting. It fades out in the wet, because the picture's own wet reflections cover the river then.
+One flat sheet lies under the whole map, and dry land is higher everywhere. It is cut into 100 m squares: as two huge triangles it jumped up and down by half a metre close to the camera. Its material lights it as silt with a mirror on top. Ripples are carried by a flow map made from the river's course and bed when the game starts. Rays through the picture of the frame before (`last-picture.ts`) add the banks and bridges to the sky's reflection. Copying the picture that is being drawn would mean stopping halfway, which cost more than 1 ms. This happens within 230 m of the river and not on the `low` setting. It fades out in the wet, because the picture's own wet reflections cover the river then.
 
 Raindrops make rings on the water, with `rings` from `src/engine/rain.ts`.
 
