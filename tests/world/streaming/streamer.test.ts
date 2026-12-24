@@ -4,6 +4,7 @@ import { city, ringRoad } from '../../../src/dev/streaming/city.ts';
 import { EventBus } from '../../../src/engine/events.ts';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { settings } from '../../../src/engine/settings.ts';
+import type { Plot } from '../../../src/world/buildings/plot.ts';
 import { buildingRow } from '../../../src/world/buildings/row.ts';
 import type { BuildRequest, BuildResult } from '../../../src/world/streaming/build.ts';
 import { Focus } from '../../../src/world/streaming/focus.ts';
@@ -13,7 +14,8 @@ import { type ChunkSource, Solids } from '../../../src/world/streaming/solids.ts
 import { Streamer } from '../../../src/world/streaming/streamer.ts';
 import { FRAME_BYTES, FRAME_MESHES, Uploads } from '../../../src/world/streaming/uploads.ts';
 import { fineReach } from '../../../src/world/streaming/view.ts';
-import type { Builder } from '../../../src/world/streaming/workers.ts';
+import { solidGroups, type SolidGroup } from '../../../src/world/streaming/shapes.ts';
+import { type Builder, BuildQueue } from '../../../src/world/streaming/workers.ts';
 import { map, profiles } from '../props/data.ts';
 
 const PATIENT = { timeout: 60_000 };
@@ -42,6 +44,14 @@ class SlowBuilder implements Builder {
       surfaces: [{ ...shape, name: level < 2 ? 'red-brick' : 'far', normal: new Int8Array(12), uv: new Float32Array(6), tint: new Uint8Array(12), grime: new Float32Array(3) }],
       ...(level === 0 ? { caster: { ...shape, position: new Float32Array(9), index: new Uint16Array(3) } } : {}),
     };
+    return this.#after(result);
+  }
+
+  solids(plots: readonly Plot[]): Promise<SolidGroup[]> {
+    return this.#after(solidGroups(plots));
+  }
+
+  #after<T>(result: T): Promise<T> {
     if (this.#frames === 0) return Promise.resolve(result);
     return new Promise((resolve) => {
       SlowBuilder.waiting.push({ frames: this.#frames, finish: () => { resolve(result); } });
@@ -183,12 +193,15 @@ test('chunks are announced once they are solid, and again before they go', PATIE
       return () => { sources.unloaded++; };
     },
   };
-  const solids = new Solids({ events, physics }, chunks, chunks.map((_, i) => (i === chunkIndex(10, 60) ? street : [])), [source], (error) => { throw error; });
+  const queue = new BuildQueue([new SlowBuilder(0)], (error) => { throw error; });
+  const solids = new Solids({ events, physics }, queue, chunks, chunks.map((_, i) => (i === chunkIndex(10, 60) ? street : [])), [source], (error) => { throw error; });
   const loaded = new Set<string>();
   let colliders = 0;
+  let announced = 0;
   events.on('chunkLoaded', ({ chunk }) => {
     expect(loaded.has(chunk.id)).toBe(false);
     loaded.add(chunk.id);
+    announced++;
     if (chunk.id === '0,0') colliders = physics.colliders.len();
   });
   events.on('chunkUnloaded', ({ chunk }) => {
@@ -199,7 +212,10 @@ test('chunks are announced once they are solid, and again before they go', PATIE
   const steps = async (count: number, speed: number): Promise<void> => {
     for (let i = 0; i < count; i++) {
       focus.move(focus.x + speed / 60, 60, 1 / 60);
+      announced = 0;
       solids.update(focus);
+      expect(announced).toBeLessThanOrEqual(1);
+      queue.pump();
       physics.step();
       await breathe();
     }
@@ -207,7 +223,7 @@ test('chunks are announced once they are solid, and again before they go', PATIE
   focus.move(30, 60, 0);
   await steps(30, 0);
   expect(solids.has(30, 60)).toBe(true);
-  expect(colliders).toBeGreaterThanOrEqual(street.length);
+  expect(colliders).toBe(1);
   expect(loaded.size).toBe(solids.count);
   await steps(900, 50);
   expect(solids.has(30, 60)).toBe(false);

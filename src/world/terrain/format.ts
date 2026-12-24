@@ -42,7 +42,7 @@ export const FAR: GridShape = {
   rows: (CHUNK_ROWS * CHUNK_SIZE + 2 * FAR_MARGIN) / FAR_STEP + 1,
 };
 
-/** Water levels in world metres. #18 moves the river's surface between them. */
+/** Water levels in world metres. `src/world/water/` moves the river's surface between them. */
 export const HIGH_WATER = -2.5;
 export const LOW_WATER = HIGH_WATER - 6;
 
