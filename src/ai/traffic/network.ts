@@ -91,6 +91,10 @@ export class Track {
 
   /** The speed in its tightest bend. */
   slowest = 0;
+  readonly minX: number;
+  readonly maxX: number;
+  readonly minZ: number;
+  readonly maxZ: number;
   readonly step: number;
   readonly count: number;
   readonly #x: Float32Array;
@@ -130,6 +134,10 @@ export class Track {
       this.#y[i] = a[1] + (b[1] - a[1]) * t;
       this.#z[i] = a[2] + (b[2] - a[2]) * t;
     }
+    this.minX = Math.min(...this.#x);
+    this.maxX = Math.max(...this.#x);
+    this.minZ = Math.min(...this.#z);
+    this.maxZ = Math.max(...this.#z);
     this.reserve = reserve;
   }
 
@@ -388,6 +396,28 @@ export class Network {
       if (where) track.conflicts.push({ other, ...where, merges: track.next[0] === other.next[0] });
     }
   }
+
+  /**
+   * The lane whose middle is nearest, out of those within `reach` metres that go more or less this way. Leaves the
+   * metres along it in `found.s`.
+   */
+  nearest(x: number, z: number, fx: number, fz: number, reach: number): Track | undefined {
+    let best: Track | undefined;
+    let least = reach * reach;
+    for (const track of this.tracks) {
+      if (x < track.minX - reach || x > track.maxX + reach || z < track.minZ - reach || z > track.maxZ + reach || track.bus) continue;
+      const s = track.nearest(x, z, track.length / 2, track.length);
+      track.at(s, mid);
+      const away = (mid.x - x) ** 2 + (mid.z - z) ** 2;
+      if (away >= least || mid.tx * fx + mid.tz * fz < 0.5) continue;
+      least = away;
+      best = track;
+      this.found.s = s;
+    }
+    return best;
+  }
+
+  readonly found = { s: 0 };
 
   of(id: string): Track {
     const track = this.#byId.get(id);

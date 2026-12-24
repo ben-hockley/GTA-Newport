@@ -8,6 +8,7 @@ import { Car, type Temper } from './car.ts';
 import { follow, free, halt, latest, timeFor } from './following.ts';
 import { SIZES } from './models.ts';
 import { type Coming, type Conflict, createSpot, lineAt, type Network, type Spot, type Stop, type Track } from './network.ts';
+import type { Bay, Parking } from './parking.ts';
 import { Steering } from './steering.ts';
 import { type Thing, Things } from './things.ts';
 
@@ -17,6 +18,8 @@ export const LOOK_EVERY = 3;
 const PLAN = 130;
 /** Metres that drivers look ahead for other things. */
 const SIGHT = 55;
+/** m/s that a car's speed changes in one step only if it touches something, and altogether for the driver to mind. */
+const [JOLT, CRASH] = [0.55, 1.1];
 /** Room to the side that drivers want, in metres. */
 const ELBOW = 0.3;
 /** m/s², as in `following.ts`. */
@@ -34,6 +37,10 @@ export interface Surroundings {
 export interface Hooks {
   /** A driver sounds the horn for some seconds. */
   horn?(car: Car, seconds: number): void;
+  /** Something hit it, or it hit something. `strength` is the change of speed in m/s. */
+  crash?(car: Car, strength: number): void;
+  /** It leaves the traffic. Called before its vehicle goes, if it does. */
+  gone?(car: Car): void;
   /** Reached the edge of the map, or cannot carry on. */
   end?(car: Car): void;
 }
@@ -53,9 +60,11 @@ export class Simulation {
   readonly cars: Car[] = [];
   readonly things = new Things();
   readonly hooks: Hooks = {};
-  /** Multiplies what tyres hold, from the weather, and how fast people dare to drive. */
-  grip = 1;
+  /** How fast people dare to drive in this weather, and how much longer than usual they keep their distance. */
   pace = 1;
+  caution = 1;
+  /** Where cars can park, if they may. */
+  parking: Parking | undefined;
   readonly #vehicles: Pick<VehicleSource, 'spawn' | 'remove'>;
   readonly #outside: Surroundings;
   readonly #random: () => number;
@@ -81,20 +90,49 @@ export class Simulation {
 
   add(model: string, track: Track, s: number, speed: number): Car {
     track.at(s, here);
-    const vehicle = this.#vehicles.spawn(model, here, Math.atan2(here.tx, -here.tz));
+    const car = this.#make(model, here, Math.atan2(here.tx, -here.tz));
+    car.route.push(track);
+    car.s = s;
+    car.v = speed;
+    car.vehicle.setKinematic(true);
+    this.#plan(car);
+    this.#list(car);
+    return car;
+  }
+
+  /** A car that stands in a bay. `seconds` later it drives off. */
+  park(model: string, bay: Bay, seconds: number): Car {
+    const car = this.#make(model, bay, bay.heading);
+    car.route.push(bay.track);
+    car.s = bay.s;
+    car.side = car.offset = bay.side;
+    car.bay = bay;
+    bay.car = car;
+    car.scenery = true;
+    car.mood = 'parked';
+    car.parked = seconds;
+    this.#rest(car);
+    return car;
+  }
+
+  #rest(car: Car): void {
+    pedals.brake = 0;
+    pedals.handbrake = true;
+    car.vehicle.setControls(pedals);
+    pedals.handbrake = false;
+    car.vehicle.lights.indicators = 'off';
+    car.vehicle.lights.head = false;
+  }
+
+  #make(model: string, at: Readonly<Vec3>, heading: number): Car {
+    const vehicle = this.#vehicles.spawn(model, at, heading);
     const random = this.#random;
     const temper: Temper = { pace: 0.88 + random() * 0.24, headway: 1 + random() * 0.8, pull: 1.5 + random() * 0.9, nerve: random() };
     const size = SIZES.get(model);
     if (!size) throw new Error(`There is no "${model}" in data/handling/`);
     const car = new Car(vehicle, size, temper, this.#made++);
-    car.route.push(track);
-    car.s = s;
-    car.v = speed;
-    vehicle.setKinematic(true);
-    this.#plan(car);
     this.cars.push(car);
     this.#byEntity.set(vehicle.entity, car);
-    this.#list(car);
     return car;
   }
 
@@ -105,6 +143,7 @@ export class Simulation {
     this.cars.splice(at, 1);
     this.#byEntity.delete(car.vehicle.entity);
     this.#letGo(car);
+    this.hooks.gone?.(car);
     if (car.vehicle.kinematic) car.vehicle.setKinematic(false);
   }
 
@@ -114,10 +153,13 @@ export class Simulation {
     this.cars.splice(at, 1);
     this.#byEntity.delete(car.vehicle.entity);
     this.#letGo(car);
+    this.hooks.gone?.(car);
     this.#vehicles.remove(car.vehicle.entity);
   }
 
   #letGo(car: Car): void {
+    if (car.bay?.car === car) car.bay.car = undefined;
+    car.bay = undefined;
     for (const track of [...car.route, ...car.tail]) this.#revoke(car, track);
     for (const track of this.#touched) drop(track.cars, car);
   }
@@ -131,8 +173,9 @@ export class Simulation {
     for (const car of this.cars) {
       if (car.mood === 'drives') {
         if ((this.#step + car.number) % LOOK_EVERY === 0) this.#look(car, dt * LOOK_EVERY);
-      } else {
-        car.accel = car.v > 0.1 ? -3.5 : -1;
+      } else if (car.mood === 'parked') this.#stay(car, dt);
+      else {
+        car.accel = car.v > 0.1 ? -5.5 : -1;
       }
     }
     // Backwards, because a car that has reached the end of its road goes.
@@ -166,8 +209,8 @@ export class Simulation {
   }
 
   #list(car: Car): void {
-    // Whoever has left its lane for good is a thing.
-    if (car.lost > 1 || car.mood === 'parked' || car.mood === 'left') return;
+    // Whoever has left its lane or stands after a crash is a thing, to be driven round.
+    if (car.lost > 1 || car.mood !== 'drives') return;
     this.#touch(car.track).cars.push(car);
     if (car.from) this.#touch(car.from).cars.push(car);
     let start = -car.s;
@@ -236,7 +279,8 @@ export class Simulation {
     const reach = track.nearest(car.vehicle.position.x, car.vehicle.position.z, car.s, 1);
     // The limit, bends on this lane and the next ones, and the weather.
     const pace = temper.pace * this.pace * (hurry ? 1.45 : 1);
-    let wanted = Math.min(track.limit * pace, track.speedAt(Math.min(reach, car.s)) * Math.max(1, pace));
+    const push = car.nudged > 0 ? 1.2 : 1;
+    let wanted = Math.min(track.limit * pace * push, track.speedAt(Math.min(reach, car.s)) * Math.max(1, pace));
     let start = track.length - car.s;
     for (let i = 1; i < car.route.length && start < 70; i++) {
       const next = car.route[i];
@@ -252,18 +296,20 @@ export class Simulation {
 
     const [lead, gap] = this.#leader(car);
     if (lead) {
-      const headway = hurry ? 0.6 : temper.headway;
+      const headway = hurry ? 0.6 : temper.headway * this.caution;
       const behind = follow(v, gap, Math.max(0, lead.v), 2, headway, temper.pull);
       if (behind < accel) {
-        car.blocker = lead;
         accel = behind;
         if (gap < 12) car.reason = lead.reason === 'signal' || lead.reason === 'turn' ? lead.reason : 'car';
       }
     }
     accel = Math.min(accel, this.#lines(car, dt));
     accel = Math.min(accel, this.#avoid(car, wanted));
+    if (car.bay) accel = Math.min(accel, this.#dock(car, car.bay));
+    else if (car.nudged > 0 && car.wantedSide === 0 && !car.from && !track.isJunction) car.wantedSide = -0.5;
+    if (car.dodge > 0) car.wantedSide = car.dodgeSide * Math.min(1.3, (track.width - car.size.width) / 2 + 0.5);
     car.accel = accel;
-    this.#overtake(car, lead, gap, wanted);
+    if (!car.bay) this.#overtake(car, lead, gap, wanted);
     this.#signalTurns(car);
     this.#wait(car, dt, lead, gap);
   }
@@ -290,7 +336,7 @@ export class Simulation {
           if (other !== car && other.track === sibling && other.s - other.half < split + 0.5) this.#consider(car, other, start + other.s);
         }
       }
-      if (found[0]) break;
+      if (found[1] < Infinity) break;
       start += track.length;
     }
     // Half in another lane, it has to mind those who are there too.
@@ -406,7 +452,7 @@ export class Simulation {
       const { other } = conflict;
       const into = timeFor(start + conflict.from - half, v, top);
       const out = latest(start + conflict.to + half, v, track.slowest);
-      for (const holder of other.holders) if (holder !== car && !this.#passes(car, holder, conflict, into, out, start + track.length)) { car.blocker=holder; return false; }
+      for (const holder of other.holders) if (holder !== car && !this.#passes(car, holder, conflict, into, out, start + track.length)) return false;
       // After somebody who has waited much longer.
       for (let i = 0; i < other.comingCount; i++) {
         const coming = other.coming[i];
@@ -519,10 +565,69 @@ export class Simulation {
         // Nose to nose, the one that came first goes on.
         if (inside && !first && gap < 1 && v < 0.3 && holder.v < 0.3) continue;
         accel = Math.min(accel, halt(v, Math.max(0, gap)));
-        car.blocker = holder;
       }
     }
     return accel;
+  }
+
+  // --- Bays --------------------------------------------------------------------------------------
+
+  /** Pulls in to a bay beside the lane. */
+  #dock(car: Car, bay: Bay): number {
+    const along = car.along(bay.track);
+    if (along === undefined || along > bay.s + 2.5 || car.panic > 0) {
+      if (bay.car === car) bay.car = undefined;
+      car.bay = undefined;
+      return Infinity;
+    }
+    const gap = bay.s - along;
+    if (gap > 30) return Infinity;
+    if (gap < 11) car.wantedSide = bay.side;
+    if (gap > 0.6 || car.v > 0.15) return Math.min(halt(car.v, Math.max(0, gap)), free(car.v, gap < 14 ? 3 : 7, 1.5));
+    this.#letGo(car);
+    car.bay = bay;
+    bay.car = car;
+    car.mood = 'parked';
+    car.side = car.offset;
+    car.sideSpeed = car.wantedSide = 0;
+    car.parked = 25 + this.#random() * 90;
+    car.accel = car.aim = car.v = 0;
+    this.#rest(car);
+    return -1;
+  }
+
+  /** Stands in a bay until it is time to go, and there is a gap in the traffic. */
+  #stay(car: Car, dt: number): void {
+    car.accel = 0;
+    car.parked -= dt;
+    const { bay } = car;
+    if (car.parked > 0 || !bay || (this.#step + car.number) % 20 !== 0) return;
+    if (car.parked > -3) {
+      car.vehicle.lights.indicators = 'right';
+      return;
+    }
+    if (!this.parking?.isFreeAhead(bay)) {
+      car.parked = 15;
+      car.vehicle.lights.indicators = 'off';
+      return;
+    }
+    if (!this.#isClearBehind(bay.track, bay.s)) return;
+    car.bay = bay.car = undefined;
+    car.scenery = false;
+    car.mood = 'drives';
+    car.side = car.offset;
+    car.still = car.stuck = 0;
+    this.#plan(car);
+  }
+
+  /** Whether nobody has to brake for a car that pulls out there. */
+  #isClearBehind(track: Track, s: number): boolean {
+    const clear = (on: Track, before: number): boolean =>
+      on.cars.every((other) => {
+        const gap = s + before - (other.track === on ? other.s : other.fromS);
+        return gap < -9 || gap > 9 + other.v * 4.5;
+      });
+    return clear(track, 0) && track.before.every((before) => clear(before, before.length));
   }
 
   // --- Things in the way -------------------------------------------------------------------------
@@ -538,6 +643,7 @@ export class Simulation {
     let right = 0;
     let [near, far] = [Infinity, -Infinity];
     let stuckBehind = false;
+    const toBay = car.bay ? car.bay.s - (car.along(car.bay.track) ?? -Infinity) : 0;
     for (let i = 0; i < things.count; i++) {
       const thing = things.list[i];
       if (!thing || thing.entity === car.vehicle.entity) continue;
@@ -554,7 +660,8 @@ export class Simulation {
       const lead = thing.vx * there.tx + thing.vz * there.tz;
       const drift = -thing.vx * there.tz + thing.vz * there.tx;
       let aside = (thing.x - there.x) * -there.tz + (thing.z - there.z) * there.tx;
-      if (at + long + half < 0) continue;
+      // Whatever stands beyond the bay that it turns into does not matter.
+      if (at + long + half < 0 || (car.bay && at > toBay + half)) continue;
       const elbow = thing.kind === 'vehicle' ? ELBOW : 0.55;
       const standing = thing.still > (thing.kind === 'vehicle' ? 1.2 : 2.5);
       if (standing) {
@@ -586,6 +693,11 @@ export class Simulation {
       const stop = follow(v, gap, clamp(lead, 0, 30), space, 0.7, car.temper.pull);
       if (stop < accel) {
         accel = stop;
+        // Too late to stop: round it.
+        if (stop < -6.5 && gap < 16 && v > 4 && car.dodge <= 0 && !car.from) {
+          car.dodge = 1;
+          car.dodgeSide = aside > side ? -1 : 1;
+        }
         if (stop < 0.2) {
           car.reason = 'thing';
           stuckBehind = true;
@@ -702,7 +814,7 @@ export class Simulation {
       const on = (other.track === target ? other.s : other.fromS) - s;
       const room = car.half + other.half + 4;
       if (on >= 0 ? on < room + Math.max(0, car.v - other.v) * 3 + car.v * 0.5 : -on < room + Math.max(0, other.v - car.v) * 4 + other.v * 0.7) return;
-      if (slow && on > 0 && on < 45 && lead && other.v < lead.v + 1) return;
+      if (slow && on > 0 && on < 45 && other.v < lead.v + 1) return;
     }
     // Only the lane changes. Where it is now becomes a distance from the middle of the new one.
     for (const each of car.route) this.#revoke(car, each);
@@ -721,6 +833,16 @@ export class Simulation {
   #signalTurns(car: Car): void {
     if (car.from) return;
     car.indicator = 'off';
+    if (car.bay) {
+      const along = car.along(car.bay.track);
+      if (along !== undefined && car.bay.s - along < 35) car.indicator = 'left';
+      return;
+    }
+    // Out of a bay.
+    if (car.side < -1.2 && car.wantedSide === 0) {
+      car.indicator = 'right';
+      return;
+    }
     if (car.passing) {
       if (Math.abs(car.wantedSide - car.side) > 0.4) car.indicator = car.wantedSide > car.side ? 'right' : 'left';
       return;
@@ -752,7 +874,10 @@ export class Simulation {
     car.still += dt;
     if (car.reason === 'signal') car.stuck = 0;
     else car.stuck += dt;
-    if (!car.vehicle.kinematic && car.backing <= 0) this.#free(car, dt);
+    if (!car.vehicle.kinematic && car.backing <= 0) {
+      if (car.lost > 1.5 && car.still > 1) this.#findRoad(car);
+      else this.#free(car, dt);
+    }
     // Behind someone who does not go when they could.
     if (lead && gap < 5 && lead.still > 4 && lead.reason === 'nothing' && car.still > 4) this.#honk(car, 0.4);
   }
@@ -769,6 +894,20 @@ export class Simulation {
       return;
     }
     if (this.#isFreeBehind(car)) car.backing = 1.3 + car.tries * 0.4;
+  }
+
+  /** Pushed off its lane, it takes the nearest one that goes its way, or turns round a little and tries again. */
+  #findRoad(car: Car): void {
+    const { x, z } = car.vehicle.position;
+    const { x: qx, y: qy, z: qz, w: qw } = car.vehicle.rotation;
+    const track = this.network.nearest(x, z, -2 * (qx * qz + qw * qy), -(1 - 2 * (qx * qx + qy * qy)), 7);
+    if (track) {
+      this.rejoin(car, track, this.network.found.s);
+      return;
+    }
+    car.still = 0;
+    if (++car.tries > MOST_TRIES) this.giveUp(car);
+    else if (this.#isFreeBehind(car)) car.backing = 1.6;
   }
 
   /** Whether it can reverse a few metres. */
@@ -792,6 +931,7 @@ export class Simulation {
     car.vehicle.setControls(pedals);
     car.vehicle.lights.indicators = 'hazard';
     this.#letGo(car);
+    car.still = 0;
   }
 
   #honk(car: Car, seconds: number): void {
@@ -810,7 +950,10 @@ export class Simulation {
 
   #move(car: Car, dt: number): void {
     const { vehicle } = car;
+    if (car.mood === 'parked') return;
     car.panic = Math.max(0, car.panic - dt);
+    car.nudged = Math.max(0, car.nudged - dt);
+    car.dodge = Math.max(0, car.dodge - dt);
     car.horn = Math.max(0, car.horn - dt);
     car.hush = Math.max(0, car.hush - dt);
     if (car.mood === 'left') return;
@@ -828,6 +971,7 @@ export class Simulation {
       if (!this.#advance(car)) return;
       this.#glide(car, dt);
     } else {
+      this.#feel(car, dt);
       this.#steering.locate(car, dt);
       if (!this.#advance(car)) return;
       this.#steering.drive(car, dt);
@@ -838,9 +982,39 @@ export class Simulation {
     }
   }
 
+  /** Notices when the speed over the ground changes more than brakes and tyres could do. */
+  #feel(car: Car, dt: number): void {
+    const { last } = car;
+    const { x, z } = car.vehicle.velocity;
+    const jolt = last.known ? Math.hypot(x - last.x, z - last.z) : 0;
+    last.x = x;
+    last.z = z;
+    last.known = true;
+    if (jolt > JOLT) car.hit += jolt;
+    if (car.hit === 0) return;
+    // A crash takes a few steps.
+    car.hitFor += dt;
+    if (car.hitFor < 0.12) return;
+    const strength = car.hit;
+    car.hit = car.hitFor = 0;
+    if (strength > CRASH) this.hooks.crash?.(car, strength);
+  }
+
+  /** The driver stops where the car is and gets over it. */
+  stop(car: Car, seconds: number): void {
+    if (car.mood !== 'drives' && car.mood !== 'stopped') return;
+    car.mood = 'stopped';
+    car.shaken = Math.max(car.shaken, seconds);
+    car.backing = 0;
+    if (car.bay?.car === car) car.bay.car = undefined;
+    car.bay = undefined;
+  }
+
   /** Moves smoothly towards the side where it should be, and no faster than the wheels would allow. */
   #steerAside(car: Car, dt: number): void {
-    const most = Math.min(1.9, car.v * 0.24);
+    // Into a bay and out of it, the wheels are turned as far as they go.
+    const tight = car.v < 5 && Math.abs(car.side - car.wantedSide) > 1;
+    const most = Math.min(car.dodge > 0 ? 2.8 : 1.9, car.v * (tight ? 0.42 : 0.24));
     const pull = (car.wantedSide - car.side) * 1.5 - car.sideSpeed * 2.4;
     car.sideSpeed = clamp(car.sideSpeed + pull * dt, -most, most);
     car.side += car.sideSpeed * dt;
@@ -887,7 +1061,7 @@ export class Simulation {
     place.z = dz / size;
     // Points the way it slides.
     if (car.v > 0.5 && dt > 0) {
-      const lean = clamp(car.sideSpeed / car.v, -0.3, 0.3);
+      const lean = clamp(car.sideSpeed / car.v, -0.45, 0.45);
       const [fx, fz] = [place.x, place.z];
       place.x = fx - fz * lean;
       place.z = fz + fx * lean;
@@ -927,7 +1101,7 @@ export class Simulation {
   setReal(car: Car, real: boolean): void {
     const { vehicle } = car;
     if (real === !vehicle.kinematic) return;
-    if (!real && (car.lost > 0 || car.backing > 0 || Math.abs(car.offset - car.side) > 0.6 || car.mood === 'left')) return;
+    if (!real && (car.lost > 0 || car.backing > 0 || Math.abs(car.offset - car.side) > 0.6 || car.mood === 'left' || car.mood === 'parked')) return;
     car.aim = car.v;
     car.last.known = false;
     vehicle.setKinematic(!real);

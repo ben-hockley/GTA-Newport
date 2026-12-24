@@ -1,0 +1,140 @@
+/** The people at the wheel. Each car has someone in it, but only those close to the camera are drawn. */
+import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
+import { people, type Person, type PersonRole } from '../../engine/people.ts';
+import type { Car } from './car.ts';
+
+/** Metres within which drivers can be seen through the glass, and beyond which they are not drawn any more. */
+const [SHOWN, HIDDEN] = [38, 50];
+const MOST = 10;
+/** Frames between two new people, because each takes a millisecond. */
+const PAUSE = 8;
+const ROLES: readonly PersonRole[] = ['civilian', 'civilian', 'civilian', 'civilian', 'pensioner', 'student', 'shopWorker', 'dockWorker'];
+
+interface Driver {
+  /** Sits there while nobody is drawn. */
+  readonly entity: EntityId;
+  person: Person | undefined;
+}
+
+export class Drivers {
+  readonly #world: Pick<World, 'createEntity' | 'destroyEntity' | 'events'>;
+  readonly #all = new Map<Car, Driver>();
+  readonly #random: () => number;
+  #shown = 0;
+  #pause = 0;
+  #next = 0;
+
+  constructor(world: Pick<World, 'createEntity' | 'destroyEntity' | 'events'>, random: () => number) {
+    this.#world = world;
+    this.#random = random;
+  }
+
+  get shown(): number {
+    return this.#shown;
+  }
+
+  /** Whether this is the driver of a car in the traffic. */
+  carOf(occupant: EntityId): Car | undefined {
+    for (const [car, { entity, person }] of this.#all) if (entity === occupant || person?.entity === occupant) return car;
+    return undefined;
+  }
+
+  /** Once per fixed step, with everyone who is on the road. */
+  step(cars: readonly Car[], x: number, z: number): void {
+    this.#pause--;
+    for (let i = 0; i < 4 && cars.length > 0; i++) {
+      this.#next = (this.#next + 1) % cars.length;
+      const car = cars[this.#next];
+      if (car) this.#check(car, x, z);
+    }
+  }
+
+  #check(car: Car, x: number, z: number): void {
+    const { vehicle } = car;
+    let driver = this.#all.get(car);
+    if (car.mood === 'left' || car.scenery) return;
+    if (!driver) {
+      // Someone else has it.
+      if (vehicle.occupants[0] != null) return;
+      driver = { entity: this.#world.createEntity(), person: undefined };
+      this.#all.set(car, driver);
+      vehicle.occupants[0] = driver.entity;
+    }
+    const away = Math.hypot(vehicle.position.x - x, vehicle.position.z - z);
+    if (driver.person) {
+      if (away > HIDDEN && vehicle.occupants[0] === driver.person.entity) this.#hide(car, driver);
+    } else if (away < SHOWN && this.#pause <= 0 && this.#shown < MOST && people.ready && vehicle.occupants[0] === driver.entity) {
+      this.#pause = PAUSE;
+      const person = people.create({ seed: Math.floor(this.#random() * 2 ** 31), role: ROLES[Math.floor(this.#random() * ROLES.length)] ?? 'civilian' });
+      person.place(vehicle.position, 0);
+      vehicle.occupants[0] = person.entity;
+      driver.person = person;
+      this.#shown++;
+    }
+  }
+
+  #hide(car: Car, driver: Driver): void {
+    car.vehicle.occupants[0] = driver.entity;
+    driver.person?.dispose();
+    driver.person = undefined;
+    this.#shown--;
+  }
+
+  /** The driver is out of the car, whatever took them out. Returns whether anyone was in it. */
+  left(car: Car): boolean {
+    const driver = this.#all.get(car);
+    if (!driver) return false;
+    this.#all.delete(car);
+    const { person } = driver;
+    this.#world.destroyEntity(driver.entity);
+    if (!person) return true;
+    this.#shown--;
+    // Not before they are on their feet again.
+    if (person.held) person.onRelease = () => { people.adopt(person); };
+    else people.adopt(person);
+    return true;
+  }
+
+  /** Opens the door and runs, if there is room beside the car. */
+  getOut(car: Car): boolean {
+    const driver = this.#all.get(car);
+    const person = driver?.person;
+    const { vehicle } = car;
+    if (!driver || !person?.held || Math.abs(vehicle.speed) > 1) return false;
+    const { x, y, z, w } = vehicle.rotation;
+    // To the right of the car, where the driver sits, and otherwise to the left.
+    const [rx, rz] = [1 - 2 * (y * y + z * z), 2 * (x * z - w * y)];
+    for (const side of [1, -1]) {
+      const out = side * (car.size.width / 2 + 0.55);
+      feet.x = vehicle.position.x + rx * out;
+      feet.y = vehicle.position.y + 0.04;
+      feet.z = vehicle.position.z + rz * out;
+      if (!person.actor.fits(feet)) continue;
+      vehicle.occupants[0] = null;
+      this.#all.delete(car);
+      this.#shown--;
+      this.#world.destroyEntity(driver.entity);
+      person.actor.release({ feet, heading: Math.atan2(-rx * side, -rz * side) });
+      this.#world.events.emit('vehicleExited', { vehicle: vehicle.entity, occupant: person.entity, seat: 0 });
+      people.adopt(person);
+      return true;
+    }
+    return false;
+  }
+
+  /** The car goes, and the driver with it. Call it before the vehicle is removed. */
+  drop(car: Car): void {
+    const driver = this.#all.get(car);
+    if (!driver) return;
+    if (driver.person) this.#hide(car, driver);
+    this.#all.delete(car);
+    car.vehicle.occupants[0] = null;
+    this.#world.destroyEntity(driver.entity);
+  }
+
+  dispose(): void {
+    for (const car of [...this.#all.keys()]) this.drop(car);
+  }
+}
+
+const feet: { -readonly [K in keyof Vec3]: Vec3[K] } = { x: 0, y: 0, z: 0 };

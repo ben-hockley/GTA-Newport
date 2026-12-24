@@ -2,6 +2,7 @@
 import type { Vehicle } from '../../engine/vehicles.ts';
 import type { Size } from './models.ts';
 import type { Track } from './network.ts';
+import type { Bay } from './parking.ts';
 
 /** How somebody drives. */
 export interface Temper {
@@ -73,13 +74,24 @@ export class Car {
   jammed = 0;
   /** Seconds off its line. */
   lost = 0;
+  /** Seconds left of making room for someone behind who sounds the horn. */
+  nudged = 0;
+  /** Seconds left of swerving away from something, and to which side: 1 is right. */
+  dodge = 0;
+  dodgeSide = 0;
+  /** The parking bay that it is in, or on its way to, and the seconds before it leaves again. Infinity if it stays. */
+  bay: Bay | undefined;
+  parked = 0;
+  /** Change of speed in a crash that has only just begun, in m/s, and the seconds since then. */
+  hit = 0;
+  hitFor = 0;
+  /** Where the district and the hour want it: whether it belongs to the traffic, or only stands in a bay. */
+  scenery = false;
   /** Seconds left of the horn, and until it may sound again. */
   horn = 0;
   hush = 0;
   /** Speed over the ground after the last step, to notice crashes. */
   readonly last = { x: 0, z: 0, known: false };
-  /** Who it waits for, for the reports of the tests. */
-  blocker: Car | undefined;
   indicator: 'off' | 'left' | 'right' = 'off';
 
   constructor(vehicle: Vehicle, size: Size, temper: Temper, number: number) {
