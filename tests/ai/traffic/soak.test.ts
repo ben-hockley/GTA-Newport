@@ -27,8 +27,11 @@ describe('half an hour of traffic', () => {
       const met = new Set<string>();
       const freed = new Set<number>();
       let [crashes, longest, step, moving, samples, took] = [0, 0, 0, 0, 0, 0];
+      let last = -Infinity;
       simulation.hooks.crash = (car): void => {
-        crashes++;
+        // Both cars feel it, and it takes a moment.
+        if (town.seconds - last > 1.5) crashes++;
+        last = town.seconds;
         simulation.stop(car, 3);
       };
       const simulate = simulation.step.bind(simulation);
@@ -53,7 +56,7 @@ describe('half an hour of traffic', () => {
         });
       });
       console.info(
-        `${name}: ${String(population.driving)} cars, ${String(population.real)} in full physics, ${String(met.size)} pairs touched, ${String(crashes)} crashes felt, ` +
+        `${name}: ${String(population.driving)} cars, ${String(population.real)} in full physics, ${String(met.size)} pairs touched, ${String(crashes)} crashes, ` +
           `${String(freed.size)} pulled out of jams, longest wait ${longest.toFixed(0)} s, ${((100 * moving) / samples).toFixed(0)}% moving, ${(took / step).toFixed(3)} ms a step`,
       );
       town.dispose();

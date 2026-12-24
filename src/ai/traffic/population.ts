@@ -36,6 +36,12 @@ const MOST_REAL = 24;
 const [PARKED, PARKED_NEAR, PARKED_FAR] = [22, 130, 190];
 /** Metres that the view may move in one step before it counts as a jump. */
 const JUMP = 60;
+/** Cars that wait for long, and not at a red light, before fewer new ones come. */
+const JAMMED = 12;
+/** Seconds of traffic before the player sees it for the first time. */
+const WARM = 22;
+/** When there are more cars than the limit allows, the circle in which they drive shrinks, but not below this. */
+const SMALLEST = 170;
 
 export class Population {
   /** How many vehicles drive about, at most. */
@@ -59,6 +65,8 @@ export class Population {
   #bay = 0;
   #driving = 0;
   #real = 0;
+  /** Metres around the view in which cars drive. */
+  #around = AROUND;
   /** Shrinks when too many cars are close. */
   #squeeze = 1;
 
@@ -104,6 +112,7 @@ export class Population {
     this.#count(view);
     for (let i = 0; i < 6000 && this.#driving < this.target; i++) this.#tryStart(view, true);
     for (let i = 0; i < this.#parking.bays.length; i++) this.#tryBay(view, true);
+    this.#simulation.warm(WARM);
     for (const car of cars) this.#simulation.setReal(car, this.#isNear(car, view, 0));
   }
 
@@ -128,12 +137,17 @@ export class Population {
       this.#busiest = Math.max(this.#busiest, busy);
       if (away < AROUND * AROUND) wanted += busy;
     }
+    this.#around = Math.min(AROUND, Math.max(SMALLEST, AROUND * Math.sqrt(this.limit / Math.max(1, wanted))));
     this.target = Math.min(this.limit, Math.round(wanted));
     this.#driving = this.#real = 0;
+    let waiting = 0;
     for (const car of this.#simulation.cars) {
       if (car.mood === 'drives' || car.mood === 'stopped') this.#driving++;
       if (!car.vehicle.kinematic && car.mood !== 'parked') this.#real++;
+      if (car.stuck > 15) waiting++;
     }
+    // Nobody drives into a part of town where nothing moves.
+    if (waiting > JAMMED) this.target = Math.max(20, this.target - (waiting - JAMMED) * 3);
     this.#squeeze = Math.min(1, Math.max(0.4, this.#squeeze * (this.#real > MOST_REAL ? 0.93 : 1.03)));
   }
 
@@ -165,7 +179,7 @@ export class Population {
     if (away > OUT_OF_SIGHT) return true;
     const spare = car.mood === 'left' || car.lost > 8 || car.stuck > 75;
     const crowded = car.mood !== 'parked' && this.#driving > this.target + 3;
-    const far = car.scenery ? PARKED_FAR : GONE;
+    const far = car.scenery ? PARKED_FAR : Math.min(GONE, this.#around + 60);
     if (away < far && !((spare || crowded) && away > 45)) return false;
     if (view.frames(x, y + 0.7, z) && !view.hides(x, y, z)) return false;
     if (crowded) this.#driving--;
@@ -181,14 +195,14 @@ export class Population {
     // Not right in front of a junction, where others have already decided to go.
     if (start.track.length - start.s < 14 && start.track.next.length > 0) return false;
     const away = Math.hypot(start.x - view.x, start.z - view.z);
-    if (away < (filling ? 14 : NEAR) || (filling && away > AROUND)) return false;
+    if (away < (filling ? 14 : NEAR) || (filling && away > this.#around)) return false;
     const busy = start.busy * rush(start.through ? 'trunk' : 'residential', this.hours);
     if (this.#random() * this.#busiest > busy) return false;
     const speed = this.#speedAt(start);
     if (!this.#hasRoom(start, speed)) return false;
     if (!filling) {
       const framed = view.frames(start.x, start.y + 0.7, start.z);
-      if (framed ? away < FAR && !view.hides(start.x, start.y, start.z) : away > UNSEEN) return false;
+      if (framed ? away < FAR && !view.hides(start.x, start.y, start.z) : away > Math.min(UNSEEN, this.#around)) return false;
     }
     const { track, s, district } = start;
     this.#simulation.add(modelFor(this.#demand.kindAt(district, this.#random()), this.models), track, s, speed);

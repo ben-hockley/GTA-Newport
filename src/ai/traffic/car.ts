@@ -61,6 +61,8 @@ export class Car {
   waited = 0;
   /** It could go into the junction, if only there were a gap in the traffic with right of way. */
   starved = false;
+  /** Something other than the junction ahead keeps it where it is. */
+  blocked = false;
   /** Has stood behind another car for a while, so that nobody needs to wait for it. */
   boxed = false;
   /** A road that was full when it wanted to go there. */

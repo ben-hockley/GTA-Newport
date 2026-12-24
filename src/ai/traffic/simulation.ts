@@ -69,6 +69,11 @@ const [HOPELESS, FREED] = [60, 9];
 const place = { x: 0, y: 0, z: 0 };
 const ahead = { x: 0, y: 0, z: 0 };
 
+/** Metres. In lanes less wide than this, cars that meet have to take care. */
+const NARROW = 2.8;
+/** Seconds. */
+const WARM_STEP = 1 / 30;
+
 export class Simulation {
   readonly network: Network;
   readonly cars: Car[] = [];
@@ -179,6 +184,18 @@ export class Simulation {
   }
 
   // --- Each step ---------------------------------------------------------------------------------
+
+  /**
+   * Lets some seconds pass at once, before anyone looks, so that cars are on the roundabouts and queue at the lights.
+   * They all follow their lines meanwhile, because the physics world stands still.
+   */
+  warm(seconds: number): void {
+    for (const car of this.cars) this.setReal(car, false);
+    this.#warming = true;
+    for (let left = seconds; left > 0; left -= WARM_STEP) this.step(WARM_STEP);
+    this.#warming = false;
+  }
+  #warming = false;
 
   step(dt: number): void {
     this.#step++;
@@ -326,6 +343,7 @@ export class Simulation {
     // Back to the lane without haste.
     if (car.lost > 0.2) wanted = Math.min(wanted, 3.5);
     let accel = free(v, wanted, temper.pull * (hurry ? 1.6 : 1));
+    car.blocked = car.reason === 'thing' && car.still > 2;
     car.reason = 'nothing';
 
     const [lead, gap] = this.#leader(car);
@@ -344,6 +362,8 @@ export class Simulation {
     accel = Math.min(accel, this.#avoid(car, wanted), this.#letThrough(car));
     if (car.bay) accel = Math.min(accel, this.#dock(car, car.bay));
     else if (car.nudged > 0 && car.wantedSide === 0 && !car.from && !track.isJunction) car.wantedSide = -0.5;
+    if (!car.vehicle.kinematic && !car.passing && car.stuck < 5 && Math.abs(car.offset - car.side) > 0.8) accel = Math.min(accel, this.#swing(car));
+    accel = Math.min(accel, this.#squeezeBy(car));
     if (car.dodge > 0) car.wantedSide = car.dodgeSide * Math.min(1.3, (track.width - car.size.width) / 2 + 0.5);
     if (car.wary > 0 && v < 1.5) accel = Math.min(accel, -2);
     car.accel = accel;
@@ -424,7 +444,7 @@ export class Simulation {
       const past = start - half - (line ? track.length - line.at : 0.3);
       const gap = past - track.setback;
       if (gap > decide) break;
-      if (car.boxed && start - half > 0) {
+      if ((car.boxed || car.blocked) && start - half > 0) {
         // Leaves the junction to those who can use it.
         this.#revoke(car, next);
         accel = Math.min(accel, halt(v, Math.max(0, gap)));
@@ -754,7 +774,7 @@ export class Simulation {
         continue;
       }
       // Stops where it can still steer out.
-      const space = standing && thing.kind === 'vehicle' && !car.passing ? 4.5 : 1.4;
+      const space = standing && thing.kind === 'vehicle' && !car.passing && Math.abs(car.offset) < 1.2 ? 4.5 : 1.4;
       const stop = follow(v, gap, clamp(lead, 0, 30), space, 0.7, car.temper.pull);
       if (stop < accel) {
         accel = stop;
@@ -866,7 +886,7 @@ export class Simulation {
     }
     const goLeft = fitsLeft && (!fitsRight || -left < right);
     const side = goLeft ? left : right;
-    const outside = Math.abs(side) + own > room + 0.35;
+    const outside = Math.abs(side) + own > room + (track.width < NARROW ? 0 : 0.35);
     if (!outside || car.passing) {
       car.wantedSide = side;
       if (outside) {
@@ -885,6 +905,42 @@ export class Simulation {
       car.wantedSide = 0;
       this.#claim(car, far);
     }
+  }
+
+  /** Out of a tight corner it can end up in front of someone who waits in the lane beside its own. */
+  #swing(car: Car): number {
+    const { v, half, vehicle: { position: { x, y, z }, rotation } } = car;
+    const [fx, fz] = [-2 * (rotation.x * rotation.z + rotation.w * rotation.y), -(1 - 2 * (rotation.x ** 2 + rotation.y ** 2))];
+    let accel = Infinity;
+    for (const other of this.cars) {
+      const at = other.vehicle.position;
+      const [dx, dz] = [at.x - x, at.z - z];
+      const along = dx * fx + dz * fz;
+      if (other === car || along < 0 || along > 14 || Math.abs(at.y - y) > 2) continue;
+      const turn = other.vehicle.rotation;
+      const cos = Math.min(1, Math.abs(-2 * (turn.x * turn.z + turn.w * turn.y) * fx - (1 - 2 * (turn.x ** 2 + turn.y ** 2)) * fz));
+      const sin = Math.sqrt(1 - cos * cos);
+      const wide = other.size.width / 2;
+      if (Math.abs(dz * fx - dx * fz) > car.size.width / 2 + sin * other.half + cos * wide - 0.1) continue;
+      const gap = along - half - cos * other.half - sin * wide;
+      if (gap > -0.5 && gap < 0.5 + v * 0.4 + (v * v) / 6) accel = Math.min(accel, halt(v, Math.max(0, gap - 0.2)));
+    }
+    return accel;
+  }
+
+  /** In a street where two vans hardly fit, both keep to their kerb and slow down. */
+  #squeezeBy(car: Car): number {
+    const { track, v } = car;
+    if (track.width >= NARROW || !track.opposite || car.passing || car.wantedSide !== 0 || car.vehicle.kinematic) return Infinity;
+    const { x, z } = car.vehicle.position;
+    const s = track.opposite.nearest(x, z, track.opposite.length / 2, track.opposite.length);
+    for (const other of track.opposite.cars) {
+      const gap = s - other.s;
+      if (gap < -car.half - other.half || gap > 14 + v * 2) continue;
+      car.wantedSide = Math.min(-0.05, (car.size.width - track.width) / 2 - 0.05);
+      return free(v, 3.6, car.temper.pull);
+    }
+    return Infinity;
   }
 
   /** Asks oncoming drivers to wait before something that stands in this car's lane, so that it gets through some time. */
@@ -1238,6 +1294,10 @@ export class Simulation {
       place.z /= flat;
     }
     pedals.brake = car.accel < -0.6 || car.v < 0.2 ? 0.3 : 0;
+    if (this.#warming) {
+      car.vehicle.place(ahead, Math.atan2(place.x, -place.z));
+      return;
+    }
     car.vehicle.setControls(pedals);
     car.vehicle.follow(ahead, place);
   }
@@ -1264,10 +1324,25 @@ export class Simulation {
     out.z = here.z + here.tx * car.side;
   }
 
+  #isTouched(car: Car): boolean {
+    const { x, y, z } = car.vehicle.position;
+    const turn = car.vehicle.rotation;
+    const [fx, fz] = [-2 * (turn.x * turn.z + turn.w * turn.y), -(1 - 2 * (turn.x ** 2 + turn.y ** 2))];
+    for (const other of this.cars) {
+      const at = other.vehicle.position;
+      const [dx, dz] = [at.x - x, at.z - z];
+      if (other === car || Math.abs(at.y - y) > 2) continue;
+      if (Math.abs(dx * fx + dz * fz) < car.half + other.half - 0.1 && Math.abs(dz * fx - dx * fz) < (car.size.width + other.size.width) / 2 - 0.05) return true;
+    }
+    return false;
+  }
+
   /** Full physics near the player, and following a line elsewhere. */
   setReal(car: Car, real: boolean): void {
     const { vehicle } = car;
     if (real === !vehicle.kinematic || (real && car.freed > 0)) return;
+    // Two that have slid into each other would be thrown apart.
+    if (real && this.#isTouched(car)) return;
     if (!real && (car.lost > 0 || car.backing > 0 || Math.abs(car.offset - car.side) > 0.6 || car.mood === 'left' || car.mood === 'parked')) return;
     car.aim = car.v;
     car.last.known = false;

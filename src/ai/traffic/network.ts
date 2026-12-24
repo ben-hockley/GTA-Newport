@@ -442,15 +442,16 @@ export class Network {
 /** How much of the lane beside it a car needs, in metres, to turn into this lane. */
 function swingInto(track: Track): number {
   let tightest = 0;
+  const sharp = track.width < 2.8 ? SHARP * 0.6 : SHARP;
   track.at(1, front);
   for (const path of track.before) {
     if (!path.isJunction) continue;
     path.at(Math.max(0, path.length - 4), back);
     const bend = Math.acos(clamp(back.tx * front.tx + back.tz * front.tz, -1, 1));
-    path.tight = bend > SHARP;
+    path.tight = bend > sharp;
     tightest = Math.max(tightest, bend);
   }
-  return tightest > SHARP ? SWING : 0;
+  return tightest > sharp ? SWING : 0;
 }
 
 /** The line at the end of a lane, where it meets a junction. */
