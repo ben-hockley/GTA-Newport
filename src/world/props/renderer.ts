@@ -161,6 +161,8 @@ export class PropRenderer implements DrawList {
         batch.mesh.name = `props-${layer}-${near ? 'near' : 'far'}`;
         batch.mesh.castShadow = near && layer !== 'glass';
         batch.mesh.receiveShadow = layer !== 'glass';
+        // Rain falls through leaves: see `src/render/weather/shelter.ts`.
+        batch.mesh.userData.leaky = layer === 'plant';
         if (layer === 'glass') batch.mesh.renderOrder = 5;
         this.#batches.push(batch);
         this.object.add(batch.mesh);

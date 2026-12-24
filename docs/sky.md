@@ -11,7 +11,7 @@ Add these to the game's address, for example <http://localhost:5173/?time=17:15&
 | `time` | `00:00` to `23:59` |
 | `season` | `spring`, `summer`, `autumn` or `winter`. Changes the path of the sun and the length of the day |
 | `day-minutes` | Real minutes in a game day |
-| `weather` | A name from `Weather` in `src/engine/events.ts`. Changes only the sky until #17 adds weather |
+| `weather` | A name from `Weather` in `src/engine/events.ts`. Keeps that weather. Without it the weather changes by itself: see [weather.md](weather.md) |
 
 `npm run shot -- --time 17:15 --weather overcast` works too.
 
@@ -38,9 +38,9 @@ clock.skip(8);   // Sleep for eight hours
 - The haze is `scene.fogNode`. It takes its colour from the horizon, so far hills end in the sky behind them.
 - Exposure, AgX and the colour grade happen in the renderer's tone mapping (`grade.ts`). A `RenderPipeline` that ends with three's own output step gets all three. One with its own output step should call `applyGrade` after tone mapping.
 
-## For the weather (#17)
+## Weather
 
-Emit `weatherChanged`. The sky then turns towards that weather's row of `WEATHER_LOOKS` in `look.ts` over about 25 seconds.
+[weather.md](weather.md) describes what decides the weather. After a `weatherChanged` the sky turns towards that weather's row of `WEATHER_LOOKS` in `look.ts` over about 25 seconds.
 
 ## Change the look
 
