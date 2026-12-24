@@ -402,10 +402,11 @@ export class Network {
   }
 
   /**
-   * The lane whose middle is nearest, out of those within `reach` metres that go more or less this way. Leaves the
+   * The lane whose middle is nearest, out of those within `reach` metres that go more or less this way: `along` is the
+   * least cosine. Leaves the
    * metres along it in `found.s`.
    */
-  nearest(x: number, z: number, fx: number, fz: number, reach: number): Track | undefined {
+  nearest(x: number, z: number, fx: number, fz: number, reach: number, along = 0.5): Track | undefined {
     let best: Track | undefined;
     let least = reach * reach;
     for (const track of this.tracks) {
@@ -413,7 +414,7 @@ export class Network {
       const s = track.nearest(x, z, track.length / 2, track.length);
       track.at(s, mid);
       const away = (mid.x - x) ** 2 + (mid.z - z) ** 2;
-      if (away >= least || mid.tx * fx + mid.tz * fz < 0.5) continue;
+      if (away >= least || mid.tx * fx + mid.tz * fz < along) continue;
       least = away;
       best = track;
       this.found.s = s;

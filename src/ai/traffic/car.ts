@@ -61,6 +61,10 @@ export class Car {
   waited = 0;
   /** It could go into the junction, if only there were a gap in the traffic with right of way. */
   starved = false;
+  /** Has stood behind another car for a while, so that nobody needs to wait for it. */
+  boxed = false;
+  /** A road that was full when it wanted to go there. */
+  avoid: Track | undefined;
   /** What it waits for. */
   reason: 'nothing' | 'signal' | 'turn' | 'car' | 'thing' = 'nothing';
   /** Has decided to drive round something on the other side of the road. */
@@ -72,6 +76,8 @@ export class Car {
   /** Seconds left of backing out, and how often it has tried. */
   backing = 0;
   tries = 0;
+  /** Metres to what it has to drive round, or 0. */
+  close = 0;
   /** Seconds of pulling without moving. */
   jammed = 0;
   /** Seconds off its line. */
@@ -81,6 +87,8 @@ export class Car {
   /** Seconds left of swerving away from something, and to which side: 1 is right. */
   dodge = 0;
   dodgeSide = 0;
+  /** Seconds left of being pulled out of a jam that the driver could not get out of. */
+  freed = 0;
   /** Seconds left of going past something with too little room. */
   squeeze = 0;
   /** The parking bay that it is in, or on its way to, and the seconds before it leaves again. Infinity if it stays. */

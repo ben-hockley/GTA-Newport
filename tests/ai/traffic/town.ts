@@ -9,6 +9,7 @@ import river from '../../../data/map/river.json';
 import roads from '../../../data/map/roads.json';
 import type { Car } from '../../../src/ai/traffic/car.ts';
 import { Demand } from '../../../src/ai/traffic/demand.ts';
+import { SIZES } from '../../../src/ai/traffic/models.ts';
 import { Network } from '../../../src/ai/traffic/network.ts';
 import { Parking } from '../../../src/ai/traffic/parking.ts';
 import { Population, type View } from '../../../src/ai/traffic/population.ts';
@@ -114,6 +115,22 @@ export class Town {
     this.population = population;
     this.watcher = watcher;
     return population;
+  }
+
+  /** Cars that stand by the kerb and do not belong to the traffic, as `src/vehicles/interaction/bays.ts` has them. */
+  stand(cars: readonly (readonly [model: string, x: number, y: number, z: number, heading: number])[]): void {
+    const standing = cars.map(([model, x, y, z, heading]) => this.fleet.spawn(model, { x, y: y + 0.05, z }, heading));
+    this.outside.gather = (things, dt): void => {
+      for (const { entity, model, position, rotation: { x, y, z, w } } of standing) {
+        const size = SIZES.get(model);
+        if (size) things.add(entity, 'vehicle', position, 0, 0, size.length / 2, size.width / 2, -2 * (x * z + w * y), -(1 - 2 * (x * x + y * y)), dt);
+      }
+    };
+  }
+
+  /** The physics world is outside JavaScript's memory. */
+  dispose(): void {
+    this.physics.free();
   }
 
   run(seconds: number, each?: () => void): void {

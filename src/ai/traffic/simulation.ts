@@ -63,6 +63,8 @@ const here: Spot = createSpot();
 const there: Spot = createSpot();
 /** A driver who is off the road and has tried this often to get back gives up. */
 const MOST_TRIES = 6;
+/** Seconds after which a car that stands without a reason is taken out of the physics, and for how long. */
+const [HOPELESS, FREED] = [60, 9];
 
 const place = { x: 0, y: 0, z: 0 };
 const ahead = { x: 0, y: 0, z: 0 };
@@ -253,6 +255,23 @@ export class Simulation {
     }
   }
 
+  /** Takes another way round when the road that it wants is full: another exit, or once more round the roundabout. */
+  #detour(car: Car, track: Track, index: number): void {
+    // Those who enter a roundabout may still choose. Others need another way on from where they are.
+    const from = track.turn === 'enter' ? index + 1 : index;
+    if (from === index && (car.route[index - 1]?.next.length ?? 0) < 2) return;
+    let exit: Track | undefined;
+    for (let i = index; i < car.route.length && !exit; i++) if (!car.route[i]?.isJunction) exit = car.route[i];
+    if (!exit || exit === car.avoid) return;
+    car.avoid = exit;
+    for (let i = from; i < car.route.length; i++) {
+      const gone = car.route[i];
+      if (gone) this.#revoke(car, gone);
+    }
+    car.route.length = from;
+    this.#plan(car);
+  }
+
   #choose(car: Car): Track | undefined {
     const last = car.route.at(-1);
     if (!last || last.next.length === 0) return undefined;
@@ -271,12 +290,14 @@ export class Simulation {
     // Once round is enough.
     if (car.route.includes(next) || car.tail.includes(next)) return 0.001;
     const road = next.isJunction ? next.next[0] : next;
+    if (road && road === car.avoid) return 0.0001;
     let appeal = next.turn === 'u-turn' ? 0.01 : next.turn === 'straight' ? 1.6 : next.turn === 'around' ? 1.2 : 1;
     if (road && !road.isJunction) {
       // Main roads draw traffic, full ones and dead ends do not.
       appeal *= road.limit / 13;
       appeal /= 1 + (road.cars.length * 24) / road.length;
       if (road.next.length === 0) appeal *= 0.15;
+      if (road.narrow > this.#step) appeal *= 0.2;
     }
     return appeal;
   }
@@ -288,6 +309,7 @@ export class Simulation {
     const hurry = car.panic > 0;
     const track = car.track;
     this.#plan(car);
+    if (car.backing > 0 && !this.#isFreeBehind(car, 0.7)) car.backing = 0;
     const reach = track.nearest(car.vehicle.position.x, car.vehicle.position.z, car.s, 1);
     // The limit, bends on this lane and the next ones, and the weather.
     const pace = temper.pace * this.pace * (hurry ? 1.45 : 1);
@@ -307,9 +329,12 @@ export class Simulation {
     car.reason = 'nothing';
 
     const [lead, gap] = this.#leader(car);
+    car.boxed = lead !== undefined && gap < 5.5 && lead.v < 0.3 && v < 0.3 && car.still > 2;
     if (lead) {
       const headway = hurry ? 0.6 : temper.headway * this.caution;
-      const behind = follow(v, gap, Math.max(0, lead.v), 2, headway, temper.pull);
+      // With space to back out, for someone who has to get round something.
+      const space = lead.reason === 'thing' || lead.passing ? 4.5 : 2;
+      const behind = follow(v, gap, Math.max(0, lead.v), space, headway, temper.pull);
       if (behind < accel) {
         accel = behind;
         if (gap < 12) car.reason = lead.reason === 'signal' || lead.reason === 'turn' ? lead.reason : 'car';
@@ -397,6 +422,12 @@ export class Simulation {
       if (!next?.isJunction) continue;
       const gap = start - half - (line ? track.length - line.at : 0.3);
       if (gap > decide) break;
+      if (car.boxed && start - half > 0) {
+        // Leaves the junction to those who can use it.
+        this.#revoke(car, next);
+        accel = Math.min(accel, halt(v, Math.max(0, gap)));
+        break;
+      }
       if (next.holders.includes(car)) {
         // Allowed, but the lights may have changed before it got here.
         if (line?.signal && gap > 1 && this.#outside.signal(line.signal) !== 2 && (v * v) / (2 * gap) < 2.6 && car.panic <= 0) this.#revoke(car, next);
@@ -459,7 +490,10 @@ export class Simulation {
     if (line?.kind === 'stop' && car.waited < 0.4 && panic <= 0) return false;
     if (track.conflicts.length === 0) return true;
     const patience = Math.max(0.3, 1.6 - car.waited * 0.06);
-    if (car.waited < 40 && !this.#hasRoom(car, track, index)) return false;
+    if (car.waited < 40 && !this.#hasRoom(car, track, index)) {
+      if (car.waited > 4) this.#detour(car, track, index);
+      return false;
+    }
     const top = Math.max(track.speedAt(0), 3);
     for (const conflict of track.conflicts) {
       const { other } = conflict;
@@ -525,6 +559,7 @@ export class Simulation {
     }
     // On a roundabout the next exit is soon enough.
     if (track.turn === 'around') return true;
+    if (track.turn === 'enter' && !this.#canLeave(car, index)) return false;
     let exit: Track | undefined;
     for (let i = index + 1; i < car.route.length; i++) {
       const next = car.route[i];
@@ -542,6 +577,18 @@ export class Simulation {
       room = Math.min(room, on - other.half + (exit.narrow > this.#step ? 0 : Math.max(0, other.v - 1) * 3));
     }
     for (const before of exit.before) for (const other of before.holders) if (other !== car && other.track !== exit) room -= other.half * 2 + 2;
+    return room > car.half * 2 + 1;
+  }
+
+  /** Before a roundabout: whether the road where it wants to leave has space for it and for all who are on their way there. */
+  #canLeave(car: Car, index: number): boolean {
+    let exit: Track | undefined;
+    for (let i = index + 1; i < car.route.length && !exit; i++) if (!car.route[i]?.isJunction) exit = car.route[i];
+    if (!exit) return true;
+    let room = exit.length;
+    for (const other of exit.cars) if (other.track === exit && other.v < 2.5) room = Math.min(room, other.s - other.half);
+    if (room > 60) return true;
+    for (const other of this.cars) if (other !== car && other.track.isJunction && other.route.includes(exit)) room -= other.half * 2 + 2;
     return room > car.half * 2 + 1;
   }
 
@@ -704,7 +751,7 @@ export class Simulation {
         accel = Math.min(accel, free(v, 2.5, 1));
         continue;
       }
-      // Standing traffic wants room to steer out.
+      // Stops where it can still steer out.
       const space = standing && thing.kind === 'vehicle' && !car.passing ? 4.5 : 1.4;
       const stop = follow(v, gap, clamp(lead, 0, 30), space, 0.7, car.temper.pull);
       if (stop < accel) {
@@ -721,6 +768,7 @@ export class Simulation {
       }
     }
     const row = this.#row(12 + v * 2.2);
+    car.close = row?.near ?? 0;
     if (!row) {
       if (car.wantedSide !== 0 && !car.from) car.wantedSide = 0;
       car.passing = false;
@@ -833,7 +881,7 @@ export class Simulation {
       if (v < 2) car.side = car.offset;
     } else {
       car.wantedSide = 0;
-      if (car.stuck > 3) this.#claim(car, far);
+      this.#claim(car, far);
     }
   }
 
@@ -846,7 +894,7 @@ export class Simulation {
     const { x, z } = car.vehicle.position;
     claim.car = car;
     claim.from = track.opposite.nearest(x, z, track.opposite.length / 2, track.opposite.length) - far - 5;
-    claim.until = this.#step + LOOK_EVERY * 3;
+    claim.until = this.#step + 200;
   }
 
   /** Lets such a car through, if there is still time to stop. */
@@ -872,6 +920,9 @@ export class Simulation {
         if (gap > 0 && gap < far + 14 && other.v < 2.5) return false;
       } else {
         const gap = s - other.s;
+        // It waits, or is about to.
+        const { claim } = beside;
+        if (claim.car === car && claim.until > this.#step && this.#letThrough(other) !== Infinity) continue;
         if (gap > -car.half && gap < far + 5 + (time + patience) * Math.max(other.v, other.accel > 0 ? 4 : 0)) return false;
       }
     }
@@ -960,7 +1011,8 @@ export class Simulation {
     car.still += dt;
     if (car.reason === 'signal') car.stuck = 0;
     else car.stuck += dt;
-    if (!car.vehicle.kinematic && car.backing <= 0) {
+    if (!car.vehicle.kinematic && car.stuck > HOPELESS && car.still > HOPELESS) this.#pullOut(car);
+    else if (!car.vehicle.kinematic && car.backing <= 0) {
       if (car.lost > 1.5 && car.still > 1) this.#findRoad(car);
       else this.#free(car, dt);
     }
@@ -971,7 +1023,9 @@ export class Simulation {
   /** Backs out if it drives against something, or has stood nose to nose with a car for a while. */
   #free(car: Car, dt: number): void {
     const pushes = car.accel > 0.3 && car.aim > 0.5;
-    const blocked = car.reason === 'thing' && car.stuck > (car.passing ? 5 : 9) + car.temper.nerve * 6;
+    // Too close to get round it, or half in the way of those who come towards it.
+    const awkward = car.close < 3 || (!car.passing && Math.abs(car.offset) > 0.9);
+    const blocked = car.reason === 'thing' && awkward && car.stuck > (car.passing ? 5 : 9) + car.temper.nerve * 6;
     car.jammed = pushes ? car.jammed + dt : 0;
     if (car.jammed < 2 && !blocked) return;
     car.jammed = car.stuck = 0;
@@ -991,12 +1045,28 @@ export class Simulation {
       return;
     }
     car.still = 0;
-    if (++car.tries > MOST_TRIES) this.giveUp(car);
+    if (++car.tries > MOST_TRIES) {
+      const any = this.network.nearest(x, z, -2 * (qx * qz + qw * qy), -(1 - 2 * (qx * qx + qy * qy)), 12, -0.2);
+      if (!any) {
+        this.giveUp(car);
+        return;
+      }
+      this.rejoin(car, any, this.network.found.s);
+      this.#pullOut(car);
+    }
     else if (this.#isFreeBehind(car)) car.backing = 1.6;
   }
 
+  /** Nothing else has helped. For a few seconds it follows its line without physics, and brushes past what is in the way. */
+  #pullOut(car: Car): void {
+    car.freed = car.squeeze = FREED;
+    car.backing = car.stuck = car.lost = 0;
+    car.side = clamp(car.offset, -1.5, 1.5);
+    car.vehicle.setKinematic(true);
+  }
+
   /** Whether it can reverse a few metres. */
-  #isFreeBehind(car: Car): boolean {
+  #isFreeBehind(car: Car, room = 1.4): boolean {
     // Not back into a junction.
     if (!car.track.isJunction && car.s < car.half + 3.5 && car.track.before.length > 0) return false;
     const { x, z } = car.vehicle.position;
@@ -1005,7 +1075,7 @@ export class Simulation {
       if (other === car) continue;
       const [dx, dz] = [other.vehicle.position.x - x, other.vehicle.position.z - z];
       const back = -(dx * here.tx + dz * here.tz);
-      if (back > 0 && back < car.half + other.half + 2.5 && Math.abs(-dx * here.tz + dz * here.tx) < 1.8) return false;
+      if (back > 0 && back < car.half + other.half + room && Math.abs(-dx * here.tz + dz * here.tx) < 1.8) return false;
     }
     return true;
   }
@@ -1042,6 +1112,7 @@ export class Simulation {
     car.nudged = Math.max(0, car.nudged - dt);
     car.dodge = Math.max(0, car.dodge - dt);
     car.squeeze = Math.max(0, car.squeeze - dt);
+    car.freed = Math.max(0, car.freed - dt);
     car.horn = Math.max(0, car.horn - dt);
     car.hush = Math.max(0, car.hush - dt);
     if (car.mood === 'left') return;
@@ -1188,7 +1259,7 @@ export class Simulation {
   /** Full physics near the player, and following a line elsewhere. */
   setReal(car: Car, real: boolean): void {
     const { vehicle } = car;
-    if (real === !vehicle.kinematic) return;
+    if (real === !vehicle.kinematic || (real && car.freed > 0)) return;
     if (!real && (car.lost > 0 || car.backing > 0 || Math.abs(car.offset - car.side) > 0.6 || car.mood === 'left' || car.mood === 'parked')) return;
     car.aim = car.v;
     car.last.known = false;
