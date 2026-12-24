@@ -1,4 +1,4 @@
-import { MeshStandardNodeMaterial } from 'three/webgpu';
+import { BufferGeometry, MeshStandardNodeMaterial } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { city, ringRoad } from '../../../src/dev/streaming/city.ts';
 import { EventBus } from '../../../src/engine/events.ts';
@@ -10,6 +10,7 @@ import type { BuildRequest, BuildResult } from '../../../src/world/streaming/bui
 import { Focus } from '../../../src/world/streaming/focus.ts';
 import { allChunks, CHUNK_SIZE, chunkIndex } from '../../../src/world/streaming/grid.ts';
 import { PatchMesh, StreamMesh } from '../../../src/world/streaming/mesh.ts';
+import { Pieces } from '../../../src/world/streaming/pieces.ts';
 import { type ChunkSource, Solids } from '../../../src/world/streaming/solids.ts';
 import { Streamer } from '../../../src/world/streaming/streamer.ts';
 import { FRAME_BYTES, FRAME_MESHES, Uploads } from '../../../src/world/streaming/uploads.ts';
@@ -232,4 +233,20 @@ test('chunks are announced once they are solid, and again before they go', PATIE
   expect(sources.loaded - sources.unloaded).toBe(solids.count);
   solids.dispose();
   expect(sources.unloaded).toBe(sources.loaded);
+});
+
+test('a mesh that is dropped tells three.js to forget it, and again once shaders have been compiled', () => {
+  const pieces = new Pieces(new BuildQueue([], () => undefined), {} as never, new Uploads());
+  const mesh = new StreamMesh(new BufferGeometry(), { solid: new MeshStandardNodeMaterial(), fading: new MeshStandardNodeMaterial() });
+  pieces.group.add(mesh);
+  let forgotten = 0;
+  mesh.addEventListener('dispose', () => { forgotten++; });
+  pieces.trim(1, 10);
+  pieces.forget([mesh]);
+  expect([forgotten, mesh.parent]).toEqual([1, null]);
+  pieces.trim(1, 1000);
+  expect(forgotten).toBe(1);
+  pieces.trim(1, 1210);
+  pieces.trim(1, 3000);
+  expect(forgotten).toBe(2);
 });

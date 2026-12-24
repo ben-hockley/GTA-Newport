@@ -5,6 +5,9 @@ import { casterGeometry, PatchMesh, StreamMesh, surfaceGeometry } from './mesh.t
 import type { Batch, Uploads } from './uploads.ts';
 import type { BuildQueue, Job } from './workers.ts';
 
+/** Frames until dropped meshes are disposed of again: far longer than it takes to compile shaders in the background. */
+const SETTLED = 1200;
+
 export type PieceState = 'absent' | 'building' | 'sending' | 'ready';
 
 /** Some buildings at one level of detail: built when wanted, and kept until the memory is needed. */
@@ -106,10 +109,7 @@ export class Piece implements Batch {
     this.giveUp();
     this.#life++;
     this.#job = undefined;
-    for (const mesh of this.meshes) {
-      mesh.removeFromParent();
-      mesh.geometry.dispose();
-    }
+    this.#pieces.forget(this.meshes);
     this.#pieces.bytes -= this.bytes;
     this.meshes = [];
     this.caster = undefined;
@@ -127,6 +127,9 @@ export class Pieces {
   /** Of meshes, on the graphics card. */
   bytes = 0;
   readonly #all: Piece[] = [];
+  /** Dropped meshes, the oldest first, and the frame of their second disposal. */
+  readonly #dropped: { meshes: readonly StreamMesh[]; due: number }[] = [];
+  #frame = 0;
 
   constructor(queue: BuildQueue, looks: Looks, uploads: Uploads) {
     this.queue = queue;
@@ -144,6 +147,8 @@ export class Pieces {
 
   /** Stops waiting for what this frame does not want, and frees the oldest of the rest while there is too much. */
   trim(limit: number, frame: number): void {
+    this.#frame = frame;
+    while (this.#dropped[0] && this.#dropped[0].due <= frame) for (const mesh of this.#dropped.shift()?.meshes ?? []) mesh.dispose();
     for (const piece of this.#all) if (piece.used < frame && piece.state === 'building') piece.giveUp();
     while (this.bytes > limit) {
       let oldest: Piece | undefined;
@@ -156,8 +161,19 @@ export class Pieces {
     }
   }
 
+  /**
+   * Disposes of meshes now and once more later. A mesh may still be on three.js's list of shaders to compile in
+   * the background, and when its turn comes, three.js makes everything for it again.
+   */
+  forget(meshes: readonly StreamMesh[]): void {
+    if (meshes.length === 0) return;
+    for (const mesh of meshes) mesh.dispose();
+    this.#dropped.push({ meshes, due: this.#frame + SETTLED });
+  }
+
   dispose(): void {
     for (const piece of this.#all) piece.drop();
+    this.#dropped.length = 0;
     this.group.removeFromParent();
   }
 }

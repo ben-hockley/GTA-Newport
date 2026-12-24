@@ -67,6 +67,6 @@ export class Samples {
 
   dispose(): void {
     this.group.removeFromParent();
-    for (const mesh of this.group.children) if (mesh instanceof StreamMesh) mesh.geometry.dispose();
+    for (const mesh of [...this.group.children]) if (mesh instanceof StreamMesh) mesh.dispose();
   }
 }
