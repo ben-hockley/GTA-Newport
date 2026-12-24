@@ -90,8 +90,8 @@ class PedestrianCrowd implements System, CrowdControl {
   #filling = true;
   #loading = false;
   #loaded = false;
-  /** Whether the camera is still on its way to where people have been put already. */
-  #early = false;
+  /** Where people have been put already while the camera is still on its way, and how long to wait for it. */
+  readonly #ahead = { x: 0, z: 0, seconds: 0 };
   readonly #frustum = new Frustum();
   readonly #view = new Matrix4();
   readonly #ball = new Sphere(new Vector3(), 1.4);
@@ -140,9 +140,17 @@ class PedestrianCrowd implements System, CrowdControl {
 
   fixedUpdate(dt: number): void {
     const [world, town, parts] = [this.#world, this.#town, this.#parts];
-    if (!world || !town || !parts || this.#early) return;
+    if (!world || !town || !parts) return;
     const began = performance.now();
+    const { x, z } = this.#middle;
     this.#centre(world.camera.camera.position);
+    if ((this.#ahead.seconds -= dt) > 0) {
+      if (Math.hypot(this.#middle.x - this.#ahead.x, this.#middle.z - this.#ahead.z) > AWAY) return;
+      this.#ahead.seconds = 0;
+    } else if (Math.hypot(this.#middle.x - x, this.#middle.z - z) > REACH) {
+      // The player was taken somewhere else, and people should be there already.
+      this.#filling = true;
+    }
     const player = world.get(world.player, 'transform')?.position;
     if (player) {
       town.playerVelocity.copy(player).sub(town.player).divideScalar(dt);
@@ -217,7 +225,7 @@ class PedestrianCrowd implements System, CrowdControl {
 
   /** Takes away whoever is gone, far away or no longer wanted. */
   #sweep(dt: number): void {
-    const many = this.#all.length - this.#wanted;
+    let many = this.#all.length - this.#wanted;
     for (let i = this.#all.length - 1; i >= 0; i--) {
       const each = this.#all[i];
       if (!each) continue;
@@ -229,6 +237,7 @@ class PedestrianCrowd implements System, CrowdControl {
         gone ||= seconds > BURIED && far > 30 && !this.#seen(each.position);
       } else if (!gone && far > 45 && (many > 12 || (!each.calm && far > 85)) && each.mode !== 'held') gone = !this.#seen(each.position);
       if (!gone) continue;
+      many--;
       this.#dead.delete(each);
       each.dispose();
       this.#all[i] = this.#all[this.#all.length - 1] ?? each;
@@ -342,7 +351,7 @@ class PedestrianCrowd implements System, CrowdControl {
   async arrive(x: number, z: number): Promise<void> {
     const [town, world, parts] = [this.#town, this.#world, this.#parts];
     if (!town || !world || !parts) return;
-    this.#early = true;
+    Object.assign(this.#ahead, { x, z, seconds: Infinity });
     await town.navigation.follow(x, z);
     this.#middle.set(x, 0, z);
     this.#focus.copy(this.#middle);
@@ -361,12 +370,12 @@ class PedestrianCrowd implements System, CrowdControl {
       }
     }
     this.#sweep(0);
+    this.#ahead.seconds = 2;
   }
 
   /** Called after everyone has been animated. */
   show(): void {
     const eye = this.#world?.camera.camera.position;
-    this.#early = false;
     if (eye) this.#carried?.update(this.#all, eye);
   }
 
