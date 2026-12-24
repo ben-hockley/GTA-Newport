@@ -1,6 +1,7 @@
 import type { System, World } from '../../engine/contracts.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { signals as lights, signalState } from '../../engine/signals.ts';
 import { loadRoads } from '../roads/load.ts';
 import { loadTerrain } from '../terrain/load.ts';
 import { Breakables } from './breakables.ts';
@@ -11,7 +12,7 @@ import { props } from './index.ts';
 import { buildMeshes } from './library.ts';
 import { loadPropTextures, propState } from './material.ts';
 import { PropRenderer } from './renderer.ts';
-import { dressStreets, type SignalPlace, signalState } from './streets.ts';
+import { dressStreets, type SignalPlace } from './streets.ts';
 import districts from '../../../data/map/districts.json';
 import landmarks from '../../../data/map/landmarks.json';
 import rail from '../../../data/map/rail.json';
@@ -31,7 +32,6 @@ class PropPhysics implements System {
   #world: World | undefined;
   #breakables: Breakables | undefined;
   #signals: { place: SignalPlace; slot: number }[] = [];
-  #seconds = 0;
 
   async init(world: World): Promise<void> {
     this.#world = world;
@@ -60,10 +60,10 @@ class PropPhysics implements System {
     if (!world) return;
     const around = world.get(world.player, 'transform')?.position ?? world.camera.camera.position;
     this.#breakables?.fixedUpdate(dt, around);
-    const before = Math.floor(this.#seconds * 4);
-    this.#seconds += dt;
-    if (Math.floor(this.#seconds * 4) === before) return;
-    for (const { place, slot } of this.#signals) shared.field?.setState(slot, signalState(place, this.#seconds));
+    const before = Math.floor(lights.seconds * 4);
+    lights.seconds += dt;
+    if (Math.floor(lights.seconds * 4) === before) return;
+    for (const { place, slot } of this.#signals) shared.field?.setState(slot, signalState(place, lights.seconds));
   }
 
   dispose(): void {

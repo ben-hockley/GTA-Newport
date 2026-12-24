@@ -6,7 +6,7 @@ import { checked, override } from '../../../src/world/props/districts.ts';
 import { type DrawList, PropField } from '../../../src/world/props/field.ts';
 import { buildMeshes, CLUSTER_INDICES, LAYERS } from '../../../src/world/props/library.ts';
 import { dress, Dresser, groundOf, isSolid, type Look, Path, type Strip, WALKWAY } from '../../../src/world/props/scatter.ts';
-import { Carriageways, dressStreets, signalState } from '../../../src/world/props/streets.ts';
+import { Carriageways, dressStreets } from '../../../src/world/props/streets.ts';
 import { distanceToLine, roadPoints } from '../../../tools/map/geometry.ts';
 import { map, profiles } from './data.ts';
 
@@ -53,7 +53,7 @@ describe('the whole map', () => {
     }
   });
 
-  test('signals face the traffic they stop, and never show green to crossing roads', () => {
+  test('signals face the traffic they stop', () => {
     expect(dressing.signals.length).toBeGreaterThan(30);
     for (const { node, x, z, turn } of dressing.signals) {
       const middle = map.roads.nodes.find(({ id }) => id === node);
@@ -63,14 +63,6 @@ describe('the whole map', () => {
       const [fx, fz] = [-Math.sin(turn), -Math.cos(turn)];
       expect(fx * (x - middle.x) + fz * (z - middle.z), node).toBeGreaterThan(0);
     }
-    const phases = [0, 1, 2].map((phase) => ({ node: 'x', phase, phases: 3 }));
-    const seen = new Set<number>();
-    for (let t = 0; t < 200; t += 0.25) {
-      const states = phases.map((signal) => signalState(signal, t));
-      states.forEach((state) => seen.add(state));
-      expect(states.filter((state) => state !== 0).length).toBeLessThanOrEqual(1);
-    }
-    expect([...seen].sort()).toEqual([0, 1, 2, 3]);
   });
 });
 

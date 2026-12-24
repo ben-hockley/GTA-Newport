@@ -54,7 +54,7 @@ For bullets, a breakable prop's rigid body has `userData.entity`, which has a `d
 
 ## Traffic lights
 
-`dressStreets` puts signals at every junction marked `signals` and at pelican crossings, and beacons at zebra crossings. Where they stand comes from the [road layout](roads.md). `signalState(signal, seconds)` says what each shows, so traffic can use the same answer: 0 red, 1 red and amber, 2 green, 3 amber.
+`dressStreets` puts signals at every junction marked `signals` and at pelican crossings, and beacons at zebra crossings. Where they stand comes from the [road layout](roads.md). `signalState(signal, seconds)` in `src/engine/signals.ts` says what each shows, so traffic can use the same answer: 0 red, 1 red and amber, 2 green, 3 amber.
 
 ## Adding a prop
 
