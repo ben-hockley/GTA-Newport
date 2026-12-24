@@ -58,6 +58,18 @@ export class Rig {
     this.#hasExtra[bone] = 1;
   }
 
+  /** Changes a pose so that the hips are here, in the character's own space. */
+  placeHips(pose: Pose, at: Readonly<{ x: number; y: number; z: number }>): void {
+    pose.hips[0] = (at.x - (this.#hips[0] ?? 0)) / this.height;
+    pose.hips[1] = (at.y - (this.#hips[1] ?? 0)) / this.height;
+    pose.hips[2] = (at.z - (this.#hips[2] ?? 0)) / this.height;
+  }
+
+  /** Where hips that a clip moves by this much, in hip heights, are in the character's own space. */
+  hipsAt(x: number, y: number, z: number): [x: number, y: number, z: number] {
+    return [(this.#hips[0] ?? 0) + x * this.height, (this.#hips[1] ?? 0) + y * this.height, (this.#hips[2] ?? 0) + z * this.height];
+  }
+
   /** Works out one bone from its parent. */
   place(pose: Pose, bone: number): void {
     const { at, turn } = this;

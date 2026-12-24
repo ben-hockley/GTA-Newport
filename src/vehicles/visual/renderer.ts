@@ -4,8 +4,9 @@
  */
 import { BatchedMesh, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
 import type { Vehicle } from '../../engine/vehicles.ts';
-import { chance, choosePaint, isModel, type Joint, type Look, LOOKS, type ModelName, OPENING, type OpeningPart } from './catalogue.ts';
+import { chance, choosePaint, isModel, type Look, LOOKS, type ModelName, OPENING, type OpeningPart } from './catalogue.ts';
 import { BLOCK, CAR_ROWS, createBody, createGlass, FIRST_WHEEL, ROW, type VehicleTextures } from './material.ts';
+import { jointMatrix } from './joints.ts';
 import { type Level, LEVELS, OPENING_LEVELS, type Piece } from './model.ts';
 import { createDirt, createFlakes } from './patterns.ts';
 import { createPlates, plateOf } from './plates.ts';
@@ -41,6 +42,8 @@ export interface VehicleLook {
   dirt: number;
   /** 0 is shut and 1 wide open. Parts that the model does not have are left out of the picture. */
   readonly open: Record<OpeningPart, number>;
+  /** Doors whose window is gone. From far away it does not show. */
+  readonly smashed: Partial<Record<OpeningPart, boolean>>;
 }
 
 const materialOf = ({ material }: BatchedMesh): Material => material;
@@ -50,6 +53,7 @@ class Drawn implements VehicleLook {
   metallic = 0;
   dirt = 0.35;
   readonly open: Record<OpeningPart, number>;
+  readonly smashed: Partial<Record<OpeningPart, boolean>> = {};
   readonly vehicle: Vehicle;
   readonly slot: number;
   readonly model: ModelName;
@@ -78,8 +82,9 @@ class Drawn implements VehicleLook {
     this.open = Object.fromEntries(OPENING.map((part) => [part, 0])) as Record<OpeningPart, number>;
   }
 
-  get isOpen(): boolean {
-    for (const part of OPENING) if (this.open[part] > 0) return true;
+  /** Whether its parts have to be drawn one by one. */
+  get isApart(): boolean {
+    for (const part of OPENING) if (this.open[part] > 0 || this.smashed[part]) return true;
     return false;
   }
 }
@@ -90,21 +95,7 @@ const local = new Matrix4();
 const world = new Matrix4();
 const quaternion = new Quaternion();
 const object = new Object3D();
-const [X, Y] = [new Vector3(1, 0, 0), new Vector3(0, 1, 0)];
 const FLIP = new Matrix4().makeRotationY(Math.PI);
-
-/** Where a part goes on the car when it is this far open. */
-export function jointMatrix(joint: Joint, open: number, right: boolean, out: Matrix4): Matrix4 {
-  if (joint.kind === 'slide') {
-    // Out of its hole first, then along the side.
-    const side = right ? 1 : -1;
-    return out.makeTranslation(side * joint.out * Math.min(1, open * 6), 0, joint.along * Math.max(0, open - 0.08) / 0.92);
-  }
-  const { at, axis, angle } = joint;
-  out.makeRotationAxis(axis === 'x' ? X : Y, angle * open);
-  vector.set(at.x, at.y, at.z).applyMatrix4(out);
-  return out.setPosition(at.x - vector.x, at.y - vector.y, at.z - vector.z);
-}
 
 /** The level of detail for this distance. `now` is the current one, or -1. */
 export function chooseLevel(distance: number, now: number): number {
@@ -222,7 +213,7 @@ export class VehicleRenderer {
     vehicle.applyBody(object, alpha);
     matrix.compose(object.position, object.quaternion, object.scale.set(1, 1, 1));
     const level = chooseLevel(object.position.distanceTo(camera.position) * zoom, drawn.level);
-    const apart = level < OPENING_LEVELS && drawn.isOpen;
+    const apart = level < OPENING_LEVELS && drawn.isApart;
     const shapes = this.#shapes.get(drawn.model)?.[level];
     if (!shapes) return;
     const changed = level !== drawn.level || apart !== drawn.apart;
@@ -238,6 +229,7 @@ export class VehicleRenderer {
         const shape = apart && joint ? shapes.get(part) : undefined;
         if (shape && joint) world.multiplyMatrices(matrix, jointMatrix(joint, drawn.open[part], part.endsWith('right'), local));
         this.#show(first + FIRST_OPENING + i, shape, world, changed);
+        if (shape && shape[1] >= 0) this.#glass.setVisibleAt(first + FIRST_OPENING + i, !drawn.smashed[part]);
       }
     }
     const steer = shapes.get('steer');

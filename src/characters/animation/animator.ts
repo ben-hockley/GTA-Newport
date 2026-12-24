@@ -8,7 +8,7 @@ import { DetachedBindMode, Matrix4, Object3D, Quaternion, type Skeleton, Skinned
 import { addClip, type Clip, type ClipLibrary, feetAt, type Mark, rootAt, wrap } from './clips.ts';
 import { Feet, type GroundProbe } from './feet.ts';
 import { type Gait, type GaitName, GAITS } from './gaits.ts';
-import { type GripName, placeGrip, pointing } from './grip.ts';
+import { type Fist, fistOf, type GripName, holdRound, placeGrip, pointing } from './grip.ts';
 import { Inertia } from './inertia.ts';
 import type { ClipName } from './names.ts';
 import {
@@ -22,6 +22,8 @@ const ARMS = [arm('Left'), arm('Right')] as const;
 const PALM = bone('LeftHandMiddle1') - bone('LeftHand');
 const [THIGHS_FROM, CALF] = [bone('LeftUpLeg'), bone('LeftLeg')];
 const LEGS = [THIGHS_FROM, CALF, bone('RightUpLeg'), bone('RightLeg')];
+const leg = (side: 'Left' | 'Right') => ({ upper: bone(`${side}UpLeg`), lower: bone(`${side}Leg`), foot: bone(`${side}Foot`) });
+const LIMBS = [leg('Left'), leg('Right')] as const;
 const GRAVITY = 9.81;
 
 /** What the character is on or in. `air` is anything that falls. */
@@ -54,7 +56,15 @@ export interface HandTarget {
   readonly rotation?: Quaternion;
   /** Closes the fingers, as if round a steering wheel. */
   readonly grip?: boolean;
+  /**
+   * For a fist round something: its middle is at `position`. `along` is the way from the wrist to the knuckles and
+   * `thumb` the side that the thumb is on, both in the world.
+   */
+  readonly fist?: { readonly along: Vector3; readonly thumb: Vector3 };
 }
+
+/** Where an ankle must be, in the world. */
+export type AnkleTarget = Pick<HandTarget, 'position'>;
 
 /** Something that happened in an animation: a mark of a clip, or `end` when a clip that was played is over. */
 export type MarkHandler = (mark: string, clip: string) => void;
@@ -88,6 +98,8 @@ const work = new Float32Array(16);
 const place = new Matrix4();
 const local = new Vector3();
 const spin = new Quaternion();
+const held = new Quaternion();
+const knuckles = new Vector3();
 
 export class CharacterAnimator {
   // --- Set these to say what the character is doing. They stay until changed. ---
@@ -108,6 +120,10 @@ export class CharacterAnimator {
   lookAt: Vector3 | undefined;
   /** Left and right hand. */
   readonly hands: [HandTarget | undefined, HandTarget | undefined] = [undefined, undefined];
+  /** Left and right ankle, for someone in a seat, whose feet are not looked after otherwise. */
+  readonly ankles: [AnkleTarget | undefined, AnkleTarget | undefined] = [undefined, undefined];
+  /** Where the hips must be, in the character's own space. The clip decides if left out. */
+  hips: Vector3 | undefined;
   /**
    * Where the left hand holds a rifle, in the space of the `rifle` grip, such as (0, 0.02, -0.35) for the fore-end.
    * The clip decides if left out.
@@ -177,6 +193,8 @@ export class CharacterAnimator {
   #lookYaw = 0;
   #lookPitch = 0;
   #reach = [0, 0];
+  readonly #tread = [0, 0];
+  readonly #fists: [Fist | undefined, Fist | undefined] = [undefined, undefined];
   #down = 3;
 
   /** `seed` keeps people from breathing in step. */
@@ -691,6 +709,7 @@ export class CharacterAnimator {
     if (this.#layer) this.#over(pose, this.#layer.clip, this.#layer.frame, this.#layer.mirrored, this.#layer.mask);
     else if (!this.#action && gait.upper !== undefined) this.#over(pose, this.#clips.get(gait.upper), 0, false, 'upper');
     if (this.#added) this.#add(pose, this.#added);
+    if (this.hips) this.rig.placeHips(pose, this.hips);
     this.override?.(pose);
     this.#inertia.apply(pose, dt, ranges);
   }
@@ -834,6 +853,16 @@ export class CharacterAnimator {
     // Both hands are round a pistol that is aimed.
     if (this.stance === 'pistol' && this.#aimed > 0.5 && !this.#layer && !this.#action) this.#close(ARMS[0].hand, 0.7);
     this.#listen(dt);
+    LIMBS.forEach(({ upper, lower, foot }, side) => {
+      const target = this.ankles[side];
+      const share = smooth(this.#tread[side] ?? 0, target ? 1 : 0, 9, dt);
+      this.#tread[side] = share;
+      if (!target || share < 0.01) return;
+      local.copy(target.position).sub(this.object.position).applyQuaternion(spin.copy(this.object.quaternion).invert());
+      const f = foot * 3;
+      const [x, y, z] = [rig.at[f] ?? 0, rig.at[f + 1] ?? 0, rig.at[f + 2] ?? 0];
+      rig.reach(upper, lower, foot, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, 0, 1, -0.5);
+    });
     if (this.support && this.stance === 'rifle' && !this.hands[0]) this.#steady(this.support);
     ARMS.forEach(({ upper, lower, hand }, side) => {
       const target = this.hands[side];
@@ -842,12 +871,21 @@ export class CharacterAnimator {
       if (!target || share < 0.01) return;
       spin.copy(this.object.quaternion).invert();
       local.copy(target.position).sub(this.object.position).applyQuaternion(spin);
+      const { fist } = target;
+      if (fist) {
+        const own = (this.#fists[side] ??= fistOf(rig, side));
+        holdRound(own, fist.along, fist.thumb, held).premultiply(spin);
+        local.sub(knuckles.copy(own.middle).applyQuaternion(held));
+      }
       const h = hand * 3;
       const [x, y, z] = [rig.at[h] ?? 0, rig.at[h + 1] ?? 0, rig.at[h + 2] ?? 0];
       rig.reach(upper, lower, hand, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, side === 0 ? -0.5 : 0.5, -1, 0.5);
-      if (target.grip) this.#close(hand);
-      if (!target.rotation) return;
-      spin.multiply(target.rotation).toArray(work, 0);
+      if (target.rotation) held.multiplyQuaternions(spin, target.rotation);
+      else if (!fist) {
+        if (target.grip) this.#close(hand);
+        return;
+      }
+      held.toArray(work, 0);
       for (let k = 0; k < 4; k++) work[4 + k] = rig.turn[hand * 4 + k] ?? 0;
       work[8] = work[9] = work[10] = 0;
       work[11] = 1;
@@ -859,6 +897,7 @@ export class CharacterAnimator {
       multiply(work, 12, work, 0, work, 12);
       lean(work, 8, work, 12, share);
       rig.swing(hand, work, 8);
+      if (target.grip) this.#close(hand);
     });
   }
 

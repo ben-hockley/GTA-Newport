@@ -7,7 +7,8 @@ import { choosePaint, LOOKS, type ModelName, MODELS, OPENING } from '../../../sr
 import { BLOCK, FIRST_WHEEL } from '../../../src/vehicles/visual/material.ts';
 import { type Level, LEVELS, readModel, SLOTS } from '../../../src/vehicles/visual/model.ts';
 import { canDraw, plateOf, PLATES, registration } from '../../../src/vehicles/visual/plates.ts';
-import { chooseLevel, DISTANCES, jointMatrix } from '../../../src/vehicles/visual/renderer.ts';
+import { jointMatrix } from '../../../src/vehicles/visual/joints.ts';
+import { chooseLevel, DISTANCES } from '../../../src/vehicles/visual/renderer.ts';
 import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { readManifest } from '../../../tools/assets/manifest.ts';
 import { version } from '../../../tools/blender/vehicles/build.ts';

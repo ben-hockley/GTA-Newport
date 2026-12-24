@@ -21,7 +21,11 @@ export interface Look {
   readonly joints: Readonly<Partial<Record<OpeningPart, Joint>>>;
   /** The right headlight. The left one mirrors it. */
   readonly beam: Vec3;
-  /** Turn of the steering wheel for each radian that the front wheels steer. */
+  /**
+   * `ratio` is the turn of the steering wheel for each radian that the front wheels steer. A real one is about 14, but
+   * here full lock takes a third of a second, and no hands could follow that. So full lock is about 100 degrees, and the
+   * hands never have to let go.
+   */
   readonly steering: { readonly at: Vec3; readonly tilt: number; readonly ratio: number };
   readonly plates: PlateStyle;
   readonly colours: readonly Paint[];
@@ -58,7 +62,7 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
       'door-rear-right': door(0.8, 0.31),
     },
     beam: { x: 0.6, y: 0.68, z: -1.9 },
-    steering: { at: { x: 0.36, y: 0.9, z: -0.2 }, tilt: 24, ratio: 13 },
+    steering: { at: { x: 0.36, y: 0.9, z: -0.2 }, tilt: 24, ratio: 2.8 },
     plates: 'current',
     colours: [
       SILVER, GRAPHITE, BLACK, WHITE, NAVY,
@@ -75,7 +79,7 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
       'door-rear-right': door(0.85, 0.385),
     },
     beam: { x: 0.57, y: 0.68, z: -2.33 },
-    steering: { at: { x: 0.38, y: 0.92, z: -0.1 }, tilt: 24, ratio: 15 },
+    steering: { at: { x: 0.38, y: 0.92, z: -0.1 }, tilt: 24, ratio: 2.65 },
     plates: 'prefix',
     colours: [
       paint('silver', '#a3a49f', 1, 3), BLACK, NAVY,
@@ -92,7 +96,7 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
       'door-back-right': { kind: 'hinge', at: { x: 0.83, y: 0, z: 2.56 }, axis: 'y', angle: 1.75 },
     },
     beam: { x: 0.69, y: 0.84, z: -2.55 },
-    steering: { at: { x: 0.46, y: 1.17, z: -1.13 }, tilt: 38, ratio: 15 },
+    steering: { at: { x: 0.46, y: 1.17, z: -1.13 }, tilt: 38, ratio: 2.65 },
     plates: 'prefix',
     colours: [
       { ...WHITE, share: 14 }, SILVER, NAVY, GRAPHITE,

@@ -44,7 +44,7 @@ The distances are for a field of view of 60 degrees. Wheels count four times.
 4. **Add the fittings** with the functions in `fittings.py`: lamps, grille, mirrors, handles, wipers, seats, dashboard, plates, wheels and badge.
 5. **Look at it quickly:** `python tools/blender/vehicles/vehicle.py <model> /tmp/<model>.glb` with the Python in `.cache/blender-*/bin/`. It takes about a minute and prints the triangles of every part.
 6. **Add it to `assets/manifest.json`** as a copy of `vehicle-hatchback`, with its own `size`. Then run `node tools/blender/vehicles/build.ts`, which notes the version of the scripts, and `npm run assets -- vehicle-<model>`.
-7. **Tell the game** in `src/vehicles/visual/`: its file in `URLS` in `model.ts`, and its hinges, headlights, steering wheel, plates and colours in `LOOKS` in `catalogue.ts`.
+7. **Tell the game** in `src/vehicles/visual/`: its file in `URLS` in `model.ts`, and its hinges, headlights, steering wheel, plates and colours in `LOOKS` in `catalogue.ts`. Then its seats, handles and pedals in `src/vehicles/interaction/cabins.ts`, and get in and out on `/dev/doors`.
 8. **Run `npm test`.** The tests check triangles, size, hinges and that the files are up to date.
 9. **Look at it** on `/dev/vehicles` at noon, at night and in rain, from all its views, and follow the visual review loop in [AGENTS.md](../AGENTS.md):
 
