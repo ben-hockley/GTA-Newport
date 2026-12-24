@@ -1,11 +1,11 @@
-import { Group } from 'three/webgpu';
+import { type BufferGeometry, Group } from 'three/webgpu';
 import type { BuildRequest, BuildResult } from './build.ts';
 import type { Looks } from './looks.ts';
-import { casterGeometry, PatchMesh, StreamMesh, surfaceGeometry } from './mesh.ts';
+import { casterGeometry, type Look, PatchMesh, StreamMesh, surfaceGeometry } from './mesh.ts';
 import type { Batch, Uploads } from './uploads.ts';
 import type { BuildQueue, Job } from './workers.ts';
 
-/** Frames until dropped meshes are disposed of again: far longer than it takes to compile shaders in the background. */
+/** Frames until dropped geometry is disposed of again: far longer than it takes to compile shaders in the background. */
 const SETTLED = 1200;
 
 export type PieceState = 'absent' | 'building' | 'sending' | 'ready';
@@ -65,7 +65,7 @@ export class Piece implements Batch {
     const meshes = result.surfaces.flatMap((surface, i) => {
       const look = found[i];
       if (!look) return [];
-      const mesh = new (patched ? PatchMesh : StreamMesh)(surfaceGeometry(surface), look);
+      const mesh = this.#pieces.mesh(surfaceGeometry(surface), look, patched);
       mesh.name = surface.name;
       // Level 0 has a caster, and the shadow of level 1 comes from the chunk's plain mesh.
       mesh.castShadow = this.request.level === 2;
@@ -73,7 +73,7 @@ export class Piece implements Batch {
       return [mesh];
     });
     if (result.caster) {
-      this.caster = new StreamMesh(casterGeometry(result.caster), looks.unseen);
+      this.caster = this.#pieces.mesh(casterGeometry(result.caster), looks.unseen);
       this.caster.name = 'shadow';
       this.caster.castShadow = true;
       this.caster.views.scene = this.caster.views.wide = false;
@@ -127,8 +127,10 @@ export class Pieces {
   /** Of meshes, on the graphics card. */
   bytes = 0;
   readonly #all: Piece[] = [];
-  /** Dropped meshes, the oldest first, and the frame of their second disposal. */
-  readonly #dropped: { meshes: readonly StreamMesh[]; due: number }[] = [];
+  /** Meshes without buildings, by material. */
+  readonly #spare = new Map<Look, StreamMesh[]>();
+  /** Dropped geometry, the oldest first, and the frame of its second disposal. */
+  readonly #dropped: { geometry: BufferGeometry; due: number }[] = [];
   #frame = 0;
 
   constructor(queue: BuildQueue, looks: Looks, uploads: Uploads) {
@@ -148,7 +150,7 @@ export class Pieces {
   /** Stops waiting for what this frame does not want, and frees the oldest of the rest while there is too much. */
   trim(limit: number, frame: number): void {
     this.#frame = frame;
-    while (this.#dropped[0] && this.#dropped[0].due <= frame) for (const mesh of this.#dropped.shift()?.meshes ?? []) mesh.dispose();
+    while (this.#dropped[0] && this.#dropped[0].due <= frame) this.#dropped.shift()?.geometry.dispose();
     for (const piece of this.#all) if (piece.used < frame && piece.state === 'building') piece.giveUp();
     while (this.bytes > limit) {
       let oldest: Piece | undefined;
@@ -162,18 +164,34 @@ export class Pieces {
   }
 
   /**
-   * Disposes of meshes now and once more later. A mesh may still be on three.js's list of shaders to compile in
-   * the background, and when its turn comes, three.js makes everything for it again.
+   * Frees the buildings and keeps the meshes. Geometry is disposed of once more later: its mesh may still be on
+   * three.js's list of shaders to compile in the background, and when its turn comes, three.js sends it again.
    */
   forget(meshes: readonly StreamMesh[]): void {
-    if (meshes.length === 0) return;
-    for (const mesh of meshes) mesh.dispose();
-    this.#dropped.push({ meshes, due: this.#frame + SETTLED });
+    for (const mesh of meshes) {
+      mesh.removeFromParent();
+      mesh.geometry.dispose();
+      mesh.release();
+      this.#dropped.push({ geometry: mesh.geometry, due: this.#frame + SETTLED });
+      const spare = this.#spare.get(mesh.look);
+      if (spare) spare.push(mesh);
+      else this.#spare.set(mesh.look, [mesh]);
+    }
+  }
+
+  /** A mesh that is not in the scene yet, used before if possible. A look belongs to one kind of mesh and geometry. */
+  mesh(geometry: BufferGeometry, look: Look, patched = false): StreamMesh {
+    const spare = this.#spare.get(look)?.pop();
+    if (!spare) return new (patched ? PatchMesh : StreamMesh)(geometry, look);
+    spare.reuse(geometry);
+    return spare;
   }
 
   dispose(): void {
     for (const piece of this.#all) piece.drop();
     this.#dropped.length = 0;
+    for (const spares of this.#spare.values()) for (const mesh of spares) mesh.dispose();
+    this.#spare.clear();
     this.group.removeFromParent();
   }
 }

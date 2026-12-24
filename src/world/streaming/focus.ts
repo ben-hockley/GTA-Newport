@@ -18,7 +18,7 @@ export class Focus {
   #placed = false;
 
   get speed(): number {
-    return Math.hypot(this.vx, this.vz);
+    return Math.sqrt(this.vx * this.vx + this.vz * this.vz);
   }
 
   /** Returns true if it jumped. `dt` is in seconds; 0 leaves the speed alone. */
