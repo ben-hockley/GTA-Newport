@@ -1,7 +1,7 @@
 /** Where each landmark of the centre stands. Their models come from `tools/blender/landmarks/`. */
 import type { Pier } from '../../water/index.ts';
 
-export type LandmarkId = 'castle' | 'bridge' | 'steel-wave' | 'station' | 'market' | 'westgate-hotel' | 'underpass-bridge' | 'underpass-station' | 'murenger' | 'post-office' | 'newport-arcade' | 'market-front' | 'gothic-row' | 'westgate-buildings' | 'library' | 'friars-walk' | 'alacrity-house';
+export type LandmarkId = 'castle' | 'bridge' | 'steel-wave' | 'station' | 'market' | 'westgate-hotel' | 'underpass-bridge' | 'underpass-station' | 'murenger' | 'post-office' | 'newport-arcade' | 'market-front' | 'gothic-row' | 'westgate-buildings' | 'library' | 'friars-walk' | 'alacrity-house' | 'chartists' | 'morgan' | 'transporter-clock' | 'market-place' | 'town-mural';
 
 export interface LandmarkPlace {
   readonly id: LandmarkId;
@@ -51,6 +51,12 @@ export const PLACES: readonly LandmarkPlace[] = [
   { id: 'library', at: [-34, 4.4, 297], faces: 163, surface: 'concrete', lamp: { colour: '#ffe2b4', candela: 9, range: 11 } },
   { id: 'friars-walk', at: [54, 1, 338], faces: 83, surface: 'paving', lamp: { colour: '#fff0d8', candela: 17, range: 18 } },
   { id: 'alacrity-house', at: [106, 0.55, 316], faces: 255, surface: 'concrete' },
+  // Sculptures, and the stalls outside the market.
+  { id: 'chartists', at: [-96.6, 10, 217.3], faces: 75, surface: 'paving', lamp: { colour: '#ffd6a0', candela: 5, range: 6 } },
+  { id: 'morgan', at: [-106.6, 10.2, 202.8], faces: 80, surface: 'paving' },
+  { id: 'transporter-clock', at: [-26, 4.32, 318], faces: 163, surface: 'metal', lamp: { colour: '#ffe2b8', candela: 14, range: 12 } },
+  { id: 'town-mural', at: [59.8, 0.95, 293.38], faces: 167.2, surface: 'concrete' },
+  { id: 'market-place', at: [-34, 0.42, 117.5], faces: 92, surface: 'paving', lamp: { colour: '#ffdca4', candela: 5, range: 9 } },
 ];
 
 /** Turn about the y axis, in radians, for something modelled with its front towards +z. */

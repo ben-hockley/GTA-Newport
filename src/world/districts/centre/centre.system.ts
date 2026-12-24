@@ -13,7 +13,7 @@ import type { Plot } from '../../buildings/plot.ts';
 import { loadRoads } from '../../roads/load.ts';
 import { streaming } from '../../streaming/index.ts';
 import { loadTerrain } from '../../terrain/load.ts';
-import { Ground, type Piece } from './ground.ts';
+import { Ground, layersOf, type Piece } from './ground.ts';
 import { alleys, siteOf } from './site.ts';
 import { buildStructures } from './structures.ts';
 import type { Doorstep, Paving, Plan } from './types.ts';
@@ -88,7 +88,9 @@ class Centre implements System {
     const [{ near }, { surface }] = await Promise.all([loadTerrain(), loadRoads()]);
     const ground = new Ground({ terrain: (x, z) => near.heightAt(x, z), road: (x, z, ceiling) => surface.heightAt(x, z, ceiling) });
     const { works, lamps: lights } = buildStructures(plan, siteOf(ground, plots), doorsteps);
-    const pieces = [...plan.blocks.map(({ corners }) => ground.sheet(corners)), ...[...alleys(plan), ...plan.zones].map((zone, i) => ground.zone(zone, i % 4))];
+    const zones = [...alleys(plan), ...plan.zones];
+    const heights = layersOf(zones);
+    const pieces = [...plan.blocks.map(({ corners }) => ground.sheet(corners)), ...zones.map((zone, i) => ground.zone(zone, heights[i] ?? 0))];
 
     this.#makeGroundSolid(world, pieces);
     this.#makeSolid(world, works);

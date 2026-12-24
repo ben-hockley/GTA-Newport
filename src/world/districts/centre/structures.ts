@@ -1,4 +1,4 @@
-/** Everything in the centre that is neither a generated building nor a prop: car park, glass roof, walkways, stairs, walls and monuments. */
+/** Everything in the centre that is neither a generated building nor a prop: car park, glass roof, walkways, stairs and walls. */
 import type { LampOptions } from '../../../engine/lamps.ts';
 import type { BuildingStyle } from '../../buildings/plot.ts';
 import { Path } from '../../props/scatter.ts';
@@ -47,8 +47,6 @@ export function buildStructures(plan: Plan, site: Site, doorsteps: readonly Door
   lamps.push(...buildCarPark(f, { street: outside(-1.2), back: outside(CAR_PARK.width + 1.2) }));
 
   buildCanopy(works, lamps, plan, site);
-  buildClock(works, lamps, plan, site);
-  buildColumn(works, lamps, plan, site);
   for (const wall of plan.walls) buildWall(works, wall, site);
   for (const walkway of plan.walkways) buildWalkway(works, walkway, site);
   for (const row of plan.parking) paintBays(works, row, site);
@@ -170,55 +168,6 @@ function pane(works: Works, ...corners: (readonly [number, number, number])[]): 
     position.push(x, y + 0.16, z);
     normal.push(n[0] / size, n[1] / size, n[2] / size);
     uv.push(x, z);
-  }
-}
-
-/** A tall clock of leaning steel blades in John Frost Square. An invented design. */
-function buildClock(works: Works, lamps: LampOptions[], { clock: { x, z } }: Plan, site: Site): void {
-  const y = site.groundAt(x, z);
-  const f = works.at([x, y, z], [0.95, 0.31]);
-  for (const [size, top] of [[3.4, 0.18], [2.7, 0.36], [2, 0.54]] as const) f.box('concrete-cast', [-size, size], [-0.5, top], [-size, size]);
-  const blades: readonly [number, number, number][] = [[-0.9, 1.3, 9.4], [0, -1.1, 11.5], [0.9, 0.9, 8.2]];
-  for (const [bx, lean, height] of blades) {
-    f.beam('rust', [bx, 0.5, -lean * 0.5], [bx * 0.35, height, lean * 0.45], 0.5, 0.16);
-    f.beam(STEEL, [bx + 0.16, 0.5, -lean * 0.5], [bx * 0.35 + 0.12, height * 0.94, lean * 0.45], 0.12, 0.2, { ghost: true });
-  }
-  // The dials look both ways along the square.
-  for (const side of [-1, 1]) {
-    const face = side * 0.42;
-    for (let i = 0; i < 12; i++) {
-      const [a, b] = [(i / 12) * Math.PI * 2, ((i + 1) / 12) * Math.PI * 2];
-      const at = (angle: number, r: number): readonly [number, number, number] => [Math.sin(angle) * r, 7 + Math.cos(angle) * r, face];
-      f.beam(STEEL, at(a, 1.25), at(b, 1.25), 0.14, 0.12, { ghost: true });
-      f.beam('lit-sign', at(a, 0.92), at(a, 1.12), 0.05, i % 3 === 0 ? 0.12 : 0.06, { ghost: true });
-    }
-    f.beam('lit-sign', [0, 7, face], [side * 0.42, 7.48, face], 0.05, 0.09, { ghost: true });
-    f.beam('lit-sign', [0, 7, face], [side * -0.2, 7.92, face], 0.05, 0.07, { ghost: true });
-  }
-  f.box(STEEL, [-0.12, 0.12], [6.88, 7.12], [-0.46, 0.46], { ghost: true });
-  for (const at of [-2.4, 2.4]) lamps.push({ position: f.world(at, 0.8, 0), direction: [0, 1, 0], colour: '#ffe2b8', candela: 26, range: 14, angle: 0.9, shadows: false });
-}
-
-/** A stone column on steps, for Westgate Square. */
-function buildColumn(works: Works, lamps: LampOptions[], { column: { x, z } }: Plan, site: Site): void {
-  const f = works.at([x, site.groundAt(x, z), z], [0.95, -0.3]);
-  for (const [size, top] of [[1.9, 0.17], [1.5, 0.34], [1.1, 0.51]] as const) f.box('dressed-stone', [-size, size], [-0.6, top], [-size, size]);
-  f.box('bath-stone-weathered', [-0.65, 0.65], [0.5, 2.1], [-0.65, 0.65]);
-  f.box('bath-stone-weathered', [-0.8, 0.8], [2.1, 2.3], [-0.8, 0.8]);
-  // Eight sides look round enough.
-  for (const turn of [0, Math.PI / 4]) {
-    const g = works.at(f.world(0, 0, 0), f.heading(Math.cos(turn), Math.sin(turn)));
-    g.box('bath-stone-weathered', [-0.36, 0.36], [2.3, 6.4], [-0.36, 0.36], { ghost: turn > 0 });
-  }
-  f.box('bath-stone-weathered', [-0.62, 0.62], [6.4, 6.7], [-0.62, 0.62]);
-  f.box('bath-stone-weathered', [-0.4, 0.4], [6.7, 7.2], [-0.4, 0.4]);
-  f.beam('painted-metal #3f5a4c', [0, 7.2, 0], [0, 8.5, 0], 0.12, 0.12, { ghost: true });
-  f.box('painted-metal #3f5a4c', [-0.4, 0.4], [7.95, 8.07], [-0.05, 0.05], { ghost: true });
-  // Floodlights in the top step.
-  for (const [side, along] of [[-1, -0.6], [1, 0.6], [-1, 0.6]] as const) {
-    f.box(STEEL, [along - 0.12, along + 0.12], [0.51, 0.63], [side * 0.95 - 0.08, side * 0.95 + 0.08], { ghost: true });
-    const [dx, dz] = f.heading(-along * 0.12, -side * 0.14);
-    lamps.push({ position: f.world(along * 1.4, 0.75, side * 1.45), direction: [dx, 1, dz], colour: '#ffd6a0', candela: 16, range: 9, angle: 0.6, shadows: false });
   }
 }
 

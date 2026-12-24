@@ -5,7 +5,9 @@ import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { groundOf, isSolid } from '../../../src/world/props/scatter.ts';
 import { addBuildings } from '../../../src/world/buildings/collision.ts';
 import { CAR_PARK } from '../../../src/world/districts/centre/car-park.ts';
+import { layersOf } from '../../../src/world/districts/centre/ground.ts';
 import { footprints, overlap } from '../../../src/world/districts/centre/layout.ts';
+import { alleys } from '../../../src/world/districts/centre/site.ts';
 import type { Point } from '../../../src/world/districts/centre/types.ts';
 import { Works } from '../../../src/world/districts/centre/works.ts';
 import { contains } from '../../../tools/map/geometry.ts';
@@ -45,9 +47,17 @@ test('the generated files are up to date: run `node tools/districts/centre.ts` a
   }
 });
 
-test('the column stands clear of the streets', () => {
-  const { x, z } = centre.plan.column;
-  for (const [dx, dz] of [[0, 0], [2.6, 0], [-2.6, 0], [0, 2.6], [0, -2.6]] as const) expect(centre.onRoad(x + dx, z + dz)).toBe(false);
+test.each(['chartists', 'morgan', 'clock-west', 'clock-east', 'market-place'])('%s stands clear of the streets', (id) => {
+  const corners = centre.plan.reserved.find((site) => site.id === id)?.corners ?? [];
+  expect(corners).toHaveLength(4);
+  for (const [x, z] of corners) expect(centre.onRoad(x, z), `${String(x)}, ${String(z)}`).toBe(false);
+});
+
+test('paving that comes later in the plan lies on top', () => {
+  const square = (x: number): { corners: [number, number][] } => ({ corners: [[x, 0], [x + 10, 0], [x + 10, 10], [x, 10]] });
+  expect(layersOf([square(0), square(5), square(100), square(8)])).toEqual([0, 1, 0, 2]);
+  // A fifth layer would stand above the pavements.
+  expect(Math.max(...layersOf([...alleys(centre.plan), ...centre.plan.zones]))).toBeLessThan(4);
 });
 
 test('no hole in the ground where two pavements meet at Old Green', () => {

@@ -2836,6 +2836,43 @@
       }
     },
     {
+      "id": "landmark-chartists",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/chartists.py",
+        "modules": [
+          "parts.py",
+          "figures.py",
+          "figures.json"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6.9, 8.44, 4.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 42000 },
+        { "triangles": 12500 },
+        { "triangles": 3000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/chartists.glb",
+      "built": {
+        "key": "a915a2b8efccc84cd2ca9b116460f172e6d61da2906e36cdb6cc84bf16ce9e27",
+        "triangles": [41970, 12476, 2995],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/chartists.glb",
+            "bytes": 1004260,
+            "sha256": "cb44f05e5e2b2b98894f453ae0a09ff1c07ba9fe9c4989f2840d87bd4db94a5e"
+          }
+        ]
+      }
+    },
+    {
       "id": "landmark-friars-walk",
       "kind": "model",
       "source": {
@@ -3033,6 +3070,78 @@
       }
     },
     {
+      "id": "landmark-market-place",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/market_place.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [23.44, 5.35, 9.24],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 23500 },
+        { "triangles": 6500 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/market-place.glb",
+      "built": {
+        "key": "7bd8a6efe84873dbc9c216d0560e762d1337ac92b64aac72038559dde752aa02",
+        "triangles": [23320, 6418, 1072],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/market-place.glb",
+            "bytes": 834440,
+            "sha256": "92d50f675d000ac8fd06e86ece338bb95884f04dcc5e8b6660acb518bbe27aa1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-morgan",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/morgan.py",
+        "modules": [
+          "parts.py",
+          "figures.py",
+          "figures.json"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [3.9, 6.78, 4.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 12500 },
+        { "triangles": 3500 },
+        { "triangles": 1000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/morgan.glb",
+      "built": {
+        "key": "2e882b6b0cbd58e9eb97ff74bd983ff797d8ac865e5cb99647377b7f44675288",
+        "triangles": [12402, 3291, 930],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/morgan.glb",
+            "bytes": 295180,
+            "sha256": "12f2b50042368e0f29eb0be8c7728007d50afd682fa30ef353ab0323c1f3feee"
+          }
+        ]
+      }
+    },
+    {
       "id": "landmark-murenger",
       "kind": "model",
       "source": {
@@ -3213,6 +3322,76 @@
             "path": "assets/landmarks/centre/steel-wave.glb",
             "bytes": 114768,
             "sha256": "04c11e127f60bc6fad34809eb0aa5f318daede3fa5f4c43698e4f7531315f5c3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-town-mural",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/town_mural.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [10.8, 6, 0.43],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 1500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/town-mural.glb",
+      "built": {
+        "key": "e77d76a40dbbf7c900ca6f281accc8db62437bad2b56a81e4f51c6a185442e16",
+        "triangles": [2460, 1475, 563],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/town-mural.glb",
+            "bytes": 108104,
+            "sha256": "5b14b6571c39825ab1d905316ba7991726e02011de786f726f97419f80b6f3aa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-transporter-clock",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter_clock.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [12.5, 11.4, 2.31],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8000 },
+        { "triangles": 4000 },
+        { "triangles": 700 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/transporter-clock.glb",
+      "built": {
+        "key": "41e1d3fe2ab7ad0e849d59d4ce904f5d236b429b8fcf0e66ccc11e237e07eb91",
+        "triangles": [7802, 3634, 292],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/transporter-clock.glb",
+            "bytes": 266824,
+            "sha256": "5096ccb06262729d279c78ecac53738f031ea437f1186892248ee7a881c4e734"
           }
         ]
       }
@@ -3522,7 +3701,8 @@
         "script": "tools/blender/landmarks/hotel.py",
         "modules": [
           "parts.py",
-          "fronts.py"
+          "fronts.py",
+          "street.py"
         ]
       },
       "licence": "original",
@@ -3531,21 +3711,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 20000 },
-        { "triangles": 7000 },
+        { "triangles": 27000 },
+        { "triangles": 9000 },
         { "triangles": 1500 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/westgate-hotel.glb",
       "built": {
-        "key": "9f0f3265869fcd9de1689d95220ed27d277c1780781d81df6d68dd4b71de980d",
-        "triangles": [13477, 5742, 751],
+        "key": "49b8fa8a520f4db408e7bd30cd7090d49c7c4bd7e02055027ba8429fae454deb",
+        "triangles": [26041, 7101, 807],
         "files": [
           {
             "path": "assets/landmarks/centre/westgate-hotel.glb",
-            "bytes": 492352,
-            "sha256": "22b006702656f17c172bba9a73475ccb2bffc645d10e108a50445435d067c506"
+            "bytes": 794524,
+            "sha256": "9a38b75d3a5b306a6c1ca0d15a796fdaf9d2a07c5d4cd9ac529b33fb67385c6b"
           }
         ]
       }

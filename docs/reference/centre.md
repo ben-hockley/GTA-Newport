@@ -66,8 +66,9 @@ References: [Cadw listing 3044](https://cadwpublic-api.azurewebsites.net/reports
 
 - Dark grey-brown Pennant stone in thin courses, with cream Bath stone round every window, slate mansard, black bracketed eaves and tall yellow brick chimneys.
 - The rounded corner towards the square is Bath stone all the way up, with blind windows, and ends in a chimney.
-- Entrance: a blue iron porch with an arched sign and scrolls on top, stone brackets, an oriel with an iron balcony above, then round windows and a gable.
-- Shops along the ground floor.
+- Entrance: a blue iron porch with brown iron lace, a half-round sign with the name in two rows and scrolls on top, over steps up to a hall that lies back between two great scrolled stone brackets. Above it a stone bowl with an iron balcony, then paired round-headed windows and a gable.
+- Black bracketed eaves, black rainwater pipes, and carved panels under the tall windows of the first floor.
+- Shops along the ground floor. In the game each has its own colours.
 
 References: [Cadw listing 3015](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3015) · [five photographs](https://britishlistedbuildings.co.uk/300003015-westgate-hotel-stow-hill/photos) · [Wikipedia](https://en.wikipedia.org/wiki/Westgate_Hotel) · [Archiseek](https://www.archiseek.com/1886-westgate-hotel-newport-monmouthshire/) † · [Geograph 3387663](https://www.geograph.org.uk/photo/3387663) † · [Geograph 4970918](https://www.geograph.org.uk/photo/4970918) † · [entrance, Geograph 524657](https://www.geograph.org.uk/photo/524657) †
 
@@ -162,6 +163,24 @@ Grimshaw and Atkins, 2010.
 - Each drum has a low flat-roofed office wing with dark blue walls.
 
 References: [drawings, section and photographs, BauNetz](https://www.baunetz.de/meldungen/Meldungen-Bahnstation_von_Grimshaw_in_Newport_1526027.html) · [steel frame, New Steel Construction](https://newsteelconstruction.com/wp/all-change-at-newport-station) · [design, e-architect](https://www.e-architect.com/wales/newport-station) · [ArchDaily](https://www.archdaily.com/111704/newport-station-grimshaw) · [cladding, Network Rail](https://www.networkrailmediacentre.co.uk/news/eco-friendly-newport-station-gets-bubble-wrapped) † · [Building](https://www.building.co.uk/news/galliford-try-completes-newport-station/5006308.article) † · [Geograph 2089312](https://www.geograph.org.uk/photo/2089312) †
+
+## Statue of Sir Charles Morgan
+
+John Evan Thomas, 1850. A bronze gentleman in an armchair, green with age, on a tall granite pedestal with three steps. The artist died in 1873. In the game he sits on the triangle at the foot of Stow Hill, and is 3.9 m wide and 6.8 m high with the pedestal. The sizes are estimated from the photographs of the listing. His figure is one of the game's own people in a chair, so his clothes are too modern for 1850.
+
+References: [Cadw listing 3093](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3093) · [photographs](https://britishlistedbuildings.co.uk/300003093-pedestal-statue-of-sir-charles-morgan-stow-hill/photos)
+
+## New designs in the place of modern works
+
+The city has modern sculptures that are in copyright. The game takes their places and subjects, and copies nothing of their designs.
+
+| In the game | What the real place has | The new design |
+| --- | --- | --- |
+| Westgate Square | Three bronze groups about the Chartists, 1991 | Four marchers of 4 November 1839 come down the hill: a speaker with the rolled Charter, a miner with a pike, a woman with a lantern and the bearer of a banner. 8.4 m high |
+| John Frost Square | A clock by Andy Plant that opened up on the hour, 1992 to 2008. It has since moved | A small Transporter Bridge, 9.6 m high, with a dial in its boom and a gondola under it. The hands show twenty past nine |
+| Upper Dock Street, outside the market | A bronze pig with market baskets | A sow with a garland and a piglet on a round plinth, between six striped stalls |
+
+`tools/landmarks/figures.ts` poses the people, and `figures.py` casts them in bronze.
 
 ## Chartist Mural
 
