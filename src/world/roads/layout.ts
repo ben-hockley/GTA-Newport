@@ -395,6 +395,29 @@ export class Junction {
     return total > 0 ? sum / total : 0;
   }
 
+  /** The two arms of a motorway, whose central reserve carries on past the slip roads. */
+  get reserve(): [Arm, Arm] | undefined {
+    if (this.node.junction !== 'grade-separated') return undefined;
+    const [a, b] = this.arms.filter(({ way }) => way.road.class === 'motorway' && way.road.centralReserve !== undefined);
+    // In the direction of the road before it, so that the concrete of the barrier matches.
+    return a && b ? (a.outward ? [b, a] : [a, b]) : undefined;
+  }
+
+  /** From one arm to another, at a distance clockwise of the first one's middle and the second's. */
+  across(a: Arm, b: Arm, from: number, to: number, step: number): Point[] {
+    const [p, q] = [a.at(a.cut, from), b.at(b.cut, to)];
+    const [pBack, qBack] = [a.at(a.cut + 1, from), b.at(b.cut + 1, to)];
+    const size = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const [ux, uz] = [(p[0] - pBack[0]) * size, (p[1] - pBack[1]) * size];
+    const [vx, vz] = [(qBack[0] - q[0]) * size, (qBack[1] - q[1]) * size];
+    const steps = Math.ceil(size / step);
+    return Array.from({ length: steps + 1 }, (_, i): Point => {
+      const t = i / steps;
+      const [h, k, r, w] = [(1 + 2 * t) * (1 - t) ** 2, t * (1 - t) ** 2, t * t * (3 - 2 * t), t * t * (t - 1)];
+      return [p[0] * h + ux * k + q[0] * r + vx * w, p[1] * h + uz * k + q[1] * r + vz * w];
+    });
+  }
+
   /** The edge between an arm and the next one clockwise, from the first arm's cut to the second's. */
   edge(index: number): Edge {
     const a = this.arms[index];
@@ -481,7 +504,10 @@ export class Junction {
 export function mainPair<T extends { road: Road; angle: number }>(arms: readonly T[]): T[] {
   let best: T[] = [];
   let score = -Infinity;
-  const cars = arms.filter(({ road }) => road.class !== 'pedestrian');
+  const all = arms.filter(({ road }) => road.class !== 'pedestrian');
+  // Slip roads end at the road they join, even where one leaves just across it.
+  const onwards = all.filter(({ road }) => !(road.oneWay && road.class === 'trunk'));
+  const cars = onwards.length > 1 ? onwards : all;
   cars.forEach((a, i) => {
     for (const b of cars.slice(i + 1)) {
       const turn = Math.abs(a.angle - b.angle) % (Math.PI * 2);

@@ -259,7 +259,36 @@ function checkRoads(roads: Roads, river: River): string[] {
       problems.push(`No road uses ${crossing.name}`);
     }
   }
-  return [...problems, ...checkRing(roads)];
+  return [...problems, ...checkSlips(roads), ...checkRing(roads)];
+}
+
+/** Finds slip roads on the wrong side, whose traffic would have to cross the other carriageway. */
+function checkSlips(roads: Roads): string[] {
+  /** The way traffic drives past one end of a road, as a unit vector. */
+  const heading = (road: Road, atStart: boolean): Point => {
+    const line = roadPoints(road, roads) ?? [];
+    const [a = [0, 0], b = [0, 0]] = atStart ? line : line.slice(-2);
+    const size = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[0] - a[0]) / size, (b[1] - a[1]) / size];
+  };
+  return roads.nodes.flatMap(({ id, junction }) => {
+    if (junction !== 'grade-separated') return [];
+    const joined = roads.roads.filter(({ from, to }) => from === id || to === id);
+    const main = joined.filter((road) => road.class === 'motorway').flatMap((road) => {
+      const [x, z] = heading(road, road.from === id);
+      return [[x, z], [-x, -z]] as Point[];
+    });
+    return joined.flatMap((road) => {
+      if (road.class === 'motorway') return [];
+      if (!road.oneWay) return [`${road.id} joins the motorway but is not one-way`];
+      const leaves = road.from === id;
+      const [x, z] = heading(road, leaves);
+      // The carriageway it leaves or joins runs nearly the same way.
+      const [mx, mz] = main.reduce<Point>((best, way) => (way[0] * x + way[1] * z > best[0] * x + best[1] * z ? way : best), [0, 0]);
+      const left = x * mz - z * mx;
+      return (leaves ? left : -left) > 0 ? [] : [`${road.id} is on the wrong side of the motorway`];
+    });
+  });
 }
 
 function checkRing(roads: Roads): string[] {

@@ -35,7 +35,7 @@ npm run roads:build
 | `lanes.ts`, `places.ts` | Lanes, walking paths, parking bays and puddles for other systems |
 | `surface.ts` | How high the road is at a place, without physics |
 
-The kind of junction comes from the node in `roads.json`: `signals`, `priority`, `roundabout`, `mini-roundabout` or `grade-separated`. Main streets get a zebra or pelican crossing near the middle; the list is `CROSSED` in `layout.ts`.
+The kind of junction comes from the node in `roads.json`: `signals`, `priority`, `roundabout`, `mini-roundabout` or `grade-separated`. Slip roads leave and join a `grade-separated` node on the side their traffic drives on, and those on the far side pass under the M4 to reach their roundabout. Main streets get a zebra or pelican crossing near the middle; the list is `CROSSED` in `layout.ts`.
 
 ## For other systems
 
@@ -64,5 +64,4 @@ The kind of junction comes from the node in `roads.json`: `signals`, `priority`,
 
 ## Known gaps
 
-- Six M4 slip roads cross the opposite carriageway at road level through gaps in the central reserve. [#92](https://github.com/ben-hockley/GTA-Newport/issues/92) replaces them with bridges. The lanes are marked `crossesMotorway`.
 - Bridges have plain decks and parapets. The landmark bridges come with their districts.

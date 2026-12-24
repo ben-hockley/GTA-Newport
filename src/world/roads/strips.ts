@@ -1,5 +1,6 @@
 /** Cross-sections along a road, and shapes swept along them. */
 import type { Way } from './layout.ts';
+import type { Spot } from './line.ts';
 import type { Layer, MeshBuilder, Vertex } from './mesh.ts';
 
 /** Longest piece of road between two cross-sections. */
@@ -59,31 +60,41 @@ function fit(line: Way['line'], from: number, to: number, result: number[]): voi
   }
 }
 
+type Outline = readonly (readonly [left: number, up: number])[];
+
 /** Sweeps an outline along a road. Points of the outline are metres left and up, clockwise as seen looking along it. */
 export function sweep(
   mesh: MeshBuilder,
   layer: Layer,
   way: Way,
   along: readonly number[],
-  outline: readonly (readonly [left: number, up: number])[],
-  options: { closed?: boolean; caps?: boolean; base?: (s: number) => number; grime?: number } = {},
+  outline: Outline,
+  options: { closed?: boolean; caps?: boolean; grime?: number } = {},
 ): void {
-  const { closed = true, caps = false, base = (s: number) => way.line.at(s).y, grime = 0.2 } = options;
+  sweepAt(mesh, layer, along.map((s) => ({ ...way.line.at(s), s })), outline, options);
+}
+
+/** Sweeps an outline through a row of places. `s` is the distance along, for the texture. */
+export function sweepAt(
+  mesh: MeshBuilder,
+  layer: Layer,
+  spots: readonly (Spot & { s: number })[],
+  outline: Outline,
+  options: { closed?: boolean; caps?: boolean; grime?: number } = {},
+): void {
+  const { closed = true, caps = false, grime = 0.2 } = options;
   const count = closed ? outline.length : outline.length - 1;
-  const place = (s: number, [left, up]: readonly [number, number]): Vertex => {
-    const { x, z, tx, tz } = way.line.at(s);
-    return [x + tz * left, base(s) + up, z - tx * left];
-  };
+  const place = ({ x, y, z, tx, tz }: Spot, [left, up]: readonly [number, number]): Vertex => [x + tz * left, y + up, z - tx * left];
   let v = 0;
   for (let i = 0; i < count; i++) {
     const [p, q] = [outline[i], outline[(i + 1) % outline.length]];
     if (!p || !q) continue;
     const size = Math.hypot(q[0] - p[0], q[1] - p[1]);
     let before: [number, number] | undefined;
-    for (const s of along) {
+    for (const spot of spots) {
       const pair: [number, number] = [
-        mesh.vertex(layer, place(s, p), s, v, grime),
-        mesh.vertex(layer, place(s, q), s, v + size, grime),
+        mesh.vertex(layer, place(spot, p), spot.s, v, grime),
+        mesh.vertex(layer, place(spot, q), spot.s, v + size, grime),
       ];
       if (before) {
         mesh.triangle(layer, before[0], before[1], pair[0]);
@@ -94,9 +105,10 @@ export function sweep(
     v += size;
   }
   if (!caps) return;
-  const [first = 0, last = 0] = [along[0], along.at(-1)];
-  for (const [s, forwards] of [[first, false], [last, true]] as const) {
-    const ring = outline.map((p) => mesh.vertex(layer, place(s, p), p[0], p[1], grime));
+  const [first, last] = [spots[0], spots.at(-1)];
+  if (!first || !last) return;
+  for (const [spot, forwards] of [[first, false], [last, true]] as const) {
+    const ring = outline.map((p) => mesh.vertex(layer, place(spot, p), p[0], p[1], grime));
     for (let i = 1; i < ring.length - 1; i++) {
       const [a = 0, b = 0, c = 0] = [ring[0], ring[i], ring[i + 1]];
       if (forwards) mesh.triangle(layer, a, c, b);
