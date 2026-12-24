@@ -40,9 +40,9 @@ Leaves and other things that rain falls through need `userData.leaky = true` on 
 
 ## How it works
 
-- **Falling rain** (`drops.ts`) is one draw call of up to 20,000 streaks, and one of up to 5,000 splashes. The vertex shader works out every place from the drop's number and the time. The 12 closest lamps light the drops, headlights included.
-- **Drawn late** (`src/render/pipeline/air.ts`): the upscaler would take rain for noise and wipe it out, so rain is drawn after upscaling. Other small, fast things in the air can use `air.add` too.
-- **Shelter** (`shelter.ts`): a depth picture from straight above covers 72 m around the camera. Rain and rings below the topmost surface are left out. It is taken again after 6 m, after 1.5 seconds and when a chunk loads.
+- **Falling rain** (`drops.ts`) is one draw call of up to 20,000 streaks, and one of up to 5,000 splashes. The vertex shader works out every place from the drop's number and the time. The 10 closest lamps light the drops, headlights included.
+- **Drawn late** (`src/render/pipeline/air.ts`): the upscaler would take rain for noise and wipe it out, so rain is drawn after upscaling, at 1080 lines at most. Other small, fast things in the air can use `air.add` too.
+- **Shelter** (`shelter.ts`): a depth picture from straight above covers 72 m around the camera. Rain and rings below the topmost surface are left out. It is taken again after 10 m, after 4 seconds and when a chunk loads.
 - **Lightning** (`lightning.ts`) lights the clouds and streets from time to time in a storm, never more than once in 7 seconds. There is no thunder until there is audio (#27).
 
 ## Known limits
