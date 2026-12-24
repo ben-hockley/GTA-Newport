@@ -6469,6 +6469,223 @@
       }
     },
     {
+      "id": "transporter-boom",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter/boom.py",
+        "modules": [
+          "../parts.py",
+          "frame.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [236.48, 5, 8.6],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 80000 },
+        { "triangles": 15000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/transporter/boom.glb",
+      "built": {
+        "key": "3eebba60d5bed0ed2f69e350af4f80f68ae264f67517e6fef382eb7ea9801fbd",
+        "triangles": [42678, 8230, 164],
+        "files": [
+          {
+            "path": "assets/landmarks/transporter/boom.glb",
+            "bytes": 1050580,
+            "sha256": "0b6f006a14e037946882ac21f0a8b83fd8e8d62484ed27603047f07060cf5d63"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transporter-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter/east.py",
+        "modules": [
+          "../parts.py",
+          "frame.py",
+          "banks.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [141.45, 21.3, 24.92],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 50000 },
+        { "triangles": 12000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/transporter/east.glb",
+      "built": {
+        "key": "888b1c25814ffb4b2150011f423a1d91f9a46ec81082e68b90729f6a1a7ed8cd",
+        "triangles": [19818, 3242, 366],
+        "files": [
+          {
+            "path": "assets/landmarks/transporter/east.glb",
+            "bytes": 461760,
+            "sha256": "d1292b68e7975238d29352d4c51950bd728e163ff418cd5ff481521f0c5a79e6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transporter-gate",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter/gate.py",
+        "modules": [
+          "../parts.py",
+          "frame.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.09, 1.36, 0.12],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1000 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/transporter/gate.glb",
+      "built": {
+        "key": "019cf34f465afbdd2792d0cd8305b06043c8e948f05860f428c3b0e5b4d2e8bc",
+        "triangles": [290, 242],
+        "files": [
+          {
+            "path": "assets/landmarks/transporter/gate.glb",
+            "bytes": 18104,
+            "sha256": "ee658a95cb8c4ad5f580fd75bb5547d138c75ff87c2e8d3d59749091ec99f8e1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transporter-gondola",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter/gondola.py",
+        "modules": [
+          "../parts.py",
+          "frame.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [31.9, 51.58, 13.26],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 6000 },
+        { "triangles": 700 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/transporter/gondola.glb",
+      "built": {
+        "key": "35e58970383a160402ab68b2b1dc9d67c15db1fa01b89f15fda0f833d42e34e6",
+        "triangles": [7906, 2062, 306],
+        "files": [
+          {
+            "path": "assets/landmarks/transporter/gondola.glb",
+            "bytes": 247612,
+            "sha256": "a9ee993999e79ad41cab54a627fce2c19f99f12f3f0c29823cf82768c8cc144f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transporter-tower",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter/tower.py",
+        "modules": [
+          "../parts.py",
+          "frame.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [22.43, 89.57, 29.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 20000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/transporter/tower.glb",
+      "built": {
+        "key": "3b28855a7939afa4208118c386861db29df2d71b390b2e104fa220565801ec09",
+        "triangles": [19972, 8896, 644],
+        "files": [
+          {
+            "path": "assets/landmarks/transporter/tower.glb",
+            "bytes": 685248,
+            "sha256": "410e991e58577fde9ff4e7393e05c4439f595a0af7a93bd8ac36bd1972b9b7fc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transporter-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/transporter/west.py",
+        "modules": [
+          "../parts.py",
+          "frame.py",
+          "banks.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [113.73, 22.59, 49.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 50000 },
+        { "triangles": 12000 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/transporter/west.glb",
+      "built": {
+        "key": "114caeaa3c22a80a3a96967d0d1bc81fcc73ed147f6d74451ea7f0ec076d8c03",
+        "triangles": [21002, 4167, 434],
+        "files": [
+          {
+            "path": "assets/landmarks/transporter/west.glb",
+            "bytes": 550552,
+            "sha256": "018b749ca6129e76cb4e8a4aa6062b45d0e0c734afa39fc7290f285f5664f187"
+          }
+        ]
+      }
+    },
+    {
       "id": "vehicle-hatchback",
       "kind": "model",
       "source": {
