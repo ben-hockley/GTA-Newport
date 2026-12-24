@@ -10,6 +10,9 @@ const [FAR, FAR_AT_CORNER, TURNED] = [2.2, 3.6, Math.cos(1.15)];
 /** Turns in a little more than the circle asks for, because the wheels take time to turn. */
 const EAGER = 1.18;
 
+/** Metres it looks further ahead before a corner that is tighter than it can turn. */
+const EARLY = 1.6;
+
 /** At walking pace round a parked car: as far over as the wheels go. */
 const HARD = 3;
 
@@ -55,7 +58,9 @@ export class Steering {
       return;
     }
     // From the rear axle, along a circle to a point ahead.
-    const reach = clamp(1.4 + size.wheelbase / 2 + Math.abs(v) * 0.4, 3.2, 22);
+    // Out of a roundabout into a side street it has to turn in early, or it ends up on the wrong side.
+    const early = car.track.tight || (car.s > car.track.length - 4 && car.route[1]?.tight === true) ? EARLY : 0;
+    const reach = clamp(1.4 + size.wheelbase / 2 + Math.abs(v) * 0.4, 3.2, 22) + early;
     const bend = Math.atan((EAGER * 2 * Math.sin(this.#angle(car, reach)) * size.wheelbase) / (reach + size.wheelbase / 2));
     const fast = Math.max(Math.abs(v), 1);
     controls.steer = clamp(bend / Math.min(size.lock, size.bend / (fast * fast) + size.slip), -1, 1);

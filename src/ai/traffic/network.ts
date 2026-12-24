@@ -7,6 +7,8 @@ const [ROAD_STEP, JUNCTION_STEP] = [2, 0.8];
 /** Sideways acceleration that drivers like in bends, and how hard they brake for them, in m/s². */
 const [SIDEWAYS, EASY_BRAKING] = [2.6, 1.8];
 const SLOWEST = 2.3;
+/** A turn of more than this in the last four metres of a junction, in radians, takes this many metres of the lane beside it. */
+const [SHARP, SWING] = [0.95, 4.5];
 /** Two paths closer than this, in metres, cannot be used by two cars at once. */
 export const TOUCH = 2.25;
 
@@ -92,6 +94,11 @@ export class Track {
   narrow = 0;
   /** An oncoming car that wants to drive round something on this lane, from which metre on, and until which step. */
   readonly claim: { car: Car | undefined; from: number; until: number } = { car: undefined, from: 0, until: 0 };
+
+  /** Metres that waiting cars leave free at the end, because others need the room to swing into the lane beside it. */
+  setback = 0;
+  /** Ends in a bend that no car can follow exactly. */
+  tight = false;
 
   /** The speed in its tightest bend. */
   slowest = 0;
@@ -381,6 +388,7 @@ export class Network {
     for (const track of this.tracks) track.stops.sort((a, b) => a.at - b.at);
     for (const track of this.tracks) track.limitSpeed();
     for (const lane of lanes) this.#connect(lane);
+    for (const track of this.tracks) if (track.opposite && track.length > 30) track.setback = swingInto(track.opposite);
   }
 
   #connect(lane: Lane): void {
@@ -429,6 +437,20 @@ export class Network {
     if (!track) throw new Error(`There is no lane "${id}" in data/generated/nav/lanes.json`);
     return track;
   }
+}
+
+/** How much of the lane beside it a car needs, in metres, to turn into this lane. */
+function swingInto(track: Track): number {
+  let tightest = 0;
+  track.at(1, front);
+  for (const path of track.before) {
+    if (!path.isJunction) continue;
+    path.at(Math.max(0, path.length - 4), back);
+    const bend = Math.acos(clamp(back.tx * front.tx + back.tz * front.tz, -1, 1));
+    path.tight = bend > SHARP;
+    tightest = Math.max(tightest, bend);
+  }
+  return tightest > SHARP ? SWING : 0;
 }
 
 /** The line at the end of a lane, where it meets a junction. */

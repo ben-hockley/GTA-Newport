@@ -420,7 +420,8 @@ export class Simulation {
       start += track.length;
       const next = car.route[i + 1];
       if (!next?.isJunction) continue;
-      const gap = start - half - (line ? track.length - line.at : 0.3);
+      const past = start - half - (line ? track.length - line.at : 0.3);
+      const gap = past - track.setback;
       if (gap > decide) break;
       if (car.boxed && start - half > 0) {
         // Leaves the junction to those who can use it.
@@ -436,7 +437,7 @@ export class Simulation {
           continue;
         }
       }
-      if (gap < -half) {
+      if (past < -half) {
         // Already past the line, for example after a crash.
         this.#grant(car, next);
         continue;
@@ -923,7 +924,8 @@ export class Simulation {
         // It waits, or is about to.
         const { claim } = beside;
         if (claim.car === car && claim.until > this.#step && this.#letThrough(other) !== Infinity) continue;
-        if (gap > -car.half && gap < far + 5 + (time + patience) * Math.max(other.v, other.accel > 0 ? 4 : 0)) return false;
+        // Whoever reaches no further than its nose is no longer in its way.
+        if (gap > car.half - other.half + 0.6 && gap < far + 5 + (time + patience) * Math.max(other.v, other.accel > 0 ? 4 : 0)) return false;
       }
     }
     if (same) return true;
