@@ -26,7 +26,7 @@ async function download({ url }: DownloadedFile): Promise<Uint8Array> {
 /** Makes sure every source file is on disk and is the one the manifest describes. */
 export async function fetchSource(asset: AssetEntry): Promise<void> {
   const { source } = asset;
-  if (source.type === 'blender') return;
+  if (source.type === 'blender' || source.type === 'script') return;
   const folder = rawFolder(asset);
 
   await Promise.all(

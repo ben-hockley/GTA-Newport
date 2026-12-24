@@ -1,0 +1,29 @@
+.prompt {
+  position: fixed;
+  bottom: 17vh;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #f6f4ec;
+  font: 500 clamp(19px, 2.4vh, 54px) / 1.25 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+  -webkit-text-stroke: 0.24em #11161a;
+  paint-order: stroke fill;
+  translate: -50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.prompt-shown { opacity: 1; transition-duration: 0.08s; }
+.prompt kbd {
+  box-sizing: border-box;
+  min-width: 1.6em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.2em;
+  background: #f6f4ec;
+  color: #11161a;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  -webkit-text-stroke: 0;
+}
