@@ -24,6 +24,8 @@ interface Special {
 const SPECIAL: Record<string, Special> = {
   'glass-clear': { kind: 'pane', colour: '#a9bcbc', alpha: 0.2 },
   'glass-roof': { kind: 'pane', colour: '#76868a', alpha: 0.7 },
+  /** Clear cushions with air in them, which catch the sky. */
+  'glass-cushion': { kind: 'pane', colour: '#d3e2e6', alpha: 0.34 },
   'glass-stained': { kind: 'pane', colour: '#5560b0', alpha: 0.86, glow: [0.3, 0.8] },
   /** Cushions of thin plastic, which let the light of the hall out at night. */
   etfe: { kind: 'glow', colour: '#c3cbce', glow: [0, 0.3] },

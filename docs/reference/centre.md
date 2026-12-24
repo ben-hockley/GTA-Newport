@@ -1,6 +1,6 @@
 # City centre landmarks: sizes and references
 
-What the models of issue #26 are based on. "Measured" sizes come from the linked source. "Estimated" ones were read off photographs or plans by comparing them with doors, people and measured parts, and may be 10 to 20% out.
+What the models of issues #26 and #116 are based on. "Measured" sizes come from the linked source. "Estimated" ones were read off photographs or plans by comparing them with doors, people and measured parts, and may be 10 to 20% out.
 
 Links marked † were not opened: the site limits or refuses automated visits, so they were chosen by their titles. The photographs show real shops and people. Take shapes, materials and proportions from them, and invent the names.
 
@@ -70,6 +70,68 @@ References: [Cadw listing 3044](https://cadwpublic-api.azurewebsites.net/reports
 - Shops along the ground floor.
 
 References: [Cadw listing 3015](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3015) · [five photographs](https://britishlistedbuildings.co.uk/300003015-westgate-hotel-stow-hill/photos) · [Wikipedia](https://en.wikipedia.org/wiki/Westgate_Hotel) · [Archiseek](https://www.archiseek.com/1886-westgate-hotel-newport-monmouthshire/) † · [Geograph 3387663](https://www.geograph.org.uk/photo/3387663) † · [Geograph 4970918](https://www.geograph.org.uk/photo/4970918) † · [entrance, Geograph 524657](https://www.geograph.org.uk/photo/524657) †
+
+## High Street: Murenger House, post office, arcade and market front
+
+| What | Real building | Source | In the game |
+| --- | --- | --- | --- |
+| Murenger House, 53 High Street | Much restored timber front: three storeys that lean out one over the other, and a gable with an attic | Cadw 3025; sizes estimated | 8.6 m wide, 13.4 m to the point of the gable |
+| Old Head Post Office, 1907 to 1908, by J. Rutherford | Three storeys and an attic, seven bays, red brick and Portland stone | Cadw 3074; sizes estimated | 27 m wide, 16.7 m high |
+| Newport Arcade, 1893, by Habershon and Fawckner | Twelve two-storey shops along a glass-roofed passage from High Street to Cambrian Road | Cadw 23119; sizes estimated | 36 m long, passage 4.2 m wide, with parts of Nos 41 to 47 beside it |
+| High Street end of Newport Market, 1934, by C. F. Bates and C. L. Jones | Portland stone on granite, four storeys, 15 windows in a row, three framed windows with balconies, a canopy | Cadw 3044; sizes estimated | 22 m wide, walk-through passage |
+
+- Murenger House is black timber and white plaster, with leaded bay windows and the name on the gable. It is a public house. Here it closes the view from Old Green.
+- The arcade has a pale stone front in the French style, blue shopfronts, and at the far end a yellow brick gable round a great glazed arch.
+- In the game the market front stands in line with the hall's west doors, so one can walk from High Street through the hall to Upper Dock Street.
+
+References: [Cadw 3025, Murenger House](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3025) · [Cadw 3074, post office](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3074) · [Cadw 23119, arcade](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=23119) · [Cadw 23120, Nos 41 to 43](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=23120) · [Cadw 23121, Nos 46 and 47](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=23121) · [Cadw 3044, market](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3044) · [Wikipedia, High Street](https://en.wikipedia.org/wiki/High_Street,_Newport,_Wales). The listing numbers also find photographs on [British Listed Buildings](https://britishlistedbuildings.co.uk/300003044-newport-market-stow-hill/photos).
+
+## Commercial Street: the Gothic row and Westgate Buildings
+
+| What | Real building | Source | In the game |
+| --- | --- | --- | --- |
+| Nos 1 to 8, by A. Swash, 1892 to 1894 | French Gothic: white stone windows with pointed heads, gables, turrets and steep roofs over dark stone | Cadw 3011 and 3012; sizes estimated | 32 m wide, 21 m to the finials, five shops |
+| Westgate Buildings, Nos 170 to 173, 1897 | Warm stone, bay windows, arched windows under gables | Cadw 21004; sizes estimated | 20 m wide, 20.7 m high |
+
+References: [Cadw 3011](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3011) · [Cadw 3012](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3012) · [Cadw 21004](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=21004) · [Cadw 23116, No 174](https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=23116)
+
+## Museum and library, John Frost Square
+
+The real building of the 1960s has dark ribbed walls over a brick and glass ground floor, and a stair hall that stands forward. The model keeps those and is 30 m wide and 12 m high, estimated from photographs. The relief on the stair hall is a new design: the tide, the bridge and the Transporter Bridge.
+
+References: [Mainstream Modern](https://mainstreammodern.co.uk/casestudies.aspx/Detail/145/library-and-art-gallery) · [Wikipedia, John Frost Square](https://en.wikipedia.org/wiki/John_Frost_Square)
+
+## Friars Walk, Kingsway end
+
+Leslie Jones Architecture, 2015.
+
+| What | Real size | Source | In the game |
+| --- | --- | --- | --- |
+| Main elements | Two blocks of 37 double-height shops on both sides of a covered street, an eight-screen cinema, a three-storey department store | New Steel Construction | The last 40 m of the street, one block and the cinema |
+| Terrace over the plaza | About 5 m | Estimated | 4 m, because the ground there rises less |
+| Roof | Arches of white steel tube with clear ETFE cushions, about 20 m across | Material from New Steel Construction; size estimated | 19 m across, 40 m long |
+
+- A dark slate terrace curves round the plaza with restaurants below it. A glass lift tower with a roof like an open book and strips of coloured glass stands in front.
+- On the left a black brick store, and on the right the curved wall of the cinema in tiles of orange, rust, brown and grey.
+- The front arch of the roof is a three-dimensional truss that leans out over the plaza.
+- The Chartist Steps between Usk Plaza and John Frost Square carry the six points of the People's Charter. The game has short new wordings of them on the risers.
+- The real steps stand to one side. Here they lead straight up under the roof, so that both can be seen from Kingsway.
+
+References: [New Steel Construction](https://www.newsteelconstruction.com/wp/city-centre-reborn-with-steel/) · [SteelConstruction.info](https://www.steelconstruction.info/case-studies/leisure-buildings/friars-walk-newport/) · [Bowmer + Kirkland, with the photograph from the plaza that the model follows](https://bandk.co.uk/what_we_do/friars-walk-shopping-centre) · [Wikipedia](https://en.wikipedia.org/wiki/Friars_Walk,_Newport)
+
+## Alacrity House
+
+| What | Real size | Source | In the game |
+| --- | --- | --- | --- |
+| Floors | Basement, ground and two upper floors | Letting brochure | Three storeys on a high foot |
+| Ground floor | 268 m² inside | Letting brochure | About 300 m² outside |
+| Height | About 10 m to the eaves | Estimated | 10.2 m |
+
+- An old warehouse of grey stone between the Riverfront Theatre and the university. The front bends round in flat faces, with a low slate roof up to one point.
+- Yellow brick up every corner and round the windows, red brick arches, green double doors behind iron balconies on every other face, ivy, and a low wing behind.
+- It is placed on the river side of Kingsway, opposite the plaza. #43 owns the ground round it.
+
+References: [Welsh Government property database](https://propertydatabase.business.gov.wales/search-properties/property-details/39986/Alacrity-House-Kingsway-Newport), with a photograph and the brochure · [refurbishment, Commercial News Media](https://www.commercialnewsmedia.com/?p=4939)
 
 ## Steel Wave
 

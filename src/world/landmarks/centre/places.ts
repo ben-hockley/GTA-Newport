@@ -1,7 +1,7 @@
 /** Where each landmark of the centre stands. Their models come from `tools/blender/landmarks/`. */
 import type { Pier } from '../../water/index.ts';
 
-export type LandmarkId = 'castle' | 'bridge' | 'steel-wave' | 'station' | 'market' | 'westgate-hotel' | 'underpass-bridge' | 'underpass-station';
+export type LandmarkId = 'castle' | 'bridge' | 'steel-wave' | 'station' | 'market' | 'westgate-hotel' | 'underpass-bridge' | 'underpass-station' | 'murenger' | 'post-office' | 'newport-arcade' | 'market-front' | 'gothic-row' | 'westgate-buildings' | 'library' | 'friars-walk' | 'alacrity-house';
 
 export interface LandmarkPlace {
   readonly id: LandmarkId;
@@ -41,6 +41,16 @@ export const PLACES: readonly LandmarkPlace[] = [
   // From the castle, under the way onto the bridge, to the riverside; and from the station side to the castle.
   { id: 'underpass-bridge', at: [38, 0, -36], faces: 180, surface: 'concrete', lamp: SUBWAY },
   { id: 'underpass-station', at: [-68, 0, -98], faces: 90, surface: 'concrete', lamp: SUBWAY },
+  // Streets and squares that no other town has. See docs/reference/centre.md.
+  { id: 'murenger', at: [-85.06, 1.95, 50.49], faces: 119.8, surface: 'concrete' },
+  { id: 'post-office', at: [-59.7, 2.32, 28.8], faces: 149, surface: 'concrete' },
+  { id: 'newport-arcade', at: [-102.97, 1.7, 81.7], faces: 119.8, surface: 'paving', lamp: { colour: '#ffe2b4', candela: 9, range: 11, always: true } },
+  { id: 'market-front', at: [-102.5, 2.15, 105.04], faces: 299.8, surface: 'paving', lamp: { colour: '#ffe2b4', candela: 9, range: 11, always: true } },
+  { id: 'gothic-row', at: [-72.5, 6.67, 236.47], faces: 252.9, surface: 'concrete' },
+  { id: 'westgate-buildings', at: [-78.97, 5.99, 256.2], faces: 72.9, surface: 'concrete' },
+  { id: 'library', at: [-34, 4.4, 297], faces: 163, surface: 'concrete', lamp: { colour: '#ffe2b4', candela: 9, range: 11 } },
+  { id: 'friars-walk', at: [54, 1, 338], faces: 83, surface: 'paving', lamp: { colour: '#fff0d8', candela: 17, range: 18 } },
+  { id: 'alacrity-house', at: [106, 0.55, 316], faces: 255, surface: 'concrete' },
 ];
 
 /** Turn about the y axis, in radians, for something modelled with its front towards +z. */

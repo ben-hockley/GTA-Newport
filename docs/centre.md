@@ -47,16 +47,18 @@ Worst street views on Medium, all shadow maps included. The ground, roads, sky a
 
 | View | Draw calls | Million triangles |
 | --- | --- | --- |
-| Middle of High Street | 251 | 1.83 |
-| South end of High Street | 260 | 1.78 |
+| Middle of High Street | 232 | 1.82 |
+| High Street, in front of the market | 262 | 1.54 |
 | Skinner Street | 241 | 1.70 |
 | Lower Commercial Street | 242 | 1.83 |
+
+The two High Street figures are from #116, and the others from before it.
 
 So the centre itself adds at most 160 draw calls and 0.8 million triangles. For about a second after a jump there are up to 370 draw calls, while levels of detail fade. In heavy rain the map of what the rain reaches is drawn too, which adds about 80 draw calls and 0.8 million triangles to any place; at night in heavy rain the worst view had 2.9 million triangles.
 
 ## Landmarks
 
-Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market, the Westgate Hotel and two underpasses at Old Green stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
+Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market with its High Street front, the Westgate Hotel, two underpasses at Old Green, Murenger House, the old post office, Newport Arcade, the Gothic row and Westgate Buildings on Commercial Street, the library, the Kingsway end of Friars Walk and Alacrity House stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
 
 | To change | Edit | Then run |
 | --- | --- | --- |
@@ -67,7 +69,7 @@ Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market, the
 
 - **`reserved`** lists the sites in `plan.json`. No building or prop is put there.
 - A part's material name says how it is drawn: see `slots.ts`. The names are the game's shared materials with a colour, and a few for glass and lights.
-- Each model has three levels, which change at 45 m and 170 m, and one mesh for shadows only.
-- `tests/world/landmarks/` walks through the market, the castle and both underpasses with the player's own body. It fails if a place that can be reached has no way out on foot.
+- Each model has three levels, which change at 45 m and 170 m. All landmarks are drawn together, with one call for each material and one for their shadows, so another landmark costs triangles but hardly any calls. Reuse the materials that others have.
+- `tests/world/landmarks/` walks through the market and its passage, the arcade, the steps of Friars Walk, the castle and both underpasses with the player's own body. It fails if a place that can be reached has no way out on foot.
 
 The trench of an underpass is dug into the terrain under the road as well, because the terrain cannot have holes. The road above has its own collider.
