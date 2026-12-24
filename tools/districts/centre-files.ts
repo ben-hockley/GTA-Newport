@@ -27,6 +27,8 @@ export interface CentreFiles {
   ground: Ground;
   /** Whether a road or a pavement is at a place. */
   onRoad: (x: number, z: number) => boolean;
+  /** Whether cars drive at a place. Streets for people on foot do not count. */
+  inTraffic: (x: number, z: number) => boolean;
   layout: Layout;
   built: Built;
   /** Everything small that stands in the centre, the rules' and the plan's. */
@@ -100,7 +102,7 @@ function finder(all: readonly Obstacle[]): (corners: readonly Point[]) => string
   };
 }
 
-function dressing(plan: Plan, streets: readonly Placement[], hits: (corners: readonly Point[]) => string | undefined): { file: object; kept: Placement[]; misplaced: string[] } {
+function dressing(plan: Plan, streets: readonly Placement[], inTraffic: CentreFiles['inTraffic'], hits: (corners: readonly Point[]) => string | undefined): { file: object; kept: Placement[]; misplaced: string[] } {
   const { clear, add } = plan.props;
   const misplaced: string[] = [];
   const cleared: { x: number; z: number; radius: number; props: string[] }[] = [];
@@ -117,7 +119,7 @@ function dressing(plan: Plan, streets: readonly Placement[], hits: (corners: rea
     if (!(prop in PROPS)) throw new Error(`plan.json: there is no prop called ${prop}`);
     const placement = { prop, x, z, turn: (-turn * Math.PI) / 180, ...(scale === undefined ? {} : { scale }) } as Placement;
     const corners = groundOf(placement);
-    const inWay = hits(corners) ?? (isSolid(placement.prop) && kept.some((other) => isSolid(other.prop) && Math.hypot(other.x - x, other.z - z) < 4 && overlap(corners, groundOf(other)) > 0) ? 'another prop' : undefined);
+    const inWay = hits(corners) ?? (inTraffic(x, z) || corners.some(([cx, cz]) => inTraffic(cx, cz)) ? 'the road' : undefined) ?? (isSolid(placement.prop) && kept.some((other) => isSolid(other.prop) && Math.hypot(other.x - x, other.z - z) < 4 && overlap(corners, groundOf(other)) > 0) ? 'another prop' : undefined);
     if (inWay !== undefined) {
       misplaced.push(`${prop} at ${String(x)}, ${String(z)} is in ${inWay}`);
       return false;
@@ -201,19 +203,22 @@ export function buildCentre(): CentreFiles {
   const plan = read('data/districts/centre/plan.json') as Plan;
   const terrain = new HeightField(NEAR, unpack(new Uint8Array(inflateRawSync(readFileSync('data/terrain/heights.bin')))).near);
   const streets = layOut(map.roads, profiles);
-  const surface = new Surface(buildRoads(streets, (x, z) => terrain.heightAt(x, z)), GROUND_LAYERS);
+  const roads = buildRoads(streets, (x, z) => terrain.heightAt(x, z));
+  const surface = new Surface(roads, GROUND_LAYERS);
+  const lanes = new Surface(roads, ['asphalt', 'asphalt-worn']);
   const ground = new Ground({ terrain: (x, z) => terrain.heightAt(x, z), road: (x, z, ceiling) => surface.heightAt(x, z, ceiling) });
   const onRoad = (x: number, z: number): boolean => surface.heightAt(x, z, terrain.heightAt(x, z) + 1.5) !== undefined;
+  const inTraffic = (x: number, z: number): boolean => lanes.heightAt(x, z, terrain.heightAt(x, z) + 1.5) !== undefined;
   const layout = new Layout(plan, map.roads, ground, onRoad, [{ id: 'car-park', corners: carParkOutline(plan) }]);
   const plots: Plot[] = layout.placed.map(({ plot }) => plot);
   const doorsteps = doorstepsOf(layout.placed.flatMap(({ plot, doors }) => doors.map((door) => ({ ...door, style: plot.style }))), (x, z) => ground.heightAt(x, z));
   const built = buildStructures(plan, siteOf(ground, plots), doorsteps);
   const hits = finder(obstacles(layout, built, ground));
-  const { file, kept, misplaced } = dressing(plan, dressStreets(map, profiles, streets).placements, hits);
+  const { file, kept, misplaced } = dressing(plan, dressStreets(map, profiles, streets).placements, inTraffic, hits);
   const spots = markSpots(plan, ground, layout, kept, built, hits);
   const groups = (value: object): string => `{\n${Object.entries(value).map(([name, list]) => `"${name}": ${lines(list as object[]).trimEnd()}`).join(',\n')}\n}\n`;
   return {
-    plan, ground, onRoad, layout, built, props: kept, spots, misplaced,
+    plan, ground, onRoad, inTraffic, layout, built, props: kept, spots, misplaced,
     files: { 'buildings.json': lines(plots), 'doorsteps.json': lines(doorsteps), 'props.json': groups(file), 'spots.json': groups(spots) },
     dropped: layout.dropped,
   };

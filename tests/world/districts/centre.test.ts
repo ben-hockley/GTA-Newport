@@ -100,6 +100,7 @@ test('marked places are free, and there are enough of them', () => {
   const inside = [...spawns, ...doors.filter(({ row }) => row !== 'westgate-hotel'), ...cover, ...activities].filter(({ x, z }) => walls.some(({ corners }) => contains(corners, [x, z])));
   expect(inside).toEqual([]);
   for (const { id, x, z } of spawns) {
+    expect(centre.inTraffic(x, z), id).toBe(false);
     const taken = centre.props.filter((placement) => isSolid(placement.prop) && Math.hypot(placement.x - x, placement.z - z) < 1.4);
     expect(taken, id).toEqual([]);
   }
