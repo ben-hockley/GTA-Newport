@@ -20,7 +20,7 @@ const job = JSON.parse(json) as Job;
 const read = (name: string): ArrayBuffer => new Uint8Array(readFileSync(path.join(folder, name))).buffer;
 /** Metres of error that a wrong normal, slot or lamp counts for. The last two are large, so that no triangle ever spans two of them. */
 const SIZE = 5;
-const WEIGHTS = job.rough ? [0.03, 0.03, 0.03, 0.5, 0.5] : [0.055, 0.055, 0.055, 1, 1];
+const WEIGHTS = job.rough ? [0.03, 0.03, 0.03, 0.5, 0.5] : [0.09, 0.09, 0.09, 1, 1];
 
 await MeshoptSimplifier.ready;
 const parts = job.parts.map(({ name, times }) => ({

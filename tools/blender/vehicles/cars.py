@@ -56,7 +56,7 @@ def hatchback(mesh, detail):
     flap = lambda p: np.where(p[:, 0] > 0, np.hypot(p[:, 2] - 1.36, p[:, 1] - 0.83) - 0.072, 1.0)
     skirt = lambda p: p[:, 1] - 0.3
     strip_line = side([(-2.4, 0.46), (2.4, 0.46), (2.4, 0.515), (-2.4, 0.515)], 0.005)
-    lining = (0.034, "lining", 0.98)
+    lining = (0.034, "lining", 0.98, 1.5)
     band = lambda low, high: (lambda p: np.maximum(low - p[:, 1], p[:, 1] - high))
 
     panels = [
@@ -69,29 +69,30 @@ def hatchback(mesh, detail):
         Panel("rear-glass", grown(rear_glass, -0.007), "glass", None, 0, -0.006),
         Panel("rear-seal", grown(rear_glass, 0.004), "rubber", None, 0.016, 0.0015),
         Panel("head", head, "clear", 0.0022, 0.015, lamp="head", special=headlamp(shape, [(0.612, 0.682, 0.05, "head"), (0.497, 0.655, 0.036, "head"), (0.71, 0.69, 0.027, "turn")])),
-        Panel("tail", tail, "red", 0.0022, 0.02, 0.003, lamp="brake", slots=[(band(0.752, 0.758), "trim"), (band(0.812, 0.818), "trim"), (band(0.687, 0.693), "trim"), (band(0.755, 0.815), "amber"), (band(0.69, 0.755), "clear")], lamps=[(both(band(0.755, 0.815), lambda p: p[:, 0]), "left"), (both(band(0.755, 0.815), lambda p: -p[:, 0]), "right"), (band(0.69, 0.755), "reverse")]),
+        Panel("tail", tail, "red", 0.0022, 0.02, 0.003, inner=(0.035, "lining", 0), lamp="brake", slots=[(band(0.752, 0.758), "trim"), (band(0.812, 0.818), "trim"), (band(0.687, 0.693), "trim"), (band(0.755, 0.815), "amber"), (band(0.69, 0.755), "clear")], lamps=[(both(band(0.755, 0.815), lambda p: p[:, 0]), "left"), (both(band(0.755, 0.815), lambda p: -p[:, 0]), "right"), (band(0.69, 0.755), "reverse")]),
         Panel("air", air, "trim", 0.002, special=grille(shape, air, (0.625, 0.65, 0.672), 0.011)),
         Panel("intake", intake, "trim", 0.002, special=grille(shape, intake, (0.27, 0.3, 0.33), 0.01)),
         Panel("fog", fog, "trim", 0.002, special=headlamp(shape, [(0.608, 0.31, 0.034, "none")], 0.05)),
-        Panel("front-door", front_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
-        Panel("rear-door", rear_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
-        Panel("bonnet", bonnet, "paint", 0.003, inner=(0.022, "under", 0)),
-        Panel("hatch", hatch, "paint", 0.003, inner=(0.035, "lining", 0.6)),
+        Panel("front-door", front_door, "paint", 0.0045, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("rear-door", rear_door, "paint", 0.0045, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("bonnet", bonnet, "paint", 0.0045, inner=(0.022, "under", 0)),
+        Panel("hatch", hatch, "paint", 0.0045, inner=(0.035, "lining", 0.6)),
         Panel("flap", flap, "paint", 0.0015, 0.008),
         Panel("front-bumper", front_bumper, "paint", 0.002, 0.015, slots=[(both(strip_line, lambda p: -np.abs(p[:, 0]) + 0.42), "trim")]),
-        Panel("rear-bumper", rear_bumper, "paint", 0.002, 0.015, slots=[(both(strip_line, lambda p: -np.abs(p[:, 0]) + 0.36), "trim")]),
+        Panel("rear-bumper", rear_bumper, "paint", 0.002, 0.015, inner=(0.03, "lining", 0), slots=[(both(strip_line, lambda p: -np.abs(p[:, 0]) + 0.36), "trim")]),
         Panel("shell", None, "paint", None, 0.02, inner=lining, slots=[(skirt, "trim")]),
     ]
     doors = {"door-front": front_door, "door-rear": rear_door, "bonnet": bonnet, "boot": hatch}
     cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
     if detail == 0:
         engine(mesh, -1.68, -0.98, 0.68, 0.56)
+        load_floor(mesh, spec, 0.4, 1.3, 1.86)
     if detail < 2:
         interior(mesh, detail, dash={"half": 0.71, "front": -0.72, "y": 0.93, "driver_x": 0.36, "floor": 0.24, "seat_z": 0.45, "rear": 1.6, "tub": 0.74, "tub_top": 0.9, "depth": 0.4}, seats=[(0.36, 0.47, 0.32), (-0.36, 0.47, 0.32)], bench=(0.5, 1.2, 1.22), shelf=(1.32, 1.74, 0.93, 0.6))
         steering_wheel(mesh, "steer", (0.36, 0.9, -0.2), 24, detail=detail)
         mirror(mesh, shape, -0.52, 0.985, (0.195, 0.13, 0.1), detail=detail)
         for z in (0.18, 1.0):
-            handle(mesh, "door-front-*" if z < 0.24 else "door-rear-*", shape, z, 0.835, "paint")
+            handle(mesh, "door-front-*" if z < 0.24 else "door-rear-*", shape, z, 0.835, "trim")
         for z0, z1, name in ((-0.69, 0.283, "door-front-*"), (0.317, 0.83, "door-rear-*")):
             twice(mesh, name, strip(*along_side(shape, [(z0, 0.485), (z1, 0.485)], (10, 4)[detail]), 0.052, 0.009), "trim")
         for x in (0.555,):
@@ -186,19 +187,20 @@ def saloon(mesh, detail):
               lamps=[(both(across(0.755, 1.2), right), "right"), (both(across(0.755, 1.2), left), "left"), (across(0.0, 0.5), "reverse"), (across(0.5, 0.64), "brake")]),
         Panel("air", air, "trim", 0.002, special=grille(shape, air, (0.62, 0.64, 0.66, 0.68, 0.7, 0.72, 0.74), 0.006, "chrome", columns=(-0.26, -0.13, 0.0, 0.13, 0.26))),
         Panel("intake", intake, "trim", 0.002, special=grille(shape, intake, (0.262, 0.295), 0.01)),
-        Panel("front-door", front_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
-        Panel("rear-door", rear_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
-        Panel("bonnet", bonnet, "paint", 0.003, inner=(0.022, "under", 0)),
-        Panel("boot", boot, "paint", 0.003, inner=(0.025, "lining", 0)),
+        Panel("front-door", front_door, "paint", 0.0045, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("rear-door", rear_door, "paint", 0.0045, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("bonnet", bonnet, "paint", 0.0045, inner=(0.022, "under", 0)),
+        Panel("boot", boot, "paint", 0.0045, inner=(0.025, "lining", 0)),
         Panel("flap", flap, "paint", 0.0015, 0.008),
         Panel("front-bumper", front_bumper, "trim", 0.003, 0.02, slots=[(lower, "paint")]),
-        Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02, slots=[(lower, "paint")]),
-        Panel("shell", None, "paint", None, 0.02, inner=(0.034, "lining", 0.98), slots=[(skirt, "trim")]),
+        Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02, inner=(0.03, "lining", 0), slots=[(lower, "paint")]),
+        Panel("shell", None, "paint", None, 0.02, inner=(0.034, "lining", 0.98, 1.5), slots=[(skirt, "trim")]),
     ]
     doors = {"door-front": front_door, "door-rear": rear_door, "bonnet": bonnet, "boot": boot}
     cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
     if detail == 0:
         engine(mesh, -2.05, -0.95, 0.74, 0.62)
+        load_floor(mesh, spec, 0.4, 1.3, 2.25)
     if detail < 2:
         interior(mesh, detail, dash={"half": 0.76, "front": -0.62, "y": 0.94, "driver_x": 0.38, "floor": 0.24, "seat_z": 0.55, "rear": 1.55, "tub": 0.8, "tub_top": 0.92, "depth": 0.42}, seats=[(0.38, 0.47, 0.4), (-0.38, 0.47, 0.4)], bench=(0.5, 1.22, 1.34), shelf=(1.3, 1.66, 0.955, 0.66))
         steering_wheel(mesh, "steer", (0.38, 0.92, -0.1), 24, 0.195, detail=detail)
@@ -261,7 +263,7 @@ def van(mesh, detail):
     slide = lambda p: np.maximum(side([(-0.36, 0.33), (0.86, 0.33), (0.86, 2.02), (-0.38, 2.02)], 0.05)(p), p[:, 0] + 0.2)
     screen = end([(0, 1.215), (0.5, 1.225), (0.79, 1.265, 0.06), (0.665, 1.96, 0.1), (0, 2.02)], 0.06, True, beyond=0.6)
     back_door = end([(0, 0.545), (0.815, 0.545), (0.815, 1.3), (0.775, 2.06, 0.05), (0, 2.085)], 0.02, False, beyond=2.3)
-    seam = [lambda p, x=x: p[:, 0] - x for x in (-0.0035, 0.0035)]
+    seam = [lambda p, x=x: p[:, 0] - x for x in (-0.0055, 0.0055)]
     back_glass = end([(0.13, 1.28), (0.67, 1.28), (0.645, 1.86), (0.13, 1.875)], 0.05, False, False, 2.3)
     bonnet = top([(0, -2.462), (0.4, -2.45, 0.3), (0.66, -2.36, 0.12), (0.77, -2.0, 0.2), (0.8, -1.72, 0.05), (0.4, -1.84, 0.3), (0, -1.875)], 0.05, 0.7)
     head = both(end([(0.48, 0.74), (1.4, 0.72), (1.4, 1.0), (0.79, 0.985), (0.56, 0.9)], 0.04, True, False, 1.7), side([(-2.8, 0.4), (-2.26, 0.4), (-2.1, 1.2), (-2.8, 1.2)], 0.05))
@@ -283,27 +285,29 @@ def van(mesh, detail):
         Panel("front-glass", grown(front_glass, -0.009), "glass", None, 0, -0.006),
         Panel("front-seal", grown(front_glass, 0.006), "rubber", None, 0.016, 0.0015),
         Panel("head", head, "clear", 0.0025, 0.015, lamp="head", special=headlamp(shape, [(0.7, 0.835, 0.066, "head"), (0.585, 0.795, 0.036, "head"), (0.815, 0.86, 0.034, "turn")], 0.17)),
-        Panel("tail", tail, "red", 0.0025, 0.02, 0.004, lamp="brake", slots=[(band(0.996, 1.004), "trim"), (band(1.126, 1.134), "trim"), (band(0.866, 0.874), "trim"), (band(1.0, 1.13), "amber"), (band(0.87, 1.0), "clear")],
+        Panel("tail", tail, "red", 0.0025, 0.02, 0.004, inner=(0.035, "lining", 0), lamp="brake", slots=[(band(0.996, 1.004), "trim"), (band(1.126, 1.134), "trim"), (band(0.866, 0.874), "trim"), (band(1.0, 1.13), "amber"), (band(0.87, 1.0), "clear")],
               lamps=[(both(band(1.0, 1.13), right), "right"), (both(band(1.0, 1.13), left), "left"), (band(0.87, 1.0), "reverse"), (band(0.6, 0.87), "tail")]),
         Panel("air", air, "trim", 0.0025, special=grille(shape, air, (0.768, 0.798, 0.828, 0.853), 0.014)),
         Panel("intake", intake, "trim", 0.0025, special=grille(shape, intake, (0.31, 0.34, 0.37), 0.012)),
-        Panel("front-door", front_door, "paint", 0.0035, inner=(0.05, "dash", 0)),
-        Panel("slide", slide, "paint", 0.0035, inner=(0.04, "lining", 0)),
-        Panel("seam", both(lambda p: np.abs(p[:, 0]) - 0.0035, back_door), "rubber", None, 0, -0.02, cuts=seam),
-        Panel("back-door", back_door, "paint", 0.0035, inner=(0.04, "lining", 0)),
-        Panel("bonnet", bonnet, "paint", 0.003, inner=(0.022, "under", 0)),
+        Panel("front-door", front_door, "paint", 0.0055, inner=(0.05, "dash", 0)),
+        Panel("slide", slide, "paint", 0.0055, inner=(0.04, "lining", 0)),
+        Panel("seam", both(lambda p: np.abs(p[:, 0]) - 0.0055, back_door), "rubber", None, 0, -0.02, cuts=seam),
+        Panel("back-door", back_door, "paint", 0.0055, inner=(0.04, "lining", 0)),
+        Panel("bonnet", bonnet, "paint", 0.0045, inner=(0.022, "under", 0)),
         Panel("rail", rail, "rubber", None, 0.015, -0.012),
         Panel("front-bumper", front_bumper, "trim", 0.003, 0.02),
-        Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02),
-        Panel("shell", None, "paint", None, 0.02, inner=(0.04, "lining", 1.0)),
+        Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02, inner=(0.03, "lining", 0)),
+        Panel("shell", None, "paint", None, 0.02, inner=(0.04, "lining", 1.0, -0.2)),
     ]
-    doors = {"door-front": front_door, "door-side": slide, "door-back": both(back_door, lambda p: 0.0035 - np.abs(p[:, 0])), "bonnet": bonnet}
+    doors = {"door-front": front_door, "door-side": slide, "door-back": back_door, "bonnet": bonnet}
     cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
     if detail == 0:
         engine(mesh, -2.32, -1.86, 0.93, 0.66)
+        load_floor(mesh, spec, 0.53, -0.23, 2.52)
     if detail < 2:
         interior(mesh, detail, dash={"half": 0.86, "front": -1.72, "y": 1.2, "driver_x": 0.46, "floor": 0.42, "seat_z": -1.0, "rear": -0.28, "tub": 0.89, "tub_top": 1.14, "depth": 0.5}, seats=[(0.46, 0.76, -0.55), (-0.2, 0.76, -0.55), (-0.62, 0.76, -0.55)] if detail == 0 else [(0.46, 0.76, -0.55), (-0.45, 0.76, -0.55)])
-        mesh.add("body", *box((0, 1.2, -0.24), (1.7, 1.56, 0.02)), "dash")
+        for low, high, half in ((0.42, 1.6, 0.915), (1.6, 2.0, 0.865)):
+            mesh.add("body", *box((0, (low + high) / 2, -0.24), (half * 2, high - low, 0.02)), "dash")
         steering_wheel(mesh, "steer", (0.46, 1.17, -1.13), 38, 0.205, detail=detail)
         mirror(mesh, shape, -1.3, 1.36, (0.17, 0.27, 0.1), "trim", 0.1, detail, arm=(-0.07, 0.1))
         handle(mesh, "door-front-*", shape, -0.5, 1.02, "trim", 0.18)
@@ -324,9 +328,9 @@ def van(mesh, detail):
         at, _ = shape.on_end(0.09, 1.1, False)
         mesh.add("door-back-right", *box(at + (0, 0, 0.012), (0.045, 0.16, 0.03), 0.01), "trim")
         at, normal = shape.on_end(0, 0.812)
-        badge(mesh, "body", at - (0, 0, 0.0), normal, 0.045, "steps")
+        badge(mesh, "body", at - (0, 0, 0.0), normal, 0.045, "frame")
         at, normal = shape.on_end(-0.4, 1.12, False)
-        badge(mesh, "door-back-left", at, normal, 0.036, "steps")
+        badge(mesh, "door-back-left", at, normal, 0.036, "frame")
         plate(mesh, "body", shape, 0.55, True, 2, detail=detail)
         plate(mesh, "door-back-left", shape, 0.78, False, 0, x=-0.42, detail=detail)
     else:
@@ -375,6 +379,15 @@ def interior(mesh, detail, dash, seats, bench=None, shelf=None):
     if shelf:
         front, rear, y, half = shelf
         mesh.add("body", *box((0, y, (front + rear) / 2), (half * 2, 0.012, rear - front)), "dash")
+
+
+def load_floor(mesh, spec, y, front, rear):
+    """The floor of the boot: narrow between the wheels, and clear of the rounded corners behind them."""
+    near, far = (spec["wheelbase"] / 2 + d * (spec["arch"][1] + 0.02) for d in (-1, 1))
+    wide, narrow = spec["half_width"] - 0.06, spec["half_width"] - 0.36
+    for start, end_, half in ((front, near, wide), (max(front, near), far, narrow), (far, rear, wide - 0.2)):
+        if end_ > start:
+            mesh.add("body", *box((0, y, (start + end_) / 2), (half * 2, 0.012, end_ - start)), "lining")
 
 
 def engine(mesh, front, rear, top, half):

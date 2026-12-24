@@ -66,7 +66,10 @@ def border(points, normals, faces):
 
 
 def rim(mesh, part, points, normals, faces, slot, depth, edge=0.0015, inner_slot=None):
-    """Folds the open edges of a sheet inwards, with a small round edge that catches the light."""
+    """Folds the open edges of a sheet inwards, with a small round edge that catches the light.
+
+    `slot` is a name, or a function that names one for each of the points it is given.
+    """
     edges, out = border(points, normals, faces)
     if len(edges) == 0 or depth <= 0:
         return
@@ -83,8 +86,12 @@ def rim(mesh, part, points, normals, faces, slot, depth, edge=0.0015, inner_slot
     for strip, kind in ((rings, slot), (fold, inner_slot or slot)):
         for (p0, n0), (p1, n1) in zip(strip, strip[1:]):
             count = len(used)
-            quads = np.concatenate([np.stack([index[:, 1], index[:, 0], index[:, 0] + count], 1), np.stack([index[:, 1], index[:, 0] + count, index[:, 1] + count], 1)])
-            mesh.add(part, np.concatenate([p0, p1]), np.concatenate([n0, n1]), quads, kind)
+            names = kind(p[index].mean(axis=1)) if callable(kind) else np.full(len(index), kind)
+            for name in np.unique(names):
+                a, b = index[names == name].T
+                quads = np.concatenate([np.stack([b, a, a + count], 1), np.stack([b, a + count, b + count], 1)])
+                q, g, m = pick(np.concatenate([p0, p1]), quads, np.concatenate([n0, n1]))
+                mesh.add(part, q, m, g, str(name))
 
 
 # --- Simple shapes ------------------------------------------------------------------------------------------

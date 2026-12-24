@@ -433,21 +433,23 @@ def wiper(mesh, shape, pivot, tip, blade, front=True, detail=0):
     mesh.add("body" if front else "boot", *tube(path, 0.006, (5, 4)[detail]), "rubber")
 
 
-def badge(mesh, part, at, normal, size, kind="diamond"):
-    """The invented makers' marks: a diamond in a ring, a crown of three bars, and a stepped triangle."""
+def badge(mesh, part, at, normal, size, kind="pip"):
+    """The invented makers' marks: a disc in a ring, a crown of three bars, and a bar in a square frame."""
     normal = unit(np.asarray(normal, float))
     side = unit(np.cross((0, 1, 0), normal))
     up = np.cross(normal, side)
     turn = np.column_stack([side, up, normal])
     add = lambda shape: mesh.add(part, *placed(shape, at, turn), "chrome")
-    if kind == "diamond":
+    if kind == "pip":
         ring = turned([(0, size), (0.004, size * 0.97), (0.004, size * 0.84), (0, size * 0.8)], 28, 40, "z")
         add(facing(ring, (0, 0, 1)))
-        add(box((0, 0, 0.001), (size * 0.72, size * 0.72, 0.007), 0.002, np.array([[0.62, -0.62, 0], [0.8, 0.8, 0], [0, 0, 1]])))
+        add(facing(turned([(0.006, 0.0), (0.005, size * 0.3), (0, size * 0.36)], 20, 40, "z"), (0, 0, 1)))
     elif kind == "bars":
         for x, h in ((-0.6, 0.75), (0, 1.1), (0.6, 0.75)):
             add(box((x * size, (h - 1) * size * 0.4, 0.002), (size * 0.34, size * 1.5 * h, 0.007), 0.002))
         add(box((0, -size * 0.85, 0.002), (size * 1.7, size * 0.22, 0.007), 0.002))
     else:
-        for w, y in ((1.7, -0.6), (1.1, -0.1), (0.5, 0.4)):
-            add(box((0, y * size, 0.002), (size * w, size * 0.34, 0.007), 0.002))
+        for y in (-0.75, 0, 0.75):
+            add(box((0, y * size, 0.002), (size * (1.1 if y == 0 else 2.0), size * 0.26, 0.007), 0.002))
+        for x in (-0.87, 0.87):
+            add(box((x * size, 0, 0.002), (size * 0.26, size * 1.76, 0.007), 0.002))

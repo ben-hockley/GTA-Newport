@@ -51,6 +51,7 @@ const VIEWS = {
   'cabin': [[1.15, 1.25, 0.5], [0, 0.95, -0.7]],
   'above': [[3.2, 3.4, -4.2], [0, 0.5, 0]],
   'row': [[4.6, 1.8, -6.4], [-0.4, 0.7, 4]],
+  'back': [[-0.5, 1.5, 6.2], [0, 0.9, 0]],
   'far': [[6, 2.2, -28], [0, 0.8, 0]],
 } as const satisfies Record<string, readonly [Triple, Triple]>;
 type View = keyof typeof VIEWS;

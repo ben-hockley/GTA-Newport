@@ -35,7 +35,7 @@ def simplified(parts, triangles, rough):
     with tempfile.TemporaryDirectory() as folder:
         for name, (points, normals, faces, slots, lamps, _) in parts.items():
             points.astype("<f4").tofile(f"{folder}/{name}.points")
-            np.column_stack([normals * np.where(np.isin(slots, OUTSIDE), 1, 0.22)[:, None], slots, lamps]).astype("<f4").tofile(f"{folder}/{name}.attributes")
+            np.column_stack([normals * np.where(np.isin(slots, OUTSIDE), 1, 0.13)[:, None], slots, lamps]).astype("<f4").tofile(f"{folder}/{name}.attributes")
             faces.astype("<u4").tofile(f"{folder}/{name}.faces")
         job = {"parts": [{"name": name, "times": 4 if name == "wheel" else 1} for name in parts], "triangles": triangles, "rough": rough}
         done = subprocess.run(["node", str(Path(__file__).with_name("simplify.ts")), folder, json.dumps(job)], check=True, capture_output=True, text=True)

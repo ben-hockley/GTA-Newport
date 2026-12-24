@@ -12,7 +12,7 @@ Issue #23 compared two ways to make them.
 | --- | --- | --- |
 | Hatchback | 826 triangles, with doors that are part of the body | 39,500 triangles, with doors and lids that open |
 | Saloon and van | Nothing with a usable licence | The same quality |
-| Panel gaps | Painted on | Real, 4 to 7 mm wide |
+| Panel gaps | Painted on | Real, 4 to 11 mm wide |
 | Reflections | Broken by flat faces | Smooth, because the normals come from the formula |
 | Badges and shape | Those of real makers, to be removed by hand | Invented from the start |
 

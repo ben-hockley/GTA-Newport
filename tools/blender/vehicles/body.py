@@ -105,7 +105,8 @@ class Panel:
     """What becomes of one region of the skin.
 
     `gap` is half the width of the gap around it, or None if it touches its neighbours. `depth` is how far its edges
-    fold in, `offset` how far the panel itself stands in or out. `inner` gives it a second side for the interior,
+    fold in, `offset` how far the panel itself stands in or out. `inner` gives it a second side for the interior: how
+    far in, of what, above which height, and behind which z it goes all the way down.
     `slots` recolours the places where a line is negative, `lamps` does the same for what shines, and `cuts` are further
     lines that triangles have to follow.
     """
@@ -180,12 +181,17 @@ def cut_body(mesh, shape, panels, doors, bounds, size, detail):
                         q, g, m = pick(q, g[~low], m)
                 mesh.add(name, q, m, g, SLOTS[slot], LAMPS[light])
         if detail == 0:
-            fold = SLOTS[np.bincount(slots).argmax()]
+            fold = lambda at: np.select([line(at) < 0 for line, _ in panel.slots], [slot for _, slot in panel.slots], panel.slot) if panel.slots else np.full(len(at), panel.slot)
+            if panel.slot != "paint":
+                fold = SLOTS[np.bincount(slots).argmax()]
             thick = panel.inner[0] if panel.inner else panel.depth
             rim(mesh, name, p, n, f, fold, thick)
             if panel.inner:
-                thickness, slot, low = panel.inner
-                keep = p[f][:, :, 1].min(axis=1) > low
+                thickness, slot, low, *behind = panel.inner
+                corners = p[f].min(axis=1)
+                keep = corners[:, 1] > low
+                if behind:
+                    keep |= (corners[:, 2] > behind[0]) & (corners[:, 1] > shape.spec["clearance"] + 0.06)
                 if keep.any():
                     q, g, m = pick(p, f[keep], n)
                     mesh.add(name, q - m * thickness, -m, g[:, ::-1], slot)
@@ -210,14 +216,14 @@ def cut_body(mesh, shape, panels, doors, bounds, size, detail):
     strips = label == -3
     if strips.any():
         p, f, n = pick(points, faces[strips], normals)
-        mesh.add("body", p - n * (0.017 if detail == 0 else 0.003), n, f, "rubber")
+        mesh.add("body", p - n * (0.007 if detail == 0 else 0.003), n, f, "rubber")
     if detail == 0:
         liner(mesh, shape)
     return skin
 
 
 def liner(mesh, shape):
-    """Dark tunnels behind the wheels, so that nobody sees into the body."""
+    """Dark tunnels behind the wheels, so that nobody sees into the body, or out of it."""
     s = shape.spec
     for at, radius in shape.wheels:
         turn = np.linspace(-0.35, np.pi + 0.35, 19)
@@ -236,3 +242,8 @@ def liner(mesh, shape):
             wrong = np.einsum("ij,ij->i", np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), want) < 0
             faces[wrong] = faces[wrong][:, ::-1]
             mesh.add("body", points, unit(normals), faces, "under")
+            # The other side, which an open boot shows.
+            within = (shape(points) < -0.01)[faces].all(axis=1)
+            if at > 0 and within.any():
+                q, g, m = pick(points, faces[within][:, ::-1], -unit(normals))
+                mesh.add("body", q, m, g, "lining")
