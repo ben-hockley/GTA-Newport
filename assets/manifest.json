@@ -6297,7 +6297,7 @@
         "params": {
           "model": "hatchback",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "8547f563791ed6da"
+          "scripts": "937fc9342420ae75"
         }
       },
       "licence": "original",
@@ -6314,13 +6314,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hatchback.glb",
       "built": {
-        "key": "56b93225aed547755ffdfd429da3da33ba0556cc245b1287b546d3a5b956d6f0",
-        "triangles": [30312, 9660, 2437, 336],
+        "key": "627395d1daddbaaa60187102a43f0b67c39977b0088c3e1062870008baeb8122",
+        "triangles": [30416, 9606, 2437, 336],
         "files": [
           {
             "path": "assets/vehicles/hatchback.glb",
-            "bytes": 486392,
-            "sha256": "138a199a4cb1dba94ead17d7754740ea8918077eb3bba22f06652ca66ef6a8ed"
+            "bytes": 487256,
+            "sha256": "1d8c8f975a577a5d12784125f01fd39730212912b8521195480a3d7af8f5922f"
           }
         ]
       }
@@ -6334,7 +6334,7 @@
         "params": {
           "model": "saloon",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "8547f563791ed6da"
+          "scripts": "937fc9342420ae75"
         }
       },
       "licence": "original",
@@ -6351,13 +6351,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/saloon.glb",
       "built": {
-        "key": "ce7adf08c6b73b16cbce6e56bd0c2cfd352358e657c84234f3f6fcd7bae7f782",
-        "triangles": [29950, 9574, 2396, 340],
+        "key": "4a791efc41cda29adfbf22714bee93cdec423aee899fb115f01b3dfb0a4697af",
+        "triangles": [30101, 9618, 2396, 340],
         "files": [
           {
             "path": "assets/vehicles/saloon.glb",
-            "bytes": 496752,
-            "sha256": "82f1e6caf9c42d696b4287d8ce1a1449a765123c00ce17930594dd300253986f"
+            "bytes": 498724,
+            "sha256": "755c1466743fd613b41c2e859765cbef7fc0986fc0b9f6f38de5230643da0398"
           }
         ]
       }
@@ -6371,7 +6371,7 @@
         "params": {
           "model": "van",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "8547f563791ed6da"
+          "scripts": "937fc9342420ae75"
         }
       },
       "licence": "original",
@@ -6388,13 +6388,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/van.glb",
       "built": {
-        "key": "af25083c36eb7cc43d5692331eb69a9996e123f176d6e28e87ffeae0ec28693f",
-        "triangles": [29641, 9745, 2396, 342],
+        "key": "77ee77177baeb030cb3d2a2c3d159f3dee0bfb48547f04d6a0f805866a0fe0dd",
+        "triangles": [29961, 9764, 2396, 342],
         "files": [
           {
             "path": "assets/vehicles/van.glb",
-            "bytes": 477032,
-            "sha256": "6ac5f68d581b60bc8aa354257c0a69540a4a3bfd88236c64c90c529538f2f609"
+            "bytes": 479980,
+            "sha256": "fdd944730ab3802a1e5e48bcf9cc124c3b67f8976233eb893b737a9958085399"
           }
         ]
       }
