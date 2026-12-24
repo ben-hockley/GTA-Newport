@@ -199,7 +199,9 @@ test('ladders reach from below low water or the mud up to the quay, and rays can
 
 test('no slipway or ladder is in the way of a road', () => {
   const places = [...slipways.flatMap(({ line }) => line.map(([x, , z]) => [x, z] as const)), ...ladders.map(({ x, z }) => [x, z] as const)];
+  let closest = Infinity;
   for (const { samples } of lines) {
-    for (const [rx, rz] of samples) for (const [x, z] of places) expect(Math.hypot(rx - x, rz - z)).toBeGreaterThan(9);
+    for (const [rx, rz] of samples) for (const [x, z] of places) closest = Math.min(closest, Math.hypot(rx - x, rz - z));
   }
+  expect(closest).toBeGreaterThan(9);
 });
