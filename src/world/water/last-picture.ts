@@ -3,7 +3,7 @@
  * up in it. The picture that is being drawn cannot be read, and stopping halfway to copy it cost most of what the
  * river took: more than 1 ms on the reference laptop.
  */
-import { float, Fn, getViewPosition, ivec2, texture, uniform, uv, vec4 } from 'three/tsl';
+import { float, Fn, getViewPosition, ivec2, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
 import {
   DataTexture, DepthTexture, HalfFloatType, Matrix4, Node, NodeMaterial, type NodeFrame, NodeUpdateType, QuadMesh, RendererUtils, RenderTarget,
   type TextureNode, Vector2,
@@ -28,6 +28,7 @@ export class LastPicture extends Node<'float'> {
   /** 0 until there is a picture. */
   readonly known = uniform(0);
   readonly size = uniform(new Vector2(1, 1));
+  readonly #full = uniform(new Vector2(1, 1));
   readonly #world = uniform(new Matrix4());
   readonly #unproject = uniform(new Matrix4());
   /** Colour, and the distance along the view axis in the last number, below 0. */
@@ -51,22 +52,24 @@ export class LastPicture extends Node<'float'> {
     this.#output = texture(this.#target.texture);
     this.#material.name = 'Last picture';
     this.#material.fragmentNode = Fn(() => {
-      const place = getViewPosition(uv(), this.#depths.sample(uv()).level(float(0)).r, this.#unproject).toVar();
+      // One pixel out of every four, for both: a mean colour would put a rim of sky around everything.
+      const pixel = ivec2(uv().mul(this.size).mul(2).sub(0.5)).toVar();
+      const place = getViewPosition(vec2(pixel).add(0.5).div(this.#full), this.#depths.load(pixel).r, this.#unproject).toVar();
       const height = this.#world.mul(vec4(place, 1)).y.sub(waterState.level).abs();
       // The river itself counts as nothing, or it would find itself in its own reflection.
       const river = height.lessThan(place.z.mul(-0.002).add(0.05));
-      return vec4(this.#from.sample(uv()).level(float(0)).rgb, river.select(float(NOWHERE), place.z.max(NOWHERE)));
+      return vec4(this.#from.load(pixel).rgb, river.select(float(NOWHERE), place.z.max(NOWHERE)));
     })();
     this.#quad = new QuadMesh(this.#material);
     this.#quad.name = 'Last picture';
   }
 
-  /** What was seen at a place on the screen. */
+  /** What was seen at a place on the screen. Neither this nor the next is smoothed, so that the two belong together. */
   colourAt(spot: Node<'vec2'>): Node<'vec3'> {
-    return this.#output.sample(spot).level(float(0)).rgb;
+    return this.#output.load(ivec2(spot.mul(this.size))).rgb;
   }
 
-  /** How far along the view axis it was, below 0. Not smoothed, because between two things there is nothing. */
+  /** How far along the view axis it was, below 0. */
   viewZAt(spot: Node<'vec2'>): Node<'float'> {
     return this.#output.load(ivec2(spot.mul(this.size))).a;
   }
@@ -107,6 +110,7 @@ export class LastPicture extends Node<'float'> {
     const [width, height] = [Math.max(1, source.width >> 1), Math.max(1, source.height >> 1)];
     this.#target.setSize(width, height);
     this.size.value.set(width, height);
+    this.#full.value.set(source.width, source.height);
     this.#from.value = source.texture;
     this.#depths.value = depth;
     this.view.value.copy(this.#nextView);

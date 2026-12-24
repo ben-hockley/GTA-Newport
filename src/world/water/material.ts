@@ -177,6 +177,8 @@ function bankReflections(environment: Texture, last: LastPicture, strength: Node
             past.assign(middle);
           });
         });
+        // On what it found, not just before it: which of the two came last changes from frame to frame, and that sparkles.
+        spot.assign(getScreenPosition(from.add(direction.mul(reached)), last.projection));
         const edge = vec2(0.5).sub(spot.sub(0.5).abs());
         const inside = smoothstep(0, 0.16, edge.x).mul(smoothstep(0, 0.07, edge.y)).mul(smoothstep(REACH, REACH * 0.6, reached)).toVar();
         const seen = last.colourAt(spot);
