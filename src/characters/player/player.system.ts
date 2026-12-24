@@ -20,7 +20,7 @@ import { PlayerPose } from './pose.ts';
 import { Prompt } from './prompt.ts';
 
 /** On the pavement at Old Green, looking north to the castle. */
-const START = { x: 9, y: 60, z: 22 };
+const START = { x: -0.7, y: 60, z: 30 };
 /** Steps to wait after a jump to another place, until its colliders are there. */
 const SETTLE = 4;
 /** Shoulder heights for the camera, in metres. */

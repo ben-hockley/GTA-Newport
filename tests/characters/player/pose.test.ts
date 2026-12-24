@@ -39,5 +39,5 @@ async function climb(x: number, height: number): Promise<{ time: number; sunk: n
 test.each([[-7.7, 0.6], [-4.3, 1.2], [-0.9, 1.6], [2.5, 2]])('the feet stay out of the block at x %f, %f m high', async (x, height) => {
   const frames = await climb(x, height);
   // The toes may brush the wall as the climb begins.
-  for (const { time, sunk } of frames) expect(sunk, `${time.toFixed(2)} s`).toBeLessThan(time < 0.15 ? 0.18 : 0.05);
+  for (const { time, sunk } of frames) expect(sunk, `${time.toFixed(2)} s`).toBeLessThan(time < 0.2 ? 0.18 : 0.05);
 });

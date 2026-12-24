@@ -28,8 +28,8 @@ export const CLEARANCE = 0.28;
 
 /** V goes through these. `back` and `side` are metres from the shoulders. */
 const DISTANCES = [
-  { back: 2.9, side: 0.48, up: 0.12 },
-  { back: 4.6, side: 0.42, up: 0.3 },
+  { back: 3.4, side: 0.5, up: 0.14 },
+  { back: 5, side: 0.42, up: 0.3 },
   { back: 1.8, side: 0.5, up: 0.08 },
 ] as const;
 const LOWEST = -1.2;

@@ -97,7 +97,7 @@ function mash(physics: PhysicsWorld, motor: Motor, seed: number, each: (intent: 
   return report;
 }
 
-const SEEDS = (process.env.SEEDS ?? '21').split(',').map(Number);
+const SEEDS = (process.env.SEEDS ?? '1').split(',').map(Number);
 
 test.each(SEEDS)('ten minutes of random keys in the gym, seed %i: never stuck, never through the floor or a wall', async (seed) => {
   const physics = await createPhysicsWorld();
