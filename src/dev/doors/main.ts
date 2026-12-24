@@ -90,7 +90,7 @@ class Yard implements System {
       world.scene.add(mesh);
     }
     const { PeopleFactory } = await import('../../characters/appearance/person.ts');
-    const [factory, clips] = await Promise.all([PeopleFactory.load(graphics.renderer), loadClips()]);
+    const [factory, clips] = await Promise.all([PeopleFactory.shared(graphics.renderer), loadClips()]);
     const person = factory.create(createAppearance(5));
     world.scene.add(person.object);
     const animator = new CharacterAnimator(person, clips);
