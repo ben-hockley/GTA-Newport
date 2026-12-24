@@ -1,17 +1,17 @@
 /**
  * The surface of the river. The Usk carries so much silt that you see a hand's depth into it, so it is lit like wet
  * mud with a mirror on top: the sky's light comes from the scene like everyone else's, and what stands on the banks
- * is found by following rays through the picture that has been drawn so far.
+ * is found by following rays through the picture of the frame before.
  */
 import {
-  Break, cameraFar, cameraNear, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, dot, exp, float, Fn, fract, getScreenPosition, If,
-  interleavedGradientNoise, Loop, max, min, mix, normalize, normalView, perspectiveDepthToViewZ, pmremTexture, positionView, positionWorld, pow,
-  reflect, screenCoordinate, smoothstep, texture, transformNormalToView, uniform, vec2, vec3, vec4, viewportDepthTexture,
-  viewportTexture, cameraWorldMatrix,
+  Break, cameraNear, cameraPosition, dot, exp, float, Fn, fract, getScreenPosition, If,
+  interleavedGradientNoise, Loop, max, min, mix, normalize, normalView, pmremTexture, positionView, positionWorld, pow,
+  reflect, screenCoordinate, smoothstep, texture, transformNormalToView, uniform, vec2, vec3, vec4, cameraWorldMatrix,
 } from 'three/tsl';
-import { Color, type DataTexture, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type Texture, type TextureNode } from 'three/webgpu';
+import { Color, type DataTexture, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type Texture } from 'three/webgpu';
 import { rings } from '../../engine/rain.ts';
 import { discardInsideHulls } from './hulls.ts';
+import type { LastPicture } from './last-picture.ts';
 import { FLOW_AREA } from './maps.ts';
 import { waterState } from './state.ts';
 
@@ -41,11 +41,11 @@ export function flowAt(maps: WaterMaps, place: Node<'vec2'>): Node<'vec4'> {
 }
 
 export interface WaterOptions {
-  /** `scene.environment`, for the reflections. Without it there are none but the sky's. */
-  readonly environment: Texture | null;
+  /** `scene.environment` and the last picture, for the reflections. Without them there are none but the sky's. */
+  readonly mirror?: { readonly environment: Texture; readonly last: LastPicture };
 }
 
-export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptions): MeshStandardNodeMaterial {
+export function createWaterMaterial(maps: WaterMaps, { mirror }: WaterOptions): MeshStandardNodeMaterial {
   const { level, stream, time, wetness } = waterState;
   const place = positionWorld.xz;
   const distance = positionWorld.distance(cameraPosition).toVar();
@@ -100,7 +100,7 @@ export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptio
   material.roughnessNode = mix(mix(0.07, 0.2, smoothstep(20, 400, distance)).add(rough.mul(0.05)), float(0.6), foam);
   material.metalness = 0;
   material.normalNode = transformNormalToView(normal);
-  if (environment) material.emissiveNode = bankReflections(environment, foam.oneMinus().mul(smoothstep(0.02, 0.35, wetness).oneMinus()));
+  if (mirror) material.emissiveNode = bankReflections(mirror.environment, mirror.last, foam.oneMinus().mul(smoothstep(0.02, 0.35, wetness).oneMinus()));
   return material;
 }
 
@@ -116,28 +116,26 @@ export function createMurkMaterial(maps: WaterMaps, deepest: number): MeshBasicN
 }
 
 /** What the banks, walls and bridges add to the sky's reflection, or take away from it where they are darker. */
-function bankReflections(environment: Texture, strength: Node<'float'>): Node<'vec3'> {
-  const picture = viewportTexture() as unknown as TextureNode;
-  const depths = viewportDepthTexture() as unknown as TextureNode;
-  const viewZAt = (at: Node<'vec2'>): Node<'float'> => perspectiveDepthToViewZ(depths.sample(at).level(float(0)).r, cameraNear, cameraFar);
+function bankReflections(environment: Texture, last: LastPicture, strength: Node<'float'>): Node<'vec3'> {
   const skyLight = (towards: Node<'vec3'>): Node<'vec3'> => pmremTexture(environment, towards, float(0.15)).rgb.mul(waterState.skyFill);
   return Fn(() => {
-    const from = positionView.toVar();
-    const eye = normalize(from).toVar();
+    const eye = normalize(positionView).toVar();
     const facing = max(dot(eye.negate(), normalView), 0).toVar();
-    const mirror = mix(float(0.03), float(0.95), pow(facing.oneMinus(), 5)).mul(strength).toVar();
+    const mirror = mix(float(0.03), float(0.95), pow(facing.oneMinus(), 5)).mul(strength).mul(last as unknown as Node<'float'>).toVar();
     const result = vec3(0).toVar();
     If(mirror.greaterThan(0.03), () => {
       const noise = interleavedGradientNoise(screenCoordinate.xy.add(fract(waterState.time.mul(7.77)).mul(64))).toVar();
       // Never down into the water, where the bed would show through.
       const bounced = cameraWorldMatrix.mul(vec4(reflect(eye, normalView), 0)).xyz;
       const world = normalize(vec3(bounced.x, bounced.y.abs().max(0.015), bounced.z)).toVar();
-      const direction = normalize(cameraViewMatrix.mul(vec4(world, 0)).xyz).toVar();
+      // From here on everything is where the camera saw it a frame ago.
+      const from = last.view.mul(vec4(positionWorld, 1)).xyz.toVar();
+      const direction = normalize(last.view.mul(vec4(world, 0)).xyz).toVar();
       const toCamera = direction.z.greaterThan(0.001).select(from.z.add(cameraNear.mul(2)).negate().div(direction.z.max(0.001)), float(REACH));
       const length = toCamera.clamp(0.01, REACH).toVar();
       // The steps are even in the picture, not in the world, or they would jump over anything thin, such as a bridge.
-      const near = cameraProjectionMatrix.mul(vec4(from, 1)).toVar();
-      const far = cameraProjectionMatrix.mul(vec4(from.add(direction.mul(length)), 1)).toVar();
+      const near = last.projection.mul(vec4(from, 1)).toVar();
+      const far = last.projection.mul(vec4(from.add(direction.mul(length)), 1)).toVar();
       const start = near.xy.div(near.w).toVar();
       const across = far.xy.div(far.w).sub(start).toVar();
       // How much of the way there it leaves the picture.
@@ -151,12 +149,12 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
         const t = pow(float(i).add(noise.mul(0.6)).add(0.1).div(STEPS), 1.4).mul(share).toVar();
         reached.assign(length.mul(t).mul(near.w).div(mix(far.w, near.w, t)));
         const point = from.add(direction.mul(reached)).toVar();
-        spot.assign(getScreenPosition(point, cameraProjectionMatrix));
+        spot.assign(getScreenPosition(point, last.projection));
         If(spot.x.lessThan(0).or(spot.x.greaterThan(1)).or(spot.y.lessThan(0)).or(spot.y.greaterThan(1)), () => {
           Break();
         });
         // However far behind: it may have gone in through the underside of a bridge and be behind its parapet by now.
-        If(viewZAt(spot).greaterThan(point.z.add(0.03)), () => {
+        If(last.viewZAt(spot).greaterThan(point.z.add(reached.mul(0.002)).add(0.03)), () => {
           found.assign(1);
           Break();
         });
@@ -172,8 +170,8 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
         Loop(REFINE, () => {
           const middle = past.add(reached).mul(0.5).toVar();
           const point = from.add(direction.mul(middle)).toVar();
-          spot.assign(getScreenPosition(point, cameraProjectionMatrix));
-          If(viewZAt(spot).greaterThan(point.z), () => {
+          spot.assign(getScreenPosition(point, last.projection));
+          If(last.viewZAt(spot).greaterThan(point.z), () => {
             reached.assign(middle);
           }).Else(() => {
             past.assign(middle);
@@ -181,11 +179,18 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
         });
         const edge = vec2(0.5).sub(spot.sub(0.5).abs());
         const inside = smoothstep(0, 0.16, edge.x).mul(smoothstep(0, 0.07, edge.y)).mul(smoothstep(REACH, REACH * 0.6, reached)).toVar();
-        const seen = picture.sample(spot).level(float(0)).rgb;
+        const seen = last.colourAt(spot);
         const sky = skyLight(world).toVar();
-        // A ray that passed behind something thin ends up far from anything that was drawn.
-        const gap = viewZAt(spot).sub(from.z.add(direction.z.mul(reached))).abs();
-        inside.mulAssign(smoothstep(reached.mul(0.06).add(1.5), reached.mul(0.02).add(0.5), gap));
+        // A ray that passed behind something thin ends up far from anything that was drawn. The underside of a bridge
+        // is judged by its height instead: a pixel there covers many metres.
+        const there = from.z.add(direction.z.mul(reached)).toVar();
+        const drawn = last.viewZAt(spot).toVar();
+        const above = positionWorld.y.add(world.y.mul(reached)).sub(cameraPosition.y).toVar();
+        const apart = above.mul(drawn.div(there).sub(1)).abs();
+        const gap = drawn.sub(there).abs().toVar();
+        const touches = smoothstep(reached.mul(0.06).add(1.5), reached.mul(0.02).add(0.5), gap);
+        const under = smoothstep(reached.mul(0.12).add(3), reached.mul(0.05).add(1), gap).mul(smoothstep(0.9, 0.3, apart)).mul(smoothstep(1.5, 3, above));
+        inside.mulAssign(touches.max(under));
         result.assign(mix(dim, seen.min(sky.mul(6)).sub(sky), inside).mul(mirror));
       });
     });
