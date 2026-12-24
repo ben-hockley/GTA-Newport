@@ -102,7 +102,6 @@ On foot:
 | E | Use what the screen offers |
 | C, held | Look back |
 | V | Change how far away the camera is |
-
 | F | Get into the nearest vehicle. Move away to change your mind |
 
 Walk up to a ladder to climb it. Up and down are W and S.

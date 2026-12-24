@@ -18,7 +18,7 @@ const HELP = `Measures the game's speed along a fixed camera route and saves JSO
 
   --browser <name>  chrome, edge or software. Default: Chrome, or Edge if there is no Chrome.
                     software needs no graphics card. It tests this tool; its speeds mean nothing
-  --route <name>    Route from data/cameras.json. Default: centre
+  --route <name>    Route from data/cameras.json. Default: streets
   --seconds <n>     Length of the run. Default: the route's own
   --warmup <n>      Seconds to wait at the start of the route first. Default: 5
   --page <path>     Page to open. Default: the game
@@ -45,7 +45,7 @@ async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       browser: { type: 'string' },
-      route: { type: 'string', default: 'centre' },
+      route: { type: 'string', default: 'streets' },
       seconds: { type: 'string' },
       warmup: { type: 'string', default: '5' },
       page: { type: 'string', default: '/' },

@@ -9,6 +9,7 @@ import { footprints, overlap } from '../../../src/world/districts/centre/layout.
 import type { Point } from '../../../src/world/districts/centre/types.ts';
 import { Works } from '../../../src/world/districts/centre/works.ts';
 import { contains } from '../../../tools/map/geometry.ts';
+import { pick, readCameras, sampleRoute } from '../../../tools/shot/cameras.ts';
 import { buildCentre, type CentreFiles } from '../../../tools/districts/centre-files.ts';
 
 let centre: CentreFiles;
@@ -47,6 +48,24 @@ test('the generated files are up to date: run `node tools/districts/centre.ts` a
 test('the column stands clear of the streets', () => {
   const { x, z } = centre.plan.column;
   for (const [dx, dz] of [[0, 0], [2.6, 0], [-2.6, 0], [0, 2.6], [0, -2.6]] as const) expect(centre.onRoad(x + dx, z + dz)).toBe(false);
+});
+
+test('no hole in the ground where two pavements meet at Old Green', () => {
+  const sheets = centre.plan.blocks.flatMap(({ corners }) => {
+    const { triangles } = centre.ground.sheet(corners);
+    return Array.from({ length: triangles.length / 9 }, (_, i): Point[] => [0, 3, 6].map((k): Point => [triangles[i * 9 + k] ?? 0, triangles[i * 9 + k + 2] ?? 0]));
+  });
+  for (const [x, z] of [[-1.01, 31.7], [-0.51, 31.6], [-1.01, 32.1], [-0.51, 32.1]] as const) {
+    expect(centre.onRoad(x, z)).toBe(false);
+    expect(sheets.some((corners) => contains(corners, [x, z])), `${String(x)}, ${String(z)}`).toBe(true);
+  }
+});
+
+test('the benchmark drives along open streets', () => {
+  const walls = centre.layout.placed.flatMap(({ plot }) => footprints(plot));
+  for (const { position: [x, , z] } of sampleRoute(pick(readCameras('.').routes, 'route', 'streets'), 5)) {
+    expect(walls.some(({ corners }) => contains(corners, [x, z])), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(false);
+  }
 });
 
 describe('buildings', () => {
