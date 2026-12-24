@@ -14,8 +14,9 @@ import {
   type Way,
   wayHeight,
 } from './layout.ts';
+import type { Spot } from './line.ts';
 import { type Layer, MeshBuilder, type Vertex } from './mesh.ts';
-import { stations, sweep } from './strips.ts';
+import { stations, sweep, sweepAt } from './strips.ts';
 import { buildTunnel } from './tunnel.ts';
 
 /** How far the outer edge goes down into the ground. */
@@ -361,7 +362,8 @@ export function armHeight(junction: Junction, arm: Arm, s: number, e: number): n
 
 /**
  * A raised island. `outline` runs clockwise. `inside` has one point for each of its points, and is what
- * the top narrows to: the middle of a round island, or the centreline of a long one.
+ * the top narrows to: the middle of a round island, or the centreline of a long one. An `open` island
+ * carries on in another one across the side after each of those points, so it has no kerb there.
  */
 export function island(
   mesh: MeshBuilder,
@@ -369,24 +371,46 @@ export function island(
   inside: readonly Vertex[],
   top: Layer,
   raise: { kerb: number; middle: number },
+  open: readonly number[] = [],
+): void {
+  const count = outline.length;
+  if (open.length === 0) {
+    islandSide(mesh, outline, inside, top, raise, { first: 0, last: count, ends: false });
+    return;
+  }
+  open.forEach((gap, i) => {
+    const next = open[i + 1] ?? (open[0] ?? 0) + count;
+    if (next > gap + 1) islandSide(mesh, outline, inside, top, raise, { first: gap + 1, last: next, ends: true });
+  });
+}
+
+/** Part of an island's edge, and the top between it and the middle. With `ends`, it stops square at both. */
+function islandSide(
+  mesh: MeshBuilder,
+  outline: readonly Vertex[],
+  inside: readonly Vertex[],
+  top: Layer,
+  raise: { kerb: number; middle: number },
+  { first, last, ends }: { first: number; last: number; ends: boolean },
 ): void {
   const count = outline.length;
   const ring = (i: number): Vertex => outline[(i + count) % count] ?? [0, 0, 0];
-  const closed = [...outline, ring(0)];
+  const closed = Array.from({ length: last - first + 1 }, (_, k) => ring(first + k));
   const kerbs: [number[], number[], number[]] = [[], [], []];
   const tops: number[] = [];
   const edge: Vertex[] = [];
   let u = 0;
-  closed.forEach((point, i) => {
-    const [a, b] = [ring(i - 1), ring(i + 1)];
+  closed.forEach((point, k) => {
+    const i = first + k;
+    const [a, b] = [ends && i === first ? point : ring(i - 1), ends && i === last ? point : ring(i + 1)];
     const size = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1;
     // Clockwise, so the inside is on the right.
     const [nx, nz] = [-(b[2] - a[2]) / size, (b[0] - a[0]) / size];
-    if (i > 0) u += flat(ring(i - 1), point);
+    if (k > 0) u += flat(ring(i - 1), point);
     edge.push([point[0] + nx * raise.kerb * LEAN, point[1] + raise.kerb, point[2] + nz * raise.kerb * LEAN]);
     const stone: Vertex = [point[0] + nx * KERB_WIDTH, point[1] + raise.kerb + 0.004, point[2] + nz * KERB_WIDTH];
     kerbs[0].push(mesh.vertex('concrete-ground', stone, u, KERB_WIDTH, 0.1));
-    kerbs[1].push(mesh.vertex('concrete-ground', edge[i] ?? point, u, 0, 0.25));
+    kerbs[1].push(mesh.vertex('concrete-ground', edge[k] ?? point, u, 0, 0.25));
     kerbs[2].push(mesh.vertex(top, stone, stone[0], -stone[2], 0.3));
     const [x, y, z] = inside[i % count] ?? stone;
     tops.push(mesh.vertex(top, [x, y + raise.middle, z], x, -z, 0));
@@ -410,10 +434,14 @@ function buildReserve(mesh: MeshBuilder, layout: Layout, way: Way): void {
   // People walk through gaps in it.
   const gaps = [...way.drops, ...arms.flatMap((arm) => (arm.crossing ? [turned(arm, arm.crossing)] : []))].sort((p, q) => p.from - q.from);
   let from = a.node.junction === 'end' ? 0 : a.nose;
+  const start = from;
   const end = way.line.length - (b.node.junction === 'end' ? 0 : b.nose);
+  const [goesOn, cameFrom] = [b, a].map((arm) => layout.junction(arm.node.id).reserve?.includes(arm) ?? false);
   for (const gap of [...gaps, { from: end + 0.3, to: Infinity }]) {
     const to = Math.min(end, gap.from - 0.3);
-    if (to - from > width * 1.3) buildIsland(mesh, layout, way, from, to, width);
+    if (to - from > width * 1.3) {
+      buildIsland(mesh, layout, way, from, to, width, { start: from === start && cameFrom === true, end: to === end && goesOn === true });
+    }
     from = Math.max(from, gap.to + 0.3);
   }
 }
@@ -424,47 +452,88 @@ function turned(arm: Arm, { from, to }: Drop): Drop {
   return { from: Math.min(p, q), to: Math.max(p, q) };
 }
 
-function buildIsland(mesh: MeshBuilder, layout: Layout, way: Way, from: number, to: number, width: number): void {
-  const { road, arms } = way;
-  const [a, b] = arms;
+/** A cross-section of a long island. `place` gives the surface of the road at a distance left of its middle. */
+interface Section {
+  spot: Omit<Spot, 'y'> & { s: number };
+  height: (left: number) => number;
+}
+
+/** Whether an island carries on past each end, instead of ending in a rounded nose. */
+interface Open {
+  start: boolean;
+  end: boolean;
+}
+
+function buildIsland(mesh: MeshBuilder, layout: Layout, way: Way, from: number, to: number, width: number, open: Open = { start: false, end: false }): void {
+  const [a, b] = way.arms;
   // Shares the carriageway's cross-sections, so that it does not sink into the road between them.
-  const inner = [from + width / 2, ...stations(way), to - width / 2].filter((s) => s >= from + width / 2 && s <= to - width / 2);
+  const [first, last] = [open.start ? from : from + width / 2, open.end ? to : to - width / 2];
+  const inner = [first, ...stations(way), last].filter((s) => s >= first && s <= last);
+  const section = (s: number): Section => ({
+    spot: { ...way.line.at(s), s },
+    height: (left) => {
+      const arm = s < way.start ? a : s > way.end ? b : undefined;
+      if (!arm) return wayHeight(way, s, left);
+      return armHeight(layout.junction(arm.node.id), arm, arm === a ? s : way.line.length - s, arm.left(left));
+    },
+  });
   const along = [...new Set(inner)].sort((p, q) => p - q);
-  const height = (s: number, left: number): number => {
-    const arm = s < way.start ? a : s > way.end ? b : undefined;
-    if (!arm) return wayHeight(way, s, left);
-    return armHeight(layout.junction(arm.node.id), arm, arm === a ? s : way.line.length - s, arm.left(left));
-  };
-  const place = (s: number, left: number): Vertex => {
-    const { x, z, tx, tz } = way.line.at(s);
-    return [x + tz * left, height(s, left), z - tx * left];
-  };
+  buildStrip(mesh, way.road, along.map(section), width, open, (s) => section(s < 0 ? first + s : last + s));
+}
+
+/** The reserve of a motorway carries on past its slip roads. */
+function buildThrough(mesh: MeshBuilder, junction: Junction): void {
+  const [a, b] = junction.reserve ?? [];
+  if (!a || !b) return;
+  const { road } = a.way;
+  const width = road.centralReserve ?? 0;
+  const line = junction.across(a, b, 0, 0, 3);
+  let along = a.along(a.cut);
+  const sections = line.map(([x, z], i): Section => {
+    // Exactly square to each road at its end.
+    const [p, q] = i === 0 ? [a.at(a.cut + 1, 0), a.at(a.cut, 0)] : i === line.length - 1 ? [b.at(b.cut, 0), b.at(b.cut + 1, 0)] : [line[i - 1] ?? [x, z], line[i + 1] ?? [x, z]];
+    const size = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const [tx, tz] = [(q[0] - p[0]) / size, (q[1] - p[1]) / size];
+    const [px, pz] = line[i - 1] ?? [x, z];
+    along += Math.hypot(x - px, z - pz);
+    return { spot: { x, z, tx, tz, s: along }, height: (left) => junction.height(x + tz * left, z - tx * left) };
+  });
+  buildStrip(mesh, road, sections, width, { start: true, end: true });
+}
+
+/** A long island along some cross-sections. `beyond` gives those up to a nose's length past an end: before it if negative. */
+function buildStrip(mesh: MeshBuilder, road: Road, sections: readonly Section[], width: number, open: Open, beyond?: (s: number) => Section): void {
+  const place = ({ spot: { x, z, tx, tz }, height }: Section, left: number): Vertex => [x + tz * left, height(left), z - tx * left];
+  const [first, last] = [sections[0], sections.at(-1)];
+  if (!first || !last) return;
   const outline: Vertex[] = [];
   const inside: Vertex[] = [];
-  const add = (s: number, left: number, spine: number): void => {
-    outline.push(place(s, left));
+  const add = (section: Section, left: number, spine: Section): void => {
+    outline.push(place(section, left));
     inside.push(place(spine, 0));
   };
-  const [first = from, last = to] = [along[0], along.at(-1)];
-  for (const s of along) add(s, width / 2, s);
   const ARC = 6;
-  for (let i = 1; i < ARC; i++) {
-    const angle = (Math.PI * i) / ARC;
-    add(last + (Math.sin(angle) * width) / 2, (Math.cos(angle) * width) / 2, last);
-  }
-  for (const s of along.toReversed()) add(s, -width / 2, s);
-  for (let i = 1; i < ARC; i++) {
-    const angle = (Math.PI * i) / ARC;
-    add(first - (Math.sin(angle) * width) / 2, (-Math.cos(angle) * width) / 2, first);
-  }
+  const nose = (spine: Section, side: 1 | -1): void => {
+    for (let i = 1; i < ARC; i++) {
+      const angle = (Math.PI * i) / ARC;
+      add(beyond?.((side * Math.sin(angle) * width) / 2) ?? spine, (side * Math.cos(angle) * width) / 2, spine);
+    }
+  };
+  const gaps: number[] = [];
+  for (const section of sections) add(section, width / 2, section);
+  if (open.end) gaps.push(outline.length - 1);
+  else nose(last, 1);
+  for (const section of sections.toReversed()) add(section, -width / 2, section);
+  if (open.start) gaps.push(outline.length - 1);
+  else nose(first, -1);
   const fast = road.class === 'motorway' || road.class === 'trunk';
   const top: Layer = road.class === 'motorway' || width < 1.5 ? 'concrete-ground' : fast ? 'grass' : 'paving-slabs';
-  island(mesh, outline, inside, top, { kerb: ISLAND_HEIGHT, middle: ISLAND_HEIGHT + (fast ? 0.05 : 0.02) });
+  island(mesh, outline, inside, top, { kerb: ISLAND_HEIGHT, middle: ISLAND_HEIGHT + (fast ? 0.05 : 0.02) }, gaps);
   if (road.class !== 'motorway') return;
   const { height: up, foot, top: narrow } = BARRIER;
-  sweep(mesh, 'concrete-cast', way, along, [
+  sweepAt(mesh, 'concrete-cast', sections.map(({ spot, height }) => ({ ...spot, y: height(0) + ISLAND_HEIGHT })), [
     [foot, 0], [foot, 0.08], [narrow + 0.06, 0.4], [narrow, up], [-narrow, up], [-narrow - 0.06, 0.4], [-foot, 0.08], [-foot, 0],
-  ], { closed: false, base: (s) => height(s, 0) + ISLAND_HEIGHT, grime: 0.5 });
+  ], { closed: false, grime: 0.5 });
 }
 
 /** The middle of a roundabout: a grass mound inside a paved ring. */
@@ -523,6 +592,7 @@ export function buildRoads(layout: Layout, ground?: (x: number, z: number) => nu
     buildJunction(mesh, junction);
     mesh.begin(`@${junction.node.id}/island`);
     buildCentre(mesh, junction);
+    buildThrough(mesh, junction);
   }
   mesh.finish();
   return mesh;

@@ -98,6 +98,16 @@ test('finds roads that cross each other or the railway on the level', () => {
   ).toEqual(['heidenheim crosses the railway on the level']);
 });
 
+test('finds slip roads that would cross the opposite carriageway', () => {
+  expect(
+    problemsAfter(({ roads }) => {
+      const slip = find(roads.roads, 'slip-off-coldra-w');
+      slip.to = 'coldra';
+      slip.via = [[974, -358]];
+    }),
+  ).toContain('slip-off-coldra-w is on the wrong side of the motorway');
+});
+
 test('finds a ring that cannot be driven, and a centre route that does not join up', () => {
   const broken = 'The ring road is not a closed loop that can be driven';
   expect(problemsAfter(({ roads }) => { roads.ring.pop(); })).toContain(broken);

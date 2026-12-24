@@ -31,8 +31,6 @@ export interface Lane {
   conflicts?: string[];
   /** Has right of way over the lanes it conflicts with that do not. */
   priority?: boolean;
-  /** Crosses the opposite carriageway of the M4 on the level. Goes when #92 builds the bridges. */
-  crossesMotorway?: boolean;
 }
 
 /** Where a lane has to wait, always at its end unless it is at a crossing between junctions. */
