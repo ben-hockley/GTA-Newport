@@ -44,6 +44,11 @@ test('the generated files are up to date: run `node tools/districts/centre.ts` a
   }
 });
 
+test('the column stands clear of the streets', () => {
+  const { x, z } = centre.plan.column;
+  for (const [dx, dz] of [[0, 0], [2.6, 0], [-2.6, 0], [0, 2.6], [0, -2.6]] as const) expect(centre.onRoad(x + dx, z + dz)).toBe(false);
+});
+
 describe('buildings', () => {
   test('stand clear of streets and of each other', () => {
     expect(centre.layout.clashes).toEqual([]);
