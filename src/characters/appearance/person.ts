@@ -113,6 +113,8 @@ export class Person {
   }
 }
 
+let common: Promise<PeopleFactory> | undefined;
+
 /** Makes people. Load one and keep it, because it holds the kits, textures and materials. */
 export class PeopleFactory {
   readonly kits: Kits;
@@ -133,6 +135,12 @@ export class PeopleFactory {
       loadCharacterTextures(renderer, 'player'),
     ]);
     return new PeopleFactory(kits, { crowd: createPersonMaterial(crowd), player: createPersonMaterial(player) }, personSurface(crowd));
+  }
+
+  /** The one that the game uses, whoever asks first. */
+  static shared(renderer: WebGPURenderer): Promise<PeopleFactory> {
+    common ??= PeopleFactory.load(renderer);
+    return common;
   }
 
   /** `level` is the first level of detail to build. */

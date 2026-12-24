@@ -102,7 +102,7 @@ class Player implements System {
 
     // Loaded here so that importing this file stays quick: it brings in most of three.js.
     const { PeopleFactory } = await import('../appearance/person.ts');
-    const [factory, clips] = await Promise.all([PeopleFactory.load(graphics.renderer), loadClips()]);
+    const [factory, clips] = await Promise.all([PeopleFactory.shared(graphics.renderer), loadClips()]);
     const person = factory.create(PLAYER);
     person.object.visible = false;
     world.scene.add(person.object);

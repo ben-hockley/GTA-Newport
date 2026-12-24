@@ -41,7 +41,7 @@ export interface StopLine {
   kind: 'signals' | 'give-way' | 'stop' | 'roundabout' | 'zebra' | 'pelican';
   /** The junction or crossing. */
   id: string;
-  /** Signals only. See `signalState` in `src/world/props/streets.ts`. */
+  /** Signals only. See `signalState` in `src/engine/signals.ts`. */
   phase?: number;
   phases?: number;
 }

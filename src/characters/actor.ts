@@ -1,9 +1,10 @@
 /** People as the rest of the game sees them: see `src/engine/actors.ts`. */
 import type { Vector3 } from 'three/webgpu';
-import type { Actor, ActorClip, ActorClipName, ClipRoot, Landing } from '../engine/actors.ts';
+import type { Actor, ActorClip, ClipRoot, Landing } from '../engine/actors.ts';
 import type { EntityId, Vec3 } from '../engine/contracts.ts';
 import type { CharacterAnimator } from './animation/animator.ts';
 import { type Clip, type ClipLibrary, rootAt } from './animation/clips.ts';
+import type { ClipName } from './animation/names.ts';
 import type { Rig } from './animation/rig.ts';
 
 class Reading implements ActorClip {
@@ -49,7 +50,7 @@ export abstract class PersonActor implements Actor {
   /** Whether someone else moves them. */
   held = false;
   readonly #clips: ClipLibrary;
-  readonly #readings = new Map<ActorClipName, ActorClip>();
+  readonly #readings = new Map<ClipName, ActorClip>();
 
   constructor(entity: EntityId, animator: CharacterAnimator, clips: ClipLibrary) {
     this.entity = entity;
@@ -91,7 +92,7 @@ export abstract class PersonActor implements Actor {
     animator.hands[0] = animator.hands[1] = animator.ankles[0] = animator.ankles[1] = undefined;
   }
 
-  clip(name: ActorClipName): ActorClip {
+  clip(name: ClipName): ActorClip {
     let reading = this.#readings.get(name);
     if (!reading) {
       reading = new Reading(this.#clips.get(name), this.animator.rig);

@@ -8,7 +8,7 @@ import type { Placement, PropField, PropGroup } from './field.ts';
 export { PROP_NAMES, type PropName } from './catalogue.ts';
 export type { Placement, PropGroup } from './field.ts';
 export { dress, type Look, type Strip } from './scatter.ts';
-export { type SignalPlace, signalState } from './streets.ts';
+export type { SignalPlace } from './streets.ts';
 
 class Props {
   #field: PropField | undefined;
