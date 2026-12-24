@@ -1,0 +1,402 @@
+"""The shapes of the vehicles. Metres, with the origin on the ground midway between the axles.
+
+Outlines are drawn as (z, y) from the side, (x, y) on the ends and (x, z) from above. A third number is the radius of
+that corner.
+"""
+
+import numpy as np
+
+from body import Panel, Shape, cut_body
+from fittings import along_end, along_side, along_top, around, badge, dashboard, grille, handle, headlamp, mirror, plate, seat, steering_wheel, strip, twice, wheel, wiper
+from parts import box, placed, tube
+from surface import both, either, end, grown, side, top
+
+HATCHBACK = {
+    "length": 3.9, "half_width": 0.84, "clearance": 0.17, "wheelbase": 2.46, "wheel_radius": 0.29, "track": 0.72,
+    "arch": (0.342, 0.342), "flare": 0.011,
+    "half": [(-1.95, 0.72), (-1.7, 0.785), (-1.25, 0.818), (-0.6, 0.826), (0.6, 0.828), (1.25, 0.82), (1.7, 0.79), (1.95, 0.74)],
+    "section": [(0.17, 0.935), (0.34, 0.975), (0.6, 1.0), (0.78, 0.99), (0.95, 0.95), (1.1, 0.9)],
+    "swages": [([(-1.9, 0.70), (0, 0.735), (1.9, 0.79)], 0.006, 0.02)],
+    "top": [(-1.97, 0.61), (-1.8, 0.7), (-1.45, 0.8), (-1.05, 0.885), (-0.8, 0.93), (1.0, 0.965), (1.8, 0.97)],
+    "crown": 0.035,
+    "nose": [(0.15, -1.87), (0.3, -1.93), (0.5, -1.95), (0.62, -1.93), (0.76, -1.85), (0.95, -1.7)],
+    "nose_sweep": (0.17, 2.6),
+    "tail": [(0.15, 1.86), (0.32, 1.93), (0.54, 1.95), (0.66, 1.92), (0.95, 1.87), (1.1, 1.84)],
+    "tail_sweep": (0.09, 2.4),
+    "radii": {"nose": 0.24, "tail": 0.2, "shoulder": 0.11, "belt": 0.055, "pillar": 0.12, "roof": 0.11},
+    "cabin_half": [(-0.9, 0.745), (-0.2, 0.782), (0.8, 0.782), (1.45, 0.75), (1.85, 0.71)],
+    "lean": [(0.8, 0.0), (0.93, 0.0), (1.15, 0.045), (1.35, 0.115), (1.5, 0.18)],
+    "screen": [(0.75, -0.92), (0.93, -0.88), (1.38, -0.13), (1.5, 0.07)], "screen_sweep": 0.17,
+    "back": [(0.8, 1.88), (0.95, 1.86), (1.37, 1.49), (1.5, 1.36)], "back_sweep": 0.07,
+    "cabin_floor": 0.55, "height": 1.44,
+    "roof": [(-0.3, 1.35), (0.0, 1.405), (0.4, 1.437), (0.95, 1.425), (1.5, 1.355)], "roof_crown": 0.055,
+}
+
+
+def hatchback(mesh, detail):
+    """Corwen Pip: a small five-door from the early 2000s."""
+    spec = HATCHBACK
+    shape = Shape(spec)
+    front_door = side([(-0.7, 0.265), (0.295, 0.265), (0.31, 0.9), (0.265, 1.35, 0.05), (0.02, 1.352, 0.12), (-0.625, 0.975, 0.03), (-0.705, 0.9)], 0.05)
+    rear_door = side([(0.301, 0.265), (0.8, 0.265, 0.09), (0.872, 0.45, 0.1), (1.02, 0.67, 0.12), (1.27, 0.96, 0.05), (1.2, 1.12, 0.12), (1.02, 1.335, 0.12), (0.271, 1.35, 0.03), (0.316, 0.9)], 0.05)
+    front_glass = side([(-0.5, 0.982), (0.22, 0.982), (0.188, 1.308), (0.045, 1.31, 0.06)], 0.018)
+    rear_glass = side([(0.375, 0.982), (1.135, 0.99, 0.03), (1.15, 1.04, 0.06), (1.0, 1.265, 0.09), (0.93, 1.3, 0.08), (0.34, 1.308)], 0.018)
+    pillar = side([(0.21, 0.967), (0.385, 0.967), (0.35, 1.324), (0.178, 1.324)], 0.01)
+    screen = end([(0, 0.955), (0.4, 0.96), (0.66, 0.985, 0.05), (0.525, 1.345, 0.07), (0, 1.375)], 0.05, True, beyond=-0.1)
+    back_glass = end([(0, 0.985), (0.52, 0.985, 0.05), (0.59, 1.025, 0.05), (0.485, 1.3, 0.06), (0, 1.32)], 0.05, False, beyond=1.2)
+    hatch = end([(0, 0.52), (0.5, 0.52, 0.04), (0.555, 0.66, 0.05), (0.645, 0.96, 0.08), (0.535, 1.352, 0.09), (0, 1.376)], 0.05, False, beyond=1.2)
+    bonnet = top([(0, -1.848), (0.36, -1.83, 0.3), (0.6, -1.72, 0.16), (0.69, -1.3, 0.3), (0.71, -0.82, 0.03), (0.4, -0.9, 0.3), (0, -0.925)], 0.05, 0.6)
+    head = both(end([(0.37, 0.6), (1.2, 0.6), (1.2, 0.84), (0.66, 0.795), (0.42, 0.705)], 0.05, True, False, 1.2), side([(-2.2, 0.4), (-1.66, 0.4), (-1.5, 0.95), (-2.2, 0.95)], 0.05))
+    tail = both(end([(0.575, 0.66), (1.2, 0.64), (1.2, 0.922), (0.625, 0.922)], 0.03, False, False, 1.2), side([(1.72, 0.3), (2.3, 0.3), (2.3, 1.3), (1.655, 1.3)], 0.02))
+    air = end([(0, 0.605), (0.29, 0.605, 0.025), (0.325, 0.68, 0.03), (0, 0.684)], 0.02, True, beyond=1.2)
+    intake = end([(0, 0.235), (0.43, 0.24, 0.03), (0.47, 0.35, 0.03), (0, 0.365)], 0.02, True, beyond=1.2)
+    fog = end([(0.545, 0.255), (0.67, 0.265), (0.665, 0.36), (0.55, 0.355)], 0.03, True, False, 1.2)
+    front_bumper = side([(-2.4, 0), (-1.2, 0), (-1.2, 0.4), (-1.5, 0.585, 0.02), (-1.66, 0.6), (-1.75, 0.725), (-2.4, 0.725)], 0.01)
+    rear_bumper = side([(2.4, 0), (1.2, 0), (1.2, 0.42), (1.5, 0.535, 0.02), (2.4, 0.535)], 0.01)
+    flap = lambda p: np.where(p[:, 0] > 0, np.hypot(p[:, 2] - 1.36, p[:, 1] - 0.83) - 0.072, 1.0)
+    skirt = lambda p: p[:, 1] - 0.3
+    strip_line = side([(-2.4, 0.46), (2.4, 0.46), (2.4, 0.515), (-2.4, 0.515)], 0.005)
+    lining = (0.034, "lining", 0.98)
+    band = lambda low, high: (lambda p: np.maximum(low - p[:, 1], p[:, 1] - high))
+
+    panels = [
+        Panel("screen-glass", grown(screen, -0.018), "glass", None, 0),
+        Panel("screen-seal", screen, "rubber", None, 0.012, 0.0005),
+        Panel("back-glass", grown(back_glass, -0.022), "glass", None, 0),
+        Panel("back-seal", back_glass, "rubber", None, 0.012, 0.0005),
+        Panel("front-glass", grown(front_glass, -0.007), "glass", None, 0, -0.006),
+        Panel("front-seal", grown(front_glass, 0.004), "rubber", None, 0.016, 0.0015),
+        Panel("rear-glass", grown(rear_glass, -0.007), "glass", None, 0, -0.006),
+        Panel("rear-seal", grown(rear_glass, 0.004), "rubber", None, 0.016, 0.0015),
+        Panel("head", head, "clear", 0.0022, 0.015, lamp="head", special=headlamp(shape, [(0.612, 0.682, 0.05, "head"), (0.497, 0.655, 0.036, "head"), (0.71, 0.69, 0.027, "turn")])),
+        Panel("tail", tail, "red", 0.0022, 0.02, 0.003, lamp="brake", slots=[(band(0.752, 0.758), "trim"), (band(0.812, 0.818), "trim"), (band(0.687, 0.693), "trim"), (band(0.755, 0.815), "amber"), (band(0.69, 0.755), "clear")], lamps=[(both(band(0.755, 0.815), lambda p: p[:, 0]), "left"), (both(band(0.755, 0.815), lambda p: -p[:, 0]), "right"), (band(0.69, 0.755), "reverse")]),
+        Panel("air", air, "trim", 0.002, special=grille(shape, air, (0.625, 0.65, 0.672), 0.011)),
+        Panel("intake", intake, "trim", 0.002, special=grille(shape, intake, (0.27, 0.3, 0.33), 0.01)),
+        Panel("fog", fog, "trim", 0.002, special=headlamp(shape, [(0.608, 0.31, 0.034, "none")], 0.05)),
+        Panel("front-door", front_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("rear-door", rear_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("bonnet", bonnet, "paint", 0.003, inner=(0.022, "under", 0)),
+        Panel("hatch", hatch, "paint", 0.003, inner=(0.035, "lining", 0.6)),
+        Panel("flap", flap, "paint", 0.0015, 0.008),
+        Panel("front-bumper", front_bumper, "paint", 0.002, 0.015, slots=[(both(strip_line, lambda p: -np.abs(p[:, 0]) + 0.42), "trim")]),
+        Panel("rear-bumper", rear_bumper, "paint", 0.002, 0.015, slots=[(both(strip_line, lambda p: -np.abs(p[:, 0]) + 0.36), "trim")]),
+        Panel("shell", None, "paint", None, 0.02, inner=lining, slots=[(skirt, "trim")]),
+    ]
+    doors = {"door-front": front_door, "door-rear": rear_door, "bonnet": bonnet, "boot": hatch}
+    cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
+    if detail == 0:
+        engine(mesh, -1.68, -0.98, 0.68, 0.56)
+    if detail < 2:
+        interior(mesh, detail, dash={"half": 0.71, "front": -0.72, "y": 0.93, "driver_x": 0.36, "floor": 0.24, "seat_z": 0.45, "rear": 1.6, "tub": 0.74, "tub_top": 0.9, "depth": 0.4}, seats=[(0.36, 0.47, 0.32), (-0.36, 0.47, 0.32)], bench=(0.5, 1.2, 1.22), shelf=(1.32, 1.74, 0.93, 0.6))
+        steering_wheel(mesh, "steer", (0.36, 0.9, -0.2), 24, detail=detail)
+        mirror(mesh, shape, -0.52, 0.985, (0.195, 0.13, 0.1), detail=detail)
+        for z in (0.18, 1.0):
+            handle(mesh, "door-front-*" if z < 0.24 else "door-rear-*", shape, z, 0.835, "paint")
+        for z0, z1, name in ((-0.69, 0.283, "door-front-*"), (0.317, 0.83, "door-rear-*")):
+            twice(mesh, name, strip(*along_side(shape, [(z0, 0.485), (z1, 0.485)], (10, 4)[detail]), 0.052, 0.009), "trim")
+        for x in (0.555,):
+            twice(mesh, "body", strip(*along_top(shape, [(x - 0.02, 0.0), (x, 0.4), (x, 1.0), (x - 0.02, 1.36)], (20, 7)[detail]), 0.018, 0.003), "rubber")
+        wiper(mesh, shape, (0.45, 0.94), (0.1, 1.02), ((0.32, 0.985), (-0.24, 1.035)), detail=detail)
+        wiper(mesh, shape, (-0.13, 0.94), (-0.38, 1.02), ((-0.18, 0.985), (-0.56, 1.06)), detail=detail)
+        wiper(mesh, shape, (0.0, 0.985), (0.2, 1.03), ((0.02, 1.02), (0.36, 1.045)), front=False, detail=detail)
+        mesh.add("body", *tube([(0.0, 1.415, 0.98), (0.0, 1.445, 1.0), (0, 1.62, 1.2)], [0.012, 0.005, 0.002], 6), "rubber")
+        mesh.add("body", *exhaust((-0.52, 0.215, 1.9), 0.024), "steel")
+        at, normal = shape.on_end(0, 0.647)
+        badge(mesh, "body", at - (0, 0, 0.0), normal, 0.04)
+        at, normal = shape.on_end(0, 0.9, False)
+        badge(mesh, "boot", at, normal, 0.036)
+        mesh.add("boot", *strip(*along_end(shape, [(-0.24, 0.795), (0.24, 0.795)], 8, False), 0.035, 0.016, 0.006), "paint")
+        plate(mesh, "boot", shape, 0.7, False, -12, detail=detail)
+        plate(mesh, "body", shape, 0.47, True, 3, detail=detail)
+    else:
+        simple_extras(mesh, shape, (-0.5, 0.985), (0.47, 0.7), detail)
+    wheel(mesh, "wheel", {
+        "rim": 0.187, "slot": "cap", "face": [(0, 0.78), (0.28, 0.8), (0.55, 0.66), (0.8, 0.72), (0.93, 0.92), (1.0, 0.86)],
+        "holes": [(9, [(0.083, -0.009), (0.143, -0.024), (0.156, 0.0), (0.143, 0.024), (0.083, 0.009)], 0.008, 0.0)], "depth": 0.016, "cap": 0.2, "cap_slot": "cap",
+    }, spec["wheel_radius"], 0.178, detail)
+    return spec
+
+
+SALOON = {
+    "length": 4.72, "half_width": 0.89, "clearance": 0.16, "wheelbase": 2.78, "wheel_radius": 0.32, "track": 0.75,
+    "arch": (0.372, 0.365), "flare": 0.009, "flare_width": 0.035,
+    "half": [(-2.36, 0.805), (-2.1, 0.845), (-1.4, 0.872), (-0.6, 0.879), (0.8, 0.88), (1.6, 0.87), (2.1, 0.845), (2.36, 0.81)],
+    "section": [(0.16, 0.94), (0.35, 0.982), (0.62, 1.0), (0.8, 0.99), (0.95, 0.96), (1.1, 0.92)],
+    "swages": [([(-2.3, 0.765), (0, 0.8), (2.3, 0.83)], 0.007, 0.012)],
+    "top": [(-2.4, 0.735), (-2.25, 0.79), (-1.7, 0.865), (-1.0, 0.92), (-0.6, 0.945), (1.2, 0.97), (1.6, 0.982), (2.15, 0.965), (2.3, 0.94), (2.45, 0.9)],
+    "crown": 0.028,
+    "nose": [(0.16, -2.3), (0.27, -2.35), (0.4, -2.362), (0.53, -2.352), (0.575, -2.29), (0.76, -2.262), (0.9, -2.2)],
+    "nose_sweep": (0.1, 3.0),
+    "tail": [(0.16, 2.28), (0.29, 2.345), (0.42, 2.36), (0.55, 2.35), (0.6, 2.29), (0.92, 2.27), (1.05, 2.22)],
+    "tail_sweep": (0.07, 3.0),
+    "soft": {"nose": 0.012, "tail": 0.012, "top": 0.05},
+    "radii": {"nose": 0.13, "tail": 0.12, "shoulder": 0.07, "belt": 0.045, "pillar": 0.09, "roof": 0.09},
+    "cabin_floor": 0.6, "height": 1.42,
+    "cabin_half": [(-0.8, 0.79), (-0.2, 0.818), (0.8, 0.818), (1.7, 0.77)],
+    "lean": [(0.8, 0.0), (0.94, 0.0), (1.15, 0.055), (1.33, 0.13), (1.45, 0.19)],
+    "screen": [(0.75, -0.8), (0.94, -0.74), (1.35, -0.09), (1.5, 0.15)], "screen_sweep": 0.13,
+    "back": [(0.8, 1.72), (0.97, 1.64), (1.34, 1.07), (1.5, 0.82)], "back_sweep": 0.1,
+    "roof": [(-0.25, 1.33), (0.05, 1.385), (0.45, 1.417), (0.85, 1.405), (1.25, 1.34)], "roof_crown": 0.05,
+}
+
+
+def saloon(mesh, detail):
+    """Severn Regent: a big rear-driven saloon from the early 1990s, with some chrome left on it."""
+    spec = SALOON
+    shape = Shape(spec)
+    front_door = side([(-0.66, 0.255), (0.37, 0.255), (0.38, 0.9), (0.345, 1.325, 0.03), (0.06, 1.33, 0.1), (-0.575, 0.965, 0.03), (-0.665, 0.92)], 0.03)
+    rear_door = side([(0.376, 0.255), (0.93, 0.255, 0.05), (0.975, 0.42, 0.08), (1.08, 0.62, 0.1), (1.27, 0.8, 0.1), (1.32, 0.96, 0.03), (1.0, 1.31, 0.08), (0.9, 1.325, 0.08), (0.351, 1.325, 0.02), (0.386, 0.9)], 0.03)
+    front_glass = side([(-0.46, 0.99), (0.305, 0.99), (0.28, 1.285), (0.075, 1.288, 0.05)], 0.012)
+    rear_glass = side([(0.44, 0.99), (1.17, 0.995, 0.03), (0.935, 1.265, 0.05), (0.88, 1.285, 0.05), (0.415, 1.285)], 0.012)
+    pillar = side([(0.295, 0.972), (0.45, 0.972), (0.425, 1.302), (0.27, 1.302)], 0.005)
+    screen = end([(0, 0.972), (0.4, 0.976), (0.69, 0.995, 0.04), (0.56, 1.32, 0.06), (0, 1.35)], 0.04, True, beyond=-0.1)
+    back_glass = end([(0, 1.02), (0.45, 1.02), (0.64, 1.035, 0.05), (0.525, 1.3, 0.06), (0, 1.325)], 0.04, False, beyond=0.7)
+    boot = either(top([(0, 1.72), (0.45, 1.7), (0.69, 1.66, 0.03), (0.715, 1.9), (0.7, 2.6), (0, 2.6)], 0.04, 0.88), end([(0, 0.615), (0.36, 0.615, 0.02), (0.38, 0.7, 0.03), (0.71, 0.715, 0.03), (0.705, 0.9), (0, 0.9)], 0.02, False, beyond=1.9))
+    bonnet = top([(0, -2.232), (0.45, -2.226, 0.3), (0.765, -2.13, 0.05), (0.775, -1.4), (0.765, -0.72, 0.03), (0.4, -0.8, 0.3), (0, -0.82)], 0.04, 0.6)
+    head = end([(0.42, 0.605), (0.71, 0.605), (0.705, 0.738), (0.42, 0.745)], 0.015, True, False, 1.5)
+    corner = both(end([(0.722, 0.6), (1.2, 0.6), (1.2, 0.74), (0.716, 0.738)], 0.012, True, False, 1.5), side([(-2.6, 0.3), (-2.08, 0.3), (-2.12, 1.0), (-2.6, 1.0)], 0.02))
+    air = end([(0, 0.6), (0.392, 0.6), (0.392, 0.752), (0, 0.758)], 0.012, True, beyond=1.5)
+    intake = end([(0, 0.235), (0.5, 0.235), (0.52, 0.325), (0, 0.325)], 0.02, True, beyond=1.5)
+    tail = both(end([(0.4, 0.715), (1.2, 0.715), (1.2, 0.885), (0.4, 0.885)], 0.025, False, False, 1.5), side([(2.06, 0.3), (2.6, 0.3), (2.6, 1.3), (2.06, 1.3)], 0.01))
+    front_bumper = side([(-2.7, 0), (-1.3, 0), (-1.3, 0.42), (-1.65, 0.565, 0.01), (-2.7, 0.565)], 0.01)
+    rear_bumper = side([(2.7, 0), (1.3, 0), (1.3, 0.42), (1.65, 0.585, 0.01), (2.7, 0.585)], 0.01)
+    flap = lambda p: np.where(p[:, 0] > 0, side([(1.52, 0.7), (1.68, 0.7), (1.68, 0.85), (1.52, 0.85)], 0.02)(p), 1.0)
+    skirt = lambda p: p[:, 1] - 0.272
+    lower = lambda p: p[:, 1] - 0.34
+    across = lambda low, high: (lambda p: np.maximum(low - np.abs(p[:, 0]), np.abs(p[:, 0]) - high))
+    right, left = (lambda p: -p[:, 0]), (lambda p: p[:, 0])
+
+    panels = [
+        Panel("screen-glass", grown(screen, -0.022), "glass", None, 0),
+        Panel("screen-seal", grown(screen, -0.006), "rubber", None, 0),
+        Panel("screen-trim", screen, "chrome", None, 0.008, 0.002),
+        Panel("back-glass", grown(back_glass, -0.022), "glass", None, 0),
+        Panel("back-seal", grown(back_glass, -0.006), "rubber", None, 0),
+        Panel("back-trim", back_glass, "chrome", None, 0.008, 0.002),
+        Panel("front-glass", grown(front_glass, -0.007), "glass", None, 0, -0.006),
+        Panel("front-seal", front_glass, "rubber", None, 0.012, 0.001),
+        Panel("front-trim", grown(front_glass, 0.009), "chrome", None, 0.016, 0.003),
+        Panel("rear-glass", grown(rear_glass, -0.007), "glass", None, 0, -0.006),
+        Panel("rear-seal", rear_glass, "rubber", None, 0.012, 0.001),
+        Panel("rear-trim", grown(rear_glass, 0.009), "chrome", None, 0.016, 0.003),
+        Panel("head", head, "clear", 0.0022, 0.015, lamp="head", special=headlamp(shape, [(0.638, 0.673, 0.052, "head"), (0.5, 0.673, 0.052, "head")], 0.1)),
+        Panel("corner", both(corner, right), "amber", 0.002, 0.015, 0.002, lamp="right"),
+        Panel("corner", both(corner, left), "amber", 0.002, 0.015, 0.002, lamp="left"),
+        Panel("tail", tail, "red", 0.0025, 0.02, 0.003, inner=(0.035, "lining", 0), lamp="tail", slots=[(across(0.752, 0.758), "trim"), (across(0.497, 0.503), "trim"), (across(0.755, 1.2), "amber"), (across(0.0, 0.5), "clear")],
+              lamps=[(both(across(0.755, 1.2), right), "right"), (both(across(0.755, 1.2), left), "left"), (across(0.0, 0.5), "reverse"), (across(0.5, 0.64), "brake")]),
+        Panel("air", air, "trim", 0.002, special=grille(shape, air, (0.62, 0.64, 0.66, 0.68, 0.7, 0.72, 0.74), 0.006, "chrome", columns=(-0.26, -0.13, 0.0, 0.13, 0.26))),
+        Panel("intake", intake, "trim", 0.002, special=grille(shape, intake, (0.262, 0.295), 0.01)),
+        Panel("front-door", front_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("rear-door", rear_door, "paint", 0.003, inner=(0.045, "cloth", 0), slots=[(pillar, "trim"), (skirt, "trim")]),
+        Panel("bonnet", bonnet, "paint", 0.003, inner=(0.022, "under", 0)),
+        Panel("boot", boot, "paint", 0.003, inner=(0.025, "lining", 0)),
+        Panel("flap", flap, "paint", 0.0015, 0.008),
+        Panel("front-bumper", front_bumper, "trim", 0.003, 0.02, slots=[(lower, "paint")]),
+        Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02, slots=[(lower, "paint")]),
+        Panel("shell", None, "paint", None, 0.02, inner=(0.034, "lining", 0.98), slots=[(skirt, "trim")]),
+    ]
+    doors = {"door-front": front_door, "door-rear": rear_door, "bonnet": bonnet, "boot": boot}
+    cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
+    if detail == 0:
+        engine(mesh, -2.05, -0.95, 0.74, 0.62)
+    if detail < 2:
+        interior(mesh, detail, dash={"half": 0.76, "front": -0.62, "y": 0.94, "driver_x": 0.38, "floor": 0.24, "seat_z": 0.55, "rear": 1.55, "tub": 0.8, "tub_top": 0.92, "depth": 0.42}, seats=[(0.38, 0.47, 0.4), (-0.38, 0.47, 0.4)], bench=(0.5, 1.22, 1.34), shelf=(1.3, 1.66, 0.955, 0.66))
+        steering_wheel(mesh, "steer", (0.38, 0.92, -0.1), 24, 0.195, detail=detail)
+        mirror(mesh, shape, -0.49, 0.985, (0.19, 0.12, 0.085), detail=detail)
+        for z in (0.24, 1.08):
+            handle(mesh, "door-front-*" if z < 0.3 else "door-rear-*", shape, z, 0.862, "chrome", 0.16)
+        for z0, z1, name in ((-0.65, 0.36, "door-front-*"), (0.388, 1.0, "door-rear-*"), (-0.98, -0.672, "body")):
+            path = along_side(shape, [(z0, 0.53), (z1, 0.53)], (10, 4)[detail])
+            twice(mesh, name, strip(*path, 0.042, 0.008), "trim")
+            twice(mesh, name, strip(path[0] + path[1] * 0.006, path[1], 0.01, 0.005, 0.002), "chrome")
+        twice(mesh, "body", strip(*along_top(shape, [(0.56, 0.02), (0.575, 0.4), (0.565, 1.0)], (16, 6)[detail]), 0.014, 0.003), "chrome")
+        wiper(mesh, shape, (0.42, 0.965), (0.08, 1.04), ((0.3, 1.005), (-0.24, 1.055)), detail=detail)
+        wiper(mesh, shape, (-0.16, 0.965), (-0.42, 1.04), ((-0.2, 1.005), (-0.6, 1.07)), detail=detail)
+        mesh.add("body", *tube([shape.on_top(-0.8, 1.7)[0] + (0, d, d * 0.3) for d in (-0.01, 0.012, 0.03, 0.75)], [0.011, 0.01, 0.003, 0.002], 6), "chrome")
+        for front in (True, False):
+            path, normals = around(shape, 0.49, 14, front, (44, 14)[detail])
+            mesh.add("body", *strip(path + normals * 0.003, normals, 0.016, 0.006, 0.002), "chrome")
+        for x in (-0.56, -0.48):
+            mesh.add("body", *exhaust((x, 0.2, 2.31), 0.022), "chrome")
+        at, normal = shape.on_end(0, 0.79)
+        badge(mesh, "bonnet", at, normal, 0.026, "bars")
+        at, normal = shape.on_end(0, 0.91, False)
+        badge(mesh, "boot", at, normal, 0.022, "bars")
+        mesh.add("boot", *strip(*along_end(shape, [(-0.38, 0.872), (0.38, 0.872)], 8, False), 0.02, 0.012, 0.004), "chrome")
+        plate(mesh, "boot", shape, 0.76, False, -4, detail=detail)
+        plate(mesh, "body", shape, 0.415, True, 0, detail=detail)
+    else:
+        simple_extras(mesh, shape, (-0.49, 0.985), (0.415, 0.76), detail)
+    wheel(mesh, "wheel", {
+        "rim": 0.203, "slot": "alloy", "face": [(0, 0.55), (0.25, 0.6), (0.6, 0.72), (0.86, 0.86), (0.94, 0.94), (1.0, 0.92)],
+        "holes": [(14, [(0.082, -0.0085), (0.166, -0.0255), (0.174, 0.0), (0.166, 0.0255), (0.082, 0.0085)], 0.006, 0.0)], "depth": 0.028, "cap": 0.2, "cap_slot": "alloy", "nuts": 5, "nut_ring": 0.29,
+    }, spec["wheel_radius"], 0.2, detail)
+    return spec
+
+
+VAN = {
+    "length": 5.2, "half_width": 0.98, "clearance": 0.2, "wheelbase": 3.1, "wheel_radius": 0.33, "track": 0.84,
+    "arch": (0.395, 0.395), "flare": 0.012, "flare_width": 0.04,
+    "half": [(-2.62, 0.83), (-2.3, 0.89), (-1.7, 0.944), (-0.9, 0.966), (1.8, 0.968), (2.5, 0.955), (2.65, 0.95)],
+    "section": [(0.2, 0.955), (0.45, 0.99), (0.8, 1.0), (1.2, 0.995), (1.6, 0.965), (2.0, 0.92), (2.3, 0.88)],
+    "swages": [([(-2.4, 1.02), (-1.6, 1.09), (2.6, 1.13)], 0.008, 0.015), ([(-0.6, 1.9), (2.6, 1.93)], 0.007, 0.015)],
+    "top": [(-2.66, 0.86), (-2.5, 0.96), (-2.1, 1.085), (-1.84, 1.175), (-1.16, 1.98), (-0.9, 2.15), (-0.45, 2.235), (0.6, 2.255), (2.62, 2.235)],
+    "crown": 0.045,
+    "nose": [(0.18, -2.52), (0.32, -2.585), (0.55, -2.6), (0.75, -2.575), (0.95, -2.5), (1.2, -2.4)],
+    "nose_sweep": (0.2, 2.8),
+    "tail": [(0.2, 2.56), (0.35, 2.6), (0.5, 2.6), (0.56, 2.57), (1.3, 2.56), (2.25, 2.5)],
+    "tail_sweep": (0.03, 3.0),
+    "soft": {"tail": 0.012, "section": 0.08, "top": 0.055},
+    "radii": {"nose": 0.24, "tail": 0.07, "shoulder": 0.15},
+    "height": 2.25,
+}
+
+
+def van(mesh, detail):
+    """Brecon Haul: a panel van from the late 1990s, with a sliding door on the pavement side."""
+    spec = VAN
+    shape = Shape(spec)
+    front_door = side([(-1.12, 0.33), (-0.4, 0.33), (-0.4, 1.2), (-0.42, 2.03, 0.06), (-0.9, 2.035, 0.16), (-1.55, 1.255, 0.04), (-1.63, 1.12), (-1.63, 0.8, 0.03), (-1.32, 0.76, 0.1), (-1.14, 0.5, 0.1)], 0.04)
+    front_glass = side([(-1.43, 1.235), (-0.51, 1.215), (-0.52, 1.92, 0.05), (-0.86, 1.925, 0.09)], 0.035)
+    slide = lambda p: np.maximum(side([(-0.36, 0.33), (0.86, 0.33), (0.86, 2.02), (-0.38, 2.02)], 0.05)(p), p[:, 0] + 0.2)
+    screen = end([(0, 1.215), (0.5, 1.225), (0.79, 1.265, 0.06), (0.665, 1.96, 0.1), (0, 2.02)], 0.06, True, beyond=0.6)
+    back_door = end([(0, 0.545), (0.815, 0.545), (0.815, 1.3), (0.775, 2.06, 0.05), (0, 2.085)], 0.02, False, beyond=2.3)
+    seam = [lambda p, x=x: p[:, 0] - x for x in (-0.0035, 0.0035)]
+    back_glass = end([(0.13, 1.28), (0.67, 1.28), (0.645, 1.86), (0.13, 1.875)], 0.05, False, False, 2.3)
+    bonnet = top([(0, -2.462), (0.4, -2.45, 0.3), (0.66, -2.36, 0.12), (0.77, -2.0, 0.2), (0.8, -1.72, 0.05), (0.4, -1.84, 0.3), (0, -1.875)], 0.05, 0.7)
+    head = both(end([(0.48, 0.74), (1.4, 0.72), (1.4, 1.0), (0.79, 0.985), (0.56, 0.9)], 0.04, True, False, 1.7), side([(-2.8, 0.4), (-2.26, 0.4), (-2.1, 1.2), (-2.8, 1.2)], 0.05))
+    tail = both(end([(0.838, 0.72), (1.4, 0.72), (1.4, 1.27), (0.838, 1.27)], 0.015, False, False, 2.3), side([(2.47, 0.3), (2.8, 0.3), (2.8, 1.8), (2.47, 1.8)], 0.01))
+    air = end([(0, 0.74), (0.44, 0.74), (0.47, 0.85), (0, 0.875)], 0.025, True, beyond=1.7)
+    intake = end([(0, 0.28), (0.5, 0.28), (0.54, 0.4), (0, 0.4)], 0.025, True, beyond=1.7)
+    front_bumper = side([(-2.9, 0), (-1.5, 0), (-1.5, 0.5), (-1.9, 0.685, 0.02), (-2.9, 0.685)], 0.02)
+    rear_bumper = side([(2.9, 0), (2.02, 0), (2.02, 0.52), (2.9, 0.52)], 0.02)
+    rail = lambda p: np.maximum(side([(0.9, 1.175), (2.2, 1.175), (2.2, 1.215), (0.9, 1.215)], 0.01)(p), p[:, 0] + 0.2)
+    skirt = lambda p: p[:, 1] - 0.345
+    band = lambda low, high: (lambda p: np.maximum(low - p[:, 1], p[:, 1] - high))
+    right, left = (lambda p: -p[:, 0]), (lambda p: p[:, 0])
+
+    panels = [
+        Panel("screen-glass", grown(screen, -0.025), "glass", None, 0),
+        Panel("screen-seal", screen, "rubber", None, 0.012, 0.0005),
+        Panel("back-glass", grown(back_glass, -0.012), "glass", None, 0),
+        Panel("back-seal", grown(back_glass, 0.012), "rubber", None, 0.012, 0.004),
+        Panel("front-glass", grown(front_glass, -0.009), "glass", None, 0, -0.006),
+        Panel("front-seal", grown(front_glass, 0.006), "rubber", None, 0.016, 0.0015),
+        Panel("head", head, "clear", 0.0025, 0.015, lamp="head", special=headlamp(shape, [(0.7, 0.835, 0.066, "head"), (0.585, 0.795, 0.036, "head"), (0.815, 0.86, 0.034, "turn")], 0.17)),
+        Panel("tail", tail, "red", 0.0025, 0.02, 0.004, lamp="brake", slots=[(band(0.996, 1.004), "trim"), (band(1.126, 1.134), "trim"), (band(0.866, 0.874), "trim"), (band(1.0, 1.13), "amber"), (band(0.87, 1.0), "clear")],
+              lamps=[(both(band(1.0, 1.13), right), "right"), (both(band(1.0, 1.13), left), "left"), (band(0.87, 1.0), "reverse"), (band(0.6, 0.87), "tail")]),
+        Panel("air", air, "trim", 0.0025, special=grille(shape, air, (0.768, 0.798, 0.828, 0.853), 0.014)),
+        Panel("intake", intake, "trim", 0.0025, special=grille(shape, intake, (0.31, 0.34, 0.37), 0.012)),
+        Panel("front-door", front_door, "paint", 0.0035, inner=(0.05, "dash", 0)),
+        Panel("slide", slide, "paint", 0.0035, inner=(0.04, "lining", 0)),
+        Panel("seam", both(lambda p: np.abs(p[:, 0]) - 0.0035, back_door), "rubber", None, 0, -0.02, cuts=seam),
+        Panel("back-door", back_door, "paint", 0.0035, inner=(0.04, "lining", 0)),
+        Panel("bonnet", bonnet, "paint", 0.003, inner=(0.022, "under", 0)),
+        Panel("rail", rail, "rubber", None, 0.015, -0.012),
+        Panel("front-bumper", front_bumper, "trim", 0.003, 0.02),
+        Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02),
+        Panel("shell", None, "paint", None, 0.02, inner=(0.04, "lining", 1.0)),
+    ]
+    doors = {"door-front": front_door, "door-side": slide, "door-back": both(back_door, lambda p: 0.0035 - np.abs(p[:, 0])), "bonnet": bonnet}
+    cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
+    if detail == 0:
+        engine(mesh, -2.32, -1.86, 0.93, 0.66)
+    if detail < 2:
+        interior(mesh, detail, dash={"half": 0.86, "front": -1.72, "y": 1.2, "driver_x": 0.46, "floor": 0.42, "seat_z": -1.0, "rear": -0.28, "tub": 0.89, "tub_top": 1.14, "depth": 0.5}, seats=[(0.46, 0.76, -0.55), (-0.2, 0.76, -0.55), (-0.62, 0.76, -0.55)] if detail == 0 else [(0.46, 0.76, -0.55), (-0.45, 0.76, -0.55)])
+        mesh.add("body", *box((0, 1.2, -0.24), (1.7, 1.56, 0.02)), "dash")
+        steering_wheel(mesh, "steer", (0.46, 1.17, -1.13), 38, 0.205, detail=detail)
+        mirror(mesh, shape, -1.3, 1.36, (0.17, 0.27, 0.1), "trim", 0.1, detail, arm=(-0.07, 0.1))
+        handle(mesh, "door-front-*", shape, -0.5, 1.02, "trim", 0.18)
+        handle(mesh, "door-side-left", FlippedSide(shape), -0.24, 1.02, "trim", 0.18, both_sides=False)
+        for z0, z1, name in ((-1.6, -0.43, "door-front-*"), (0.88, 1.1, "body"), (2.02, 2.42, "body")):
+            twice(mesh, name, strip(*along_side(shape, [(z0, 0.84), (z1, 0.84)], (12, 5)[detail]), 0.085, 0.012), "trim")
+        middle = strip(*along_side(shape, [(-0.33, 0.84), (0.83, 0.84)], (8, 3)[detail]), 0.085, 0.012)
+        mesh.add("body", *middle, "trim")
+        mesh.add("door-side-left", *placed(middle, flip=True), "trim")
+        wiper(mesh, shape, (0.5, 1.19), (0.12, 1.31), ((0.4, 1.255), (-0.28, 1.33)), detail=detail)
+        wiper(mesh, shape, (-0.12, 1.19), (-0.48, 1.31), ((-0.2, 1.255), (-0.72, 1.35)), detail=detail)
+        mesh.add("body", *tube([shape.on_top(0.62, -0.72)[0] + (0, d, d * 0.8) for d in (-0.01, 0.02, 0.35)], [0.012, 0.004, 0.002], 6), "rubber")
+        mesh.add("body", *exhaust((0.6, 0.25, 2.5), 0.03), "steel")
+        for sign in (-1, 1):
+            for y in (0.72, 1.36, 1.98):
+                at, _ = shape.on_end(0.83 * sign, y, False)
+                mesh.add("body", *box(at + (0, 0, 0.006), (0.05, 0.075, 0.03), 0.008), "trim")
+        at, _ = shape.on_end(0.09, 1.1, False)
+        mesh.add("door-back-right", *box(at + (0, 0, 0.012), (0.045, 0.16, 0.03), 0.01), "trim")
+        at, normal = shape.on_end(0, 0.812)
+        badge(mesh, "body", at - (0, 0, 0.0), normal, 0.045, "steps")
+        at, normal = shape.on_end(-0.4, 1.12, False)
+        badge(mesh, "door-back-left", at, normal, 0.036, "steps")
+        plate(mesh, "body", shape, 0.55, True, 2, detail=detail)
+        plate(mesh, "door-back-left", shape, 0.78, False, 0, x=-0.42, detail=detail)
+    else:
+        simple_extras(mesh, shape, (-1.3, 1.4), (0.55, 0.78), detail, "trim", (0.17, 0.27, 0.1), -0.42)
+    wheel(mesh, "wheel", {
+        "rim": 0.203, "slot": "cap", "face": [(0, 0.72), (0.3, 0.7), (0.42, 0.5), (0.62, 0.42), (0.8, 0.5), (0.9, 0.82), (1.0, 0.86)],
+        "holes": [(10, [(0.118 + 0.016 * np.cos(a), 0.016 * np.sin(a)) for a in np.linspace(0, 6.283, 12, endpoint=False)], 0, 0.0)], "depth": 0.008, "cap": 0.17, "cap_slot": "trim", "nuts": 5, "nut_ring": 0.3,
+    }, spec["wheel_radius"], 0.205, detail)
+    return spec
+
+
+class FlippedSide:
+    """The left side of a body, for things that are only there."""
+
+    def __init__(self, shape):
+        self.shape = shape
+
+    def on_side(self, z, y):
+        point, normal = self.shape.on_side(z, y)
+        return point * (-1, 1, 1), normal * (-1, 1, 1)
+
+
+# --- Shared by all ------------------------------------------------------------------------------------------
+
+
+def grid(spec, detail):
+    """The space that the body fills, and the size of its triangles before they are simplified."""
+    x, z = spec["half_width"] + 0.1, spec["length"] / 2 + 0.12
+    return ((-x, 0.03, -z), (x, spec.get("height", 1.5) + 0.1, z)), (0.024, 0.042, 0.075)[min(detail, 2)]
+
+
+def exhaust(at, radius):
+    return tube([np.array(at) + (0, 0.01, -0.25), np.array(at) + (0, 0.0, -0.06), at], radius, 10)
+
+
+def interior(mesh, detail, dash, seats, bench=None, shelf=None):
+    dashboard(mesh, dash, detail)
+    size = (0.03, 0.055)[detail]
+    chair = seat(0.5, 0.58, 20, size=size)
+    for x, y, z in seats:
+        mesh.add("body", *placed(chair, (x, y, z)), "cloth")
+        mesh.add("body", *box((x, dash["floor"] + 0.08, z - 0.22), (0.4, 0.16, 0.42)), "rubber")
+    if bench:
+        y, z, width = bench
+        mesh.add("body", *placed(seat(width, 0.55, 18, True, (-width * 0.3, width * 0.3), size=size * 1.3), (0, y, z)), "cloth")
+    if shelf:
+        front, rear, y, half = shelf
+        mesh.add("body", *box((0, y, (front + rear) / 2), (half * 2, 0.012, rear - front)), "dash")
+
+
+def engine(mesh, front, rear, top, half):
+    """Enough to fill the hole under an open bonnet: a block with a cover, a battery, a tank and a radiator."""
+    middle, length = (front + rear) / 2, rear - front
+    for centre, size, bevel, slot in (
+        ((0, top - 0.17, middle), (half * 0.95, 0.24, length * 0.62), 0.03, "steel"),
+        ((0.02, top - 0.035, middle), (half * 0.62, 0.06, length * 0.5), 0.02, "trim"),
+        ((0.02, top, middle), (half * 0.3, 0.012, length * 0.16), 0.004, "badge"),
+        ((-half * 0.72, top - 0.09, rear - length * 0.22), (0.19, 0.18, 0.24), 0.01, "rubber"),
+        ((half * 0.76, top - 0.08, rear - length * 0.2), (0.17, 0.13, 0.17), 0.03, "lining"),
+        ((half * 0.72, top - 0.13, front + length * 0.2), (0.2, 0.16, 0.2), 0.03, "trim"),
+        ((0, top - 0.17, front + 0.02), (half * 1.5, 0.3, 0.04), 0.008, "trim"),
+    ):
+        mesh.add("body", *box(centre, size, bevel), slot)
+    for sign in (-1, 1):
+        mesh.add("body", *tube([(sign * half * 0.3, top - 0.06, front + 0.03), (sign * half * 0.42, top - 0.02, front + length * 0.2), (sign * half * 0.3, top - 0.08, middle)], 0.022, 7), "rubber")
+
+
+def simple_extras(mesh, shape, mirror_at, plates, detail, slot="paint", size=(0.2, 0.13, 0.1), rear_x=0.0):
+    """The few fittings that still count from far away."""
+    at, _ = shape.on_side(*mirror_at)
+    twice(mesh, "body", box(at + (size[0] / 2 + 0.03, 0.035, 0), size), slot)
+    for y, front in zip(plates, (True, False)):
+        plate(mesh, "body", shape, y, front, x=0.0 if front else rear_x, detail=detail)

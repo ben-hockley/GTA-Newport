@@ -4550,6 +4550,117 @@
       }
     },
     {
+      "id": "vehicle-hatchback",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "hatchback",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "1c43b0cdc555c803"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.03, 1.91, 3.91],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/hatchback.glb",
+      "built": {
+        "key": "a0a89bf0c0835189ed3bdf400dea6414a2e3f2b743fe2db6cea9db695b8b6899",
+        "triangles": [30251, 9657, 2436, 335],
+        "files": [
+          {
+            "path": "assets/vehicles/hatchback.glb",
+            "bytes": 488660,
+            "sha256": "6dcafa8ac3634d62c8e15fe5d42ac04b2a16c54e4c3d754fcda4e3d8583d720b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-saloon",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "saloon",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "1c43b0cdc555c803"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.09, 2.02, 4.73],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/saloon.glb",
+      "built": {
+        "key": "affb08712e6152dc3e004b5900823686ba9a493bd65bc21159ad6b4e7294e4d4",
+        "triangles": [30096, 9641, 2396, 341],
+        "files": [
+          {
+            "path": "assets/vehicles/saloon.glb",
+            "bytes": 496696,
+            "sha256": "3320582be58f4ac51724f6443f4fc47876f96eb3be68730d91c2f655f8c8fd9a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-van",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "van",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "1c43b0cdc555c803"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.4, 2.8, 5.2],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/van.glb",
+      "built": {
+        "key": "bd67b0e26192e1ead4f8d7677fb11ef4fd0509b52b970bd6b7aaf3ef9e46b656",
+        "triangles": [29410, 9669, 2388, 342],
+        "files": [
+          {
+            "path": "assets/vehicles/van.glb",
+            "bytes": 466468,
+            "sha256": "a730b27ec695b2a32181934cb260b336260ddab1d2d7e3953a6329d31ad650f2"
+          }
+        ]
+      }
+    },
+    {
       "id": "yellow-brick",
       "kind": "material",
       "source": {

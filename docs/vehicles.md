@@ -4,7 +4,7 @@
 
 ## Try it
 
-With the game running, <http://localhost:5173/dev/track> is a test track with a skid pad, cones, a hill, a jump, kerbs, humps and a wall. Its sliders change the handling at once. Choose Newport in the menu to drive on the real streets. The cars there are plain shapes until #23.
+With the game running, <http://localhost:5173/dev/track> is a test track with a skid pad, cones, a hill, a jump, kerbs, humps and a wall. Its sliders change the handling at once. Choose Newport in the menu to drive on the real streets. [vehicle-spec.md](vehicle-spec.md) explains how vehicles are modelled and drawn.
 
 The comment at the top of `src/dev/track/main.ts` lists what its address can hold.
 
@@ -40,7 +40,7 @@ vehicles.remove(car.entity);
 
 | For | Read or call |
 | --- | --- |
-| Models (#23) | `applyBody`, `applyWheel` and `lights` |
+| Models | `applyBody`, `applyWheel` and `lights`. `src/vehicles/visual/` draws every vehicle by itself |
 | The player (#24) | `readControls` in `driver.ts` turns input into controls. Also set `occupants`, `locked` and `lights.head` |
 | Sound (#27) | `engine.rpm`, `engine.load`, `engine.shifting`, and each wheel's `slip` and `surface` |
 | Damage (#34) | `power`. A `slip` above about 2 m/s should squeal and leave marks |

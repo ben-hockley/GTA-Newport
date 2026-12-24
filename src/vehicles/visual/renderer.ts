@@ -1,0 +1,327 @@
+/**
+ * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 16 places in both, one for
+ * each part that moves by itself. A closed car is drawn as its whole body, a steering wheel and four wheels.
+ */
+import { BatchedMesh, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
+import type { Vehicle } from '../../engine/vehicles.ts';
+import { chance, choosePaint, isModel, type Joint, type Look, LOOKS, type ModelName, OPENING, type OpeningPart } from './catalogue.ts';
+import { BLOCK, CAR_ROWS, createBody, createGlass, FIRST_WHEEL, ROW, type VehicleTextures } from './material.ts';
+import { type Level, LEVELS, OPENING_LEVELS, type Piece } from './model.ts';
+import { createDirt, createFlakes } from './patterns.ts';
+import { createPlates, plateOf } from './plates.ts';
+
+export const MAX_CARS = 128;
+const [BODY, FIRST_OPENING, STEER, SHADE] = [0, 1, 10, 15];
+/** Metres that the shade floats above the road, so that they do not fight over the same pixels. */
+const LIFT = 0.022;
+/** Metres at which the next level of detail starts, for a field of view of 60 degrees. */
+export const DISTANCES: readonly number[] = [12, 34, 95];
+/** Nothing changes level until it is this much past the border, so that it cannot flicker between two. */
+const STICKY = 0.06;
+
+/** What `BatchedMesh` keeps for sorting. */
+interface DrawItem {
+  start: number;
+  z: number;
+}
+/** Equal shapes next to each other become one draw call. */
+const byShape = (list: DrawItem[]): void => { list.sort((a, b) => a.start - b.start || a.z - b.z); };
+const farFirst = (list: DrawItem[]): void => { list.sort((a, b) => b.z - a.z); };
+
+/** Numbers of the geometries of a part in the two batches, or -1. */
+type Ids = readonly [solid: number, glass: number];
+type LevelIds = ReadonlyMap<string, Ids>;
+
+/** How a vehicle looks. Anything may be changed at any time. */
+export interface VehicleLook {
+  readonly paint: Color;
+  /** 0 is a plain colour and 1 a metallic one. */
+  metallic: number;
+  /** 0 is freshly washed, 0.35 is usual and 1 has not been washed for months. */
+  dirt: number;
+  /** 0 is shut and 1 wide open. Parts that the model does not have are left out of the picture. */
+  readonly open: Record<OpeningPart, number>;
+}
+
+const materialOf = ({ material }: BatchedMesh): Material => material;
+
+class Drawn implements VehicleLook {
+  readonly paint = new Color();
+  metallic = 0;
+  dirt = 0.35;
+  readonly open: Record<OpeningPart, number>;
+  readonly vehicle: Vehicle;
+  readonly slot: number;
+  readonly model: ModelName;
+  readonly look: Look;
+  readonly seed: number;
+  readonly plate: number;
+  /** Of its wheels. */
+  readonly radius: number;
+  /** Where it was drawn last, without scale. */
+  readonly matrix = new Matrix4();
+  level = -1;
+  apart = false;
+
+  constructor(vehicle: Vehicle, model: ModelName, slot: number, number: number, radius: number) {
+    this.vehicle = vehicle;
+    this.model = model;
+    this.radius = radius;
+    this.slot = slot;
+    this.look = LOOKS[model];
+    const paint = choosePaint(this.look, number);
+    this.paint.set(paint.colour);
+    this.metallic = paint.metallic;
+    this.seed = chance(number, 2);
+    this.dirt = 0.12 + chance(number, 3) ** 2 * 0.7;
+    this.plate = plateOf(number, this.look.plates);
+    this.open = Object.fromEntries(OPENING.map((part) => [part, 0])) as Record<OpeningPart, number>;
+  }
+
+  get isOpen(): boolean {
+    for (const part of OPENING) if (this.open[part] > 0) return true;
+    return false;
+  }
+}
+
+const [vector, right, up, back] = [new Vector3(), new Vector3(), new Vector3(), new Vector3()];
+const feet = [new Vector3(), new Vector3(), new Vector3(), new Vector3()];
+const local = new Matrix4();
+const world = new Matrix4();
+const quaternion = new Quaternion();
+const object = new Object3D();
+const [X, Y] = [new Vector3(1, 0, 0), new Vector3(0, 1, 0)];
+const FLIP = new Matrix4().makeRotationY(Math.PI);
+
+/** Where a part goes on the car when it is this far open. */
+export function jointMatrix(joint: Joint, open: number, right: boolean, out: Matrix4): Matrix4 {
+  if (joint.kind === 'slide') {
+    // Out of its hole first, then along the side.
+    const side = right ? 1 : -1;
+    return out.makeTranslation(side * joint.out * Math.min(1, open * 6), 0, joint.along * Math.max(0, open - 0.08) / 0.92);
+  }
+  const { at, axis, angle } = joint;
+  out.makeRotationAxis(axis === 'x' ? X : Y, angle * open);
+  vector.set(at.x, at.y, at.z).applyMatrix4(out);
+  return out.setPosition(at.x - vector.x, at.y - vector.y, at.z - vector.z);
+}
+
+/** The level of detail for this distance. `now` is the current one, or -1. */
+export function chooseLevel(distance: number, now: number): number {
+  let level = 0;
+  while (level < LEVELS - 1) {
+    const border = DISTANCES[level] ?? Infinity;
+    if (distance < border * (now < 0 ? 1 : now > level ? 1 - STICKY : 1 + STICKY)) break;
+    level++;
+  }
+  return level;
+}
+
+function createCarTexture(): DataTexture {
+  const map = new DataTexture(new Float32Array(MAX_CARS * CAR_ROWS * 4), MAX_CARS, CAR_ROWS, RGBAFormat, FloatType);
+  map.name = 'Cars';
+  map.minFilter = map.magFilter = NearestFilter;
+  return map;
+}
+
+export class VehicleRenderer {
+  readonly object = new Group();
+  readonly #textures: VehicleTextures;
+  readonly #solid: BatchedMesh;
+  /** The shade on the road is in here too, because it lets the road show through. */
+  readonly #glass: BatchedMesh;
+  readonly #shapes = new Map<ModelName, readonly LevelIds[]>();
+  readonly #radii = new Map<ModelName, number>();
+  readonly #drawn = new Map<Vehicle, Drawn>();
+  readonly #free: number[] = [];
+  readonly #values: Float32Array;
+  #made = 0;
+
+  constructor(models: ReadonlyMap<ModelName, readonly Level[]>) {
+    this.object.name = 'vehicles';
+    this.#textures = { cars: createCarTexture(), plates: createPlates(), flakes: createFlakes(), dirt: createDirt() };
+    this.#values = this.#textures.cars.image.data as Float32Array;
+    const pieces = [...models.values()].flatMap((levels) => levels.flatMap((level) => [...level.values()]));
+    const batch = (kind: keyof Piece): BatchedMesh => {
+      const all = pieces.flatMap((piece) => piece[kind] ?? []);
+      const vertices = all.reduce((sum, geometry) => sum + geometry.getAttribute('position').count, 0);
+      const corners = all.reduce((sum, geometry) => sum + (geometry.getIndex()?.count ?? 0), 0);
+      const mesh = new BatchedMesh(MAX_CARS * BLOCK, vertices, corners, new MeshBasicNodeMaterial());
+      mesh.name = `vehicles-${kind}`;
+      mesh.frustumCulled = false;
+      mesh.receiveShadow = true;
+      this.object.add(mesh);
+      return mesh;
+    };
+    [this.#solid, this.#glass] = [batch('solid'), batch('glass')];
+    this.#solid.castShadow = true;
+    this.#solid.setCustomSort(byShape);
+    this.#glass.setCustomSort(farFirst);
+
+    for (const [model, levels] of models) {
+      const wheel = levels[0]?.get('wheel')?.solid;
+      wheel?.computeBoundingBox();
+      this.#radii.set(model, wheel?.boundingBox?.max.y ?? 0);
+      this.#shapes.set(model, levels.map((level) => new Map([...level].map(([name, { solid, glass }]): [string, Ids] =>
+        [name, [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
+    }
+    for (const level of pieces) for (const geometry of [level.solid, level.glass]) geometry?.dispose();
+    this.#solid.material = createBody(this.#textures);
+    this.#glass.material = createGlass(this.#textures);
+    for (const mesh of [this.#solid, this.#glass]) {
+      for (let i = 0; i < MAX_CARS * BLOCK; i++) mesh.setVisibleAt(mesh.addInstance(0), false);
+    }
+    for (let i = MAX_CARS - 1; i >= 0; i--) this.#free.push(i);
+  }
+
+  /** Undefined if there is no model for it, or no room. */
+  add(vehicle: Vehicle): VehicleLook | undefined {
+    if (!isModel(vehicle.model)) return undefined;
+    const slot = this.#free.pop();
+    if (slot === undefined) return undefined;
+    const drawn = new Drawn(vehicle, vehicle.model, slot, this.#made++, this.#radii.get(vehicle.model) ?? 0.3);
+    this.#drawn.set(vehicle, drawn);
+    return drawn;
+  }
+
+  remove(vehicle: Vehicle): void {
+    const drawn = this.#drawn.get(vehicle);
+    if (!drawn) return;
+    this.#drawn.delete(vehicle);
+    this.#free.push(drawn.slot);
+    for (let i = 0; i < BLOCK; i++) this.#hide(drawn.slot * BLOCK + i);
+  }
+
+  of(vehicle: Vehicle): VehicleLook | undefined {
+    return this.#drawn.get(vehicle);
+  }
+
+  /** Where a vehicle was drawn last. */
+  matrixOf(vehicle: Vehicle): Matrix4 | undefined {
+    return this.#drawn.get(vehicle)?.matrix;
+  }
+
+  /** `time` is in seconds, for the indicators. */
+  update(camera: PerspectiveCamera, alpha: number, time: number): void {
+    const zoom = Math.tan((camera.fov * Math.PI) / 360) / Math.tan(Math.PI / 6);
+    for (const drawn of this.#drawn.values()) this.#place(drawn, camera, zoom, alpha, time);
+    this.#textures.cars.needsUpdate = true;
+  }
+
+  dispose(): void {
+    this.object.removeFromParent();
+    for (const mesh of [this.#solid, this.#glass]) {
+      materialOf(mesh).dispose();
+      mesh.dispose();
+    }
+    for (const map of Object.values(this.#textures) as DataTexture[]) map.dispose();
+  }
+
+  #place(drawn: Drawn, camera: PerspectiveCamera, zoom: number, alpha: number, time: number): void {
+    const { vehicle, matrix, look } = drawn;
+    vehicle.applyBody(object, alpha);
+    matrix.compose(object.position, object.quaternion, object.scale.set(1, 1, 1));
+    const level = chooseLevel(object.position.distanceTo(camera.position) * zoom, drawn.level);
+    const apart = level < OPENING_LEVELS && drawn.isOpen;
+    const shapes = this.#shapes.get(drawn.model)?.[level];
+    if (!shapes) return;
+    const changed = level !== drawn.level || apart !== drawn.apart;
+    drawn.level = level;
+    drawn.apart = apart;
+
+    const first = drawn.slot * BLOCK;
+    this.#show(first + BODY, shapes.get(apart ? 'body' : 'whole'), matrix, changed);
+    if (apart || changed) {
+      for (let i = 0; i < OPENING.length; i++) {
+        const part = OPENING[i] ?? 'bonnet';
+        const joint = look.joints[part];
+        const shape = apart && joint ? shapes.get(part) : undefined;
+        if (shape && joint) world.multiplyMatrices(matrix, jointMatrix(joint, drawn.open[part], part.endsWith('right'), local));
+        this.#show(first + FIRST_OPENING + i, shape, world, changed);
+      }
+    }
+    const steer = shapes.get('steer');
+    if (steer) {
+      const { at, tilt, ratio } = look.steering;
+      // About the column, which leans back towards the driver.
+      const lean = (tilt * Math.PI) / 180;
+      vector.set(0, Math.sin(lean), Math.cos(lean));
+      local.makeRotationAxis(vector, -(vehicle.wheels[0]?.steer ?? 0) * ratio);
+      vector.set(at.x, at.y, at.z).applyMatrix4(local);
+      local.setPosition(at.x - vector.x, at.y - vector.y, at.z - vector.z);
+      world.multiplyMatrices(matrix, local);
+    }
+    this.#show(first + STEER, steer, world, changed);
+    const wheel = shapes.get('wheel');
+    for (let i = 0; i < 4; i++) {
+      vehicle.applyWheel(i, object, alpha);
+      local.compose(object.position, quaternion.copy(object.quaternion), object.scale);
+      // The model is a right wheel. On the left its outside has to face the other way.
+      if (i % 2 === 0) local.multiply(FLIP);
+      this.#show(first + FIRST_WHEEL + i, wheel, world.multiplyMatrices(matrix, local), changed);
+      // Where the tyre stands, on the car.
+      feet[i]?.copy(object.position).setY(object.position.y - drawn.radius);
+    }
+    this.#shade(drawn, shapes.get('shade'), changed);
+    this.#describe(drawn, time);
+  }
+
+  /** Lays the shade on the road, which is wherever the wheels stand. */
+  #shade({ vehicle, slot, matrix }: Drawn, shape: Ids | undefined, changed: boolean): void {
+    const [frontLeft, frontRight, rearLeft, rearRight] = feet;
+    if (!frontLeft || !frontRight || !rearLeft || !rearRight) return;
+    right.addVectors(frontRight, rearRight).sub(frontLeft).sub(rearLeft).normalize();
+    back.addVectors(rearLeft, rearRight).sub(frontLeft).sub(frontRight).normalize();
+    up.crossVectors(back, right).normalize();
+    vector.addVectors(frontLeft, frontRight).add(rearLeft).add(rearRight).multiplyScalar(0.25).addScaledVector(up, LIFT);
+    // In the air it shrinks to nothing.
+    let grounded = 0;
+    for (const wheel of vehicle.wheels) if (wheel.grounded) grounded++;
+    local.makeBasis(right, up, back).setPosition(vector);
+    if (grounded < 2) local.scale(vector.setScalar(1e-4));
+    this.#show(slot * BLOCK + SHADE, shape, world.multiplyMatrices(matrix, local), changed);
+  }
+
+  /** Writes what the shader has to know about the car. */
+  #describe({ slot, vehicle, paint, metallic, dirt, plate, seed }: Drawn, time: number): void {
+    const { head, brake, reverse, indicators } = vehicle.lights;
+    // Bulbs take a moment to warm up and cool down.
+    const beat = (time * 1.45 + seed) % 1;
+    const flash = Math.min(1, Math.max(0, Math.min(beat * 14, (0.52 - beat) * 10 + 1))) * 1.8;
+    const [left, right] = [indicators === 'left' || indicators === 'hazard', indicators === 'right' || indicators === 'hazard'];
+    this.#write(slot, ROW.paint, paint.r, paint.g, paint.b, metallic);
+    this.#write(slot, ROW.lamps, head ? 14 : 0, head ? 0.22 : 0, brake ? 1 : 0, reverse ? 1.6 : 0);
+    this.#write(slot, ROW.signals, left ? flash : 0, right ? flash : 0, head ? 0.5 : 0, dirt);
+    this.#write(slot, ROW.rest, plate, seed, 0, 0);
+  }
+
+  #write(slot: number, row: number, x: number, y: number, z: number, w: number): void {
+    const at = (row * MAX_CARS + slot) * 4;
+    this.#values[at] = x;
+    this.#values[at + 1] = y;
+    this.#values[at + 2] = z;
+    this.#values[at + 3] = w;
+  }
+
+  /** `changed` says that the shape may differ from that of the last frame. */
+  #show(instance: number, shape: Ids | undefined, matrix: Matrix4, changed: boolean): void {
+    if (!shape) {
+      if (changed) this.#hide(instance);
+      return;
+    }
+    const [solid, glass] = shape;
+    if (changed) {
+      this.#solid.setVisibleAt(instance, solid >= 0);
+      this.#glass.setVisibleAt(instance, glass >= 0);
+      if (solid >= 0) this.#solid.setGeometryIdAt(instance, solid);
+      if (glass >= 0) this.#glass.setGeometryIdAt(instance, glass);
+    }
+    if (solid >= 0) this.#solid.setMatrixAt(instance, matrix);
+    if (glass >= 0) this.#glass.setMatrixAt(instance, matrix);
+  }
+
+  #hide(instance: number): void {
+    this.#solid.setVisibleAt(instance, false);
+    this.#glass.setVisibleAt(instance, false);
+  }
+}

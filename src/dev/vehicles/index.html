@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vehicles – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; }
+      #panel[hidden] { display: none; }
+      #panel label { grid-template-columns: 72px 1fr; }
+      #panel fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0; padding: 0; border: 0; }
+      #panel fieldset label { grid-template-columns: 20px 1fr; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <form id="panel">
+      <p>F4 lets you fly around. Press Esc to get the mouse back.</p>
+      <label>Car <select name="car"></select></label>
+      <label>View <select name="view"></select></label>
+      <label>Colour <select name="paint"></select></label>
+      <label>Dirt <input name="dirt" type="range" min="0" max="1" step="0.05" /></label>
+      <label>Open <input name="open" type="range" min="0" max="1" step="0.05" value="0" /></label>
+      <label>Time <input name="time" type="range" min="0" max="23.75" step="0.25" /></label>
+      <label>Weather <select name="weather"></select></label>
+      <fieldset>
+        <label><input name="lights" value="head" type="checkbox" /> Headlights</label>
+        <label><input name="lights" value="brake" type="checkbox" /> Brake</label>
+        <label><input name="lights" value="reverse" type="checkbox" /> Reverse</label>
+        <label><input name="lights" value="left" type="checkbox" /> Left</label>
+        <label><input name="lights" value="right" type="checkbox" /> Right</label>
+      </fieldset>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/vehicles/main.ts"></script>
+  </body>
+</html>

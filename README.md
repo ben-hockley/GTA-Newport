@@ -48,7 +48,7 @@ The picture is set for a laptop. If it is slow, add `graphics=low` to the addres
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>. The game itself has no streets to light yet.
 
-To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels.
+To drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -154,7 +154,7 @@ These are set up, but do nothing in the game until there is a character and a ca
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 
-[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track.
+[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
 
 [docs/animation.md](docs/animation.md) explains how to move them. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
 
