@@ -113,7 +113,7 @@ On foot:
 
 Walk up to a ladder to climb it. Up and down are W and S.
 
-At the Transporter Bridge, at the end of Brunel Street in Pill, walk or drive on to the gondola and wait for the gates to close. Press E at the bell on either bank to call it, or at the desk on board to send it off or stop it. The stairs lead to the walkway across the top. For now cars slide on it, as far as the gates, while it moves.
+At the Transporter Bridge, at the end of Brunel Street in Pill, walk or drive on to the gondola and wait for the gates to close. Press E at the bell on either bank to call it, or at the desk on board to send it off or stop it. The stairs lead to the walkway across the top.
 
 In a vehicle:
 
