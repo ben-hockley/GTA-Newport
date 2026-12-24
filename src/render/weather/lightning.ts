@@ -1,6 +1,7 @@
 /** Sheet lightning: the clouds light up from behind, and the streets with them. There is no bolt to see. */
 import { cameraPosition, exp, positionWorld, sin, smoothstep, uniform, vec3, vec4 } from 'three/tsl';
 import { AdditiveBlending, BackSide, Color, IcosahedronGeometry, Mesh, MeshBasicNodeMaterial, type Scene, Vector3 } from 'three/webgpu';
+import { lightning } from '../../engine/rain.ts';
 import { skyUniforms } from '../sky/shader.ts';
 
 /** Radiance of the brightest part of the sky. */
@@ -52,6 +53,8 @@ export class Lightning {
       this.#wait = GAP.least + Math.random() * (GAP.most - GAP.least);
       const angle = Math.random() * Math.PI * 2;
       this.#from.value.set(Math.cos(angle), 0.35, Math.sin(angle)).normalize();
+      lightning.count++;
+      [lightning.x, lightning.z] = [Math.cos(angle), Math.sin(angle)];
     }
     const strength = pulse(this.#since) * BRIGHT;
     const mesh = this.#mesh;

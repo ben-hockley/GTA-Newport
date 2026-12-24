@@ -1,3 +1,4 @@
+import type { Collider } from '@dimforge/rapier3d-compat';
 import { Object3D, Quaternion, Vector3 } from 'three/webgpu';
 import { ShoulderView } from '../../engine/camera/shoulder.ts';
 import type { EntityId, Interactable, System, Vec3, World } from '../../engine/contracts.ts';
@@ -6,6 +7,7 @@ import { InterpolatedTransform } from '../../engine/interpolation.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { type StepSurface, sounds } from '../../engine/sounds.ts';
 import { gameState } from '../../engine/state.ts';
 import { onTeleport } from '../../engine/teleport.ts';
 import { CharacterAnimator } from '../animation/animator.ts';
@@ -18,6 +20,15 @@ import { fallDamage } from './fall.ts';
 import { HARD_LANDING, type Intent, Motor } from './motor.ts';
 import { PlayerPose } from './pose.ts';
 import { Prompt } from './prompt.ts';
+
+const SURFACES: ReadonlySet<unknown> = new Set<StepSurface>(['asphalt', 'paving', 'concrete', 'grass', 'metal', 'ground']);
+const isSurface = (value: unknown): value is StepSurface => SURFACES.has(value);
+
+/** What it sounds like to walk there. */
+function surfaceOf(ground: Collider | null): StepSurface {
+  const surface = (ground?.parent()?.userData as { surface?: unknown } | undefined)?.surface;
+  return isSurface(surface) ? surface : 'ground';
+}
 
 /** On the pavement at Old Green, looking north to the castle. */
 const START = { x: -0.7, y: 60, z: 30 };
@@ -53,6 +64,7 @@ class Player implements System {
   readonly #place = new Vector3();
   readonly #hit = new CastHit();
   /** Where to appear, and in how many steps. */
+  readonly #foot = new Vector3();
   readonly #goal = new Vector3().copy(START);
   #arriving = SETTLE;
   #driving = false;
@@ -90,6 +102,9 @@ class Player implements System {
     this.#person = person;
     const animator = new CharacterAnimator(person, clips);
     animator.ground = this.#floor;
+    animator.onStep = (_, x, y, z, speed) => {
+      sounds.step(this.#foot.set(x, y, z), speed, surfaceOf(motor.body.ground));
+    };
     animators.add(animator, true);
     this.#animator = animator;
     const pose = new PlayerPose(motor, animator);

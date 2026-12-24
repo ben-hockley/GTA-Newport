@@ -5,6 +5,8 @@
  * `tools/assets/README.md` explains each field with examples.
  */
 
+import type { SoundFile } from '../audio/sounds.ts';
+
 export type Vec3 = [x: number, y: number, z: number];
 
 export interface SourceFile {
@@ -25,7 +27,9 @@ export type Source =
   /** Files the owner put in `assets/raw/` by hand, because they need a login. Paths start there. */
   | { type: 'raw'; page: string; files: SourceFile[] }
   /** A Blender script in `tools/blender/`, run with `params`. */
-  | { type: 'blender'; script: string; params?: Record<string, unknown> };
+  | { type: 'blender'; script: string; params?: Record<string, unknown> }
+  /** Made by the pipeline itself, from nothing. Sounds only. */
+  | { type: 'script'; script: string; files: [] };
 
 /** Written by `npm run assets`. Never edit it by hand. */
 export interface Built {
@@ -129,7 +133,16 @@ export interface AnimationEntry extends Entry {
   output: string;
 }
 
-export type AssetEntry = MaterialEntry | ModelEntry | AnimationEntry;
+/** A loop, or one or more takes. `tools/audio/sounds.ts` says how it is cut. */
+export interface SoundEntry extends Entry {
+  kind: 'sound';
+  /** The name of its recipe, and of the sound in the game. */
+  sound: SoundFile;
+  /** The .ogg to write. */
+  output: string;
+}
+
+export type AssetEntry = MaterialEntry | ModelEntry | AnimationEntry | SoundEntry;
 
 export interface Manifest {
   assets: AssetEntry[];

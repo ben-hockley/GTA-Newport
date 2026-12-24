@@ -14,6 +14,7 @@ import {
 import { exposeGame } from '../../../tools/shot/expose.ts';
 import '../../characters/animation/animation.system.ts';
 import '../../characters/player/player.system.ts';
+import '../../audio/audio.system.ts';
 import { runInBrowser } from '../../engine/browser.ts';
 import '../../engine/camera/shake.system.ts';
 import type { DamageHit, System, World } from '../../engine/contracts.ts';

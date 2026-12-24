@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { SOUNDS } from '../audio/sounds.ts';
 import type { AssetEntry, Manifest } from './schema.ts';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -61,7 +62,9 @@ export function checkEntries({ assets }: Manifest): string[] {
     }
 
     const { source } = asset;
-    if (source.type === 'blender') {
+    if (source.type === 'script') {
+      if (asset.kind !== 'sound') report('only sounds can come from a script of the pipeline');
+    } else if (source.type === 'blender') {
       if (!source.script.startsWith('tools/blender/')) report('script must be in tools/blender/');
     } else {
       if (!source.page.startsWith('https://')) report('source page must be an https address');
@@ -83,6 +86,10 @@ export function checkEntries({ assets }: Manifest): string[] {
     } else if (asset.kind === 'animation') {
       if (!asset.output.endsWith('.bin')) report('output of an animation must end in .bin');
       if (source.type !== 'raw') report('animations must come from assets/raw/');
+    } else if (asset.kind === 'sound') {
+      if (!(asset.sound in SOUNDS)) report(`there is no recipe "${asset.sound}" in tools/audio/sounds.ts`);
+      if (asset.output !== `assets/audio/${asset.sound}.ogg`) report(`output must be assets/audio/${asset.sound}.ogg`);
+      if (source.type !== 'raw' && source.type !== 'script') report('sounds must come from assets/raw/ or a script');
     } else {
       if (!asset.output.endsWith('.glb')) report('output of a model must end in .glb');
       if (source.type !== 'blender' && !asset.entry) report('entry must name the .gltf or .glb file');

@@ -32,7 +32,7 @@ Jump does whatever fits: it vaults, climbs, or jumps when there is neither. Movi
 
 - **Something to use:** attach an `interactable`. The closest one within its reach is offered on the screen, and E uses it.
 - **A ladder:** a `static` body whose `userData.ladder` describes it, as in `src/world/water/`.
-- **A place to stand:** any collider in the `static` layer. Nothing else is needed.
+- **A place to stand:** any collider in the `static` layer. Nothing else is needed. Footsteps sound like `userData.surface` of its body, see `StepSurface` in `src/engine/sounds.ts`.
 - **Moving the player:** `teleportPlayer` in `src/engine/teleport.ts`. They come down on the ground below that place.
 - **Cars:** after `vehicleEntered` the player is hidden and has no body until `vehicleExited`. Then call `teleportPlayer` with the place next to the door. The camera of the car goes on top with `world.camera.pushView`.
 - **Health:** falls go to the player's `damageable` as damage of the type `fall`. Without one they do nothing.
@@ -59,4 +59,4 @@ The motor puts the player back at the last good place if they ever get inside so
 
 - On a ladder the hands go up and down with the clip and do not close on each rung.
 - The clip of a jump from standing throws the arms out wide.
-- There is no cover, aiming or fighting yet, and no footsteps or splashes to hear.
+- There is no cover, aiming or fighting yet, and no splashes to hear.

@@ -50,7 +50,9 @@ To see the finished lighting on a whole street, by day, at night and in the rain
 
 To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall with stairs, slopes, gaps, walls, ladders and a pool. Its menu takes you to each of them.
 
-To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels.
+To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+
+To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -126,6 +128,7 @@ These are set up, but do nothing in the game until there are cars and weapons. T
 | `npm ci` fails with `EPERM` or `EBUSY` | The game is still running in another window. Stop it with `Ctrl+C`, then run `npm ci` again. |
 | `Port 5173 is already in use` | The game is already running in another window. Use that one, or stop it with `Ctrl+C`. |
 | The page says WebGPU is not available | Update Chrome or Edge and your graphics driver. In the browser's settings, under System, turn on graphics acceleration and restart the browser. |
+| There is no sound | Click the picture once. Then check that the tab is not muted: right-click it to see. |
 | `git pull` says local changes would be overwritten | Run `git stash`, then `git pull` again. This sets your changes aside; `git stash pop` brings them back. |
 
 ## Development
@@ -167,6 +170,8 @@ These are set up, but do nothing in the game until there are cars and weapons. T
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 
 [docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track.
+
+[docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 
 [docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
 
