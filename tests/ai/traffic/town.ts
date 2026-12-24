@@ -10,7 +10,7 @@ import { collisionGroups } from '../../../src/engine/layers.ts';
 import { FIXED_STEP } from '../../../src/engine/loop.ts';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { Fleet } from '../../../src/vehicles/physics/fleet.ts';
-import { signalState } from '../../../src/world/props/streets.ts';
+import { signalState } from '../../../src/engine/signals.ts';
 import type { LaneFile } from '../../../tools/roads/types.ts';
 
 export const createNetwork = (): Network =>

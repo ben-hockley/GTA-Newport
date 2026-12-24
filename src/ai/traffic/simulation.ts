@@ -255,6 +255,7 @@ export class Simulation {
       const headway = hurry ? 0.6 : temper.headway;
       const behind = follow(v, gap, Math.max(0, lead.v), 2, headway, temper.pull);
       if (behind < accel) {
+        car.blocker = lead;
         accel = behind;
         if (gap < 12) car.reason = lead.reason === 'signal' || lead.reason === 'turn' ? lead.reason : 'car';
       }
@@ -318,6 +319,11 @@ export class Simulation {
     let accel = Infinity;
     let start = -car.s;
     let waiting = false;
+    if (car.track.isJunction) {
+      const mind = this.#giveWay(car, car.track, start);
+      accel = Math.min(accel, mind);
+      if (mind < 0) car.reason = 'turn';
+    }
     for (let i = 0; i < car.route.length; i++) {
       const track = car.route[i];
       if (!track || start - half > decide) break;
@@ -400,7 +406,7 @@ export class Simulation {
       const { other } = conflict;
       const into = timeFor(start + conflict.from - half, v, top);
       const out = latest(start + conflict.to + half, v, track.slowest);
-      for (const holder of other.holders) if (holder !== car && !this.#passes(car, holder, conflict, into, out, start + track.length)) return false;
+      for (const holder of other.holders) if (holder !== car && !this.#passes(car, holder, conflict, into, out, start + track.length)) { car.blocker=holder; return false; }
       // After somebody who has waited much longer.
       for (let i = 0; i < other.comingCount; i++) {
         const coming = other.coming[i];
@@ -510,7 +516,10 @@ export class Simulation {
           const clearAt = latest(otherTo - at + holder.half, holder.v, other.slowest);
           if (timeFor(gap, v, top) > clearAt + 0.4 || latest(start + to + half, v, track.slowest) + 0.4 < timeFor(otherFrom - at - holder.half, holder.v, fastest)) continue;
         }
+        // Nose to nose, the one that came first goes on.
+        if (inside && !first && gap < 1 && v < 0.3 && holder.v < 0.3) continue;
         accel = Math.min(accel, halt(v, Math.max(0, gap)));
+        car.blocker = holder;
       }
     }
     return accel;
@@ -661,6 +670,8 @@ export class Simulation {
       if (same) {
         const gap = other.s - s;
         if (gap > -(other.half + car.half + 2 + Math.max(0, other.v - car.v) * 3) && gap < car.half + other.half + 2) return false;
+        // Or no way out of it on the other side.
+        if (gap > 0 && gap < far + 14 && other.v < 2.5) return false;
       } else {
         const gap = s - other.s;
         if (gap > -car.half && gap < far + 5 + (time + patience) * Math.max(other.v, other.accel > 0 ? 4 : 0)) return false;

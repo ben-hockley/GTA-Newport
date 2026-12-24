@@ -78,6 +78,8 @@ export class Car {
   hush = 0;
   /** Speed over the ground after the last step, to notice crashes. */
   readonly last = { x: 0, z: 0, known: false };
+  /** Who it waits for, for the reports of the tests. */
+  blocker: Car | undefined;
   indicator: 'off' | 'left' | 'right' = 'off';
 
   constructor(vehicle: Vehicle, size: Size, temper: Temper, number: number) {

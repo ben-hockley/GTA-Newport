@@ -262,6 +262,11 @@ function overlap(a: Track, b: Track): Omit<Conflict, 'other' | 'merges'> | undef
   return from === Infinity ? undefined : { from, to, otherFrom, otherTo };
 }
 
+/** Whether one path carries on into another after no more than `reach` metres. */
+function leadsTo(from: Track, to: Track, reach: number): boolean {
+  return from.next.some((next) => next === to || (next.isJunction && next.length < reach && leadsTo(next, to, reach - next.length)));
+}
+
 /** How far two paths from the same start stay together. */
 function splitOf(a: Track, b: Track): number {
   const count = Math.floor(Math.min(a.length, b.length) / JUNCTION_STEP);
@@ -301,7 +306,9 @@ function cut(points: readonly Place[], from: number, to: number): Place[] {
 }
 
 /** Where a road bends sharply, two of its lanes can overlap, and the path between them runs backwards. Joins them with an arc. */
-function mend(lanes: readonly Lane[]): readonly Lane[] {
+function mend(lanes: readonly Lane[]): { lanes: readonly Lane[]; cuts: ReadonlyMap<string, number> } {
+  /** Metres that the start of a lane has lost. */
+  const cuts = new Map<string, number>();
   const all = new Map(lanes.map((lane) => [lane.id, lane]));
   for (const { id, node, next } of lanes) {
     const path = all.get(id);
@@ -323,8 +330,9 @@ function mend(lanes: readonly Lane[]): readonly Lane[] {
     all.set(from.id, { ...from, points: first, length: from.length - off });
     all.set(to.id, { ...to, points: last, length: to.length - off });
     all.set(id, { ...path, points: arc });
+    cuts.set(to.id, off);
   }
-  return lanes.map((lane) => all.get(lane.id) ?? lane);
+  return { lanes: lanes.map((lane) => all.get(lane.id) ?? lane), cuts };
 }
 
 /** Roads with something between their two directions. */
@@ -335,7 +343,7 @@ export class Network {
   readonly #byId = new Map<string, Track>();
 
   constructor({ lanes: drawn, stops }: LaneFile, reserves: Reserves) {
-    const lanes = mend(drawn);
+    const { lanes, cuts } = mend(drawn);
     this.tracks = lanes.map((lane) => new Track(lane, lane.road !== undefined && reserves.has(lane.road)));
     for (const track of this.tracks) this.#byId.set(track.id, track);
     const middle = new Map<string, Track>();
@@ -356,7 +364,7 @@ export class Network {
       if (lane.road !== undefined && lane.right === undefined && !track.reserve) track.opposite = middle.get(`${lane.road}/${String(!(lane.forward ?? true))}`);
     }
     for (const { lane, at, kind, id, phase, phases } of stops) {
-      this.of(lane).stops.push({ at, kind, id, signal: phase === undefined || phases === undefined ? undefined : { node: id, phase, phases } });
+      this.of(lane).stops.push({ at: at - (cuts.get(lane) ?? 0), kind, id, signal: phase === undefined || phases === undefined ? undefined : { node: id, phase, phases } });
     }
     for (const track of this.tracks) track.stops.sort((a, b) => a.at - b.at);
     for (const track of this.tracks) track.limitSpeed();
@@ -374,6 +382,8 @@ export class Network {
     track.rank = (lane.priority === true ? 4 : line === undefined ? 3 : line.kind === 'stop' ? 1 : 2) - (track.turn === 'right' || track.turn === 'u-turn' ? 0.5 : 0);
     for (const id of lane.conflicts ?? []) {
       const other = this.of(id);
+      // Those who drive one after the other, or part from the same lane, only have to keep their distance.
+      if (leadsTo(track, other, 4) || leadsTo(other, track, 4) || track.before.some((before) => before.next.includes(other))) continue;
       const where = overlap(track, other);
       if (where) track.conflicts.push({ other, ...where, merges: track.next[0] === other.next[0] });
     }
