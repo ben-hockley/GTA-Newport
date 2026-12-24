@@ -415,7 +415,7 @@ export class Fighter {
     this.#busy = { kind: 'blow', time: 0, at: clip.mark('hit') / clip.rate / blow.rate, end: Math.min(seconds, clip.mark('hit') / clip.rate / blow.rate + 0.2), done: false, blow };
     actor.animator.play(blow.clip, { over: moving && blow.clip !== 'kick' ? 'upper' : 'body', rate: blow.rate, blend: 0.1 });
     // A step towards them, or back from someone too close to swing at.
-    const ahead = towards === undefined ? 0 : this.#gap > 1.35 ? 0.8 : this.#gap < 1.1 ? -0.8 : 0;
+    const ahead = towards === undefined ? 0 : this.#gap > 1.35 ? 0.8 : this.#gap < 1.1 ? -0.4 : 0;
     this.#step.x = -Math.sin(yaw) * ahead;
     this.#step.z = -Math.cos(yaw) * ahead;
     if (!moving || blow.clip === 'kick') actor.walk(this.#step);

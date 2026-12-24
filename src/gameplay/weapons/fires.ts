@@ -180,14 +180,14 @@ export class Fires {
       const { spots, def, age } = fire;
       const left = Math.min(1, (def.seconds - age) / 2.5);
       if (dt > 0) fire.lamp.candela = GLOW * left * (0.75 + this.#random() * 0.45);
-      fire.due += dt * 62 * left;
+      fire.due += dt * 85 * left;
       while (fire.due >= 1) {
         fire.due--;
         const spot = spots[Math.floor(this.#random() * spots.length)];
         if (!spot) continue;
         this.#point.set(spot.x + (this.#random() - 0.5) * 0.7, spot.y + 0.08, spot.z + (this.#random() - 0.5) * 0.7);
         this.#effects.flame(this.#point, 0.6 + left, 1.3);
-        if (this.#random() < 0.1) this.#effects.smoke(this.#point.addScaledVector(UP, 1.1));
+        if (this.#random() < 0.16) this.#effects.smoke(this.#point.addScaledVector(UP, 1.1));
       }
     }
   }

@@ -33,7 +33,7 @@ const FLASH_LIGHT = 20;
 export class Effects {
   readonly marks = new Marks();
   readonly cases: Cases;
-  readonly #glow = new Particles('weapon-glow', 640, true);
+  readonly #glow = new Particles('weapon-glow', 1024, true);
   readonly #dust = new Particles('weapon-dust', 420, false);
   readonly #random: () => number;
   readonly #lamp: Lamp;
@@ -121,9 +121,14 @@ export class Effects {
     const bright = (0.9 + this.#random() * 1.1) * Math.sqrt(size);
     // Tall ones are rare, and all of them end in a point.
     const rise = 0.5 + this.#random() * this.#random() * 1.9 * height;
+    // Low, wide and dim: it joins the flames up into one fire.
+    if (size > 1) {
+      Object.assign(grain, { at, vx: 0, vy: 0.35, vz: 0, seconds: 0.5 + this.#random() * 0.3, size: 0.55, grown: 0.75, red: 0.75 * bright, green: 0.2 * bright, blue: 0.03 * bright, alpha: 0.5, gravity: 0, drag: 0.4, stretch: 0, shape: Shape.flame });
+      this.#glow.add(grain);
+    }
     Object.assign(grain, {
       at, vx: this.#any() * 0.2, vy: rise, vz: this.#any() * 0.2, seconds: (0.4 + this.#random() * 0.4) * Math.sqrt(size),
-      size: (0.3 + this.#random() * 0.16) * size, grown: 0.05 * size, red: 2.6 * bright, green: 0.85 * bright, blue: 0.16 * bright, alpha: 0.75, gravity: -1.2, drag: 0.4, stretch: 0.3, shape: Shape.flame,
+      size: (0.32 + this.#random() * 0.2) * size, grown: 0.05 * size, red: 2.6 * bright, green: 0.85 * bright, blue: 0.16 * bright, alpha: 0.75, gravity: -1.2, drag: 0.4, stretch: 0.3, shape: Shape.flame,
     });
     this.#glow.add(grain);
   }

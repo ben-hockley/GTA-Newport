@@ -30,7 +30,7 @@ export class Target implements Damageable {
     if (this.health <= 0) return;
     this.health = Math.max(0, this.health - amount * PARTS[bodyPart ?? 'torso']);
     if (this.health > 0) {
-      this.#animator.play('stagger', { over: 'added', strength: 0.7 });
+      this.#animator.play('stagger', { over: 'added', strength: 0.4 });
       return;
     }
     this.#animator.play('death-back', { hold: true });
