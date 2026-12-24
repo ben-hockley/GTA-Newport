@@ -36,6 +36,8 @@ const WIDER = 12;
 const WIDE_AT = 38;
 /** Speed in m/s above which the picture trembles. */
 const TREMBLE = 24;
+/** While someone aims out of a window the car sits lower in the picture, so that the middle of it is free. */
+const AIM = { up: 0.95, back: 0.6, narrower: 6 } as const;
 /** The roadside camera: how far ahead it waits, and when it gives up. */
 const FILM = { ahead: 24, aside: 6.5, up: 1.5, far: 58, seconds: 9, lost: 0.7 } as const;
 
@@ -85,6 +87,7 @@ export class DrivingView implements CameraView {
   /** Metres that the camera hangs back or comes closer as the car changes speed. */
   #lag = 0;
   #wide = 0;
+  #aim = 0;
   #time = 0;
   #film = { placed: false, age: 0, lost: 0, side: 1 };
   readonly #tripod = new Vector3();
@@ -163,6 +166,8 @@ export class DrivingView implements CameraView {
 
   #drive(camera: PerspectiveCamera, vehicle: Vehicle, dt: number, alpha: number): void {
     const { input, settings } = this.#world;
+    const aims = input.held('aim') && this.mode !== 'cinematic';
+    this.#aim += ((aims ? 1 : 0) - this.#aim) * near(dt, 9);
     vehicle.applyBody(this.#body, alpha);
     this.#forward.set(0, 0, -1).applyQuaternion(this.#body.quaternion);
     this.#look(dt);
@@ -173,7 +178,7 @@ export class DrivingView implements CameraView {
     }
     this.#speed = vehicle.speed;
     this.#wide += (Math.min(1, speed / WIDE_AT) ** 1.4 - this.#wide) * near(dt, 3);
-    camera.fov = settings.camera.fieldOfView + WIDER * this.#wide;
+    camera.fov = settings.camera.fieldOfView + WIDER * this.#wide - AIM.narrower * this.#aim;
     const behind = input.held('lookBack');
     if (this.mode === 'bonnet') this.#onBonnet(camera, behind);
     else if (this.mode === 'cinematic' && !behind && this.#watch(camera, vehicle, dt)) return;
@@ -187,6 +192,7 @@ export class DrivingView implements CameraView {
     this.#still = x === 0 && y === 0 ? this.#still + dt : 0;
     this.#yaw -= x;
     this.#pitch = MathUtils.clamp(this.#pitch + y, LOWEST, HIGHEST);
+    if (input.held('aim')) this.#still = 0;
     // Someone who looks at a parked car may go on doing so.
     if (this.#still < RETURN_AFTER || Math.abs(this.#speed) < 1.5) return;
     const left = Math.exp(-dt * 2.6);
@@ -219,8 +225,8 @@ export class DrivingView implements CameraView {
     }
 
     const { height } = this.#size;
-    const target = this.#target.set(position.x, this.#height + shape.look * height, position.z);
-    const back = shape.back + (this.#size.z * 2 - 4.3) * 0.7 + (height - 1.4) * 1.3 + this.#lag + this.#wide * 0.5;
+    const target = this.#target.set(position.x, this.#height + shape.look * height + AIM.up * this.#aim, position.z);
+    const back = shape.back + (this.#size.z * 2 - 4.3) * 0.7 + (height - 1.4) * 1.3 + this.#lag + this.#wide * 0.5 - AIM.back * this.#aim;
     const up = height + shape.up - shape.look * height;
     const yaw = this.#heading + this.#yaw + (behind ? Math.PI : 0);
     const tilt = MathUtils.clamp(Math.atan2(up, back) - (behind ? -this.#slope : this.#slope * Math.cos(this.#yaw)) - this.#pitch, -0.22, 1.3);

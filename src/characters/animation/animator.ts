@@ -101,6 +101,9 @@ const spin = new Quaternion();
 const held = new Quaternion();
 const knuckles = new Vector3();
 
+/** How much further a rifle goes to the cheek than in the clips, in metres. */
+const CHEEK = { side: -0.03, up: 0.1, ahead: 0.02 } as const;
+
 export class CharacterAnimator {
   // --- Set these to say what the character is doing. They stay until changed. ---
 
@@ -114,6 +117,8 @@ export class CharacterAnimator {
   mode: Mode = 'ground';
   stance: Stance = 'none';
   crouched = false;
+  /** Has something in the right hand that is no gun, so its fingers are closed. */
+  grasps = false;
   /** Raised to aim. `yaw` is to the left of ahead and `pitch` is up, in radians. */
   readonly aim = { active: false, yaw: 0, pitch: 0 };
   /** A place in the world to look at, or undefined to look ahead. */
@@ -379,9 +384,15 @@ export class CharacterAnimator {
     if (this.mode === 'swim') return 'swim';
     if (this.mode === 'ladder') return 'ladder';
     if (this.mode === 'seat') return 'drive';
-    if (this.mode === 'cover') return this.#side < 0 ? 'coverLeft' : 'coverRight';
+    if (this.mode === 'cover') {
+      if (this.crouched) return this.#side < 0 ? 'coverLeft' : 'coverRight';
+      return this.#side < 0 ? 'coverTallLeft' : 'coverTallRight';
+    }
     if (this.mode === 'air') return 'fall';
-    if (this.crouched) return 'crouch';
+    if (this.crouched) {
+      if (!this.aim.active) return 'crouch';
+      return this.stance === 'pistol' ? 'crouchPistol' : this.stance === 'rifle' ? 'crouchRifle' : 'crouch';
+    }
     if (this.stance === 'rifle') return this.aim.active ? 'rifleAim' : 'rifle';
     // A pistol hangs at the side until it is needed.
     if (this.stance === 'pistol' && !this.aim.active) return 'none';
@@ -645,7 +656,7 @@ export class CharacterAnimator {
     shares.length = moves.length;
     shares.fill(0);
     const angle = Math.atan2(-this.#side, this.#ahead);
-    const sideways = this.#gait === 'coverLeft' || this.#gait === 'coverRight';
+    const sideways = this.#gait.startsWith('cover');
     const speed = vertical ? Math.abs(this.velocity.y) : this.#speed;
     if (vertical) this.#backwards = this.velocity.y < 0;
     else if (speed > 0.2 && !sideways) this.#backwards = Math.abs(angle) > (this.#backwards ? 1.5 : 1.75);
@@ -860,6 +871,7 @@ export class CharacterAnimator {
     if (this.#gripping > 0.5 && this.stance === 'pistol') this.#close(ARMS[1].hand);
     // Both hands are round a pistol that is aimed.
     if (this.stance === 'pistol' && this.#aimed > 0.5 && !this.#layer && !this.#action) this.#close(ARMS[0].hand, 0.7);
+    if (this.grasps) this.#close(ARMS[1].hand);
     this.#listen(dt);
     LIMBS.forEach(({ upper, lower, foot }, side) => {
       const target = this.ankles[side];
@@ -871,7 +883,11 @@ export class CharacterAnimator {
       const [x, y, z] = [rig.at[f] ?? 0, rig.at[f + 1] ?? 0, rig.at[f + 2] ?? 0];
       rig.reach(upper, lower, foot, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, 0, 1, -0.5);
     });
-    if (this.support && this.stance === 'rifle' && !this.hands[0]) this.#steady(this.support);
+    if (this.stance === 'rifle' && !this.hands[1] && !this.#layer && !this.#action) this.#raise();
+    if (this.support && this.stance === 'rifle' && !this.hands[0]) {
+      this.#steady(this.support);
+      if (this.#gripping > 0.5) this.#close(ARMS[0].hand, 0.65);
+    }
     let short = -0.1;
     ARMS.forEach(({ upper, lower, hand }, side) => {
       const target = this.hands[side];
@@ -930,6 +946,18 @@ export class CharacterAnimator {
     const share = this.#calling;
     rig.reach(upper, lower, hand, x + (tx - x) * share, y + (ty - y) * share, z + (tz - z) * share, side * 0.5, -1, 0);
     this.#close(hand, 0.35);
+  }
+
+  /** Brings a rifle that is aimed up to the cheek: the clips hold it at the armpit. */
+  #raise(): void {
+    const share = this.#aimed;
+    if (share < 0.01) return;
+    const { rig } = this;
+    const { upper, lower, hand } = ARMS[1];
+    const h = hand * 3;
+    const [sin, cos] = [Math.sin(this.#aimYaw), Math.cos(this.#aimYaw)];
+    const { side, up, ahead } = CHEEK;
+    rig.reach(upper, lower, hand, (rig.at[h] ?? 0) + (cos * side - sin * ahead) * share, (rig.at[h + 1] ?? 0) + up * share, (rig.at[h + 2] ?? 0) - (sin * side + cos * ahead) * share, 0.8, -1, 0.3);
   }
 
   /** Puts the left hand on the rifle that the right one holds. */

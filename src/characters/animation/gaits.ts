@@ -26,6 +26,9 @@ export const GAITS = {
   pistol: { idle: 'pistol-idle', moves: [{ clip: 'pistol-walk' }, { clip: 'pistol-run' }] },
   rifle: { idle: 'rifle-idle', moves: [{ clip: 'rifle-walk' }, { clip: 'rifle-run' }] },
   rifleAim: { idle: 'rifle-aim', moves: [{ clip: 'rifle-walk' }, { clip: 'rifle-run' }], upper: 'rifle-aim' },
+  // Down on the haunches, with the weapon up.
+  crouchPistol: { idle: 'crouch-idle', moves: [{ clip: 'sneak' }], upper: 'pistol-idle' },
+  crouchRifle: { idle: 'crouch-idle', moves: [{ clip: 'sneak' }], upper: 'rifle-aim' },
   fists: { idle: 'fight-idle', moves: [{ clip: 'walk' }, { clip: 'run' }, { clip: 'sprint' }] },
   carry: { idle: 'idle', moves: [{ clip: 'carry' }] },
   panic: { idle: 'crouch-idle', moves: [{ clip: 'panic-run' }, { clip: 'sprint' }] },
@@ -33,6 +36,9 @@ export const GAITS = {
   ladder: { moves: [{ clip: 'ladder-up', speed: 0.8 }], vertical: true },
   coverLeft: { idle: 'cover-idle', moves: [{ clip: 'cover-left' }] },
   coverRight: { idle: 'cover-idle', moves: [{ clip: 'cover-right' }] },
+  // Against something as tall as they are.
+  coverTallLeft: { idle: 'idle', moves: [{ clip: 'cover-left' }] },
+  coverTallRight: { idle: 'idle', moves: [{ clip: 'cover-right' }] },
   drive: { idle: 'drive', moves: [] },
   fall: { idle: 'fall', moves: [] },
 } as const satisfies Record<string, Gait>;

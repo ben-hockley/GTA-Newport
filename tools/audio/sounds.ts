@@ -108,6 +108,18 @@ export const SOUNDS = {
   // Weapons and weather.
   'explosion': shot(0.32, [0], 0.1),
   'rumble': { kind: 'rumble', slot: 6, seeds: [1, 2, 3] },
+  'gun-pistol': shot(1.1, [0], 0.6),
+  'gun-smg': shot(0.6, [0], 0.35),
+  'gun-shotgun': shot(1, [0.045, 1.285, 2.45, 3.515, 4.885], 0.4),
+  'gun-rifle': shot(1.5, [0.985], 0.8),
+  'gun-cock': shot(0.18, [0.06, 1.44], 0.05),
+  'gun-load': shot(0.5, [0.26], 0.15),
+  'shell-case': shot(0.8, [0.06], 0.2),
+  'hit-metal': shot(0.23, [1.6, 1.965, 6.955, 8.495, 10.375, 11.385, 11.625, 11.92], 0.08),
+  'swing': shot(0.4, [0.05, 1.12, 2.29, 3.46, 4.61, 5.54, 6.5, 7.51, 8.52, 9.57], 0.1),
+  'punch': shot(0.5, [0.18, 1.13, 2.2, 3.21, 5.275, 6.375, 7.405], 0.15),
+  'fire-catch': shot(3, [0], 1, { fadeIn: 0.01 }),
+  'fire': { kind: 'loop', seconds: 12, from: [[9, 46]], seam: 1, level: 2, soft: 5, highpass: 50 },
 
   // Feet.
   'step-hard': shot(0.42, [0.66, 1.91, 2.53, 3.14, 4.98, 9.81, 11.6, 13.92, 15.68, 17.5, 23.95, 27.4], 0.12, { highpass: 60 }),

@@ -1,0 +1,82 @@
+/* The crosshair and the weapon wheel. Sizes and colours are those of src/ui/ui.css. */
+.arms {
+  --unit: calc(clamp(15px, 1.75vh, 40px) * var(--text-scale, 1));
+  --ink: #11161a;
+  --paper: #f6f4ec;
+  --quiet: #c9d3d2;
+  --amber: #f0a30a;
+  --red: #ff4b3a;
+  position: fixed;
+  inset: 0;
+  color: var(--paper);
+  font: 500 var(--unit) / 1.2 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.arms[hidden] { display: none; }
+.arms p { margin: 0; }
+
+.arms-crosshair, .arms-hit { position: absolute; top: 50%; left: 50%; }
+.arms-crosshair { --gap: 8px; --long: 9px; --line: var(--paper); }
+.arms-crosshair[data-look=''], .arms-hit[data-look=''] { display: none; }
+.arms-target { --line: var(--red); }
+.arms-blocked { opacity: 0.45; }
+.arms-line, .arms-dot { position: absolute; background: var(--line); box-shadow: 0 0 0 1px rgb(17 22 26 / 55%); }
+.arms-line { width: 2px; height: var(--long); margin: calc(var(--long) / -2) 0 0 -1px; }
+.arms-up { transform: translateY(calc(-1 * var(--gap) - var(--long) / 2)); }
+.arms-down { transform: translateY(calc(var(--gap) + var(--long) / 2)); }
+.arms-left { transform: translateX(calc(-1 * var(--gap) - var(--long) / 2)) rotate(90deg); }
+.arms-right { transform: translateX(calc(var(--gap) + var(--long) / 2)) rotate(90deg); }
+.arms-dot { width: 2px; height: 2px; margin: -1px; }
+[data-look='ring'] .arms-line, [data-look='dot'] .arms-line { display: none; }
+[data-look='ring']::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--gap));
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 1px rgb(17 22 26 / 80%));
+}
+[data-look='dot'] .arms-dot { width: 6px; height: 6px; margin: -3px; border-radius: 50%; }
+
+.arms-hit { --tick: var(--paper); }
+.arms-hit[data-look='head'] { --tick: var(--amber); }
+.arms-hit[data-look='killed'] { --tick: var(--red); }
+.arms-hit i { position: absolute; width: 2.5px; height: 11px; margin: -5.5px -1.25px; background: var(--tick); box-shadow: 0 0 0 1px rgb(17 22 26 / 55%); animation: arms-tick 0.4s ease-out both; }
+.arms-hit i:nth-child(1) { --turn: 45deg; }
+.arms-hit i:nth-child(2) { --turn: 135deg; }
+.arms-hit i:nth-child(3) { --turn: 225deg; }
+.arms-hit i:nth-child(4) { --turn: 315deg; }
+@keyframes arms-tick {
+  from { transform: rotate(var(--turn)) translateY(-11px); opacity: 1; }
+  40% { opacity: 1; }
+  to { transform: rotate(var(--turn)) translateY(-18px); opacity: 0; }
+}
+
+.arms-wheel { --far: 11.5em; position: absolute; top: 50%; left: 50%; opacity: 0; transform: scale(0.94); transition: opacity 0.1s, transform 0.12s; }
+.arms-open { opacity: 1; transform: none; }
+.arms-wheel::before { content: ''; position: absolute; inset: -17em; border-radius: 50%; background: radial-gradient(closest-side, rgb(17 22 26 / 78%) 82%, rgb(17 22 26 / 0%)); }
+.arms-cell {
+  position: absolute;
+  top: calc(var(--y) * var(--far));
+  left: calc(var(--x) * var(--far));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 7.6em;
+  height: 6.4em;
+  margin: -3.2em -3.8em;
+  border-radius: 0.5em;
+  opacity: 0.72;
+}
+.arms-cell canvas { width: 6.4em; height: 3.2em; }
+.arms-slot { color: var(--quiet); }
+.arms-count { position: absolute; top: 0.2em; right: 0.5em; font-weight: 600; }
+.arms-missing { opacity: 0.22; }
+.arms-chosen { background: var(--amber); opacity: 1; }
+.arms-chosen canvas { filter: brightness(0.09); }
+.arms-chosen span { color: var(--ink); }
+.arms-middle { position: absolute; width: 11em; margin: -1.6em -5.5em; text-align: center; }
+.arms-name { font-size: 1.5em; font-weight: 600; }
+.arms-rounds { min-height: 1.2em; color: var(--quiet); font-size: 1.15em; }
