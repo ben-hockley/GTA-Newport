@@ -14,6 +14,8 @@ export type Kind = (typeof KINDS)[number];
 
 const paint = new MeshStandardNodeMaterial({ color: 0x7c2a22, roughness: 0.35, metalness: 0.1 });
 const inside = new MeshStandardNodeMaterial({ color: 0x3b3a38, roughness: 0.9 });
+/** Nothing like the river's colour, so that a wet floor would show. */
+const mat = new MeshStandardNodeMaterial({ color: 0x8a9a1e, roughness: 0.95 });
 const rubber = new MeshStandardNodeMaterial({ color: 0x141414, roughness: 0.9 });
 const cloth = new MeshStandardNodeMaterial({ color: 0x2f4256, roughness: 0.9 });
 const wood = new MeshStandardNodeMaterial({ color: 0x8a7350, roughness: 0.85 });
@@ -29,7 +31,7 @@ function part(object: Group, material: MeshStandardNodeMaterial, geometry: Buffe
 /** Open at the windows, so that water inside would show. */
 function car(): Group {
   const object = new Group();
-  part(object, inside, new BoxGeometry(1.66, 0.06, 4.1), 0, -0.45, 0);
+  part(object, mat, new BoxGeometry(1.66, 0.06, 4.1), 0, -0.45, 0);
   for (const side of [-0.85, 0.85]) part(object, paint, new BoxGeometry(0.08, 0.72, 4.2), side, -0.12, 0);
   part(object, paint, new BoxGeometry(1.74, 0.08, 1.15), 0, 0.22, -1.52);
   part(object, paint, new BoxGeometry(1.74, 0.08, 0.7), 0, 0.22, 1.75);

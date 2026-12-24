@@ -6,6 +6,7 @@ import {
   attribute, cameraPosition, float, Fn, length, max, mix, positionGeometry, smoothstep, texture, varying, vec2, vec3, vec4,
 } from 'three/tsl';
 import { BufferAttribute, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshStandardNodeMaterial, type Node } from 'three/webgpu';
+import { discardInsideHulls } from './hulls.ts';
 import type { WaterMaps } from './material.ts';
 import { waterState } from './state.ts';
 
@@ -123,14 +124,15 @@ function markMaterial(maps: WaterMaps): MeshStandardNodeMaterial {
   const look = varying(vec4(age.div(place.w).clamp(0, 1), shape.z, shape.w, drift.z));
   material.colorNode = vec3(...FOAM_COLOUR);
   material.opacityNode = Fn(() => {
+    discardInsideHulls();
     const old = look.x;
     const away = length(at).toVar();
     const metres = at.mul(size).add(vec2(look.w.mul(37), look.w.mul(91)));
     const froth = texture(maps.ripples, metres.div(2.3)).b.mul(0.6).add(texture(maps.ripples, metres.yx.div(0.9)).b.mul(0.4));
     // Bubbles burst: the holes between them grow until only scraps are left.
-    const patch = smoothstep(1, 0.35, away).mul(smoothstep(old.mul(0.6).add(0.15), old.mul(0.6).add(0.45), froth.add(away.oneMinus().mul(0.2))));
-    const width = float(0.35).div(size.max(0.4)).add(0.05);
-    const ring = smoothstep(width, 0, away.sub(0.85).abs()).mul(froth.mul(0.7).add(0.25)).mul(0.6);
+    const patch = smoothstep(1, 0.35, away).mul(smoothstep(old.mul(0.5).add(0.25), old.mul(0.5).add(0.75), froth.add(away.oneMinus().mul(0.2))));
+    const width = float(0.3).div(size.max(0.4)).add(0.03);
+    const ring = smoothstep(width, 0, away.sub(0.85).abs()).mul(smoothstep(0.3, 0.9, froth)).mul(0.55);
     return mix(patch.mul(0.75), ring, look.z).mul(look.y).mul(old.oneMinus().mul(1.6).min(1)).mul(smoothstep(0, 0.04, old));
   })();
   return material;
@@ -229,6 +231,7 @@ function pierMaterial(maps: WaterMaps): MeshStandardNodeMaterial {
   const speed = stream.abs();
   material.colorNode = vec3(...FOAM_COLOUR);
   material.opacityNode = Fn(() => {
+    discardInsideHulls();
     const across = at.x.abs().toVar();
     const along = at.y.toVar();
     // Distance to a block with rounded ends.
@@ -237,15 +240,15 @@ function pierMaterial(maps: WaterMaps): MeshStandardNodeMaterial {
     const moving = vec2(at.x.add(shift), along.sub(time.mul(speed).mul(0.8)));
     const froth = texture(maps.ripples, moving.div(3.1)).b.mul(0.55).add(texture(maps.ripples, moving.yx.div(1.3)).b.mul(0.45)).toVar();
     const wobble = texture(maps.ripples, vec2(along.div(19).sub(time.mul(0.03)), shift)).a.sub(0.5);
-    const heap = smoothstep(2.4, 0.2, gap).mul(smoothstep(at.w.mul(0.3), at.w.negate(), along).mul(0.8).add(0.2));
+    const heap = smoothstep(2.4, 0.2, gap).mul(smoothstep(at.w.mul(0.3), at.w.negate(), along).mul(0.6).add(0.4));
     const past = along.sub(at.w.mul(0.2)).max(0);
     const trail = past.div(BEHIND).toVar();
     const line = at.z.add(0.25).add(past.mul(0.11)).add(wobble.mul(trail).mul(3));
-    const threads = smoothstep(trail.mul(1.8).add(0.7), 0, across.sub(line).abs()).mul(smoothstep(0, 0.02, trail)).mul(trail.oneMinus().max(0));
+    const threads = smoothstep(trail.mul(2.6).add(1.1), 0, across.sub(line).abs()).mul(smoothstep(0, 0.02, trail)).mul(trail.oneMinus().max(0));
     // Slack, churned water between the threads.
     const churn = smoothstep(line, line.mul(0.4), across).mul(smoothstep(0, 0.04, along.sub(at.w).div(BEHIND))).mul(trail.mul(1.9).oneMinus().max(0)).mul(0.55);
     const amount = max(max(heap, threads), churn).mul(smoothstep(0.03, 0.35, speed)).toVar();
-    return amount.mul(smoothstep(amount.mul(-0.95).add(0.85), amount.mul(-0.95).add(1.2), froth)).mul(0.9).mul(smoothstep(-0.3, 0, gap));
+    return amount.mul(smoothstep(amount.mul(-0.6).add(0.55), amount.mul(-0.6).add(1.25), froth)).mul(0.85).mul(smoothstep(-0.3, 0, gap));
   })();
   return material;
 }

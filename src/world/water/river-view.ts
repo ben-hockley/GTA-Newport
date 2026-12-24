@@ -64,7 +64,7 @@ export class RiverView implements WaterEffects {
     const force = Math.min(9, speed);
     this.#spray.burst(x, z, radius * 0.8, force, Math.round(Math.min(110, 8 + radius * force * 9)), velocityX * 0.35, velocityZ * 0.35, waterState.time.value);
     this.#leave(x, z, radius * 1.3, 0.35, 7, Math.min(1, 0.35 + force * 0.1), MarkKind.froth);
-    for (let i = 0; i < 2; i++) this.#leave(x, z, radius * (0.7 + i * 0.5), 1.5 + i * 0.7, 3.2 + i * 0.6, Math.min(0.8, force * 0.13), MarkKind.ring);
+    this.#leave(x, z, radius * 0.9, 1.6, 2.4, Math.min(0.6, force * 0.1), MarkKind.ring);
   }
 
   wake(x: number, z: number, radius: number, speed: number, velocityX: number, velocityZ: number): void {

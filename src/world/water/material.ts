@@ -6,10 +6,11 @@
 import {
   Break, cameraFar, cameraNear, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, dot, exp, float, Fn, fract, getScreenPosition, If,
   interleavedGradientNoise, Loop, max, min, mix, normalize, normalView, perspectiveDepthToViewZ, pmremTexture, positionView, positionWorld, pow,
-  reflect, screenCoordinate, smoothstep, texture, transformNormalToView, uniform, uniformArray, vec2, vec3, vec4, viewportDepthTexture,
+  reflect, screenCoordinate, smoothstep, texture, transformNormalToView, uniform, vec2, vec3, vec4, viewportDepthTexture,
   viewportTexture, cameraWorldMatrix,
 } from 'three/tsl';
 import { Color, type DataTexture, MeshStandardNodeMaterial, type Node, type Texture, type TextureNode } from 'three/webgpu';
+import { discardInsideHulls } from './hulls.ts';
 import { FLOW_AREA } from './maps.ts';
 import { waterState } from './state.ts';
 
@@ -44,7 +45,7 @@ export interface WaterOptions {
 }
 
 export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptions): MeshStandardNodeMaterial {
-  const { level, stream, time, wetness, hulls, hullCount } = waterState;
+  const { level, stream, time, wetness } = waterState;
   const place = positionWorld.xz;
   const distance = positionWorld.distance(cameraPosition).toVar();
   const map = flowAt(maps, place).toVar();
@@ -89,13 +90,7 @@ export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptio
 
   const material = new MeshStandardNodeMaterial({ name: 'river', transparent: true });
   const shown = Fn(() => {
-    If(hullCount.greaterThan(0), () => {
-      const boxes = uniformArray(hulls, 'mat4');
-      Loop({ start: 0, end: hullCount, type: 'int' }, ({ i }) => {
-        const inside = (boxes.element(i) as unknown as Node<'mat4'>).mul(vec4(positionWorld, 1)).xyz.abs();
-        inside.x.max(inside.y).max(inside.z).lessThan(1).discard();
-      });
-    });
+    discardInsideHulls();
     return float(1).sub(exp(max(depth, 0).mul(-7)));
   })();
   material.colorNode = vec4(mix(silt, vec3(0.36, 0.33, 0.27), foam), 1);
@@ -141,7 +136,7 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
       const found = float(0).toVar();
       const spot = vec2(0).toVar();
       Loop(STEPS, ({ i }) => {
-        const t = pow(float(i).add(noise.mul(0.9)).add(0.1).div(STEPS), 1.4).mul(share).toVar();
+        const t = pow(float(i).add(noise.mul(0.6)).add(0.1).div(STEPS), 1.4).mul(share).toVar();
         reached.assign(length.mul(t).mul(near.w).div(mix(far.w, near.w, t)));
         const point = from.add(direction.mul(reached)).toVar();
         spot.assign(getScreenPosition(point, cameraProjectionMatrix));
