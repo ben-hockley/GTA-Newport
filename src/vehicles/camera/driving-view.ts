@@ -243,11 +243,11 @@ export class DrivingView implements CameraView {
     const { x, z, height } = this.#size;
     const { quaternion, position } = this.#body;
     // From just above the bonnet, or from the tail when looking back.
-    this.#at.set(0, height * (behind ? 0.98 : 0.86), behind ? z * 0.72 : -z * 0.4 - x * 0.1).applyQuaternion(quaternion).add(position);
+    this.#at.set(0, height * (behind ? 0.98 : 0.9), behind ? z * 0.72 : -z * 0.3 - x * 0.1).applyQuaternion(quaternion).add(position);
     camera.position.copy(this.#at);
     const yaw = MathUtils.clamp(this.#yaw, -1.7, 1.7) + (behind ? Math.PI : 0);
     camera.quaternion.copy(quaternion).multiply(this.#turn.setFromAxisAngle(UP, yaw));
-    camera.rotateX(this.#pitch * 0.6 - 0.03);
+    camera.rotateX(this.#pitch * 0.6 - 0.1);
   }
 
   /** From a tripod beside the road. Returns false if there is nowhere to put one. */
