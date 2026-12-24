@@ -1,0 +1,947 @@
+/**
+ * Drives the cars. In every step each one moves along its lanes, and three times out of sixty it looks around and
+ * decides again. It knows nothing of the page, the camera or people: `Surroundings` tells it what is outside.
+ */
+import type { EntityId, Vec3 } from '../../engine/contracts.ts';
+import type { VehicleSource } from '../../engine/vehicles.ts';
+import { Car, type Temper } from './car.ts';
+import { follow, free, halt, latest, timeFor } from './following.ts';
+import { SIZES } from './models.ts';
+import { type Coming, type Conflict, createSpot, lineAt, type Network, type Spot, type Stop, type Track } from './network.ts';
+import { Steering } from './steering.ts';
+import { type Thing, Things } from './things.ts';
+
+/** Fixed steps between two looks around. */
+export const LOOK_EVERY = 3;
+/** How far ahead a route is known, in metres. */
+const PLAN = 130;
+/** Metres that drivers look ahead for other things. */
+const SIGHT = 55;
+/** Room to the side that drivers want, in metres. */
+const ELBOW = 0.3;
+/** m/s², as in `following.ts`. */
+const EASY = 1.9;
+
+export interface Surroundings {
+  /** 0 red, 1 red and amber, 2 green, 3 amber. */
+  signal(signal: NonNullable<Stop['signal']>): 0 | 1 | 2 | 3;
+  /** Whether someone is on a zebra crossing or about to step on to it. */
+  crossing(id: string): boolean;
+  /** Adds everything on the roads that is not in the traffic. */
+  gather(things: Things, dt: number): void;
+}
+
+export interface Hooks {
+  /** A driver sounds the horn for some seconds. */
+  horn?(car: Car, seconds: number): void;
+  /** Reached the edge of the map, or cannot carry on. */
+  end?(car: Car): void;
+}
+
+const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
+
+const here: Spot = createSpot();
+const there: Spot = createSpot();
+/** A driver who has tried this often to get free gives up. */
+const MOST_TRIES = 6;
+
+const place = { x: 0, y: 0, z: 0 };
+const ahead = { x: 0, y: 0, z: 0 };
+
+export class Simulation {
+  readonly network: Network;
+  readonly cars: Car[] = [];
+  readonly things = new Things();
+  readonly hooks: Hooks = {};
+  /** Multiplies what tyres hold, from the weather, and how fast people dare to drive. */
+  grip = 1;
+  pace = 1;
+  readonly #vehicles: Pick<VehicleSource, 'spawn' | 'remove'>;
+  readonly #outside: Surroundings;
+  readonly #random: () => number;
+  readonly #byEntity = new Map<EntityId, Car>();
+  readonly #touched: Track[] = [];
+  readonly #steering = new Steering();
+  #step = 0;
+  #made = 0;
+  #grants = 0;
+
+  constructor(network: Network, vehicles: Pick<VehicleSource, 'spawn' | 'remove'>, outside: Surroundings, random: () => number) {
+    this.network = network;
+    this.#vehicles = vehicles;
+    this.#outside = outside;
+    this.#random = random;
+  }
+
+  of(entity: EntityId): Car | undefined {
+    return this.#byEntity.get(entity);
+  }
+
+  // --- Coming and going --------------------------------------------------------------------------
+
+  add(model: string, track: Track, s: number, speed: number): Car {
+    track.at(s, here);
+    const vehicle = this.#vehicles.spawn(model, here, Math.atan2(here.tx, -here.tz));
+    const random = this.#random;
+    const temper: Temper = { pace: 0.88 + random() * 0.24, headway: 1 + random() * 0.8, pull: 1.5 + random() * 0.9, nerve: random() };
+    const size = SIZES.get(model);
+    if (!size) throw new Error(`There is no "${model}" in data/handling/`);
+    const car = new Car(vehicle, size, temper, this.#made++);
+    car.route.push(track);
+    car.s = s;
+    car.v = speed;
+    vehicle.setKinematic(true);
+    this.#plan(car);
+    this.cars.push(car);
+    this.#byEntity.set(vehicle.entity, car);
+    this.#list(car);
+    return car;
+  }
+
+  /** Takes it out of the traffic. The vehicle stays, for whoever has it now. */
+  forget(car: Car): void {
+    const at = this.cars.indexOf(car);
+    if (at < 0) return;
+    this.cars.splice(at, 1);
+    this.#byEntity.delete(car.vehicle.entity);
+    this.#letGo(car);
+    if (car.vehicle.kinematic) car.vehicle.setKinematic(false);
+  }
+
+  remove(car: Car): void {
+    const at = this.cars.indexOf(car);
+    if (at < 0) return;
+    this.cars.splice(at, 1);
+    this.#byEntity.delete(car.vehicle.entity);
+    this.#letGo(car);
+    this.#vehicles.remove(car.vehicle.entity);
+  }
+
+  #letGo(car: Car): void {
+    for (const track of [...car.route, ...car.tail]) this.#revoke(car, track);
+    for (const track of this.#touched) drop(track.cars, car);
+  }
+
+  // --- Each step ---------------------------------------------------------------------------------
+
+  step(dt: number): void {
+    this.#step++;
+    if (this.#step % LOOK_EVERY === 0) this.#gather(dt * LOOK_EVERY);
+    this.#fill();
+    for (const car of this.cars) {
+      if (car.mood === 'drives') {
+        if ((this.#step + car.number) % LOOK_EVERY === 0) this.#look(car, dt * LOOK_EVERY);
+      } else {
+        car.accel = car.v > 0.1 ? -3.5 : -1;
+      }
+    }
+    // Backwards, because a car that has reached the end of its road goes.
+    for (let i = this.cars.length - 1; i >= 0; i--) {
+      const car = this.cars[i];
+      if (car) this.#move(car, dt);
+    }
+  }
+
+  #gather(dt: number): void {
+    const { things } = this;
+    things.begin();
+    this.#outside.gather(things, dt);
+    for (const car of this.cars) {
+      if (!car.loose) continue;
+      const { vehicle, size, half } = car;
+      const { x, y, z, w } = vehicle.rotation;
+      things.add(vehicle.entity, 'vehicle', vehicle.position, vehicle.velocity.x, vehicle.velocity.z, half, size.width / 2, -2 * (x * z + w * y), -(1 - 2 * (x * x + y * y)), dt);
+    }
+    things.end();
+  }
+
+  /** Writes down who is on which lane, and who comes to which junction. */
+  #fill(): void {
+    for (const track of this.#touched) {
+      track.cars.length = 0;
+      track.comingCount = 0;
+    }
+    this.#touched.length = 0;
+    for (const car of this.cars) this.#list(car);
+  }
+
+  #list(car: Car): void {
+    // Whoever has left its lane for good is a thing.
+    if (car.lost > 1 || car.mood === 'parked' || car.mood === 'left') return;
+    this.#touch(car.track).cars.push(car);
+    if (car.from) this.#touch(car.from).cars.push(car);
+    let start = -car.s;
+    for (let i = 0; i < car.route.length && start < 90; i++) {
+      const track = car.route[i];
+      if (!track) break;
+      if (i > 0 && track.isJunction) this.#touch(track).addComing(car, start);
+      start += track.length;
+    }
+  }
+
+  #touch(track: Track): Track {
+    if (track.cars.length === 0 && track.comingCount === 0) this.#touched.push(track);
+    return track;
+  }
+
+  // --- Where to ----------------------------------------------------------------------------------
+
+  #plan(car: Car): void {
+    let known = -car.s;
+    for (const track of car.route) known += track.length;
+    while (known < PLAN || car.route.at(-1)?.isJunction) {
+      const next = this.#choose(car);
+      if (!next) return;
+      car.route.push(next);
+      known += next.length;
+      if (car.route.length > 24) return;
+    }
+  }
+
+  #choose(car: Car): Track | undefined {
+    const last = car.route.at(-1);
+    if (!last || last.next.length === 0) return undefined;
+    let sum = 0;
+    for (const next of last.next) sum += this.#appeal(car, next);
+    let pick = this.#random() * sum;
+    for (const next of last.next) {
+      pick -= this.#appeal(car, next);
+      if (pick <= 0) return next;
+    }
+    return last.next[0];
+  }
+
+  #appeal(car: Car, next: Track): number {
+    if (next.bus && !car.track.bus) return 0.001;
+    // Once round is enough.
+    if (car.route.includes(next) || car.tail.includes(next)) return 0.001;
+    const road = next.isJunction ? next.next[0] : next;
+    let appeal = next.turn === 'u-turn' ? 0.01 : next.turn === 'straight' ? 1.6 : next.turn === 'around' ? 1.2 : 1;
+    if (road && !road.isJunction) {
+      // Main roads draw traffic, full ones and dead ends do not.
+      appeal *= road.limit / 13;
+      appeal /= 1 + (road.cars.length * 24) / road.length;
+      if (road.next.length === 0) appeal *= 0.15;
+    }
+    return appeal;
+  }
+
+  // --- Looking around ----------------------------------------------------------------------------
+
+  #look(car: Car, dt: number): void {
+    const { temper, v } = car;
+    const hurry = car.panic > 0;
+    const track = car.track;
+    this.#plan(car);
+    const reach = track.nearest(car.vehicle.position.x, car.vehicle.position.z, car.s, 1);
+    // The limit, bends on this lane and the next ones, and the weather.
+    const pace = temper.pace * this.pace * (hurry ? 1.45 : 1);
+    let wanted = Math.min(track.limit * pace, track.speedAt(Math.min(reach, car.s)) * Math.max(1, pace));
+    let start = track.length - car.s;
+    for (let i = 1; i < car.route.length && start < 70; i++) {
+      const next = car.route[i];
+      if (!next) break;
+      const bend = next.speedAt(0) * (hurry ? 1.2 : 1);
+      wanted = Math.min(wanted, Math.sqrt(bend * bend + 2 * EASY * Math.max(0, start - 1)));
+      start += next.length;
+    }
+    // Back to the lane without haste.
+    if (car.lost > 0.2) wanted = Math.min(wanted, 3.5);
+    let accel = free(v, wanted, temper.pull * (hurry ? 1.6 : 1));
+    car.reason = 'nothing';
+
+    const [lead, gap] = this.#leader(car);
+    if (lead) {
+      const headway = hurry ? 0.6 : temper.headway;
+      const behind = follow(v, gap, Math.max(0, lead.v), 2, headway, temper.pull);
+      if (behind < accel) {
+        accel = behind;
+        if (gap < 12) car.reason = lead.reason === 'signal' || lead.reason === 'turn' ? lead.reason : 'car';
+      }
+    }
+    accel = Math.min(accel, this.#lines(car, dt));
+    accel = Math.min(accel, this.#avoid(car, wanted));
+    car.accel = accel;
+    this.#overtake(car, lead, gap, wanted);
+    this.#signalTurns(car);
+    this.#wait(car, dt, lead, gap);
+  }
+
+  /** The next car on the way, and the metres between the two bumpers. */
+  readonly #found: [Car | undefined, number] = [undefined, Infinity];
+  #leader(car: Car): [Car | undefined, number] {
+    const found = this.#found;
+    found[0] = undefined;
+    found[1] = Infinity;
+    const see = 15 + car.v * 4;
+    let start = -car.s;
+    for (let i = 0; i < car.route.length && start < see; i++) {
+      const track = car.route[i];
+      if (!track) break;
+      for (const other of track.cars) {
+        if (other === car) continue;
+        const on = other.track === track ? other.s : other.fromS;
+        this.#consider(car, other, start + on);
+      }
+      // Those who have just turned off another way still stick out into this one.
+      for (const { track: sibling, split } of track.siblings) {
+        for (const other of sibling.cars) {
+          if (other !== car && other.track === sibling && other.s - other.half < split + 0.5) this.#consider(car, other, start + other.s);
+        }
+      }
+      if (found[0]) break;
+      start += track.length;
+    }
+    // Half in another lane, it has to mind those who are there too.
+    if (car.from) for (const other of car.from.cars) if (other !== car && other.track === car.from) this.#consider(car, other, other.s - car.fromS);
+    if (car.passing && Math.abs(car.wantedSide) > 1) {
+      const beside = car.wantedSide < 0 ? car.track.left : car.track.right;
+      if (beside) for (const other of beside.cars) if (other.track === beside) this.#consider(car, other, (other.s * car.track.length) / beside.length - car.s);
+    }
+    return found;
+  }
+
+  #consider(car: Car, other: Car, distance: number): void {
+    // Side by side after a lane change: the one with the lower number goes first.
+    if (distance < 0 || (distance < 0.5 && other.number > car.number)) return;
+    const gap = distance - car.half - other.half;
+    if (gap >= this.#found[1]) return;
+    this.#found[0] = other;
+    this.#found[1] = gap;
+  }
+
+  /** Signals, junctions and crossings. */
+  #lines(car: Car, dt: number): number {
+    const { v, half } = car;
+    // Where a driver has to know whether to stop.
+    const decide = (v * v) / (2 * EASY) + v * 0.5 + 3;
+    let accel = Infinity;
+    let start = -car.s;
+    let waiting = false;
+    for (let i = 0; i < car.route.length; i++) {
+      const track = car.route[i];
+      if (!track || start - half > decide) break;
+      const line = lineAt(track);
+      for (const stop of track.stops) {
+        const gap = start + stop.at - half;
+        if (stop === line || gap < -0.5 || gap > decide || !this.#mustStop(car, stop, gap)) continue;
+        accel = Math.min(accel, halt(v, gap));
+        if (accel < 0) car.reason = 'signal';
+      }
+      start += track.length;
+      const next = car.route[i + 1];
+      if (!next?.isJunction) continue;
+      const gap = start - half - (line ? track.length - line.at : 0.3);
+      if (gap > decide) break;
+      if (next.holders.includes(car)) {
+        // Allowed, but the lights may have changed before it got here.
+        if (line?.signal && gap > 1 && this.#outside.signal(line.signal) !== 2 && (v * v) / (2 * gap) < 2.6 && car.panic <= 0) this.#revoke(car, next);
+        else {
+          accel = Math.min(accel, this.#giveWay(car, next, start));
+          continue;
+        }
+      }
+      if (gap < -half) {
+        // Already past the line, for example after a crash.
+        this.#grant(car, next);
+        continue;
+      }
+      if (this.#mayEnter(car, next, start, line, i + 1)) {
+        this.#grant(car, next);
+        continue;
+      }
+      waiting = v < 0.4 && gap < 6;
+      accel = Math.min(accel, halt(v, Math.max(0, gap)));
+      break;
+    }
+    car.waited = waiting && car.reason !== 'signal' ? car.waited + dt : waiting ? 0 : Math.max(0, car.waited - dt * 3);
+    return accel;
+  }
+
+  #revoke(car: Car, track: Track): void {
+    if (car.leave.delete(track)) drop(track.holders, car);
+  }
+
+  #grant(car: Car, track: Track): void {
+    track.holders.push(car);
+    car.leave.set(track, ++this.#grants);
+  }
+
+  /** At a crossing between junctions. */
+  #mustStop(car: Car, stop: Stop, gap: number): boolean {
+    if (car.panic > 0) return false;
+    const needed = (car.v * car.v) / (2 * Math.max(gap, 0.3));
+    if (needed > 4.5) return false;
+    if (stop.signal) {
+      const state = this.#outside.signal(stop.signal);
+      return state !== 2 && !(state === 3 && needed > 2.4);
+    }
+    return stop.kind === 'zebra' && this.#outside.crossing(stop.id);
+  }
+
+  #mayEnter(car: Car, track: Track, start: number, line: Stop | undefined, index: number): boolean {
+    const { v, half, panic } = car;
+    if (line?.signal && panic <= 0) {
+      const state = this.#outside.signal(line.signal);
+      const gap = Math.max(0.3, start - half);
+      if (state !== 2 && !(state === 3 && (v * v) / (2 * gap) > 2.4)) {
+        car.reason = 'signal';
+        return false;
+      }
+    }
+    car.reason = 'turn';
+    // Everybody has to stop at a stop sign.
+    if (line?.kind === 'stop' && car.waited < 0.4 && panic <= 0) return false;
+    if (track.conflicts.length === 0) return true;
+    const patience = Math.max(0.3, 1.6 - car.waited * 0.06);
+    if (car.waited < 40 && !this.#hasRoom(car, track, index)) return false;
+    const top = Math.max(track.speedAt(0), 3);
+    for (const conflict of track.conflicts) {
+      const { other } = conflict;
+      const into = timeFor(start + conflict.from - half, v, top);
+      const out = latest(start + conflict.to + half, v, track.slowest);
+      for (const holder of other.holders) if (holder !== car && !this.#passes(car, holder, conflict, into, out, start + track.length)) return false;
+      // After somebody who has waited much longer.
+      for (let i = 0; i < other.comingCount; i++) {
+        const coming = other.coming[i];
+        if (coming && coming.distance < 9 && !car.track.isJunction && coming.car.waited > car.waited + 14 && !other.holders.includes(coming.car) && v < 9) return false;
+      }
+      if (panic > 0 || car.waited > 30 || other.rank <= track.rank) continue;
+      for (let i = 0; i < other.comingCount; i++) {
+        const coming = other.coming[i];
+        if (coming && coming.car !== car && !this.#leavesTime(coming, conflict, out + patience)) return false;
+      }
+    }
+    return true;
+  }
+
+  /** Whether a car with leave to go is out of the way before or after another needs the place. */
+  #passes({ v, half, waited }: Car, holder: Car, conflict: Conflict, into: number, out: number, remaining: number): boolean {
+    const { other } = conflict;
+    const at = holder.along(other);
+    if (at === undefined || at - holder.half > conflict.otherTo + 0.4) return true;
+    if (conflict.merges) {
+      // Into the same lane: behind it, with some room.
+      const space = remaining - (other.length - at) - holder.half - half;
+      if (space > 3 + Math.max(0, v - holder.v) * 2 && holder.v > 1) return true;
+      return -space - 2 * (holder.half + half) > 4 + Math.max(0, holder.v - v) * 2.5 + holder.v * 0.5 && v > 2;
+    }
+    // Both have waited for each other, or it has broken down.
+    if (waited > 20 && holder.v < 0.1 && at + holder.half < conflict.otherFrom) return true;
+    const top = Math.max(holder.v, conflict.other.speedAt(0), 3);
+    if (at + holder.half < conflict.otherFrom - 2 && out + Math.max(0.3, 0.8 - waited * 0.03) < timeFor(conflict.otherFrom - at - holder.half, holder.v, top)) return true;
+    // Or well before.
+    return holder.v > 2.5 && holder.accel > -1 && latest(conflict.otherTo - at + holder.half, holder.v, Math.min(holder.v, other.slowest)) + Math.max(0.5, 1.1 - waited * 0.03) < into;
+  }
+
+  #leavesTime({ car, distance }: Coming, conflict: Conflict, needed: number): boolean {
+    const { other } = conflict;
+    const line = lineAt(other.before[0]);
+    if (line?.signal && this.#outside.signal(line.signal) !== 2) return true;
+    // Held up by something else.
+    if (car.v < 0.5 && car.still > 2) return true;
+    return timeFor(distance + conflict.otherFrom - car.half, car.v, Math.max(car.v, other.limit * 0.8)) > needed;
+  }
+
+  /** Nobody drives into a junction that they cannot leave. */
+  #hasRoom(car: Car, track: Track, index: number): boolean {
+    if (track.turn === 'enter') {
+      // It must not have to stop with its tail across the entry.
+      let start = 0;
+      for (let i = index + 1; i < car.route.length && start < car.half * 3; i++) {
+        const next = car.route[i];
+        if (!next) break;
+        for (const other of next.cars) if (other.track === next && other.v < 2 && start + other.s - other.half < car.half * 2 + 1.5) return false;
+        start += next.length;
+      }
+    }
+    // On a roundabout the next exit is soon enough.
+    if (track.turn === 'around') return true;
+    let exit: Track | undefined;
+    for (let i = index + 1; i < car.route.length; i++) {
+      const next = car.route[i];
+      if (next && !next.isJunction) {
+        exit = next;
+        break;
+      }
+    }
+    if (!exit || exit.length < car.half * 2 + 2) return true;
+    let room = exit.length + 20;
+    for (const other of exit.cars) {
+      if (other === car) continue;
+      const on = other.track === exit ? other.s : other.fromS;
+      room = Math.min(room, on - other.half + Math.max(0, other.v - 1) * 3);
+    }
+    for (const before of exit.before) for (const other of before.holders) if (other !== car && other.track !== exit) room -= other.half * 2 + 2;
+    return room > car.half * 2 + 1;
+  }
+
+  /** Keeps out of the way of those who were allowed into the junction first, although it may go too. */
+  #giveWay(car: Car, track: Track, start: number): number {
+    const { v, half } = car;
+    const mine = car.leave.get(track) ?? 0;
+    const remaining = start + track.length;
+    const top = Math.max(track.speedAt(0), 3);
+    let accel = Infinity;
+    for (const { other, from, to, otherFrom, otherTo, merges } of track.conflicts) {
+      if (start + to + half < 0) continue;
+      const gap = start + from - half - 0.5;
+      for (const holder of other.holders) {
+        if (holder === car || (holder.v < 0.1 && holder.still > 12)) continue;
+        const at = holder.along(other);
+        if (at === undefined || at - holder.half > otherTo) continue;
+        const first = (holder.leave.get(other) ?? 0) < mine;
+        const inside = at + holder.half > otherFrom;
+        // Both have stood here for long: somebody has to begin.
+        if (car.stuck > 25 && holder.v < 0.1 && !first) continue;
+        if (merges) {
+          // Whoever is closer to the lane goes first, and the other one follows.
+          const ahead = remaining - (other.length - at);
+          if (ahead < 0 || (ahead === 0 && !first)) continue;
+          const space = ahead - half - holder.half;
+          if (space > 0) accel = Math.min(accel, follow(v, space, holder.v, 1.5, 0.7, car.temper.pull));
+          else if (gap > -0.5 && (first || inside)) accel = Math.min(accel, halt(v, Math.max(0, gap)));
+          continue;
+        }
+        if (gap < -0.5) continue;
+        if (!inside) {
+          if (!first) continue;
+          const fastest = Math.max(holder.v, other.speedAt(0), 3);
+          const clearAt = latest(otherTo - at + holder.half, holder.v, other.slowest);
+          if (timeFor(gap, v, top) > clearAt + 0.4 || latest(start + to + half, v, track.slowest) + 0.4 < timeFor(otherFrom - at - holder.half, holder.v, fastest)) continue;
+        }
+        accel = Math.min(accel, halt(v, Math.max(0, gap)));
+      }
+    }
+    return accel;
+  }
+
+  // --- Things in the way -------------------------------------------------------------------------
+
+  #avoid(car: Car, wanted: number): number {
+    const { things } = this;
+    const { x, z } = car.vehicle.position;
+    const { v, half } = car;
+    const own = car.size.width / 2;
+    const reach = Math.min(SIGHT, 18 + v * 3.2);
+    let accel = Infinity;
+    let left = 0;
+    let right = 0;
+    let [near, far] = [Infinity, -Infinity];
+    let stuckBehind = false;
+    for (let i = 0; i < things.count; i++) {
+      const thing = things.list[i];
+      if (!thing || thing.entity === car.vehicle.entity) continue;
+      const away = (thing.x - x) ** 2 + (thing.z - z) ** 2;
+      if (away > (reach + thing.long) ** 2) continue;
+      const at = this.#locate(car, thing);
+      if (at === undefined || Math.abs(there.y - thing.y) > 2.5) continue;
+      // Its shadow on the lane.
+      const along = Math.abs(thing.fx * there.tx + thing.fz * there.tz);
+      const across = Math.sqrt(Math.max(0, 1 - along * along));
+      const wide = along * thing.wide + across * thing.long;
+      const long = along * thing.long + across * thing.wide;
+      const gap = at - long - half;
+      const lead = thing.vx * there.tx + thing.vz * there.tz;
+      const drift = -thing.vx * there.tz + thing.vz * there.tx;
+      let aside = (thing.x - there.x) * -there.tz + (thing.z - there.z) * there.tx;
+      if (at + long + half < 0) continue;
+      const elbow = thing.kind === 'vehicle' ? ELBOW : 0.55;
+      const standing = thing.still > (thing.kind === 'vehicle' ? 1.2 : 2.5);
+      if (standing) {
+        // To be driven round.
+        const [passLeft, passRight] = [aside - wide - own - elbow, aside + wide + own + elbow];
+        if (passLeft < 0 && passRight > 0) {
+          left = Math.min(left, passLeft);
+          right = Math.max(right, passRight);
+          near = Math.min(near, gap);
+          far = Math.max(far, at + long + half);
+        }
+      } else if (gap > 0) {
+        // Where it will be when the car gets there.
+        const time = Math.min(1.8, gap / Math.max(v, 2));
+        const later = aside + drift * time;
+        if (Math.sign(later) !== Math.sign(aside) || Math.abs(later) < Math.abs(aside)) aside = Math.abs(later) < wide || later * aside < 0 ? 0 : later;
+      }
+      // How far to the side the car will be by then.
+      const settled = Math.exp(-Math.max(0, gap) / Math.max(5, v * 1.3));
+      const side = car.wantedSide + (car.offset - car.wantedSide) * settled;
+      if (Math.abs(aside - side) > wide + own + (standing ? 0.12 : elbow * 0.8)) continue;
+      // Beside it already: carry on slowly.
+      if (gap < -half) {
+        accel = Math.min(accel, free(v, 2.5, 1));
+        continue;
+      }
+      // Standing traffic wants room to steer out.
+      const space = standing && thing.kind === 'vehicle' ? 3.6 : 1.6;
+      const stop = follow(v, gap, clamp(lead, 0, 30), space, 0.7, car.temper.pull);
+      if (stop < accel) {
+        accel = stop;
+        if (stop < 0.2) {
+          car.reason = 'thing';
+          stuckBehind = true;
+        }
+      }
+    }
+    if (near === Infinity) {
+      if (car.wantedSide !== 0 && !car.from) car.wantedSide = 0;
+      car.passing = false;
+    } else {
+      this.#pass(car, left, right, near, far, wanted);
+      // Slowly past.
+      if (car.wantedSide !== 0 && near < 25) accel = Math.min(accel, free(v, 6.5, car.temper.pull));
+    }
+    if (stuckBehind && !car.passing && v < 0.3 && car.stuck > 3 + car.temper.nerve * 5) this.#honk(car, 0.5 + car.temper.nerve);
+    return accel;
+  }
+
+  /** Finds a thing beside the route. Leaves the nearest place on the route in `there` and returns the metres to it. */
+  #locate(car: Car, thing: Thing): number | undefined {
+    let start = -car.s;
+    let best: number | undefined;
+    let least = 36;
+    for (let i = 0; i < car.route.length && start < SIGHT; i++) {
+      const track = car.route[i];
+      if (!track) break;
+      const [from, to] = [Math.max(0, -start - 8), Math.min(track.length, SIGHT - start + 8)];
+      if (to > from) {
+        const s = track.nearest(thing.x, thing.z, (from + to) / 2, (to - from) / 2);
+        track.at(s, here);
+        const away = (here.x - thing.x) ** 2 + (here.z - thing.z) ** 2;
+        if (away < least) {
+          least = away;
+          best = start + s;
+          Object.assign(there, here);
+        }
+      }
+      start += track.length;
+    }
+    return best;
+  }
+
+  /** Steers round what stands in the way, on the side with less to do and enough room. */
+  #pass(car: Car, left: number, right: number, near: number, far: number, wanted: number): void {
+    const { track, v } = car;
+    const own = car.size.width / 2;
+    const room = track.width / 2;
+    if (near > 12 + v * 2.2) return;
+    // The kerb is on the left, unless there is another lane.
+    const leftmost = track.left && !track.left.bus ? -track.width : own - room - 0.15;
+    const rightmost = track.right ? track.width : track.opposite ? track.width + track.opposite.width / 2 - own : room - own + 0.1;
+    const fitsLeft = left >= leftmost;
+    const fitsRight = right <= rightmost;
+    if (!fitsLeft && !fitsRight) {
+      if (!car.from) car.wantedSide = 0;
+      car.passing = false;
+      return;
+    }
+    const goLeft = fitsLeft && (!fitsRight || -left < right);
+    const side = goLeft ? left : right;
+    const outside = Math.abs(side) + own > room + 0.35;
+    if (!outside || car.passing) {
+      car.wantedSide = side;
+      if (outside) car.passing = true;
+      return;
+    }
+    if (this.#isClear(car, goLeft ? track.left : (track.right ?? track.opposite), far, goLeft || track.right !== undefined, wanted)) {
+      car.passing = true;
+      car.wantedSide = side;
+    } else car.wantedSide = 0;
+  }
+
+  /** Whether the lane beside is free for as long as it takes to go past something that ends `far` metres ahead. */
+  #isClear(car: Car, beside: Track | undefined, far: number, same: boolean, wanted: number): boolean {
+    if (!beside) return true;
+    const { x, z } = car.vehicle.position;
+    const s = beside.nearest(x, z, beside.length / 2, beside.length);
+    const time = timeFor(far + 4, car.v, Math.min(6.5, Math.max(3, wanted)));
+    const patience = Math.max(0.5, 2 - car.stuck * 0.06);
+    for (const other of beside.cars) {
+      if (other.track !== beside) continue;
+      if (same) {
+        const gap = other.s - s;
+        if (gap > -(other.half + car.half + 2 + Math.max(0, other.v - car.v) * 3) && gap < car.half + other.half + 2) return false;
+      } else {
+        const gap = s - other.s;
+        if (gap > -car.half && gap < far + 5 + (time + patience) * Math.max(other.v, other.accel > 0 ? 4 : 0)) return false;
+      }
+    }
+    if (same) return true;
+    // Those who are about to turn into it.
+    const left = s - far - 5;
+    for (const before of beside.before) {
+      for (const holder of before.holders) if (left - (time + patience) * Math.max(holder.v, 4) < 0) return false;
+      for (const other of before.cars) if (left - (time + patience) * Math.max(other.v, 4) < 0) return false;
+    }
+    return true;
+  }
+
+  /** On a road with more lanes: moves over if the one beside is faster, and back to the left when it is free. */
+  #overtake(car: Car, lead: Car | undefined, gap: number, wanted: number): void {
+    const { track } = car;
+    if (car.from || track.isJunction || car.passing || car.v < 3 || track.length - car.s < 55 + car.v * 3 || car.s < 12) return;
+    const slow = lead !== undefined && gap < 12 + car.v * 2.5 && lead.v < wanted * 0.82;
+    let target: Track | undefined;
+    if (slow) target = track.right && !track.right.bus ? track.right : track.left;
+    else if (track.left && (!lead || gap > 40) && this.#random() < 0.02) target = track.left;
+    if (!target || target.bus || target.next.length === 0) return;
+    const { x, z } = car.vehicle.position;
+    const s = target.nearest(x, z, car.s, 30);
+    for (const other of target.cars) {
+      const on = (other.track === target ? other.s : other.fromS) - s;
+      const room = car.half + other.half + 4;
+      if (on >= 0 ? on < room + Math.max(0, car.v - other.v) * 3 + car.v * 0.5 : -on < room + Math.max(0, other.v - car.v) * 4 + other.v * 0.7) return;
+      if (slow && on > 0 && on < 45 && lead && other.v < lead.v + 1) return;
+    }
+    // Only the lane changes. Where it is now becomes a distance from the middle of the new one.
+    for (const each of car.route) this.#revoke(car, each);
+    car.from = track;
+    car.fromS = car.s;
+    car.route.length = 0;
+    car.route.push(target);
+    car.indicator = target === track.right ? 'right' : 'left';
+    car.side = car.offset = target.aside(x, z, s, here);
+    car.wantedSide = 0;
+    car.s = s;
+    this.#plan(car);
+    this.#touch(target).cars.push(car);
+  }
+
+  #signalTurns(car: Car): void {
+    if (car.from) return;
+    car.indicator = 'off';
+    if (car.passing) {
+      if (Math.abs(car.wantedSide - car.side) > 0.4) car.indicator = car.wantedSide > car.side ? 'right' : 'left';
+      return;
+    }
+    let start = -car.s;
+    for (let i = 0; i < car.route.length && start < 12 + car.v * 2.6; i++) {
+      const track = car.route[i];
+      if (!track) return;
+      if (track.turn === 'left' || track.turn === 'right') {
+        car.indicator = track.turn;
+        return;
+      }
+      if (track.turn === 'u-turn') car.indicator = 'right';
+      // Off the roundabout to the left, as in the Highway Code.
+      if (track.turn === 'leave' && start < 9) car.indicator = 'left';
+      if (car.indicator !== 'off') return;
+      start += track.length;
+    }
+  }
+
+  /** Counts how long it has stood, and what for. */
+  #wait(car: Car, dt: number, lead: Car | undefined, gap: number): void {
+    if (car.v > 0.5) {
+      car.still = car.stuck = car.jammed = 0;
+      // Under way again.
+      if (car.v > 4 && car.lost === 0) car.tries = 0;
+      return;
+    }
+    car.still += dt;
+    if (car.reason === 'signal') car.stuck = 0;
+    else car.stuck += dt;
+    if (!car.vehicle.kinematic && car.backing <= 0) this.#free(car, dt);
+    // Behind someone who does not go when they could.
+    if (lead && gap < 5 && lead.still > 4 && lead.reason === 'nothing' && car.still > 4) this.#honk(car, 0.4);
+  }
+
+  /** Backs out if it drives against something, or has stood nose to nose with a car for a while. */
+  #free(car: Car, dt: number): void {
+    const pushes = car.accel > 0.3 && car.aim > 0.5;
+    const blocked = car.reason === 'thing' && car.stuck > 9 + car.temper.nerve * 6 && !car.passing;
+    car.jammed = pushes ? car.jammed + dt : 0;
+    if (car.jammed < 2 && !blocked) return;
+    car.jammed = car.stuck = 0;
+    if (++car.tries > MOST_TRIES) {
+      this.giveUp(car);
+      return;
+    }
+    if (this.#isFreeBehind(car)) car.backing = 1.3 + car.tries * 0.4;
+  }
+
+  /** Whether it can reverse a few metres. */
+  #isFreeBehind(car: Car): boolean {
+    const { x, z } = car.vehicle.position;
+    car.track.at(car.s, here);
+    for (const other of this.cars) {
+      if (other === car) continue;
+      const [dx, dz] = [other.vehicle.position.x - x, other.vehicle.position.z - z];
+      const back = -(dx * here.tx + dz * here.tz);
+      if (back > 0 && back < car.half + other.half + 2.5 && Math.abs(-dx * here.tz + dz * here.tx) < 1.8) return false;
+    }
+    return true;
+  }
+
+  /** The driver does not get any further. It stands there until nobody looks. */
+  giveUp(car: Car): void {
+    car.mood = 'left';
+    car.vehicle.setKinematic(false);
+    pedals.brake = 1;
+    car.vehicle.setControls(pedals);
+    car.vehicle.lights.indicators = 'hazard';
+    this.#letGo(car);
+  }
+
+  #honk(car: Car, seconds: number): void {
+    if (car.hush > 0) return;
+    car.hush = 9 + (1 - car.temper.nerve) * 16;
+    car.horn = seconds;
+    this.hooks.horn?.(car, seconds);
+  }
+
+  /** Lets others make a driver sound the horn. */
+  honk(car: Car, seconds: number): void {
+    this.#honk(car, seconds);
+  }
+
+  // --- Moving ------------------------------------------------------------------------------------
+
+  #move(car: Car, dt: number): void {
+    const { vehicle } = car;
+    car.panic = Math.max(0, car.panic - dt);
+    car.horn = Math.max(0, car.horn - dt);
+    car.hush = Math.max(0, car.hush - dt);
+    if (car.mood === 'left') return;
+    if (car.mood === 'stopped' && (car.shaken -= dt) <= 0) car.mood = 'drives';
+    vehicle.lights.indicators = car.mood === 'stopped' ? 'hazard' : car.indicator;
+
+    this.#steerAside(car, dt);
+    if (vehicle.kinematic) {
+      car.v = Math.max(0, car.v + car.accel * dt);
+      if (car.v < 0.05 && car.accel <= 0) car.v = 0;
+      car.aim = car.v;
+      car.s += car.v * dt;
+      if (car.from) car.fromS += car.v * dt;
+      car.offset = car.side;
+      if (!this.#advance(car)) return;
+      this.#glide(car, dt);
+    } else {
+      this.#steering.locate(car, dt);
+      if (!this.#advance(car)) return;
+      this.#steering.drive(car, dt);
+    }
+    if (car.from && Math.abs(car.offset) < 1.1) {
+      car.from = undefined;
+      car.indicator = 'off';
+    }
+  }
+
+  /** Moves smoothly towards the side where it should be, and no faster than the wheels would allow. */
+  #steerAside(car: Car, dt: number): void {
+    const most = Math.min(1.9, car.v * 0.24);
+    const pull = (car.wantedSide - car.side) * 1.5 - car.sideSpeed * 2.4;
+    car.sideSpeed = clamp(car.sideSpeed + pull * dt, -most, most);
+    car.side += car.sideSpeed * dt;
+  }
+
+  /** Goes on to the next lane at the end of this one. Returns false if the car is gone. */
+  #advance(car: Car): boolean {
+    while (car.s > car.track.length) {
+      const old = car.track;
+      if (car.route.length < 2) {
+        this.hooks.end?.(car);
+        return false;
+      }
+      car.s -= old.length;
+      car.route.shift();
+      car.tail.unshift(old);
+      // Nobody changes lanes over a junction.
+      if (car.from) car.from = undefined;
+      this.#plan(car);
+    }
+    let since = car.s;
+    let kept = 0;
+    for (const track of car.tail) {
+      if (since < car.half + 0.4) kept++;
+      else this.#revoke(car, track);
+      since += track.length;
+    }
+    car.tail.length = kept;
+    return true;
+  }
+
+  /** Puts a car that is far from the player on its line. The two axles are on it, so it turns like a real one. */
+  #glide(car: Car, dt: number): void {
+    const base = car.size.wheelbase / 2;
+    this.#ahead(car, base, place);
+    this.#ahead(car, -base, ahead);
+    const [dx, dy, dz] = [place.x - ahead.x, place.y - ahead.y, place.z - ahead.z];
+    const size = Math.hypot(dx, dy, dz) || 1;
+    ahead.x = (place.x + ahead.x) / 2;
+    ahead.y = (place.y + ahead.y) / 2;
+    ahead.z = (place.z + ahead.z) / 2;
+    place.x = dx / size;
+    place.y = dy / size;
+    place.z = dz / size;
+    // Points the way it slides.
+    if (car.v > 0.5 && dt > 0) {
+      const lean = clamp(car.sideSpeed / car.v, -0.3, 0.3);
+      const [fx, fz] = [place.x, place.z];
+      place.x = fx - fz * lean;
+      place.z = fz + fx * lean;
+      const flat = Math.hypot(place.x, place.y, place.z);
+      place.x /= flat;
+      place.y /= flat;
+      place.z /= flat;
+    }
+    pedals.brake = car.accel < -0.6 || car.v < 0.2 ? 0.3 : 0;
+    car.vehicle.setControls(pedals);
+    car.vehicle.follow(ahead, place);
+  }
+
+  /** A point of its line `distance` metres ahead of its middle, or behind it. */
+  #ahead(car: Car, distance: number, out: Vec3): void {
+    let s = car.s + distance;
+    let track = car.track;
+    if (s < 0) {
+      const [last] = car.tail;
+      if (last) {
+        track = last;
+        s += last.length;
+      }
+    } else {
+      for (let i = 1; s > track.length && i < car.route.length; i++) {
+        s -= track.length;
+        track = car.route[i] ?? track;
+      }
+    }
+    track.at(s, here);
+    out.x = here.x - here.tz * car.side;
+    out.y = here.y;
+    out.z = here.z + here.tx * car.side;
+  }
+
+  /** Full physics near the player, and following a line elsewhere. */
+  setReal(car: Car, real: boolean): void {
+    const { vehicle } = car;
+    if (real === !vehicle.kinematic) return;
+    if (!real && (car.lost > 0 || car.backing > 0 || Math.abs(car.offset - car.side) > 0.6 || car.mood === 'left')) return;
+    car.aim = car.v;
+    car.last.known = false;
+    vehicle.setKinematic(!real);
+  }
+
+  /** Puts a car that has been pushed off its lane on the nearest one that goes its way. */
+  rejoin(car: Car, track: Track, s: number): void {
+    this.#letGo(car);
+    car.route.length = car.tail.length = 0;
+    car.route.push(track);
+    car.from = undefined;
+    car.s = s;
+    const { x, z } = car.vehicle.position;
+    car.offset = car.side = track.aside(x, z, s, here);
+    car.sideSpeed = car.wantedSide = 0;
+    car.passing = false;
+    car.lost = 0;
+    this.#plan(car);
+  }
+}
+
+/** For cars on a line, whose brake lights still have to work. */
+const pedals = { throttle: 0, brake: 0, steer: 0, handbrake: false };
+
+function drop(list: Car[], car: Car): void {
+  const at = list.indexOf(car);
+  if (at >= 0) list.splice(at, 1);
+}
