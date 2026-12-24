@@ -50,7 +50,7 @@ To see the finished lighting on a whole street, by day, at night and in the rain
 
 To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall with stairs, slopes, gaps, walls, ladders and a pool. Its menu takes you to each of them.
 
-To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+To drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
 
@@ -171,7 +171,7 @@ These are set up, but do nothing in the game until there are cars and weapons. T
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 
-[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track.
+[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 

@@ -26,7 +26,6 @@ import { HANDLING, type Handling } from '../../vehicles/physics/handling.ts';
 import { RoadVehicle } from '../../vehicles/physics/vehicle.ts';
 import { streaming } from '../../world/streaming/index.ts';
 import { installOverlay } from '../overlay.ts';
-import { CarModel } from './car-model.ts';
 import { ChaseView } from './chase.ts';
 import { Course, START } from './course.ts';
 import { TyreMarks } from './marks.ts';
@@ -91,13 +90,12 @@ function nearestLane(x: number, z: number): Spot {
   return best;
 }
 
-/** Drives the player's car, and draws all cars. */
+/** Drives the player's car. */
 class Drive implements System {
   #world: World | undefined;
   #chase: ChaseView | undefined;
   readonly #marks = new TyreMarks();
   readonly #controls: DriveControls = { throttle: 0, brake: 0, steer: 0, handbrake: false };
-  readonly #models = new Map<Vehicle, CarModel>();
   readonly #crowd: Vehicle[] = [];
   #time = 0;
   /** Fixed steps so far. A slow computer runs fewer than 60 a second. */
@@ -121,23 +119,6 @@ class Drive implements System {
     return this.#world;
   }
 
-  #add(model: string, spot: Spot, beams: boolean): Vehicle {
-    const vehicle = vehicles.spawn(model, spot, spot.heading);
-    const handling = HANDLING.get(model);
-    if (handling) {
-      const drawn = new CarModel(vehicle, handling, [...HANDLING.keys()].indexOf(model) + Math.floor(this.#models.size / 3), beams);
-      this.#own.scene.add(drawn.object);
-      this.#models.set(vehicle, drawn);
-    }
-    return vehicle;
-  }
-
-  #remove(vehicle: Vehicle): void {
-    this.#models.get(vehicle)?.dispose();
-    this.#models.delete(vehicle);
-    vehicles.remove(vehicle.entity);
-  }
-
   /** Swaps the player's car for another in the same place. */
   use(model: string): void {
     const { player, events } = this.#own;
@@ -146,9 +127,9 @@ class Drive implements System {
     if (old) {
       spot = this.#spotOf(old);
       events.emit('vehicleExited', { vehicle: old.entity, occupant: player, seat: 0 });
-      this.#remove(old);
+      vehicles.remove(old.entity);
     }
-    const car = this.#add(model, spot, true);
+    const car = vehicles.spawn(model, spot, spot.heading);
     car.occupants[0] = player;
     car.lights.head = clock.hours < 7 || clock.hours > 17;
     this.car = car;
@@ -183,14 +164,14 @@ class Drive implements System {
   }
 
   crowd(on: boolean): void {
-    for (const vehicle of this.#crowd.splice(0)) this.#remove(vehicle);
+    for (const vehicle of this.#crowd.splice(0)) vehicles.remove(vehicle.entity);
     if (!on) return;
     const models = [...HANDLING.keys()];
     const near = this.car?.position ?? START;
     for (let i = 0; i < TEST_CARS - 1; i++) {
       const [column, row] = [(i % 8) - 3.5, Math.floor(i / 8)];
       const spot = inTown ? nearestLane(near.x + column * 45, near.z + (row - 2) * 45) : { x: column * 15, y: 0, z: -10 - row * 24, heading: 0 };
-      const vehicle = this.#add(models[i % models.length] ?? '', spot, false);
+      const vehicle = vehicles.spawn(models[i % models.length] ?? '', spot, spot.heading);
       vehicle.setControls({ throttle: 0.55, brake: 0, steer: i % 2 === 0 ? 0.8 : -0.8, handbrake: false });
       this.#crowd.push(vehicle);
     }
@@ -210,8 +191,7 @@ class Drive implements System {
     this.#marks.add(car);
   }
 
-  update(_dt: number, alpha: number): void {
-    for (const model of this.#models.values()) model.update(alpha);
+  update(): void {
     if (this.car) showDials(this.car);
   }
 
