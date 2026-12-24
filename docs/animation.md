@@ -27,7 +27,9 @@ In every frame, move and turn `person.object`, and tell the animator:
 | `crouched` | |
 | `aim` | `active`, and `yaw` (to the left) and `pitch` (up) in radians, from the way the character faces |
 | `lookAt` | A place in the world, or undefined |
-| `hands` | Where the left and right hand must be, such as on a steering wheel. `grip` closes the fingers. |
+| `hands` | Where the left and right hand must be, such as on a door. `grip` closes the fingers. `fist` closes them round something, such as a steering wheel |
+| `ankles` | Where the left and right ankle must be, such as at the pedals |
+| `hips` | Where the hips must be, seen from the object, whatever the clip says. For seats |
 | `support` | Where the left hand holds a rifle, in the space of its grip |
 | `ground` | A function that finds the ground at a place, for slopes, kerbs and steps. Without it the ground is flat. |
 | `override` | Changes the finished pose, such as for a ragdoll. Call `ease` when it starts and ends. |

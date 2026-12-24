@@ -1,5 +1,5 @@
 /** How things lie in the right hand. */
-import { Object3D, Quaternion, type Skeleton, Vector3 } from 'three/webgpu';
+import { Matrix4, Object3D, Quaternion, type Skeleton, Vector3 } from 'three/webgpu';
 import { addClip, type ClipLibrary } from './clips.ts';
 import type { ClipName } from './names.ts';
 import { ALL_BONES, bone, clearPose, createPose, finishPose } from './pose.ts';
@@ -47,4 +47,35 @@ export function pointing(rig: Rig, grip: Object3D, out: Vector3): Vector3 {
   return out.set(0, 0, -1).applyQuaternion(grip.quaternion).applyQuaternion(spin.fromArray(rig.turn, HAND * 4));
 }
 
+/** A hand as it rests: which way it points, and where the middle of its fist is, from the wrist. */
+export interface Fist {
+  /** From rest to a hand with its knuckles towards -z and its thumb towards +y. */
+  readonly level: Quaternion;
+  readonly middle: Vector3;
+}
+
+/** `side` is 0 for the left hand. */
+export function fistOf({ joints }: Rig, side: number): Fist {
+  const name = side === 0 ? 'Left' : 'Right';
+  const wrist = new Vector3().fromArray(joints, bone(`${name}Hand`) * 3);
+  const at = (finger: string): Vector3 => new Vector3().fromArray(joints, bone(`${name}Hand${finger}1`) * 3).sub(wrist);
+  const middle = at('Middle');
+  const along = middle.clone().normalize();
+  const palm = at('Index').sub(at('Pinky')).cross(along).normalize();
+  const thumb = along.clone().cross(palm).normalize();
+  const level = new Quaternion().setFromRotationMatrix(basis.makeBasis(right.crossVectors(along, thumb), thumb, back.copy(along).negate())).invert();
+  middle.multiplyScalar(0.85).addScaledVector(palm, side === 0 ? -DEPTH : DEPTH);
+  return { level, middle };
+}
+
+/** The turn from rest of a hand whose knuckles point along `along` and whose thumb is towards `thumb`. */
+export function holdRound({ level }: Fist, along: Vector3, thumb: Vector3, out: Quaternion): Quaternion {
+  back.copy(along).negate().normalize();
+  right.crossVectors(thumb, back).normalize();
+  up.crossVectors(back, right);
+  return out.setFromRotationMatrix(basis.makeBasis(right, up, back)).multiply(level);
+}
+
+const basis = new Matrix4();
+const [right, up, back] = [new Vector3(), new Vector3(), new Vector3()];
 const spin = new Quaternion();

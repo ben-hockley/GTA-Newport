@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doors – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 270px; box-sizing: border-box; }
+      #panel[hidden] { display: none; }
+      #panel .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>Click the picture, then walk up to a vehicle and press F to get in or out. From the left: a hatchback, a locked saloon, a van, a saloon with someone in it, and a hatchback whose right door is against a wall.</p>
+      <p>W A S D drive, Space is the handbrake, V changes the camera, C looks back, H switches the lights. F at speed jumps out. Esc frees the mouse and pauses.</p>
+      <div class="buttons"><button id="reset" type="button">Put everything back</button></div>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/doors/main.ts"></script>
+  </body>
+</html>

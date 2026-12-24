@@ -142,6 +142,16 @@ export class Motor {
     body.commit(true);
   }
 
+  /** Puts the player somewhere with a speed, such as out of a moving car. They cannot steer for `stunned` seconds. */
+  launch(feet: Readonly<Vec3>, heading: number, velocity: Readonly<Vec3> | undefined, stunned: number): void {
+    this.place(feet, heading);
+    this.#stunned = stunned;
+    if (!velocity) return;
+    this.#plan.copy(velocity);
+    this.#speed = Math.max(0, -(velocity.x * Math.sin(heading) + velocity.z * Math.cos(heading)));
+    if (velocity.y > 0) this.#lift();
+  }
+
   #stop(): void {
     this.velocity.set(0, 0, 0);
     this.#plan.set(0, 0, 0);
@@ -346,7 +356,7 @@ export class Motor {
       const left = this.#takeOff + HIGHEST_CLIMB - this.body.position.y;
       if (this.#overcome(intent, 0.35, Math.min(left, 1.7))) return;
     }
-    const push = Math.min(1, Math.hypot(intent.x, intent.z));
+    const push = this.#stunned > 0 ? 0 : Math.min(1, Math.hypot(intent.x, intent.z));
     if (push > 0.05) {
       const top = Math.max(2.4, Math.hypot(plan.x, plan.z));
       plan.x += intent.x * 5 * dt;

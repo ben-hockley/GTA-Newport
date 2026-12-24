@@ -26,11 +26,12 @@ export class Graphics {
     this.#renderer = renderer;
   }
 
-  /** Returns a function that goes back to plain drawing. */
+  /** Returns a function that goes back to what drew before. */
   setDraw(draw: Draw): () => void {
+    const before = this.#draw;
     this.#draw = draw;
     return () => {
-      if (this.#draw === draw) this.#draw = plain;
+      if (this.#draw === draw) this.#draw = before;
     };
   }
 

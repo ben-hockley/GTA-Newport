@@ -1,5 +1,6 @@
 import type { Collider } from '@dimforge/rapier3d-compat';
 import { Object3D, Quaternion, Vector3 } from 'three/webgpu';
+import { actors } from '../../engine/actors.ts';
 import { ShoulderView } from '../../engine/camera/shoulder.ts';
 import type { EntityId, Interactable, System, Vec3, World } from '../../engine/contracts.ts';
 import { graphics } from '../../engine/graphics.ts';
@@ -10,12 +11,14 @@ import { SystemOrder, systems } from '../../engine/registry.ts';
 import { type StepSurface, sounds } from '../../engine/sounds.ts';
 import { gameState } from '../../engine/state.ts';
 import { onTeleport } from '../../engine/teleport.ts';
+import { vehicles } from '../../engine/vehicles.ts';
 import { CharacterAnimator } from '../animation/animator.ts';
 import { loadClips } from '../animation/clips.ts';
 import { animators } from '../animation/crowd.ts';
 import type { Ground } from '../animation/feet.ts';
 import { PLAYER } from '../appearance/outfits.ts';
 import type { Person } from '../appearance/person.ts';
+import { PlayerActor } from './actor.ts';
 import { fallDamage } from './fall.ts';
 import { HARD_LANDING, type Intent, Motor } from './motor.ts';
 import { PlayerPose } from './pose.ts';
@@ -67,7 +70,11 @@ class Player implements System {
   readonly #foot = new Vector3();
   readonly #goal = new Vector3().copy(START);
   #arriving = SETTLE;
+  #actor: PlayerActor | undefined;
+  /** In a vehicle. */
   #driving = false;
+  /** Whether whoever put the player into the vehicle also takes them out again. */
+  #led = false;
   #subject: ShoulderView['subject'];
 
   #nearest: Interactable | undefined;
@@ -113,6 +120,11 @@ class Player implements System {
 
     const view = new ShoulderView(world.physics, world.input, world.settings);
     this.#view = view;
+    const actor = new PlayerActor(world.player, animator, clips, motor, view);
+    actor.onRelease = () => {
+      this.#comeBack(world, motor);
+    };
+    this.#actor = actor;
     this.#subject = { feet: new Vector3(), shoulders: SHOULDERS.standing, heading: 0, speed: 0, sprint: 0, body: motor.body.rigid };
 
     motor.events.began = (_, script) => {
@@ -125,12 +137,13 @@ class Player implements System {
       this.#land(world, speed, rolling);
     };
     this.#stop = [
+      actors.add(actor),
       world.camera.pushView(view),
       onTeleport((position) => {
         this.#arrive(position);
       }),
-      world.events.on('vehicleEntered', ({ occupant }) => {
-        if (occupant === world.player) this.#sit();
+      world.events.on('vehicleEntered', ({ vehicle, occupant }) => {
+        if (occupant === world.player) this.#sit(world, vehicle);
       }),
       world.events.on('vehicleExited', ({ vehicle, occupant }) => {
         if (occupant === world.player) this.#getOut(world, vehicle);
@@ -139,8 +152,12 @@ class Player implements System {
   }
 
   fixedUpdate(dt: number): void {
-    const [world, motor, view, pose] = [this.#world, this.#motor, this.#view, this.#pose];
-    if (!world || !motor || !view || !pose || this.#driving) return;
+    const [world, motor, view, pose, actor] = [this.#world, this.#motor, this.#view, this.#pose, this.#actor];
+    if (!world || !motor || !view || !pose || !actor) return;
+    if (actor.held) {
+      this.#follow(actor);
+      return;
+    }
     if (this.#arriving > 0) {
       if (--this.#arriving === 0) this.#appear(world, motor);
       return;
@@ -148,6 +165,7 @@ class Player implements System {
     const { input } = world;
     if (input.pressed('changeCamera')) view.next();
     this.#read(world, view.yaw);
+    actor.lead(this.#intent);
     motor.step(dt, this.#intent);
     this.#interact(world, motor);
     pose.step(dt);
@@ -158,7 +176,14 @@ class Player implements System {
 
   update(dt: number, alpha: number): void {
     const [motor, view, person, animator, subject] = [this.#motor, this.#view, this.#person, this.#animator, this.#subject];
-    if (!motor || !view || !person || !animator || !subject || this.#driving || this.#arriving > 0) return;
+    if (!motor || !view || !person || !animator || !subject) return;
+    if (this.#actor?.held) {
+      this.#prompt?.show('');
+      subject.feet.copy(person.object.position);
+      subject.speed = subject.sprint = 0;
+      return;
+    }
+    if (this.#arriving > 0) return;
     this.#transform.apply(follower, alpha);
     this.#drawn.apply(person.object, alpha);
     subject.feet.copy(follower.position);
@@ -247,7 +272,7 @@ class Player implements System {
   // --- Coming and going -----------------------------------------------------------------------
 
   #arrive(position: Readonly<Vec3>): void {
-    if (this.#driving) return;
+    if (this.#actor?.held) return;
     this.#goal.copy(position);
     this.#arriving = SETTLE;
     // Streaming loads the surroundings of the transform.
@@ -289,26 +314,55 @@ class Player implements System {
     }
   }
 
-  /** Until #24 shows the player at the wheel, they are not in the world while they drive. */
-  #sit(): void {
-    this.#driving = true;
-    if (this.#motor) this.#motor.body.enabled = false;
-    if (this.#person) this.#person.object.visible = false;
-    this.#prompt?.show('');
+  /** Someone else moves the player, who is wherever they are drawn. */
+  #follow({ object }: PlayerActor): void {
+    if (this.#driving) return;
+    this.#transform.record(object.position, object.quaternion);
   }
 
-  /** Beside the driver's door. `teleportPlayer` right after this event puts the player somewhere else. */
+  /** From now on the player is where the vehicle is. `src/vehicles/interaction/` shows them in their seat. */
+  #sit(world: World, vehicle: EntityId): void {
+    const actor = this.#actor;
+    if (!actor) return;
+    this.#driving = true;
+    this.#led = actor.held;
+    if (!actor.held) actor.hold();
+    const own = vehicles.of(vehicle);
+    actor.object.visible = own !== undefined;
+    if (own) world.attach(world.player, 'transform', own);
+  }
+
   #getOut(world: World, vehicle: EntityId): void {
-    const motor = this.#motor;
-    if (!motor || !this.#driving) return;
+    const actor = this.#actor;
+    if (!actor || !this.#driving) return;
     this.#driving = false;
-    motor.body.enabled = true;
     const from = world.get(vehicle, 'transform') ?? this.#transform;
+    if (this.#led) {
+      this.#transform.snap(actor.object.position, actor.object.quaternion);
+      world.attach(world.player, 'transform', this.#transform);
+      return;
+    }
+    // Nobody will take them to a place, so they appear beside the driver's door. `teleportPlayer` right after this
+    // event puts them somewhere else.
     this.#place.set(1.6, 0.3, 0).applyQuaternion(this.#rotation.copy(from.rotation)).add(from.position);
     const { x, y, z, w } = this.#rotation;
-    motor.heading = Math.atan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y));
+    const place = this.#place.clone();
+    actor.release({ feet: place, heading: Math.atan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y)) });
+    this.#view?.cut();
+    this.#arrive(place);
+  }
+
+  /** On their own feet again, where whoever held them has put them. */
+  #comeBack(world: World, motor: Motor): void {
+    const actor = this.#actor;
+    if (!actor) return;
+    this.#driving = false;
+    if (this.#pose) this.#pose.offset = 0;
+    this.#rotation.setFromAxisAngle(UP, motor.heading);
+    this.#transform.snap(motor.body.position, this.#rotation);
+    this.#drawn.snap(motor.body.position, this.#rotation);
     world.attach(world.player, 'transform', this.#transform);
-    this.#arrive(this.#place);
+    actor.object.visible = true;
   }
 }
 
