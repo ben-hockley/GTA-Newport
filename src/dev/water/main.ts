@@ -5,8 +5,8 @@
  * `17:30`, `weather` one of the sky's, `drop` one of `car`, `person` or `crate` to throw in at once, and `panel=0`
  * hides the panel. For example: `npm run shot -- --page "/dev/water?view=piers&tide=low&panel=0"`.
  *
- * The speed test draws the finished picture with and without the river in turns, in every view. The difference is what
- * the river costs, reflections and foam included. `?measure` starts it at once.
+ * The speed test draws the finished picture with the river, without its reflections and without any of it in turns, in
+ * every view. `riverMs` is the difference between the first and the last, foam left out. `?measure` starts it at once.
  */
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GPUTimer, PerspectiveCamera, WebGPURenderer } from 'three/webgpu';
@@ -44,7 +44,10 @@ function find<T extends Element>(selector: string, type: new () => T): T {
 }
 
 const query = new URLSearchParams(location.search);
-const median = (values: readonly number[]): number => values.toSorted((a, b) => a - b)[values.length >> 1] ?? 0;
+const median = (values: readonly number[]): number => {
+  const sorted = values.toSorted((a, b) => a - b);
+  return ((sorted[(sorted.length - 1) >> 1] ?? 0) + (sorted[sorted.length >> 1] ?? 0)) / 2;
+};
 const round = (value: number): number => Number(value.toFixed(3));
 
 async function start(status: HTMLElement): Promise<void> {
@@ -172,9 +175,12 @@ interface Bench {
 
 const quick = query.get('measure') === 'quick';
 /** Frames in a turn, of which the first few are left out, and turns with and without the river in each view. */
-const TURN = quick ? 3 : 24;
-const SETTLE = quick ? 1 : 8;
-const TURNS = quick ? 1 : 6;
+const TURN = quick ? 3 : 12;
+const SETTLE = quick ? 1 : 4;
+const TURNS = quick ? 1 : 18;
+/** All of it, without the reflections of the banks, and none. */
+const WAYS = ['whole', 'bare', 'none'] as const;
+type Way = (typeof WAYS)[number];
 
 async function measureRiver({ renderer, look, advance, show, gpu }: Bench): Promise<object> {
   const timer = new GPUTimer(renderer);
@@ -194,7 +200,7 @@ async function measureRiver({ renderer, look, advance, show, gpu }: Bench): Prom
     return time.delta;
   };
   const report: Record<string, object> = {};
-  const cost: number[] = [];
+  const costs: number[] = [];
   for (const share of [1, 0]) {
     currentRiver().tide.hold(share);
     for (const [view, pose] of Object.entries(VIEWS)) {
@@ -202,32 +208,45 @@ async function measureRiver({ renderer, look, advance, show, gpu }: Bench): Prom
       show(`Measuring: ${key}`);
       look(pose);
       for (let i = 0; i < (quick ? 2 : 60); i++) await frame();
-      const samples: Record<'with' | 'without', number[]> = { with: [], without: [] };
-      const differences: number[] = [];
+      const samples: Record<Way, number[]> = { whole: [], bare: [], none: [] };
+      const cost: Record<'whole' | 'bare', number[]> = { whole: [], bare: [] };
       for (let turn = 0; turn < TURNS; turn++) {
-        const own: Record<'with' | 'without', number[]> = { with: [], without: [] };
-        // The order swaps every turn, so that a laptop that slows down does not favour one of them.
-        for (const which of turn % 2 === 0 ? (['with', 'without'] as const) : (['without', 'with'] as const)) {
+        const own: Record<Way, number> = { whole: 0, bare: 0, none: 0 };
+        // Each way goes first in turn, so that a laptop that slows down does not favour one of them.
+        for (let k = 0; k < WAYS.length; k++) {
+          const way = WAYS[(turn + k) % WAYS.length] ?? 'whole';
           const { view: seen } = currentRiver();
-          if (seen) seen.visible = which === 'with';
+          if (seen) {
+            seen.visible = way !== 'none';
+            seen.bare = way === 'bare';
+          }
+          const times: number[] = [];
           for (let i = 0; i < TURN; i++) {
             const time = await frame();
-            if (i >= SETTLE) own[which].push(time);
+            if (i >= SETTLE) times.push(time);
           }
-          samples[which].push(...own[which]);
+          samples[way].push(...times);
+          own[way] = median(times);
         }
-        differences.push(median(own.with) - median(own.without));
+        cost.whole.push(own.whole - own.none);
+        cost.bare.push(own.bare - own.none);
       }
-      const river = median(differences);
-      cost.push(river);
-      report[key] = { frameMs: round(median(samples.with)), withoutRiverMs: round(median(samples.without)), riverMs: round(river), turns: differences.map(round) };
+      const river = median(cost.whole);
+      costs.push(river);
+      report[key] = {
+        frameMs: round(median(samples.whole)), withoutRiverMs: round(median(samples.none)), riverMs: round(river),
+        withoutReflectionsMs: round(median(cost.bare)), turns: cost.whole.map(round),
+      };
     }
   }
   const { view } = currentRiver();
-  if (view) view.visible = true;
+  if (view) {
+    view.visible = true;
+    view.bare = false;
+  }
   graphics.probe = undefined;
   const { width, height } = renderer.domElement;
-  return { date: new Date().toISOString(), gpu, canvas: `${String(width)}x${String(height)}`, worstRiverMs: round(Math.max(...cost)), views: report };
+  return { date: new Date().toISOString(), gpu, canvas: `${String(width)}x${String(height)}`, worstRiverMs: round(Math.max(...costs)), averageRiverMs: round(costs.reduce((sum, value) => sum + value, 0) / costs.length), views: report };
 }
 
 const status = find('#status', HTMLParagraphElement);

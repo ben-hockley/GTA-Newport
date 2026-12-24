@@ -43,4 +43,6 @@ The mud just above the water is darker and shinier than the rest. `src/world/ter
 
 ## What it costs
 
-`/dev/water?measure` draws every view with and without the river in turns, in clear weather unless the address names another, and shows the difference. `worstRiverMs` must stay under 1.5.
+`/dev/water?measure` draws every view with the river, without its reflections and without any of it in turns, in clear weather unless the address names another. `worstRiverMs` should stay under 1.5. `withoutReflectionsMs` tells how much of it is not the reflections.
+
+The bed that the silt hides is not lit at all: `river-murk`, a sheet 0.9 m below the surface, is drawn first and leaves only depth. So anything deeper than that is never seen, and it drops lower while a car floats dry.

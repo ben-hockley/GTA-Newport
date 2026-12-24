@@ -47,6 +47,10 @@ export class RiverView implements WaterEffects {
   set visible(visible: boolean) {
     this.#surface.object.visible = visible;
   }
+  /** Leaves out the reflections of the banks, for the same reason. */
+  set bare(bare: boolean) {
+    this.#surface.bare = bare;
+  }
 
   update(camera: PerspectiveCamera, dt: number, tide: Tide, reflect: boolean, buoyancy: Buoyancy | undefined): void {
     const { level, stream, time, hullCount, hulls, skyFill } = waterState;
@@ -55,7 +59,7 @@ export class RiverView implements WaterEffects {
     stream.value = tide.stream;
     skyFill.value = this.#scene.environmentIntensity;
     hullCount.value = buoyancy?.dryHulls(camera.position, hulls) ?? 0;
-    this.#surface.update(camera, tide.level, reflect);
+    this.#surface.update(camera, tide.level, reflect, hullCount.value);
     this.#marks.update(time.value);
     this.#spray.update(time.value);
   }

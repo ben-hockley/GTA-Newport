@@ -9,7 +9,7 @@ import {
   reflect, screenCoordinate, smoothstep, texture, transformNormalToView, uniform, vec2, vec3, vec4, viewportDepthTexture,
   viewportTexture, cameraWorldMatrix,
 } from 'three/tsl';
-import { Color, type DataTexture, MeshStandardNodeMaterial, type Node, type Texture, type TextureNode } from 'three/webgpu';
+import { Color, type DataTexture, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type Texture, type TextureNode } from 'three/webgpu';
 import { rings } from '../../engine/rain.ts';
 import { discardInsideHulls } from './hulls.ts';
 import { FLOW_AREA } from './maps.ts';
@@ -26,8 +26,8 @@ const CHOP = 2.17;
 
 /** Longest reflection, in metres, and the steps taken along it. */
 const REACH = 140;
-const STEPS = 16;
-const REFINE = 6;
+const STEPS = 11;
+const REFINE = 5;
 
 export interface WaterMaps {
   readonly flow: DataTexture;
@@ -104,6 +104,17 @@ export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptio
   return material;
 }
 
+/**
+ * Only depth, where the bed is well below `deepest` metres. Not near the edge: there the ground as it is drawn can be
+ * lower than the map says, and nothing would cover the gap.
+ */
+export function createMurkMaterial(maps: WaterMaps, deepest: number): MeshBasicNodeMaterial {
+  const material = new MeshBasicNodeMaterial({ name: 'river-murk', colorWrite: false });
+  const place = positionWorld.xz;
+  material.maskNode = waterState.level.sub(flowAt(maps, place).z).greaterThan(deepest + 0.3).or(place.y.greaterThan(SOUTH_END));
+  return material;
+}
+
 /** What the banks, walls and bridges add to the sky's reflection, or take away from it where they are darker. */
 function bankReflections(environment: Texture, strength: Node<'float'>): Node<'vec3'> {
   const picture = viewportTexture() as unknown as TextureNode;
@@ -116,7 +127,7 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
     const facing = max(dot(eye.negate(), normalView), 0).toVar();
     const mirror = mix(float(0.03), float(0.95), pow(facing.oneMinus(), 5)).mul(strength).toVar();
     const result = vec3(0).toVar();
-    If(mirror.greaterThan(0.015), () => {
+    If(mirror.greaterThan(0.03), () => {
       const noise = interleavedGradientNoise(screenCoordinate.xy.add(fract(waterState.time.mul(7.77)).mul(64))).toVar();
       // Never down into the water, where the bed would show through.
       const bounced = cameraWorldMatrix.mul(vec4(reflect(eye, normalView), 0)).xyz;
