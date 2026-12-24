@@ -22,12 +22,24 @@ export const SOUND_NAMES = [
   'glass-break',
   'explosion',
   'rumble',
+  'gun-pistol',
+  'gun-smg',
+  'gun-shotgun',
+  'gun-rifle',
+  'gun-cock',
+  'gun-load',
+  'shell-case',
+  'hit-metal',
+  'swing',
+  'punch',
+  'fire-catch',
   'train-pass',
   'train-horn',
   'church-bells',
   // These go on until they are stopped.
   'car-horn',
   'siren',
+  'fire',
 ] as const;
 
 export type SoundName = (typeof SOUND_NAMES)[number];

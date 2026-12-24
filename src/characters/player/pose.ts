@@ -110,7 +110,7 @@ export class PlayerPose {
         if (onLadder) animator.velocity.y = velocity.y;
       }
     } else {
-      animator.mode = mode;
+      animator.mode = mode === 'ground' && motor.braced ? 'cover' : mode;
       // On the ground, going up a step is not a jump.
       if (mode === 'ground') animator.velocity.y = 0;
       if (this.#kneel > 0) animator.crouched = true;
@@ -121,7 +121,7 @@ export class PlayerPose {
       }
     }
     const off = turnBetween(motor.heading, yaw);
-    const looks = (mode === 'ground' || mode === 'swim') && Math.abs(off) < LOOK && !motor.stunned;
+    const looks = (mode === 'ground' || mode === 'swim') && Math.abs(off) < LOOK && !motor.stunned && !motor.braced;
     animator.lookAt = looks ? this.#lookAt.copy(animator.object.position).add(this.#ahead(yaw, pitch)) : undefined;
   }
 

@@ -24,11 +24,15 @@ export interface Actor {
   readonly heading: number;
   /** Stands or walks, and nothing keeps them from doing something else. */
   readonly ready: boolean;
+  /** Someone has called `hold`, and nobody `release`. */
+  readonly held?: boolean;
   /**
    * Walks this way instead of where the controls or their own mind say, until the next call. It is a direction along the
    * ground, no longer than 1. Undefined lets go.
    */
   walk(way: Readonly<{ x: number; z: number }> | undefined, run?: boolean): void;
+  /** What someone who fights does with their body. It stays until it is changed. Only the player has one so far. */
+  readonly guard?: ActorGuard;
   /** Takes them out of the world: they have no body, and do nothing by themselves. */
   hold(): void;
   release(landing: Readonly<Landing>): void;
@@ -37,6 +41,18 @@ export interface Actor {
   clip(name: ActorClipName): ActorClip;
   /** The camera that follows them on foot. Only the player has one. */
   readonly view?: ActorView | undefined;
+}
+
+export interface ActorGuard {
+  /**
+   * Faces this way, in radians to the left of north, whichever way they walk, and never runs. Left out, they face where
+   * they go.
+   */
+  face: number | undefined;
+  /** Stays down, or stays up, whatever the controls say. */
+  low: boolean | undefined;
+  /** Has their back against something. */
+  braced: boolean;
 }
 
 export interface Landing {
@@ -50,11 +66,29 @@ export interface Landing {
 
 export interface ActorView extends CameraView {
   /** Looks this way from now on, in radians to the left of north. */
-  look(yaw: number): void;
+  look(yaw: number, pitch?: number): void;
+  readonly yaw: number;
+  /** Radians upwards. */
+  readonly pitch: number;
+  /** From 0 to 1, how far it has moved in over the shoulder to aim. Set `aims` to move it. */
+  readonly aimed: number;
+  /** Aims with a view this many degrees narrower, or not at all. */
+  aims: number | undefined;
+  /** 1 looks over the right shoulder, and -1 over the left. */
+  shoulder: number;
+  /** Metres that it is higher than usual, to see over a wall from behind it. */
+  lift: number;
+  /** While true, the mouse and stick do not turn it. */
+  steady: boolean;
+  /** Turns by this much, in radians up and to the left, as when a gun kicks. */
+  kick(up: number, left: number): void;
 }
 
 /** The clips that others may want. All of them are in `src/characters/animation/names.ts`. */
-export type ActorClipName = 'car-enter' | 'car-exit' | 'car-dive' | 'pull-out' | 'punch-right' | 'stagger' | 'get-up-back' | 'sit';
+export type ActorClipName =
+  | 'car-enter' | 'car-exit' | 'car-dive' | 'pull-out' | 'stagger' | 'get-up-back' | 'sit'
+  | 'punch-left' | 'punch-right' | 'kick' | 'bat-swing' | 'knife-stab' | 'throw'
+  | 'pistol-fire' | 'pistol-reload' | 'rifle-fire' | 'rifle-reload';
 
 /** Metres and radians, in the space of a person who began the clip at the origin, facing -z. */
 export interface ActorClip {
@@ -95,12 +129,22 @@ export interface ActorAnimator {
   readonly velocity: Vector3;
   wantedSpeed: number | undefined;
   mode: 'ground' | 'air' | 'swim' | 'ladder' | 'cover' | 'seat';
+  stance: 'none' | 'pistol' | 'rifle' | 'fists' | 'carry' | 'panic';
+  /** `yaw` is to the left of ahead and `pitch` is up, in radians. */
+  readonly aim: { active: boolean; yaw: number; pitch: number };
+  /** Has something else in the right hand, so its fingers are closed. */
+  grasps: boolean;
+  /** Where the left hand holds a rifle, in the space of its grip. */
+  support: Vector3 | undefined;
   crouched: boolean;
   lookAt: Vector3 | undefined;
   readonly hands: [LimbTarget | undefined, LimbTarget | undefined];
   readonly ankles: [LimbTarget | undefined, LimbTarget | undefined];
   hips: Vector3 | undefined;
   readonly playing: { readonly clip: string; readonly frame: number };
+  /** An object in the right hand. -z is the barrel and +y is up; in `palm`, -z goes along the fingers. */
+  grip(name: 'pistol' | 'rifle' | 'palm'): Object3D;
+  isPlaying(name: ActorClipName): boolean;
   play(name: ActorClipName, options?: ActorPlayOptions): void;
   stop(over?: 'all' | 'body' | 'layer'): void;
   ease(seconds: number): void;
@@ -108,6 +152,10 @@ export interface ActorAnimator {
 }
 
 export interface ActorPlayOptions {
+  /** Which bones it takes over. `added` puts the movement on top of any other. */
+  over?: 'body' | 'upper' | 'added';
+  /** For `added`: 1 is the full movement. */
+  strength?: number;
   rate?: number;
   mirrored?: boolean;
   blend?: number;
