@@ -98,6 +98,8 @@ Colour uses ETC1S, unless the asset sets `fineColor`. Normals and ORM use UASTC,
 
 An `animation` is a set of clips from many downloads, moved onto the game's skeleton by `tools/animation/`. [docs/animation.md](../../docs/animation.md#adding-or-changing-a-clip) explains how to add one.
 
+A `sound` is an Ogg Opus file at 48 kHz, cut from a download as [`tools/audio/sounds.ts`](../audio/sounds.ts) says. Building one needs [FFmpeg](https://ffmpeg.org/download.html). `rumble` is made from noise instead, so its source is a `script`. [docs/audio.md](../../docs/audio.md#add-a-sound) explains how to add one, and <http://localhost:5173/dev/audio> plays them.
+
 A material with an `atlas` list, such as `decals`, is put together from many pictures. Each cell names its place in pixels and either a picture in the repository or a part of a download. Run `node tools/materials/decal-art.ts` to redraw the decals that are drawn by script.
 
 ## What the checks reject

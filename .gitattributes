@@ -2,4 +2,5 @@
 *.glb binary
 *.bin binary
 *.ktx2 binary
+*.ogg binary
 *.wasm binary
