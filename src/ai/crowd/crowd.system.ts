@@ -15,7 +15,7 @@ import type { Town } from './town.ts';
 import districts from '../../../data/map/districts.json';
 
 /** Most pedestrians, by the graphics setting. */
-const MOST = { low: 80, medium: 140, high: 160 } as const;
+const MOST = { low: 90, medium: 190, high: 220 } as const;
 /** Metres from the middle within which there are people, and beyond which they go. */
 const REACH = 105;
 const GONE = 125;
@@ -58,6 +58,11 @@ function sample({ paths }: Streets): Sample[] {
   });
 }
 
+/** Whether something terrible has just happened near a place. */
+function feared(x: number, z: number): boolean {
+  return perception.dangers.some(({ kind, position, at }) => (kind === 'gunfire' || kind === 'explosion') && perception.seconds - at < FEAR && Math.hypot(position.x - x, position.z - z) < 90);
+}
+
 /** Keeps the streets around the player full of people. */
 class PedestrianCrowd implements System, CrowdControl {
   readonly stats = { people: 0, near: 0, ms: 0 };
@@ -68,7 +73,9 @@ class PedestrianCrowd implements System, CrowdControl {
   #samples: Sample[] = [];
   /** Those near the middle, and how many people each should have. */
   readonly #local: { sample: Sample; weight: number }[] = [];
+  /** How many people belong here, and how many of them dare to come now. */
   #wanted = 0;
+  #welcome = 0;
   readonly #all: Pedestrian[] = [];
   readonly #middle = new Vector3(Infinity, 0, 0);
   readonly #looked = new Vector3(Infinity, 0, 0);
@@ -185,18 +192,20 @@ class PedestrianCrowd implements System, CrowdControl {
     }
     const { x, z } = this.#middle;
     this.#local.length = 0;
-    this.#wanted = 0;
+    let [wanted, welcome] = [0, 0];
     const rates = town.streets.districts.map((name) => density(name, town.hour, town.weather));
     for (const each of this.#samples) {
       if ((each.at[0] - x) ** 2 + (each.at[2] - z) ** 2 > REACH * REACH) continue;
-      if (perception.dangers.some(({ kind, position, at }) => (kind === 'gunfire' || kind === 'explosion') && perception.seconds - at < FEAR && Math.hypot(position.x - each.at[0], position.z - each.at[2]) < 90)) continue;
       // Wide streets have more room for people.
       const weight = (rates[each.district] ?? 0) * each.metres * Math.min(3, (town.streets.paths[each.path]?.width ?? 2) / 2);
+      wanted += weight;
+      if (feared(each.at[0], each.at[2])) continue;
       this.#local.push({ sample: each, weight });
-      this.#wanted += weight;
+      welcome += weight;
     }
     const most = MOST[this.#world?.settings.graphics.preset ?? 'medium'];
-    this.#wanted = Math.min(most, Math.round(this.#wanted));
+    this.#wanted = Math.min(most, Math.round(wanted));
+    this.#welcome = Math.min(most, Math.round(welcome));
   }
 
   /** Takes away whoever is gone, far away or no longer wanted. */
@@ -211,7 +220,7 @@ class PedestrianCrowd implements System, CrowdControl {
         const seconds = (this.#dead.get(each) ?? 0) + dt;
         this.#dead.set(each, seconds);
         gone ||= seconds > BURIED && far > 30 && !this.#seen(each.position);
-      } else if (!gone && far > 45 && (many > 12 || (!each.calm && far > 70)) && each.mode !== 'held') gone = !this.#seen(each.position);
+      } else if (!gone && far > 45 && (many > 12 || (!each.calm && far > 85)) && each.mode !== 'held') gone = !this.#seen(each.position);
       if (!gone) continue;
       this.#dead.delete(each);
       each.dispose();
@@ -238,7 +247,7 @@ class PedestrianCrowd implements System, CrowdControl {
 
   #populate(town: Town): void {
     if (!this.#loaded || !people.ready || this.#local.length === 0) return;
-    const missing = this.#wanted - this.#all.length;
+    const missing = this.#welcome - this.#all.length;
     if (missing <= 0) {
       this.#filling = false;
       return;
@@ -265,7 +274,7 @@ class PedestrianCrowd implements System, CrowdControl {
       if (goal) {
         const door = goal.spot.kind === 'door';
         // Someone who comes through a door may be seen.
-        const allowed = door ? inside && Math.hypot(goal.x - this.#middle.x, goal.z - this.#middle.z) > 8 : anywhere || !this.#noticed(goal);
+        const allowed = !feared(goal.x, goal.z) && (door ? inside && Math.hypot(goal.x - this.#middle.x, goal.z - this.#middle.z) > 8 : anywhere || !this.#noticed(goal));
         if (allowed) {
           const each = this.#make(Kind, town, this.#districtOf(goal.spot.node));
           if (door) each.startFrom(goal);

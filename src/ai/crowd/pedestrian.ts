@@ -737,8 +737,10 @@ export class Pedestrian implements Watcher, Damageable {
 
   #flee(danger: Readonly<Danger>): void {
     const again = this.mode === 'flee';
+    const before = this.#danger;
     this.#danger = danger;
-    if (again && this.position.distanceTo(danger.position) > 25) return;
+    // More of the same is no reason to turn round.
+    if (again && before && (before.position.distanceTo(danger.position) < 8 || this.position.distanceTo(danger.position) > 25)) return;
     this.#startle();
     this.#leaveCrossing();
     this.#use('free');
@@ -760,16 +762,16 @@ export class Pedestrian implements Watcher, Damageable {
       if (far < 4 || far > 75 || Math.abs(y - position.y) > 8) return;
       // Nobody runs towards it.
       const right = away < 3 ? 1 : (dx * ax + dz * az) / far;
-      const score = Math.hypot(x - from.x, z - from.z) - far * 0.5 + right * 25 + bonus + this.random() * 18 - (right < 0 ? 60 : 0);
+      const score = Math.hypot(x - from.x, z - from.z) - far * 0.5 + right * 40 + bonus + this.random() * 18 - (right < 0.2 ? 60 : 0);
       if (score > most) {
         most = score;
         refuge.set(x, y, z);
       }
     };
     const { nodes, spots } = town.streets;
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 20; i++) {
       const at = nodes[town.nodes[Math.floor(this.random() * town.nodes.length)] ?? -1];
-      if (at) judge(at[0], at[1], at[2], 0);
+      if (at && Math.hypot(at[0] - position.x, at[2] - position.z) > 15) judge(at[0], at[1], at[2], 0);
     }
     let door: Goal['spot'] | undefined;
     for (const number of town.doors) {
@@ -778,7 +780,7 @@ export class Pedestrian implements Watcher, Damageable {
       const far = Math.hypot(spot.at[0] - position.x, spot.at[2] - position.z);
       if (far > 22) continue;
       const before = most;
-      judge(spot.at[0], spot.at[1], spot.at[2], 34 - far);
+      judge(spot.at[0], spot.at[1], spot.at[2], 62 - far * 1.5);
       if (most > before) door = spot;
     }
     if (most === -Infinity) refuge.set(position.x + ax * 20, position.y, position.z + az * 20);
@@ -801,9 +803,10 @@ export class Pedestrian implements Watcher, Damageable {
     const since = perception.seconds - danger.at;
     const far = this.position.distanceTo(danger.position);
     const old = this.person.role === 'pensioner';
-    this.#pace((old ? 2.3 : 3.9 + this.pace) * (since > 12 ? 0.75 : 1));
+    this.#pace((old ? 2.8 : 4.8 + this.pace) * (since > 12 ? 0.75 : 1));
     if (this.#agent && this.#sent < 0) {
       this.#sent = 0;
+      this.#agent.maxAcceleration = 11;
       // Whoever cannot get there runs as far as they can.
       if (!navigation.go(this.#agent, this.#refuge, 'free')) this.#escape();
     }
@@ -818,7 +821,8 @@ export class Pedestrian implements Watcher, Damageable {
       this.#recover();
       return;
     }
-    if (left < 2 || this.#timer <= 0 || this.#still > 0.7) this.#escape();
+    // On to the next place before they slow down for this one.
+    if (left < (this.#goal ? 0.5 : 6) || this.#timer <= 0 || this.#still > 0.7) this.#escape();
   }
 
   /** It is over, or far away. */
@@ -1024,7 +1028,7 @@ export class Pedestrian implements Watcher, Damageable {
     if (!car || car.speed < 3.5) return true;
     // Those on a crossing expect drivers to brake for them.
     if (this.#crossing >= 0 && seconds > 0.75) return true;
-    if (this.#sore > 0 || this.random() > 0.35) return true;
+    if (this.#sore > 0 || this.random() > 0.12) return true;
     this.#dodge(car, seconds);
     return false;
   }
@@ -1043,7 +1047,7 @@ export class Pedestrian implements Watcher, Damageable {
     this.#dropAgent();
     this.#sore = 6;
     this.#danger = { kind: 'fight', position: new Vector3(car.x, car.y, car.z), loud: 0, source: car.driver, victim: this.entity, crime: undefined, at: this.town.perception.seconds };
-    if (car.speed > 8 && seconds < 0.8 && this.random() < 0.55 && this.person.role !== 'pensioner') {
+    if (car.speed > 8 && seconds < 0.95 && this.random() < 0.6 && this.person.role !== 'pensioner') {
       // Head first, to the side.
       this.heading = Math.atan2(-wx, -wz);
       this.#thrown.set(0, 0, 0);

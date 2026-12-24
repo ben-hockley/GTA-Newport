@@ -11,9 +11,9 @@ import type { Person, SharedMesh } from '../appearance/person.ts';
 import { Pool } from './pool.ts';
 
 /** Most people at once. */
-export const PEOPLE = 200;
+export const PEOPLE = 260;
 /** Most people at the middle level of detail. The rest have the coarsest. */
-const CLOSER = 44;
+const CLOSER = 60;
 /** Vertices kept for one person at each level. A test compares them with what people have. */
 export const VERTICES = { 1: 3100, 2: 900 } as const;
 const TOTAL = PEOPLE * VERTICES[2] + CLOSER * VERTICES[1];
