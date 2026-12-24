@@ -220,7 +220,7 @@ export function createBody(textures: VehicleTextures): MeshPhysicalNodeMaterial 
   const glossy = Fn(() => {
     const result = vec3(smooth).toVar();
     If(finish.z.greaterThan(0.5), () => {
-      result.assign(bent(smooth, place, drops.slope.mul(outside).mul(0.5).add(peel)));
+      result.assign(bent(smooth, place, drops.slope.mul(outside).mul(1.1).add(peel)));
     });
     return result;
   })() as Vec3;
@@ -285,7 +285,7 @@ export function createGlass(textures: VehicleTextures): MeshPhysicalNodeMaterial
   const fresnel = facing.oneMinus().pow(5).mul(0.9).add(0.06);
   const tint = mix(float(0.34), float(0.05), isLens);
   // Added as it is, so it is already multiplied by how much it covers.
-  const surface = bent(normalViewGeometry, place, drops.slope.mul(outside).mul(0.6));
+  const surface = bent(normalViewGeometry, place, drops.slope.mul(outside).mul(1.2));
   material.colorNode = vec4(vec3(0.2, 0.19, 0.17).mul(film).add(vec3(0.0015, 0.003, 0.0025).mul(wiped)).mul(isShade.oneMinus()), 1);
   material.opacityNode = mix(max(tint.add(film), fresnel).add(water.mul(0.12)).clamp(0, 1), shade, isShade);
   material.specularIntensityNode = openness(surface).mul(isShade.oneMinus());

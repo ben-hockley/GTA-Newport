@@ -287,10 +287,10 @@ export class VehicleRenderer {
     const { head, brake, reverse, indicators } = vehicle.lights;
     // Bulbs take a moment to warm up and cool down.
     const beat = (time * 1.45 + seed) % 1;
-    const flash = Math.min(1, Math.max(0, Math.min(beat * 14, (0.52 - beat) * 10 + 1))) * 1.8;
+    const flash = Math.min(1, Math.max(0, Math.min(beat * 14, (0.52 - beat) * 10 + 1))) * 1.3;
     const [left, right] = [indicators === 'left' || indicators === 'hazard', indicators === 'right' || indicators === 'hazard'];
     this.#write(slot, ROW.paint, paint.r, paint.g, paint.b, metallic);
-    this.#write(slot, ROW.lamps, head ? 14 : 0, head ? 0.22 : 0, brake ? 1 : 0, reverse ? 1.6 : 0);
+    this.#write(slot, ROW.lamps, head ? 14 : 0, head ? 0.16 : 0, brake ? 0.62 : 0, reverse ? 1.6 : 0);
     this.#write(slot, ROW.signals, left ? flash : 0, right ? flash : 0, head ? 0.5 : 0, dirt);
     this.#write(slot, ROW.rest, plate, seed, 0, 0);
   }

@@ -57,7 +57,7 @@ class VehicleVisuals implements System {
     }
     const vehicle = vehicles.of(entity);
     if (!vehicle || !this.#renderer?.add(vehicle)) return;
-    const pair = [-1, 1].map(() => lamps.add({ position: [0, 0, 0], colour: '#ffedd2', candela: 420, range: 45, angle: 0.46, penumbra: 0.95 }));
+    const pair = [-1, 1].map(() => lamps.add({ position: [0, 0, 0], colour: '#ffedd2', candela: 110, range: 45, angle: 0.46, penumbra: 0.95 }));
     this.#known.set(entity, { vehicle, lamps: pair, seen: this.#frame });
   };
 
