@@ -2,6 +2,7 @@
 import { type PerspectiveCamera, type Scene, Vector2, type WebGPURenderer } from 'three/webgpu';
 import type { Settings } from '../../engine/contracts.ts';
 import type { Lamp } from '../../engine/lamps.ts';
+import { glare } from '../lighting/bounce.ts';
 import { installClusters, Lighting } from '../lighting/lighting.ts';
 import type { Cast } from '../lighting/probe-bake.ts';
 import { surfaceState } from '../materials/surface.ts';
@@ -56,6 +57,9 @@ export class Picture {
     this.lighting.update(camera, lamps, dt);
     // Damp nights and early mornings have it; the middle of the day has almost none.
     mist.density.value = 0.001 + 0.0012 * sky.darkness + 0.002 * surfaceState.wetness.value;
+    glare.day.value = 1 - sky.darkness;
+    glare.wetDay.value = glare.day.value * surfaceState.wetness.value * sky.clearness;
+    glare.white.value = 1 / Math.max(this.#parts.renderer.toneMappingExposure, 0.001);
     this.#pipeline?.render(dt, sky.darkness);
     if (this.#unprepared && !this.#preparing) void this.#prepare();
   }

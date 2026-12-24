@@ -114,6 +114,11 @@ export class Sky {
     scene.add(this.light, this.light.target);
   }
 
+  /** 0 below a closed grey layer to 1 without one. */
+  get clearness(): number {
+    return 1 - this.#weather.layer;
+  }
+
   /** Changes slowly to another weather, or at once. */
   setWeather(weather: Weather, atOnce = false): void {
     this.#goal = WEATHER_LOOKS[weather];
