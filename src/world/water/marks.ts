@@ -11,7 +11,7 @@ import { waterState } from './state.ts';
 
 /** Drawn after the water, which it lies on. */
 const RENDER_ORDER = -4;
-export const FOAM_COLOUR = [0.4, 0.37, 0.31] as const;
+export const FOAM_COLOUR = [0.7, 0.65, 0.55] as const;
 
 /** Square of 2 by 2 around the origin, facing up. */
 function square(): InstancedBufferGeometry {
@@ -131,7 +131,7 @@ function markMaterial(maps: WaterMaps): MeshStandardNodeMaterial {
     const patch = smoothstep(1, 0.35, away).mul(smoothstep(old.mul(0.6).add(0.15), old.mul(0.6).add(0.45), froth.add(away.oneMinus().mul(0.2))));
     const width = float(0.35).div(size.max(0.4)).add(0.05);
     const ring = smoothstep(width, 0, away.sub(0.85).abs()).mul(froth.mul(0.7).add(0.25)).mul(0.6);
-    return mix(patch, ring, look.z).mul(look.y).mul(old.oneMinus().mul(1.6).min(1)).mul(smoothstep(0, 0.04, old));
+    return mix(patch.mul(0.75), ring, look.z).mul(look.y).mul(old.oneMinus().mul(1.6).min(1)).mul(smoothstep(0, 0.04, old));
   })();
   return material;
 }
@@ -237,15 +237,15 @@ function pierMaterial(maps: WaterMaps): MeshStandardNodeMaterial {
     const moving = vec2(at.x.add(shift), along.sub(time.mul(speed).mul(0.8)));
     const froth = texture(maps.ripples, moving.div(3.1)).b.mul(0.55).add(texture(maps.ripples, moving.yx.div(1.3)).b.mul(0.45)).toVar();
     const wobble = texture(maps.ripples, vec2(along.div(19).sub(time.mul(0.03)), shift)).a.sub(0.5);
-    const heap = smoothstep(1.5, 0, gap).mul(smoothstep(at.w.mul(0.3), at.w.negate(), along).mul(0.8).add(0.2));
+    const heap = smoothstep(2.4, 0.2, gap).mul(smoothstep(at.w.mul(0.3), at.w.negate(), along).mul(0.8).add(0.2));
     const past = along.sub(at.w.mul(0.2)).max(0);
     const trail = past.div(BEHIND).toVar();
     const line = at.z.add(0.25).add(past.mul(0.11)).add(wobble.mul(trail).mul(3));
-    const threads = smoothstep(trail.mul(1.3).add(0.4), 0, across.sub(line).abs()).mul(smoothstep(0, 0.02, trail)).mul(trail.oneMinus().max(0));
+    const threads = smoothstep(trail.mul(1.8).add(0.7), 0, across.sub(line).abs()).mul(smoothstep(0, 0.02, trail)).mul(trail.oneMinus().max(0));
     // Slack, churned water between the threads.
     const churn = smoothstep(line, line.mul(0.4), across).mul(smoothstep(0, 0.04, along.sub(at.w).div(BEHIND))).mul(trail.mul(1.9).oneMinus().max(0)).mul(0.55);
     const amount = max(max(heap, threads), churn).mul(smoothstep(0.03, 0.35, speed)).toVar();
-    return amount.mul(smoothstep(amount.mul(-0.75).add(0.8), amount.mul(-0.75).add(1.05), froth)).mul(0.85).mul(smoothstep(-0.3, 0, gap));
+    return amount.mul(smoothstep(amount.mul(-0.95).add(0.85), amount.mul(-0.95).add(1.2), froth)).mul(0.9).mul(smoothstep(-0.3, 0, gap));
   })();
   return material;
 }

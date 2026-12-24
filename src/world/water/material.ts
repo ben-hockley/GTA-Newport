@@ -57,19 +57,23 @@ export function createWaterMaterial(maps: WaterMaps, { environment }: WaterOptio
   const turn = fract(time.div(CARRY)).toVar();
   const other = fract(turn.add(0.5)).toVar();
   const share = turn.sub(0.5).abs().mul(2).toVar();
-  const carried = (tile: number, own: Node<'vec2'>): Node<'vec4'> => {
+  // The two sizes lie at an angle to each other, or their repeats would line up into a grid.
+  const turned = (v: Node<'vec2'>, sine: number): Node<'vec2'> => vec2(v.x.mul(0.8).sub(v.y.mul(sine)), v.x.mul(sine).add(v.y.mul(0.8)));
+  const carried = (tile: number, own: Node<'vec2'>, sine: number): Node<'vec4'> => {
     const drift = own.mul(time);
-    const at = (phase: Node<'float'>, shift: number): Node<'vec4'> =>
-      texture(maps.ripples, place.sub(flow.mul(phase.sub(0.5).mul(CARRY))).sub(drift).div(tile).add(shift));
+    const at = (phase: Node<'float'>, shift: number): Node<'vec4'> => {
+      const spot = place.sub(flow.mul(phase.sub(0.5).mul(CARRY))).sub(drift).div(tile);
+      return texture(maps.ripples, (sine === 0 ? spot : turned(spot, sine)).add(shift));
+    };
     return mix(at(turn, 0), at(other, 0.37), share);
   };
-  const long = carried(RIPPLES, vec2(0.11, 0.05)).toVar();
-  const short = carried(CHOP, vec2(-0.07, 0.13)).toVar();
+  const long = carried(RIPPLES, vec2(0.11, 0.05), 0).toVar();
+  const short = carried(CHOP, vec2(-0.07, 0.13), 0.6).toVar();
   // Slicks and cat's-paws: patches tens of metres wide that are smoother or rougher than the rest.
   const patches = texture(maps.ripples, place.div(83).add(time.mul(0.0011))).a.toVar();
   const boils = texture(maps.ripples, place.yx.div(31).sub(time.mul(0.0023))).a.toVar();
   const rough = smoothstep(0.28, 0.72, patches.mul(0.6).add(boils.mul(0.4))).toVar();
-  const slope = long.xy.sub(0.5).mul(0.2).add(short.xy.sub(0.5).mul(0.2)).mul(mix(0.3, 1.15, rough)).toVar();
+  const slope = long.xy.sub(0.5).mul(0.2).add(turned(short.xy.sub(0.5), -0.6).mul(0.2)).mul(mix(0.3, 1.15, rough)).toVar();
   const calm = smoothstep(0, 0.5, depth);
   const bend = slope.mul(calm.mul(0.8).add(0.2));
   // From afar only the sides of the ripples that face the eye can be seen, so there is more silt and less sky.
@@ -109,6 +113,7 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
   const picture = viewportTexture() as unknown as TextureNode;
   const depths = viewportDepthTexture() as unknown as TextureNode;
   const viewZAt = (at: Node<'vec2'>): Node<'float'> => perspectiveDepthToViewZ(depths.sample(at).level(float(0)).r, cameraNear, cameraFar);
+  const skyLight = (towards: Node<'vec3'>): Node<'vec3'> => pmremTexture(environment, towards, float(0.15)).rgb.mul(waterState.skyFill);
   return Fn(() => {
     const from = positionView.toVar();
     const eye = normalize(from).toVar();
@@ -150,6 +155,12 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
         });
         past.assign(reached);
       });
+      // After dark the sky lights things more than it shines, so that streets stay readable. Its reflection should not.
+      const dim = vec3(0).toVar();
+      If(waterState.skyFill.greaterThan(1.02), () => {
+        dim.assign(skyLight(world).mul(float(1).div(waterState.skyFill).sub(1)));
+      });
+      result.assign(dim.mul(mirror));
       If(found.greaterThan(0.5), () => {
         Loop(REFINE, () => {
           const middle = past.add(reached).mul(0.5).toVar();
@@ -164,11 +175,11 @@ function bankReflections(environment: Texture, strength: Node<'float'>): Node<'v
         const edge = vec2(0.5).sub(spot.sub(0.5).abs());
         const inside = smoothstep(0, 0.16, edge.x).mul(smoothstep(0, 0.07, edge.y)).mul(smoothstep(REACH, REACH * 0.6, reached)).toVar();
         const seen = picture.sample(spot).level(float(0)).rgb;
-        const sky = pmremTexture(environment, world, float(0.15)).rgb.mul(waterState.skyFill);
+        const sky = skyLight(world).toVar();
         // A ray that passed behind something thin ends up far from anything that was drawn.
         const gap = viewZAt(spot).sub(from.z.add(direction.z.mul(reached))).abs();
         inside.mulAssign(smoothstep(reached.mul(0.06).add(1.5), reached.mul(0.02).add(0.5), gap));
-        result.assign(seen.min(sky.mul(6)).sub(sky).mul(mirror).mul(inside));
+        result.assign(mix(dim, seen.min(sky.mul(6)).sub(sky), inside).mul(mirror));
       });
     });
     return result;
