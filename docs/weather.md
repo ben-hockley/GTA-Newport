@@ -45,6 +45,12 @@ Leaves and other things that rain falls through need `userData.leaky = true` on 
 - **Shelter** (`shelter.ts`): a depth picture from straight above covers 72 m around the camera. Rain and rings below the topmost surface are left out. It is taken again after 10 m, after 4 seconds and when a chunk loads.
 - **Lightning** (`lightning.ts`) lights the clouds and streets from time to time in a storm, never more than once in 7 seconds. There is no thunder until there is audio (#27).
 
+## Speed
+
+Measured on the reference laptop on 24 December 2026, on mains power, at 1920x1080 on Medium with `npm run bench`, on `/dev/lighting` at 21:00 with wet streets. Four runs each: 11.0 ms of GPU time without rain and 10.9 ms with full rain. In neighbouring runs rain never cost more than 0.4 ms. Equal runs differ by about 1 ms, so its exact cost is not known, only that it is under the limit of 2 ms. The wet look is not in this figure, because the streets were wet in every run.
+
+The first version cost 2.3 ms in the same test.
+
 ## Known limits
 
 - Shelter is all or nothing for each place, seen from above. Slanting rain does not blow in under a roof.
