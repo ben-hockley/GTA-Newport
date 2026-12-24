@@ -72,7 +72,7 @@ The events are `vehicleEntered`, `vehicleExited` and `crime` with the type `vehi
 
 **Drivers and passengers (#30, #31).** Put an entity into `occupants`, and add an actor for it with `actors.add`. `PersonActor` in `src/characters/actor.ts` does most of that; `src/dev/doors/driver.ts` is an example. They then sit in their seat, hold the wheel and turn it, and can be pulled out. `hold` is called first, and `release` when they are up again: from then on they are yours. An occupant without an actor is not shown.
 
-**A new model** needs an entry in `cabins.ts`. Look at it with `/dev/doors`.
+**A new model** needs an entry in `cabins.ts`. Look at it with `/dev/doors`. The hips belong 15 cm ahead of the crease of the seat in `cars.py` and 16 cm above it. `tests/vehicles/interaction/headroom.test.ts` checks that the head of every build, with any hair or hat, stays under the roof and in front of the headrest, and that all arms reach the wheel. If the head hits the door frame on the way in, raise `duck`.
 
 The steering wheel turns about 100 degrees at full lock, and not the 500 of a real one. Full lock takes a third of a second, and hands could not follow more.
 

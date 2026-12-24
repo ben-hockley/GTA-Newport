@@ -301,9 +301,10 @@ def wheel(mesh, part, style, radius, width, detail):
 
 
 def seat(width=0.5, height=0.6, lean=20, bench=False, headrests=(0,), size=0.03):
-    """A seat whose cushion ends at the origin: the crease between cushion and back, facing -z."""
+    """A seat whose cushion ends at the origin: the crease between cushion and back, facing -z. The top leans back, to +z."""
     half = width / 2
-    back = pitch(-lean)
+    back = pitch(lean)
+    rise, half_rise = (0.12, 0.07) if bench else (0.18, 0.1)
     up = back @ np.array([0, 1, 0])
 
     def field(p):
@@ -315,7 +316,7 @@ def seat(width=0.5, height=0.6, lean=20, bench=False, headrests=(0,), size=0.03)
                 shape = smooth_min(shape, soft_box(p, up * height * 0.42 + (s * half * 0.86, 0, 0.0), (0.045, height * 0.36, 0.085), 0.04, back), 0.05)
                 shape = smooth_min(shape, soft_box(p, (s * half * 0.88, 0.05, -0.26), (0.05, 0.07, 0.25), 0.04), 0.05)
         for x in headrests:
-            shape = np.minimum(shape, soft_box(p, up * (height + 0.17) + (x, 0, 0.03), (0.125, 0.085, 0.05), 0.045, back))
+            shape = np.minimum(shape, soft_box(p, up * (height + rise) + (x, 0, 0 if bench else -0.085), (0.125, half_rise, 0.05), 0.045, back))
         return shape
 
     return blob(field, (-half - 0.1, -0.15, -0.6), (half + 0.1, height + 0.4, 0.45), size)

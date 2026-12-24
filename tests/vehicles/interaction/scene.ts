@@ -1,6 +1,6 @@
 /** The player, vehicles and the way between them, without a page. */
 import RAPIER from '@dimforge/rapier3d-compat';
-import { PerspectiveCamera, Quaternion, Scene, Vector3 } from 'three/webgpu';
+import { Object3D, PerspectiveCamera, Quaternion, Scene, Vector3 } from 'three/webgpu';
 import { PlayerActor } from '../../../src/characters/player/actor.ts';
 import { type Intent, Motor } from '../../../src/characters/player/motor.ts';
 import { Driver } from '../../../src/dev/doors/driver.ts';
@@ -14,6 +14,7 @@ import { settings } from '../../../src/engine/settings.ts';
 import { type Vehicle, vehicles } from '../../../src/engine/vehicles.ts';
 import { GameWorld } from '../../../src/engine/world.ts';
 import { Boarding } from '../../../src/vehicles/interaction/boarding.ts';
+import { Posture } from '../../../src/vehicles/interaction/posture.ts';
 import { Fleet } from '../../../src/vehicles/physics/fleet.ts';
 import { clips, Walker } from '../../characters/animation/people.ts';
 
@@ -24,15 +25,18 @@ export class Doors {
   readonly world: World;
   readonly fleet: Fleet;
   readonly motor: Motor;
-  readonly walker = new Walker();
+  readonly walker: Walker;
   readonly actor: PlayerActor;
   readonly input: Input;
   readonly boarding: Boarding;
   readonly views: CameraView[] = [];
   readonly camera = new PerspectiveCamera();
+  readonly #posture = new Posture();
+  readonly #body = new Object3D();
   readonly #intent: Intent = { x: 0, z: 0, ahead: 0, sprint: false, jump: false, crouch: false, reach: false };
 
-  private constructor(physics: RAPIER.World) {
+  private constructor(physics: RAPIER.World, walker: Walker) {
+    this.walker = walker;
     this.input = new Input(DEFAULT_BINDINGS, settings);
     const { views, camera } = this;
     const rig = {
@@ -55,8 +59,8 @@ export class Doors {
     this.boarding = new Boarding(world);
   }
 
-  static async create(ground = true): Promise<Doors> {
-    const own = new Doors(await createPhysicsWorld());
+  static async create(ground = true, walker = new Walker()): Promise<Doors> {
+    const own = new Doors(await createPhysicsWorld(), walker);
     if (ground) own.box([200, 0.5, 200], [0, -0.5, 0]);
     own.world.physics.step();
     return own;
@@ -114,6 +118,12 @@ export class Doors {
     this.input.endStep();
     this.#draw();
     this.boarding.update(DT, 1);
+    // As the system does for everyone in a vehicle.
+    const { stage, vehicle } = this.boarding;
+    if (vehicle && (stage === 'drive' || stage === 'stop')) {
+      vehicle.applyBody(this.#body, 1);
+      this.#posture.sit(this.actor, vehicle, this.#body, 0, DT);
+    }
     this.walker.animator.update(DT);
   }
 

@@ -20,31 +20,36 @@ export interface Cabin {
   /** Ankles of the driver: the left one at rest, and the right one on the accelerator. The brake is beside that. */
   readonly rest: Vec3;
   readonly pedal: Vec3;
+  /** How far back and down someone moves to get their head under the top of the door. */
+  readonly duck: { readonly back: number; readonly down: number };
 }
 
 const at = (x: number, y: number, z: number): Vec3 => ({ x, y, z });
 
 export const CABINS: Readonly<Record<ModelName, Cabin>> = {
   hatchback: {
-    seats: [at(0.36, 0.63, 0.17), at(-0.36, 0.63, 0.17), at(0.36, 0.65, 1.02), at(-0.36, 0.65, 1.02), at(0, 0.65, 1.02)],
+    seats: [at(0.36, 0.53, 0.08), at(-0.36, 0.53, 0.08), at(0.36, 0.58, 1.02), at(-0.36, 0.58, 1.02), at(0, 0.58, 1.02)],
     door: { outside: at(0.86, 0.835, 0.18), inside: at(0.66, 0.74, 0.02), window: at(0.73, 1.13, -0.12) },
     rim: 0.185,
-    rest: at(0.24, 0.36, -0.46),
-    pedal: at(0.46, 0.37, -0.47),
+    rest: at(0.24, 0.36, -0.51),
+    pedal: at(0.46, 0.37, -0.52),
+    duck: { back: 0.18, down: 0.06 },
   },
   saloon: {
-    seats: [at(0.38, 0.63, 0.25), at(-0.38, 0.63, 0.25), at(0.38, 0.65, 1.04), at(-0.38, 0.65, 1.04), at(0, 0.65, 1.04)],
+    seats: [at(0.38, 0.53, 0.15), at(-0.38, 0.53, 0.15), at(0.38, 0.54, 0.89), at(-0.38, 0.54, 0.89), at(0, 0.54, 0.89)],
     door: { outside: at(0.91, 0.862, 0.24), inside: at(0.7, 0.76, 0.08), window: at(0.76, 1.13, -0.06) },
     rim: 0.195,
-    rest: at(0.26, 0.36, -0.36),
-    pedal: at(0.48, 0.37, -0.38),
+    rest: at(0.26, 0.36, -0.39),
+    pedal: at(0.48, 0.37, -0.41),
+    duck: { back: 0.2, down: 0.06 },
   },
   van: {
-    seats: [at(0.46, 0.92, -0.77), at(-0.62, 0.92, -0.77), at(-0.2, 0.92, -0.77)],
+    seats: [at(0.46, 0.92, -0.83), at(-0.62, 0.92, -0.83), at(-0.2, 0.92, -0.83)],
     door: { outside: at(1.03, 1.02, -0.5), inside: at(0.81, 1.02, -0.62), window: at(0.93, 1.55, -0.95) },
     rim: 0.205,
     rest: at(0.33, 0.54, -1.3),
     pedal: at(0.56, 0.55, -1.32),
+    duck: { back: 0.1, down: 0 },
   },
 };
 
