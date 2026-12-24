@@ -18,8 +18,8 @@ const MODELS = ['hatchback', 'hatchback', 'saloon', 'saloon', 'van'] as const;
 /** By the kerb in Upper Dock Street, a few steps from where the player starts. */
 const KERB: readonly Bay[] = [
   { model: 'hatchback', x: -6.05, y: 1.15, z: 37.6, heading: Math.PI + 0.225, locked: false },
-  { model: 'saloon', x: -7.6, y: 1.12, z: 44.2, heading: Math.PI + 0.225, locked: true },
-  { model: 'van', x: -9.3, y: 1.09, z: 51.6, heading: Math.PI + 0.225, locked: false },
+  { model: 'saloon', x: -8.2, y: 1.1, z: 47.2, heading: Math.PI + 0.225, locked: true },
+  { model: 'van', x: -10.1, y: 1.06, z: 56, heading: Math.PI + 0.225, locked: false },
 ];
 
 /** From 0 to 1, and the same every time for the same two numbers. */
