@@ -52,7 +52,7 @@ While `animator.moves` is true, the clip decides where the character goes. After
 
 ### Things in hands
 
-Add a weapon to `animator.grip('pistol')` or `animator.grip('rifle')`. There, -z is the barrel, +y is up, and the origin is the middle of the fist. While aiming, the barrel is exactly on the line of `aim`. `grip('palm')` suits other things: -z goes along the fingers and +y comes out at the thumb. `socket(bone)` follows any other bone.
+Add a weapon to `animator.grip('pistol')` or `animator.grip('rifle')`. There, -z is the barrel, +y is up, and the origin is the middle of the fist. While aiming, the barrel is exactly on the line of `aim`, and a rifle comes up to the cheek. Set `grasps` for something that is no gun, or the fingers stay open. `grip('palm')` suits other things: -z goes along the fingers and +y comes out at the thumb. `socket(bone)` follows any other bone.
 
 ## Cost
 

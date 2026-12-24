@@ -2,7 +2,7 @@
 
 `src/audio/` makes all sound with the browser's own Web Audio. Browsers allow no sound before the first click or key, so it loads its files then.
 
-These sound by themselves, and nothing needs to call them: engines, tyres, wind, gears, horns and crashes of every vehicle; explosions; rain, thunder and wind; and the city around the player.
+These sound by themselves, and nothing needs to call them: engines, tyres, wind, gears, horns and crashes of every vehicle; explosions, guns, blows and fires; rain, thunder and wind; and the city around the player.
 
 ## Make a sound
 
