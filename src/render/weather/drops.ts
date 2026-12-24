@@ -18,7 +18,7 @@ type V2 = Node<'vec2'>;
 type V3 = Node<'vec3'>;
 
 /** Lamps that light up the rain. */
-const LAMPS = 12;
+const LAMPS = 10;
 const STREAKS = 20_000;
 const SPLASHES = 5_000;
 /** Boxes of rain around the camera, small ones for the drops close by. Width and height in metres. */
@@ -190,7 +190,10 @@ export class Drops {
       const close = smoothstep(0.5, 1.4, near);
       strength.assign(open.mul(edge).mul(close).mul(pow(wide.div(drawn).min(1), 0.7)).mul(more.z.mul(more.z).mul(0.75).add(0.25)));
       // Each drop is a tiny lens that shows mostly the sky above.
-      light.assign(colourTowards(view).mul(1.15).add(skyUniforms.layerColour.mul(0.12)).mul(mix(float(0.4), float(2), this.#dark)).add(lit(middleOf, view).mul(0.95)));
+      light.assign(vec3(0));
+      If(strength.greaterThan(0.002), () => {
+        light.assign(colourTowards(view).mul(1.15).add(skyUniforms.layerColour.mul(0.12)).mul(mix(float(0.4), float(2), this.#dark)).add(lit(middleOf, view).mul(0.95)));
+      });
       away.assign(mix(a.z, b.z, atTop).negate());
       return strength.greaterThan(0.002).and(near.greaterThan(0.12)).select(clip, vec4(2, 2, 2, 1));
     })();
@@ -243,7 +246,10 @@ export class Drops {
       const level = smoothstep(0.7, 0.3, max(lean.x.abs(), lean.y.abs()));
       strength.assign(level.mul(big.mul(0.5).add(0.45)).mul(smoothstep(0.8, 3.5, pixels.mul(big))).mul(smoothstep(SPLASHED * 0.62, SPLASHED * 0.35, distance)));
       const direction = view.div(distance.max(0.01)).toVar();
-      light.assign(colourTowards(direction).mul(mix(float(0.6), float(2.4), this.#dark)).add(lit(ground.add(vec3(0, 0.05, 0)), direction).mul(1.6)));
+      light.assign(vec3(0));
+      If(strength.greaterThan(0.01), () => {
+        light.assign(colourTowards(direction).mul(mix(float(0.6), float(2.4), this.#dark)).add(lit(ground.add(vec3(0, 0.05, 0)), direction).mul(1.6)));
+      });
       away.assign(seen.z.negate());
       life.assign(age);
       upright.assign(stands.select(float(1), float(0)));

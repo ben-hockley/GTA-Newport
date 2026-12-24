@@ -70,7 +70,7 @@ export const rings = (position: Vec3): Vec2 =>
     const slope = vec2(0).toVar();
     const pixel = max(fwidth(place.x), fwidth(place.y)).toVar();
     If(rainState.rain.greaterThan(0.02).and(pixel.lessThan(0.03)), () => {
-      RING_CELLS.forEach((size, layer) => {
+      const layerOf = (size: number, layer: number, share: Float): void => {
         const at = place.div(size).add(layer * 17.3);
         const cell = floor(at);
         const offset = scatter(vec3(cell, layer * 7 + 1)).x;
@@ -82,8 +82,13 @@ export const rings = (position: Vec3): Vec2 =>
         const away = from.length().max(0.001).toVar();
         const front = age.mul(0.42);
         const wave = sin(away.sub(front).mul(46)).mul(exp(away.sub(front).mul(9).pow(2).negate()));
-        const strength = age.oneMinus().pow(2).mul(smoothstep(0.02, 0.22, age)).mul(smoothstep(drop.z, drop.z.add(0.1), rainState.rain.mul(1.1)));
+        const strength = age.oneMinus().pow(2).mul(smoothstep(0.02, 0.22, age)).mul(smoothstep(drop.z, drop.z.add(0.1), rainState.rain.mul(1.1))).mul(share);
         slope.addAssign(from.div(away).mul(wave).mul(strength));
+      };
+      layerOf(RING_CELLS[0], 0, float(1));
+      // The small ones are gone sooner.
+      If(pixel.lessThan(0.016), () => {
+        layerOf(RING_CELLS[1], 1, smoothstep(0.016, 0.009, pixel));
       });
       slope.mulAssign(smoothstep(0.03, 0.01, pixel).mul(smoothstep(0.6, 0.3, roofAt(place).sub(position.y))).mul(0.4));
     });

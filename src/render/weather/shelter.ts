@@ -10,9 +10,9 @@ const PIXEL = roofs.side / roofs.pixels;
 /** Metres above the eye that it can see. The rest of `roofs.range` is below. */
 const ABOVE = 140;
 /** Metres the middle may be off before the picture is taken again. */
-const SLACK = 6;
+const SLACK = 10;
 /** Seconds after which it is taken again anyway, for cars that have moved. */
-const STALE = 1.5;
+const STALE = 4;
 
 const black = new Color(0, 0, 0);
 type State = ReturnType<typeof RendererUtils.resetRendererState>;

@@ -38,6 +38,9 @@ export const air = {
   },
 };
 
+/** Lines of pixels at most. Falling rain is a blur, so larger screens lose nothing. Fewer lines make the drops look fat. */
+const LINES = 1080;
+
 const nothing = new Color(0, 0, 0);
 type State = ReturnType<typeof RendererUtils.resetRendererState>;
 
@@ -93,6 +96,7 @@ export class AirPass extends Node<'vec4'> {
       for (const mesh of meshes) mesh.visible = shown;
     }
     renderer.getDrawingBufferSize(this.#size);
+    this.#size.multiplyScalar(Math.min(1, LINES / this.#size.y)).round();
     const { width, height } = this.#target;
     const resized = width !== this.#size.x || height !== this.#size.y;
     if (!active && this.#blank && !resized) return;
