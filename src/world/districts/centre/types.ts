@@ -109,8 +109,6 @@ export interface Plan {
   carPark: { x: number; z: number; heading: [number, number]; y: number };
   /** The stretch of Friars Walk under the glass roof, in metres along the road. */
   canopy: { road: string; from: number; to: number };
-  clock: { x: number; z: number };
-  column: { x: number; z: number };
   walls: Wall[];
   walkways: Walkway[];
   stairs: Stairs[];

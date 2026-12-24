@@ -22,6 +22,17 @@ Distances along a street (`from`, `to`, `gaps`) are metres from the road's first
 - **Blocks** pave everything between the streets with asphalt. **Zones** lie on top.
 - `wear` runs from 0 to 1 along a row. It is 0.1 on Friars Walk and reaches 1 at the lower end of Commercial Street.
 
+## What sets the areas apart
+
+| Area | Paving | Furniture | To remember it by |
+| --- | --- | --- | --- |
+| Old Green and High Street | Slabs | Heritage lamps | Half-timbered Murenger House at the bend |
+| Upper Dock Street's market place | Red blocks | Stalls, strings of bulbs, crates | The bronze pig in front of the market's tower |
+| Westgate Square | Slabs, with setts round the statue | Heritage lamps, iron bollards, phone boxes, timber benches | The Chartists and the hotel's blue porch |
+| John Frost Square | Granite and setts | Steel lamps, stone benches, beds with birches | The Transporter Bridge clock |
+| Friars Walk and Usk Plaza | Granite | Steel benches, planters | Steps under the glass roof, and the orange cinema |
+| Kingsway's river side | Worn asphalt and yard walls | Iron railings | Alacrity House's round front |
+
 ## Marked places
 
 `spots.json` has the shape of `Spots` in `spots.ts`. Import that type only; feature folders outside `src/world/` read the JSON and declare what they need. `y` is the height of the ground, and `heading` is in radians as for vehicles and characters: 0 looks north.
@@ -58,12 +69,13 @@ So the centre itself adds at most 160 draw calls and 0.8 million triangles. For 
 
 ## Landmarks
 
-Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market with its High Street front, the Westgate Hotel, two underpasses at Old Green, Murenger House, the old post office, Newport Arcade, the Gothic row and Westgate Buildings on Commercial Street, the library, the Kingsway end of Friars Walk and Alacrity House stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
+Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market with its High Street front, the Westgate Hotel, two underpasses at Old Green, Murenger House, the old post office, Newport Arcade, the Gothic row and Westgate Buildings on Commercial Street, the library, the Kingsway end of Friars Walk, Alacrity House, the Chartists, Sir Charles Morgan's statue, the clock in John Frost Square and the market stalls on Upper Dock Street stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
 
 | To change | Edit | Then run |
 | --- | --- | --- |
 | A model | `tools/blender/landmarks/` | `npm run assets -- landmark-castle`, for example |
 | Where one stands | `PLACES` in `src/world/landmarks/centre/places.ts`, and `reserved` in `plan.json` | `node tools/districts/centre.ts` |
+| How a statue's people stand | `tools/landmarks/figures.ts` | `node tools/landmarks/figures.ts`, then the models `landmark-chartists` and `landmark-morgan` |
 | An underpass | `underpasses` in `data/terrain/terrain.json`, and the same floor in the params of its model in `assets/manifest.json` | `npm run terrain:build`, then the model |
 | The mural | `tools/landmarks/mural.ts` | `node tools/landmarks/mural.ts` |
 

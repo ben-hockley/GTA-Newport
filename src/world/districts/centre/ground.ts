@@ -24,7 +24,7 @@ const FADE = 4;
 /** Parts that each side of a triangle is cut into where pavements may leave a gap: 0.5 m each. */
 const PARTS = 4;
 const AROUND = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]] as const;
-/** Each zone lies this much above the sheet, and above the zones before it. */
+/** Each layer of zones lies this much above the one below it. */
 const LAYER = 0.012;
 
 interface Corner {
@@ -192,6 +192,19 @@ export class Ground {
       for (let j = cell(Math.min(...zs), NEAR.minZ); j <= cell(Math.max(...zs), NEAR.minZ); j++) visit(i, j);
     }
   }
+}
+
+/** How high each zone lies: over every earlier one that it may touch, so that the later zone shows. */
+export function layersOf(zones: readonly Pick<Zone, 'corners'>[]): number[] {
+  const boxes = zones.map(({ corners }) => {
+    const [xs, zs] = [corners.map(([x]) => x), corners.map(([, z]) => z)];
+    return [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)] as const;
+  });
+  const layers: number[] = [];
+  boxes.forEach(([x0, x1, z0, z1], i) => {
+    layers.push(boxes.slice(0, i).reduce((top, [ax0, ax1, az0, az1], k) => (x0 < ax1 && ax0 < x1 && z0 < az1 && az0 < z1 ? Math.max(top, (layers[k] ?? 0) + 1) : top), 0));
+  });
+  return layers;
 }
 
 /** The part of a flat shape where `inside` is not negative. */
