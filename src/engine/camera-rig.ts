@@ -2,7 +2,8 @@ import { PerspectiveCamera, Quaternion, Vector3 } from 'three/webgpu';
 import type { CameraRig, CameraView, Settings } from './contracts.ts';
 
 /** At full strength. */
-const SHAKE_METRES = 0.25;
+// Little enough that a camera close to a wall stays out of it: see `CLEARANCE` in `camera/shoulder.ts`.
+const SHAKE_METRES = 0.06;
 const SHAKE_RADIANS = 0.03;
 
 /** Runs the view on top of the stack and adds shake. */

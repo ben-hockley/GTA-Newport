@@ -81,6 +81,8 @@ async function start(): Promise<void> {
   // The sky and the other views use the graphics card outside the drawing too.
   const drawn = query.get('draw') !== '0';
   const without = (query.get('without') ?? '').split(',');
+  // The tests load the city around the camera. `?walk` puts the player into it instead.
+  if (!query.has('walk')) without.push('characters/player');
   const game = new Game({ systems: systems.list().filter(({ id, order }) => (drawn || order < SystemOrder.render) && !without.includes(id)) });
   const { camera } = game.camera;
   camera.far = 6000;

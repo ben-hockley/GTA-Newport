@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gym – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 270px; box-sizing: border-box; }
+      #panel[hidden] { display: none; }
+      #panel .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>Click the picture, then move with W A S D and look with the mouse. Shift runs, Space jumps, vaults and climbs, Z crouches, E uses things, C looks back, V changes the camera. R goes back to the start. Esc frees the mouse and pauses.</p>
+      <label>Go to <select id="place"></select></label>
+      <div class="buttons">
+        <button id="delay" type="button">Measure the delay of the keys</button>
+        <button id="blast" type="button">Set off an explosion</button>
+      </div>
+      <p id="state"></p>
+      <p id="result" hidden></p>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/gym/main.ts"></script>
+  </body>
+</html>
