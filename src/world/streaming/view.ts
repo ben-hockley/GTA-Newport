@@ -1,6 +1,6 @@
 /** What of the buildings is on screen: which level of detail each part has, and how levels take over from each other. */
 import type { StreamedChunk } from '../../engine/contracts.ts';
-import { distanceTo, LEVEL_DISTANCES } from '../buildings/block.ts';
+import { LEVEL_DISTANCES } from '../buildings/block.ts';
 import type { Level } from '../buildings/builder.ts';
 import type { Plot } from '../buildings/plot.ts';
 import type { BuildRequest } from './build.ts';
@@ -56,12 +56,40 @@ export function areaOf(plots: readonly Plot[]): Area {
   return area;
 }
 
+/** Numbers for each building in `Footprints`. */
+const FOOTPRINT = 6;
+
+/** The same as `distanceTo` in the buildings folder, without making garbage, because it runs for every part near the camera in every frame. */
+export class Footprints {
+  readonly #numbers: Float64Array;
+
+  constructor(plots: readonly Plot[]) {
+    this.#numbers = Float64Array.from(plots.flatMap(({ x, z, turn, width, depth }) => [x, z, Math.cos(turn), Math.sin(turn), width / 2, depth]));
+  }
+
+  distanceTo(x: number, z: number): number {
+    const all = this.#numbers;
+    let nearest = Infinity;
+    for (let i = 0; i < all.length; i += FOOTPRINT) {
+      const dx = x - (all[i] ?? 0);
+      const dz = z - (all[i + 1] ?? 0);
+      const c = all[i + 2] ?? 0;
+      const s = all[i + 3] ?? 0;
+      const behind = dx * s + dz * c;
+      const aside = Math.max(Math.abs(dx * c - dz * s) - (all[i + 4] ?? 0), 0);
+      const along = Math.max(behind - (all[i + 5] ?? 0), -behind, 0);
+      nearest = Math.min(nearest, aside * aside + along * along);
+    }
+    return Math.sqrt(nearest);
+  }
+}
+
 /** What a part shows: a level of its own, or its patch of the chunk's plain mesh. */
 type Shown = 0 | 1 | 'patch';
 
 /** A few neighbouring buildings. */
 class PartView {
-  readonly plots: readonly Plot[];
+  readonly #ground: Footprints;
   readonly #fine: Piece;
   readonly #near: Piece;
   shown: Shown = 'patch';
@@ -70,7 +98,7 @@ class PartView {
   #progress = 0;
 
   constructor(pieces: Pieces, plots: readonly Plot[]) {
-    this.plots = plots;
+    this.#ground = new Footprints(plots);
     this.#fine = pieces.make(request([plots], 0));
     this.#near = pieces.make(request([plots], 1));
   }
@@ -93,9 +121,9 @@ class PartView {
 
   /** `mayShow` is false until the chunk's own mesh is on screen. */
   update(focus: Focus, dt: number, frame: number, mayShow: boolean): void {
-    const now = distanceTo(this.plots, focus.x, focus.z);
+    const now = this.#ground.distanceTo(focus.x, focus.z);
     let soon = now;
-    for (let t = 0.75; t <= 1.5; t += 0.75) soon = Math.min(soon, distanceTo(this.plots, focus.x + focus.vx * t, focus.z + focus.vz * t));
+    for (let t = 0.75; t <= 1.5; t += 0.75) soon = Math.min(soon, this.#ground.distanceTo(focus.x + focus.vx * t, focus.z + focus.vz * t));
     const reach = fineReach(focus.speed);
     const current = this.#next ?? this.shown;
     if (soon < NEAR + MARGIN || current === 1) this.#near.want(soon, frame);
@@ -191,9 +219,9 @@ export class ChunkView {
 
   /** Tells the mesh which patches to draw. */
   #paint(): void {
-    const { state, meshes } = this.#whole;
-    const [mesh] = meshes;
-    if (state !== 'ready' || !(mesh instanceof PatchMesh)) return;
+    if (this.#whole.state !== 'ready') return;
+    const mesh = this.#whole.meshes[0];
+    if (!(mesh instanceof PatchMesh)) return;
     const { far } = this;
     const own = far === 0 ? 1 : far === 1 ? 0 : far < 0 ? far + 1 : Math.min(far - 1, -1e-6);
     for (let i = 0; i < this.#parts.length; i++) {

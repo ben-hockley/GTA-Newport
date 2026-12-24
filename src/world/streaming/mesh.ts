@@ -18,6 +18,17 @@ export function viewOfCamera(camera: Camera | null): View {
   return (camera.right - camera.left) / camera.zoom > WIDE_SHADOW ? 'wide' : 'near';
 }
 
+/**
+ * Gives memory back at once. Left to the browser, the shapes of buildings add up to more than a gigabyte in a
+ * lap of the ring road, and it stops the game to look for what it can free.
+ */
+function free(buffer: ArrayBufferLike): void {
+  // From ES2024: in Chrome and Edge since version 114, but not in our TypeScript library yet.
+  (buffer as { transfer?: (length: number) => ArrayBuffer }).transfer?.(0);
+}
+
+const bytesOf = (geometry: BufferGeometry): number => [...Object.values(geometry.attributes), geometry.index].reduce((sum, attribute) => sum + (attribute?.array.byteLength ?? 0), 0);
+
 /** The two versions of a material: the second leaves out pixels according to `StreamMesh.fade`. */
 export interface Look {
   solid: Material;
@@ -32,17 +43,30 @@ export class StreamMesh extends Mesh<BufferGeometry, Material> {
   /** From 0 to 1 while fading in, from -1 to 0 while fading out and 1 otherwise. The two sides of a cross-fade fill each other's gaps. */
   fade = 1;
   readonly views: Record<View, boolean> = { scene: true, near: true, wide: true };
-  readonly bytes: number;
-  readonly #look: Look;
+  bytes: number;
+  readonly look: Look;
   #shown = false;
   #sending = false;
 
   constructor(geometry: BufferGeometry, look: Look) {
     super(geometry, look.solid);
-    this.#look = look;
+    this.look = look;
     this.visible = false;
     this.matrixAutoUpdate = false;
-    this.bytes = [...Object.values(geometry.attributes), geometry.index].reduce((sum, attribute) => sum + (attribute?.array.byteLength ?? 0), 0);
+    this.bytes = bytesOf(geometry);
+  }
+
+  /**
+   * Starts again with other buildings. What three.js worked out for the mesh stays valid, as long as the
+   * geometry has the same kinds of numbers, and making that anew costs far more than the buildings themselves.
+   */
+  reuse(geometry: BufferGeometry): void {
+    this.geometry = geometry;
+    this.bytes = bytesOf(geometry);
+    this.setFade(1);
+    this.views.scene = this.views.near = this.views.wide = true;
+    this.#shown = this.#sending = false;
+    this.#apply();
   }
 
   get shown(): boolean {
@@ -66,7 +90,7 @@ export class StreamMesh extends Mesh<BufferGeometry, Material> {
   }
 
   protected useFading(fading: boolean): void {
-    this.material = fading ? this.#look.fading : this.#look.solid;
+    this.material = fading ? this.look.fading : this.look.solid;
   }
 
   #apply(): void {
@@ -81,12 +105,14 @@ export class StreamMesh extends Mesh<BufferGeometry, Material> {
     return this.#shown && this.views[view] && super.intersectsFrustum(frustum);
   }
 
-  /** Drops the copy of the data in main memory, once the graphics card has its own. */
+  /** Drops the copy of the data in main memory, once the graphics card has its own or nobody needs it. */
   release(): void {
     for (const attribute of [...Object.values(this.geometry.attributes), this.geometry.index]) {
-      if (!(attribute instanceof BufferAttribute)) continue;
+      if (!(attribute instanceof BufferAttribute) || attribute.array.length === 0) continue;
+      const { array } = attribute;
       // The type of the array still has to say what the numbers are.
-      attribute.array = attribute.array.slice(0, 0);
+      attribute.array = array.slice(0, 0);
+      free(array.buffer);
     }
   }
 
@@ -107,6 +133,12 @@ export class PatchMesh extends StreamMesh {
   readonly patches = new Float32Array(MOST_PATCHES).fill(1);
   /** Patches that something more detailed throws the shadow for in the sharp shadow map. */
   readonly shaded = new Uint8Array(MOST_PATCHES);
+
+  override reuse(geometry: BufferGeometry): void {
+    super.reuse(geometry);
+    this.patches.fill(1);
+    this.shaded.fill(0);
+  }
 
   /** What the shader needs to know for a patch when a camera or a shadow map is drawn. */
   stateFor(patch: number, view: View): number {

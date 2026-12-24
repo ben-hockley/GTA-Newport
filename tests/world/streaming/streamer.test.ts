@@ -4,17 +4,18 @@ import { city, ringRoad } from '../../../src/dev/streaming/city.ts';
 import { EventBus } from '../../../src/engine/events.ts';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { settings } from '../../../src/engine/settings.ts';
+import { distanceTo } from '../../../src/world/buildings/block.ts';
 import type { Plot } from '../../../src/world/buildings/plot.ts';
 import { buildingRow } from '../../../src/world/buildings/row.ts';
 import type { BuildRequest, BuildResult } from '../../../src/world/streaming/build.ts';
 import { Focus } from '../../../src/world/streaming/focus.ts';
 import { allChunks, CHUNK_SIZE, chunkIndex } from '../../../src/world/streaming/grid.ts';
-import { PatchMesh, StreamMesh } from '../../../src/world/streaming/mesh.ts';
+import { casterGeometry, PatchMesh, StreamMesh } from '../../../src/world/streaming/mesh.ts';
 import { Pieces } from '../../../src/world/streaming/pieces.ts';
 import { type ChunkSource, Solids } from '../../../src/world/streaming/solids.ts';
 import { Streamer } from '../../../src/world/streaming/streamer.ts';
 import { FRAME_BYTES, FRAME_MESHES, Uploads } from '../../../src/world/streaming/uploads.ts';
-import { fineReach } from '../../../src/world/streaming/view.ts';
+import { fineReach, Footprints } from '../../../src/world/streaming/view.ts';
 import { solidGroups, type SolidGroup } from '../../../src/world/streaming/shapes.ts';
 import { type Builder, BuildQueue } from '../../../src/world/streaming/workers.ts';
 import { map, profiles } from '../props/data.ts';
@@ -235,18 +236,48 @@ test('chunks are announced once they are solid, and again before they go', PATIE
   expect(sources.unloaded).toBe(sources.loaded);
 });
 
-test('a mesh that is dropped tells three.js to forget it, and again once shaders have been compiled', () => {
+test('a dropped mesh is used again, and its geometry is freed twice in case three.js was still compiling it', () => {
   const pieces = new Pieces(new BuildQueue([], () => undefined), {} as never, new Uploads());
-  const mesh = new StreamMesh(new BufferGeometry(), { solid: new MeshStandardNodeMaterial(), fading: new MeshStandardNodeMaterial() });
-  pieces.group.add(mesh);
-  let forgotten = 0;
-  mesh.addEventListener('dispose', () => { forgotten++; });
+  const look = { solid: new MeshStandardNodeMaterial(), fading: new MeshStandardNodeMaterial() };
+  const [first, second] = [new BufferGeometry(), new BufferGeometry()];
+  let freed = 0;
+  first.addEventListener('dispose', () => { freed++; });
   pieces.trim(1, 10);
+  const mesh = pieces.mesh(first, look, true);
+  if (!(mesh instanceof PatchMesh)) throw new Error('not a mesh with patches');
+  pieces.group.add(mesh);
+  mesh.show(true);
+  mesh.setPatch(3, 0.5);
+  mesh.shaded[2] = 1;
+  mesh.views.near = false;
   pieces.forget([mesh]);
-  expect([forgotten, mesh.parent]).toEqual([1, null]);
+  expect([freed, mesh.parent]).toEqual([1, null]);
+  expect(pieces.mesh(second, look, true)).toBe(mesh);
+  expect(mesh).toMatchObject({ geometry: second, material: look.solid, fade: 1, shown: false, visible: false, views: { scene: true, near: true, wide: true } });
+  expect([mesh.patches[3], mesh.shaded[2]]).toEqual([1, 0]);
+  expect(pieces.mesh(new BufferGeometry(), look, true)).not.toBe(mesh);
   pieces.trim(1, 1000);
-  expect(forgotten).toBe(1);
+  expect(freed).toBe(1);
   pieces.trim(1, 1210);
   pieces.trim(1, 3000);
-  expect(forgotten).toBe(2);
+  expect(freed).toBe(2);
+});
+
+test('a mesh gives its memory back at once, and still says what kind of numbers it had', () => {
+  const [position, index] = [new Float32Array(9), new Uint16Array(3)];
+  const look = { solid: new MeshStandardNodeMaterial(), fading: new MeshStandardNodeMaterial() };
+  const mesh = new StreamMesh(casterGeometry({ position, index, sphere: [0, 0, 0, 1] }), look);
+  for (let i = 0; i < 2; i++) mesh.release();
+  expect([position.buffer.byteLength, index.buffer.byteLength]).toEqual([0, 0]);
+  expect(mesh.geometry.getAttribute('position').array).toEqual(new Float32Array());
+  expect(mesh.geometry.index?.array).toEqual(new Uint16Array());
+});
+
+test('the quick distance to buildings is the same as in the buildings folder', () => {
+  const some = plots.slice(0, 40);
+  const ground = new Footprints(some);
+  for (let i = 0; i < 200; i++) {
+    const [x, z] = [(some[0]?.x ?? 0) + 80 * Math.sin(i * 1.7), (some[0]?.z ?? 0) + 80 * Math.cos(i * 2.3)];
+    expect(ground.distanceTo(x, z)).toBeCloseTo(distanceTo(some, x, z), 6);
+  }
 });
