@@ -39,7 +39,8 @@ export function wetReflections({ picture, depth, normalAt, roughnessAt, view, st
       const from = getViewPosition(at, raw, view.projectionInverse).toVar();
       const eye = normalize(from).toVar();
       const noise = interleavedGradientNoise(screenCoordinate.xy.add(reflectionNoise.mul(5.588))).toVar();
-      const other = fract(noise.mul(7.13).add(reflectionNoise.mul(0.618))).toVar();
+      // From other pixels, not worked out from the first: that would draw stripes across wet ground.
+      const other = fract(interleavedGradientNoise(screenCoordinate.yx.add(vec2(47.3, 113.9))).add(reflectionNoise.mul(0.618))).toVar();
       // A rough film stretches lights towards the viewer much more than sideways.
       const spread = vec3(noise.sub(0.5).mul(0.3), 0, other.sub(0.5)).mul(roughness).mul(0.6);
       const direction = normalize(reflect(eye, normalize(normal.add(spread)))).toVar();

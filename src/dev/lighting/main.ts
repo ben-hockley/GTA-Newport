@@ -21,6 +21,8 @@ import { CastHit, castRay, createPhysicsWorld } from '../../engine/physics.ts';
 import { settings } from '../../engine/settings.ts';
 import { MaterialLibrary } from '../../render/materials/source.ts';
 import { surfaceState } from '../../render/materials/surface.ts';
+import { Precipitation } from '../../render/weather/precipitation.ts';
+import { KINDS } from '../../render/weather/climate.ts';
 import { Picture } from '../../render/pipeline/picture.ts';
 import { readSwitches } from '../../render/pipeline/quality.ts';
 import { clock, SEASONS, type Season } from '../../render/sky/clock.ts';
@@ -29,6 +31,7 @@ import { Sky } from '../../render/sky/sky.ts';
 import { lightsOf } from '../../street-lamps.ts';
 import { BuildingFactory, BuildingField } from '../../world/buildings/block.ts';
 import { addBuildings } from '../../world/buildings/collision.ts';
+import { paintState } from '../../world/roads/paint-material.ts';
 import { setBuildingHour, windowLight } from '../../world/buildings/night.ts';
 import { PROP_LIST } from '../../world/props/catalogue.ts';
 import { PropField } from '../../world/props/field.ts';
@@ -50,7 +53,6 @@ const VIEWS: Readonly<Record<string, { position: Triple; target: Triple; fov?: n
   car: { position: [-30, 1.6, -155.6], target: [-20, 1, -161], fov: 60 },
 };
 const PRESETS = ['low', 'medium', 'high'] as const;
-const WET: Partial<Record<Weather, number>> = { drizzle: 0.6, heavyRain: 1, storm: 1 };
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -82,18 +84,23 @@ async function start(status: HTMLElement): Promise<void> {
   const controls = new OrbitControls(camera, canvas);
   const sky = new Sky(renderer, scene, clock);
 
+  const conditions = { weather, rain: 0, wetness: 0 };
   const setWetness = (value: number): void => {
-    surfaceState.wetness.value = windowLight.wetness.value = propState.wetness.value = value;
+    conditions.wetness = value;
+    surfaceState.wetness.value = windowLight.wetness.value = propState.wetness.value = paintState.wetness.value = value;
   };
   const setWeather = (next: Weather): void => {
     sky.setWeather(next, true);
-    setWetness(Number(query.get('wet') ?? WET[next] ?? 0));
+    conditions.weather = next;
+    conditions.rain = Number(query.get('rain') ?? KINDS[next].rain);
+    setWetness(Number(query.get('wet') ?? KINDS[next].soak));
   };
   setWeather(weather);
 
   const physics = await createPhysicsWorld();
   const groups = queryGroups('static');
   const hit = new CastHit();
+  const precipitation = new Precipitation(renderer, scene);
   const picture = new Picture({
     renderer,
     scene,
@@ -176,8 +183,11 @@ async function start(status: HTMLElement): Promise<void> {
     const read = (key: string): string => { const value = chosen.get(key); return typeof value === 'string' ? value : ''; };
     settings.graphics.preset = PRESETS.find((preset) => preset === read('graphics')) ?? 'medium';
     clock.set(Number(read('time')));
-    sky.setWeather(read('weather') as Weather, true);
-    setWetness(Number(read('wet')));
+    const next = read('weather') as Weather;
+    if (next !== conditions.weather) {
+      setWeather(next);
+      find('#panel [name=wet]', HTMLInputElement).value = String(conditions.wetness);
+    } else setWetness(Number(read('wet')));
   });
   find('#panel [name=view]', HTMLSelectElement).addEventListener('change', ({ target }) => {
     const chosen = target instanceof HTMLSelectElement ? VIEWS[target.value] : undefined;
@@ -200,6 +210,7 @@ async function start(status: HTMLElement): Promise<void> {
     propState.night.value = sky.darkness > 0.4 ? 1 : 0;
     field.update(camera);
     propView.update(camera, 1);
+    precipitation.update(camera, conditions, lamps.all, sky.darkness, dt);
     picture.draw(camera, dt);
     if (++frame % 30 === 0) {
       const { drawCalls, triangles } = renderer.info.render;
