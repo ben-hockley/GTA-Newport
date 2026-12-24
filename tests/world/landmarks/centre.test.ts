@@ -97,6 +97,24 @@ describe('someone on foot', () => {
     expect(reached.some(({ x }) => x < 25) && reached.some(({ x }) => x > 45)).toBe(true);
   }, 60_000);
 
+  test('climbs the steps to Friars Walk and leaves at the other end', () => {
+    const reached = walk([74, 3, 342], [8, 325, 80, 375]);
+    // The plaza, the landing, the terrace by the lifts and the street under the glass roof.
+    for (const [x, y, z] of [[-5, 0.3, 14], [-5, 4.2, 2], [4, 4.2, 1.5], [0, 3.2, -20], [0, 2.3, -38]] as const) {
+      expect(visits(reached, 'friars-walk', x, y, z), [x, y, z].join(', ')).toBe(true);
+    }
+  }, 60_000);
+
+  test('walks through Newport Arcade', () => {
+    const reached = walk([-98, 4, 85], [-142, 50, -92, 100]);
+    for (const z of [-2, -18, -34]) expect(visits(reached, 'newport-arcade', 0, (-z / 36) * 0.55, z), String(z)).toBe(true);
+  }, 60_000);
+
+  test('walks from High Street through the passage to the market', () => {
+    const reached = walk([-108, 5, 101], [-116, 88, -84, 125]);
+    for (const [y, z] of [[0, 1], [-0.4, -4], [-1, -9.5]] as const) expect(visits(reached, 'market-front', 0, y, z), String(z)).toBe(true);
+  }, 60_000);
+
   test.each([
     ['bridge', [38, 6, 32], [28, -45, 48, 34], [38, 0]],
     ['station', [-75, 6, -98], [-78, -106, -3, -90], [-45, -98]],

@@ -15,11 +15,16 @@ export interface Part {
   index: Uint32Array;
 }
 
-export interface Batch {
+/** Corners and triangles. */
+export interface Shape {
   position: Float32Array;
+  normal?: Float32Array;
+  index: Uint32Array;
+}
+
+export interface Batch extends Shape {
   normal: Float32Array;
   uv: Float32Array;
-  index: Uint32Array;
   /** Square root of the colour, as the buildings' materials expect it, and how much one sees through it. */
   tint: Uint8Array;
   grime: Float32Array;
@@ -120,6 +125,33 @@ export function batches(parts: readonly Part[], level: number): Map<string, { lo
     result.set(key, { look, batch });
   }
   return result;
+}
+
+/** Lays shapes of one kind end to end. `starts` says where the triangles of each begin. */
+export function joined<T extends Shape>(shapes: readonly T[]): { batch: T; starts: number[] } {
+  const [first] = shapes;
+  if (!first) throw new Error('There is nothing to join');
+  const names = (Object.keys(first) as (keyof T)[]).filter((name) => name !== 'index');
+  const batch = { index: new Uint32Array(shapes.reduce((sum, { index }) => sum + index.length, 0)) } as T;
+  for (const name of names) {
+    const lists = shapes.map((shape) => shape[name] as Float32Array | Uint8Array);
+    const size = lists.reduce((sum, list) => sum + list.length, 0);
+    const whole = lists[0] instanceof Uint8Array ? new Uint8Array(size) : new Float32Array(size);
+    let at = 0;
+    for (const list of lists) {
+      whole.set(list, at);
+      at += list.length;
+    }
+    batch[name] = whole as T[keyof T];
+  }
+  const starts: number[] = [];
+  let [v, k] = [0, 0];
+  for (const { position, index } of shapes) {
+    starts.push(k);
+    for (const corner of index) batch.index[k++] = corner + v;
+    v += position.length / 3;
+  }
+  return { batch, starts };
 }
 
 /** One mesh without materials that throws the shadow of everything one cannot see through. */

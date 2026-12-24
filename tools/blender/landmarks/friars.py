@@ -7,8 +7,12 @@ the left and the cinema on the right, and falls towards John Frost Square.
 """
 
 import math
+import sys
+from pathlib import Path
 
-from parts import Model, build_levels, rect
+sys.path.insert(0, str(Path(__file__).parent))
+
+from parts import Model, build_levels, rect  # noqa: E402
 
 SLATE = "rubble-stone #3b3d42"
 BLACK_BRICK = "brown-brick #3a3634"
@@ -26,6 +30,7 @@ TILES = ("painted-metal #c9632a", "painted-metal #b4502a", "painted-metal #9a3f2
 SHARES = (34, 24, 16, 14, 12)
 SHOP_COLOURS = ("painted-metal #2d5f6b", "painted-metal #7b2f3a", "painted-metal #d7d2c4", "painted-metal #3c4a35", "painted-metal #26282c")
 SHOP_NAMES = ("HEM & HAW", "SOLE MATES", "TIDEWATER", "PAGE ONE", "LANTERN")
+CUSHION = "glass-cushion"
 TINTED = ("glass-clear #d8b23a", "glass-clear #b0447a", "glass-clear #3f6fb5", "glass-clear #7a4a9a")
 
 EDGE = 3.0
@@ -167,7 +172,7 @@ def terrace(m: Model) -> None:
         side = 1 if ax > 0 else -1
         points = [(ax, az), (ax + side * 0.9, az), (bx + side * 0.9, bz), (bx, bz)]
         m.prism(SLATE, points, 0.8, [deck(az) + 0.55, deck(az) + 0.55, deck(bz) + 0.55, deck(bz) + 0.55], top=False)
-        m.prism("painted-metal #3c4a2c", points, 0.9, [deck(az) + 0.5, deck(az) + 0.5, deck(bz) + 0.5, deck(bz) + 0.5])
+        m.add("painted-metal #3c4a2c", [(x, deck(z) + 0.5, z) for x, z in points], [(0, 1, 2, 3) if side < 0 else (3, 2, 1, 0)])
         if m.far:
             m.box("painted-metal #46572f", *sorted((ax + side * 0.15, ax + side * 0.75)), deck(END) + 0.5, deck(END) + 1.5, min(az, bz), max(az, bz), skip="b")
             continue
@@ -262,7 +267,7 @@ def store(m: Model) -> None:
     if not m.far:
         m.text("light-board", "friars", 0.62, -11.8, TOP + 6.9, 0, 0.05)
         m.text("light-board", "walk", 0.62, -11.4, TOP + 6.0, 0, 0.05)
-        m.text("painted-metal #c02a2e", "HEM & HAW", 0.62, -16.5, TOP + 5.2, 0, 0.12)
+        m.text("light-board #d8343a", "HEM & HAW", 0.62, -16.5, TOP + 5.2, 0, 0.12)
     # Along the street.
     with m.at(-WAY, 0, 0, 90):
         depth = -CORNER
@@ -348,7 +353,7 @@ def cinema(m: Model) -> None:
             m.box(TILES[3], -half, half, top, top + 0.12, -0.35, 0.06, skip="kblr")
             if mall:
                 # A café looks into the street through a tall window.
-                m.glass("shop", -half, half, deck(-8) - 0.1, foot, 0.0, TOP)
+                m.glass("shop", -half, half, deck(-8) - 0.1, foot, 0.0, deck(-8) - 0.1)
                 if not m.far:
                     m.box(FRAME, half - 0.04, half + 0.04, deck(-8) - 0.1, foot, -0.02, 0.1, skip="kbt")
                     for y in (TOP + 2.4, foot - 0.06):
@@ -371,7 +376,7 @@ def cinema(m: Model) -> None:
     roof = [(cx + (R - 0.1) * math.sin(math.radians(-180 + step * i)), cz + (R - 0.1) * math.cos(math.radians(-180 + step * i))) for i in range(count)]
     m.prism("roofing-felt", roof, 12.4, 12.5)
     if not m.far:
-        for word, start, height, y in (("ORBIT", 6, 1.5, 9.2), ("CINEMA", 7.5, 0.8, 7.7)):
+        for word, start, height, y in (("ORBIT", -17, 1.6, 9.4), ("CINEMA", -17, 0.95, 7.8)):
             for k, letter in enumerate(word):
                 turn = start + (k - (len(word) - 1) / 2) * math.degrees(height * 0.95 / R)
                 a = math.radians(turn)
@@ -412,13 +417,13 @@ def canopy(m: Model) -> None:
             if m.far and i % 2:
                 continue
             e = i + (2 if m.far else 1)
-            m.add(CLEAR, [a[i], a[e], b[e], b[i]], [(0, 1, 2, 3), (3, 2, 1, 0)])
+            m.add(CUSHION, [a[i], a[e], b[e], b[i]], [(0, 1, 2, 3), (3, 2, 1, 0)])
     if m.far:
         return
     # Each bay is braced lengthwise.
-    for i in range(0, count + 1, 4 if m.near else 2):
+    for i in range(0, count + 1, 2 if m.near else 1):
         for a, b in zip(ribs, ribs[1:]):
-            m.rod(TUBE, [a[i], b[i]], 0.06, 5)
+            m.rod(TUBE, [a[i], b[i]], 0.075 if i % 4 == 0 else 0.045, 5)
     # The front one is a truss: a second tube behind and below, and struts between them.
     lower = rib(0.6, 4.4, CROWN - 0.7, SPRING - 0.7, count)
     m.rod(TUBE, lower, 0.13, sides)

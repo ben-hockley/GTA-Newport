@@ -23,6 +23,7 @@ CREAM = "painted-metal #ddd2ac"
 BRICK = "yellow-brick"
 
 HALF = 10.0
+FLANK = "rubble-stone #77706a"
 BACK = -11.0
 BAY = 4.0
 FIRST, SECOND, THIRD, EAVES = 4.1, 8.5, 12.1, 14.7
@@ -175,7 +176,7 @@ def make(params: dict):
                     m.turned("clay-roof", [(0.12, 20.0), (0.1, 20.55), (0.13, 20.65), (0.06, 20.65)], 7 if m.near else 5, x, -4.35 + k * 0.43)
         for x, turn in ((HALF, 90), (-HALF, -90)):
             with m.at(x, 0, BACK / 2, turn):
-                m.panel(BRICK, rect(BACK / 2, -BACK / 2, -1.0, EAVES + 0.2))
+                m.panel(FLANK, rect(BACK / 2, -BACK / 2, -1.0, EAVES + 0.2))
         with m.at(0, 0, BACK, 180):
             m.panel(BRICK, rect(-HALF, HALF, -1.0, EAVES + 0.2))
             for i in range(6):

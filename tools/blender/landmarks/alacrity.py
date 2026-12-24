@@ -5,9 +5,13 @@ y 0 is the ground floor, and z 0 the middle of the building, where the round fro
 """
 
 import math
+import sys
+from pathlib import Path
 
-from parts import Model, arch, build_levels, rect
-from street import light, pierced
+sys.path.insert(0, str(Path(__file__).parent))
+
+from parts import Model, arch, build_levels, rect  # noqa: E402
+from street import light, pierced  # noqa: E402
 
 STONE = "rubble-stone #6f6d6a"
 REAR = "rubble-stone #64625f"
@@ -28,7 +32,7 @@ WIDE = 2 * APOTHEM * math.tan(math.radians(STEP / 2))
 RADIUS = APOTHEM / math.cos(math.radians(STEP / 2))
 REACH = -5.6
 """The back wall."""
-FOOT = -1.6
+FOOT = -2.4
 FLOORS = (0.0, 3.4, 6.8)
 EAVES = 10.2
 APEX = 13.1
@@ -45,7 +49,7 @@ def outline() -> list[tuple[float, float]]:
 
 def toothed(m: Model, x: float, y0: float, y1: float, side: int) -> None:
     """Bricks that bite into the stone by turns. `side` is where they reach to."""
-    if m.far:
+    if m.far and y1 - y0 < 6:
         return
     course = 0.225
     rows = int((y1 - y0) / course)
@@ -93,10 +97,10 @@ def opening(m: Model, x: float, y: float, width: float, height: float, door: boo
 def ivy(m: Model) -> None:
     """Ivy up one bay, as leaves that overlap."""
     if m.far:
-        m.box(IVY[0], 0.6, 2.0, FOOT + 1.6, 6.8, 0, 0.12, skip="kb")
+        m.box(IVY[0], 0.6, 2.0, -0.2, 6.8, 0, 0.12, skip="kb")
         return
     for i in range(900 if m.near else 160):
-        y = 8.0 * m.random.random() ** 1.15 + FOOT + 1.3
+        y = 8.0 * m.random.random() ** 1.15 - 0.5
         spread = 1.25 * (1 - max(0, y - 4) / 5.5)
         x = 1.35 + m.random.uniform(-1, 1) * spread
         size = m.random.uniform(0.09, 0.17) * (1 if m.near else 2.3)

@@ -56,7 +56,7 @@ So the centre itself adds at most 160 draw calls and 0.8 million triangles. For 
 
 ## Landmarks
 
-Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market, the Westgate Hotel and two underpasses at Old Green stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
+Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market with its High Street front, the Westgate Hotel, two underpasses at Old Green, Murenger House, the old post office, Newport Arcade, the Gothic row and Westgate Buildings on Commercial Street, the library, the Kingsway end of Friars Walk and Alacrity House stand on their own models in `assets/landmarks/centre/`. [reference/centre.md](reference/centre.md) has their real sizes and what differs in the game.
 
 | To change | Edit | Then run |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market, the
 
 - **`reserved`** lists the sites in `plan.json`. No building or prop is put there.
 - A part's material name says how it is drawn: see `slots.ts`. The names are the game's shared materials with a colour, and a few for glass and lights.
-- Each model has three levels, which change at 45 m and 170 m, and one mesh for shadows only.
-- `tests/world/landmarks/` walks through the market, the castle and both underpasses with the player's own body. It fails if a place that can be reached has no way out on foot.
+- Each model has three levels, which change at 45 m and 170 m. All landmarks are drawn together, with one call for each material and one for their shadows, so another landmark costs triangles but hardly any calls. Reuse the materials that others have.
+- `tests/world/landmarks/` walks through the market and its passage, the arcade, the steps of Friars Walk, the castle and both underpasses with the player's own body. It fails if a place that can be reached has no way out on foot.
 
 The trench of an underpass is dug into the terrain under the road as well, because the terrain cannot have holes. The road above has its own collider.

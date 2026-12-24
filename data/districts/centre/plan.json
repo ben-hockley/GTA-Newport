@@ -3,7 +3,7 @@
     {"id": "high-street", "position": [-38, 3.6, 22.8], "target": [-72, 5.6, 43.6], "fov": 64},
     {"id": "westgate-square", "position": [-80.5, 9.6, 217], "target": [-97, 11.5, 213], "fov": 68},
     {"id": "john-frost-square", "position": [-12.5, 5.1, 325.5], "target": [-40, 8.2, 320], "fov": 62},
-    {"id": "friars-walk", "position": [-15.5, 4, 238], "target": [-10, 6, 290], "fov": 60},
+    {"id": "friars-walk", "position": [79.5, 2.7, 343], "target": [52, 6.2, 334], "fov": 74},
     {"id": "lower-commercial-street", "position": [-32.6, 4.1, 429.2], "target": [-34.8, 5.6, 404], "fov": 60}
   ],
   "carPark": {"x": 22.9, "z": 100.4, "heading": [23, 105], "y": 0.4},
@@ -14,7 +14,18 @@
     "clear": [
       {"x": -37.6, "z": 415, "radius": 3.2},
       {"x": -24.8, "z": 440.6, "radius": 1.2},
-      {"x": -84.4, "z": 230.5, "radius": 0.5, "props": ["tree-birch"]}
+      {"x": -84.4, "z": 230.5, "radius": 0.5, "props": ["tree-birch"]},
+      {"x": -49.8, "z": 25.6, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -47.2, "z": 32.5, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -60, "z": 40.2, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -68.3, "z": 36.8, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -79.6, "z": 45.9, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -96.7, "z": 75.7, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -91.2, "z": 80.5, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -106.5, "z": 107.3, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -106.1, "z": 91.9, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -76.9, "z": 230.2, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]},
+      {"x": -72.5, "z": 244.7, "radius": 0.6, "props": ["tree-birch", "tree-plane-young"]}
     ],
     "add": [
       {"prop": "tree-lime", "x": -197.7, "z": 30.92, "turn": 309, "scale": 1.14},
@@ -185,7 +196,6 @@
       {"prop": "crates", "x": -94.2, "z": 130.4, "turn": 120},
       {"prop": "crates", "x": -61.8, "z": 97, "turn": 40},
       {"prop": "crates", "x": -47.5, "z": 103, "turn": 173},
-      {"prop": "pallets", "x": -90, "z": 140.5, "turn": 127},
       {"prop": "pallets", "x": -55, "z": 98.5, "turn": 23},
       {"prop": "pallets", "x": -58, "z": 100, "turn": 264},
       {"prop": "bin-wheelie-full", "x": -50.46, "z": 53.89, "turn": 156},
@@ -217,11 +227,6 @@
       {"prop": "bin-bag", "x": 33.15, "z": 262.71, "turn": 70},
       {"prop": "oil-drum", "x": 33.53, "z": 264.21, "turn": 72},
       {"prop": "trolley", "x": 33.96, "z": 265.97, "turn": 73},
-      {"prop": "weeds-tall", "x": 33.76, "z": 312.39, "turn": 82},
-      {"prop": "gas-bottles", "x": 34.0, "z": 313.99, "turn": 70},
-      {"prop": "tyres", "x": 34.66, "z": 316.03, "turn": 71},
-      {"prop": "gas-bottles", "x": 35.12, "z": 317.86, "turn": 77},
-      {"prop": "cardboard", "x": 35.66, "z": 319.66, "turn": 83},
       {"prop": "bin-shop", "x": -51.12, "z": 210.25, "turn": 78},
       {"prop": "tyres", "x": -49.95, "z": 213.98, "turn": 75},
       {"prop": "bin-wheelie-full", "x": -49.7, "z": 215.88, "turn": 69},
@@ -319,13 +324,14 @@
     {"from": [-176, 2], "to": [-140, -1], "faces": 5},
     {"from": [-174, 20], "to": [-138, 17], "faces": 185},
     {"from": [14, 446], "to": [44, 455], "faces": 17},
-    {"from": [22, 382], "to": [2, 360], "faces": 130}
+    {"from": [22, 382], "to": [2, 360], "faces": 130},
+    {"from": [101, 345.6], "to": [119, 345.6], "faces": 0}
   ],
   "spawns": [
     {"id": "old-green", "x": -12, "z": 27, "faces": 25},
     {"id": "westgate-square", "x": -87.5, "z": 211, "faces": 340},
     {"id": "john-frost-square", "x": -22, "z": 325, "faces": 350},
-    {"id": "friars-walk", "x": -14.5, "z": 246, "faces": 170},
+    {"id": "friars-walk", "x": 71, "z": 344, "faces": 275},
     {"id": "car-park-roof", "x": 8, "z": 117, "faces": 100},
     {"id": "kingsway", "x": 18, "z": 99, "faces": 190}
   ],
@@ -357,11 +363,13 @@
     {"from": [-1, 370], "to": [-16, 372.5], "height": 2.2, "finish": "red-brick-old"},
     {"from": [30, 434], "to": [18, 462], "height": 2.1, "finish": "concrete-block"},
     {"from": [-3, 404], "to": [2, 424], "height": 2.2, "finish": "corrugated-steel"},
-    {"from": [33, 300], "to": [40, 328], "height": 1.9, "finish": "concrete-block"},
     {"from": [-122, 30], "to": [-150, 26], "height": 1.2, "finish": "rubble-stone"},
     {"from": [-178, -6], "to": [-184, 40], "height": 1.4, "finish": "rubble-stone"},
     {"from": [-44, 60], "to": [-40, 78], "height": 2.2, "finish": "red-brick-old"},
     {"from": [-50, 212], "to": [-44, 232], "height": 2.0, "finish": "red-brick-old"},
+    {"from": [91.8, 300], "to": [122, 300], "height": 0.9, "finish": "rubble-stone"},
+    {"from": [122, 300], "to": [122, 346], "height": 0.9, "finish": "rubble-stone"},
+    {"from": [122, 346], "to": [95.6, 346], "height": 0.9, "finish": "rubble-stone"},
     {"from": [-51, 308.5], "to": [-43.5, 306.2], "height": 0.45, "finish": "rubble-stone"},
     {"from": [-43.5, 306.2], "to": [-41.8, 311.6], "height": 0.45, "finish": "rubble-stone"},
     {"from": [-41.8, 311.6], "to": [-49.3, 313.9], "height": 0.45, "finish": "rubble-stone"},
@@ -381,8 +389,8 @@
     {"id": "dock-roofs", "x": -10.2, "z": 148.7, "faces": 90, "top": 11.67}
   ],
   "rows": [
-    {"id": "high-east", "road": "high-street", "side": "left", "from": 50, "to": 243, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.45, 0.35], "seed": 11, "gaps": [[78, 81.6], [140, 146], [206, 209.4]]},
-    {"id": "high-west", "road": "high-street", "side": "right", "from": 50, "to": 222, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.4, 0.35], "seed": 12, "gaps": [[112, 115.6], [190, 193.6]]},
+    {"id": "high-east", "road": "high-street", "side": "left", "from": 50, "to": 243, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.45, 0.35], "seed": 11, "gaps": [[78, 81.6], [142.3, 164.7], [206, 209.4]]},
+    {"id": "high-west", "road": "high-street", "side": "right", "from": 50, "to": 222, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.4, 0.35], "seed": 12, "gaps": [[52.4, 79.6], [92.6, 101.4], [112, 115.6], [121.5, 144.5], [190, 193.6]]},
     {"id": "dock-west", "road": "upper-dock-street", "side": "right", "from": 46, "to": 156, "style": [["high-street", 0.8], ["concrete-block", 0.2]], "wear": [0.5, 0.6], "seed": 13, "gaps": [[66, 71], [104, 134]], "depth": 10},
     {"id": "dock-east", "road": "upper-dock-street", "side": "left", "from": 40, "to": 86, "style": [["high-street", 1]], "wear": [0.5, 0.55], "seed": 14, "depth": 7.5},
     {"id": "dock-roofs", "road": "upper-dock-street", "side": "left", "from": 101, "to": 150, "style": [["high-street", 1]], "wear": [0.5, 0.55], "seed": 140, "depth": 7.5, "storeys": 3, "flat": true},
@@ -390,16 +398,16 @@
     {"id": "skinner-south", "road": "skinner-1", "side": "right", "from": 38, "to": 66, "style": [["high-street", 1]], "wear": [0.4, 0.4], "seed": 16, "gaps": [[38, 41]]},
     {"id": "skinner2-south", "road": "skinner-2", "side": "right", "from": 14, "to": 62, "style": [["modern-retail", 1]], "wear": [0.25, 0.25], "seed": 18, "depth": 16},
     {"id": "kingsway-north", "road": "kingsway-1", "side": "right", "from": 40, "to": 60, "style": [["modern-retail", 1]], "wear": [0.5, 0.5], "seed": 19, "depth": 11},
-    {"id": "commercial-west", "road": "commercial-1", "side": "right", "from": 46.2, "to": 128, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.3, 0.45], "seed": 20, "gaps": [[70, 73.4]]},
-    {"id": "commercial-east", "road": "commercial-1", "side": "left", "from": 24, "to": 96, "style": [["high-street", 0.75], ["modern-retail", 0.15], ["civic-stone", 0.1]], "wear": [0.3, 0.35], "seed": 21, "gaps": [[56, 60]]},
+    {"id": "commercial-west", "road": "commercial-1", "side": "right", "from": 67.1, "to": 128, "style": [["high-street", 0.86], ["civic-stone", 0.14]], "wear": [0.3, 0.45], "seed": 20, "gaps": [[70, 73.4]]},
+    {"id": "commercial-east", "road": "commercial-1", "side": "left", "from": 60, "to": 96, "style": [["high-street", 0.75], ["modern-retail", 0.15], ["civic-stone", 0.1]], "wear": [0.3, 0.35], "seed": 21},
     {"id": "friars-west", "road": "friars-1", "side": "right", "from": 14, "to": 118, "style": [["modern-retail", 1]], "wear": [0.1, 0.1], "seed": 22, "depth": 16, "gaps": [[60, 65]]},
-    {"id": "friars-east", "road": "friars-1", "side": "left", "from": 14, "to": 172, "style": [["modern-retail", 1]], "wear": [0.08, 0.08], "seed": 23, "depth": 20, "gaps": [[52, 57], [120, 125]]},
+    {"id": "friars-east", "road": "friars-1", "side": "left", "from": 14, "to": 164, "style": [["modern-retail", 1]], "wear": [0.08, 0.08], "seed": 23, "depth": 20, "gaps": [[52, 57], [120, 125]]},
     {"id": "jfs-south", "road": "friars-2", "side": "right", "from": 14, "to": 48, "style": [["modern-retail", 1]], "wear": [0.15, 0.15], "seed": 24, "depth": 16},
     {"id": "commercial2-west", "road": "commercial-2", "side": "right", "from": 10, "to": 138, "style": [["high-street", 0.85], ["concrete-block", 0.15]], "wear": [0.75, 1], "seed": 25, "gaps": [[60, 63.6]]},
     {"id": "commercial2-east", "road": "commercial-2", "side": "left", "from": 27.2, "to": 138, "style": [["high-street", 0.8], ["concrete-block", 0.2]], "wear": [0.8, 1], "seed": 26, "gaps": [[44, 47.4], [96, 101]]},
     {"id": "friars3-south", "road": "friars-3", "side": "right", "from": 14, "to": 92, "style": [["modern-retail", 0.6], ["concrete-block", 0.4]], "wear": [0.15, 0.4], "seed": 27, "depth": 16, "gaps": [[52, 57]]},
-    {"id": "friars3-north", "road": "friars-3", "side": "left", "from": 14, "to": 90, "style": [["modern-retail", 1]], "wear": [0.15, 0.15], "seed": 28, "depth": 14},
-    {"id": "kingsway-south", "road": "kingsway-2", "side": "right", "from": 22, "to": 210, "style": [["concrete-block", 0.5], ["modern-retail", 0.5]], "wear": [0.4, 0.4], "seed": 29, "depth": 14, "gaps": [[70, 75], [130, 135]]},
+    {"id": "friars3-north", "road": "friars-3", "side": "left", "from": 50, "to": 90, "style": [["modern-retail", 1]], "wear": [0.15, 0.15], "seed": 28, "depth": 14},
+    {"id": "kingsway-south", "road": "kingsway-2", "side": "right", "from": 22, "to": 210, "style": [["concrete-block", 0.5], ["modern-retail", 0.5]], "wear": [0.4, 0.4], "seed": 29, "depth": 14, "gaps": [[70, 75], [92, 176]]},
     {"id": "usk-west", "road": "usk-way-1", "side": "right", "from": 14, "to": 44, "style": [["concrete-block", 1]], "wear": [0.5, 0.5], "seed": 30, "depth": 14},
     {"id": "george-north", "road": "george-street", "side": "left", "from": 22, "to": 106, "style": [["high-street", 0.4], ["concrete-block", 0.6]], "wear": [0.8, 0.5], "seed": 31, "gaps": [[58, 63]], "depth": 12},
     {"id": "bridge-north", "road": "bridge-street", "side": "left", "from": 16, "to": 232, "style": [["high-street", 0.6], ["civic-stone", 0.2], ["concrete-block", 0.2]], "wear": [0.5, 0.35], "seed": 32, "gaps": [[60, 65], [150, 154]]},
@@ -414,8 +422,8 @@
     {"id": "queens-hill-north", "road": "queens-hill", "side": "right", "from": 60, "to": 190, "style": [["bay-terrace", 1]], "wear": [0.4, 0.4], "seed": 41, "setback": 2.3}
   ],
   "singles": [
-    {"id": "library", "style": "concrete-block", "x": -34, "z": 297, "faces": 163, "width": 30, "depth": 14, "seed": 5, "storeys": 4, "shopfront": false, "wear": 0.35},
     {"id": "kingsway-house", "style": "concrete-block", "x": 15.45, "z": 82.23, "faces": 74, "width": 26, "depth": 12, "seed": 8, "storeys": 4, "wear": 0.5},
+    {"id": "high-street-bend", "style": "civic-stone", "x": -78.4, "z": 40.9, "faces": 134.5, "width": 8, "depth": 8, "seed": 43, "storeys": 3, "wear": 0.35},
     {"id": "dock-tower", "style": "concrete-block", "x": -25.2, "z": 143.7, "faces": 90, "width": 22, "depth": 15, "seed": 21, "storeys": 10, "wear": 0.45},
     {"id": "old-green-corner", "style": "civic-stone", "x": -25.3, "z": 30, "faces": 59, "width": 13, "depth": 12.6, "seed": 6, "storeys": 3, "wear": 0.3},
     {"id": "old-green-west", "style": "civic-stone", "x": -38.5, "z": 8.2, "faces": 59, "width": 13, "depth": 12.6, "seed": 9, "storeys": 3, "wear": 0.35},
@@ -427,7 +435,6 @@
     {"id": "stow-prow", "style": "civic-stone", "x": -111.6, "z": 205.6, "faces": 107, "width": 11, "depth": 7, "seed": 41, "storeys": 3, "wear": 0.4},
     {"id": "westgate-corner", "style": "civic-stone", "x": -77.3, "z": 204.9, "faces": 292, "width": 13, "depth": 10.5, "seed": 12, "storeys": 3, "wear": 0.3},
     {"id": "west-warehouse", "style": "warehouse", "x": -150, "z": 72, "faces": 20, "width": 17, "depth": 22, "seed": 31, "wear": 0.6},
-    {"id": "west-store", "style": "warehouse", "x": -128, "z": 66, "faces": 20, "width": 14, "depth": 16, "seed": 32, "wear": 0.7},
     {"id": "west-flats", "style": "concrete-block", "x": -196, "z": 48, "faces": 62, "width": 26, "depth": 12, "seed": 33, "storeys": 6, "shopfront": false, "wear": 0.55},
     {"id": "south-warehouse", "style": "warehouse", "x": 12, "z": 424, "faces": 20, "width": 20, "depth": 17, "seed": 34, "wear": 0.8},
     {"id": "south-store", "style": "warehouse", "x": -1, "z": 386, "faces": 100, "width": 16, "depth": 12, "seed": 35, "wear": 0.8}
@@ -447,7 +454,23 @@
     {"id": "station-north-wing", "corners": [[-170.0, -114.5], [-154.0, -114.5], [-154.0, -124.0], [-170.0, -124.0]]},
     {"id": "steel-wave-ring", "corners": [[77.6, 183.2], [77.6, 180.0], [74.4, 180.0], [74.4, 183.2]]},
     {"id": "steel-wave-east", "corners": [[84.4, 156.2], [84.4, 152.0], [80.2, 152.0], [80.2, 156.2]]},
-    {"id": "steel-wave-west", "corners": [[71.8, 156.2], [71.8, 152.0], [67.6, 152.0], [67.6, 156.2]]}
+    {"id": "steel-wave-west", "corners": [[71.8, 156.2], [71.8, 152.0], [67.6, 152.0], [67.6, 156.2]]},
+    {"id": "murenger", "corners": [[-96.31, 49.0], [-92.03, 41.54], [-82.84, 46.81], [-87.11, 54.27]]},
+    {"id": "post-office", "corners": [[-77.45, 25.47], [-54.31, 11.56], [-48.08, 21.93], [-71.22, 35.84]]},
+    {"id": "newport-arcade", "corners": [[-140.22, 73.5], [-128.89, 53.72], [-97.22, 71.86], [-108.55, 91.64]]},
+    {"id": "market-front", "corners": [[-89.4, 99.87], [-100.33, 118.96], [-108.05, 114.54], [-97.12, 95.44]]},
+    {"id": "gothic-row", "corners": [[-66.69, 217.94], [-57.28, 248.53], [-67.89, 251.79], [-77.3, 221.21]]},
+    {"id": "westgate-buildings", "corners": [[-86.54, 268.99], [-92.42, 249.88], [-81.81, 246.61], [-75.93, 265.73]]},
+    {"id": "library", "corners": [[-52.69, 287.86], [-23.62, 278.98], [-19.41, 292.75], [-48.48, 301.64]]},
+    {"id": "library-stairs", "corners": [[-38.3, 298.32], [-29.7, 295.68], [-28.56, 299.41], [-37.16, 302.05]]},
+    {"id": "friars-store", "corners": [[60.76, 367.6], [58.17, 346.56], [22.14, 350.98], [40.91, 370.03]]},
+    {"id": "friars-restaurant", "corners": [[62.18, 361.98], [61.04, 352.65], [58.85, 352.92], [60.0, 362.25]]},
+    {"id": "friars-street", "corners": [[58.28, 347.45], [55.61, 325.71], [12.81, 332.38], [15.31, 352.73]]},
+    {"id": "friars-steps", "corners": [[69.56, 345.76], [68.44, 336.63], [57.03, 338.03], [58.15, 347.16]]},
+    {"id": "friars-lift", "corners": [[62.25, 335.48], [61.64, 330.51], [56.19, 331.18], [56.79, 336.15]]},
+    {"id": "friars-cinema", "corners": [[63.22, 309.67], [59.61, 300.74], [52.02, 294.81], [42.49, 293.47], [33.56, 297.08], [27.63, 304.66], [26.29, 314.2], [29.9, 323.13], [37.49, 329.05], [47.02, 330.39], [55.95, 326.79], [61.88, 319.2]]},
+    {"id": "alacrity-house", "corners": [[103.05, 304.99], [97.94, 307.94], [94.99, 313.05], [94.99, 318.95], [97.94, 324.06], [103.05, 327.01], [108.95, 327.01], [114.69, 325.27], [108.9, 303.63]]},
+    {"id": "alacrity-wing", "corners": [[120.31, 312.99], [122.98, 322.94], [114.19, 325.3], [111.52, 315.35]]}
   ],
   "blocks": [
     {"id": "west", "corners": [[-300, 60], [-190, -45], [-90, -30], [0, 0], [-75, 45], [-118, 120], [-90, 200], [-200, 150]]},
@@ -470,6 +493,8 @@
     {"id": "market-yard", "paving": "granite-setts", "corners": [[-104, 94], [-80, 86], [-34, 98], [-46, 152], [-100, 140]]},
     {"id": "kingsway-corner", "paving": "paving-slabs", "corners": [[10, 166], [37, 159], [47, 192], [-6, 170]]},
     {"id": "bed-1", "paving": "grass", "corners": [[-51, 308.5], [-43.5, 306.2], [-41.8, 311.6], [-49.3, 313.9]]},
-    {"id": "bed-2", "paving": "grass", "corners": [[-23, 328.6], [-12.5, 331.9], [-13.7, 335.5], [-24, 332.3]]}
+    {"id": "bed-2", "paving": "grass", "corners": [[-23, 328.6], [-12.5, 331.9], [-13.7, 335.5], [-24, 332.3]]},
+    {"id": "usk-plaza", "paving": "paving-granite", "corners": [[77.99, 369.31], [68.24, 289.91], [45.42, 292.71], [55.17, 372.11]]},
+    {"id": "alacrity-yard", "paving": "asphalt-worn", "corners": [[89, 300], [122, 300], [122, 346], [91, 346]]}
   ]
 }

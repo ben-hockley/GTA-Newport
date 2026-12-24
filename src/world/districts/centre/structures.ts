@@ -22,6 +22,7 @@ export interface Built {
 }
 
 const STEEL = 'painted-metal #4a5054';
+const TUBE = 'painted-metal #dfe1df';
 const GRATING = 'painted-metal #6a6f70';
 
 /** The car park's outline, with room for its walls. */
@@ -103,7 +104,7 @@ function paintBays(works: Works, row: Plan['parking'][number], site: Site): void
   }
 }
 
-/** Steel arches over Friars Walk, with glass between them. */
+/** White arches, as in the model of its Kingsway end, over Friars Walk, with glass between them. */
 function buildCanopy(works: Works, lamps: LampOptions[], { canopy }: Plan, site: Site): void {
   const { line, reach } = site.road(canopy.road);
   const path = new Path(line);
@@ -128,7 +129,7 @@ function buildCanopy(works: Works, lamps: LampOptions[], { canopy }: Plan, site:
     const here = arch(s);
     for (let k = 1; k < here.length; k++) {
       const [a, b] = [here[k - 1], here[k]];
-      if (a && b) world.beam(STEEL, a, b, 0.14, 0.26, { ghost: true });
+      if (a && b) world.beam(TUBE, a, b, 0.14, 0.26, { ghost: true });
     }
     const { x, z, tx, tz } = path.at(s);
     const f = works.at([x, site.groundAt(x, z), z], [tx, tz]);
@@ -136,9 +137,9 @@ function buildCanopy(works: Works, lamps: LampOptions[], { canopy }: Plan, site:
     if (i % 2 === 0) {
       for (const side of [-half, half]) {
         const height = spring + (crown - spring) * (1 - (half / (half + 0.5)) ** 2);
-        f.box(STEEL, [-0.11, 0.11], [-0.3, height], [side - 0.11, side + 0.11]);
+        f.box(TUBE, [-0.11, 0.11], [-0.3, height], [side - 0.11, side + 0.11]);
         f.box('concrete-cast', [-0.24, 0.24], [-0.3, 0.42], [side - 0.24, side + 0.24]);
-        for (const way of [-1, 1]) f.beam(STEEL, [0, spring - 1.7, side], [way * 1.7, spring + 0.25, side], 0.1, 0.1, { ghost: true });
+        for (const way of [-1, 1]) f.beam(TUBE, [0, spring - 1.7, side], [way * 1.7, spring + 0.25, side], 0.1, 0.1, { ghost: true });
       }
       f.box('light-tube', [-0.7, 0.7], [crown - 0.42, crown - 0.32], [-0.06, 0.06], { ghost: true });
       lamps.push({ position: [x, site.groundAt(x, z) + crown - 0.5, z], colour: '#fff0d8', candela: 34, range: 20, angle: 1.25 });
@@ -147,7 +148,7 @@ function buildCanopy(works: Works, lamps: LampOptions[], { canopy }: Plan, site:
       for (let k = 0; k < here.length; k++) {
         const [a, b] = [before[k], here[k]];
         if (!a || !b) continue;
-        if (k === 0 || k === here.length - 1 || k % 2 === 0) world.beam(STEEL, a, b, k % 8 === 0 ? 0.18 : 0.07, k % 8 === 0 ? 0.22 : 0.09, { ghost: true });
+        if (k === 0 || k === here.length - 1 || k % 2 === 0) world.beam(TUBE, a, b, k % 8 === 0 ? 0.18 : 0.07, k % 8 === 0 ? 0.22 : 0.09, { ghost: true });
         const [c, d] = [before[k + 1], here[k + 1]];
         if (c && d) pane(works, a, b, d, c);
       }
