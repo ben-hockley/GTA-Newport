@@ -89,6 +89,16 @@ export class StreamMesh extends Mesh<BufferGeometry, Material> {
       attribute.array = attribute.array.slice(0, 0);
     }
   }
+
+  /**
+   * Frees everything. For each view that a mesh was drawn in, three.js keeps what it worked out, and the mesh
+   * with it. It lets go of that only when the mesh itself is disposed of, not its geometry.
+   */
+  override dispose(): void {
+    this.removeFromParent();
+    this.geometry.dispose();
+    super.dispose();
+  }
 }
 
 /** Many buildings in one mesh, of which each patch can be hidden and faded by itself. */
