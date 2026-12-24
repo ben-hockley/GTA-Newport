@@ -4260,6 +4260,897 @@
       }
     },
     {
+      "id": "sound-car-door-close",
+      "kind": "sound",
+      "sound": "car-door-close",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0971.html",
+        "files": [
+          {
+            "path": "bigsoundbank/car-door/VEHDoor_Car door 1 (ID 0971)_BigSoundBank.com.wav",
+            "sha256": "8aafcab914ec5160e4431ac71034f26bb6248e8a8fc035f14fcaca0e346e1217"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/car-door-close.ogg",
+      "built": {
+        "key": "894db08223cbe8dc25fac94deaada6ac35c620b89b189d192763b32126b23149",
+        "files": [
+          {
+            "path": "assets/audio/car-door-close.ogg",
+            "bytes": 36359,
+            "sha256": "e61d3aba2e82ebb958e6e4993b09dde4d586bbed7c5d22852006a650226d3eff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-car-door-open",
+      "kind": "sound",
+      "sound": "car-door-open",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0971.html",
+        "files": [
+          {
+            "path": "bigsoundbank/car-door/VEHDoor_Car door 1 (ID 0971)_BigSoundBank.com.wav",
+            "sha256": "8aafcab914ec5160e4431ac71034f26bb6248e8a8fc035f14fcaca0e346e1217"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/car-door-open.ogg",
+      "built": {
+        "key": "c43038d56cffcf65660d876ca1dbae639f4e46c06df5054251ee08abff24ead2",
+        "files": [
+          {
+            "path": "assets/audio/car-door-open.ogg",
+            "bytes": 27578,
+            "sha256": "f54580bc96e60e4e45da03e48c95977a1dbe4fe5ea2a028452f54b7be05295a3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-car-horn",
+      "kind": "sound",
+      "sound": "car-horn",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0260.html",
+        "files": [
+          {
+            "path": "bigsoundbank/car-horn/VEHHorn_Car horn 4 (ID 0260)_BigSoundBank.com.wav",
+            "sha256": "0aa92864f1e0cbc43dbe697aac76e23dfb3f4415e89b542b79a7a0d810543adf"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/car-horn.ogg",
+      "built": {
+        "key": "abb8ba77a128a49a35db8617a4872f2870fcacc1b9270474f6e3cd5af655d18c",
+        "files": [
+          {
+            "path": "assets/audio/car-horn.ogg",
+            "bytes": 16057,
+            "sha256": "9774c65bee227f97223d2cbf10c3d00791ed588fe69f3a1057759fbf01698757"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-church-bells",
+      "kind": "sound",
+      "sound": "church-bells",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0829.html",
+        "files": [
+          {
+            "path": "bigsoundbank/church-bells/BELLLrg_4 church bells (ID 0829)_BigSoundBank.com.wav",
+            "sha256": "edb0a0c40bd8f8b8e02568684edef4adee364e3d90bd909cff30ff668e83db05"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/church-bells.ogg",
+      "built": {
+        "key": "d88d1c9e9030d774fc77ba3a9fb974b0f0e99ee2e9d5991ff3b1e88c709d05cf",
+        "files": [
+          {
+            "path": "assets/audio/church-bells.ogg",
+            "bytes": 244365,
+            "sha256": "cccbb7392d0b427370a68f52f6164cb967ba481d3cc594be9cd4992f150a5614"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-crash-heavy",
+      "kind": "sound",
+      "sound": "crash-heavy",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1776.html",
+        "files": [
+          {
+            "path": "bigsoundbank/crash-heavy/METLCrsh_Fall 2 sheet steel bars 1 (ID 1776)_BigSoundBank.com.wav",
+            "sha256": "30cc71b0d17a362fb4aa52d45ab325c350d17b27f4fad48babbc43d138dc5f10"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/crash-heavy.ogg",
+      "built": {
+        "key": "eaeb0f3a15262cacc6dd5a6f1bb9f022b9331b9fc543ca2eb246793f048af311",
+        "files": [
+          {
+            "path": "assets/audio/crash-heavy.ogg",
+            "bytes": 15275,
+            "sha256": "48ddf1a957462ecd4276a7d68a827ff4a36797cc316f15051887671e9ae049de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-crash-light",
+      "kind": "sound",
+      "sound": "crash-light",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0119.html",
+        "files": [
+          {
+            "path": "bigsoundbank/crash-light/VEHDoor_Car hood closing (ID 0119)_BigSoundBank.com.wav",
+            "sha256": "4356895a3b383ff613d133365eee4f3b9fabbab25c7e449820ec0b4d6b4cace3"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/crash-light.ogg",
+      "built": {
+        "key": "d0998b35712890770f968c3d9964ce4b713a9253bacb9783ee85e7e0a15ddcaa",
+        "files": [
+          {
+            "path": "assets/audio/crash-light.ogg",
+            "bytes": 9124,
+            "sha256": "8d8534488d66a9e4c9a134afa67fbd6ad8c76c780a8c57caff6472422e911b9f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-crowd",
+      "kind": "sound",
+      "sound": "crowd",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s3515.html",
+        "files": [
+          {
+            "path": "bigsoundbank/crowd/CRWDWalla_Crowd of 50 60 people 1 (ID 3515)_BigSoundBank.com.wav",
+            "sha256": "7aeb8f470e13cecb66f377fcc1df61c88d140e8a10ab62c702eae20d49d2e320"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/crowd.ogg",
+      "built": {
+        "key": "88ed790970710ab3cc314f53a7d7aa836a6a255d53858a555e0f450370cac1fe",
+        "files": [
+          {
+            "path": "assets/audio/crowd.ogg",
+            "bytes": 398283,
+            "sha256": "1ea5ca82a0d1d9a6aab9b376f51cce7ffa7ebca04fc0ad946c27544fba8f8977"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-coast",
+      "kind": "sound",
+      "sound": "engine-coast",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0291.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-high/VEHCar_Car engine 2 (ID 0291)_BigSoundBank.com.wav",
+            "sha256": "e4f9d8c586198f9ab743328a68b8d153294c64c904e560749fd836beb196dcda"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-coast.ogg",
+      "built": {
+        "key": "bde3f0062aae51674126a678c85da010d1108da553dd36bf4418f489dc61c56d",
+        "files": [
+          {
+            "path": "assets/audio/engine-coast.ogg",
+            "bytes": 44826,
+            "sha256": "780acd43e27c60f8199668daffa6ef47803af1c70d0ed5534da4d96a4b4efbc0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-diesel",
+      "kind": "sound",
+      "sound": "engine-diesel",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1145.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-diesel/VEHCar_Truck engine (ID 1145)_BigSoundBank.com.wav",
+            "sha256": "1c89ce25f7926544ac2cac655a8b0d090ffa1423e92c33bf67ee2b3ae9750513"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-diesel.ogg",
+      "built": {
+        "key": "627cefc14f7c53a6f0acb82d93e26da5ffc87946865ef5f757a823d0cf7b2adc",
+        "files": [
+          {
+            "path": "assets/audio/engine-diesel.ogg",
+            "bytes": 60173,
+            "sha256": "d955361b90b7b9c7c32a19ac19cd0beafb6e6550ea048eaf7d85afeb0c56f669"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-idle",
+      "kind": "sound",
+      "sound": "engine-idle",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0966.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-idle/VEHCar_Small gasoline engine (ID 0966)_BigSoundBank.com.wav",
+            "sha256": "2bf9670da9b8b046164aba54579013a3fb15e0e5b8f41af3f7d397726448c5a5"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-idle.ogg",
+      "built": {
+        "key": "3e2671a2ff07466f374441c35647b93ade321817db2288e68f8326b4fde86c12",
+        "files": [
+          {
+            "path": "assets/audio/engine-idle.ogg",
+            "bytes": 59744,
+            "sha256": "34b36997edeae0bddb5fa67e844cc71be55cd48a627aea81b80ff61b1c9746e6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-pull-high",
+      "kind": "sound",
+      "sound": "engine-pull-high",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0291.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-high/VEHCar_Car engine 2 (ID 0291)_BigSoundBank.com.wav",
+            "sha256": "e4f9d8c586198f9ab743328a68b8d153294c64c904e560749fd836beb196dcda"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-pull-high.ogg",
+      "built": {
+        "key": "a63e8803714fd45c32f6007d2ff57273732e8d1b3654babebc818602e6e01239",
+        "files": [
+          {
+            "path": "assets/audio/engine-pull-high.ogg",
+            "bytes": 43299,
+            "sha256": "349163d1cdcc0eb3004ef1ade7faf8254c6b36ba7ec3f5357b76f77c6a133416"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-pull-low",
+      "kind": "sound",
+      "sound": "engine-pull-low",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0189.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-start/VEHCar_Car starting and departure (ID 0189)_BigSoundBank.com.wav",
+            "sha256": "0c357b9a202f292fb54ba794a25f242963cc11a042a3ec846205c02416419a0a"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-pull-low.ogg",
+      "built": {
+        "key": "2f6a6dae5ad90f9342b4beee5c04e5c7dfc7c3717c5792158aff277310d08b2c",
+        "files": [
+          {
+            "path": "assets/audio/engine-pull-low.ogg",
+            "bytes": 41533,
+            "sha256": "276868533bc2be79e492a80977196926458d1146016d6885fdffc42a8ea9411b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-pull-mid",
+      "kind": "sound",
+      "sound": "engine-pull-mid",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0291.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-high/VEHCar_Car engine 2 (ID 0291)_BigSoundBank.com.wav",
+            "sha256": "e4f9d8c586198f9ab743328a68b8d153294c64c904e560749fd836beb196dcda"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-pull-mid.ogg",
+      "built": {
+        "key": "a9efa2a93ffefd6c78a0ef02e3e171367ca6aa00fb97298fea451a66082abb32",
+        "files": [
+          {
+            "path": "assets/audio/engine-pull-mid.ogg",
+            "bytes": 45280,
+            "sha256": "2065318197962b514fc944cf958c2797263379a4c17975edd8e434fd3c7c0b60"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-engine-start",
+      "kind": "sound",
+      "sound": "engine-start",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0189.html",
+        "files": [
+          {
+            "path": "bigsoundbank/engine-start/VEHCar_Car starting and departure (ID 0189)_BigSoundBank.com.wav",
+            "sha256": "0c357b9a202f292fb54ba794a25f242963cc11a042a3ec846205c02416419a0a"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/engine-start.ogg",
+      "built": {
+        "key": "1b4e5edbd2e2040b6e341441a76ecf9ba57967975da30a22f1d74eaf8646a1b2",
+        "files": [
+          {
+            "path": "assets/audio/engine-start.ogg",
+            "bytes": 22615,
+            "sha256": "43b8313a108c4e5cb2f712b5c37e44b3991aff3747d641d78cc6df27bbf32c0b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-explosion",
+      "kind": "sound",
+      "sound": "explosion",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1808.html",
+        "files": [
+          {
+            "path": "bigsoundbank/explosion/EXPLReal_Explosion 2 (ID 1808)_BigSoundBank.com.wav",
+            "sha256": "d0c74f7c01ab4bebc45f346696be1167af9b6e6c932528215aa0df9932a639bb"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/explosion.ogg",
+      "built": {
+        "key": "31f8bc059bdb915e27622c526c25677a7654cee4090e935f93040083d3c8929a",
+        "files": [
+          {
+            "path": "assets/audio/explosion.ogg",
+            "bytes": 5296,
+            "sha256": "158e16aac98e53f4c7746de6565b607eaa2c42e77ffd38f39f9eb9f5fbaecbd0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gear-change",
+      "kind": "sound",
+      "sound": "gear-change",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s3509.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gear-change/VEHCar_Handbrake 3 (ID 3509)_BigSoundBank.com.wav",
+            "sha256": "303f375e8a7ccc33267bd2111a3b5c8f1dfe2637bf0a943fef04150975d9fc2f"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gear-change.ogg",
+      "built": {
+        "key": "14ed13f68980e4d550142384e965c5ff639d25f48205006fab6cbf48f3480894",
+        "files": [
+          {
+            "path": "assets/audio/gear-change.ogg",
+            "bytes": 7981,
+            "sha256": "fa3da0d6b1f0ba8e3155948851720c1a50442ede2ea40e7b19276756fbc75172"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-glass-break",
+      "kind": "sound",
+      "sound": "glass-break",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0771.html",
+        "files": [
+          {
+            "path": "bigsoundbank/glass-break/GLASBrk_Broken glass (ID 0771)_BigSoundBank.com.wav",
+            "sha256": "49b2d6857fb2efce6d2c96c9126849b0618bdf5bc15aab8a5211dc657c398f7b"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/glass-break.ogg",
+      "built": {
+        "key": "e06cf52659dded35c3e1ca3838059417a59972ac0f69521817a32737c63d693c",
+        "files": [
+          {
+            "path": "assets/audio/glass-break.ogg",
+            "bytes": 37000,
+            "sha256": "1f35b6bad386fd4a7a6d07b7f9c3890387b1afdeccd96fe9f1508022cc0fec1b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gulls",
+      "kind": "sound",
+      "sound": "gulls",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s2573.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gulls/AMBNaut_Gulls on the harbor (ID 2573)_BigSoundBank.com.wav",
+            "sha256": "dc751c83958bc2001b55a0845b62bdd6f27ccb953f09a38dac3edf8f4e5a216a"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gulls.ogg",
+      "built": {
+        "key": "83b521570a6ebc9f82257d53280f668df427adc4b6ac1dd80771df1d2eb886b8",
+        "files": [
+          {
+            "path": "assets/audio/gulls.ogg",
+            "bytes": 501922,
+            "sha256": "d2213b13543ea242f1ada67c8370e2a0e07e31c634d0bfb1a2ac160d70136509"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-rain",
+      "kind": "sound",
+      "sound": "rain",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1289.html",
+        "files": [
+          {
+            "path": "bigsoundbank/rain/RAINConc_Rain on concrete (ID 1289)_BigSoundBank.com.wav",
+            "sha256": "e4876e37514c40728637c6caaed6068209c00f77b80557752f237bb02c7bdbef"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/rain.ogg",
+      "built": {
+        "key": "a07e64447a3cbc7a943f9f783916a6b10bb2923170ac6c913fbb8a979534a7ea",
+        "files": [
+          {
+            "path": "assets/audio/rain.ogg",
+            "bytes": 208657,
+            "sha256": "37ce79ade9441bbd75656c21108c9b5f276c07f303b3204c7bb6c598de20d4b2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-rain-roof",
+      "kind": "sound",
+      "sound": "rain-roof",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1294.html",
+        "files": [
+          {
+            "path": "bigsoundbank/rain-metal/RAINMetl_Big rain on car roof (ID 1294)_BigSoundBank.com.wav",
+            "sha256": "ff9e12b1e04a5f6dce2030bd659d2eda8fc8db91693fd72bf18b899d4177dca1"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/rain-roof.ogg",
+      "built": {
+        "key": "9af13f60a587fb42ebac38d5b05fe92efe750dd9e0a4460f9e865b933a692fd8",
+        "files": [
+          {
+            "path": "assets/audio/rain-roof.ogg",
+            "bytes": 160050,
+            "sha256": "266d1f143431d7c828cd32267fd39b658a008b91439804969223acdc1cc37d78"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-river",
+      "kind": "sound",
+      "sound": "river",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0871.html",
+        "files": [
+          {
+            "path": "bigsoundbank/river/WATRFall_Small dam (ID 0871)_BigSoundBank.com.wav",
+            "sha256": "9ede48c4477f7540317f3576ec6b380eeeb1ca44cae664c4179d00522a877e3c"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/river.ogg",
+      "built": {
+        "key": "56521379265e25f0fe9f0d9e13e2567a0d843c1e6259079ae78bcaddb8cd91a6",
+        "files": [
+          {
+            "path": "assets/audio/river.ogg",
+            "bytes": 113002,
+            "sha256": "42342dc82a477c790c013d0ae96b0b0c5c836a76fc77fd24f82c1a6f095c18a2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-rumble",
+      "kind": "sound",
+      "sound": "rumble",
+      "source": {
+        "type": "script",
+        "script": "tools/audio/build.ts",
+        "files": []
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "output": "assets/audio/rumble.ogg",
+      "built": {
+        "key": "887da68e728717638f74d1890831f15bd34fabae4468044dceac1ce8d7c66ca5",
+        "files": [
+          {
+            "path": "assets/audio/rumble.ogg",
+            "bytes": 153121,
+            "sha256": "078f9b4e5541aedd077cdcf8128dae3c6dc44cd814f55e854bc653f214d7a154"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-siren",
+      "kind": "sound",
+      "sound": "siren",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0886.html",
+        "files": [
+          {
+            "path": "bigsoundbank/siren/VEHSirn_Siren french gendarmerie (ID 0886)_BigSoundBank.com.wav",
+            "sha256": "4c8c04520f55c5fd015bc029826641b702a87690ea63f7fae06ff11974fd500b"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/siren.ogg",
+      "built": {
+        "key": "1d74f5425d042d39ef492d00621447a32d31ce54f122026019fce1e93f61f866",
+        "files": [
+          {
+            "path": "assets/audio/siren.ogg",
+            "bytes": 138701,
+            "sha256": "f1b359aa0971f2da9764d8128f4c9415348183e7f56855d48ca1ca0872b25cce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-step-hard",
+      "kind": "sound",
+      "sound": "step-hard",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1318.html",
+        "files": [
+          {
+            "path": "bigsoundbank/footsteps-concrete/FEETHmn_Fast steps on concrete (ID 1318)_BigSoundBank.com.wav",
+            "sha256": "2bf4901cf4e2e1352f34246fbaaed1bdec8b8362ae9dd36022abbeea35267b55"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/step-hard.ogg",
+      "built": {
+        "key": "54ac51b0d6fef7227922553f7a7ea3cd73cb9adb0aa506be8fe1f36d2c9d8b8a",
+        "files": [
+          {
+            "path": "assets/audio/step-hard.ogg",
+            "bytes": 56275,
+            "sha256": "8bc9d393c4d4473c050274dfac8ea27faf1b1fd8a3133c146d945e2e281e97d5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-step-loose",
+      "kind": "sound",
+      "sound": "step-loose",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s3202.html",
+        "files": [
+          {
+            "path": "bigsoundbank/footsteps-gravel/FEETHmn_Footsteps on gravels 3 (ID 3202)_BigSoundBank.com.wav",
+            "sha256": "d9c20ca5e7ded7971afb005d601a410d211219d911565856dd4df144a7f9bcff"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/step-loose.ogg",
+      "built": {
+        "key": "4a184e2525619489a4fc2f0db4e44c5cdd6978be44bcc0e1f66e5e00226fc635",
+        "files": [
+          {
+            "path": "assets/audio/step-loose.ogg",
+            "bytes": 59917,
+            "sha256": "e1d7a12d429796dd6fe413c8d3f9fffb0380f9f6e227b24a642aa75204a66735"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-traffic",
+      "kind": "sound",
+      "sound": "traffic",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s3098.html",
+        "files": [
+          {
+            "path": "bigsoundbank/tyre-road/VEHInt_Car interior 80 km h (ID 3098)_BigSoundBank.com.wav",
+            "sha256": "995553568cb9899027f60d9b5fb92d4fd560fd0bbe2e6104f61b9119cd9b872f"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/traffic.ogg",
+      "built": {
+        "key": "044a9c8f5d9fec4627300e4fc9fd6018240b833bd33ebeca090ae76f74890c7e",
+        "files": [
+          {
+            "path": "assets/audio/traffic.ogg",
+            "bytes": 146839,
+            "sha256": "378b2259225127a6c40b057b60974a36b6d54664aeb51c74fa7794523384f2af"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-train-horn",
+      "kind": "sound",
+      "sound": "train-horn",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s2846.html",
+        "files": [
+          {
+            "path": "bigsoundbank/train-horn/TRNHorn_Train horn 2 (ID 2846)_BigSoundBank.com.wav",
+            "sha256": "2e8062aa67c538e58b57f06f724099eda279bd5da19d9ef6ab460667dca2e29c"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/train-horn.ogg",
+      "built": {
+        "key": "be72f4800ccc74e1667ceef0dcd5829ba8c5063798844951bfccbc8ed65d3301",
+        "files": [
+          {
+            "path": "assets/audio/train-horn.ogg",
+            "bytes": 39904,
+            "sha256": "3226cd2e3dd1adc63a19d1a32889336ee34d3a4d2e2c5aad3a070e6a46803391"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-train-pass",
+      "kind": "sound",
+      "sound": "train-pass",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s3414.html",
+        "files": [
+          {
+            "path": "bigsoundbank/train-pass/TRNElec_Passage of a train 5 (ID 3414)_BigSoundBank.com.wav",
+            "sha256": "232ff5f4d8ec0b009937f3be4955a7fc155742304363aa5c5b12e46db2e05e2a"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/train-pass.ogg",
+      "built": {
+        "key": "c176c0a5850d7a0a8c5c591e3b128b8d6724aed8813798e1a72476251e2008c6",
+        "files": [
+          {
+            "path": "assets/audio/train-pass.ogg",
+            "bytes": 266743,
+            "sha256": "b7d89213d7fc34f13376c182a1bf9e240dbea1aea66ca5df545dea3c5ae79ad3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-tyre-road",
+      "kind": "sound",
+      "sound": "tyre-road",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s3098.html",
+        "files": [
+          {
+            "path": "bigsoundbank/tyre-road/VEHInt_Car interior 80 km h (ID 3098)_BigSoundBank.com.wav",
+            "sha256": "995553568cb9899027f60d9b5fb92d4fd560fd0bbe2e6104f61b9119cd9b872f"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/tyre-road.ogg",
+      "built": {
+        "key": "e9b00e936c877aaaad5205d3653beaa3f7c73889a84b1d297fa97d3e678435e1",
+        "files": [
+          {
+            "path": "assets/audio/tyre-road.ogg",
+            "bytes": 86663,
+            "sha256": "0b173bb9ea957378330276b7261e4d857859f98630428f4c2791e54d24834b9a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-tyre-squeal",
+      "kind": "sound",
+      "sound": "tyre-squeal",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s2371.html",
+        "files": [
+          {
+            "path": "bigsoundbank/tyre-squeal/VEHSkid_Screeching tires 4 (ID 2371)_BigSoundBank.com.wav",
+            "sha256": "6648d208986d24fb5272710949422ee8c02bd868616a5759cd3f62d4c5ee6b07"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/tyre-squeal.ogg",
+      "built": {
+        "key": "46830c955317f95ff8354dc03df0adb53de6972fdbd0bb949a6c757555d7071c",
+        "files": [
+          {
+            "path": "assets/audio/tyre-squeal.ogg",
+            "bytes": 44667,
+            "sha256": "e4a82f0edf886bb78cf574ff8635aaec7fbd05cf9b8a0f9b73d0057033657f2c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-tyre-wet",
+      "kind": "sound",
+      "sound": "tyre-wet",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0574.html",
+        "files": [
+          {
+            "path": "bigsoundbank/tyre-wet/VEHFrght_Truck passage on a wet floor (ID 0574)_BigSoundBank.com.wav",
+            "sha256": "057b229f637cf6bf6a413dab83e06202ea111287880e01bd96e710d3f650cc40"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/tyre-wet.ogg",
+      "built": {
+        "key": "8da0b5b8b6e42968d22b078de51767a588d902b3a955374812d0694bb6285585",
+        "files": [
+          {
+            "path": "assets/audio/tyre-wet.ogg",
+            "bytes": 59366,
+            "sha256": "ec059802808c1c5147010e3882d7619ca7bd83ed5f781c7d4db9f8a4e8ed1a26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-wind",
+      "kind": "sound",
+      "sound": "wind",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0154.html",
+        "files": [
+          {
+            "path": "bigsoundbank/wind/WIND_Strong wind 4 (ID 0154)_BigSoundBank.com.wav",
+            "sha256": "953247552fe55ea12f1fb81cb9f9c2f76040bb077d65e7357f3ae692adab3990"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/wind.ogg",
+      "built": {
+        "key": "7cc437c556fef7cc3b97b962cc6d65eccecf37128982dc010da53d13ad201233",
+        "files": [
+          {
+            "path": "assets/audio/wind.ogg",
+            "bytes": 259632,
+            "sha256": "c6928817b37d933e2aee34794933d6cb0d2b335fd034ebc0b4dbff27de52b52a"
+          }
+        ]
+      }
+    },
+    {
       "id": "steel-cladding",
       "kind": "material",
       "source": {
