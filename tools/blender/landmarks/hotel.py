@@ -119,7 +119,7 @@ def curve(m: Model) -> None:
     for i in range(FACETS):
         with m.at(X1 - CURVE, 0, -CURVE, angle * (i + 0.5)):
             with m.at(0, 0, CURVE):
-                front(m, STONE, PALE, PAINT, rect(-half, half, FIRST, EAVES), storeys([0], narrow=True))
+                front(m, PALE, PALE, PAINT, rect(-half, half, FIRST, EAVES), storeys([0], narrow=True))
                 bands(m, -half - 0.09, half + 0.09)
                 shopfront(m, -half, half, i == 1, foot=0.25 + 0.2 * i)
                 if i == 1:

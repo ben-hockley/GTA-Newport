@@ -80,8 +80,8 @@ def wave(m: Model, solid: bool = False) -> None:
     size, middle = 1.95, RING_Y - 0.4
     high = size * math.sqrt(3) / 2
     if not m.far:
-        m.rod(STEEL, [(RING_X, RING_Y + RING - 0.2, 0), (RING_X, middle + high + 0.35, 0)], 0.025, 5, up=(0, 0, 1))
-        m.rod(STEEL, [(RING_X, middle - high - 0.3, 0), (RING_X, RING_Y - RING + 0.2, 0)], 0.025, 5, up=(0, 0, 1))
+        m.rod(STEEL, [(RING_X, RING_Y + RING - 0.2, 0), (RING_X, middle + high + 0.35, 0)], 0.06, 6, up=(0, 0, 1))
+        m.rod(STEEL, [(RING_X, middle - high - 0.3, 0), (RING_X, RING_Y - RING + 0.2, 0)], 0.06, 6, up=(0, 0, 1))
         m.turned(RED, [(0, middle + high + 0.05), (0.09, middle + high + 0.12), (0.06, middle + high + 0.45), (0, middle + high + 0.5)], 8, RING_X)
     with m.at(RING_X, middle, 0, 14):
         for slot, x, y in ((RED, 0, 0), (YELLOW, -size / 2, -high), (BLUE, size / 2, -high)):

@@ -177,18 +177,7 @@ def corner_tower(m: Model, x: float, height, openings: dict[int, list], seed: in
                 cut = half - side / 2
                 corner = [(sx * half, sz * half), (sx * (half - cut), sz * half), (sx * half, sz * (half - cut))]
                 tip = (sx * (half - cut / 2), sz * (half - cut / 2))
-                m.prism(STONE, corner, shoulder, shoulder + rise, top=False, taper=[tip] * 3)
-                if sz > 0 and not solid and not m.far:
-                    # Pale stones up its three edges, and here and there on its faces.
-                    count = 11 if m.near else 4
-                    for x0, z0 in corner:
-                        for i in range(count):
-                            if m.near and m.random.random() < 0.15:
-                                continue
-                            t, u = i / count, (i + 0.92) / count
-                            a = Vector((x0 + (tip[0] - x0) * t, shoulder + rise * t, z0 + (tip[1] - z0) * t))
-                            b = Vector((x0 + (tip[0] - x0) * u, shoulder + rise * u, z0 + (tip[1] - z0) * u))
-                            m.bar(PALE, tuple(a), tuple(b), m.random.uniform(0.2, 0.42) * (1.1 - t * 0.5))
+                m.prism(PALE if sz > 0 else STONE, corner, shoulder, shoulder + rise, top=False, taper=[tip] * 3)
         if not solid and not m.far:
             # What is left of the floors inside.
             inner = octagon(TOWER - 2 * thick)

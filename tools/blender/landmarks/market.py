@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from fronts import Opening, chimney, front, quoins, window  # noqa: E402
 from parts import Model, arch, build_levels, rect  # noqa: E402
 
-STONE = "rubble-stone #75655a"
+STONE = "rubble-stone #8d6656"
 PALE = "bath-stone #bfb196"
 BRICK = "red-brick #7d4b3b"
 WHITE = "painted-metal #d5d3c8"
@@ -137,6 +137,10 @@ def tower(m: Model) -> None:
         if not m.far:
             m.box(BLUE, -2.75, 2.75, DOOR_HIGH + 0.38, DOOR_HIGH + 1.06, 0.1, 0.2, skip="k")
             m.text(SIGN, "NEWPORT MARKET", 0.42, 0, DOOR_HIGH + 0.51, 0.2, 0.04)
+    # The tower stands a little forward of the wings.
+    for side in (-1, 1):
+        x0, x1 = sorted((side * t, side * (t - 0.3)))
+        m.box(STONE, x0, x1, 0, 9.0, -0.2, 0.6, skip="fkbt")
     # The other three sides, above the roofs around them.
     for turn, x, z, width in ((90, t, 0.6 - deep / 2, deep), (-90, -t, 0.6 - deep / 2, deep), (180, 0, 0.6 - deep, 2 * t)):
         with m.at(x, 0, z, turn):
