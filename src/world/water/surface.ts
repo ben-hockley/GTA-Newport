@@ -17,6 +17,11 @@ const MURK = 0.9;
 const HULL = 3.2;
 
 const SIZE = 9000;
+/**
+ * Along each side. Graphics cards lose track of where a triangle many kilometres long is: close to the camera, two of
+ * them made the whole river jump up and down by half a metre from frame to frame.
+ */
+const SQUARES = 90;
 
 export class WaterSurface {
   readonly object = new Group();
@@ -30,7 +35,7 @@ export class WaterSurface {
   bare = false;
 
   constructor(maps: WaterMaps, environment: Texture | null) {
-    const geometry = new PlaneGeometry(SIZE, SIZE);
+    const geometry = new PlaneGeometry(SIZE, SIZE, SQUARES, SQUARES);
     geometry.rotateX(-Math.PI / 2);
     this.object.name = 'river';
     const add = (name: string, mirror: WaterOptions['mirror'], order: number): Mesh => {

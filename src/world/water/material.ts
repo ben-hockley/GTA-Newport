@@ -181,16 +181,9 @@ function bankReflections(environment: Texture, last: LastPicture, strength: Node
         const inside = smoothstep(0, 0.16, edge.x).mul(smoothstep(0, 0.07, edge.y)).mul(smoothstep(REACH, REACH * 0.6, reached)).toVar();
         const seen = last.colourAt(spot);
         const sky = skyLight(world).toVar();
-        // A ray that passed behind something thin ends up far from anything that was drawn. The underside of a bridge
-        // is judged by its height instead: a pixel there covers many metres.
-        const there = from.z.add(direction.z.mul(reached)).toVar();
-        const drawn = last.viewZAt(spot).toVar();
-        const above = positionWorld.y.add(world.y.mul(reached)).sub(cameraPosition.y).toVar();
-        const apart = above.mul(drawn.div(there).sub(1)).abs();
-        const gap = drawn.sub(there).abs().toVar();
-        const touches = smoothstep(reached.mul(0.06).add(1.5), reached.mul(0.02).add(0.5), gap);
-        const under = smoothstep(reached.mul(0.12).add(3), reached.mul(0.05).add(1), gap).mul(smoothstep(0.9, 0.3, apart)).mul(smoothstep(1.5, 3, above));
-        inside.mulAssign(touches.max(under));
+        // A ray that passed behind something thin ends up far from anything that was drawn.
+        const gap = last.viewZAt(spot).sub(from.z.add(direction.z.mul(reached))).abs();
+        inside.mulAssign(smoothstep(reached.mul(0.12).add(3), reached.mul(0.05).add(1), gap));
         result.assign(mix(dim, seen.min(sky.mul(6)).sub(sky), inside).mul(mirror));
       });
     });
