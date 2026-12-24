@@ -40,6 +40,8 @@ const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise
 export const BEAT = 1 / 30;
 /** Metres within which people avoid each other and what is in the way. Further away they keep to their line. */
 const NEAR = { in: 58, out: 68 } as const;
+/** Metres within which their feet touch the real ground. */
+const CLOSE = 40;
 /** How fast they turn, in radians a second. */
 const TURN = { calm: 5, scared: 10 } as const;
 /** Metres from a danger at which people think that they are safe. */
@@ -65,6 +67,7 @@ const STAY: Readonly<Partial<Record<SpotKind, readonly [number, number]>>> = {
 };
 
 const step = new Vector3();
+const feet = new Vector3();
 const root = { x: 0, z: 0, turn: 0 };
 const push = { x: 0, z: 0 };
 
@@ -120,6 +123,10 @@ export class Pedestrian implements Watcher, Damageable {
   #doing: PersonClip | undefined;
   /** Whether an arm holds up an umbrella. */
   #open = false;
+  /** Metres from the navigation mesh, which is only roughly right, up to the ground under their feet: now, and soon. */
+  #lift = 0;
+  #ground = 0;
+  #beats: number;
   /** Seconds until they mind being bumped into again. */
   #sore = 0;
   readonly #unwatch: () => void;
@@ -133,6 +140,7 @@ export class Pedestrian implements Watcher, Damageable {
     this.nosy = random() < 0.4;
     this.helpful = random() < 0.45;
     this.umbrella = random() < 0.55;
+    this.#beats = seed;
     // People keep to the left, more or less.
     this.#lane = between(random, -0.35, 1);
     person.onRelease = (landing) => { this.#released(landing); };
@@ -287,7 +295,8 @@ export class Pedestrian implements Watcher, Damageable {
       if (wanted !== undefined) this.#turn(wanted, dt);
     }
     person.ready = this.mode === 'walk' || this.mode === 'wait' || this.mode === 'busy' || this.mode === 'follow' || this.mode === 'flee' || this.mode === 'watch';
-    person.move(position, this.heading, this.mode === 'clip' ? zero : this.#velocity);
+    this.#lift += (this.#ground - this.#lift) * share;
+    person.move(feet.copy(position).setY(position.y + this.#lift), this.heading, this.mode === 'clip' ? zero : this.#velocity);
   }
 
   #turn(wanted: number, dt: number): void {
@@ -374,6 +383,8 @@ export class Pedestrian implements Watcher, Damageable {
     const near = far < (this.#agent ? NEAR.out : NEAR.in) || this.mode === 'flee' || this.mode === 'fight';
     this.person.solid = near && this.mode !== 'dead' && this.mode !== 'enter' && this.mode !== 'exit';
     this.#carry(near);
+    // Only where the camera could tell.
+    if (far < CLOSE && ++this.#beats % 5 === 0) this.#ground = this.#feel();
     if (this.#open !== this.sheltered) this.#raise(!this.#open);
     if (near && !this.#vehicles()) return;
     this.#timer -= BEAT;
@@ -408,6 +419,14 @@ export class Pedestrian implements Watcher, Damageable {
         break;
       default: break;
     }
+  }
+
+  /** How far the ground is above their feet. */
+  #feel(): number {
+    if (this.#goal?.spot.kind !== 'sit' || this.mode === 'walk') return this.town.ground(this.position);
+    // In front of the bench, and not on it.
+    const { heading } = this.#goal;
+    return this.town.ground(step.copy(this.position).add(feet.set(-Math.sin(heading) * 0.5, 0, -Math.cos(heading) * 0.5)));
   }
 
   /** Whether they stand in the crowd, which moves them and lets others walk round them. */

@@ -1,5 +1,5 @@
 /** The player, for whoever takes hold of them: see `src/engine/actors.ts`. */
-import type { ActorView, Landing } from '../../engine/actors.ts';
+import type { ActorGuard, ActorView, Landing } from '../../engine/actors.ts';
 import type { ShoulderView } from '../../engine/camera/shoulder.ts';
 import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import { PersonActor } from '../actor.ts';
@@ -9,6 +9,7 @@ import type { Intent, Motor } from './motor.ts';
 
 export class PlayerActor extends PersonActor {
   readonly view: ActorView | undefined;
+  readonly guard: ActorGuard = { face: undefined, low: undefined, braced: false };
   /** Called after the player has been given back. */
   onRelease: (() => void) | undefined;
   readonly #motor: Motor;
@@ -19,14 +20,7 @@ export class PlayerActor extends PersonActor {
   constructor(entity: EntityId, animator: CharacterAnimator, clips: ClipLibrary, motor: Motor, view?: ShoulderView) {
     super(entity, animator, clips);
     this.#motor = motor;
-    this.view = view && {
-      update: (camera, dt) => {
-        view.update(camera, dt);
-      },
-      look: (yaw) => {
-        view.yaw = yaw;
-      },
-    };
+    this.view = view;
   }
 
   get feet(): Readonly<Vec3> {
@@ -49,6 +43,10 @@ export class PlayerActor extends PersonActor {
 
   /** Puts where they are led in the place of what the keys say. */
   lead(intent: Intent): void {
+    const { face, low, braced } = this.guard;
+    intent.face = face;
+    intent.low = low;
+    intent.braced = braced;
     if (!this.#walking) return;
     intent.x = this.#way.x;
     intent.z = this.#way.z;
@@ -63,6 +61,8 @@ export class PlayerActor extends PersonActor {
 
   override hold(): void {
     super.hold();
+    this.guard.face = this.guard.low = undefined;
+    this.guard.braced = false;
     this.#motor.body.enabled = false;
   }
 

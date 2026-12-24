@@ -2,6 +2,8 @@
 import { Vector3 } from 'three/webgpu';
 import type { Vec3, World } from '../../engine/contracts.ts';
 import type { Weather } from '../../engine/events.ts';
+import { queryGroups } from '../../engine/layers.ts';
+import { CastHit, castRay } from '../../engine/physics.ts';
 import { crossings, redLeft, type SignalPhase, signals } from '../../engine/signals.ts';
 import { perception } from '../perception/perception.ts';
 import { Cars } from './cars.ts';
@@ -38,6 +40,13 @@ function appeal({ kind, shop }: StreetSpot, hour: number, rain: boolean): number
     default: return rain ? 0.15 : 1.4;
   }
 }
+
+/** Metres that the ground may be above or below where the navigation mesh has it. */
+const KNEE = 0.35;
+const GROUND = queryGroups('static');
+const DOWN = { x: 0, y: -1, z: 0 } as const;
+const high = { x: 0, y: 0, z: 0 };
+const hit = new CastHit();
 
 export class Town {
   readonly world: World;
@@ -106,6 +115,14 @@ export class Town {
     const room = ROOM[spot.kind] ?? 1;
     const taken = this.#taken.get(spot) ?? 0;
     return taken === (1 << room) - 1;
+  }
+
+  /** Metres from someone's feet up to the ground, or 0 if there is none close by. */
+  ground({ x, y, z }: Readonly<Vec3>): number {
+    high.x = x;
+    high.y = y + KNEE;
+    high.z = z;
+    return castRay(this.world.physics, high, DOWN, KNEE * 2, GROUND, hit) ? KNEE - hit.distance : 0;
   }
 
   /** Whether no more than one person is there or on the way. */

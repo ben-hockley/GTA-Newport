@@ -37,6 +37,7 @@ vehicles.remove(car.entity);
 - A negative `throttle` brakes first and then reverses.
 - The origin is on the ground, midway between the axles.
 - A vehicle that stands still falls asleep and costs next to nothing. The throttle or a push wakes it.
+- On something that moves, such as the gondola of the Transporter Bridge, tyres, `speed` and standing still are measured against that. `velocity` is always the one in the world. A parked vehicle wakes when what it stands on sets off, and does not sleep until that stops. A body moved by hand needs `setNextKinematicTranslation` before `SystemOrder.vehicles + 50`, or vehicles lag behind it a little.
 
 | For | Read or call |
 | --- | --- |
@@ -66,7 +67,7 @@ Both switches are smooth enough to do in view, but a kinematic vehicle is as imm
 | `pulled.ts` | A driver who is pulled out |
 | `bays.ts`, `parked.system.ts` | The parked cars of the city centre |
 
-F picks the nearest vehicle that the player can see and reach, and prefers one that they face. Someone at the wheel is always pulled out through their own door. Getting out tries the driver's door, then the passenger's, and then a window. If there is no room anywhere, the player stays in. Faster than 6 m/s they jump out.
+F picks the nearest vehicle that the player can see and reach, and prefers one that they face. Someone at the wheel is always pulled out through their own door. Getting out tries the driver's door, then the passenger's, and then a window. `vehicles.breakWindow` breaks the glass of a front door for whoever wants to shoot out of it. If there is no room anywhere, the player stays in. Faster than 6 m/s they jump out.
 
 The events are `vehicleEntered`, `vehicleExited` and `crime` with the type `vehicleTheft`. A vehicle is stolen once: `victim` is its driver, or null.
 
