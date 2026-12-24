@@ -37,5 +37,8 @@ export function allChunks(): StreamedChunk[] {
 
 /** From a point to the nearest edge of an area. 0 inside. */
 export function distanceToArea({ minX, minZ, maxX, maxZ }: Area, x: number, z: number): number {
-  return Math.hypot(Math.max(minX - x, x - maxX, 0), Math.max(minZ - z, z - maxZ, 0));
+  const dx = Math.max(minX - x, x - maxX, 0);
+  const dz = Math.max(minZ - z, z - maxZ, 0);
+  // Math.hypot makes garbage, and this runs for every chunk in every step.
+  return Math.sqrt(dx * dx + dz * dz);
 }

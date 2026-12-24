@@ -80,7 +80,7 @@ export class Streamer {
       else blocks.set(key, [{ view, plots: own }]);
     });
     for (const block of blocks.values()) this.#far.push(new FarBlock(this.#pieces, block));
-    this.solids = new Solids(world, chunks, byChunk, sources, onError);
+    this.solids = new Solids(world, this.#queue, chunks, byChunk, sources, onError);
   }
 
   get stats(): StreamStats {
