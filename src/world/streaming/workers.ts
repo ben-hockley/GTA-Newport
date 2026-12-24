@@ -1,21 +1,24 @@
+import type { Plot } from '../buildings/plot.ts';
 import { build, type BuildRequest, type BuildResult, prepare, type Tools } from './build.ts';
+import { type SolidGroup, solidGroups } from './shapes.ts';
 
-export type Order = { tools: Tools } | { request: BuildRequest };
-export type Answer = { result: BuildResult } | { error: string };
+export type Order = { tools: Tools } | { request: BuildRequest } | { plots: readonly Plot[] };
+export type Answer = { result: BuildResult } | { solids: SolidGroup[] } | { error: string };
 
 /** Something that can carry out builds, one at a time. */
 export interface Builder {
   build(request: BuildRequest): Promise<BuildResult>;
+  /** What these buildings are solid like. */
+  solids(plots: readonly Plot[]): Promise<SolidGroup[]>;
   dispose(): void;
 }
 
 /** Work that waits for a builder. */
 export interface Job {
-  readonly request: BuildRequest;
   /** The lowest goes first. May change while the job waits. */
   priority: number;
   /** The builder takes no other job until this has finished. */
-  done(result: BuildResult): void | Promise<void>;
+  run(builder: Builder): Promise<void>;
 }
 
 /** One thread. */
@@ -26,16 +29,28 @@ class WorkerBuilder implements Builder {
     this.#worker.postMessage({ tools } satisfies Order);
   }
 
-  build(request: BuildRequest): Promise<BuildResult> {
+  async build(request: BuildRequest): Promise<BuildResult> {
+    const answer = await this.#ask({ request });
+    if ('result' in answer) return answer.result;
+    throw new Error('A streaming worker gave the wrong answer');
+  }
+
+  async solids(plots: readonly Plot[]): Promise<SolidGroup[]> {
+    const answer = await this.#ask({ plots });
+    if ('solids' in answer) return answer.solids;
+    throw new Error('A streaming worker gave the wrong answer');
+  }
+
+  #ask(order: Order): Promise<Exclude<Answer, { error: string }>> {
     return new Promise((resolve, reject) => {
       this.#worker.onmessage = ({ data }: MessageEvent<Answer>) => {
-        if ('result' in data) resolve(data.result);
-        else reject(new Error(data.error));
+        if ('error' in data) reject(new Error(data.error));
+        else resolve(data);
       };
       this.#worker.onerror = (event) => {
         reject(new Error(event.message || 'A streaming worker failed to start'));
       };
-      this.#worker.postMessage({ request } satisfies Order);
+      this.#worker.postMessage(order);
     });
   }
 
@@ -55,6 +70,10 @@ export class LocalBuilder implements Builder {
 
   build(request: BuildRequest): Promise<BuildResult> {
     return Promise.resolve().then(() => build(request, this.#tools.kit));
+  }
+
+  solids(plots: readonly Plot[]): Promise<SolidGroup[]> {
+    return Promise.resolve().then(() => solidGroups(plots));
   }
 
   dispose(): void {
@@ -106,9 +125,8 @@ export class BuildQueue {
       if (!next) return;
       const job = next;
       this.#waiting.delete(job);
-      const run: Promise<void> = builder
-        .build(job.request)
-        .then((result) => job.done(result))
+      const run: Promise<void> = job
+        .run(builder)
         .catch(this.#onError)
         .then(() => {
           this.#running.delete(run);
