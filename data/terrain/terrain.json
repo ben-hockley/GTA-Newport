@@ -42,7 +42,8 @@
     { "id": "st-woolos-cathedral", "x": -330, "z": 330, "height": 43, "radius": 170 },
     { "id": "civic-centre", "x": -480, "z": -70, "height": 36, "radius": 130 },
     { "id": "celtic-manor", "x": 1080, "z": -560, "height": 60, "radius": 190 },
-    { "id": "coldra", "x": 1040, "z": -315, "height": 38, "radius": 150 }
+    { "id": "coldra", "x": 1040, "z": -315, "height": 38, "radius": 150 },
+    { "id": "tredegar-park-cutting", "x": -1130, "z": 960, "height": 9, "radius": 90 }
   ],
   "pads": [
     { "id": "newport-castle", "x": 5, "z": -60, "radius": 26 },

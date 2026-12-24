@@ -50,6 +50,24 @@ test('a car can get from any lane to any other', () => {
   expect(cars.filter(({ next }) => next.length === 0).length).toBeLessThan(20);
 });
 
+test('no lane crosses the middle of the motorway on the level', () => {
+  const motorways = layout.ways.filter(({ road }) => road.class === 'motorway');
+  const crossing = lanes.filter(({ points }) =>
+    motorways.some(({ line }) => {
+      let before = 0;
+      return points.some(([x, y, z]) => {
+        const { along, left } = line.project(x, z);
+        const beside = along > 0 && along < line.length && Math.abs(left) < 20 && Math.abs(line.at(along).y - y) < 2;
+        const side = beside ? Math.sign(left) : 0;
+        const crosses = side * before < 0;
+        before = side;
+        return crosses;
+      });
+    }),
+  );
+  expect(crossing.map(({ id }) => id)).toEqual([]);
+});
+
 test('a bus lane leads back to the traffic', () => {
   for (const lane of lanes.filter(({ use }) => use === 'bus')) expect(lane.next.length, lane.id).toBeGreaterThan(0);
 });

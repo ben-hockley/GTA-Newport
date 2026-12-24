@@ -1,7 +1,7 @@
 /** Where traffic drives: the lanes of every road, and the paths between them through every junction. */
 import type { Road } from '../../../tools/map/types.ts';
 import type { Lane, LaneFile, Place, StopLine, Turn } from '../../../tools/roads/types.ts';
-import { type Arm, armLane, clamp, gapBetween, type Junction, type Layout, type Way, wayHeight } from './layout.ts';
+import { type Arm, armLane, clamp, ease, gapBetween, type Junction, type Layout, type Way, wayHeight } from './layout.ts';
 import type { Surface } from './surface.ts';
 
 const MPH = 0.44704;
@@ -115,6 +115,19 @@ export function laneAt(way: Way, lane: LaneStrip, along: number, parking: readon
   return { left, width };
 }
 
+/** Room for the kerb lane of a dual carriageway to join the next one, or leave it, where a lane ends. */
+const MERGE = 60;
+
+/** Lanes that one end of a dual carriageway has and the road straight after it does not. They are at the kerb. */
+function lost(layout: Layout, arm: Arm, forward: boolean): number {
+  const [a, b, more] = layout.junction(arm.node.id).arms;
+  const other = a === arm ? b : a;
+  if (!other || more || arm.way.road.centralReserve === undefined || other.way.road.centralReserve === undefined) return 0;
+  const same = other.outward !== arm.outward;
+  const count = (road: Road, ahead: boolean): number => (ahead ? road.lanes.forward : road.lanes.backward);
+  return Math.max(0, count(arm.way.road, forward) - count(other.way.road, same ? forward : !forward));
+}
+
 const distance = (a: Place, b: Place): number => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 const lengthOf = (points: readonly Place[]): number =>
   points.reduce((sum, point, i) => sum + (i > 0 ? distance(points[i - 1] ?? point, point) : 0), 0);
@@ -170,12 +183,17 @@ export function buildLanes(layout: Layout, parking: readonly ParkingStrip[], sur
     const idOf = ({ forward, index }: LaneStrip): string => `${road.id}/${forward ? 'f' : 'b'}${String(index)}`;
     for (const strip of strips) {
       const points: Place[] = [];
+      const merges = way.arms.map((arm, i) => {
+        const beside = strips.find((s) => s.forward === strip.forward && s.index === lost(layout, arm, strip.forward));
+        return { at: i === 0 ? start : end, left: beside && strip.index < beside.index ? beside.left : strip.left };
+      });
       const count = Math.max(2, Math.ceil((end - start) / 2));
       let width = strip.width;
       for (let i = 0; i <= count; i++) {
         const along = start + ((end - start) * (strip.forward ? i : count - i)) / count;
         const { x, z, tx, tz } = line.at(along);
         const here = laneAt(way, strip, along, parking);
+        for (const merge of merges) here.left += (merge.left - strip.left) * ease(1 - Math.abs(along - merge.at) / MERGE);
         width = Math.min(width, here.width);
         const [px, pz] = [x + tz * here.left, z - tx * here.left];
         const inside = along >= way.start && along <= way.end;
@@ -353,9 +371,7 @@ function through(junction: Junction, arriving: Map<Arm, End[]>, leaving: Map<Arm
     lane.next.push(to.lane.id);
     lane.priority = from.arm.control === 'none' && (turn !== 'right' || main.includes(to.arm));
     if (node.junction === 'grade-separated') {
-      const slip = [from.arm, to.arm].find(({ way }) => way.road.class !== 'motorway');
-      if (slip && turn !== 'straight' && crossesOver(from, to)) lane.crossesMotorway = true;
-      lane.priority = !slip;
+      lane.priority = [from.arm, to.arm].every(({ way }) => way.road.class === 'motorway');
     }
     from.lane.next.push(id);
     made.push(lane);
@@ -395,11 +411,15 @@ function through(junction: Junction, arriving: Map<Arm, End[]>, leaving: Map<Arm
       if (turn === 'left') join(firstIn, firstOut, turn);
       else if (turn === 'right' && lastIn && lastOut) join(lastIn, lastOut, turn);
       else if (turn === 'straight') {
+        // Lanes come and go at the kerb of a dual carriageway, and in the middle of other roads.
+        const dual = arms.length === 2 && [a, b].every(({ way }) => way.road.centralReserve !== undefined);
+        const shift = dual ? to.length - from.length : 0;
         from.forEach((end, i) => {
-          join(end, to[Math.min(i, to.length - 1)] ?? firstOut, turn);
+          join(end, to[clamp(i + shift, 0, to.length - 1)] ?? firstOut, turn);
         });
-        // A second lane that starts here is fed by the last one.
-        for (const end of to.slice(from.length)) if (lastIn) join(lastIn, end, turn);
+        // A lane that starts here is fed by the one beside it.
+        if (dual) for (const end of to.slice(0, Math.max(0, shift))) join(firstIn, end, turn);
+        else for (const end of to.slice(from.length)) if (lastIn) join(lastIn, end, turn);
         const [bus, onwards] = [all.find(({ strip }) => strip.bus), out[0]];
         if (bus && onwards) join(bus, onwards, turn);
         else if (!bus && onwards?.strip.bus) join(firstIn, onwards, turn);
@@ -434,14 +454,6 @@ function through(junction: Junction, arriving: Map<Arm, End[]>, leaving: Map<Arm
     });
   }
   return made;
-}
-
-/** Whether a path between the M4 and a slip road starts or ends on the far carriageway. */
-function crossesOver(from: End, to: End): boolean {
-  const [main, slip] = from.arm.way.road.class === 'motorway' ? [from, to] : [to, from];
-  // Traffic on its own side has the slip road on its left.
-  const [dx, dz] = [slip.at[0] - main.at[0], slip.at[2] - main.at[2]];
-  return dx * main.tz - dz * main.tx < 0;
 }
 
 /** Clockwise circulating lanes, and the ways on and off them. */

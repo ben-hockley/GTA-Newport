@@ -2,6 +2,7 @@
  * Paints the roads the way the Traffic Signs Manual, chapter 5, does: lines, stop and give-way lines,
  * crossings, arrows, words, bus lanes, box junctions and yellow lines.
  */
+import { contains } from '../../../tools/map/geometry.ts';
 import type { Point, Road } from '../../../tools/map/types.ts';
 import type { Place } from '../../../tools/roads/types.ts';
 import { stations } from './strips.ts';
@@ -406,6 +407,9 @@ export class Painter {
     const main = node.junction === 'grade-separated' ? cars.filter(({ way }) => way.road.class === 'motorway') : junction.main;
     const [a, b] = main;
     if (a && b && radius === 0 && a.control === 'none' && b.control === 'none') this.#through(junction, a, b, style);
+    if (node.junction === 'grade-separated') {
+      for (const arm of cars) if (arm.way.road.class !== 'motorway') this.#wedge(junction, arm, main, style);
+    }
     if (node.junction === 'priority') {
       arms.forEach((arm, i) => {
         const next = arms[(i + 1) % arms.length];
@@ -433,7 +437,7 @@ export class Painter {
     const pattern: readonly [number, number] = p.class === 'motorway' || fast(p) ? [2, 7] : [1, 5];
     const [forwards, backwards] = [lanesOf(p), lanesOf(q)];
     const draw = (from: number, to: number, width: number, [mark, gap]: readonly [number, number]): void => {
-      const path = this.#across(a, b, from, to);
+      const path = junction.across(a, b, from, to, 0.5);
       let length = 0;
       let stretch: Point[] = [];
       path.forEach((point, i) => {
@@ -472,19 +476,37 @@ export class Painter {
     });
   }
 
-  /** From one arm to another, at a distance clockwise of the first one's middle and the second's. */
-  #across(a: Arm, b: Arm, from: number, to: number): Point[] {
-    const [p, q] = [a.at(a.cut, from), b.at(b.cut, to)];
-    const [pBack, qBack] = [a.at(a.cut + 1, from), b.at(b.cut + 1, to)];
-    const size = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const [ux, uz] = [(p[0] - pBack[0]) * size, (p[1] - pBack[1]) * size];
-    const [vx, vz] = [(qBack[0] - q[0]) * size, (qBack[1] - q[1]) * size];
-    const steps = Math.ceil(size / 0.5);
-    return Array.from({ length: steps + 1 }, (_, i): Point => {
-      const t = i / steps;
-      const [h, k, r, w] = [(1 + 2 * t) * (1 - t) ** 2, t * (1 - t) ** 2, t * t * (3 - 2 * t), t * t * (t - 1)];
-      return [p[0] * h + ux * k + q[0] * r + vx * w, p[1] * h + uz * k + q[1] * r + vz * w];
-    });
+  /** The hatched wedge between a slip road and the motorway, up to where their kerbs part. */
+  #wedge(junction: Junction, slip: Arm, main: readonly Arm[], style: Style): void {
+    const between = (arm: Arm): number => Math.min(gapBetween(slip, arm), gapBetween(arm, slip));
+    const beside = main.toSorted((a, b) => between(a) - between(b))[0];
+    if (!beside) return;
+    const side = gapBetween(slip, beside) < Math.PI ? 1 : -1;
+    const { road, half } = beside.way;
+    const outer = Math.max(...edgeLines(road, lanesOf(road), half).map(Math.abs));
+    const on = this.onMap(junction);
+    const kerbs = junction.arms.flatMap((_, i) => junction.edge(i).inner);
+    const [mine, theirs]: [Point[], Point[]] = [[], []];
+    let hatched = 0;
+    for (let s = 0; s <= slip.cut; s += 0.5) {
+      const spot = slip.at(s, side * (slip.way.half - 0.25));
+      const place = beside.project(...spot);
+      // From where the two lines part.
+      if (-side * place.e < outer + 0.25) continue;
+      const edge = beside.at(place.s, -side * outer);
+      mine.push(spot);
+      if (place.s <= beside.cut) theirs.push(edge);
+      // To where grass begins between the roads.
+      if (hatched === mine.length - 1 && contains(kerbs, [(spot[0] + edge[0]) / 2, (spot[1] + edge[1]) / 2])) hatched++;
+    }
+    for (const line of [mine, theirs]) this.paint.ribbon(line, 0.15, on, style);
+    // Slanting back from the motorway, every 3 m.
+    for (let i = 0; i + 4 < hatched; i += 6) {
+      const [from, to] = [mine[i + 4], theirs[i]];
+      if (!from || !to) continue;
+      const steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 1.4));
+      this.paint.ribbon(Array.from({ length: steps + 1 }, (_, k): Point => [from[0] + ((to[0] - from[0]) * k) / steps, from[1] + ((to[1] - from[1]) * k) / steps]), 0.3, on, style);
+    }
   }
 
   /** Yellow hatching that must be kept clear. */
