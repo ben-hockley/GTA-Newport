@@ -31,6 +31,14 @@ const TURNABOUT = 1.2;
 const HOLD = 0.4;
 /** Fixed steps of standing still before it goes to sleep. */
 const REST_STEPS = 30;
+/** Square of the speed, in m/s, or of the turning rate below which it counts as standing still. */
+const MOVED = 0.0025;
+/** The same for a floor that is moved by hand, such as a gondola. Only rounding stays below this. */
+const CREEP = 1e-8;
+/** While it is carried along, the share of its distance from its place that it makes up per second. */
+const RETURN = 2;
+/** Further than this from its place, in metres, it has really slid and stays where it is. */
+const SLID = 0.1;
 /** How much spinning a driven wheel counts against its sideways grip. */
 const POWER_SLIDE = 0.75;
 /** Drift angles, in radians, between which the assistance starts to hold a slide back from becoming a spin. */
@@ -58,6 +66,11 @@ class Wheel implements WheelState {
   spin = 0;
   /** The tyre has let go: it is spinning, or locked. */
   loose = false;
+  /** What it stands on, if that can move. Null on fixed ground. */
+  floor: RigidBody | null = null;
+  /** How that moved under the tyre in the last step, in m/s, and how its speed changes in the next, in m/s². */
+  readonly carry = new Vector3();
+  readonly carryChange = new Vector3();
   /** Length of the suspension, and the angle the wheel has turned through, in the last two steps. */
   length = 0;
   lastLength = 0;
@@ -85,6 +98,12 @@ class Wheel implements WheelState {
     this.lastAngle = this.angle;
     this.lastSteer = this.steer;
   }
+
+  stepOff(): void {
+    this.floor = null;
+    this.carry.set(0, 0, 0);
+    this.carryChange.set(0, 0, 0);
+  }
 }
 
 /** Which way a wheel points on the ground, and what the tyre is asked for. */
@@ -108,10 +127,14 @@ const turn = new Vector3();
 const cross = new Vector3();
 const demand = new Demand();
 const pose = new Quaternion();
+const floorAt = new Vector3();
+const floorNext = new Vector3();
+const floorTurn = new Quaternion();
 const X = new Vector3(1, 0, 0);
 const Y = new Vector3(0, 1, 0);
 
 const isGrounded = (wheel: Wheel): boolean => wheel.grounded;
+const isCarried = (wheel: Wheel): boolean => wheel.floor?.isKinematic() === true;
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
 /** Roads say what they are made of; see docs/roads.md. */
@@ -121,6 +144,29 @@ function groundOf(collider: Collider | null): WheelSurface {
   const surface = (body.userData as { surface?: unknown } | undefined)?.surface;
   if (PAVED.has(surface)) return surface as WheelSurface;
   return body.isFixed() ? 'ground' : 'other';
+}
+
+/** Reads how the floor of a wheel moves. Returns whether that is enough to take a vehicle along. */
+function readFloor(wheel: Wheel, dt: number): boolean {
+  const { floor, carry, carryChange } = wheel;
+  if (!floor) return false;
+  if (!floor.isValid()) {
+    // Whatever it stood on is gone.
+    wheel.stepOff();
+    return true;
+  }
+  floor.velocityAtPoint(wheel.contact, carry);
+  carryChange.set(0, 0, 0);
+  if (!floor.isKinematic()) return carry.lengthSq() > MOVED;
+  // It has been told where to be after this step. Without looking ahead, the vehicle would always lag behind a little.
+  floor.translation(floorAt);
+  floor.rotation(floorTurn);
+  floorNext.copy(wheel.contact).sub(floorAt).applyQuaternion(floorTurn.invert());
+  floor.nextRotation(floorTurn);
+  floor.nextTranslation(floorAt);
+  floorNext.applyQuaternion(floorTurn).add(floorAt).sub(wheel.contact).divideScalar(dt);
+  carryChange.copy(floorNext).sub(carry).divideScalar(dt);
+  return carry.lengthSq() > CREEP || floorNext.lengthSq() > CREEP;
 }
 
 /**
@@ -136,6 +182,12 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   readonly model: string;
   readonly body: RigidBody;
   readonly velocity = new Vector3();
+  /** The same, measured against what it stands on. */
+  readonly #travel = new Vector3();
+  /** While it is carried along: by what, its place on that, and the speed that takes it back there. */
+  #carrier: RigidBody | null = null;
+  readonly #place = new Vector3();
+  readonly #return = new Vector3();
   readonly wheels: readonly Wheel[] = [0, 1, 2, 3].map((index) => new Wheel(index));
   readonly engine: Drivetrain;
   readonly lights = { head: false, indicators: 'off', brake: false, reverse: false } as VehicleLights & { brake: boolean; reverse: boolean };
@@ -266,10 +318,15 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     if (this.kinematic) return;
     const { body, wheels } = this;
     const controls = this.#controls;
-    for (const wheel of wheels) wheel.remember();
+    let carried = false;
+    for (const wheel of wheels) {
+      wheel.remember();
+      if (readFloor(wheel, dt)) carried = true;
+    }
     if (body.isSleeping()) {
       this.lights.brake = controls.brake > 0.05;
-      if (controls.throttle === 0) return;
+      // Only rays touch the floor, so nothing else would wake it when that sets off.
+      if (controls.throttle === 0 && !carried) return;
       body.wakeUp();
       this.#still = 0;
     }
@@ -286,7 +343,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     up.set(0, 1, 0).applyQuaternion(rotation);
     forward.set(0, 0, -1).applyQuaternion(rotation);
     middle.copy(this.#centre).applyQuaternion(rotation).add(position);
-    const speed = (this.speed = this.velocity.dot(forward));
+    this.#measureTravel();
+    const speed = (this.speed = this.#travel.dot(forward));
     const yawRate = spinning.dot(up);
 
     // Pedals. The one against the direction of travel brakes, and then turns the vehicle round.
@@ -300,7 +358,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     this.lights.brake = brake > 0.05;
     this.lights.reverse = reversing;
     const idle = throttle === 0 && Math.abs(speed) < HOLD;
-    const moved = this.velocity.lengthSq() > 0.0025 || spinning.lengthSq() > 0.0025;
+    this.#keepPlace(idle && carried);
+    const moved = carried || this.#travel.lengthSq() > MOVED || spinning.lengthSq() > MOVED;
     this.#still = idle && !moved && this.wheels.every(isGrounded) ? this.#still + 1 : 0;
     if (this.#still > REST_STEPS) {
       body.sleep();
@@ -313,7 +372,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     controller.updateVehicle(dt, EXCLUDE_SENSORS, WHEEL_GROUPS);
     impulse.set(0, 0, 0);
     turn.set(0, 0, 0);
-    const total = this.#suspension();
+    const total = this.#suspension(dt);
 
     // Engine, gearbox and brakes.
     const { frontDrive, brakes, wheelRadius } = handling;
@@ -357,6 +416,41 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     body.applyTorqueImpulse(turn.multiplyScalar(dt), true);
   }
 
+  /** Takes the speed of the floor, averaged over the wheels on the ground, off its own. */
+  #measureTravel(): void {
+    this.#travel.set(0, 0, 0);
+    let grounded = 0;
+    for (const wheel of this.wheels) {
+      if (!wheel.grounded) continue;
+      grounded++;
+      this.#travel.sub(wheel.carry);
+    }
+    if (grounded > 0) this.#travel.divideScalar(grounded);
+    this.#travel.add(this.velocity);
+  }
+
+  /** Rounding of positions far from the origin would otherwise make it creep, some centimetres in every crossing. */
+  #keepPlace(held: boolean): void {
+    this.#return.set(0, 0, 0);
+    const under = held ? (this.wheels.find(isCarried)?.floor ?? null) : null;
+    if (!under) {
+      this.#carrier = null;
+      return;
+    }
+    under.translation(floorAt);
+    under.rotation(floorTurn);
+    if (this.#carrier?.handle === under.handle) {
+      this.#return.copy(this.#place).applyQuaternion(floorTurn).add(floorAt).sub(position);
+      if (this.#return.lengthSq() < SLID * SLID) {
+        this.#return.multiplyScalar(RETURN);
+        return;
+      }
+      this.#return.set(0, 0, 0);
+    }
+    this.#carrier = under;
+    this.#place.copy(position).sub(floorAt).applyQuaternion(floorTurn.invert());
+  }
+
   /** Turns the front wheels towards where the driver wants them, at the speed of real hands. */
   #steer(dt: number, speed: number, yawRate: number): void {
     const { steering, tyres, wheelbase } = this.#handling;
@@ -367,7 +461,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     let wanted = this.#controls.steer * Math.min(lock, tightest);
     if (speed > 4) {
       // Where the front axle is really going.
-      const sideways = this.velocity.dot(right) - yawRate * (wheelbase / 2);
+      const sideways = this.#travel.dot(right) - yawRate * (wheelbase / 2);
       const drift = Math.atan2(sideways, speed);
       wanted += drift * steering.assist * Math.min(1, (speed - 4) / 6);
     }
@@ -382,7 +476,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   /** Holds back a slide that is about to become a spin. */
   #catch(yawRate: number, speed: number): void {
-    const drift = Math.atan2(this.velocity.dot(right), speed);
+    const drift = Math.atan2(this.#travel.dot(right), speed);
     // Turning clockwise, which is a negative rate, while going to the left of where it points.
     if (drift * yawRate <= 0) return;
     const share = clamp((Math.abs(drift) - CATCH_FROM) / (CATCH_FULL - CATCH_FROM), 0, 1);
@@ -390,17 +484,28 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   }
 
   /** Reads what the rays found, and adds bump stops and anti-roll bars. Returns the load on all wheels. */
-  #suspension(): number {
+  #suspension(dt: number): number {
     const controller = this.#controller;
     const { suspension } = this.#handling;
     this.wheels.forEach((wheel, i) => {
       wheel.grounded = controller.wheelIsInContact(i);
       wheel.length = controller.wheelSuspensionLength(i) ?? wheel.droop;
       wheel.load = 0;
-      if (!wheel.grounded) return;
+      if (!wheel.grounded) {
+        wheel.stepOff();
+        return;
+      }
       controller.wheelContactPoint(i, wheel.contact);
       controller.wheelContactNormal(i, wheel.normal);
-      wheel.surface = groundOf(controller.wheelGroundObject(i));
+      const ground = controller.wheelGroundObject(i);
+      wheel.surface = groundOf(ground);
+      const under = ground?.parent() ?? null;
+      if (!under || under.isFixed()) {
+        if (wheel.floor) wheel.stepOff();
+      } else if (wheel.floor?.handle !== under.handle) {
+        wheel.floor = under;
+        readFloor(wheel, dt);
+      }
       wheel.load = controller.wheelSuspensionForce(i) ?? 0;
       const into = wheel.restLength - suspension.travel * STOP_START - wheel.length;
       if (into > 0) {
@@ -445,7 +550,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
     // Only the vehicle's travel and yaw. Its rocking on the springs would feed back through the tyres.
     arm.copy(wheel.contact).sub(middle);
-    cross.crossVectors(up, arm).multiplyScalar(yawRate).add(this.velocity);
+    cross.crossVectors(up, arm).multiplyScalar(yawRate).add(this.velocity).sub(wheel.carry).sub(this.#return);
     const vx = cross.dot(along);
     const vy = cross.dot(side);
 
@@ -453,10 +558,10 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       * loadFactor(wheel.load / wheel.restLoad, tyres.loadSensitivity);
     if (cap <= 0) return;
 
-    // The forces that would stop it dead in this step, gravity included. Nothing may push harder, or it would shake.
+    // The forces that would stop it dead in this step, gravity and a floor that speeds up included. Nothing may push harder, or it would shake.
     const carried = (mass * wheel.load) / Math.max(total, 1);
-    const stopX = -carried * ((0.9 * vx) / dt - GRAVITY * along.y);
-    const stopY = -carried * ((0.6 * vy) / dt - GRAVITY * side.y);
+    const stopX = -carried * ((0.9 * vx) / dt - GRAVITY * along.y - wheel.carryChange.dot(along));
+    const stopY = -carried * ((0.6 * vy) / dt - GRAVITY * side.y - wheel.carryChange.dot(side));
 
     // Along: what the engine and the brakes ask for.
     const rolling = SURFACES[wheel.surface].drag * wheel.load;
@@ -527,6 +632,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     if (kinematic === this.kinematic) return;
     this.kinematic = kinematic;
     this.#still = 0;
+    this.#carrier = null;
+    for (const wheel of this.wheels) wheel.stepOff();
     if (kinematic) {
       this.body.setBodyType(RAPIER.RigidBodyType.KinematicPositionBased, true);
       this.#followed = false;
@@ -606,11 +713,13 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     this.#followed = false;
     this.speed = 0;
     this.#still = 0;
+    this.#carrier = null;
     this.engine.match(0);
     for (const wheel of this.wheels) {
       wheel.spin = wheel.steer = wheel.slip = 0;
       wheel.length = wheel.restLength;
       wheel.loose = false;
+      wheel.stepOff();
       wheel.remember();
     }
     this.snap(road, rotation);
