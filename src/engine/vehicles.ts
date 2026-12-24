@@ -1,0 +1,140 @@
+import type { RigidBody } from '@dimforge/rapier3d-compat';
+import type { Object3D } from 'three/webgpu';
+import type { Drivable, EntityId, Quat, Transform, Vec3 } from './contracts.ts';
+
+/**
+ * How any folder makes a vehicle, or finds out more about one than `Drivable` says:
+ *
+ *     const car = vehicles.spawn('hatchback', { x: 0, y: 7, z: 0 }, 0);
+ *     vehicles.of(entity)?.engine.rpm;
+ *
+ * `src/vehicles/physics/` supplies them. The names live here because feature folders may import only
+ * from `src/engine/`. docs/vehicles.md explains the rest.
+ */
+
+/** What a wheel can roll on. `ground` is open country; `other` is anything else, such as a car's roof. */
+export type WheelSurface = 'asphalt' | 'paving' | 'concrete' | 'grass' | 'ground' | 'other';
+
+/** Order: front left, front right, rear left, rear right. */
+export interface WheelState {
+  readonly grounded: boolean;
+  readonly surface: WheelSurface;
+  /** Where it touches the ground, in the world. Only right while `grounded`. */
+  readonly contact: Readonly<Vec3>;
+  /** How fast the tyre slides over the ground, in m/s. Above about 2 it squeals, smokes and leaves marks. */
+  readonly slip: number;
+  /** What it carries, in newtons. */
+  readonly load: number;
+  /** Radians, positive to the right. */
+  readonly steer: number;
+  /** Turning speed in radians per second, positive forwards. */
+  readonly spin: number;
+}
+
+export interface EngineState {
+  readonly rpm: number;
+  readonly redline: number;
+  /** How hard it works, 0 to 1. */
+  readonly load: number;
+  /** -1 is reverse, 1 the lowest forward gear. */
+  readonly gear: number;
+  /** Between two gears, when it does not pull. */
+  readonly shifting: boolean;
+}
+
+export interface VehicleLights {
+  /** Set these two. */
+  head: boolean;
+  indicators: 'off' | 'left' | 'right' | 'hazard';
+  /** These follow the pedals and the gear. */
+  readonly brake: boolean;
+  readonly reverse: boolean;
+}
+
+export interface Vehicle extends Drivable, Transform {
+  readonly entity: EntityId;
+  /** The name of its file in `data/handling/`. */
+  readonly model: string;
+  /** Only for reading and for pushing it. Its `userData.entity` is `entity`. */
+  readonly body: RigidBody;
+  /** Metres per second, in the world. */
+  readonly velocity: Readonly<Vec3>;
+  readonly wheels: readonly WheelState[];
+  readonly engine: EngineState;
+  readonly lights: VehicleLights;
+  locked: boolean;
+  readonly occupants: (EntityId | null)[];
+  /** Multiplies engine power. For damage: 0 is a dead engine. */
+  power: number;
+
+  /** True while it follows `follow` and costs almost nothing. Others bounce off it like a wall. */
+  readonly kinematic: boolean;
+  /**
+   * Switches between full physics and following. Speed, height and wheels carry on, so it can be
+   * done in view. Go back to full physics before anything can hit it.
+   */
+  setKinematic(kinematic: boolean): void;
+  /**
+   * Kinematic only, once per fixed step: moves it to a point on the road below its middle, facing
+   * `forward`, a unit vector that also gives the slope.
+   */
+  follow(road: Readonly<Vec3>, forward: Readonly<Vec3>): void;
+
+  /** Puts it somewhere else, standing still on its wheels. `heading` is in radians, clockwise from north. */
+  place(road: Readonly<Vec3>, heading: number): void;
+  /** For drawing: where the body is in this frame. Its origin is on the ground, midway between the axles. */
+  applyBody(object: Object3D, alpha: number): void;
+  /** For drawing: where a wheel is, relative to the body. The wheel's axle is its x axis. */
+  applyWheel(index: number, object: Object3D, alpha: number): void;
+}
+
+export interface VehicleSource {
+  /** Every model there is. */
+  readonly models: readonly string[];
+  /** Makes an entity with a `transform` and a `drivable`, standing on `road`. */
+  spawn(model: string, road: Readonly<Vec3>, heading: number): Vehicle;
+  /** Destroys the entity too. */
+  remove(entity: EntityId): void;
+  of(entity: EntityId): Vehicle | undefined;
+}
+
+class Vehicles implements VehicleSource {
+  #source: VehicleSource | undefined;
+
+  /** Called by `src/vehicles/physics/`. */
+  provide(source: VehicleSource | undefined): void {
+    this.#source = source;
+  }
+
+  get models(): readonly string[] {
+    return this.#provided().models;
+  }
+
+  spawn(model: string, road: Readonly<Vec3>, heading: number): Vehicle {
+    return this.#provided().spawn(model, road, heading);
+  }
+
+  remove(entity: EntityId): void {
+    this.#provided().remove(entity);
+  }
+
+  of(entity: EntityId): Vehicle | undefined {
+    return this.#source?.of(entity);
+  }
+
+  #provided(): VehicleSource {
+    if (!this.#source) throw new Error('Vehicles are not ready. Make them after the game has started.');
+    return this.#source;
+  }
+}
+
+export const vehicles = new Vehicles();
+
+/** A rotation about the vertical. `heading` is in radians, clockwise from north. */
+export function headingRotation(heading: number, out: Quat): Quat {
+  out.x = 0;
+  out.y = Math.sin(-heading / 2);
+  out.z = 0;
+  out.w = Math.cos(heading / 2);
+  return out;
+}

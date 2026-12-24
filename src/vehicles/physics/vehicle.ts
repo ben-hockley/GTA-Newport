@@ -1,0 +1,658 @@
+import RAPIER, {
+  type Collider,
+  type DynamicRayCastVehicleController,
+  type RigidBody,
+  type World as PhysicsWorld,
+} from '@dimforge/rapier3d-compat';
+import { type Object3D, Quaternion, Vector3 } from 'three/webgpu';
+import type { DriveControls, EntityId, Vec3 } from '../../engine/contracts.ts';
+import { InterpolatedTransform } from '../../engine/interpolation.ts';
+import { collisionGroups, queryGroups } from '../../engine/layers.ts';
+import { FIXED_STEP } from '../../engine/loop.ts';
+import { headingRotation, type Vehicle, type VehicleLights, type WheelState, type WheelSurface } from '../../engine/vehicles.ts';
+import { Drivetrain } from './drivetrain.ts';
+import type { Handling } from './handling.ts';
+import { gripCurve, loadFactor, surfaceGrip, SURFACES } from './tyre.ts';
+
+const GRAVITY = 9.81;
+const DEGREES = Math.PI / 180;
+/** Shortest length of a suspension leg, in metres. */
+const LEG = 0.05;
+/** Bump stops: how much stiffer than the spring, and over which part of the travel. */
+const STOP_STIFFNESS = 5;
+const STOP_START = 0.55;
+/** Density, in kg/m³. */
+const AIR = 1.2;
+/** kg m² of one wheel. */
+const WHEEL_INERTIA = 1.3;
+/** Slower than this, in m/s, the other pedal changes direction instead of braking. */
+const TURNABOUT = 1.2;
+/** Slower than this with no pedal pressed, the vehicle holds itself still. */
+const HOLD = 0.4;
+/** Fixed steps of standing still before it goes to sleep. */
+const REST_STEPS = 30;
+/** How much spinning a driven wheel counts against its sideways grip. */
+const POWER_SLIDE = 0.75;
+/** Drift angles, in radians, between which the assistance starts to hold a slide back from becoming a spin. */
+const CATCH_FROM = 25 * DEGREES;
+const CATCH_FULL = 60 * DEGREES;
+/** Seconds in which a difference in pose is smoothed away after the switch to following. */
+const BLEND = 0.25;
+
+const AXLES = [{ axle: 'front', first: 0 }, { axle: 'rear', first: 2 }] as const;
+const GROUPS = collisionGroups('vehicles');
+const WHEEL_GROUPS = queryGroups('static', 'vehicles');
+const { EXCLUDE_SENSORS } = RAPIER.QueryFilterFlags;
+const PAVED = new Set<unknown>(['asphalt', 'paving', 'concrete', 'grass']);
+
+class Wheel implements WheelState {
+  readonly front: boolean;
+  readonly side: -1 | 1;
+  grounded = false;
+  surface: WheelSurface = 'asphalt';
+  readonly contact = new Vector3();
+  readonly normal = new Vector3(0, 1, 0);
+  slip = 0;
+  load = 0;
+  steer = 0;
+  spin = 0;
+  /** The tyre has let go: it is spinning, or locked. */
+  loose = false;
+  /** Length of the suspension, and the angle the wheel has turned through, in the last two steps. */
+  length = 0;
+  lastLength = 0;
+  angle = 0;
+  lastAngle = 0;
+  lastSteer = 0;
+
+  // Worked out from the handling.
+  x = 0;
+  z = 0;
+  spring = 0;
+  /** Force at rest. */
+  restLoad = 1;
+  /** Length when fully drooped, and at rest. */
+  droop = 0;
+  restLength = 0;
+
+  constructor(index: number) {
+    this.front = index < 2;
+    this.side = index % 2 === 0 ? -1 : 1;
+  }
+
+  remember(): void {
+    this.lastLength = this.length;
+    this.lastAngle = this.angle;
+    this.lastSteer = this.steer;
+  }
+}
+
+/** Which way a wheel points on the ground, and what the tyre is asked for. */
+class Demand {
+  readonly forward = new Vector3();
+  readonly side = new Vector3();
+}
+
+// One vehicle is worked out at a time, so they can share these.
+const position = new Vector3();
+const rotation = new Quaternion();
+const spinning = new Vector3();
+const right = new Vector3();
+const up = new Vector3();
+const forward = new Vector3();
+const middle = new Vector3();
+const arm = new Vector3();
+const push = new Vector3();
+const impulse = new Vector3();
+const turn = new Vector3();
+const cross = new Vector3();
+const demand = new Demand();
+const pose = new Quaternion();
+const X = new Vector3(1, 0, 0);
+const Y = new Vector3(0, 1, 0);
+
+const isGrounded = (wheel: Wheel): boolean => wheel.grounded;
+const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
+
+/** Roads say what they are made of; see docs/roads.md. */
+function groundOf(collider: Collider | null): WheelSurface {
+  const body = collider?.parent();
+  if (!body) return 'other';
+  const surface = (body.userData as { surface?: unknown } | undefined)?.surface;
+  if (PAVED.has(surface)) return surface as WheelSurface;
+  return body.isFixed() ? 'ground' : 'other';
+}
+
+/**
+ * A car on four springs. Rapier's ray-cast vehicle does the springs and the rays; the tyres, the
+ * engine and everything that leans on them are worked out here, because its own friction has no
+ * slip angle and lets go all at once.
+ *
+ * Each step: rays and springs, anti-roll bars, engine and brakes, then one force per tyre. All of
+ * it reaches the body as a single impulse.
+ */
+export class RoadVehicle extends InterpolatedTransform implements Vehicle {
+  readonly entity: EntityId;
+  readonly model: string;
+  readonly body: RigidBody;
+  readonly velocity = new Vector3();
+  readonly wheels: readonly Wheel[] = [0, 1, 2, 3].map((index) => new Wheel(index));
+  readonly engine: Drivetrain;
+  readonly lights = { head: false, indicators: 'off', brake: false, reverse: false } as VehicleLights & { brake: boolean; reverse: boolean };
+  readonly occupants: (EntityId | null)[];
+  locked = false;
+  power = 1;
+  speed = 0;
+  kinematic = false;
+
+  #handling: Handling;
+  readonly #physics: PhysicsWorld;
+  readonly #controller: DynamicRayCastVehicleController;
+  readonly #controls: DriveControls = { throttle: 0, brake: 0, steer: 0, handbrake: false };
+  readonly #centre = new Vector3();
+  #yawInertia = 1;
+  #tiltInertia = 1;
+  #still = 0;
+  #airborne = 0;
+  /** Following: the last place, whether there is one, and what is left of the difference in pose. */
+  #followed = false;
+  readonly #offset = new Vector3();
+  readonly #offsetRotation = new Quaternion();
+  #blend = 0;
+  readonly #followVelocity = new Vector3();
+  readonly #followSpin = new Vector3();
+
+  constructor(physics: PhysicsWorld, entity: EntityId, model: string, handling: Handling, road: Readonly<Vec3>, heading: number) {
+    super();
+    this.entity = entity;
+    this.model = model;
+    this.#physics = physics;
+    this.#handling = handling;
+    this.engine = new Drivetrain(handling);
+    this.occupants = Array.from({ length: handling.seats }, () => null);
+    headingRotation(heading, rotation);
+    this.body = physics.createRigidBody(
+      RAPIER.RigidBodyDesc.dynamic()
+        .setTranslation(road.x, road.y, road.z)
+        .setRotation(rotation)
+        // So that nothing goes through a wall at speed.
+        .setCcdEnabled(true)
+        .setAngularDamping(0.15),
+    );
+    this.body.userData = { entity };
+    this.#addColliders();
+    this.#controller = physics.createVehicleController(this.body);
+    for (let i = 0; i < 4; i++) this.#controller.addWheel({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }, { x: 1, y: 0, z: 0 }, 0.3, 0.3);
+    this.retune(handling);
+    this.snap(road, rotation);
+  }
+
+  get name(): string {
+    return this.#handling.name;
+  }
+
+  get handling(): Handling {
+    return this.#handling;
+  }
+
+  /** Two boxes: the body, with rounded edges that ride up kerbs, and the cabin. */
+  #addColliders(): void {
+    const { size, clearance, cabin } = this.#handling;
+    const round = 0.08;
+    const lower = (cabin.base - clearance) / 2;
+    const shapes = [
+      RAPIER.ColliderDesc.roundCuboid(size.width / 2 - round, lower - round, size.length / 2 - round, round).setTranslation(0, clearance + lower, 0),
+      RAPIER.ColliderDesc.roundCuboid(size.width / 2 - 0.12 - round, (size.height - cabin.base) / 2 - round / 2, (cabin.rear - cabin.front) / 2 - round, round)
+        .setTranslation(0, (size.height + cabin.base) / 2 - round / 2, (cabin.rear + cabin.front) / 2),
+    ];
+    for (const shape of shapes) {
+      this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
+    }
+  }
+
+  /** Applies other handling to a vehicle that exists. Its colliders stay as they are. */
+  retune(handling: Handling): void {
+    this.#handling = handling;
+    this.engine.retune(handling);
+    const { mass, size, wheelbase, track, wheelRadius, centreOfMass, suspension } = handling;
+    this.#centre.set(0, centreOfMass.height, wheelbase * (0.5 - centreOfMass.frontShare));
+    // A box, with the weight a little closer to the middle than spread evenly.
+    const box = (a: number, b: number): number => (mass / 12) * (a * a + b * b);
+    const [pitch, yaw, roll] = [0.85 * box(size.length, size.height), 0.9 * box(size.length, size.width), box(size.width, size.height)];
+    this.#yawInertia = yaw;
+    this.#tiltInertia = pitch;
+    this.body.setAdditionalMassProperties(mass, this.#centre, { x: pitch, y: yaw, z: roll }, { x: 0, y: 0, z: 0, w: 1 }, true);
+
+    const controller = this.#controller;
+    this.wheels.forEach((wheel, i) => {
+      const axle = wheel.front ? 'front' : 'rear';
+      const share = (wheel.front ? centreOfMass.frontShare : 1 - centreOfMass.frontShare) / 2;
+      const omega = 2 * Math.PI * suspension.frequency[axle];
+      const sag = GRAVITY / (omega * omega);
+      wheel.x = (wheel.side * track[axle]) / 2;
+      wheel.z = (wheel.front ? -wheelbase : wheelbase) / 2;
+      wheel.spring = mass * share * omega * omega;
+      wheel.restLoad = mass * share * GRAVITY;
+      wheel.restLength = LEG + suspension.travel;
+      wheel.droop = wheel.restLength + sag;
+      wheel.length = wheel.lastLength = wheel.restLength;
+      controller.setWheelChassisConnectionPointCs(i, { x: wheel.x, y: wheelRadius + wheel.restLength, z: wheel.z });
+      controller.setWheelRadius(i, wheelRadius);
+      controller.setWheelSuspensionRestLength(i, wheel.droop);
+      controller.setWheelMaxSuspensionTravel(i, sag + suspension.travel);
+      // Rapier multiplies all three by the mass of the whole body.
+      controller.setWheelSuspensionStiffness(i, share * omega * omega);
+      controller.setWheelSuspensionCompression(i, 2 * suspension.bump * omega * share);
+      controller.setWheelSuspensionRelaxation(i, 2 * suspension.rebound * omega * share);
+      controller.setWheelMaxSuspensionForce(i, mass * 100);
+      // Its own friction is off.
+      controller.setWheelFrictionSlip(i, 0);
+      controller.setWheelSideFrictionStiffness(i, 0);
+    });
+  }
+
+  setControls({ throttle, brake, steer, handbrake }: Readonly<DriveControls>): void {
+    const own = this.#controls;
+    own.throttle = clamp(throttle, -1, 1);
+    own.brake = clamp(brake, 0, 1);
+    own.steer = clamp(steer, -1, 1);
+    own.handbrake = handbrake;
+  }
+
+  // --- Full physics ------------------------------------------------------------------------------
+
+  /** Before the physics world moves on. `roadGrip` comes from the weather. */
+  step(dt: number, roadGrip: number): void {
+    if (this.kinematic) return;
+    const { body, wheels } = this;
+    const controls = this.#controls;
+    for (const wheel of wheels) wheel.remember();
+    if (body.isSleeping()) {
+      this.lights.brake = controls.brake > 0.05;
+      if (controls.throttle === 0) return;
+      body.wakeUp();
+      this.#still = 0;
+    }
+    const handling = this.#handling;
+    body.translation(position);
+    body.rotation(rotation);
+    body.linvel(this.velocity);
+    body.angvel(spinning);
+    // Rapier adds gravity in parts during its step and impulses at the start. A body at rest is therefore left with
+    // a little speed downwards, which would make it creep on slopes.
+    const parts = this.#physics.numSolverIterations;
+    this.velocity.y += (GRAVITY * dt * (parts - 1)) / (2 * parts);
+    right.set(1, 0, 0).applyQuaternion(rotation);
+    up.set(0, 1, 0).applyQuaternion(rotation);
+    forward.set(0, 0, -1).applyQuaternion(rotation);
+    middle.copy(this.#centre).applyQuaternion(rotation).add(position);
+    const speed = (this.speed = this.velocity.dot(forward));
+    const yawRate = spinning.dot(up);
+
+    // Pedals. The one against the direction of travel brakes, and then turns the vehicle round.
+    let { throttle, brake } = controls;
+    const reversing = throttle < 0 ? speed < TURNABOUT : throttle === 0 && this.engine.gear < 0 && speed < TURNABOUT;
+    if (throttle * speed < 0 && Math.abs(speed) > TURNABOUT) {
+      brake = Math.max(brake, Math.abs(throttle));
+      throttle = 0;
+    }
+    throttle = Math.abs(throttle);
+    this.lights.brake = brake > 0.05;
+    this.lights.reverse = reversing;
+    const idle = throttle === 0 && Math.abs(speed) < HOLD;
+    const moved = this.velocity.lengthSq() > 0.0025 || spinning.lengthSq() > 0.0025;
+    this.#still = idle && !moved && this.wheels.every(isGrounded) ? this.#still + 1 : 0;
+    if (this.#still > REST_STEPS) {
+      body.sleep();
+      return;
+    }
+
+    this.#steer(dt, speed, yawRate);
+
+    const controller = this.#controller;
+    controller.updateVehicle(dt, EXCLUDE_SENSORS, WHEEL_GROUPS);
+    impulse.set(0, 0, 0);
+    turn.set(0, 0, 0);
+    const total = this.#suspension();
+
+    // Engine, gearbox and brakes.
+    const { frontDrive, brakes, wheelRadius } = handling;
+    let driven = 0;
+    for (const wheel of wheels) driven += (wheel.spin * (wheel.front ? frontDrive : 1 - frontDrive)) / 2;
+    let pull = this.engine.step(dt, throttle, reversing, driven, speed / wheelRadius, this.power);
+    // Braking lets go of the engine, which would otherwise lock the driven wheels early.
+    if (pull * speed < 0) pull *= 1 - brake;
+    const engineInertia = this.engine.inertia;
+    // Both pedals at a standstill: the rear wheels spin and the front ones hold.
+    const burnout = brake > 0.5 && throttle > 0.5 && frontDrive < 0.5 && Math.abs(speed) < 3;
+
+    let grounded = 0;
+    for (const wheel of wheels) {
+      const share = (wheel.front ? frontDrive : 1 - frontDrive) / 2;
+      const inertia = WHEEL_INERTIA + engineInertia * share;
+      let stopping = (brake * brakes.torque * (wheel.front ? brakes.frontShare : 1 - brakes.frontShare)) / 2;
+      if (burnout && !wheel.front) stopping = 0;
+      if (idle) stopping = Math.max(stopping, brakes.torque * 0.2);
+      const handbrake = controls.handbrake && !wheel.front;
+      if (handbrake) stopping += brakes.handbrake / 2;
+      if (wheel.grounded) {
+        grounded++;
+        this.#tyre(wheel, dt, pull * share, stopping, handbrake, inertia, total, yawRate, roadGrip);
+      } else {
+        wheel.slip = 0;
+        wheel.loose = false;
+        wheel.spin += (pull * share * dt) / inertia;
+        wheel.spin -= clamp(wheel.spin, (-stopping * dt) / inertia, (stopping * dt) / inertia);
+      }
+      wheel.angle += wheel.spin * dt;
+    }
+
+    const drag = 0.5 * AIR * handling.dragArea * this.velocity.length();
+    impulse.addScaledVector(this.velocity, -drag);
+    this.#airborne = grounded === 0 ? this.#airborne + dt : 0;
+    if (this.#airborne > 0.15) this.#tilt();
+    if (grounded > 2 && speed > 3 && !controls.handbrake) this.#catch(yawRate, speed);
+
+    body.applyImpulse(impulse.multiplyScalar(dt), true);
+    body.applyTorqueImpulse(turn.multiplyScalar(dt), true);
+  }
+
+  /** Turns the front wheels towards where the driver wants them, at the speed of real hands. */
+  #steer(dt: number, speed: number, yawRate: number): void {
+    const { steering, tyres, wheelbase } = this.#handling;
+    const lock = steering.lock * DEGREES;
+    const fast = Math.max(Math.abs(speed), 1);
+    // The angle that follows the tightest bend the tyres can hold, plus the slip that they need for it.
+    const tightest = (wheelbase * tyres.grip.front * GRAVITY) / (fast * fast) + tyres.peakSlip * DEGREES * steering.slip;
+    let wanted = this.#controls.steer * Math.min(lock, tightest);
+    if (speed > 4) {
+      // Where the front axle is really going.
+      const sideways = this.velocity.dot(right) - yawRate * (wheelbase / 2);
+      const drift = Math.atan2(sideways, speed);
+      wanted += drift * steering.assist * Math.min(1, (speed - 4) / 6);
+    }
+    wanted = clamp(wanted, -lock, lock);
+    const [left] = this.wheels;
+    const now = left?.steer ?? 0;
+    // Back to the middle goes faster: the tyres help.
+    const rate = steering.speed * DEGREES * dt * (wanted * now < 0 || Math.abs(wanted) < Math.abs(now) ? 1.6 : 1);
+    const next = now + clamp(wanted - now, -rate, rate);
+    for (const wheel of this.wheels) if (wheel.front) wheel.steer = next;
+  }
+
+  /** Holds back a slide that is about to become a spin. */
+  #catch(yawRate: number, speed: number): void {
+    const drift = Math.atan2(this.velocity.dot(right), speed);
+    // Turning clockwise, which is a negative rate, while going to the left of where it points.
+    if (drift * yawRate <= 0) return;
+    const share = clamp((Math.abs(drift) - CATCH_FROM) / (CATCH_FULL - CATCH_FROM), 0, 1);
+    turn.addScaledVector(up, -yawRate * share * this.#handling.steering.assist * 6 * this.#yawInertia);
+  }
+
+  /** Reads what the rays found, and adds bump stops and anti-roll bars. Returns the load on all wheels. */
+  #suspension(): number {
+    const controller = this.#controller;
+    const { suspension } = this.#handling;
+    this.wheels.forEach((wheel, i) => {
+      wheel.grounded = controller.wheelIsInContact(i);
+      wheel.length = controller.wheelSuspensionLength(i) ?? wheel.droop;
+      wheel.load = 0;
+      if (!wheel.grounded) return;
+      controller.wheelContactPoint(i, wheel.contact);
+      controller.wheelContactNormal(i, wheel.normal);
+      wheel.surface = groundOf(controller.wheelGroundObject(i));
+      wheel.load = controller.wheelSuspensionForce(i) ?? 0;
+      const into = wheel.restLength - suspension.travel * STOP_START - wheel.length;
+      if (into > 0) {
+        const extra = wheel.spring * STOP_STIFFNESS * into;
+        wheel.load += extra;
+        this.#pushAt(wheel, push.copy(wheel.normal).multiplyScalar(extra), 0);
+      }
+    });
+    let total = 0;
+    for (const { axle, first } of AXLES) {
+      const [a, b] = [this.wheels[first], this.wheels[first + 1]];
+      if (!a || !b) continue;
+      // Takes load from the wheel that hangs lower and gives it to the other.
+      const moved = clamp(a.spring * suspension.antiRoll[axle] * (b.length - a.length), -a.load, b.load);
+      if (moved !== 0) {
+        a.load += moved;
+        b.load -= moved;
+        turn.addScaledVector(cross.crossVectors(arm.copy(right).multiplyScalar(a.x), up), moved);
+        turn.addScaledVector(cross.crossVectors(arm.copy(right).multiplyScalar(b.x), up), -moved);
+      }
+      total += a.load + b.load;
+    }
+    return total;
+  }
+
+  /** Adds a force where a wheel touches the ground, raised by `lift` metres. */
+  #pushAt(wheel: Wheel, force: Vector3, lift: number): void {
+    impulse.add(force);
+    arm.copy(wheel.contact).sub(middle).addScaledVector(up, lift);
+    turn.add(cross.crossVectors(arm, force));
+  }
+
+  /** The force of one tyre, and what it does to the wheel's spin. */
+  #tyre(wheel: Wheel, dt: number, pull: number, stopping: number, handbrake: boolean, inertia: number, total: number, yawRate: number, roadGrip: number): void {
+    const { tyres, wheelRadius: radius, suspension, centreOfMass, mass, brakes } = this.#handling;
+    const { normal } = wheel;
+    const { forward: along, side } = demand;
+    const [cos, sin] = [Math.cos(wheel.steer), Math.sin(wheel.steer)];
+    along.copy(forward).multiplyScalar(cos).addScaledVector(right, sin);
+    along.addScaledVector(normal, -along.dot(normal)).normalize();
+    side.crossVectors(along, normal);
+
+    // Only the vehicle's travel and yaw. Its rocking on the springs would feed back through the tyres.
+    arm.copy(wheel.contact).sub(middle);
+    cross.crossVectors(up, arm).multiplyScalar(yawRate).add(this.velocity);
+    const vx = cross.dot(along);
+    const vy = cross.dot(side);
+
+    const cap = wheel.load * tyres.grip[wheel.front ? 'front' : 'rear'] * surfaceGrip(wheel.surface, roadGrip)
+      * loadFactor(wheel.load / wheel.restLoad, tyres.loadSensitivity);
+    if (cap <= 0) return;
+
+    // The forces that would stop it dead in this step, gravity included. Nothing may push harder, or it would shake.
+    const carried = (mass * wheel.load) / Math.max(total, 1);
+    const stopX = -carried * ((0.9 * vx) / dt - GRAVITY * along.y);
+    const stopY = -carried * ((0.6 * vy) / dt - GRAVITY * side.y);
+
+    // Along: what the engine and the brakes ask for.
+    const rolling = SURFACES[wheel.surface].drag * wheel.load;
+    let resist = stopping / radius + rolling;
+    if (brakes.antiLock && !handbrake) resist = Math.min(resist, Math.max(cap * 0.92, rolling));
+    let fx = pull / radius;
+    fx += clamp(stopX - fx, -resist, resist);
+    // Between the best grip and a full slide a wheel can go either way, so it needs a push to let go.
+    const free = vx / radius;
+    // Sliding friction per m/s of slip, softened below a crawl so that it cannot shake.
+    let friction = 0;
+    if (wheel.loose) {
+      wheel.spin += (pull * dt) / inertia;
+      const gap = wheel.spin - free;
+      // Real tyres lose nearly all sideways grip when they spin. This keeps some, so that power slides can be held.
+      const size = Math.hypot(gap * radius * (pull === 0 || handbrake ? 1 : POWER_SLIDE), vy);
+      friction = (cap * (tyres.slide + (1 - tyres.slide) * Math.exp(-size / 2))) / Math.max(size, 0.3);
+      // The road pulls the wheel back to rolling, by as much as will be left at the end of the step, and the brakes to a stop.
+      const kept = gap / (1 + (friction * radius * radius * dt) / inertia);
+      wheel.spin = free + kept;
+      wheel.spin -= clamp(wheel.spin, (-stopping * dt) / inertia, (stopping * dt) / inertia);
+      if (Math.abs(wheel.spin - free) * radius < 0.5 && Math.abs(fx) < cap * 0.95) wheel.loose = false;
+    } else if (Math.abs(fx) > cap * 1.02) {
+      wheel.loose = true;
+    }
+
+    let fy: number;
+    if (wheel.loose) {
+      // Friction against the way the rubber moves over the ground.
+      const slipX = vx - wheel.spin * radius;
+      wheel.slip = Math.hypot(slipX, vy);
+      fx = clamp(-slipX * friction, -cap, cap);
+      fy = clamp(-vy * friction, -Math.abs(stopY), Math.abs(stopY));
+      if (pull === 0) fx = clamp(fx, -Math.abs(stopX), Math.abs(stopX));
+    } else {
+      wheel.spin = free;
+      const angle = Math.atan2(Math.abs(vy), Math.abs(vx));
+      const left = Math.sqrt(Math.max(0.05, 1 - (fx / cap) ** 2));
+      const most = cap * left * gripCurve(angle / (tyres.peakSlip * DEGREES), tyres.slide);
+      // At a crawl the slip angle means nothing, and full grip may hold it on a slope.
+      const crawl = clamp(1 - (Math.abs(vx) + Math.abs(vy)) / 1.5, 0, 1);
+      const limit = most + (cap * left - most) * crawl;
+      fy = clamp(stopY, -limit, limit);
+      wheel.slip = Math.abs(vy) * clamp(angle / (tyres.peakSlip * DEGREES) - 0.7, 0, 1);
+    }
+
+    push.copy(along).multiplyScalar(fx);
+    this.#pushAt(wheel, push, 0);
+    push.copy(side).multiplyScalar(fy);
+    this.#pushAt(wheel, push, suspension.rollCentre * centreOfMass.height);
+  }
+
+  /** In the air the driver can tip the nose and turn a little. */
+  #tilt(): void {
+    const { airControl } = this.#handling;
+    const { throttle, brake, steer } = this.#controls;
+    const nose = clamp(throttle - brake, -1, 1);
+    // Less and less, so that it never becomes a spin.
+    const pitchRate = spinning.dot(right);
+    const yawRate = spinning.dot(up);
+    turn.addScaledVector(right, (-nose * airControl - pitchRate * 0.5) * this.#tiltInertia);
+    turn.addScaledVector(up, (-steer * airControl * 0.6 - yawRate * 0.5) * this.#yawInertia);
+  }
+
+  // --- Following -----------------------------------------------------------------------------------
+
+  setKinematic(kinematic: boolean): void {
+    if (kinematic === this.kinematic) return;
+    this.kinematic = kinematic;
+    this.#still = 0;
+    if (kinematic) {
+      this.body.setBodyType(RAPIER.RigidBodyType.KinematicPositionBased, true);
+      this.#followed = false;
+      this.#blend = 0;
+      return;
+    }
+    this.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
+    this.body.setLinvel(this.#followVelocity, true);
+    this.body.setAngvel(this.#followSpin, true);
+    this.velocity.copy(this.#followVelocity);
+    this.engine.match(Math.max(0, this.speed) / this.#handling.wheelRadius);
+  }
+
+  follow(road: Readonly<Vec3>, ahead: Readonly<Vec3>): void {
+    if (!this.kinematic) return;
+    for (const wheel of this.wheels) wheel.remember();
+    // A rotation that takes -z to `ahead` without leaning.
+    const level = Math.hypot(ahead.x, ahead.z);
+    rotation.setFromAxisAngle(Y, Math.atan2(-ahead.x, -ahead.z));
+    rotation.multiply(pose.setFromAxisAngle(X, Math.atan2(ahead.y, level)));
+    position.copy(road);
+    if (!this.#followed) {
+      this.#followed = true;
+      this.#offset.copy(this.position).sub(position);
+      this.#blend = this.#offset.length() < 3 ? 1 : 0;
+      // The road's point is already one step further on.
+      if (this.#blend > 0) this.#offset.addScaledVector(this.velocity, FIXED_STEP);
+      this.#offsetRotation.copy(rotation).invert().multiply(this.rotation);
+      if (this.#blend === 0) this.snap(position, rotation);
+    }
+    if (this.#blend > 0) {
+      position.addScaledVector(this.#offset, this.#blend);
+      rotation.multiply(pose.identity().slerp(this.#offsetRotation, this.#blend));
+      this.#blend *= Math.exp(-FIXED_STEP / BLEND);
+      if (this.#blend < 0.005) this.#blend = 0;
+    }
+    this.body.setNextKinematicTranslation(position);
+    this.body.setNextKinematicRotation(rotation);
+
+    // The body's velocity is that of its centre of mass.
+    middle.copy(this.#centre).applyQuaternion(rotation).add(position);
+    arm.copy(this.#centre).applyQuaternion(this.rotation).add(this.position);
+    this.#followVelocity.copy(middle).sub(arm).multiplyScalar(1 / FIXED_STEP);
+    pose.copy(this.rotation).invert().premultiply(rotation);
+    if (pose.w < 0) pose.set(-pose.x, -pose.y, -pose.z, -pose.w);
+    this.#followSpin.set(pose.x, pose.y, pose.z).multiplyScalar(2 / FIXED_STEP);
+    this.velocity.copy(this.#followVelocity);
+    forward.set(0, 0, -1).applyQuaternion(rotation);
+    this.speed = this.velocity.dot(forward);
+
+    const { wheelbase, wheelRadius, steering } = this.#handling;
+    const lock = steering.lock * DEGREES;
+    const bend = Math.abs(this.speed) > 0.5 ? clamp(Math.atan((-this.#followSpin.y * wheelbase) / this.speed), -lock, lock) : 0;
+    for (const wheel of this.wheels) {
+      wheel.grounded = true;
+      wheel.slip = 0;
+      wheel.loose = false;
+      wheel.load = wheel.restLoad;
+      wheel.length += (wheel.restLength - wheel.length) * 0.1;
+      wheel.spin = this.speed / wheelRadius;
+      wheel.angle += wheel.spin * FIXED_STEP;
+      if (wheel.front) wheel.steer += (bend - wheel.steer) * 0.2;
+    }
+    this.lights.brake = this.#controls.brake > 0.05;
+    this.lights.reverse = this.speed < -0.2;
+  }
+
+  place(road: Readonly<Vec3>, heading: number): void {
+    headingRotation(heading, rotation);
+    this.body.setTranslation(road, true);
+    this.body.setRotation(rotation, true);
+    this.velocity.set(0, 0, 0);
+    this.body.setLinvel(this.velocity, true);
+    this.body.setAngvel(this.velocity, true);
+    this.#followVelocity.set(0, 0, 0);
+    this.#followSpin.set(0, 0, 0);
+    this.#followed = false;
+    this.speed = 0;
+    this.#still = 0;
+    this.engine.match(0);
+    for (const wheel of this.wheels) {
+      wheel.spin = wheel.steer = wheel.slip = 0;
+      wheel.length = wheel.restLength;
+      wheel.loose = false;
+      wheel.remember();
+    }
+    this.snap(road, rotation);
+  }
+
+  // --- After the step, and drawing -------------------------------------------------------------------
+
+  /** After the physics world has moved on. */
+  settle(): void {
+    const { body } = this;
+    if (body.isSleeping()) {
+      if (this.speed === 0) return;
+      this.speed = 0;
+      this.velocity.set(0, 0, 0);
+      this.snap(this.position, this.rotation);
+      for (const wheel of this.wheels) {
+        wheel.spin = wheel.slip = 0;
+        wheel.remember();
+      }
+      return;
+    }
+    body.translation(position);
+    body.rotation(rotation);
+    this.record(position, rotation);
+  }
+
+  applyBody(object: Object3D, alpha: number): void {
+    this.apply(object, alpha);
+  }
+
+  applyWheel(index: number, object: Object3D, alpha: number): void {
+    const wheel = this.wheels[index];
+    if (!wheel) return;
+    const { wheelRadius } = this.#handling;
+    const length = wheel.lastLength + (wheel.length - wheel.lastLength) * alpha;
+    object.position.set(wheel.x, wheelRadius + wheel.restLength - length, wheel.z);
+    object.quaternion.setFromAxisAngle(Y, -(wheel.lastSteer + (wheel.steer - wheel.lastSteer) * alpha));
+    object.quaternion.multiply(pose.setFromAxisAngle(X, -(wheel.lastAngle + (wheel.angle - wheel.lastAngle) * alpha)));
+  }
+
+  dispose(): void {
+    this.#physics.removeVehicleController(this.#controller);
+    this.#physics.removeRigidBody(this.body);
+  }
+}

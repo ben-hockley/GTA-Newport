@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test track – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 270px; max-height: calc(100vh - 48px); overflow: auto; box-sizing: border-box; }
+      #panel[hidden] { display: none; }
+      #panel .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #panel details label { grid-template-columns: 108px 1fr 44px; gap: 6px; font-size: 12px; }
+      #panel details input { min-width: 0; }
+      #panel output { text-align: right; font-variant-numeric: tabular-nums; }
+      #panel summary { cursor: pointer; padding: 2px 0; }
+      #dials { position: fixed; right: 24px; bottom: 20px; text-align: right; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px #000; pointer-events: none; }
+      #dials[hidden] { display: none; }
+      #dials b { display: block; font-size: 44px; line-height: 1; font-weight: 600; }
+      #dials meter { width: 190px; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>Click the picture, then drive with W A S D and Space for the handbrake, or a gamepad. R puts the car back on its wheels, V changes the camera, C looks back. Esc frees the mouse and pauses.</p>
+      <label>Place <select id="place"><option value="track">Test track</option><option value="newport">Newport</option></select></label>
+      <label>Car <select id="car"></select></label>
+      <label>Wet <input id="wet" type="range" min="0" max="1" step="0.05" value="0" /></label>
+      <div class="buttons">
+        <button id="restart" type="button">Back to the start</button>
+        <button id="many" type="button">Speed test: 40 cars</button>
+      </div>
+      <p id="speed-test" hidden></p>
+      <p>Changes to the handling apply at once. Copy it to send it back.</p>
+      <div class="buttons">
+        <button id="copy" type="button">Copy the handling</button>
+        <button id="undo" type="button">Undo all changes</button>
+      </div>
+      <div id="tuning"></div>
+    </div>
+    <div id="dials" hidden><b id="speed"></b><span id="gear"></span><br /><meter id="rpm" min="0" max="1" high="0.92" optimum="0.5"></meter><br /><span id="detail"></span></div>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/track/main.ts"></script>
+  </body>
+</html>

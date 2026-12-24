@@ -1,0 +1,39 @@
+{
+  "name": "Corwen Pip",
+  "seats": 5,
+  "mass": 1060,
+  "size": { "length": 3.9, "width": 1.68, "height": 1.44 },
+  "clearance": 0.17,
+  "cabin": { "front": -0.85, "rear": 1.75, "base": 0.92 },
+  "wheelbase": 2.46,
+  "track": { "front": 1.44, "rear": 1.43 },
+  "wheelRadius": 0.29,
+  "centreOfMass": { "height": 0.53, "frontShare": 0.61 },
+  "suspension": {
+    "frequency": { "front": 1.35, "rear": 1.45 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.1,
+    "antiRoll": { "front": 0.15, "rear": 0.35 },
+    "rollCentre": 0.1
+  },
+  "tyres": {
+    "grip": { "front": 0.98, "rear": 1.02 },
+    "peakSlip": 8,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[800, 70], [2000, 105], [3600, 122], [5000, 116], [6200, 92], [6800, 60]],
+    "idle": 850,
+    "redline": 6500,
+    "inertia": 0.12,
+    "braking": 32
+  },
+  "gearbox": { "gears": [3.6, 2.05, 1.38, 1.02, 0.81], "reverse": 3.4, "final": 4.1, "shiftSeconds": 0.28 },
+  "frontDrive": 1,
+  "brakes": { "torque": 4100, "frontShare": 0.78, "handbrake": 2400, "antiLock": true },
+  "steering": { "lock": 36, "speed": 130, "slip": 1.15, "assist": 0.5 },
+  "dragArea": 0.68,
+  "airControl": 0.9
+}

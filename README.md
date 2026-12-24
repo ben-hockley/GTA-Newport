@@ -44,6 +44,8 @@ The picture is set for a laptop. If it is slow, add `graphics=low` to the addres
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>. The game itself has no streets to light yet.
 
+To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels.
+
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
 Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
@@ -78,7 +80,7 @@ These work now:
 | F3 | Shows performance figures |
 | F4 | Starts and stops the free camera. The keys are shown on screen. |
 
-These are set up, but do nothing until there is a character and a car. A gamepad with the Xbox layout works too, and can be plugged in at any time.
+These are set up, but do nothing in the game until there is a character and a car. The driving keys work on <http://localhost:5173/dev/track>. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
 | Key | On foot | In a vehicle |
 | --- | --- | --- |
@@ -143,6 +145,8 @@ These are set up, but do nothing until there is a character and a car. A gamepad
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
+
+[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track.
 
 [docs/animation.md](docs/animation.md) explains how to move them. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
 
