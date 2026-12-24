@@ -5,8 +5,8 @@
  * `depth` is how many rows of houses stand behind those on the roads: 0 to 3, normally 1. `laps`
  * starts driving at once. `draw=0` leaves out the drawing, so that a computer without a graphics
  * card can test the loading alone at full speed. `without` leaves out systems, such as `render/sky`,
- * to find out what they cost. `panel=0` hides the panel. `graphics`, `with` and the names of effects
- * in `without` work as in docs/lighting.md. For example:
+ * to find out what they cost. `walk` puts the player in the city. `panel=0` hides the panel.
+ * `graphics`, `with` and the names of effects in `without` work as in docs/lighting.md. For example:
  * `npm run shot -- --page "/dev/streaming?panel=0" --cam city-aerial`.
  */
 import { WebGPURenderer } from 'three/webgpu';
@@ -81,6 +81,8 @@ async function start(): Promise<void> {
   // The sky and the other views use the graphics card outside the drawing too.
   const drawn = query.get('draw') !== '0';
   const without = (query.get('without') ?? '').split(',');
+  // The tests load the city around the camera. `?walk` puts the player into it instead.
+  if (!query.has('walk')) without.push('characters/player');
   const game = new Game({ systems: systems.list().filter(({ id, order }) => (drawn || order < SystemOrder.render) && !without.includes(id)) });
   const { camera } = game.camera;
   camera.far = 6000;

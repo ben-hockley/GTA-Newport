@@ -37,7 +37,7 @@ function readGraphics(): void {
   if (wanted === 'low' || wanted === 'medium' || wanted === 'high') settings.graphics.preset = wanted;
 }
 
-/** Until there is a player, the camera faces north from Old Green. */
+/** Where the city loads first. The player's own camera takes over once they are on their feet. */
 function placeCamera({ camera: { camera } }: Game): void {
   camera.far = 6000;
   camera.updateProjectionMatrix();
@@ -99,8 +99,7 @@ document.addEventListener('pointerlockchange', () => {
 
 gameState.onChange((state) => {
   if (state === 'playing') {
-    status.textContent =
-      'There is nothing to play yet. Press F4 to fly around and F3 for performance figures.';
+    status.textContent = 'Click to play. W A S D to walk, Shift to run, Space to jump and climb.';
   } else if (state === 'paused') {
     status.textContent = 'Paused. Click the game or press Esc to carry on.';
   }

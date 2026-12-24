@@ -47,7 +47,7 @@ Loops made from short recordings are woven from many pieces, chosen so that they
 
 A vehicle that only follows a line has no simulated engine, so its rpm comes from its speed. Vehicles with a red line below 4,800 rpm sound like diesels.
 
-Footsteps of the player and other people need a call to `sounds.step` when a foot lands.
+Footsteps of the player come from `src/characters/player/`. Those of other people need a call to `sounds.step` when a foot lands.
 
 ## Test it
 

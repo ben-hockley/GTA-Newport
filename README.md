@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can fly over Newport's hills, streets and the River Usk, with no buildings yet. There is a minimap and a pause screen with the whole map, and nothing to play.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport's hills, streets and the River Usk, with no buildings or people yet. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabout at Old Green on a morning with broken cloud, with streets leading off it, street lamps, the river and hills behind, a round minimap at the bottom left and a message saying that there is nothing to play yet. The buildings are not there yet. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Streets lead off it, the river and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. The buildings are not there yet. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -47,6 +47,8 @@ The River Usk rises and falls 6 metres with the game's clock. High water is at 0
 The picture is set for a laptop. If it is slow, add `graphics=low` to the address, for example <http://localhost:5173/?graphics=low>. On a strong computer, try `graphics=high`.
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>. The game itself has no streets to light yet.
+
+To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall with stairs, slopes, gaps, walls, ladders and a pool. Its menu takes you to each of them.
 
 To drive, open <http://localhost:5173/dev/track>. It is a test track with three plain-looking cars, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
@@ -86,25 +88,35 @@ These work now:
 | F3 | Shows performance figures |
 | F4 | Starts and stops the free camera. The keys are shown on screen. |
 
-These are set up, but do nothing in the game until there is a character and a car. The driving keys work on <http://localhost:5173/dev/track>. A gamepad with the Xbox layout works too, and can be plugged in at any time.
+On foot:
+
+| Key | What it does |
+| --- | --- |
+| W A S D | Walk. In the water, swim |
+| Mouse | Look around |
+| Left Shift, held | Run, and after a second sprint |
+| Space | Jump. In front of a wall up to 2 m high, vault it or climb on to it. On a ladder, let go |
+| Z | Crouch, and stand up again |
+| E | Use what the screen offers |
+| C, held | Look back |
+| V | Change how far away the camera is |
+
+Walk up to a ladder to climb it. Up and down are W and S.
+
+These are set up, but do nothing in the game until there are cars and weapons. The driving keys work on <http://localhost:5173/dev/track>. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
 | Key | On foot | In a vehicle |
 | --- | --- | --- |
-| W A S D | Move | Accelerate, brake and steer |
-| Mouse | Look | Look |
-| Left Shift | Sprint | |
-| Space | Jump | Handbrake |
-| Z | Crouch | |
+| W A S D | | Accelerate, brake and steer |
+| Space | | Handbrake |
 | Q | Take cover | Radio |
-| E | Use | Horn |
+| E | | Horn |
 | F | Get in | Get out |
 | Left mouse button | Fire | Fire |
 | Right mouse button | Aim | Aim |
 | R | Reload | Reload |
 | Tab | Choose a weapon | Choose a weapon |
 | H | | Headlights |
-| C | Look back | Look back |
-| V | Change camera | Change camera |
 
 ### Common problems
 
@@ -161,7 +173,9 @@ These are set up, but do nothing in the game until there is a character and a ca
 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 
-[docs/animation.md](docs/animation.md) explains how to move them. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
+[docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
+
+[docs/animation.md](docs/animation.md) explains how to animate people. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
 
 With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
 
