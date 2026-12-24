@@ -1,0 +1,39 @@
+{
+  "name": "Severn Regent",
+  "seats": 5,
+  "mass": 1480,
+  "size": { "length": 4.72, "width": 1.78, "height": 1.42 },
+  "clearance": 0.16,
+  "cabin": { "front": -0.7, "rear": 1.55, "base": 0.95 },
+  "wheelbase": 2.78,
+  "track": { "front": 1.5, "rear": 1.49 },
+  "wheelRadius": 0.32,
+  "centreOfMass": { "height": 0.54, "frontShare": 0.53 },
+  "suspension": {
+    "frequency": { "front": 1.2, "rear": 1.25 },
+    "bump": 0.22,
+    "rebound": 0.32,
+    "travel": 0.12,
+    "antiRoll": { "front": 0.35, "rear": 0.1 },
+    "rollCentre": 0.12
+  },
+  "tyres": {
+    "grip": { "front": 0.93, "rear": 0.92 },
+    "peakSlip": 9,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[700, 170], [1800, 245], [3400, 280], [4600, 268], [5600, 225], [6200, 150]],
+    "idle": 700,
+    "redline": 5900,
+    "inertia": 0.2,
+    "braking": 48
+  },
+  "gearbox": { "gears": [3.55, 2.1, 1.42, 1.0], "reverse": 3.4, "final": 3.45, "shiftSeconds": 0.42 },
+  "frontDrive": 0,
+  "brakes": { "torque": 3850, "frontShare": 0.74, "handbrake": 3400, "antiLock": false },
+  "steering": { "lock": 38, "speed": 105, "slip": 1.2, "assist": 0.62 },
+  "dragArea": 0.74,
+  "airControl": 0.8
+}
