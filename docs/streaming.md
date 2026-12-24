@@ -74,9 +74,21 @@ The made-up city of `/dev/streaming` has 13,941 buildings. These are the worst f
 
 The whole frame may have 400 draw calls and 2.5 million triangles. A district may have 250 and 1.2 million before characters and vehicles, so these views have too many triangles for that. Most of the excess is the ground: 0.35 million in the picture, and 0.29 million more in each shadow map.
 
-Ten laps of the ring road at 180 km/h, without drawing, on a machine with no graphics card: no chunk was missing under the car or 100 m ahead of it, no frame passed 34 ms, meshes stayed at 150 MB, and the JavaScript heap moved between 186 and 223 MB without growing.
+Ten laps of the ring road at 180 km/h on the reference laptop (2ef6af5, Medium, 1920 x 1080, clear weather):
 
-One lap on the reference laptop (Medium, 1920 x 1080), before colliders were joined: about 56 fps, nothing missing under the car, 8 frames over 50 ms of which the worst took 225 ms, and 638 MB of graphics memory.
+| | With buildings | Without (`without=dev/city`) |
+| --- | --- | --- |
+| Frames with something missing under the car or 100 m ahead | 0 of 73,651 | |
+| Frames a second | about 57 | about 70 |
+| Meshes at the end of each lap | 149.53 MB | |
+| Graphics memory | 682 MB | 431 MB |
+| Lowest JavaScript heap in a lap, from the second to the last | 445 to 452 MB | 280 to 281 MB |
+| Main thread for streaming, average and worst | 0.4 and 14 ms | |
+| Frames over 50 ms | 35 | 20 |
+
+Results vary: five more laps with buildings had 6 frames over 50 ms. A trace of those laps shows none in which streaming's own code was running. Two belong to the freeze of about 240 ms on the first lap, which happens without buildings too and comes from the glass of the props ([#14](https://github.com/ben-hockley/GTA-Newport/issues/14#issuecomment-8019732422)). In the other four the browser was collecting garbage in the background. Buildings make the heap larger, so they may make that take longer.
+
+To measure it yourself, open `/dev/streaming?laps=10&weather=clear`. The results appear when the last lap ends.
 
 ## How frames stay short
 
