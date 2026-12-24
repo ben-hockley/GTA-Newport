@@ -22,7 +22,7 @@ streaming.addSource({
 });
 ```
 
-Both throw an error once loading has begun. There is no need to divide plots into chunks or to call `addBuildings` from `collision.ts`: streaming does both.
+Both throw an error once loading has begun. There is no need to divide plots into chunks or to call `addBuildings` from `collision.ts`: streaming divides them and makes them solid.
 
 `streaming.loaded(x, z)` says whether a place is solid and its buildings are on screen. Before a jump to another place, `await streaming.arrive(x, z)`.
 
@@ -37,7 +37,7 @@ A chunk is a square of 128 m, on a grid that starts at Old Green. `StreamedChunk
 
 Chunks load within 200 m of the player, or of where the player will be in 3 seconds at the present speed. They go beyond 290 m. The chunk that the player stands in is always finished at once. Every chunk of the map sends these events, with or without buildings. The ground is one piece and is always there.
 
-The first events come after all systems have started, so subscribe in `init`.
+The first events come after all systems have started, so subscribe in `init`. At most one `chunkLoaded` comes in each step, the most urgent first, so after a jump they are spread over about 20 steps.
 
 ## What is drawn
 
@@ -74,12 +74,14 @@ The made-up city of `/dev/streaming` has 13,941 buildings. These are the worst f
 
 The whole frame may have 400 draw calls and 2.5 million triangles. A district may have 250 and 1.2 million before characters and vehicles, so these views have too many triangles for that. Most of the excess is the ground: 0.35 million in the picture, and 0.29 million more in each shadow map.
 
-Ten laps of the ring road at 180 km/h, without drawing, on a machine with no graphics card: no chunk was missing under the car or 100 m ahead of it, no frame passed 34 ms, meshes stayed at 150 MB, and the JavaScript heap moved between 186 and 223 MB without growing. Uploads to a real graphics card are not measured yet. The buttons on `/dev/streaming` do that.
+Ten laps of the ring road at 180 km/h, without drawing, on a machine with no graphics card: no chunk was missing under the car or 100 m ahead of it, no frame passed 34 ms, meshes stayed at 150 MB, and the JavaScript heap moved between 186 and 223 MB without growing.
+
+One lap on the reference laptop (Medium, 1920 x 1080), before colliders were joined: about 56 fps, nothing missing under the car, 8 frames over 50 ms of which the worst took 225 ms, and 638 MB of graphics memory.
 
 ## How frames stay short
 
 - **Workers** turn plots into meshes, one to three of them depending on the processor. The most urgent mesh comes first, and what lies ahead counts as nearer than what lies behind.
 - **Uploads** are spread out: at most 3 MB and 6 meshes a frame. three.js uploads a mesh when it first draws it, so each is drawn once with no triangles.
 - **Materials** are all loaded and drawn once before play starts (`samples.ts`), with a triangle that has no size. The first use of a material compiles its shader and uploads its textures, which took 180 to 220 ms on the laptop. A new kind of building material has to be in `BASE_COLOURS`, or be added to `NAMES` there.
-- **Colliders** are made for at most 1.2 ms a step.
+- **Colliders:** workers find out what the buildings are solid like. Up to 25 buildings share one collider, made of the same boxes and roofs as in `collision.ts`, so a ray may hit one collider for several buildings. Rapier's JavaScript side goes through every collider in every step and leaves garbage each time. With a collider for every wall and roof, the game made about three times as much garbage a frame. Colliders are added for at most 1.2 ms a step.
 - **Memory:** the copy in main memory goes after the upload. Meshes that nobody needs stay until there are 150 MB of them (100 on Low and 220 on High). Then the ones that were not needed for longest go first.

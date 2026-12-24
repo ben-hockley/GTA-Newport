@@ -35,11 +35,11 @@ export class Piece implements Batch {
     this.state = 'building';
     const life = this.#life;
     const job: Job = {
-      request: this.request,
       priority,
-      done: (result) => {
+      run: async (builder) => {
+        const result = await builder.build(this.request);
         if (this.#job === job) this.#job = undefined;
-        return this.#receive(result, life);
+        await this.#receive(result, life);
       },
     };
     this.#job = job;

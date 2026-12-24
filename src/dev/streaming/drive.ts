@@ -85,8 +85,8 @@ export async function drive(game: Game, points: readonly Point[], laps: number, 
   const release = game.camera.pushView(view);
   const results: Lap[] = [];
   const { info } = graphics.renderer;
-  // The first second is for the jump to the start.
-  await new Promise((resolve) => setTimeout(resolve, 1000));
+  // Not part of the lap: after the jump to the start, everything there is announced and lit.
+  await new Promise((resolve) => setTimeout(resolve, 3000));
   const origin = view.along;
   for (let number = 1; number <= laps; number++) {
     const lap: Lap = { seconds: 0, frames: 0, unloadedHere: 0, unloadedAhead: 0, hitches: 0, worstFrameMs: 0, streamingMs: { average: 0, worst: 0 }, drawMs: { average: 0, worst: 0 }, mostDrawCalls: 0, mostTriangles: 0, meshMB: 0, gpuMB: 0, heapMB: 0 };
