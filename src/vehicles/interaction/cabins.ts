@@ -1,0 +1,55 @@
+/** Where people sit in each model, and what they take hold of. In the vehicle's space, in metres. */
+import type { Vec3 } from '../../engine/contracts.ts';
+import type { ModelName, OpeningPart } from '../visual/catalogue.ts';
+
+/** A front door. Seen from the driver, so `x` is positive; the passenger's door mirrors it. */
+export interface DoorHold {
+  /** Its handles outside and inside, while it is shut. */
+  readonly outside: Vec3;
+  readonly inside: Vec3;
+  /** The middle of its window. */
+  readonly window: Vec3;
+}
+
+export interface Cabin {
+  /** The hip joints of whoever sits there. Seat 0 is the driver's, on the right, and seat 1 is beside it. */
+  readonly seats: readonly Vec3[];
+  readonly door: DoorHold;
+  /** To the middle of the steering wheel's rim. Its place and tilt are in `LOOKS`. */
+  readonly rim: number;
+  /** Ankles of the driver: the left one at rest, and the right one on the accelerator. The brake is beside that. */
+  readonly rest: Vec3;
+  readonly pedal: Vec3;
+}
+
+const at = (x: number, y: number, z: number): Vec3 => ({ x, y, z });
+
+export const CABINS: Readonly<Record<ModelName, Cabin>> = {
+  hatchback: {
+    seats: [at(0.36, 0.63, 0.17), at(-0.36, 0.63, 0.17), at(0.36, 0.65, 1.02), at(-0.36, 0.65, 1.02), at(0, 0.65, 1.02)],
+    door: { outside: at(0.86, 0.835, 0.18), inside: at(0.73, 0.74, 0.02), window: at(0.73, 1.13, -0.12) },
+    rim: 0.185,
+    rest: at(0.24, 0.36, -0.46),
+    pedal: at(0.46, 0.37, -0.47),
+  },
+  saloon: {
+    seats: [at(0.38, 0.63, 0.25), at(-0.38, 0.63, 0.25), at(0.38, 0.65, 1.04), at(-0.38, 0.65, 1.04), at(0, 0.65, 1.04)],
+    door: { outside: at(0.91, 0.862, 0.24), inside: at(0.77, 0.76, 0.08), window: at(0.76, 1.13, -0.06) },
+    rim: 0.195,
+    rest: at(0.26, 0.36, -0.36),
+    pedal: at(0.48, 0.37, -0.38),
+  },
+  van: {
+    seats: [at(0.46, 0.92, -0.77), at(-0.62, 0.92, -0.77), at(-0.2, 0.92, -0.77)],
+    door: { outside: at(1.03, 1.02, -0.5), inside: at(0.88, 1.02, -0.62), window: at(0.93, 1.55, -0.95) },
+    rim: 0.205,
+    rest: at(0.33, 0.54, -1.3),
+    pedal: at(0.56, 0.55, -1.32),
+  },
+};
+
+/** 1 is the driver's side, on the right, and -1 the passenger's. */
+export type Side = 1 | -1;
+export const SIDES: readonly Side[] = [1, -1];
+export const seatOn = (side: Side): 0 | 1 => (side > 0 ? 0 : 1);
+export const doorOn = (side: Side): OpeningPart => (side > 0 ? 'door-front-right' : 'door-front-left');

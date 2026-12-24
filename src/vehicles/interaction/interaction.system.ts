@@ -1,0 +1,86 @@
+import { Object3D } from 'three/webgpu';
+import { actors } from '../../engine/actors.ts';
+import type { Drivable, EntityId, System, World } from '../../engine/contracts.ts';
+import { SystemOrder, systems } from '../../engine/registry.ts';
+import { vehicles } from '../../engine/vehicles.ts';
+import { DrivingView } from '../camera/driving-view.ts';
+import { Boarding } from './boarding.ts';
+import { Posture } from './posture.ts';
+
+/** Lets the player get in and out, and shows everyone who has an actor in their seat. */
+class VehicleInteraction implements System {
+  #world: World | undefined;
+  #boarding: Boarding | undefined;
+  #view: DrivingView | undefined;
+  #stop: (() => void)[] = [];
+  #dt = 0;
+  #alpha = 0;
+  #frame = 0;
+  readonly #body = new Object3D();
+  /** Everyone in a vehicle, with the last frame in which they were. */
+  readonly #sitting = new Map<EntityId, { readonly posture: Posture; seen: number }>();
+  readonly #seat = (drivable: Drivable, entity: EntityId): void => {
+    const { occupants } = drivable;
+    let placed = false;
+    for (let seat = 0; seat < occupants.length; seat++) {
+      const occupant = occupants[seat] ?? null;
+      if (occupant === null || this.#boarding?.moves(occupant)) continue;
+      const actor = actors.of(occupant);
+      const vehicle = actor && vehicles.of(entity);
+      if (!vehicle) continue;
+      if (!placed) vehicle.applyBody(this.#body, this.#alpha);
+      placed = true;
+      let own = this.#sitting.get(occupant);
+      if (!own) {
+        own = { posture: new Posture(), seen: 0 };
+        this.#sitting.set(occupant, own);
+      }
+      own.seen = this.#frame;
+      own.posture.sit(actor, vehicle, this.#body, seat, this.#dt);
+    }
+  };
+
+  init(world: World): void {
+    this.#world = world;
+    const boarding = new Boarding(world);
+    const view = new DrivingView(world);
+    boarding.events.boards = (vehicle, size) => {
+      view.follow(vehicle, size);
+    };
+    boarding.events.leaves = (actor) => {
+      view.leave(actor.view);
+    };
+    this.#boarding = boarding;
+    this.#view = view;
+    this.#stop = [
+      world.events.on('timeChanged', ({ hours }) => {
+        boarding.dark = hours < 7 || hours > 17.5;
+      }),
+    ];
+  }
+
+  fixedUpdate(dt: number): void {
+    const [world, boarding] = [this.#world, this.#boarding];
+    if (!world || !boarding) return;
+    boarding.fixedUpdate(dt);
+    if (boarding.drives && world.input.pressed('changeCamera')) this.#view?.next();
+  }
+
+  update(dt: number, alpha: number): void {
+    this.#dt = dt;
+    this.#alpha = alpha;
+    this.#frame++;
+    this.#world?.each('drivable', this.#seat);
+    for (const [entity, { seen }] of this.#sitting) if (seen !== this.#frame) this.#sitting.delete(entity);
+    this.#boarding?.update(dt, alpha);
+  }
+
+  dispose(): void {
+    for (const stop of this.#stop) stop();
+    this.#boarding?.dispose();
+    this.#view?.dispose();
+  }
+}
+
+// Before the vehicles read their controls, and in a frame before the animation.
+systems.register({ id: 'vehicles/interaction', order: SystemOrder.vehicles + 10, create: () => new VehicleInteraction() });

@@ -41,7 +41,6 @@ vehicles.remove(car.entity);
 | For | Read or call |
 | --- | --- |
 | Models | `applyBody`, `applyWheel` and `lights`. `src/vehicles/visual/` draws every vehicle by itself |
-| The player (#24) | `readControls` in `driver.ts` turns input into controls. Also set `occupants`, `locked` and `lights.head` |
 | Sound ([audio.md](audio.md)) | Nothing: every vehicle sounds by itself, from `engine`, each wheel's `slip` and `surface`, and sudden changes of speed |
 | Damage (#34) | `power`. A `slip` above about 2 m/s should squeal and leave marks |
 | Traffic (#30) | `setKinematic` and `follow`, below |
@@ -51,6 +50,31 @@ vehicles.remove(car.entity);
 `setKinematic(true)` turns the physics off. Call `follow(road, forward)` in every fixed step with the next point on the lane and the direction of travel. The body moves there, and the wheels turn and steer to match. `setKinematic(false)` returns to full physics at the same speed, in a fitting gear.
 
 Both switches are smooth enough to do in view, but a kinematic vehicle is as immovable as a wall. Switch back before anything can hit it.
+
+## Getting in and out
+
+`src/vehicles/interaction/` does this, and `src/vehicles/camera/` follows. <http://localhost:5173/dev/doors> is the place to try it.
+
+| File | What it does |
+| --- | --- |
+| `boarding.ts` | What the player is doing, stage by stage: walking to the door, breaking the window, pulling the driver out, getting in, driving, getting out |
+| `route.ts` | The way round the vehicle to the door |
+| `paths.ts` | Where the clips take a person, and how far the door is open at each frame |
+| `cabins.ts` | Seats, door handles, steering wheel and pedals of each model |
+| `posture.ts` | Someone in their seat, with their hands on the wheel |
+| `exits.ts` | Finds a place to get out where a person fits and has ground to stand on |
+| `pulled.ts` | A driver who is pulled out |
+| `bays.ts`, `parked.system.ts` | The parked cars of the city centre |
+
+F picks the nearest vehicle that the player can see and reach, and prefers one that they face. Someone at the wheel is always pulled out through their own door. Getting out tries the driver's door, then the passenger's, and then a window. If there is no room anywhere, the player stays in. Faster than 6 m/s they jump out.
+
+The events are `vehicleEntered`, `vehicleExited` and `crime` with the type `vehicleTheft`. A vehicle is stolen once: `victim` is its driver, or null.
+
+**Drivers and passengers (#30, #31).** Put an entity into `occupants`, and add an actor for it with `actors.add`. `PersonActor` in `src/characters/actor.ts` does most of that; `src/dev/doors/driver.ts` is an example. They then sit in their seat, hold the wheel and turn it, and can be pulled out. `hold` is called first, and `release` when they are up again: from then on they are yours. An occupant without an actor is not shown.
+
+**A new model** needs an entry in `cabins.ts`. Look at it with `/dev/doors`.
+
+The steering wheel turns about 100 degrees at full lock, and not the 500 of a real one. Full lock takes a third of a second, and hands could not follow more.
 
 ## How it works
 

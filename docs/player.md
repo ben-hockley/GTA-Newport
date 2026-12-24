@@ -34,7 +34,8 @@ Jump does whatever fits: it vaults, climbs, or jumps when there is neither. Movi
 - **A ladder:** a `static` body whose `userData.ladder` describes it, as in `src/world/water/`.
 - **A place to stand:** any collider in the `static` layer. Nothing else is needed. Footsteps sound like `userData.surface` of its body, see `StepSurface` in `src/engine/sounds.ts`.
 - **Moving the player:** `teleportPlayer` in `src/engine/teleport.ts`. They come down on the ground below that place.
-- **Cars:** after `vehicleEntered` the player is hidden and has no body until `vehicleExited`. Then call `teleportPlayer` with the place next to the door. The camera of the car goes on top with `world.camera.pushView`.
+- **Taking hold of the player:** `actors.of(world.player)` in `src/engine/actors.ts` can lead them somewhere, hold them, and put them down again. Vehicles do this: see [vehicles.md](vehicles.md).
+- **Cars:** from `vehicleEntered` to `vehicleExited` the player has no body, and their `transform` is the vehicle's.
 - **Health:** falls go to the player's `damageable` as damage of the type `fall`. Without one they do nothing.
 - **Who was hit:** the player's body has the entity in `userData.entity`, like everything else.
 

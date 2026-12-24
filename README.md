@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park and a way over the roofs. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no people. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, and take one of the parked cars for a drive. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park and a way over the roofs. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no other people or moving traffic. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the river and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the river and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Three vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon and a van. Walk up to one and press F to drive it. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -50,7 +50,9 @@ To see the finished lighting on a whole street, by day, at night and in the rain
 
 To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall with stairs, slopes, gaps, walls, ladders and a pool. Its menu takes you to each of them.
 
-To drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a row of vehicles: open ones, a locked one, one with a driver to pull out, and one beside a wall.
+
+To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
 
@@ -101,22 +103,34 @@ On foot:
 | C, held | Look back |
 | V | Change how far away the camera is |
 
+| F | Get into the nearest vehicle. Move away to change your mind |
+
 Walk up to a ladder to climb it. Up and down are W and S.
 
-These are set up, but do nothing in the game until there are cars and weapons. The driving keys work on <http://localhost:5173/dev/track>. A gamepad with the Xbox layout works too, and can be plugged in at any time.
+In a vehicle:
+
+| Key | What it does |
+| --- | --- |
+| W A S D | Accelerate, brake and steer. S also reverses |
+| Mouse | Look around |
+| Space | Handbrake |
+| F | Stop and get out. At speed, jump out |
+| V | Change the camera: behind, close behind, on the bonnet, or from the roadside |
+| C, held | Look back |
+| E | Horn |
+| H | Headlights |
+
+If the driver's door is blocked, you use the other one. You break the window of a locked car.
+
+These are set up, but do nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
 | Key | On foot | In a vehicle |
 | --- | --- | --- |
-| W A S D | | Accelerate, brake and steer |
-| Space | | Handbrake |
 | Q | Take cover | Radio |
-| E | | Horn |
-| F | Get in | Get out |
 | Left mouse button | Fire | Fire |
 | Right mouse button | Aim | Aim |
 | R | Reload | Reload |
 | Tab | Choose a weapon | Choose a weapon |
-| H | | Headlights |
 
 ### Common problems
 
@@ -171,7 +185,7 @@ These are set up, but do nothing in the game until there are cars and weapons. T
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 
-[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
+[docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track, and <http://localhost:5173/dev/doors> the place to try getting in and out. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 
