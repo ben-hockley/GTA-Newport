@@ -22,6 +22,15 @@ export const rainState = {
   time: uniform(0),
 };
 
+/** The latest flash of lightning. `src/render/weather/` counts them, and `src/audio/` makes the thunder. */
+export const lightning = {
+  /** Flashes since the game began. */
+  count: 0,
+  /** Unit vector over the ground towards it. */
+  x: 0,
+  z: -1,
+};
+
 const ROOF_PIXELS = 1024;
 
 /**

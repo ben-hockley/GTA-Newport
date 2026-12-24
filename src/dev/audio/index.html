@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sounds – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0 auto; max-width: 860px; padding: 24px; background: #10161a; color: #eef2f4; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 17px; margin: 28px 0 8px; }
+      p { margin: 0 0 10px; color: #b4c0c7; }
+      a { color: #9fd0ff; }
+      button { padding: 6px 12px; border: 1px solid #45545e; border-radius: 4px; background: #1d272d; color: inherit; font: inherit; cursor: pointer; }
+      button:hover { background: #2a3840; }
+      button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #9fd0ff; outline-offset: 2px; }
+      button[aria-pressed='true'] { background: #9fd0ff; color: #10161a; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+      label { display: grid; grid-template-columns: 110px 1fr 90px; gap: 12px; align-items: center; margin: 6px 0; }
+      output { text-align: right; font-variant-numeric: tabular-nums; }
+      select { padding: 4px; background: #1d272d; color: inherit; border: 1px solid #45545e; border-radius: 4px; font: inherit; }
+      #result { white-space: pre-line; }
+    </style>
+  </head>
+  <body>
+    <h1>Sounds</h1>
+    <p id="status" role="status">Loading…</p>
+    <p>To hear them in use, drive on the <a href="/dev/track">test track</a> or <a href="/dev/track?place=newport">in Newport</a>.</p>
+
+    <h2>An engine</h2>
+    <div class="buttons"><button id="engine" type="button" aria-pressed="false">Run the engine</button><button id="gears" type="button">Accelerate through the gears</button></div>
+    <label>Car <select id="car"></select><span></span></label>
+    <label>Speed <input id="rpm" type="range" min="700" max="6500" value="900" step="10" /><output id="rpm-value"></output></label>
+    <label>Throttle <input id="load" type="range" min="0" max="1" value="0" step="0.01" /><output id="load-value"></output></label>
+
+    <h2>Sounds in the game</h2>
+    <div id="shots" class="buttons"></div>
+    <h2>Loops</h2>
+    <p>Press again to stop.</p>
+    <div id="loops" class="buttons"></div>
+
+    <h2>A long drive</h2>
+    <p>Drives a car through Newport for 10 minutes, faster than real time, and looks for clicks and for sound that gets too loud. It drives twice, the second time with pure tones in place of the recordings, because small clicks hide under tyres and rain. Takes a few minutes.</p>
+    <div class="buttons"><button id="drive" type="button">Test 10 minutes</button><button id="short" type="button">Test 1 minute</button></div>
+    <p id="result"></p>
+    <script type="module" src="/src/dev/audio/main.ts"></script>
+  </body>
+</html>

@@ -195,6 +195,7 @@ async function start(status: HTMLElement): Promise<void> {
     status.textContent = 'Loading…';
 
     if (asset.kind === 'animation') throw new Error('Look at clips on /dev/animation instead.');
+    if (asset.kind === 'sound') throw new Error('Listen to sounds on /dev/audio instead.');
     const next = await (asset.kind === 'model'
       ? showModel(loader, asset, state)
       : showMaterial(loader, asset, state));

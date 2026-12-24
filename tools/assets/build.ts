@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildAnimation } from '../animation/build.ts';
+import { buildSound } from '../audio/build.ts';
+import { SOUNDS } from '../audio/sounds.ts';
 import { runBlender } from './blender.ts';
 import { fetchSource } from './fetch.ts';
 import { inside, rawFolder, ROOT, sha256 } from './manifest.ts';
@@ -32,6 +34,10 @@ export function keyOf(asset: AssetEntry): string {
     const folder = path.join(ROOT, 'tools/animation');
     parts.push(...readdirSync(folder).filter((name) => name.endsWith('.ts')).toSorted().map((name) => text(path.join(folder, name))));
   }
+  if (asset.kind === 'sound') {
+    // Only its own recipe, so that a change to one sound leaves the others alone.
+    parts.push(SOUNDS[asset.sound], ...['build.ts', 'signal.ts'].map((name) => text(path.join(ROOT, 'tools/audio', name))));
+  }
   return sha256(JSON.stringify(parts));
 }
 
@@ -47,6 +53,7 @@ export function isCurrent(asset: AssetEntry): boolean {
 async function produce(asset: AssetEntry): Promise<Map<string, Uint8Array>> {
   if (asset.kind === 'material') return buildMaterial(asset);
   if (asset.kind === 'animation') return buildAnimation(asset);
+  if (asset.kind === 'sound') return buildSound(asset);
   const source =
     asset.source.type === 'blender'
       ? await runBlender(asset.id, asset.source.script, asset.source.params ?? {})
