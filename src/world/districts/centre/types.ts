@@ -1,0 +1,118 @@
+/** What `data/districts/centre/plan.json` holds. Metres. Turns are in degrees, clockwise from north, as in `docs/props.md`. */
+import type { BuildingStyle, Trade } from '../../buildings/plot.ts';
+
+export type Point = readonly [x: number, z: number];
+
+/** Buildings along one side of a street. */
+export interface Row {
+  id: string;
+  /** Id in `data/map/roads.json`. Distances run from its `from` node. */
+  road: string;
+  /** Looking along the road. */
+  side: 'left' | 'right';
+  from: number;
+  to: number;
+  style: [BuildingStyle, number][];
+  seed: number;
+  /** At the start and the end of the row: 0 smart, 1 run down. */
+  wear: [number, number];
+  /** Openings between the buildings, for alleys and gates. */
+  gaps?: [number, number][];
+  /** From the pavement to the front walls. */
+  setback?: number;
+  depth?: number;
+  storeys?: number;
+  /** Only buildings that a walkway can cross. */
+  flat?: boolean;
+}
+
+/** One building placed by hand. */
+export interface Single {
+  id: string;
+  style: BuildingStyle;
+  /** Middle of the front wall. */
+  x: number;
+  z: number;
+  /** Where the front looks. */
+  faces: number;
+  width: number;
+  depth: number;
+  seed: number;
+  storeys?: number;
+  wear?: number;
+  trade?: Trade;
+  sign?: string;
+  shopfront?: boolean;
+  /** Height of the ground floor, where the ground's own will not do. */
+  y?: number;
+  /** It stands in for a landmark. Whoever builds that issue takes it away. */
+  until?: number;
+}
+
+export type Paving = 'asphalt-worn' | 'paving-slabs' | 'paving-granite' | 'block-paving' | 'granite-setts' | 'grass';
+
+/** A convex piece of ground with a surface of its own. Later ones lie on earlier ones. */
+export interface Zone {
+  id: string;
+  paving: Paving;
+  /** Corners in order. */
+  corners: [number, number][];
+}
+
+/** A wall that follows the ground. */
+export interface Wall {
+  from: [number, number];
+  to: [number, number];
+  height: number;
+  finish: 'red-brick-old' | 'rubble-stone' | 'concrete-block' | 'corrugated-steel';
+}
+
+/**
+ * A steel walkway from point to point. A point without a height lies on the roof below it, or on the
+ * ground. Rails stand on both sides unless `open` names one.
+ */
+export interface Walkway {
+  id: string;
+  points: { x: number; z: number; y?: number }[];
+  open?: ('left' | 'right')[];
+}
+
+/** An outside staircase of steel, from the ground up to the roof or walkway at its top. */
+export interface Stairs {
+  id: string;
+  /** The foot of its first flight. */
+  x: number;
+  z: number;
+  /** Which way the first flight climbs, in degrees clockwise from north. */
+  faces: number;
+  /** Height of its top landing. */
+  top: number;
+}
+
+export type SpotKind = 'phone' | 'smoke' | 'sit' | 'window-shop' | 'chat' | 'busk' | 'shelter' | 'lean';
+
+export interface Plan {
+  /** Where the car park's north-east corner is, and which way Kingsway runs from there. */
+  carPark: { x: number; z: number; heading: [number, number]; y: number };
+  /** The stretch of Friars Walk under the glass roof, in metres along the road. */
+  canopy: { road: string; from: number; to: number };
+  clock: { x: number; z: number };
+  column: { x: number; z: number };
+  walls: Wall[];
+  walkways: Walkway[];
+  stairs: Stairs[];
+  rows: Row[];
+  singles: Single[];
+  /** Props by hand, as in `docs/props.md`. `tools/districts/centre.ts` adds what stands in a doorway or in a wall to `clear`. */
+  props: {
+    clear: { x: number; z: number; radius: number; props?: string[] }[];
+    add: { prop: string; x: number; z: number; turn: number; scale?: number }[];
+  };
+  /** Rows of parking bays on open ground. */
+  parking: { from: [number, number]; to: [number, number]; faces: number }[];
+  spawns: { id: string; x: number; z: number; faces: number }[];
+  activities: { kind: SpotKind; x: number; z: number; faces: number }[];
+  /** Everything between the streets inside these outlines is paved with asphalt. */
+  blocks: { id: string; corners: [number, number][] }[];
+  zones: Zone[];
+}
