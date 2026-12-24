@@ -42,6 +42,8 @@ The time moves on by itself: a game day takes 48 minutes. To see another hour, a
 
 The weather changes by itself too, and it often rains. To keep one weather, add it to the address, for example <http://localhost:5173/?weather=heavyRain&time=21:00>. The others are `clear`, `brokenCloud`, `overcast`, `drizzle`, `fog` and `storm`.
 
+The River Usk rises and falls 6 metres with the game's clock. High water is at 07:30 and low water at about 13:45 on the first day. To hold it at one height, add `tide=high` or `tide=low`, for example <http://localhost:5173/?tide=low>.
+
 The picture is set for a laptop. If it is slow, add `graphics=low` to the address, for example <http://localhost:5173/?graphics=low>. On a strong computer, try `graphics=high`.
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>. The game itself has no streets to light yet.
@@ -143,6 +145,8 @@ These are set up, but do nothing in the game until there is a character and a ca
 [docs/sky.md](docs/sky.md) explains the time of day, the sky and the light, and how to look at any hour, season or weather.
 
 [docs/weather.md](docs/weather.md) explains how the weather changes, how rain and wet streets are drawn, and how to make other things wet.
+
+[docs/water.md](docs/water.md) explains the river, its tide, and how things float, swim and climb out. <http://localhost:5173/dev/water> lets you throw a car, a person or a crate into it, and measures how much graphics time it takes.
 
 [docs/lighting.md](docs/lighting.md) explains shadows, lamps, bounced light and post-processing, and how to add a lamp.
 

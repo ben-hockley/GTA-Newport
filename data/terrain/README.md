@@ -24,7 +24,7 @@ After changing `terrain.json` or anything in `data/map/`, run `npm run terrain:b
 - **Tunnels.** The terrain has no holes, so it has a trench where a tunnel runs. The road code puts the lining and a roof of earth over it.
 - **Everything else in the game.** Cast a ray down with `queryGroups('static')`. In `src/world/`, `loadTerrain()` gives the same heights without physics.
 - **In tools.** `unpack` in `src/world/terrain/format.ts` reads `heights.bin` once it is inflated.
-- **Tide.** High water is at y -2.5 and low water at y -8.5: `HIGH_WATER` and `LOW_WATER` in `format.ts`. The river bed is below that, and dry land is always above high water.
+- **Tide.** High water is at y -2.5 and low water at y -8.5: `HIGH_WATER` and `LOW_WATER` in `format.ts`. The river bed is below that, and dry land is always above high water. [docs/water.md](../../docs/water.md) says how the water moves between them.
 
 ## Where it comes from
 
