@@ -18,6 +18,8 @@ import { modelOf, type WeaponModel } from './models.ts';
 
 /** Seconds for which the weapon stays up after a shot without aiming, and fists after a blow. */
 const STAY_UP = 1.1;
+/** Metres between two who fight, from middle to middle. */
+const ROOM = 1.3;
 const STAY_ANGRY = 3.5;
 /** Seconds before a weapon that was hanging down can shoot. */
 const RAISE = 0.16;
@@ -414,12 +416,22 @@ export class Fighter {
     const seconds = clip.last / clip.rate / blow.rate;
     this.#busy = { kind: 'blow', time: 0, at: clip.mark('hit') / clip.rate / blow.rate, end: Math.min(seconds, clip.mark('hit') / clip.rate / blow.rate + 0.2), done: false, blow };
     actor.animator.play(blow.clip, { over: moving && blow.clip !== 'kick' ? 'upper' : 'body', rate: blow.rate, blend: 0.1 });
-    // A step towards them, or back from someone too close to swing at.
-    const ahead = towards === undefined ? 0 : this.#gap > 1.35 ? 0.8 : this.#gap < 1.1 ? -0.4 : 0;
-    this.#step.x = -Math.sin(yaw) * ahead;
-    this.#step.z = -Math.cos(yaw) * ahead;
-    if (!moving || blow.clip === 'kick') actor.walk(this.#step);
+    this.#steps = towards !== undefined && (!moving || blow.clip === 'kick');
+    if (this.#steps) this.#stepUp(actor, blow);
   }
+
+  /** To arm's length from them: closer if they are far, and back if there is no room to swing. */
+  #stepUp(actor: Actor, { room = ROOM }: Blow): void {
+    const [x, z] = [this.#foe.x - actor.feet.x, this.#foe.z - actor.feet.z];
+    const gap = Math.hypot(x, z);
+    const pace = gap < 0.01 ? 0 : MathUtils.clamp((gap - room) * 3, -0.8, 0.8) / gap;
+    this.#step.x = x * pace;
+    this.#step.z = z * pace;
+    actor.walk(this.#step);
+  }
+  /** Whether the blow comes with a step, and where the other one stands. */
+  #steps = false;
+  readonly #foe = { x: 0, z: 0 };
   readonly #step = { x: 0, z: 0 };
 
   /** The way to whoever is close and about where the player faces, in radians to the left of north. */
@@ -434,13 +446,11 @@ export class Fighter {
       const [x, z] = [at.x - feet.x, at.z - feet.z];
       const yaw = Math.atan2(-x, -z);
       const cost = Math.hypot(x, z) + Math.abs(turnBetween(heading, yaw)) * 1.1;
-      if (cost < best && Math.abs(turnBetween(heading, yaw)) < 2) [best, found, this.#gap] = [cost, yaw, Math.hypot(x, z)];
+      if (cost < best && Math.abs(turnBetween(heading, yaw)) < 2) [best, found, this.#foe.x, this.#foe.z] = [cost, yaw, at.x, at.z];
       return true;
     }, undefined, PEOPLE);
     return found;
   }
-  /** Metres to them. */
-  #gap = 0;
   readonly #around = new RAPIER.Cylinder(0.9, LOCK.near);
 
   #land(actor: Actor, blow: Blow): void {
@@ -551,6 +561,7 @@ export class Fighter {
       if (before < this.#out && busy.time >= this.#out) sounds.play('gun-cock', { at: this.#shoulder, rate: 0.85, volume: 0.8 });
       if (model?.magazine) model.magazine.visible = busy.time < this.#out || busy.time > busy.at - 0.06;
     }
+    if (busy.blow && this.#steps) this.#stepUp(actor, busy.blow);
     const whoosh = busy.at - WHOOSH;
     if (busy.blow && before <= whoosh && busy.time > whoosh) sounds.play('swing', { at: this.#shoulder.copy(actor.feet).addScaledVector(UP, 1.3), rate: 1.5 - busy.blow.push / 420, volume: 0.6 + busy.blow.push / 400 });
     if (!busy.done && busy.time >= busy.at) {
@@ -565,6 +576,7 @@ export class Fighter {
     this.#busy = undefined;
     if (busy.kind !== 'blow') return;
     this.#sinceBlow = 0;
+    this.#steps = false;
     actor.walk(undefined);
     if (actor.guard) actor.guard.face = undefined;
   }

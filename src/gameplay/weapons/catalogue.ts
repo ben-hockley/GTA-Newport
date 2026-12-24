@@ -12,6 +12,8 @@ export interface Blow {
   readonly push: number;
   /** Speed of the clip. */
   readonly rate: number;
+  /** Metres to stand from them, from middle to middle, when the clip itself goes far forward. */
+  readonly room?: number;
 }
 
 export interface Melee {
