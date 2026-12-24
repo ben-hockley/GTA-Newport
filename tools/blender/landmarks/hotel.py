@@ -51,7 +51,7 @@ def shopfront(m: Model, x0: float, x1: float, door: bool, last: bool = False, fo
 
     `foot` is the height of the pavement, which climbs along the front.
     """
-    m.box(SHOP, x0, x1, foot - 0.4, foot + 0.55, -0.4, 0.02, skip="kblr")
+    m.box(SHOP, x0, x1, foot - 0.4, foot + 0.55, -0.4, 0.06, skip="kblr")
     m.glass("shop", x0 + 0.2, x1 - 0.2, foot + 0.55, 3.35, -0.22, foot)
     m.box(SHOP, x0, x1, 3.35, FIRST, -0.4, 0.04, skip="klr")
     if m.far:
@@ -232,7 +232,7 @@ def hotel(m: Model) -> None:
             m.box(BLUE, px - 0.012, px + 0.012, SECOND + 0.5, SECOND + 1.25, 0.68, 0.704, skip="bt")
         m.box(BLUE, PORCH - 0.92, PORCH + 0.92, SECOND + 1.25, SECOND + 1.3, 0.66, 0.73)
         for i, x in enumerate((X0 + 2.0, 5.7)):
-            m.text("painted-metal #2b3140", ("GWENT BOOKS", "STATUE & SON")[i], 0.42, x, 3.62, 0.045, 0.04)
+            m.text("painted-metal #2b3140", ("GWENT BOOKS", "STATUE & SON")[i], 0.27, x, 3.69, 0.045, 0.04)
     porch(m)
     roof(m)
     m.prism("concrete-cast", [(X0, 0.02), (X1 - CURVE, 0.02), (X1 - 1.2, -1.2), (X1 + 0.02, -CURVE), (X1 + 0.02, BACK), (X0, BACK)], -2.2, 0.02, top=False)

@@ -96,6 +96,8 @@ Changing anything in `lib/` rebuilds every Blender asset.
 
 A model that the game covers with library materials has no textures of its own. Set `keepUvs` for it, or its UVs are thrown away as unused.
 
+If a Blender script imports files that lie beside it, name them in `modules` of its `source`, so that a change to them rebuilds the asset.
+
 Colour uses ETC1S, unless the asset sets `fineColor`. Normals and ORM use UASTC, which is larger on disk but keeps the channels separate. Both take one byte per pixel on the graphics card, plus a third for mipmaps. A 2048 pixel UASTC map is about 5 MB on disk, so use 1024 for `orm` unless the difference shows.
 
 An `animation` is a set of clips from many downloads, moved onto the game's skeleton by `tools/animation/`. [docs/animation.md](../../docs/animation.md#adding-or-changing-a-clip) explains how to add one.

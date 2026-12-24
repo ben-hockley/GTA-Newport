@@ -17,28 +17,18 @@ const PIPELINE_VERSION = 2;
 /** Git may check text out with Windows line endings, which must not cause a rebuild. */
 const text = (file: string): string => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 
-/** The Python files beside a script that it imports, and what those import in turn. */
-function siblings(script: string, known = new Set<string>()): string[] {
-  for (const [, name = ''] of text(script).matchAll(/^from (\w+) import/gm)) {
-    const file = path.join(path.dirname(script), `${name}.py`);
-    if (known.has(file) || !existsSync(file)) continue;
-    known.add(file);
-    siblings(file, known);
-  }
-  return [...known].toSorted();
-}
-
 /** Changes when anything that affects the result changes. */
 export function keyOf(asset: AssetEntry): string {
   const parts: unknown[] = [PIPELINE_VERSION, { ...asset, built: undefined }];
   if (asset.source.type === 'blender') {
+    const { script } = asset.source;
     const lib = path.join(ROOT, 'tools/blender/lib');
     const modules = readdirSync(lib).filter((name) => name.endsWith('.py')).toSorted();
     const files = [
-      inside(ROOT, asset.source.script),
+      inside(ROOT, script),
       path.join(ROOT, 'tools/blender/run.py'),
       ...modules.map((name) => path.join(lib, name)),
-      ...siblings(inside(ROOT, asset.source.script)),
+      ...(asset.source.modules ?? []).map((name) => inside(ROOT, path.join(path.dirname(script), name))),
     ];
     parts.push(...files.map(text));
   }
