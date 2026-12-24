@@ -33,6 +33,7 @@ import {
   vec4,
 } from 'three/tsl';
 import type { Node } from 'three/webgpu';
+import { waterState } from '../water/state.ts';
 import { HIGH_WATER } from './format.ts';
 
 const files = import.meta.glob<string>(
@@ -189,6 +190,8 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
   const toRock = smoothstep(0.3, 0.42, slope.add(grain.mul(0.05))).mul(toMud.oneMinus()).toVar();
   // The tide wets the mud: dark and shining low down, paler where it dries at the top.
   const wet = smoothstep(HIGH_WATER + 0.3, HIGH_WATER - 1.2, y.add(patches.x.sub(0.5).mul(1.2))).toVar();
+  // The last metre or two that the water left is still running with it.
+  const fresh = smoothstep(2.6, 0.2, y.sub(waterState.level).add(patches.y.sub(0.5).mul(2.4))).mul(toMud).toVar();
 
   const material = new MeshStandardNodeMaterial();
   material.name = 'terrain';
@@ -206,6 +209,7 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
     const ground = mix(meadow, vec3(0.028, 0.042, 0.02).mul(patches.x.add(0.6)), woods).toVar();
     // Everything the branches share has to exist before the first of them.
     const weights = vec4(toEarth, toMud, toRock, wet).toVar();
+    const shine = fresh.toVar();
     If(weights.x.greaterThan(0), () => {
       ground.assign(mix(ground, color('earth', above).mul(mix(0.8, 1.2, patches.y)), weights.x));
     });
@@ -213,11 +217,11 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
       ground.assign(mix(ground, color('rock', aside), weights.z));
     });
     If(weights.y.greaterThan(0), () => {
-      ground.assign(mix(ground, color('mud', above).mul(mix(1.2, 0.8, weights.w)), weights.y));
+      ground.assign(mix(ground, color('mud', above).mul(mix(1.2, 0.8, weights.w)).mul(mix(1, 0.72, shine)), weights.y));
     });
     return ground;
   })();
-  material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(0.8, 0.6, wet), toMud);
+  material.roughnessNode = mix(mix(mix(0.95, 0.9, toEarth), 0.8, toRock), mix(mix(0.8, 0.6, wet), 0.26, fresh), toMud);
   const bend = Fn(() => {
     const bump = vec2(0).toVar();
     const weights = vec4(toEarth, toMud, toRock, wet).toVar();
@@ -228,7 +232,7 @@ export function createGroundMaterial(textures: GroundTextures, surface: Surface)
         bump.assign(mix(bump, bumps('earth').mul(0.8), weights.x));
       });
       If(weights.y.greaterThan(0), () => {
-        bump.assign(mix(bump, bumps('mud').mul(mix(0.9, 0.55, weights.w)), weights.y));
+        bump.assign(mix(bump, bumps('mud').mul(mix(0.9, 0.55, weights.w)).mul(mix(1, 0.6, fresh)), weights.y));
       });
       If(weights.z.greaterThan(0), () => {
         bump.addAssign(bumps('rock').mul(weights.z).mul(0.5));
