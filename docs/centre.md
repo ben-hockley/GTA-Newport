@@ -47,10 +47,12 @@ Worst street views on Medium, all shadow maps included. The ground, roads, sky a
 
 | View | Draw calls | Million triangles |
 | --- | --- | --- |
-| Middle of High Street | 251 | 1.83 |
-| South end of High Street | 260 | 1.78 |
+| Middle of High Street | 232 | 1.82 |
+| High Street, in front of the market | 262 | 1.54 |
 | Skinner Street | 241 | 1.70 |
 | Lower Commercial Street | 242 | 1.83 |
+
+The two High Street figures are from #116, and the others from before it.
 
 So the centre itself adds at most 160 draw calls and 0.8 million triangles. For about a second after a jump there are up to 370 draw calls, while levels of detail fade. In heavy rain the map of what the rain reaches is drawn too, which adds about 80 draw calls and 0.8 million triangles to any place; at night in heavy rain the worst view had 2.9 million triangles.
 

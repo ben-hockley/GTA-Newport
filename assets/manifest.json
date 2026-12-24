@@ -2861,13 +2861,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/friars-walk.glb",
       "built": {
-        "key": "2f9af95b26a568c46de6eebbac2f175fb3145c2fbb6d0ebc4fbdafbb4505081f",
-        "triangles": [25506, 9911, 1742],
+        "key": "e2ee0af060d7dbb694ee995c38b426fe0a003a94ae9200245d2876bf97ba6488",
+        "triangles": [25673, 9948, 1742],
         "files": [
           {
             "path": "assets/landmarks/centre/friars-walk.glb",
-            "bytes": 878896,
-            "sha256": "db265c7c91263e7a648229cbfbc05c53c8857a2079f76beb2af134afe479afb1"
+            "bytes": 881356,
+            "sha256": "74425fb9c510829d512ec37de7afcccdebb53533c63ab9f92ee863cc7d4e9190"
           }
         ]
       }

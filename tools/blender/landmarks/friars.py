@@ -96,7 +96,7 @@ def steps(m: Model) -> None:
         fronts = treads()
         for i, words in enumerate(CHARTER):
             front, y = fronts[RISERS - 3 - i * 4]
-            m.text("light-board", words, 0.095, (x0 + x1) / 2, y - 0.125, front, 0.006)
+            m.text(FRAME, words, 0.095, (x0 + x1) / 2, y - 0.125, front, 0.006)
     foot = treads()[-1][0]
     ramp = lambda z: LOW + (TOP - LOW) * min(1, max(0, (foot + TREAD - z) / (foot + TREAD - EDGE)))  # noqa: E731
     # Slate cheeks with lights, and rails.
@@ -257,7 +257,7 @@ def store(m: Model) -> None:
     m.box(BLACK_BRICK, split, -WAY, TOP, STORE_TOP, -0.4, 0, skip="bkl")
     m.box(GREY, left, split, TOP, STORE_TOP - 1.1, -0.4, -0.15, skip="bkr")
     m.box(BLACK_BRICK, split - 0.02, split, STORE_TOP - 1.3, STORE_TOP, -6, 0, skip="brk")
-    window(m, -18.4, -10.2, TOP, TOP + 3.3, WHITE, "HEM & HAW", TOP, 0.7)
+    window(m, -18.4, -10.2, TOP, TOP + 3.3, WHITE, "WOMEN · MEN · HOME", TOP, 0.7, 0.3)
     with m.at(0, 0, -0.15):
         window(m, left + 0.8, split - 0.8, TOP, TOP + 3.0, WHITE, "MOORLAND", TOP, 0.6, 0.36)
         for x in (-27.8, -24.9, -22.0):
@@ -390,7 +390,7 @@ def cinema(m: Model) -> None:
 
 # --- The glass roof -----------------------------------------------------------------------------------
 
-SPRING, CROWN, HALF = 10.4, 14.3, 9.7
+SPRING, CROWN, HALF = 10.4, 13.3, 9.7
 
 
 def rib(z: float, swing: float = 0, crown: float = CROWN, spring: float = SPRING, count: int = 16) -> list[tuple[float, float, float]]:
@@ -405,7 +405,7 @@ def rib(z: float, swing: float = 0, crown: float = CROWN, spring: float = SPRING
 
 def canopy(m: Model) -> None:
     count = 16 if m.near else 8
-    front = rib(1.4, 6.6, CROWN + 1.5, SPRING - 0.5, count)
+    front = rib(1.4, 6.8, CROWN + 0.9, SPRING - 0.4, count)
     ribs = [front, *(rib(z, 0, count=count) for z in [-3 - 4.6 * i for i in range(8)])]
     sides = 8 if m.near else 5 if not m.far else 3
     for k, points in enumerate(ribs):
@@ -425,7 +425,7 @@ def canopy(m: Model) -> None:
         for a, b in zip(ribs, ribs[1:]):
             m.rod(TUBE, [a[i], b[i]], 0.075 if i % 4 == 0 else 0.045, 5)
     # The front one is a truss: a second tube behind and below, and struts between them.
-    lower = rib(0.6, 4.4, CROWN - 0.7, SPRING - 0.7, count)
+    lower = rib(0.6, 4.6, CROWN - 0.9, SPRING - 0.6, count)
     m.rod(TUBE, lower, 0.13, sides)
     for i in range(1, count):
         m.rod(TUBE, [front[i], lower[i]], 0.05, 5) if i % 2 else None
