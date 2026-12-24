@@ -32,6 +32,21 @@ officer.dispose();
 | 2 | 1,000 | 60 m |
 | Far crowd | 2 | the horizon |
 
+## People in the game
+
+Folders that may not import this one, such as `src/ai/`, make people through `src/engine/people.ts`:
+
+```ts
+const person = people.create({ seed: 7, role: 'student' }); // No more than one in a frame.
+person.place(kerb, heading);
+person.move(feet, heading, velocity);                       // In every fixed step.
+person.animator.play('phone-text', { over: 'upper' });
+person.solid = true;                                        // A capsule that others bump into and shoot at.
+person.dispose();
+```
+
+The owner decides everything: a person who is not moved stands still. Their level of detail follows the camera. They have an entity with a `transform`, and an actor, so they can sit in a vehicle: put `person.entity` into its `occupants`. While something else holds them, `held` is true and `move` does nothing; `onRelease` tells the owner that they are back on their feet. `people.adopt(person)` hands someone to the pedestrians for good.
+
 ## The far crowd
 
 `FarCrowd` draws hundreds of distant people in one draw call, from pictures that the game takes of 16 of them while it runs.

@@ -54,7 +54,8 @@ The kind of junction comes from the node in `roads.json`: `signals`, `priority`,
 - Every lane can be reached from every other, except where roads leave the map.
 - `road` and `forward` tie a lane to `roads.json`, so a route found on the map can be followed on the lanes.
 - Bus lanes have `use: "bus"`. Everything else is for all vehicles.
-- Signals: pass the `phase` and `phases` of a stop line or crossing to `signalState` in `src/world/props/streets.ts`. The lamps use the same answer.
+- Signals: pass the `phase` and `phases` of a stop line or crossing to `signalState` in `src/engine/signals.ts`, with `signals.seconds`. The lamps use the same answer. `redLeft` says how long traffic is still held. For a stop line in a junction, `node` is its `id`; for a pelican it is the crossing's `id`.
+- People on a crossing: `crossings.busy(id)` in the same file, with the ids of `crossings` in `walk.json`. A lane that ends at a junction crosses `<road>/to` if it runs `forward`, and `<road>/from` otherwise.
 
 **Rain.** Roads get wet, and puddles fill, from the `wetness` in `weatherChanged`. Puddles also have a place, size and depth in `places.json`, for splashes.
 
