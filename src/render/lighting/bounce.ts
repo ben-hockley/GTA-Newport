@@ -2,7 +2,7 @@
  * Puts the baked probes to work: darkens the sky's light in narrow streets and adds the sunlight that walls
  * throw back. It is a light in the scene, so every material gets it without knowing about it.
  */
-import { float, luminance, max, normalWorld, positionWorld, property, smoothstep, texture3D, uniform, vec2, vec3 } from 'three/tsl';
+import { cameraPosition, float, luminance, max, mix, normalWorld, positionWorld, property, reflect, smoothstep, texture3D, uniform, vec2, vec3 } from 'three/tsl';
 import { AnalyticLightNode, Color, Data3DTexture, DataUtils, HalfFloatType, Light, LinearFilter, type Node, type NodeBuilder, RGBAFormat, Vector2 } from 'three/webgpu';
 import { HEIGHTS, SPACING } from './probe-bake.ts';
 import { type ProbeField, WINDOW } from './probe-field.ts';
@@ -14,6 +14,24 @@ const SIDE = WINDOW * SPACING;
 /** Share of a pixel's light that came straight from the sun or a lamp with shadows. `pipeline/` reads it. */
 export const directLight = property('float', 'directLight');
 
+/** Keeps reflections from blinding the player by day. `Picture` writes to it. Lamps at night are left alone. */
+export const glare = {
+  /** 1 by day, 0 when the lamps are lit. */
+  day: uniform(0),
+  /** The same, but only as far as streets are wet and the sky is clear. Grey skies do not blind anyone. */
+  wetDay: uniform(0),
+  /** Light that ends up nearly white in the picture. */
+  white: uniform(1),
+};
+
+/**
+ * Share of the sky's red, green and blue that wet, level ground mirrors on a clear day. All of it would be as bright as the
+ * sky itself, and an equal share would paint the streets blue.
+ */
+export const WET_SKY = [0.42, 0.3, 0.19] as const;
+/** Most sunlight that level ground and everything else mirror, compared with `glare.white`. */
+const [GROUND_GLINT, GLINT] = [0.9, 3];
+
 /** What walls and streets do to the colour of light. */
 const TINT = new Color(1.1, 0.98, 0.84);
 
@@ -22,6 +40,8 @@ interface LightingContext {
   ambientOcclusion: Node<'float'>;
   irradiance: Node<'vec3'>;
   reflectedLight: { directDiffuse: Node<'vec3'>; directSpecular: Node<'vec3'> };
+  /** `PhysicalLightingModel` works out the share of the sky that a surface mirrors before it comes to the lights. */
+  lightingModel: { totalScatteringDielectric?: Node<'vec3'> | null };
 }
 
 export class Bounce extends Light {
@@ -75,7 +95,13 @@ class BounceNode extends AnalyticLightNode<Bounce> {
 
   override setup(builder: NodeBuilder): undefined {
     const light = this.light as Bounce;
-    const { ambientOcclusion, irradiance, reflectedLight } = builder.context as LightingContext;
+    const { ambientOcclusion, irradiance, reflectedLight, lightingModel } = builder.context as LightingContext;
+    // A low sun on wet ground, paving or the river would otherwise be hundreds of times brighter than white.
+    const level = smoothstep(0.85, 0.97, normalWorld.y).toVar();
+    const glint = reflectedLight.directSpecular;
+    const most = glare.white.mul(mix(float(GLINT), float(GROUND_GLINT), level));
+    glint.divAssign(max(max(glint.r, glint.g), glint.b).div(most).mul(glare.day).add(1));
+
     // Lights are handled in the order they were made, so by now the sun is counted.
     directLight.assign(luminance(reflectedLight.directDiffuse.add(reflectedLight.directSpecular)));
 
@@ -100,6 +126,10 @@ class BounceNode extends AnalyticLightNode<Bounce> {
       .toVar();
     const seen = open.mul(here).add(here.oneMinus()).toVar();
     ambientOcclusion.mulAssign(seen);
+    // The sky's light knows nothing of buildings, but wet ground in a street mirrors walls more than sky.
+    const mirrored = reflect(positionWorld.sub(cameraPosition).normalize(), normalWorld);
+    const inSight = mix(1, float(sky.r).add(sky.gba.dot(mirrored)).clamp(0.2, 1), here);
+    lightingModel.totalScatteringDielectric?.mulAssign(mix(vec3(1), vec3(...WET_SKY).mul(inSight), level.mul(glare.wetDay)));
     // three multiplies everything indirect by the occlusion, which is not meant for the light added here.
     irradiance.assign(max(irradiance.add(light.sun.mul(back).mul(here).div(seen)), vec3(0)));
     return undefined;

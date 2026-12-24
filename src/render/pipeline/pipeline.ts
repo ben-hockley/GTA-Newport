@@ -24,7 +24,7 @@ import { AutoExposure } from './exposure.ts';
 import { finish, sharpenAndGrain } from './finish.ts';
 import { mistTowards } from './height-fog.ts';
 import type { Quality } from './quality.ts';
-import { reflectionNoise, wetReflections } from './reflections.ts';
+import { reflectionNoise, smearReflections, wetReflections } from './reflections.ts';
 import { ScreenPass } from './screen-pass.ts';
 import { Upscaler } from './upscaler.ts';
 import { sceneVelocity } from './velocity.ts';
@@ -221,7 +221,7 @@ export class Pipeline {
       colour = colour.mul(isSky.select(float(1), lost.oneMinus()));
     }
     if (reflections) {
-      colour = colour.add(reflections.sample(at).rgb).max(colour.mul(0.3));
+      colour = colour.add(smearReflections(reflections, at)).max(colour.mul(0.3));
     }
     const direction = normalize(view.world.mul(vec4(normalize(inView), 0)).xyz).toVar();
     const { colour: fog, share } = mistTowards(view.position, direction, isSky.select(float(9000), away));

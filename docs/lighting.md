@@ -48,6 +48,16 @@ lamps.remove(lamp);
 - **Bounced light** (`probe-bake.ts`, `probe-field.ts`, `bounce.ts`): when `chunkLoaded` is sent, rays through the chunk's colliders find how much sky each place sees and how much sunlight the walls around it throw back, for five times of day. This takes 1 ms per frame until it is done. The game blends the times by the clock. Solid ground and walls must therefore be in the `static` collision group before `chunkLoaded`.
 - **The picture** (`pipeline.ts`): its first comment lists the steps in order. `quality.ts` holds the presets.
 
+## Reflections that do not blind
+
+`glare` in `bounce.ts` holds how much to do about it. `Picture` sets it every frame.
+
+- **Sunlight on anything** mirrors at most 3 times white by day, and 0.9 times white on level ground and water. Lamps at night are left alone.
+- **Wet, level ground below a clear sky** mirrors 19 to 42% of the sky (`WET_SKY`), and less where buildings hide it. Below a grey sky, and at night, it mirrors all of it.
+- **Lit signs and windows** in wet ground are held to 1.7 times white and smeared upright (`smearReflections` in `reflections.ts`), or the single ray per pixel would leave ragged white patches.
+
+`BounceNode` changes `totalScatteringDielectric` of three's `PhysicalLightingModel`, which three does not document. Check it after updating three.
+
 ## Rules for materials
 
 - **A material can read 16 textures**, and this uses about 6 of them: sun shadows, lamp shadows, probes, clusters, the sky's light and haze. `shadow-layers.ts` keeps each kind of shadow map in one texture for that reason. A material with more than 10 textures of its own fails to compile in some views.
