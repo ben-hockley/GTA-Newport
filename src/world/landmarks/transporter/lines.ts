@@ -20,18 +20,19 @@ export function createLineMaterial(): MeshStandardNodeMaterial {
   const eye = modelWorldMatrix.mul(vec4(place, 1)).xyz.sub(cameraPosition);
   const pixel = eye.length().mul(2).div(cameraProjectionMatrix.mul(vec4(0, 1, 0, 0)).y.mul(screenSize.y));
   const width = from.w;
-  const half = width.mul(0.5).add(pixel.mul(0.5));
+  const half = width.mul(0.5).add(pixel);
   const aside = normalize(cross(to.xyz.sub(from.xyz), eye).add(vec3(0, 1e-6, 0)));
   const across = varying(positionGeometry.x.mul(half));
   const [flatPixel, flatWidth] = [varying(pixel), varying(width)];
 
   const material = new MeshStandardNodeMaterial({ name: 'transporter-lines', transparent: true, depthWrite: false, roughness: 0.7, metalness: 0.2 });
   material.positionNode = place.add(aside.mul(positionGeometry.x).mul(half));
-  const edge = flatWidth.mul(0.5).add(flatPixel.mul(0.5)).sub(across.abs()).div(flatPixel).clamp(0, 1);
+  // Its edges fade over a whole pixel, or it would break into dashes between them.
+  const edge = flatWidth.mul(0.5).add(flatPixel).sub(across.abs()).div(flatPixel).clamp(0, 1);
   const share = flatWidth.div(max(flatWidth, flatPixel));
   material.colorNode = vec4(attribute<'vec3'>('shade', 'vec3'), edge.mul(share));
   // As if round and lit from the camera's side and above.
-  material.normalNode = normalize(vec3(across.div(flatWidth.mul(0.5).add(flatPixel.mul(0.5))).mul(0.8), 0.25, 0.75));
+  material.normalNode = normalize(vec3(across.div(flatWidth.mul(0.5).add(flatPixel)).mul(0.8), 0.25, 0.75));
   return material;
 }
 

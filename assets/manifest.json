@@ -6637,13 +6637,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/transporter/tower.glb",
       "built": {
-        "key": "651876e5fae42c2c84dd4aa04f6edcf8844796cf4708fea22501cee14a24c7a3",
-        "triangles": [19932, 8856, 644],
+        "key": "3b28855a7939afa4208118c386861db29df2d71b390b2e104fa220565801ec09",
+        "triangles": [19972, 8896, 644],
         "files": [
           {
             "path": "assets/landmarks/transporter/tower.glb",
-            "bytes": 683512,
-            "sha256": "f9a9f7f63e9e56c52d3b978db32aa1a41103f2095a991e04ddff1bdb56c497d8"
+            "bytes": 685248,
+            "sha256": "410e991e58577fde9ff4e7393e05c4439f595a0af7a93bd8ac36bd1972b9b7fc"
           }
         ]
       }

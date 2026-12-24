@@ -108,6 +108,13 @@ def knee(m: Model, dx: int) -> None:
     if dx > 0:
         ring.reverse()
     m.panel(STEEL, ring, [], z + 0.62, z - 0.62)
+    # Above, the plate spreads to meet the posts at the corners of the leg.
+    wide = along(THICK, KNEE) + 0.24
+    top, low = KNEE + 0.12, 3.3
+    outer = lambda y: dx * lerp(FOOT + 0.42, along(WIDE, KNEE) + 0.24, (y - PIN - 0.75) / (KNEE - 0.6 - PIN))  # noqa: E731
+    points = [(x, y, z + s * deep) for y, deep in ((low, 0.63), (top, wide)) for x, s in ((outer(y), -1), (outer(y), 1), (outer(y) - dx * 0.95, 1), (outer(y) - dx * 0.95, -1))]
+    faces = [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)] + [(4, 5, 6, 7)]
+    m.add(STEEL, points, [face[::-1] for face in faces] if dx > 0 else faces)
     if m.near:
         # Flanges stand out from the plate, and stiffeners run down it.
         for line in (outside, inside):
