@@ -1,8 +1,9 @@
 /** Shows what the motor does: which clip belongs to it, and where the person must be drawn for that clip to fit. */
 import { MathUtils, Vector3 } from 'three/webgpu';
 import type { CharacterAnimator } from '../animation/animator.ts';
+import type { Pose } from '../animation/pose.ts';
 import { DRAUGHT, type Motor, turnBetween } from './motor.ts';
-import type { Script } from './script.ts';
+import { FEET_ABOVE, FOOTING, READY, type Script } from './script.ts';
 
 /** The feet in the ladder clip are this far above its origin. */
 const LADDER_CLIP = 0.97;
@@ -11,10 +12,18 @@ const SWIM_CLIP = 0.78;
 /** Metres a second at which the swimming clip has taken over from treading water. */
 const SWIMMING = 0.33;
 /** Frames of the `vault` clip: the hands go to the wall, the feet are on top, and the feet land. */
-const VAULT = { reach: 8, hands: 11, top: 25, land: 38 } as const;
+const VAULT = { reach: 8, hands: 11, top: 22, land: 38 } as const;
 const FRAMES = 30;
 /** Further round than this the head does not follow the camera, in radians. */
 const LOOK = 1.2;
+/** Metres that someone who goes up a wall is kept away from it. */
+const CLEAR_TOES = 0.1;
+/** Climbers take hold of the edge this far to each side, in metres. */
+const HOLD = 0.24;
+/** Seconds into a climb at which the hands go to the edge, and seconds in which they come away from it. */
+const [GRAB, LET_GO] = [0.08, 0.3];
+/** Where the hands of someone who stands up from a crouch are, in metres to the side, up and ahead. */
+const [BESIDE, KNEES, AHEAD] = [0.27, 0.62, 0.2];
 
 export class PlayerPose {
   /** Metres from the feet up to where the person is drawn. */
@@ -24,6 +33,12 @@ export class PlayerPose {
   readonly #lookAt = new Vector3();
   #stage: 'none' | 'rising' | 'over' | 'standing' = 'none';
   #kneel = 0;
+  /** Metres that the person is drawn higher and the clip lower, see `#climb`. */
+  #lift = 0;
+  readonly #lower = (pose: Pose): void => {
+    pose.hips[1] = (pose.hips[1] ?? 0) - this.#lift / this.#animator.rig.height;
+  };
+  readonly #holds = [{ position: new Vector3() }, { position: new Vector3() }] as const;
 
   constructor(motor: Motor, animator: CharacterAnimator) {
     this.#motor = motor;
@@ -52,6 +67,8 @@ export class PlayerPose {
       this.#animator.ease(0.25);
     }
     this.#stage = 'none';
+    this.#animator.override = undefined;
+    this.#animator.hands[0] = this.#animator.hands[1] = undefined;
   }
 
   #mount(script: Script): void {
@@ -111,15 +128,47 @@ export class PlayerPose {
   #climb(script: Script): void {
     const animator = this.#animator;
     if (this.#stage === 'rising' && script.time >= script.rise) this.#mount(script);
-    if (this.#stage === 'over' && script.time >= (script.rise + script.duration) / 2) {
+    const { position } = animator.object;
+    // The climbing clip pushes with toes that would be in the wall.
+    const back = CLEAR_TOES * Math.min(1, script.time / 0.05) * MathUtils.clamp(1 - (script.time - script.rise) / 0.15, 0, 1);
+    position.x += Math.sin(script.heading) * back;
+    position.z += Math.cos(script.heading) * back;
+    // The clip has the feet on the ledge far above its origin, and standing up has them at zero. The place that the
+    // person is drawn at moves up to the ledge before that, and the hips go down as much, so that nothing shows.
+    if (this.#stage === 'over') {
+      this.#lift = FEET_ABOVE * MathUtils.clamp((script.time - script.mounted + READY) / (READY - 0.04), 0, 1);
+      position.y += this.#lift;
+      animator.override = this.#lower;
+    }
+    if (this.#stage === 'over' && script.time >= script.mounted) {
       // On the edge with bent knees, and up from there.
       animator.stop('body');
       animator.ease(0.32);
       animator.mode = 'ground';
       this.#stage = 'standing';
       this.#kneel = 0.12;
+      animator.override = undefined;
     }
-    if (this.#stage === 'standing') animator.crouched = true;
+    if (this.#stage === 'standing') {
+      animator.crouched = true;
+      position.y = script.to.y;
+    }
+    if (script.time >= GRAB && !script.low) this.#holdOn(script);
+  }
+
+  /** Both hands on the edge, until the feet are up. */
+  #holdOn(script: Script): void {
+    const { heading, to, top } = script;
+    const [aheadX, aheadZ] = [-Math.sin(heading), -Math.cos(heading)];
+    const { position } = this.#animator.object;
+    const away = MathUtils.smoothstep(script.time, script.mounted, script.mounted + LET_GO);
+    this.#holds.forEach((hold, i) => {
+      const side = i === 0 ? -1 : 1;
+      hold.position.set(to.x - aheadX * FOOTING - aheadZ * side * HOLD, top + 0.02, to.z - aheadZ * FOOTING + aheadX * side * HOLD);
+      free.set(position.x + aheadX * AHEAD - aheadZ * side * BESIDE, position.y + KNEES, position.z + aheadZ * AHEAD + aheadX * side * BESIDE);
+      hold.position.lerp(free, away);
+      this.#animator.hands[i] = away < 1 ? hold : undefined;
+    });
   }
 
   #ahead(yaw: number, pitch: number): Vector3 {
@@ -128,3 +177,4 @@ export class PlayerPose {
   }
 }
 const ahead = new Vector3();
+const free = new Vector3();

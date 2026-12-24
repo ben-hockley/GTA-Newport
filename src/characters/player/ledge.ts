@@ -3,6 +3,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { Vector3 } from 'three/webgpu';
 import { CastHit } from '../../engine/physics.ts';
 import { type CharacterBody, STEP } from './body.ts';
+import { FOOTING } from './script.ts';
 import type { LadderSpot } from './surroundings.ts';
 
 /** Highest thing that can be climbed, in metres above the feet. A little over 2 m, so that a 2 m wall is certain. */
@@ -10,8 +11,6 @@ export const HIGHEST_CLIMB = 2.1;
 const HIGHEST_VAULT = 1.3;
 /** Thickest thing that is vaulted. Anything thicker is climbed on to. */
 const THICKEST_VAULT = 0.85;
-/** From the edge of a ledge to where the player stands on it. */
-const FOOTING = 0.38;
 /** From the far side of a wall to where the player lands. */
 const LANDING = 0.45;
 /** Lower ground than this behind a wall is fallen to, not landed on. */

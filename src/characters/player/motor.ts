@@ -5,7 +5,7 @@
 import { MathUtils, Vector3 } from 'three/webgpu';
 import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import type { World as PhysicsWorld } from '@dimforge/rapier3d-compat';
-import { CharacterBody, STANDING } from './body.ts';
+import { CharacterBody } from './body.ts';
 import { HIGHEST_CLIMB, type Ledge, LedgeFinder } from './ledge.ts';
 import { Script, type ScriptKind } from './script.ts';
 import { type LadderSpot, Surroundings } from './surroundings.ts';
@@ -64,6 +64,9 @@ const FOLLOW = 0.36;
 export const turnBetween = (from: number, to: number): number => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 const towards = (from: number, to: number, most: number): number => from + MathUtils.clamp(to - from, -most, most);
 
+/** Below the bed of the river, in metres. */
+const LOWEST = -40;
+
 export class Motor {
   readonly body: CharacterBody;
   readonly around: Surroundings;
@@ -100,6 +103,9 @@ export class Motor {
   #look = 0;
   /** The last place that was certainly good, for when everything else fails. */
   readonly #safe = new Vector3();
+  #buried = 0;
+  /** How often the player had to be put back. For tests: it should never happen. */
+  rescues = 0;
   #safeIn = 0;
   readonly #before = new Vector3();
   readonly #platform = new Vector3();
@@ -594,7 +600,7 @@ export class Motor {
   #guard(dt: number): void {
     const { body } = this;
     const { position } = body;
-    const lost = !Number.isFinite(position.x + position.y + position.z) || position.y < this.#lowest;
+    const lost = !Number.isFinite(position.x + position.y + position.z) || position.y < LOWEST;
     if (lost) {
       this.place(this.#safe);
       this.rescues++;
@@ -614,15 +620,7 @@ export class Motor {
     }
   }
 
-  #buried = 0;
-  /** Below the bed of the river. */
-  readonly #lowest = -40;
-  /** How often the player had to be put back. For tests: it should never happen. */
-  rescues = 0;
-
   dispose(): void {
     this.body.dispose();
   }
 }
-
-export { STANDING };
