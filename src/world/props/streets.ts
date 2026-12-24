@@ -7,7 +7,7 @@ import type { MapData, Road } from '../../../tools/map/types.ts';
 import { type Arm, layOut, type Profiles, RANK } from '../roads/layout.ts';
 import type { PropName } from './catalogue.ts';
 import type { Placement } from './field.ts';
-import { hash, seeded } from './random.ts';
+import { hash } from './random.ts';
 import { Dresser, isSolid, type Look, Path, type Point, type Strip } from './scatter.ts';
 
 /** A traffic light and what it answers to. */
@@ -265,21 +265,4 @@ export function dressStreets(map: MapData, profiles: Profiles, layout = layOut(m
   }
 
   return { placements, signals };
-}
-
-/** Seconds of each part of a phase. */
-const GREEN = 14;
-const AMBER = 3;
-const ALL_RED = 2;
-const RED_AMBER = 2;
-
-/** 0 red, 1 red and amber, 2 green, 3 amber. Traffic and pictures must agree, so both ask here. */
-export function signalState(signal: Pick<SignalPlace, 'node' | 'phase' | 'phases'>, seconds: number): 0 | 1 | 2 | 3 {
-  const one = RED_AMBER + GREEN + AMBER + ALL_RED;
-  // Junctions do not all change at once.
-  const offset = seeded(hash(signal.node))() * one;
-  const now = (seconds + offset) % (one * signal.phases);
-  const mine = now - signal.phase * one;
-  if (mine < 0 || mine >= one - ALL_RED) return 0;
-  return mine < RED_AMBER ? 1 : mine < RED_AMBER + GREEN ? 2 : 3;
 }
