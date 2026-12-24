@@ -2,6 +2,7 @@
 import RAPIER, { type Collider } from '@dimforge/rapier3d-compat';
 import { Object3D, Vector3 } from 'three/webgpu';
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
+import { type Lamp, lamps } from '../../engine/lamps.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
 import { type SoundHandle, sounds } from '../../engine/sounds.ts';
@@ -12,8 +13,10 @@ import type { Effects } from './effects/effects.ts';
 const GRAVITY = 9.81;
 /** Seconds between two times that a fire hurts. */
 const BITE = 0.25;
-const SPOTS = 14;
+const SPOTS = 22;
 const MOST_FIRES = 6;
+/** Candela. */
+const GLOW = 42;
 const GROUND = queryGroups('static');
 const BURNS = queryGroups('vehicles', 'characters', 'ragdolls', 'projectiles');
 const DOWN = { x: 0, y: -1, z: 0 };
@@ -35,6 +38,8 @@ interface Fire {
   readonly source: EntityId;
   readonly spots: readonly Vector3[];
   readonly sound: SoundHandle;
+  /** Seen after dark. */
+  readonly lamp: Lamp;
   age: number;
   bite: number;
   due: number;
@@ -92,8 +97,7 @@ export class Fires {
         this.#burn(fire);
       }
       if (fire.age < fire.def.seconds) continue;
-      fire.sound.stop(1.2);
-      this.#fires.splice(i, 1);
+      this.#end(i);
     }
   }
 
@@ -136,11 +140,19 @@ export class Fires {
     if (normal.y < 0.5) this.#effects.marks.add('scorch', point, normal, def.radius * 0.6, this.#random() * 6);
     if (spots.length === 0) spots.push(point.clone());
     middle.y = spots[0]?.y ?? point.y;
-    if (this.#fires.length >= MOST_FIRES) this.#fires.shift()?.sound.stop(1);
-    this.#fires.push({ at: middle, def, source, spots, sound: sounds.play('fire', { at: middle }), age: 0, bite: 0, due: 0 });
+    if (this.#fires.length >= MOST_FIRES) this.#end(0);
+    const lamp = lamps.add({ position: [middle.x, middle.y + 1.7, middle.z], colour: '#ff8a3c', candela: GLOW, range: 13, angle: 1.45, shadows: false });
+    this.#fires.push({ at: middle, def, source, spots, sound: sounds.play('fire', { at: middle }), lamp, age: 0, bite: 0, due: 0 });
     sounds.play('fire-catch', { at: middle });
     events.emit('crime', { type: 'explosion', offender: source, victim: null, position: middle });
     for (let i = 0; i < 26; i++) this.#effects.flame(this.#point.copy(spots[i % spots.length] ?? middle).addScaledVector(UP, this.#random() * 0.6), 2.2);
+  }
+
+  #end(i: number): void {
+    const [fire] = this.#fires.splice(i, 1);
+    if (!fire) return;
+    fire.sound.stop(1.2);
+    lamps.remove(fire.lamp);
   }
 
   #burn({ at, def, source, age }: Fire): void {
@@ -167,21 +179,22 @@ export class Fires {
     for (const fire of this.#fires) {
       const { spots, def, age } = fire;
       const left = Math.min(1, (def.seconds - age) / 2.5);
-      fire.due += dt * 34 * left;
+      if (dt > 0) fire.lamp.candela = GLOW * left * (0.75 + this.#random() * 0.45);
+      fire.due += dt * 62 * left;
       while (fire.due >= 1) {
         fire.due--;
         const spot = spots[Math.floor(this.#random() * spots.length)];
         if (!spot) continue;
         this.#point.set(spot.x + (this.#random() - 0.5) * 0.7, spot.y + 0.08, spot.z + (this.#random() - 0.5) * 0.7);
-        this.#effects.flame(this.#point, 0.5 + left);
-        if (this.#random() < 0.13) this.#effects.smoke(this.#point.addScaledVector(UP, 1.1));
+        this.#effects.flame(this.#point, 0.6 + left, 1.3);
+        if (this.#random() < 0.1) this.#effects.smoke(this.#point.addScaledVector(UP, 1.1));
       }
     }
   }
 
   dispose(): void {
     for (const { picture } of this.#bottles) picture?.removeFromParent();
-    for (const { sound } of this.#fires) sound.stop(0);
-    this.#bottles.length = this.#fires.length = 0;
+    while (this.#fires.length > 0) this.#end(0);
+    this.#bottles.length = 0;
   }
 }

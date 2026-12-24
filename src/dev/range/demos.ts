@@ -30,7 +30,7 @@ export const DEMOS: Readonly<Record<string, Demo>> = {
   fists: { at: [-2, -4.2, 0, 0], weapon: 'fists', keys: shots(0.2, 0.9, 1.6) },
   bat: { at: [-2, -3.7, 0, 0], weapon: 'bat', keys: shots(0.2, 1.4) },
   knife: { at: [-2, -4.1, 0, 0], weapon: 'knife', keys: shots(0.2, 1.4) },
-  bomb: { at: [0, 0, 0, 0.02], weapon: 'petrol-bomb', keys: [AIM, ...shots(0.6)] },
+  bomb: { at: [0, 0, 0.1, -0.13], weapon: 'petrol-bomb', keys: [AIM, ...shots(0.6)] },
   cover: { at: [...LOW, 0, 0], weapon: 'pistol', keys: [['KeyQ', 0.1, 0.2]] },
   peek: { at: [...LOW, 0, 0], weapon: 'pistol', keys: [['KeyQ', 0.1, 0.2], ['Mouse2', 1.8, ever], ...shots(2.8, 3.2)] },
   blind: { at: [...LOW, 0, 0], weapon: 'smg', keys: [['KeyQ', 0.1, 0.2], [FIRE, 1.8, 4]] },
@@ -40,5 +40,6 @@ export const DEMOS: Readonly<Record<string, Demo>> = {
   'car-cover': { at: [-9.5, 1.6, 0, 0], weapon: 'pistol', keys: [['KeyQ', 0.1, 0.2], ['Mouse2', 1.8, ever], ...shots(2.8)] },
   'drive-by': { at: [-18.6, 1.4, 0, 0], weapon: 'smg', keys: [['KeyF', 0, 0.1], ['Mouse2', 5, ever], [FIRE, 6, 7]], looks: [[5, -1.5, 0]] },
   'drive-by-left': { at: [-18.6, 1.4, 0, 0], weapon: 'pistol', keys: [['KeyF', 0, 0.1], ['Mouse2', 5, ever], ...shots(6)], looks: [[5, 1.5, 0]] },
+  wheel: { at: [0, 0, 0, 0], weapon: 'rifle', keys: [['Tab', 0.2, ever]] },
   marks: { at: [1.4, -2.6, 0, 0], weapon: 'pistol', keys: [AIM, ...shots(0.8, 1.4, 2)] },
 };

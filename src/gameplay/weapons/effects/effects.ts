@@ -97,8 +97,8 @@ export class Effects {
       const out = (0.4 + this.#random() * 1.5) * tall;
       Object.assign(grain, {
         vx: normal.x * out + this.#any() * 0.55, vy: normal.y * out + this.#any() * 0.55 + 0.15, vz: normal.z * out + this.#any() * 0.55,
-        seconds: surface === 'flesh' ? 0.28 : 0.45 + this.#random() * 0.75, size: 0.025, grown: surface === 'flesh' ? 0.09 : 0.09 + this.#random() * 0.13,
-        alpha: surface === 'flesh' ? 0.7 : 0.6, gravity: surface === 'water' || surface === 'earth' ? 6 : 0.5, drag: 3.4,
+        seconds: surface === 'flesh' ? 0.28 : 0.35 + this.#random() * 0.5, size: 0.025, grown: surface === 'flesh' ? 0.09 : 0.09 + this.#random() * 0.13,
+        alpha: surface === 'flesh' ? 0.7 : 0.5, gravity: surface === 'water' || surface === 'earth' ? 6 : 0.5, drag: 3.4,
       });
       this.#dust.add(grain);
     }
@@ -119,9 +119,11 @@ export class Effects {
   /** One flame of a fire. `size` is 1 for one on the ground. */
   flame(at: Readonly<Vec3>, height: number, size = 1): void {
     const bright = (0.9 + this.#random() * 1.1) * Math.sqrt(size);
+    // Tall ones are rare, and all of them end in a point.
+    const rise = 0.5 + this.#random() * this.#random() * 1.9 * height;
     Object.assign(grain, {
-      at, vx: this.#any() * 0.25, vy: 1.1 + this.#random() * 1.3 * height, vz: this.#any() * 0.25, seconds: (0.45 + this.#random() * 0.5) * Math.sqrt(size),
-      size: (0.24 + this.#random() * 0.14) * size, grown: 0.1 * size, red: 3.4 * bright, green: 1.25 * bright, blue: 0.3 * bright, alpha: 0.8, gravity: -0.8, drag: 0.6, stretch: 0.14, shape: Shape.flame,
+      at, vx: this.#any() * 0.2, vy: rise, vz: this.#any() * 0.2, seconds: (0.4 + this.#random() * 0.4) * Math.sqrt(size),
+      size: (0.3 + this.#random() * 0.16) * size, grown: 0.05 * size, red: 2.6 * bright, green: 0.85 * bright, blue: 0.16 * bright, alpha: 0.75, gravity: -1.2, drag: 0.4, stretch: 0.3, shape: Shape.flame,
     });
     this.#glow.add(grain);
   }
