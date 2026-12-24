@@ -99,7 +99,7 @@ export function buildTile(x: number, z: number, { corners, areas }: Ground, cros
     params.setTileX(x);
     params.setTileY(z);
     const made = createNavMeshData(params);
-    if (!made.success || !made.navMeshData) throw new Error(`cannot store tile ${String(x)}, ${String(z)}`);
+    if (!made.success) throw new Error(`cannot store tile ${String(x)}, ${String(z)}`);
     const data = Uint8Array.from(made.navMeshData.toTypedArray());
     made.navMeshData.destroy();
     return data;

@@ -1,6 +1,7 @@
 import { WebGPURenderer } from 'three/webgpu';
 import { exposeGame } from '../tools/shot/expose.ts';
 import type { CameraPose } from '../tools/shot/pose.ts';
+import { crowd } from './ai/crowd/index.ts';
 import { installOverlay } from './dev/overlay.ts';
 import { runInBrowser } from './engine/browser.ts';
 import { Game } from './engine/game.ts';
@@ -73,9 +74,10 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   const hold = holdCamera(game);
   exposeGame({
     renderer: graphics.renderer,
-    teleport: (pose) => {
+    teleport: async (pose) => {
       hold(pose);
-      return streaming.arrive(pose.position[0], pose.position[2]);
+      const [x, , z] = pose.position;
+      await Promise.all([streaming.arrive(x, z), crowd.arrive(x, z)]);
     },
     setTime: (hours) => {
       clock.set(hours);

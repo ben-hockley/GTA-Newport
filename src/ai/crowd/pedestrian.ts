@@ -1,0 +1,1141 @@
+/**
+ * One person on foot. `step` runs in every fixed step and moves them; `think` runs after every second one, when the
+ * crowd has worked out how they get round each other, and decides what they do.
+ */
+import type { CrowdAgent } from 'recast-navigation';
+import { Vector3 } from 'three/webgpu';
+import type { Landing } from '../../engine/actors.ts';
+import type { Damageable, DamageHit, EntityId, Vec3 } from '../../engine/contracts.ts';
+import type { Person, PersonClip } from '../../engine/people.ts';
+import { witnesses } from '../../engine/witnesses.ts';
+import type { Danger, Watcher } from '../perception/perception.ts';
+import type { Car } from './cars.ts';
+import { RADIUS, type WayName } from './navigation.ts';
+import { between, type Random, seeded } from './random.ts';
+import type { Joint, Waypoint } from './router.ts';
+import type { SpotKind } from './streets.ts';
+import type { Goal, Town } from './town.ts';
+
+export type Mode =
+  /** On the way somewhere. */
+  | 'walk'
+  /** At the kerb. */
+  | 'wait'
+  /** Getting into place, being there, and getting up again. */
+  | 'settle' | 'busy' | 'rise'
+  /** Through a door. */
+  | 'enter' | 'exit'
+  | 'follow'
+  | 'flee' | 'cower' | 'watch' | 'call' | 'surrender' | 'fight'
+  /** Out of the way of a vehicle. */
+  | 'evade'
+  /** A clip moves them: a fall, or getting up. */
+  | 'clip'
+  | 'dead'
+  /** Someone else moves them. */
+  | 'held';
+
+const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise', 'follow', 'watch', 'call']);
+/** Seconds between two thoughts. */
+export const BEAT = 1 / 30;
+/** Metres within which people avoid each other and what is in the way. Further away they keep to their line. */
+const NEAR = { in: 58, out: 68 } as const;
+/** How fast they turn, in radians a second. */
+const TURN = { calm: 5, scared: 10 } as const;
+/** Metres from a danger at which people think that they are safe. */
+const SAFE = 60;
+const TAU = Math.PI * 2;
+
+const bodyParts: Readonly<Partial<Record<string, number>>> = { head: 2.5, arm: 0.6, leg: 0.7 };
+
+/** What people do at each place: some of these, one after the other. */
+const DOINGS: Readonly<Partial<Record<SpotKind, readonly (PersonClip | undefined)[]>>> = {
+  chat: ['talk', 'laugh', 'talk', undefined, 'argue', undefined],
+  smoke: ['smoke'],
+  phone: ['phone-talk', 'phone-text'],
+  lean: ['fold-arms'],
+  shelter: ['fold-arms', undefined, 'phone-text', 'idle-bored'],
+  'window-shop': [undefined, 'fold-arms', undefined, 'point'],
+  busk: ['talk', 'cheer', 'wave'],
+  'bus-stop': [undefined, 'phone-text', 'idle-bored', 'fold-arms'],
+};
+/** Seconds that people stay. */
+const STAY: Readonly<Partial<Record<SpotKind, readonly [number, number]>>> = {
+  sit: [40, 150], chat: [30, 110], 'window-shop': [7, 22], busk: [200, 400], 'bus-stop': [40, 160], shelter: [40, 200],
+};
+
+const step = new Vector3();
+const root = { x: 0, z: 0, turn: 0 };
+const push = { x: 0, z: 0 };
+
+export class Pedestrian implements Watcher, Damageable {
+  readonly person: Person;
+  readonly town: Town;
+  readonly random: Random;
+  readonly position = new Vector3();
+  heading = 0;
+  mode: Mode = 'walk';
+  /** Whether they may be taken away: nothing more will happen to them. */
+  done = false;
+  health = 100;
+  readonly maxHealth = 100;
+  readonly pace: number;
+  /** From 0 to 1. */
+  readonly courage: number;
+  readonly nosy: boolean;
+  readonly helpful: boolean;
+  readonly umbrella: boolean;
+  /** What they hold: `carried.ts` draws it. */
+  holds: 'phone' | undefined;
+  readonly #lane: number;
+  #agent: CrowdAgent | undefined;
+  #filter: WayName = 'calm';
+  readonly #from = new Vector3();
+  readonly #to = new Vector3();
+  #second = false;
+  readonly #velocity = new Vector3();
+  #speed = 0;
+  readonly #way: Waypoint[] = [];
+  #next = 0;
+  /** The waypoint that the agent was sent to. */
+  #sent = -1;
+  #goal: Goal | undefined;
+  /** The crossing that they are on, or -1. */
+  #crossing = -1;
+  #timer = 0;
+  #still = 0;
+  #face: number | undefined;
+  #alarm: { danger: Readonly<Danger>; at: number } | undefined;
+  /** What they are afraid of, or look at. */
+  #danger: Readonly<Danger> | undefined;
+  #report: Readonly<Danger> | undefined;
+  #leader: Pedestrian | undefined;
+  #side = 1;
+  readonly #refuge = new Vector3();
+  #opponent: EntityId | undefined;
+  #blow = 0;
+  /** For `clip`. */
+  #playing: { name: PersonClip; frame: number; rate: number; then: () => void } | undefined;
+  readonly #thrown = new Vector3();
+  #doing: PersonClip | undefined;
+  /** Seconds until they mind being bumped into again. */
+  #sore = 0;
+  readonly #unwatch: () => void;
+
+  constructor(town: Town, person: Person, seed: number) {
+    this.town = town;
+    this.person = person;
+    const random = (this.random = seeded(seed));
+    this.pace = person.role === 'pensioner' ? between(random, 0.8, 1.1) : between(random, 1.15, 1.65);
+    this.courage = random();
+    this.nosy = random() < 0.4;
+    this.helpful = random() < 0.45;
+    this.umbrella = random() < 0.55;
+    // People keep to the left, more or less.
+    this.#lane = between(random, -0.35, 1);
+    person.onRelease = (landing) => { this.#released(landing); };
+    this.#unwatch = town.perception.watch(this);
+    if (!town.world.get(person.entity, 'damageable')) town.world.attach(person.entity, 'damageable', this);
+  }
+
+  get entity(): EntityId {
+    return this.person.entity;
+  }
+
+  get awake(): boolean {
+    return this.mode !== 'dead' && this.mode !== 'clip' && this.mode !== 'held' && this.mode !== 'enter' && this.mode !== 'exit';
+  }
+
+  /** Whether nothing frightens them. */
+  get calm(): boolean {
+    return CALM.has(this.mode);
+  }
+
+  /** Whether they are under an umbrella. */
+  get sheltered(): boolean {
+    return this.umbrella && this.town.raining && (this.mode === 'walk' || this.mode === 'wait' || this.mode === 'follow' || (this.mode === 'busy' && this.kind !== 'shelter'));
+  }
+
+  get speed(): number {
+    return this.#speed;
+  }
+
+  get kind(): SpotKind | undefined {
+    return this.mode === 'busy' ? this.#goal?.spot.kind : undefined;
+  }
+
+  /** The crossing that they are on, or -1. */
+  get crossing(): number {
+    return this.#crossing;
+  }
+
+  // --- Coming and going --------------------------------------------------------------------------
+
+  /** Puts them on a pavement, already on their way. */
+  start(joint: Joint, node?: number): boolean {
+    const goal = node === undefined ? this.town.choose(vector(joint.at), this.random) : undefined;
+    if (!this.#plan(joint, goal, node)) return false;
+    const first = this.#way[0];
+    const last = this.#way.at(-1);
+    if (!first || !last) return false;
+    // On their own line already, not in the middle.
+    const [dx, dz] = [first.x - joint.at[0], first.z - joint.at[2]];
+    const far = Math.hypot(dx, dz) || 1;
+    const width = Math.max(0, (this.town.streets.paths[joint.path]?.width ?? 1) / 2 - 0.45) * this.#lane;
+    this.#put(joint.at[0] + (dz / far) * width, joint.at[1], joint.at[2] - (dx / far) * width, Math.atan2(-dx, -dz));
+    this.#speed = this.pace;
+    return true;
+  }
+
+  /** Puts them somewhere where they have been for a while. */
+  startAt(goal: Goal): void {
+    this.#goal = goal;
+    this.#put(goal.x, goal.y, goal.z, goal.heading);
+    this.#begin(true);
+    this.#timer *= this.random();
+  }
+
+  /** Lets them come out of a door. */
+  startFrom(goal: Goal): void {
+    this.#goal = goal;
+    const [ax, az] = [-Math.sin(goal.heading), -Math.cos(goal.heading)];
+    this.#put(goal.x - ax * 1.1, goal.y, goal.z - az * 1.1, goal.heading);
+    this.mode = 'exit';
+    this.#timer = 1.7 / this.pace;
+  }
+
+  /** Walks along with someone. */
+  startWith(leader: Pedestrian, side: number): void {
+    this.#leader = leader;
+    this.#side = side;
+    const { position, heading } = leader;
+    this.#put(position.x - Math.cos(heading) * side * 0.75, position.y, position.z + Math.sin(heading) * side * 0.75, heading);
+    this.mode = 'follow';
+    this.#speed = leader.speed;
+  }
+
+  /** Runs from the start: someone who was pulled out of a car. */
+  startScared(from: Readonly<Vec3>, source: EntityId | null): void {
+    this.#put(this.person.position.x, this.person.position.y, this.person.position.z, this.person.heading);
+    this.#flee({ kind: 'fight', position: new Vector3().copy(from), loud: 10, source, victim: this.entity, crime: 'vehicleTheft', at: this.town.perception.seconds });
+  }
+
+  #put(x: number, y: number, z: number, heading: number): void {
+    this.position.set(x, y, z);
+    this.#from.copy(this.position);
+    this.#to.copy(this.position);
+    this.heading = heading;
+    this.person.place(this.position, heading);
+  }
+
+  dispose(): void {
+    this.#unwatch();
+    this.#dropAgent();
+    this.#leaveCrossing();
+    this.#leaveGoal();
+    this.town.world.detach(this.entity, 'damageable');
+    this.person.dispose();
+  }
+
+  #leaveGoal(): void {
+    if (this.#goal) this.town.leave(this.#goal);
+    this.#goal = undefined;
+  }
+
+  #leaveCrossing(): void {
+    if (this.#crossing >= 0) this.town.exit(this.#crossing);
+    this.#crossing = -1;
+  }
+
+  #dropAgent(): void {
+    if (this.#agent) this.town.navigation.remove(this.#agent);
+    this.#agent = undefined;
+    this.#sent = -1;
+  }
+
+  // --- Moving ------------------------------------------------------------------------------------
+
+  /** In every fixed step. */
+  step(dt: number): void {
+    const { person, position } = this;
+    if (person.held) {
+      if (this.mode !== 'held') this.#hold();
+      position.copy(person.position);
+      return;
+    }
+    const wasX = position.x;
+    const wasZ = position.z;
+    if (person.led) this.#led(dt);
+    else if (this.mode === 'clip') this.#clip(dt);
+    else if (this.mode === 'evade' || this.mode === 'enter' || this.mode === 'exit' || this.mode === 'settle' || this.mode === 'rise') this.#glide(dt);
+    else if (this.#agent) {
+      // Halfway in the first step after a thought, and all the way in the second.
+      position.lerpVectors(this.#from, this.#to, this.#second ? 1 : 0.5);
+      this.#second = true;
+    } else if (this.mode === 'walk' || this.mode === 'follow') this.#stroll(dt);
+
+    const vx = (position.x - wasX) / dt;
+    const vz = (position.z - wasZ) / dt;
+    const share = Math.min(1, dt * 10);
+    this.#velocity.x += (vx - this.#velocity.x) * share;
+    this.#velocity.z += (vz - this.#velocity.z) * share;
+    this.#speed = Math.sqrt(this.#velocity.x ** 2 + this.#velocity.z ** 2);
+    if (this.mode !== 'clip' && this.mode !== 'dead') {
+      const wanted = this.#speed > 0.35 && this.mode !== 'settle' && this.mode !== 'fight' ? Math.atan2(-this.#velocity.x, -this.#velocity.z) : this.#face;
+      if (wanted !== undefined) this.#turn(wanted, dt);
+    }
+    person.ready = this.mode === 'walk' || this.mode === 'wait' || this.mode === 'busy' || this.mode === 'follow' || this.mode === 'flee' || this.mode === 'watch';
+    person.move(position, this.heading, this.mode === 'clip' ? zero : this.#velocity);
+  }
+
+  #turn(wanted: number, dt: number): void {
+    let left = (wanted - this.heading) % TAU;
+    if (left > Math.PI) left -= TAU;
+    if (left < -Math.PI) left += TAU;
+    const most = (this.calm ? TURN.calm : TURN.scared) * dt;
+    this.heading = (this.heading + Math.min(most, Math.max(-most, left))) % TAU;
+  }
+
+  /** Far from everyone: along the way in a straight line. */
+  #stroll(dt: number): void {
+    const to = this.#way[this.#next];
+    if (!to) return;
+    step.set(to.x - this.position.x, to.y - this.position.y, to.z - this.position.z);
+    const far = Math.hypot(step.x, step.z);
+    if (far > 1e-3) this.position.addScaledVector(step, Math.min(1, (this.pace * dt) / far));
+  }
+
+  /** A metre or two in a straight line, whatever is there. */
+  #glide(dt: number): void {
+    const { position } = this;
+    if (this.mode === 'evade') {
+      step.copy(position).addScaledVector(this.#thrown, dt);
+      this.town.navigation.slide(position, step);
+    } else if (this.mode === 'enter' || this.mode === 'exit') {
+      const way = this.mode === 'enter' ? 1 : -1;
+      const heading = (this.#goal?.heading ?? 0) + (way > 0 ? Math.PI : 0);
+      position.x -= Math.sin(heading) * this.pace * 0.8 * dt;
+      position.z -= Math.cos(heading) * this.pace * 0.8 * dt;
+      this.#face = heading;
+    } else if (this.#goal) {
+      const share = Math.min(1, dt * 5);
+      position.x += (this.#goal.x - position.x) * share;
+      position.z += (this.#goal.z - position.z) * share;
+    }
+  }
+
+  /** Someone such as the car that they get into asks them to come. */
+  #led(dt: number): void {
+    const { led } = this.person;
+    if (!led) return;
+    this.#dropAgent();
+    step.set(this.position.x + led.x * (led.run ? 4 : 1.5) * dt, this.position.y, this.position.z + led.z * (led.run ? 4 : 1.5) * dt);
+    this.town.navigation.slide(this.position, step);
+  }
+
+  #clip(dt: number): void {
+    const playing = this.#playing;
+    if (!playing) return;
+    const clip = this.person.clip(playing.name);
+    const before = playing.frame;
+    playing.frame = Math.min(clip.last, before + clip.rate * playing.rate * dt);
+    clip.root(before, root);
+    const [x0, z0, turn0] = [root.x, root.z, root.turn];
+    clip.root(playing.frame, root);
+    // How far the clip goes in this step, seen from where it is now.
+    const base = this.heading - turn0;
+    const [dx, dz] = [root.x - x0, root.z - z0];
+    step.set(this.position.x + dx * Math.cos(base) + dz * Math.sin(base) + this.#thrown.x * dt, this.position.y, this.position.z - dx * Math.sin(base) + dz * Math.cos(base) + this.#thrown.z * dt);
+    this.#thrown.multiplyScalar(Math.max(0, 1 - 3.2 * dt));
+    this.town.navigation.slide(this.position, step);
+    this.heading = base + root.turn;
+    if (playing.frame >= clip.last) {
+      this.#playing = undefined;
+      playing.then();
+    }
+  }
+
+  // --- Thinking ----------------------------------------------------------------------------------
+
+  /** After every step of the crowd. `middle` is where people are watched from. */
+  think(middle: Readonly<Vec3>): void {
+    if (this.person.held || this.person.led) return;
+    const { position } = this;
+    this.#sore = Math.max(0, this.#sore - BEAT);
+    if (this.#alarm && this.town.perception.seconds >= this.#alarm.at) {
+      const { danger } = this.#alarm;
+      this.#alarm = undefined;
+      this.#react(danger);
+    }
+    const far = Math.hypot(position.x - middle.x, position.z - middle.z);
+    // Those who are afraid do not keep to pavements, so they always need the crowd.
+    const near = far < (this.#agent ? NEAR.out : NEAR.in) || this.mode === 'flee' || this.mode === 'fight';
+    this.person.solid = near && this.mode !== 'dead' && this.mode !== 'enter' && this.mode !== 'exit';
+    this.#carry(near);
+    if (near && !this.#vehicles()) return;
+    this.#timer -= BEAT;
+    switch (this.mode) {
+      case 'walk': this.#walk(); break;
+      case 'wait': this.#wait(); break;
+      case 'follow': this.#follow(); break;
+      case 'settle': if (this.#timer <= 0) this.#begin(false); break;
+      case 'busy': this.#busy(); break;
+      case 'rise': if (this.#timer <= 0) this.go(); break;
+      case 'enter': if (this.#timer <= 0) this.done = true; break;
+      case 'exit':
+        if (this.#timer <= 0) {
+          this.#face = undefined;
+          this.go();
+        }
+        break;
+      case 'flee': this.#run(); break;
+      case 'cower':
+        if (this.#timer <= 0 && this.#danger) this.#flee(this.#danger);
+        break;
+      case 'surrender':
+        if (this.#timer <= 0 && this.#danger) this.#flee(this.#danger);
+        break;
+      case 'watch': this.#watch(); break;
+      case 'call':
+        if (this.#timer <= 0) this.#say();
+        break;
+      case 'fight': this.#fight(); break;
+      case 'evade':
+        if (this.#timer <= 0) this.#shaken();
+        break;
+      default: break;
+    }
+  }
+
+  /** Whether they stand in the crowd, which moves them and lets others walk round them. */
+  #carry(near: boolean): void {
+    const stands = this.mode === 'busy' || this.mode === 'wait' || this.mode === 'watch' || this.mode === 'call' || this.mode === 'cower' || this.mode === 'surrender';
+    const walks = this.mode === 'walk' || this.mode === 'follow' || this.mode === 'flee' || this.mode === 'fight';
+    // Someone on a bench is not in anyone's way.
+    const wanted = near && (walks || (stands && this.#goal?.spot.kind !== 'sit'));
+    if (!wanted) {
+      if (this.#agent) this.#dropAgent();
+      return;
+    }
+    if (!this.#agent) {
+      const { navigation } = this.town;
+      this.#agent = navigation.add(this.position, this.#filter) ?? navigation.add(this.position, 'free');
+      if (!this.#agent) return;
+      const { raw } = this.#agent;
+      raw.set_vel(0, this.#velocity.x);
+      raw.set_vel(2, this.#velocity.z);
+      this.#to.copy(this.position);
+    }
+    const { raw } = this.#agent;
+    this.#from.copy(this.position);
+    // Those in their place are not pushed out of it.
+    if (stands && this.#goal && this.mode === 'busy') this.#to.copy(this.position);
+    else this.#to.set(raw.get_npos(0), raw.get_npos(1), raw.get_npos(2));
+    this.#second = false;
+  }
+
+  #pace(speed: number): void {
+    if (this.#agent) this.#agent.maxSpeed = speed;
+  }
+
+  /** Stands where they are. */
+  #halt(): void {
+    this.#agent?.resetMoveTarget();
+    this.#sent = -1;
+    this.#way.length = 0;
+    this.#next = 0;
+    this.#still = 0;
+  }
+
+  /** Chooses somewhere to go, and goes. */
+  go(within?: readonly [number, number]): void {
+    this.#leaveGoal();
+    this.#clear();
+    this.mode = 'walk';
+    const { town, position } = this;
+    const joint = town.router.nearest(position.x, position.y, position.z);
+    if (!joint) {
+      this.done = true;
+      return;
+    }
+    if (!this.#plan(joint, town.choose(position, this.random, within)) && !this.#plan(joint)) this.done = true;
+  }
+
+  #plan(joint: Joint, goal?: Goal, node?: number): boolean {
+    const { town } = this;
+    const to = goal?.spot.node ?? node ?? town.anywhere(vector(joint.at), this.random);
+    this.#leaveCrossing();
+    if (to === undefined || !town.router.way(joint, to, this.#lane, this.random, this.#way)) {
+      if (goal) town.leave(goal);
+      return false;
+    }
+    this.#goal = goal;
+    if (goal) this.#way.push({ x: goal.x, y: goal.y, z: goal.z, crossing: -1 });
+    this.#next = 0;
+    this.#sent = -1;
+    this.#still = 0;
+    return true;
+  }
+
+  #walk(): void {
+    const to = this.#way[this.#next];
+    if (!to) {
+      if (this.#goal) this.#arrive();
+      else this.go();
+      return;
+    }
+    if (to.crossing >= 0 && this.#crossing !== to.crossing) {
+      this.#leaveCrossing();
+      this.mode = 'wait';
+      this.#timer = 0;
+      this.#still = 0;
+      this.#agent?.resetMoveTarget();
+      this.#sent = -1;
+      return;
+    }
+    const last = this.#next === this.#way.length - 1;
+    const far = Math.hypot(to.x - this.position.x, to.z - this.position.z);
+    if (far < (last ? 0.45 : this.#agent ? 1.1 : 0.1)) {
+      if (to.crossing >= 0) this.#leaveCrossing();
+      this.#next++;
+      if (this.#filter === 'back') this.#use('calm');
+      return;
+    }
+    // Someone else stands in the last metre.
+    if (last && this.#goal && far < 1.6 && this.#still > 0.8) {
+      this.#next++;
+      return;
+    }
+    this.#pace(this.#crossing >= 0 ? this.pace * 1.2 : this.town.raining && !this.umbrella ? this.pace * 1.35 : this.pace);
+    this.#head(to);
+    this.#stuck();
+  }
+
+  #use(filter: WayName): void {
+    if (this.#filter === filter) return;
+    this.#filter = filter;
+    // The crowd reads it when someone joins.
+    this.#dropAgent();
+  }
+
+  #head(to: Readonly<Vec3>): void {
+    if (!this.#agent || this.#sent === this.#next) return;
+    this.#sent = this.#next;
+    if (!this.town.navigation.go(this.#agent, to, this.#filter) && !this.town.navigation.go(this.#agent, to, 'free')) this.#next++;
+  }
+
+  /** Does something about it when they get nowhere. */
+  #stuck(): void {
+    if (!this.#agent) return;
+    this.#still = this.#speed < 0.25 ? this.#still + BEAT : Math.max(0, this.#still - BEAT * 2);
+    if (this.#still < 2.5) return;
+    this.#still = 0;
+    const next = this.#way[this.#next + 1];
+    if (next && next.crossing < 0 && this.#crossing < 0 && this.random() < 0.6) this.#next++;
+    else this.go();
+  }
+
+  #wait(): void {
+    const to = this.#way[this.#next];
+    if (!to) {
+      this.mode = 'walk';
+      return;
+    }
+    this.#face = Math.atan2(-(to.x - this.position.x), -(to.z - this.position.z));
+    this.#still += BEAT;
+    if (this.#still > 3 && !this.#doing && this.random() < 0.004) this.#do('phone-text');
+    if (this.#timer > 0) return;
+    // Not everyone sees the light change at the same moment.
+    this.#timer = between(this.random, 0.12, 0.5);
+    if (!this.town.canCross(to.crossing, this.position, to, this.pace * 1.2, Math.max(0, 1 - this.#still / 20))) return;
+    this.#clear();
+    this.#crossing = to.crossing;
+    this.town.enter(to.crossing);
+    this.#face = undefined;
+    this.#still = 0;
+    this.mode = 'walk';
+  }
+
+  #follow(): void {
+    const leader = this.#leader;
+    if (!leader || leader.done || leader.mode === 'dead' || (!leader.calm && leader.mode !== 'enter')) {
+      this.#leader = undefined;
+      this.go();
+      return;
+    }
+    const { position, heading } = leader;
+    // Beside them, and a little behind where there is no room.
+    const lead = leader.speed * 0.8;
+    const to = refuge.set(
+      position.x - Math.cos(heading) * this.#side * 0.72 - Math.sin(heading) * lead, position.y, position.z + Math.sin(heading) * this.#side * 0.72 - Math.cos(heading) * lead,
+    );
+    const far = Math.hypot(to.x - this.position.x, to.z - this.position.z) - lead;
+    if (leader.mode === 'enter') {
+      const door = leader.#goal;
+      if (door) {
+        this.#goal = this.town.take(door.spot);
+        if (this.#goal) {
+          this.#leader = undefined;
+          this.#arrive();
+          return;
+        }
+      }
+    }
+    if (this.#crossing !== leader.crossing) {
+      this.#leaveCrossing();
+      this.#crossing = leader.crossing;
+      if (this.#crossing >= 0) this.town.enter(this.#crossing);
+    }
+    if (leader.speed < 0.3 && far < 0.9) {
+      this.#agent?.resetMoveTarget();
+      this.#face = Math.atan2(-(position.x - this.position.x), -(position.z - this.position.z));
+      if (!this.#doing && this.random() < 0.01) this.#do(this.random() < 0.7 ? 'talk' : 'laugh');
+      return;
+    }
+    if (this.#doing) this.#clear();
+    this.#face = undefined;
+    if (!this.#agent) {
+      this.position.lerp(refuge.set(to.x + Math.sin(heading) * lead, to.y, to.z + Math.cos(heading) * lead), 0.2);
+      return;
+    }
+    this.#pace(Math.min(3.4, Math.max(0.4, leader.speed + far * 0.7)));
+    if (this.#timer > 0) return;
+    this.#timer = 0.25;
+    this.town.navigation.go(this.#agent, to, this.#filter);
+  }
+
+  // --- Being somewhere ---------------------------------------------------------------------------
+
+  #arrive(): void {
+    const goal = this.#goal;
+    if (!goal) return;
+    this.#halt();
+    this.#dropAgent();
+    if (goal.spot.kind === 'door') {
+      this.mode = 'enter';
+      this.#timer = 1.5 / (this.pace * 0.8);
+      return;
+    }
+    this.mode = 'settle';
+    this.#face = goal.heading;
+    this.#timer = 0.7;
+  }
+
+  /** They are there. `already`: and have been for a while. */
+  #begin(already: boolean): void {
+    const goal = this.#goal;
+    if (!goal) return;
+    this.mode = 'busy';
+    this.#face = goal.heading;
+    const { kind } = goal.spot;
+    this.#timer = between(this.random, ...(STAY[kind] ?? [20, 80]));
+    if (kind === 'sit') {
+      if (already) this.person.animator.play('sit', { hold: true, blend: 0 });
+      else this.person.animator.play('sit-down', { hold: true });
+      this.#blow = already ? 0 : 1.9;
+    } else this.#blow = already ? 0 : 1;
+  }
+
+  #busy(): void {
+    const kind = this.#goal?.spot.kind;
+    if (!kind) return;
+    const { animator } = this.person;
+    if (this.#timer <= 0 || (this.town.raining && kind === 'sit')) {
+      this.#clear();
+      if (kind === 'sit') {
+        animator.play('stand-up');
+        this.mode = 'rise';
+        this.#timer = 1.7;
+      } else this.go();
+      return;
+    }
+    // The next thing to do.
+    if ((this.#blow -= BEAT) > 0) return;
+    this.#blow = between(this.random, 6, 18);
+    if (kind === 'sit') {
+      if (animator.isPlaying('sit-down')) animator.play('sit', { hold: true });
+      if (this.random() < 0.35) this.#do('phone-text');
+      else this.#undo();
+      return;
+    }
+    const list = DOINGS[kind];
+    this.#undo();
+    const doing = list?.[Math.floor(this.random() * list.length)];
+    if (doing) this.#do(doing);
+  }
+
+  /** Something for the arms, on top of whatever the legs do. */
+  #do(clip: PersonClip): void {
+    this.#doing = clip;
+    this.holds = clip === 'phone-talk' || clip === 'phone-text' ? 'phone' : undefined;
+    this.person.animator.play(clip, { over: 'upper', blend: 0.4 });
+  }
+
+  #undo(): void {
+    this.holds = undefined;
+    if (!this.#doing) return;
+    this.#doing = undefined;
+    this.person.animator.stop('layer');
+  }
+
+  /** Nothing in their hands, and nothing on their mind. */
+  #clear(): void {
+    this.#undo();
+    const { animator } = this.person;
+    animator.stop('body');
+    animator.stance = 'none';
+    animator.crouched = false;
+    animator.lookAt = undefined;
+    this.#face = undefined;
+  }
+
+  // --- Being afraid ------------------------------------------------------------------------------
+
+  /** Something happened that they may have noticed. */
+  notice(danger: Readonly<Danger>): void {
+    if (!this.awake || danger.source === this.entity || danger.victim === this.entity) return;
+    const { perception } = this.town;
+    const far = this.position.distanceTo(danger.position);
+    const heard = perception.hears(this.position, danger);
+    if (!heard && (far > perception.range || !perception.sees(this.position, this.heading, step.copy(danger.position).setY(danger.position.y + 1)))) return;
+    if (this.#alarm) return;
+    // Sound takes its time, and so does understanding what it was.
+    const wait = this.mode === 'flee' ? 0 : between(this.random, 0.15, 0.75) + (heard ? far / 340 : 0);
+    this.#alarm = { danger, at: perception.seconds + wait };
+  }
+
+  #react(danger: Readonly<Danger>): void {
+    if (!this.awake || this.mode === 'fight') return;
+    const far = this.position.distanceTo(danger.position);
+    const { perception } = this.town;
+    const { kind, crime, source } = danger;
+    if (crime && source !== null && this.helpful && far < perception.range) this.#report = danger;
+    if (kind === 'gunfire' || kind === 'explosion') {
+      if (this.mode === 'cower' && this.random() < 0.8) {
+        this.#timer = Math.max(this.#timer, 2);
+        return;
+      }
+      if (this.mode !== 'flee' && far < 30 && this.random() < (this.person.role === 'pensioner' ? 0.35 : 0.13)) this.#cower(danger);
+      else this.#flee(danger);
+      return;
+    }
+    if (this.mode === 'flee' || this.mode === 'cower' || this.mode === 'surrender') return;
+    if (kind === 'body' && far < 25 && this.random() < 0.45) this.#flee(danger);
+    else if (kind === 'fight' && far < 6 && this.random() < 0.5) this.#flee(danger);
+    else if (this.#report === danger && far > 9) this.#call(danger);
+    else if (this.nosy && far < 32) this.#look(danger);
+    else if (this.mode === 'walk' || this.mode === 'wait') this.person.animator.lookAt = danger.position;
+  }
+
+  /** What they were doing is over. */
+  #startle(): void {
+    this.#clear();
+    this.#leaveGoal();
+    this.#leader = undefined;
+    this.#halt();
+  }
+
+  #flee(danger: Readonly<Danger>): void {
+    const again = this.mode === 'flee';
+    this.#danger = danger;
+    if (again && this.position.distanceTo(danger.position) > 25) return;
+    this.#startle();
+    this.#leaveCrossing();
+    this.#use('free');
+    this.mode = 'flee';
+    this.person.animator.stance = 'panic';
+    this.#escape();
+  }
+
+  /** Picks somewhere further away, or a shop to hide in. */
+  #escape(): void {
+    const { town, position } = this;
+    const from = this.#danger?.position ?? position;
+    let most = -Infinity;
+    const away = Math.hypot(position.x - from.x, position.z - from.z) || 1;
+    const [ax, az] = [(position.x - from.x) / away, (position.z - from.z) / away];
+    const judge = (x: number, y: number, z: number, bonus: number): void => {
+      const [dx, dz] = [x - position.x, z - position.z];
+      const far = Math.hypot(dx, dz);
+      if (far < 4 || far > 75 || Math.abs(y - position.y) > 8) return;
+      // Nobody runs towards it.
+      const right = away < 3 ? 1 : (dx * ax + dz * az) / far;
+      const score = Math.hypot(x - from.x, z - from.z) - far * 0.5 + right * 25 + bonus + this.random() * 18 - (right < 0 ? 60 : 0);
+      if (score > most) {
+        most = score;
+        refuge.set(x, y, z);
+      }
+    };
+    const { nodes, spots } = town.streets;
+    for (let i = 0; i < 14; i++) {
+      const at = nodes[town.nodes[Math.floor(this.random() * town.nodes.length)] ?? -1];
+      if (at) judge(at[0], at[1], at[2], 0);
+    }
+    let door: Goal['spot'] | undefined;
+    for (const number of town.doors) {
+      const spot = spots[number];
+      if (!spot) continue;
+      const far = Math.hypot(spot.at[0] - position.x, spot.at[2] - position.z);
+      if (far > 22) continue;
+      const before = most;
+      judge(spot.at[0], spot.at[1], spot.at[2], 34 - far);
+      if (most > before) door = spot;
+    }
+    if (most === -Infinity) refuge.set(position.x + ax * 20, position.y, position.z + az * 20);
+    this.#leaveGoal();
+    // Only if the door was the best of all.
+    if (door && Math.hypot(refuge.x - door.at[0], refuge.z - door.at[2]) < 0.1) this.#goal = town.take(door);
+    this.#refuge.copy(refuge);
+    this.#sent = -1;
+    this.#timer = 14;
+    this.#still = 0;
+  }
+
+  #run(): void {
+    const danger = this.#danger;
+    const { perception, navigation } = this.town;
+    if (!danger) {
+      this.go();
+      return;
+    }
+    const since = perception.seconds - danger.at;
+    const far = this.position.distanceTo(danger.position);
+    const old = this.person.role === 'pensioner';
+    this.#pace((old ? 2.3 : 3.9 + this.pace) * (since > 12 ? 0.75 : 1));
+    if (this.#agent && this.#sent < 0) {
+      this.#sent = 0;
+      // Whoever cannot get there runs as far as they can.
+      if (!navigation.go(this.#agent, this.#refuge, 'free')) this.#escape();
+    }
+    this.#still = this.#speed < 0.4 ? this.#still + BEAT : 0;
+    const left = Math.hypot(this.#refuge.x - this.position.x, this.#refuge.z - this.position.z);
+    if (this.#goal && left < 0.9) {
+      this.#arrive();
+      this.person.animator.stance = 'none';
+      return;
+    }
+    if (far > SAFE && since > 9) {
+      this.#recover();
+      return;
+    }
+    if (left < 2 || this.#timer <= 0 || this.#still > 0.7) this.#escape();
+  }
+
+  /** It is over, or far away. */
+  #recover(): void {
+    this.#use('back');
+    if (this.#report) {
+      this.#clear();
+      this.#call(this.#report);
+      return;
+    }
+    this.#danger = undefined;
+    this.go();
+  }
+
+  #cower(danger: Readonly<Danger>): void {
+    this.#startle();
+    this.#danger = danger;
+    this.mode = 'cower';
+    this.#timer = between(this.random, 2.5, 7);
+    const { animator } = this.person;
+    animator.stance = 'panic';
+    animator.crouched = true;
+    this.#face = this.#towards(danger.position) + Math.PI;
+  }
+
+  #towards({ x, z }: Readonly<Vec3>): number {
+    return Math.atan2(-(x - this.position.x), -(z - this.position.z));
+  }
+
+  /** Someone points a gun at them. */
+  threaten(source: EntityId, from: Vector3): void {
+    if (!this.awake || this.mode === 'surrender' || this.mode === 'flee' || this.mode === 'cower') return;
+    const danger: Danger = { kind: 'gunfire', position: from.clone(), loud: 0, source, victim: this.entity, crime: 'assault', at: this.town.perception.seconds };
+    if (this.random() < 0.45) {
+      this.#flee(danger);
+      return;
+    }
+    this.#startle();
+    this.#danger = danger;
+    this.mode = 'surrender';
+    this.#timer = between(this.random, 3, 6);
+    this.#face = this.#towards(from);
+    this.#do('hands-up');
+  }
+
+  /** Stands and stares, or films it. */
+  #look(danger: Readonly<Danger>): void {
+    this.#startle();
+    this.#danger = danger;
+    this.mode = 'watch';
+    this.#timer = between(this.random, 8, 20);
+    this.person.animator.lookAt = danger.position;
+    if (this.random() < 0.75) this.#do('phone-text');
+  }
+
+  #watch(): void {
+    const danger = this.#danger;
+    if (!danger || this.#timer <= 0) {
+      this.go();
+      return;
+    }
+    this.#face = this.#towards(danger.position);
+    if (this.position.distanceTo(danger.position) < 4.5) this.#flee(danger);
+  }
+
+  #call(danger: Readonly<Danger>): void {
+    this.#startle();
+    this.#danger = this.#report = danger;
+    this.mode = 'call';
+    this.#timer = between(this.random, 6, 10);
+    this.#face = this.#towards(danger.position);
+    this.#do('phone-talk');
+  }
+
+  /** The police have answered. */
+  #say(): void {
+    const danger = this.#report;
+    this.#report = undefined;
+    if (danger?.crime && danger.source !== null) witnesses.call({ caller: this.entity, crime: danger.crime, offender: danger.source, position: danger.position });
+    this.go();
+  }
+
+  // --- Being hurt --------------------------------------------------------------------------------
+
+  applyDamage(hit: Readonly<DamageHit>): void {
+    if (this.health <= 0) return;
+    const { events } = this.town.world;
+    const lost = Math.min(this.health, hit.amount * (bodyParts[hit.bodyPart ?? ''] ?? 1));
+    this.health -= lost;
+    events.emit('damage', { target: this.entity, hit, healthLost: lost });
+    if (this.health <= 0) {
+      this.health = 0;
+      this.#die(hit);
+      events.emit('death', { entity: this.entity, killer: hit.source, cause: hit.type, position: this.position });
+      return;
+    }
+    if (!this.awake) return;
+    this.person.animator.play(hit.bodyPart === 'head' ? 'hit-head' : hit.type === 'bullet' ? 'hit-shoulder' : 'hit-body', { over: 'added' });
+    const from = this.#at(hit.source) ?? hit.point;
+    const danger: Danger = { kind: hit.type === 'melee' ? 'fight' : 'gunfire', position: new Vector3().copy(from), loud: 10, source: hit.source, victim: this.entity, crime: 'assault', at: this.town.perception.seconds };
+    if (hit.type === 'melee' && hit.source !== null && this.courage > 0.62 && this.health > 35 && this.person.role !== 'pensioner') this.#defend(hit.source);
+    else if (this.mode !== 'fight') this.#flee(danger);
+    else if (this.health < 35) this.#flee(danger);
+  }
+
+  #at(entity: EntityId | null | undefined): Readonly<Vec3> | undefined {
+    return entity === null || entity === undefined ? undefined : this.town.world.get(entity, 'transform')?.position;
+  }
+
+  #defend(opponent: EntityId): void {
+    if (this.mode === 'fight') return;
+    this.#startle();
+    this.#leaveCrossing();
+    this.#use('free');
+    this.mode = 'fight';
+    this.#opponent = opponent;
+    this.person.animator.stance = 'fists';
+    this.#timer = 25;
+    this.#blow = 0.7;
+  }
+
+  #fight(): void {
+    const { world } = this.town;
+    const opponent = this.#opponent;
+    const at = this.#at(opponent);
+    const target = opponent === undefined ? undefined : world.get(opponent, 'damageable');
+    const far = at ? Math.hypot(at.x - this.position.x, at.z - this.position.z) : Infinity;
+    if (!at || opponent === undefined || far > 9 || this.#timer <= 0 || target?.health === 0) {
+      this.#opponent = undefined;
+      this.#use('back');
+      this.go();
+      return;
+    }
+    this.#face = this.#towards(at);
+    const { animator } = this.person;
+    const before = this.#blow;
+    this.#blow -= BEAT;
+    if (far > 1.15) {
+      this.#pace(far > 3 ? 4 : 1.8);
+      if (this.#agent && Math.floor(before * 4) !== Math.floor(this.#blow * 4)) this.town.navigation.go(this.#agent, at, 'free');
+      return;
+    }
+    this.#agent?.resetMoveTarget();
+    if (this.#blow < 0) {
+      this.#blow = between(this.random, 0.9, 1.6);
+      animator.play(this.random() < 0.5 ? 'punch-left' : 'punch-right', { over: 'upper', rate: 1.2 });
+      this.#landed = 0.4;
+    }
+    if (this.#landed > 0 && (this.#landed -= BEAT) <= 0 && far < 1.3) {
+      const hit = { amount: 7, type: 'melee', source: this.entity, point: at, impulse: { x: -Math.sin(this.heading) * 30, y: 0, z: -Math.cos(this.heading) * 30 } } as const;
+      target?.applyDamage(hit);
+    }
+  }
+
+  /** Seconds until a blow lands. */
+  #landed = 0;
+
+  #die({ point, impulse, type }: Readonly<DamageHit>): void {
+    const falling = this.mode === 'clip' ? this.#playing : undefined;
+    if (!falling) this.#startle();
+    this.#leaveCrossing();
+    this.#dropAgent();
+    // Shot in the back, they fall on their face.
+    const [dx, dz] = [this.position.x - point.x || impulse.x, this.position.z - point.z || impulse.z];
+    const front = dx * -Math.sin(this.heading) + dz * -Math.cos(this.heading) > 0;
+    if (falling) {
+      falling.then = () => { this.mode = 'dead'; };
+      return;
+    }
+    this.#act(type === 'collision' ? 'knocked-down' : front ? 'death-front' : 'death-back', () => { this.mode = 'dead'; }, 1.15);
+  }
+
+  #act(name: PersonClip, then: () => void, rate = 1): void {
+    this.#dropAgent();
+    this.mode = 'clip';
+    this.#playing = { name, frame: 0, rate, then };
+    this.person.animator.play(name, { hold: true, rate, blend: 0.15 });
+  }
+
+  // --- Vehicles ----------------------------------------------------------------------------------
+
+  /** Gets out of the way of vehicles. Returns false if they can think of nothing else now. */
+  #vehicles(): boolean {
+    const { mode, position } = this;
+    if (mode === 'dead' || mode === 'enter' || mode === 'exit') return true;
+    const { cars } = this.town;
+    const touched = cars.touching(position, RADIUS, push);
+    if (touched) {
+      if (touched.speed > 2 && this.#comes(touched)) {
+        if (mode !== 'clip') this.#knock(touched);
+        return false;
+      }
+      if (mode !== 'clip') {
+        // Round it, as round anything else that is in the way.
+        this.#to.x += push.x;
+        this.#to.z += push.z;
+        this.#agent?.raw.set_npos(0, this.#to.x);
+        this.#agent?.raw.set_npos(2, this.#to.z);
+      }
+    }
+    if (mode === 'clip' || mode === 'evade' || mode === 'settle' || mode === 'rise') return true;
+    const { seconds, car } = cars.until(position, 0.35, 1.1);
+    if (!car || car.speed < 3.5) return true;
+    // Those on a crossing expect drivers to brake for them.
+    if (this.#crossing >= 0 && seconds > 0.75) return true;
+    if (this.#sore > 0 || this.random() > 0.35) return true;
+    this.#dodge(car, seconds);
+    return false;
+  }
+
+  /** Whether a vehicle moves towards them. */
+  #comes(car: Readonly<Car>): boolean {
+    return (this.position.x - car.x) * car.vx + (this.position.z - car.z) * car.vz > 0;
+  }
+
+  #dodge(car: Readonly<Car>, seconds: number): void {
+    const [ux, uz] = [car.vx / car.speed, car.vz / car.speed];
+    const side = (this.position.x - car.x) * -uz + (this.position.z - car.z) * ux > 0 ? 1 : -1;
+    const [wx, wz] = [-uz * side, ux * side];
+    this.#startle();
+    this.#leaveCrossing();
+    this.#dropAgent();
+    this.#sore = 6;
+    this.#danger = { kind: 'fight', position: new Vector3(car.x, car.y, car.z), loud: 0, source: car.driver, victim: this.entity, crime: undefined, at: this.town.perception.seconds };
+    if (car.speed > 8 && seconds < 0.8 && this.random() < 0.55 && this.person.role !== 'pensioner') {
+      // Head first, to the side.
+      this.heading = Math.atan2(-wx, -wz);
+      this.#thrown.set(0, 0, 0);
+      this.#act('car-dive', () => { this.#act('get-up-front', () => { this.#shaken(); }, 1.6); }, 1.5);
+      return;
+    }
+    this.mode = 'evade';
+    this.#timer = 0.55;
+    this.#thrown.set(wx * 3.6, 0, wz * 3.6);
+    this.person.animator.stance = 'panic';
+  }
+
+  /** What they do after a narrow escape. */
+  #shaken(): void {
+    const danger = this.#danger;
+    this.#clear();
+    if (danger && this.random() < 0.4) {
+      this.#flee(danger);
+      return;
+    }
+    this.#use('back');
+    if (!danger) {
+      this.go();
+      return;
+    }
+    // Tells the driver what they think of it.
+    this.#halt();
+    this.mode = 'watch';
+    this.#danger = danger;
+    this.#timer = between(this.random, 2, 4);
+    this.#do(this.random() < 0.6 ? 'argue' : 'point');
+  }
+
+  #knock(car: Readonly<Car>): void {
+    this.#startle();
+    this.#leaveCrossing();
+    const { speed } = car;
+    this.heading = Math.atan2(car.vx, car.vz);
+    this.#thrown.set(car.vx, 0, car.vz).multiplyScalar(Math.min(1, 9 / speed));
+    const impulse = { x: car.vx * 70, y: 40, z: car.vz * 70 };
+    this.#act('knocked-down', () => { this.#lie(); }, 1.25);
+    this.applyDamage({ amount: Math.max(4, (speed - 3) * 8), type: 'collision', source: car.driver, point: new Vector3(car.x, car.y + 0.6, car.z), impulse });
+  }
+
+  /** On the ground. */
+  #lie(): void {
+    if (this.health <= 0) {
+      this.mode = 'dead';
+      return;
+    }
+    this.#act('get-up-back', () => {
+      this.#clear();
+      this.#danger ??= { kind: 'fight', position: this.position.clone(), loud: 0, source: null, victim: this.entity, crime: undefined, at: this.town.perception.seconds };
+      this.#flee(this.#danger);
+    });
+  }
+
+  /** The player runs into them. */
+  bump(speed: number): void {
+    if (this.#sore > 0 || !this.calm) return;
+    this.#sore = 3;
+    this.person.animator.play('hit-shoulder', { over: 'added', strength: Math.min(1, speed / 6) });
+    this.person.animator.lookAt = this.town.player;
+    if (speed > 4.5 && this.random() < 0.5 && (this.mode === 'walk' || this.mode === 'wait')) this.#do('argue');
+  }
+
+  // --- In others' hands --------------------------------------------------------------------------
+
+  #hold(): void {
+    this.#startle();
+    this.#leaveCrossing();
+    this.#dropAgent();
+    this.#playing = undefined;
+    this.mode = 'held';
+  }
+
+  #released({ feet, stunned = 0 }: Readonly<Landing>): void {
+    this.position.copy(feet);
+    this.#from.copy(this.position);
+    this.#to.copy(this.position);
+    this.heading = this.person.heading;
+    if (this.health <= 0) {
+      this.mode = 'dead';
+      return;
+    }
+    const danger: Danger = { kind: 'fight', position: this.town.player.clone(), loud: 0, source: this.town.world.player, victim: this.entity, crime: 'vehicleTheft', at: this.town.perception.seconds };
+    this.#danger = danger;
+    if (stunned > 0) this.#act('get-up-back', () => { this.#flee(danger); });
+    else this.#flee(danger);
+  }
+}
+
+const zero = new Vector3();
+const refuge = new Vector3();
+const vector = ([x, y, z]: readonly [number, number, number]): Vec3 => ({ x, y, z });

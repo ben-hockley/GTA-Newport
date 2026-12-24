@@ -16,7 +16,6 @@ import { graphics } from '../../engine/graphics.ts';
 import { loadSystems, systems } from '../../engine/registry.ts';
 import { loadDistricts, override } from '../../world/props/districts.ts';
 import { dressStreets } from '../../world/props/streets.ts';
-import type { Profiles } from '../../world/roads/layout.ts';
 import { loadRoads } from '../../world/roads/load.ts';
 import { Surface } from '../../world/roads/surface.ts';
 import { allChunks, CHUNK_SIZE } from '../../world/streaming/grid.ts';
@@ -117,7 +116,7 @@ async function start(): Promise<NavBuilder> {
     async shelters() {
       const { default: profiles } = await import('../../../data/terrain/profiles.json');
       const map = { districts, landmarks: landmarks.landmarks, rail, river, roads } as unknown as MapData;
-      return override(dressStreets(map, profiles as unknown as Profiles).placements, await loadDistricts()).filter(({ prop }) => prop === 'bus-shelter').map(({ x, z, turn }) => ({ x, z, turn }));
+      return override(dressStreets(map, profiles).placements, await loadDistricts()).filter(({ prop }) => prop === 'bus-shelter').map(({ x, z, turn }) => ({ x, z, turn }));
     },
     async build(x, z) {
       const side = SQUARE * TILE;

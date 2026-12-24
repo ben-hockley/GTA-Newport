@@ -6,7 +6,7 @@ import { Flag, MAX_POLYS, ORIGIN, TILE, unpack } from '../../src/ai/crowd/grid.t
 import type { Point, SpotKind, StreetCrossing, StreetPath, Streets, StreetSpot } from '../../src/ai/crowd/streets.ts';
 import { borderPoints, contains } from '../map/geometry.ts';
 import { loadMap } from '../map/load.ts';
-import type { WalkFile } from '../roads/types.ts';
+import type { WalkFile, WalkPath } from '../roads/types.ts';
 
 const data = new URL('../../data/', import.meta.url);
 export const crowdFolder = new URL('generated/crowd/', data);
@@ -68,6 +68,24 @@ export function wayBetween(query: NavMeshQuery, [ax, ay, az]: Point, [bx, by, bz
   return long > Math.hypot(ax - bx, az - bz) * 1.5 + 6 ? undefined : path.map(({ x, y, z }) => [x, y, z]);
 }
 
+/** Metres from the middle of a side of a pedestrian street towards the middle of the street. */
+const INWARDS = 1.5;
+
+/** Streets without cars have a path along each side. People use the middle as well, so both reach there. */
+function widened(path: WalkPath, all: readonly WalkPath[]): { width: number; points: Point[] } {
+  const other = (id: string): string => id.replace(/(left|right)$/, (side) => (side === 'left' ? 'right' : 'left'));
+  const partner = all.find(({ from, to }) => from === other(path.from) && to === other(path.to));
+  if (!partner) return path;
+  const points = path.points.map((point, i): Point => {
+    // The ends belong to other paths too.
+    if (i === 0 || i === path.points.length - 1) return point;
+    const across = partner.points.reduce((best, each) => (Math.hypot(each[0] - point[0], each[2] - point[2]) < Math.hypot(best[0] - point[0], best[2] - point[2]) ? each : best));
+    const far = Math.hypot(across[0] - point[0], across[2] - point[2]) || 1;
+    return [round(point[0] + ((across[0] - point[0]) / far) * INWARDS), point[1], round(point[2] + ((across[2] - point[2]) / far) * INWARDS)];
+  });
+  return { width: path.width + INWARDS * 2, points };
+}
+
 export interface Shelter {
   x: number;
   z: number;
@@ -84,7 +102,9 @@ export function buildStreets(query: NavMeshQuery, shelters: readonly Shelter[]):
   const nodeNumber = new Map(walk.nodes.map(({ id }, i) => [id, i]));
   const crossings = walk.crossings.map(({ id, kind, depth, node, phase, phases }): StreetCrossing => ({ id, kind, depth, ...(phase !== undefined && phases !== undefined && { node: node ?? id, phase, phases }) }));
   const crossingNumber = new Map(crossings.map(({ id }, i) => [id, i]));
-  let paths = walk.paths.map(({ from, to, width, points, crossing }): StreetPath => {
+  let paths = walk.paths.map((each): StreetPath => {
+    const { from, to, crossing } = each;
+    const { width, points } = each.kind === 'pedestrian' ? widened(each, walk.paths) : each;
     const middle = points[Math.floor(points.length / 2)] ?? [0, 0, 0];
     const number = crossing === undefined ? undefined : crossingNumber.get(crossing);
     return { from: nodeNumber.get(from) ?? 0, to: nodeNumber.get(to) ?? 0, width, district: districtAt(middle), ...(number !== undefined && { crossing: number }), points };

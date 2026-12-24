@@ -11,7 +11,7 @@ import type { Person, SharedMesh } from '../appearance/person.ts';
 import { Pool } from './pool.ts';
 
 /** Most people at once. */
-export const PEOPLE = 160;
+export const PEOPLE = 200;
 /** Most people at the middle level of detail. The rest have the coarsest. */
 const CLOSER = 44;
 /** Vertices kept for one person at each level. A test compares them with what people have. */
@@ -253,7 +253,7 @@ export class CrowdMesh implements SharedMesh {
   }
 }
 
-const turned = (q: V4, p: V3): V3 => p.add(cross(q.xyz, cross(q.xyz, p).add(p.mul(q.w))).mul(2)) as V3;
+const turned = (q: V4, p: V3): V3 => p.add(cross(q.xyz, cross(q.xyz, p).add(p.mul(q.w))).mul(2));
 
 /** The place of a vertex in the world. Working it out turns the normal as well. */
 function skin(bones: StorageBufferAttribute, places: StorageBufferAttribute): { position: V3; moved: V3 } {
@@ -262,17 +262,17 @@ function skin(bones: StorageBufferAttribute, places: StorageBufferAttribute): { 
   const who = attribute<'uint'>('who', 'uint');
   const joints = attribute<'uvec4'>('skinIndex', 'uvec4');
   const weights = attribute<'vec4'>('skinWeight', 'vec4');
-  const place = (row: number): V4 => placeRows.element(who.mul(3).add(row)) as unknown as V4;
+  const place = (row: number): V4 => placeRows.element(who.mul(3).add(row));
   const position = Fn(() => {
     const row = (n: number): V4 => {
-      const of = (joint: Node<'uint'>, weight: Node<'float'>): V4 => (boneRows.element(who.mul(BONES.length).add(joint).mul(3).add(n)) as unknown as V4).mul(weight) as V4;
-      return of(joints.x, weights.x).add(of(joints.y, weights.y)).add(of(joints.z, weights.z)).add(of(joints.w, weights.w)).toVar() as unknown as V4;
+      const of = (joint: Node<'uint'>, weight: Node<'float'>): V4 => (boneRows.element(who.mul(BONES.length).add(joint).mul(3).add(n)) as unknown as V4).mul(weight);
+      return of(joints.x, weights.x).add(of(joints.y, weights.y)).add(of(joints.z, weights.z)).add(of(joints.w, weights.w)).toVar();
     };
     const rows = [row(0), row(1), row(2)] as const;
-    const by = (v: V4): V3 => vec3(rows[0].dot(v), rows[1].dot(v), rows[2].dot(v)) as V3;
+    const by = (v: V4): V3 => vec3(rows[0].dot(v), rows[1].dot(v), rows[2].dot(v));
     const turn = place(1).toVar() as unknown as V4;
-    normalLocal.assign(turned(turn, by(vec4(normalLocal, 0) as V4)));
-    return turned(turn, by(vec4(positionGeometry, 1) as V4)).add(place(0).xyz);
+    normalLocal.assign(turned(turn, by(vec4(normalLocal, 0))));
+    return turned(turn, by(vec4(positionGeometry, 1))).add(place(0).xyz);
   })() as unknown as V3;
-  return { position, moved: place(2).xyz as V3 };
+  return { position, moved: place(2).xyz };
 }
