@@ -32,6 +32,7 @@ import {
 } from 'three/tsl';
 import { Color, MeshStandardNodeMaterial, type Node, type Texture, Vector3 } from 'three/webgpu';
 import type { MaterialOptions } from '../../engine/materials.ts';
+import { rainState, rings, trickles } from '../../engine/rain.ts';
 import type { MaterialSettings } from './library.ts';
 
 /** Shared by every material. The weather writes to it. */
@@ -194,15 +195,16 @@ export function createSurface(
   const film = clamp(wetness.mul(mix(local.a.mul(0.7).add(0.35), float(1), flat)), 0, 1);
   const porous = settings.porosity;
   // Water fills the pores of a rough surface, so less light comes back out, and its colour deepens.
-  const soaked = albedo.mul(mix(1, 0.5, porous)).mul(mix(vec3(1), albedo.div(max(luminance(albedo), 0.001)), 0.2 * porous));
+  const soaked = albedo.mul(mix(float(1), mix(float(0.5), float(0.3), flat), porous)).mul(mix(vec3(1), albedo.div(max(luminance(albedo), 0.001)), 0.2 * porous));
   // Water stands where the ground dips, once there is enough of it.
-  const pool = flat.mul(smoothstep(0.42, 0.6, broad.b.mul(0.45).add(local.a.mul(0.4)).add(cavity.mul(0.25)).add(wetness.mul(0.3)).sub(0.22))).mul(smoothstep(0.45, 0.9, wetness));
+  const pool = flat.mul(smoothstep(0.42, 0.6, broad.b.mul(0.45).add(local.a.mul(0.4)).add(cavity.mul(0.25)).add(wetness.mul(0.36)).sub(0.22))).mul(smoothstep(0.45, 0.9, wetness));
   albedo = mix(albedo, soaked, film);
 
   const dry = clamp(mix(measured.roughness, orm.g, kept).mul(settings.roughness / measured.roughness), 0.08, 1);
   const dusty = mix(dry, 0.95, dirty.mul(0.7));
-  const wet = mix(dusty, mix(0.45, 0.3, flat), film.mul(0.85));
-  const roughness = mix(wet, 0.05, pool);
+  const wet = mix(dusty, mix(0.45, 0.36, flat), film.mul(0.85));
+  // Falling drops ruffle it, also where single rings are too small to see.
+  let roughness: Node<'float'> = mix(wet, rainState.rain.mul(0.06).add(0.05), pool);
 
   // --- Bumps --------------------------------------------------------------------------------------
   const grain = texture(maps.detail, metres.div(DETAIL_METRES));
@@ -215,17 +217,27 @@ export function createSurface(
 
   const material = new MeshStandardNodeMaterial({ name });
   material.colorNode = vec4(clamp(albedo, 0, 0.9), 1);
-  material.roughnessNode = roughness;
   material.metalnessNode = mix(measured.metalness, orm.b, kept).mul(float(1).sub(dirty));
   material.aoNode = occlusion;
+  // Raindrops ring standing water. Smooth paint carries drops and streaks; on brick they sink in.
+  const ringed = rings(positionWorld).mul(flat).mul(pool.mul(0.9).add(film.mul(0.1)));
+  let lean: Node<'vec3'> = vec3(ringed.x, 0, ringed.y);
+  if (porous < 0.2) {
+    const { slope, water } = trickles(plane);
+    const upright = vertical.mul(settings.family === 'metal' ? 0.4 : 0.25);
+    lean = lean.sub(along.mul(slope.x).add(vec3(0, slope.y, 0)).mul(upright));
+    roughness = mix(roughness, 0.08, water.mul(vertical));
+  }
+  const rained = (normal: Node<'vec3'>): Node<'vec3'> => normalize(normal.sub(cameraViewMatrix.mul(vec4(lean, 0)).xyz));
+  material.roughnessNode = roughness;
   if (world) {
     const right = select(isFloor, vec3(1, 0, 0), along);
     const upward = select(isFloor, vec3(0, 0, -1), vec3(0, 1, 0));
     const tangent = tilt.mul(2);
     const normal = right.mul(tangent.x).add(upward.mul(tangent.y)).add(normalWorldGeometry.mul(bumps.z.mul(2).sub(1)));
-    material.normalNode = normalize(cameraViewMatrix.mul(vec4(normal, 0)).xyz);
+    material.normalNode = rained(normalize(cameraViewMatrix.mul(vec4(normal, 0)).xyz));
   } else {
-    material.normalNode = normalMap(vec3(tilt.add(0.5), bumps.z)).xyz;
+    material.normalNode = rained(normalMap(vec3(tilt.add(0.5), bumps.z)).xyz);
   }
   return material;
 }

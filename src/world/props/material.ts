@@ -59,6 +59,7 @@ import {
   Vector4,
   type WebGPURenderer,
 } from 'three/webgpu';
+import { trickles } from '../../engine/rain.ts';
 import { Surface } from './builder.ts';
 import { CLUSTER_INDICES } from './library.ts';
 import barkColor from '../../../assets/props/bark/color.ktx2?url';
@@ -295,14 +296,15 @@ export function createSolidMaterial(buffers: PropBuffers, stream: StorageBufferA
 }
 
 export function createGlassMaterial(buffers: PropBuffers, stream: StorageBufferAttribute, maps: PropTextures): MeshStandardNodeMaterial {
-  const { position, normal, uv, color } = fetchVertex(buffers, stream);
+  const { position, normal, uv, color, height } = fetchVertex(buffers, stream);
   const smears = luminance(texture(maps.stoneColor, uv.mul(0.9)).rgb).div(0.2372);
-  const facing = inView(normalize(normal));
+  const { slope, water } = trickles(vec2(uv.x, height));
+  const facing = inView(normalize(normal.add(vec3(slope.x, slope.y, slope.x).mul(0.5))));
   const edge = float(1).sub(abs(dot(facing, normalize(positionView)))).pow(4);
   const material = new MeshStandardNodeMaterial({ name: 'props-glass', transparent: true, depthWrite: false, side: DoubleSide });
   material.positionNode = position;
   material.normalNode = facing;
-  material.colorNode = vec4(color, smoothstep(0.85, 1.3, smears).mul(0.16).add(0.14).add(edge.mul(0.45)));
+  material.colorNode = vec4(color, smoothstep(0.85, 1.3, smears).mul(0.16).add(0.14).add(edge.mul(0.45)).add(water.mul(0.2)));
   material.roughnessNode = float(0.06);
   material.metalnessNode = float(0);
   return material;

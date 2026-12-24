@@ -10,7 +10,7 @@ With the game running, <http://localhost:5173/dev/lighting> shows a street of ge
 | --- | --- |
 | `view` | `street`, `corner`, `sun`, `above` or `car` |
 | `time`, `season`, `weather` | Hours such as `20.5`, a season, and a name from `Weather` in `src/engine/events.ts` |
-| `wet` | 0 to 1. Follows the weather if left out |
+| `wet`, `rain` | 0 to 1 each. They follow the weather if left out |
 | `car=1` | Sends a plain car past at 100 km/h, to look for trails |
 
 These work here and in the game:

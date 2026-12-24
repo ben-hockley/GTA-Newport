@@ -47,7 +47,7 @@ Call it in `init` or later. It works from any folder. The same name and options 
 | `grime` | 0 clean, 1 normal, 2 neglected |
 | `grimeAttribute` | The mesh has a float attribute `grime`, 0 to 1, for dirt under sills, in corners and along edges |
 
-Rain is one shared value, `surfaceState.wetness` in `src/render/materials/surface.ts`, from 0 to 1. The weather system sets it. Other folders leave it alone.
+Rain is one shared value, `surfaceState.wetness` in `src/render/materials/surface.ts`, from 0 to 1. The weather system sets it. Other folders leave it alone. Drops, streaks and rings come from `src/engine/rain.ts`: see [weather.md](weather.md).
 
 ### Decals
 

@@ -26,7 +26,7 @@ import { graphics } from '../../engine/graphics.ts';
 import { loadSystems, SystemOrder, systems } from '../../engine/registry.ts';
 import { settings } from '../../engine/settings.ts';
 import { clock } from '../../render/sky/clock.ts';
-import { currentSky } from '../../render/sky/sky.system.ts';
+import { holdWeather } from '../../render/weather/weather.system.ts';
 import { streaming } from '../../world/streaming/index.ts';
 import { lightStreets } from '../../street-lamps.ts';
 import { loadTerrain } from '../../world/terrain/load.ts';
@@ -110,7 +110,7 @@ async function start(): Promise<void> {
     setTime: (hours) => {
       clock.set(hours);
     },
-    setWeather: (weather) => currentSky()?.setWeather(weather, true),
+    setWeather: holdWeather,
   });
 
   const ring = ringRoad(map, profiles);

@@ -1,5 +1,6 @@
-import { abs, attribute, cameraPosition, cameraViewMatrix, clamp, distance, float, max, mix, mx_noise_float, positionLocal, positionWorld, select, smoothstep, uniform, varying, vec3, vec4 } from 'three/tsl';
+import { abs, attribute, cameraPosition, cameraViewMatrix, clamp, distance, float, max, mix, mx_noise_float, normalize, positionLocal, positionWorld, select, smoothstep, uniform, varying, vec3, vec4 } from 'three/tsl';
 import { MeshStandardNodeMaterial, type Node } from 'three/webgpu';
+import { rings } from '../../engine/rain.ts';
 import { PUDDLE, TRACK, TRACKS } from './paint.ts';
 
 export const paintState = {
@@ -48,7 +49,8 @@ export function createPaintMaterial(): MeshStandardNodeMaterial {
   // Far away, depth is too coarse to tell paint from the road under it, so lift it a little.
   const lift = max(distance(cameraPosition, positionLocal).mul(0.0007), 0.004);
   material.positionNode = select(look.y.mul(255).greaterThan(PUDDLE - 0.5), positionLocal, positionLocal.add(vec3(0, lift, 0)));
-  material.normalNode = varying(cameraViewMatrix.mul(vec4(0, 1, 0, 0)).xyz);
+  const slope = rings(positionWorld).mul(select(isPuddle, float(1), float(0.12)));
+  material.normalNode = normalize(cameraViewMatrix.mul(vec4(slope.x.negate(), 1, slope.y.negate(), 0)).xyz);
   material.colorNode = vec4(mix(dry, dry.mul(0.72), wetness), clamp(tint.a.mul(alpha), 0, 1));
   material.roughnessNode = select(isPuddle, float(0.04), mix(select(isTrack, float(0.86), float(0.62)), float(0.22), wetness));
   material.metalnessNode = float(0);

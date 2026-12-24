@@ -40,6 +40,8 @@ Then open <http://localhost:5173> in Chrome or Edge. You should see the roundabo
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
+The weather changes by itself too, and it often rains. To keep one weather, add it to the address, for example <http://localhost:5173/?weather=heavyRain&time=21:00>. The others are `clear`, `brokenCloud`, `overcast`, `drizzle`, `fog` and `storm`.
+
 The picture is set for a laptop. If it is slow, add `graphics=low` to the address, for example <http://localhost:5173/?graphics=low>. On a strong computer, try `graphics=high`.
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>. The game itself has no streets to light yet.
@@ -139,6 +141,8 @@ These are set up, but do nothing in the game until there is a character and a ca
 [docs/streaming.md](docs/streaming.md) explains how the city loads around the player, and how to put things on the map. <http://localhost:5173/dev/streaming> fills the map with made-up streets and drives round the ring road at 180 km/h to test it.
 
 [docs/sky.md](docs/sky.md) explains the time of day, the sky and the light, and how to look at any hour, season or weather.
+
+[docs/weather.md](docs/weather.md) explains how the weather changes, how rain and wet streets are drawn, and how to make other things wet.
 
 [docs/lighting.md](docs/lighting.md) explains shadows, lamps, bounced light and post-processing, and how to add a lamp.
 
