@@ -37,6 +37,7 @@ vehicles.remove(car.entity);
 - A negative `throttle` brakes first and then reverses.
 - The origin is on the ground, midway between the axles.
 - A vehicle that stands still falls asleep and costs next to nothing. The throttle or a push wakes it.
+- On something that moves, such as the gondola of the Transporter Bridge, tyres, `speed` and standing still are measured against that. `velocity` is always the one in the world. A parked vehicle wakes when what it stands on sets off, and does not sleep until that stops. A body moved by hand needs `setNextKinematicTranslation` before `SystemOrder.vehicles + 50`, or vehicles lag behind it a little.
 
 | For | Read or call |
 | --- | --- |

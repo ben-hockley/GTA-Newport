@@ -38,4 +38,4 @@ All of these are drawn after the river (`AFTER_WATER`), which would paint over t
 
 - The gondola is a kinematic rigid body with `userData.surface`. It gets no new position while it lies at a bank, so that things on it can come to rest.
 - Traffic (#30) and pedestrians (#31) do not use it yet. `Crossing` tells `bank`, `docked`, `leaving` and `gate`. Both need a way to reach it that is not an import, such as an event or a component, which is a contract change.
-- Vehicles hold themselves still against the world and not against what they stand on, so cars slide on the moving gondola, as far as the gates, until [issue #125](https://github.com/ben-hockley/GTA-Newport/issues/125) is done.
+- Parked and waiting vehicles ride along without sliding, and wake up when it sets off ([vehicles.md](vehicles.md)).
