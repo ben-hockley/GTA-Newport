@@ -114,11 +114,21 @@ The other choice was to have every district in memory and draw them in groups. M
 | | Everything in memory | What a far district costs now |
 | --- | --- | --- |
 | Landmarks | 974,360 corners, 595,623 triangles | 42,260 corners, 25,147 triangles |
-GPU_ROWS
+| Graphics memory | 56 MB | 2.5 MB |
+| Main memory | 64 MB | 2.5 MB, and about 23 MB more while near |
 
 `data/map/districts.json` has 12 districts. All of them in memory would take about 640 MB on the graphics card, of the 1.5 GB for the whole game. Their far forms take about 2.5 MB each.
 
-LOAD_ROWS
+The start of the game, before and after, on a computer without a graphics card (two runs of each):
+
+| | Before | After |
+| --- | --- | --- |
+| Working out the centre and its landmarks | 2.1 s | 1.7 s |
+| Until the first picture is ready | 27.5 s | 29.9 s |
+| Buffers in main memory, at Old Green | 630 MB | 587 MB |
+| The same, at Spytty | 630 MB | 566 MB |
+
+The first picture takes longer because about a dozen materials that cannot be seen from the start are made then too. Before, the game stopped for each of them when it first came into view. Drawing without a graphics card makes this step far slower than it is on one, where it has not been measured.
 
 What keeps play smooth while a district loads:
 
