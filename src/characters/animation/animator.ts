@@ -93,6 +93,11 @@ const clamp = (value: number, low: number, high: number): number => Math.min(hig
 const turnBetween = (from: number, to: number): number => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
 const added = createPose();
+/** Radians a second that a limb may turn to get out of the ground. */
+const ROLLS = 9;
+/** The same angle, within half a turn of another. */
+const near = (angle: number, other: number): number => angle - Math.round((angle - other) / (2 * Math.PI)) * 2 * Math.PI;
+const rolls = [new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3()] as const;
 const first = createPose();
 const work = new Float32Array(16);
 const place = new Matrix4();
@@ -138,6 +143,8 @@ export class CharacterAnimator {
   ground: GroundProbe | undefined;
   /** Changes the finished pose, such as for a ragdoll. Call `ease` when it begins and when it ends. */
   override: ((pose: Pose) => void) | undefined;
+  /** The pose of `override` is where the body really is: nothing is added to it, and the feet are left alone. */
+  limp = false;
   onMark: MarkHandler | undefined;
   onStep: StepHandler | undefined;
   detail: Detail = 0;
@@ -201,6 +208,8 @@ export class CharacterAnimator {
   #lookYaw = 0;
   #lookPitch = 0;
   #reach = [0, 0];
+  /** How far each arm and leg is turned out of the ground, in radians. */
+  readonly #rolled = [0, 0, 0, 0];
   readonly #tread = [0, 0];
   readonly #fists: [Fist | undefined, Fist | undefined] = [undefined, undefined];
   #down = 3;
@@ -330,8 +339,36 @@ export class CharacterAnimator {
     this.#choose(dt);
     this.#advance(dt);
     this.#compose(dt);
-    this.#correct(dt);
+    if (this.limp) this.#slump();
+    else this.#correct(dt);
     this.rig.solve(this.#pose);
+    if (!this.limp) this.#finish(dt);
+    this.rig.write(this.#matrices);
+    this.#fresh = true;
+    this.#moveSockets();
+    // Each level of detail has a mesh of its own, made when it is first needed.
+    for (const child of this.object.children) {
+      if (child instanceof SkinnedMesh && child.bindMode !== DetachedBindMode) child.bindMode = DetachedBindMode;
+    }
+  }
+
+  /** What was shown last, for whoever goes on from there. */
+  get pose(): Readonly<Pose> {
+    return this.#pose;
+  }
+
+  /** Forgets every lean and bend, so that none of them is left when the body gets up. */
+  #slump(): void {
+    this.rig.shift.fill(0);
+    this.#dip = this.#dipSpeed = this.#roll = this.#tilt = this.#upright = this.#reclined = this.#legs = this.#aimed = 0;
+    this.#lookYaw = this.#lookPitch = this.#gripping = 0;
+    this.#reach.fill(0);
+    this.#tread.fill(0);
+    this.#feet.reset();
+  }
+
+  /** The eyes, feet and hands, once the bones are in place. */
+  #finish(dt: number): void {
     this.#point();
     this.#look(dt);
     if (this.mode === 'ground' || this.mode === 'cover') {
@@ -342,13 +379,55 @@ export class CharacterAnimator {
       if (this.mode === 'air' && this.detail < 2) this.#feet.tuck(this.rig);
     }
     if (this.detail === 0) this.#hold(dt);
-    this.rig.write(this.#matrices);
-    this.#fresh = true;
-    this.#moveSockets();
-    // Each level of detail has a mesh of its own, made when it is first needed.
-    for (const child of this.object.children) {
-      if (child instanceof SkinnedMesh && child.bindMode !== DetachedBindMode) child.bindMode = DetachedBindMode;
+    if (this.#action?.clip.name.startsWith('get-up')) this.#lift(dt);
+    else this.#rolled.fill(0);
+  }
+
+  /** Keeps the hands and feet of someone who gets up out of the ground, while the pose blends from how they lay. */
+  #lift(dt: number): void {
+    const { rig } = this;
+    ARMS.forEach(({ upper, lower, hand }, side) => {
+      let low = 0;
+      for (let index = hand; index <= hand + 15; index++) low = Math.min(low, (rig.at[index * 3 + 1] ?? 0) - 0.012);
+      const h = hand * 3;
+      if (low < 0) rig.reach(upper, lower, hand, rig.at[h] ?? 0, (rig.at[h + 1] ?? 0) - low, rig.at[h + 2] ?? 0, side === 0 ? -1 : 1, 1, 0.3);
+      this.#raiseJoint(side, upper, lower, hand, 0.05, dt);
+    });
+    LIMBS.forEach(({ upper, lower, foot }, side) => {
+      const f = foot * 3;
+      const low = Math.min(rig.at[f + 1] ?? 0, rig.at[f + 4] ?? 0) - 0.02;
+      if (low < 0) rig.reach(upper, lower, foot, rig.at[f] ?? 0, (rig.at[f + 1] ?? 0) - low, rig.at[f + 2] ?? 0, 0, 1, -0.5);
+      this.#raiseJoint(side + 2, upper, lower, foot, 0.06, dt);
+    });
+  }
+
+  /** Turns a limb round the line between its ends, no further than it takes for the elbow or knee to be this high. */
+  #raiseJoint(limb: number, upper: number, lower: number, end: number, height: number, dt: number): void {
+    const { rig } = this;
+    const from = rolls[0].fromArray(rig.at, upper * 3);
+    const line = rolls[1].fromArray(rig.at, end * 3).sub(from).normalize();
+    const out = rolls[2].fromArray(rig.at, lower * 3).sub(from);
+    const along = out.dot(line);
+    out.addScaledVector(line, -along);
+    // As high as it can go.
+    const top = rolls[3].set(0, 1, 0).addScaledVector(line, -line.y);
+    const reach = out.length() * top.length();
+    const last = this.#rolled[limb] ?? 0;
+    let wanted = 0;
+    if (reach > 1e-3) {
+      const now = Math.atan2(rolls[4].crossVectors(top, out).dot(line), top.dot(out));
+      const most = Math.acos(clamp((height - from.y - line.y * along) / reach, -1, 1));
+      if (Math.abs(now) > most) {
+        // To whichever side it is turned already.
+        const [left, right] = [near(most - now, last), near(-most - now, last)];
+        wanted = Math.abs(left - last) < Math.abs(right - last) ? left : right;
+      }
     }
+    const turned = last + clamp(wanted - last, -ROLLS * dt, ROLLS * dt);
+    this.#rolled[limb] = turned;
+    if (Math.abs(turned) < 1e-3) return;
+    spin.setFromAxisAngle(line, turned).toArray(work, 0);
+    rig.swing(upper, work, 0);
   }
 
   // --- Choosing -------------------------------------------------------------------------------
