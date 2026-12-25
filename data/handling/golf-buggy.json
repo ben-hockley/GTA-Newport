@@ -1,0 +1,39 @@
+{
+  "name": "Usk Caddie",
+  "seats": 2,
+  "mass": 440,
+  "size": { "length": 2.36, "width": 1.22, "height": 1.82 },
+  "clearance": 0.17,
+  "cabin": { "front": -0.45, "rear": 0.7, "base": 0.95 },
+  "wheelbase": 1.66,
+  "track": { "front": 0.95, "rear": 0.95 },
+  "wheelRadius": 0.23,
+  "centreOfMass": { "height": 0.42, "frontShare": 0.42 },
+  "suspension": {
+    "frequency": { "front": 1.6, "rear": 1.6 },
+    "bump": 0.35,
+    "rebound": 0.45,
+    "travel": 0.07,
+    "antiRoll": { "front": 0.3, "rear": 0.3 },
+    "rollCentre": 0.4
+  },
+  "tyres": {
+    "grip": { "front": 0.92, "rear": 0.97 },
+    "peakSlip": 9,
+    "slide": 0.82,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[800, 40], [2000, 46], [3000, 42], [4200, 24], [4600, 0]],
+    "idle": 1000,
+    "redline": 4200,
+    "inertia": 0.02,
+    "braking": 9
+  },
+  "gearbox": { "gears": [1], "reverse": 1.9, "final": 9, "shiftSeconds": 0.1 },
+  "frontDrive": 0,
+  "brakes": { "torque": 680, "frontShare": 0.5, "handbrake": 420, "antiLock": true },
+  "steering": { "lock": 34, "speed": 140, "slip": 1.05, "assist": 0.5 },
+  "dragArea": 0.9,
+  "airControl": 0.6
+}

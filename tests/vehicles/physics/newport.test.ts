@@ -110,7 +110,7 @@ describe('on the roads of Newport', () => {
     expect(spots).toHaveLength(40);
     spots.forEach(({ points: [a = [], b = []] }, i) => {
       const [[x = 0, y = 0, z = 0], [bx = 0, , bz = 0]] = [a, b];
-      const car = ground.fleet.spawn(MODELS[i % 3] ?? 'van', { x, y, z }, Math.atan2(bx - x, z - bz));
+      const car = ground.fleet.spawn(MODELS[i % MODELS.length] ?? 'van', { x, y, z }, Math.atan2(bx - x, z - bz));
       car.setControls(controls({ throttle: 0.5 }));
     });
     ground.run(1);

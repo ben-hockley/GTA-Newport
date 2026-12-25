@@ -166,7 +166,8 @@ describe.each(MODELS)('in the %s', (model) => {
                 expect(Math.abs(walker.at(name).distanceTo(rim) - 0.102), `${who}, ${name}`).toBeLessThan(0.025);
               }
             }
-            if (steer !== 0) continue;
+            // The seat of a buggy ends below the neck.
+            if (steer !== 0 || model === 'golf-buggy') continue;
             // The back of the skull is just in front of the headrest, and no lower or higher than it.
             const rest = inside.headrest(at);
             const skull = walker.at('Head', new Vector3(0, 0.08, 0.085));
