@@ -390,7 +390,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/graves.glb",
       "built": {
-        "key": "972edeaf3c65b1c4e280ef8fdfa1777836e8dc0d15540322defd0adcc2797984",
+        "key": "321208cfd427ff007c4172c14a0740d091357c586289b21db4d74f59da37202b",
         "triangles": [322, 286, 214],
         "files": [
           {
@@ -433,7 +433,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/graves-2.glb",
       "built": {
-        "key": "fad284b863c47b048dce6e243a2846b8a3573662f0a10710dc05e0fda4266a62",
+        "key": "24c1f997f2501d76d4353577d9368d1c34c8e4c30b2bbd3ea75895e501cf1b18",
         "triangles": [338, 302, 226],
         "files": [
           {
@@ -515,7 +515,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/jump.glb",
       "built": {
-        "key": "5f33f67c3c55fc1048ce7ff66c4f816aec36c7b93b417d9670f84f3f06eeb70a",
+        "key": "fabfe618581d35764e49465e998b89e36354add3294835707be6e17171e176db",
         "triangles": [98, 50, 38],
         "files": [
           {
@@ -642,7 +642,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/lychgate.glb",
       "built": {
-        "key": "aec59d9a9b8f3351831ac369f89315a373b6337ad82ac51fb976813c63f8d393",
+        "key": "41d27fb06c6d165ce9348e1037e470a6bc76517f0788c5f10a736d0c28cacf2e",
         "triangles": [436, 360, 224],
         "files": [
           {
@@ -684,7 +684,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/mound.glb",
       "built": {
-        "key": "7e11c07d009c58bc25c09770dfa6902c87bb6974058f80221dbbfaebb53a4840",
+        "key": "fb9e6dc9f7d0fb4c390514702c79c2e05b0befdb0f28bd799926f62d76c31293",
         "triangles": [3764, 128, 106],
         "files": [
           {
@@ -774,7 +774,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/steps.glb",
       "built": {
-        "key": "5a47576260191a61d9d4204029ee00245b2a27130843cb1fa5767bf8a31ad745",
+        "key": "4c1d2b94d7266520e802371f662ed18d27ab453e3985f9420c8ecbf4aba27572",
         "triangles": [1484, 1188, 420],
         "files": [
           {
