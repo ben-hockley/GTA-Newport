@@ -10,11 +10,8 @@ import { vehicles } from '../../engine/vehicles.ts';
 import { wallet } from '../../engine/wallet.ts';
 import type { Vitals } from './vitals.ts';
 
-/**
- * Where the ambulance leaves the player: the pavement outside Newport station. The Royal Gwent Hospital takes over when
- * its district exists (#44): put the pavement outside its entrance here, and its name in `words`.
- */
-export const DROP = { x: -158, y: 40, z: -58, heading: -2.4 } as const;
+/** Where the ambulance leaves the player: the forecourt of the Royal Gwent Hospital, in front of its canopies and looking out. */
+export const DROP = { x: -191, y: 40, z: 548.3, heading: -2.54 } as const;
 /** Pounds, or whatever the player has. */
 export const FEE = 50;
 /** Seconds after death: the words appear, the picture goes dark, the player is moved, and they may play again. */
@@ -68,7 +65,7 @@ export class Respawn {
     if (this.#done === 0 && time >= TIMES.words) {
       this.#done = 1;
       const fee = wallet.charge(FEE);
-      this.#screen.words(titleOf(this.#cause), `The ambulance drops you at Newport station.${fee > 0 ? ` It costs you £${String(fee)}.` : ''}`);
+      this.#screen.words(titleOf(this.#cause), `The ambulance drops you at the Royal Gwent Hospital.${fee > 0 ? ` It costs you £${String(fee)}.` : ''}`);
     }
     if (this.#done === 1 && time >= TIMES.dark) {
       this.#done = 2;

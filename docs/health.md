@@ -46,7 +46,7 @@ Those are speeds at the moment of the hit. The physics engine lets vehicles driv
 
 ## Death
 
-The game goes to `dead`. After 0.7 seconds the words appear, after 2.3 the picture goes dark, after 3 the player is moved, and after 3.8, or when the street has loaded, they can play on. They keep their weapons and pay £50, or what they have. `DROP` in `respawn.ts` is the place: the pavement outside Newport station until the Royal Gwent Hospital exists (#44).
+The game goes to `dead`. After 0.7 seconds the words appear, after 2.3 the picture goes dark, after 3 the player is moved, and after 3.8, or when the street has loaded, they can play on. They keep their weapons and pay £50, or what they have. `DROP` in `respawn.ts` is the place: the forecourt of the [Royal Gwent Hospital](stowhill.md).
 
 ## Ragdolls
 

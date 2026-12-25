@@ -1,0 +1,19 @@
+{
+  "cameras": {
+    "stowhill-civic": {"position": [-477.6, 29.4, -28.1], "target": [-481, 51, -86], "fov": 72},
+    "stowhill-street": {"position": [-169.8, 22.5, 260.5], "target": [-235, 33.5, 280], "fov": 62},
+    "stowhill-cathedral": {"position": [-383, 43.4, 360], "target": [-342, 53, 334], "fov": 70},
+    "stowhill-lookout": {"position": [-246.0, 39.2, 390.2], "target": [228, 20, 1020], "fov": 50},
+    "stowhill-hospital": {"position": [-183.4, 9.3, 575.2], "target": [-233.3, 17, 557.3], "fov": 76},
+    "stowhill-bandstand": {"position": [-330.0, 29.4, 741.8], "target": [-352, 32, 702], "fov": 72},
+    "stowhill-pavilion-view": {"position": [-344.3, 34.2, 700.6], "target": [-150, 18, 960], "fov": 60},
+    "stowhill-cascade": {"position": [-383, 6.9, 835], "target": [-370, 16, 778], "fov": 62},
+    "stowhill-cascade-near": {"position": [-364, 7.8, 812.5], "target": [-372, 7.2, 807], "fov": 62},
+    "stowhill-park-gate": {"position": [-338.0, 4.1, 870.0], "target": [-348.3008441080818, 6, 851.6243364081171], "fov": 62},
+    "stowhill-hill-top": {"position": [-284.0, 37.9, 293.8], "target": [-330, 48, 300], "fov": 66},
+    "stowhill-trail": {"position": [-396, 39.7, 448], "target": [-372, 35, 510], "fov": 62},
+    "stowhill-tower-from-m4": {"position": [-500.0, 11.6, -383.3], "target": [-482, 60, -90], "fov": 55},
+    "stowhill-tower-from-station": {"position": [-189, 9.5, -47], "target": [-470, 50, -80], "fov": 52},
+    "stowhill-tower-from-old-green": {"position": [10, 2.9, -6], "target": [-482, 52, -90], "fov": 38}
+  }
+}
