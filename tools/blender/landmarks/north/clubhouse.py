@@ -15,7 +15,7 @@ from parts import Model, arch, build_levels, rect  # noqa: E402
 WALL = "render #dedacd"
 STONE = "rubble-stone #82796c"
 OAK = "painted-metal #8b7657"
-BOARDS = "painted-metal #a5743f"
+BOARDS = "painted-metal #8f7350"
 SLATE = "slate-roof #50565e"
 FRAME = "painted-metal #3b2f27"
 RAIL = "painted-metal #6c6f70"
@@ -124,7 +124,6 @@ def hall(m: Model) -> None:
         outline = [(-x, y) for x, y in reversed(gabled)]
         rear = [(-x1 + 1 + 3.6 * i, -x1 + 4.0 + 3.6 * i, y, y + 2.45, y - 0.1, 3) for i in range(4) for y in (0.1, DECK + 0.1)]
         wall(m, outline, rear)
-        clock(m, -mid, 10.2)
 
 
 def clock(m: Model, x: float, y: float) -> None:
@@ -134,14 +133,14 @@ def clock(m: Model, x: float, y: float) -> None:
         def ring(radius: float) -> list:
             return [(radius * math.cos(math.tau * i / sides), radius * math.sin(math.tau * i / sides)) for i in range(sides)]
 
-        m.panel(BLACK, ring(1.35), [], 0.12, 0)
-        m.panel("light-sign", ring(1.18), [], 0.14)
+        m.panel(BLACK, ring(1.2), [], 0.12, 0)
+        m.panel("light-sign", ring(1.05), [], 0.14)
         if m.far:
             return
         for i in range(12):
             a = math.tau * i / 12
-            m.bar(BLACK, (0.9 * math.sin(a), 0.9 * math.cos(a), 0.15), (1.1 * math.sin(a), 1.1 * math.cos(a), 0.15), 0.07, 0.03)
-        for length, turn, width in ((0.62, 305, 0.1), (0.95, 55, 0.07)):
+            m.bar(BLACK, (0.8 * math.sin(a), 0.8 * math.cos(a), 0.15), (0.97 * math.sin(a), 0.97 * math.cos(a), 0.15), 0.07, 0.03)
+        for length, turn, width in ((0.62, 305, 0.1), (0.84, 55, 0.07)):
             a = math.radians(turn)
             m.bar(BLACK, (0, 0, 0.17), (length * math.sin(a), length * math.cos(a), 0.17), width, 0.03)
 
@@ -182,6 +181,9 @@ def wing(m: Model) -> None:
         rear = [(-x1 + 0.9 + 3.5 * i, -x1 + 3.8 + 3.5 * i, y, y + 2.45, y - 0.1, 3) for i in range(4) for y in (0.1, DECK + 0.1)]
         rear = [hole for hole in rear if hole[2] < 1 or -mid - 5 < hole[0] < -mid + 2.4]
         wall(m, [(-x, y) for x, y in reversed(gabled)], rear)
+        # The smaller gable carries the clock and the name.
+        clock(m, -mid, 9.75)
+        m.text(SIGN, "CELTIC MANOR", 0.62, -mid, 7.55, 0.02, 0.08)
 
 
 def link(m: Model) -> None:
@@ -251,7 +253,6 @@ def veranda(m: Model) -> None:
             for k in range(1, 7 if m.near else 4):
                 rail = y + (0.145 * k if m.near else 0.25 * k)
                 m.box(RAIL, x0, x1, rail - 0.012, rail + 0.012, deep - 0.17, deep - 0.146, skip="lr")
-        m.text(SIGN, "CELTIC MANOR", 0.75, 13.0, 7.75, 0.02, 0.08)
         if m.near:
             for x in (-16, -11.5, -7, 7.5, 12, 16.5):
                 table(m, x, DECK, 2.4)

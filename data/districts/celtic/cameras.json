@@ -2,7 +2,7 @@
   "cameras": {
     "celtic-doors": {"position": [1079, 53.3, -592], "target": [1036, 59.5, -601], "fov": 72},
     "celtic-overlook": {"position": [977.4, 53.2, -522.4], "target": [760, 29, -353], "fov": 48},
-    "celtic-clubhouse": {"position": [963, 53.4, -683], "target": [996, 55.4, -711], "fov": 62},
+    "celtic-clubhouse": {"position": [967, 53.6, -690], "target": [992, 56.2, -713], "fov": 66},
     "celtic-golf": {"position": [1099, 47.5, -797], "target": [1062, 52, -650], "fov": 50},
     "celtic-long": {"position": [1209, 48.6, -546], "target": [1290, 26, -630], "fov": 62}
   }

@@ -24,7 +24,6 @@ IRON = "painted-metal #24282b"
 AWNING = "painted-metal #a23a3c"
 SOFFIT = "render #c9c1ab"
 DARK = "painted-metal #2b2623"
-SIGN = "light-sign"
 TUBE = "light-tube"
 LANTERN = "light-lantern"
 GREEN = "painted-metal #2f7a45"
@@ -244,7 +243,7 @@ def end(m: Model, sign: bool) -> None:
                     m.frame(SILL, arch(x, 0.35, 2 * half, 3.75, half, 5), 0.24, -0.02, 0.07, sill=False)
             m.box(SILL, -w - 0.15, w + 0.15, top + 1.5, top + 1.72, -0.4, 0.18)
             m.box(SILL, -w, w, top - 0.3, top - 0.05, -0.1, 0.12, skip="k")
-            m.text(SIGN, "CELTIC MANOR", 1.0, 0, top + 0.22, 0.0, 0.12)
+            m.text(DARK, "CELTIC MANOR", 1.0, 0, top + 0.22, 0.0, 0.12)
         for s, turn in ((-1, -90), (1, 90)):
             with m.at(s * w, 0, out / 2, turn):
                 m.panel(STONE, rect(-out / 2, out / 2, FOOT - 1.5, top + 1.5))
@@ -322,7 +321,7 @@ def entrance(m: Model) -> None:
                         m.box(SILL, x - 0.68, x + 0.68, 1.1, 1.22, z - 0.68, z + 0.68, skip="b")
                         m.turned(CREAM, [(0.42, 1.22), (0.42, 1.34), (0.35, 1.45), (0.36, 2.3), (0.31, low - 0.4), (0.42, low - 0.26), (0.46, low)], 14 if m.near else 8, x, z)
             m.panel(CREAM, [(-3.4, high), (3.4, high), (0, high + 2.1)], [], z1 + 0.35, z1 - 4)
-            m.text(SIGN, "CROESO · WELCOME", 0.34, 0, high - 0.55, z1 + 0.0, 0.05)
+            m.text(DARK, "CROESO · WELCOME", 0.34, 0, high - 0.55, z1 + 0.0, 0.05)
             if not m.far:
                 for x in (-5.4, -1.8, 1.8, 5.4):
                     for z in (3.6, 7.6, 11.4):

@@ -44,9 +44,9 @@ def lookout(m: Model) -> None:
     if m.far:
         return
     # A slate table that names what one sees.
-    m.turned(STONE, [(0.85, 0.0), (0.85, 0.85)], 16 if m.near else 9, 0, 3.4)
-    m.turned(CAP, [(1.0, 0.85), (1.0, 0.95), (0, 0.95)], 16 if m.near else 9, 0, 3.4)
-    m.turned(SLATE, [(0.88, 0.955), (0.88, 0.97), (0, 0.97)], 16 if m.near else 9, 0, 3.4)
+    m.turned(STONE, [(0.85, 0.0), (0.85, 0.85)], 32 if m.near else 9, 0, 3.4)
+    m.turned(CAP, [(1.0, 0.85), (1.0, 0.95), (0, 0.95)], 32 if m.near else 9, 0, 3.4)
+    m.turned(SLATE, [(0.88, 0.955), (0.88, 0.97), (0, 0.97)], 32 if m.near else 9, 0, 3.4)
     if m.near:
         # Each name lies along the line to its place, to be read from behind the table.
         flat = Matrix.Rotation(-math.pi / 2, 4, "X")

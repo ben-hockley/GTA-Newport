@@ -25,13 +25,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/clubhouse.glb",
       "built": {
-        "key": "1afc292cd62eef338707b5620d245372958f1e3fb09497cca5df19b27678d07a",
+        "key": "7e9b5fb452a48ebad0b952c95110663b13019db714611c841c0cd729a77249c7",
         "triangles": [7464, 3391, 785],
         "files": [
           {
             "path": "assets/landmarks/north/clubhouse.glb",
-            "bytes": 275332,
-            "sha256": "78c7c427f0464ed51eff24499447839d70f32303814073a5abaee6ac3d8f2d66"
+            "bytes": 275764,
+            "sha256": "94ab5c19471edd6e1b15e13f68deb75d25b5a9812f21cdc2e9d1e02d96265d45"
           }
         ]
       }
@@ -409,13 +409,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/hotel.glb",
       "built": {
-        "key": "ca271e6abc1107b38110f45d2067022bb0fca1f69ee7a360d11b218baebfc25a",
+        "key": "93269d0eddf27c48bebb3b4bcbf1ad83ff15c97a402adecfdd2761f30dd5f009",
         "triangles": [79890, 36764, 6190],
         "files": [
           {
             "path": "assets/landmarks/north/hotel.glb",
-            "bytes": 3011356,
-            "sha256": "92ee0ced569d1eb39e666c90a0e1e6b9cb5f5a626ce617ffdd83433984b379c7"
+            "bytes": 3052312,
+            "sha256": "7d7284e5a471a75e77decd6f049d173b9ee8ed10010d62e0723cd85747a82e32"
           }
         ]
       }
@@ -440,7 +440,7 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 5443 },
+        { "triangles": 5571 },
         { "triangles": 934 },
         { "triangles": 370 }
       ],
@@ -448,13 +448,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/lookout.glb",
       "built": {
-        "key": "a0f71bbc0b43fe2c256f2da9740aa8545ae76c3b5c6e484aefaa85d3fa83fb1a",
-        "triangles": [5443, 934, 370],
+        "key": "94b36d08554b7e1013a2bdabee3fafc753f1e66bd2aa7f03533703c528bbd103",
+        "triangles": [5571, 934, 370],
         "files": [
           {
             "path": "assets/landmarks/north/lookout.glb",
-            "bytes": 166344,
-            "sha256": "36466b45387eeffbd9f61e0d47c4dba1ddf79999601eba770413b1bab40f1019"
+            "bytes": 168460,
+            "sha256": "43964acb3978115c0b36fb92c6ed54f03103a08c814e4e7aec82f208213d99c2"
           }
         ]
       }
