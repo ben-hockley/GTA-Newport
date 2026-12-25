@@ -127,8 +127,13 @@ export class Particles {
     this.#now += dt;
     if (this.#last < 0) return;
     for (const data of Object.values(this.#data)) {
-      data.clearUpdateRanges();
-      data.addUpdateRange(this.#first * 4, (this.#last - this.#first + 1) * 4);
+      // three.js empties the list once it is uploaded, which waits for as long as nothing is drawn.
+      const waiting = data.updateRanges[0];
+      if (waiting) {
+        const start = Math.min(waiting.start, this.#first * 4);
+        waiting.count = Math.max(waiting.start + waiting.count, (this.#last + 1) * 4) - start;
+        waiting.start = start;
+      } else data.addUpdateRange(this.#first * 4, (this.#last - this.#first + 1) * 4);
       data.needsUpdate = true;
     }
     this.#first = Infinity;
