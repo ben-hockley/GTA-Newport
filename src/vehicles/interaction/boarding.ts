@@ -30,12 +30,14 @@ export type Stage = 'foot' | 'walk' | 'smash' | 'open' | 'pull' | 'enter' | 'sli
 
 /** Metres from the vehicle's side at which F works. */
 const REACH = 5;
+/** From the middle of the longest vehicle to its corners. */
+const FAR = 9;
 /** Nobody gets into something that is faster than this, in m/s. */
 const TOO_FAST = 2.5;
 /** At this speed the player no longer waits for the vehicle to stop. */
 export const BAIL = 6;
 /** Seconds after which a walk to a door is given up, and without getting closer. */
-const PATIENCE = 9;
+const PATIENCE = 14;
 const STUCK = 0.75;
 /** Metres from the place beside the door at which the clip takes over. */
 const ARRIVED = 0.24;
@@ -247,7 +249,7 @@ export class Boarding {
     const { feet } = actor;
     const { position } = vehicle;
     const far = Math.hypot(position.x - feet.x, position.z - feet.z);
-    if (vehicle.wrecked || far > REACH + 6 || Math.abs(vehicle.speed) > TOO_FAST) return Infinity;
+    if (vehicle.wrecked || far > REACH + FAR || Math.abs(vehicle.speed) > TOO_FAST) return Infinity;
     if (other.set(0, 1, 0).applyQuaternion(turn.copy(vehicle.rotation)).y < 0.6) return Infinity;
     const at = this.#inside(vehicle, feet);
     const size = this.#sizeOf(vehicle);
@@ -296,12 +298,13 @@ export class Boarding {
     [from.x, from.z] = [at.x, at.z];
     for (const side of SIDES) {
       const seat = seatOn(side);
+      if (!cabin.seats[seat]) continue;
       if ((this.#tried & (1 << seat)) !== 0) continue;
       // Whoever sits at the wheel is pulled out through their own door.
       if (seat === 1 && (vehicle.occupants[0] != null || vehicle.occupants[1] != null)) continue;
       entering(actor, cabin, side, this.#hasDoor(vehicle, side) ? ENTER.from : DOORLESS.enter, 0, this.#path);
       const { x, z } = this.#path;
-      if (!this.#exits.check(actor, vehicle, cabin.seats[seat] ?? cabin.door.outside, x, z, other)) continue;
+      if (!this.#exits.check(actor, vehicle, cabin.seats[seat], x, z, other)) continue;
       const ground = this.#inside(vehicle, other).y;
       // To slide over takes as long as a few steps.
       const cost = nextStep(from, { x, z }, size, step) + seat * 1.5;

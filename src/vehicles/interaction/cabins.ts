@@ -26,6 +26,15 @@ export interface Cabin {
 
 const at = (x: number, y: number, z: number): Vec3 => ({ x, y, z });
 
+const LORRY: Cabin = {
+  seats: [at(0.6, 1.56, -2.45), at(-0.6, 1.56, -2.45)],
+  door: { outside: at(1.19, 1.37, -2.29), inside: at(0.98, 1.5, -2.4), window: at(1.1, 1.9, -2.7) },
+  rim: 0.23,
+  rest: at(0.48, 1.18, -2.95),
+  pedal: at(0.71, 1.19, -2.97),
+  duck: { back: 0, down: 0 },
+};
+
 export const CABINS: Readonly<Record<ModelName, Cabin>> = {
   'hatchback': {
     seats: [at(0.36, 0.53, 0.08), at(-0.36, 0.53, 0.08), at(0.36, 0.58, 1.02), at(-0.36, 0.58, 1.02), at(0, 0.58, 1.02)],
@@ -124,6 +133,25 @@ export const CABINS: Readonly<Record<ModelName, Cabin>> = {
     pedal: at(0.48, 0.36, -0.5),
     duck: { back: 0.2, down: 0.06 },
   },
+  // Nobody can sit beside the driver: that is where passengers get on.
+  'bus': {
+    seats: [at(0.62, 1.28, -4.2)],
+    door: { outside: at(1.27, 1.24, -4.01), inside: at(1.05, 1.3, -4.1), window: at(1.2, 1.85, -4.4) },
+    rim: 0.235,
+    rest: at(0.5, 0.91, -4.68),
+    pedal: at(0.73, 0.92, -4.7),
+    duck: { back: 0, down: 0 },
+  },
+  'double-decker': {
+    seats: [at(0.62, 1.28, -4)],
+    door: { outside: at(1.27, 1.24, -3.81), inside: at(1.05, 1.3, -3.9), window: at(1.2, 1.7, -4.2) },
+    rim: 0.235,
+    rest: at(0.5, 0.91, -4.48),
+    pedal: at(0.73, 0.92, -4.5),
+    duck: { back: 0, down: 0 },
+  },
+  'box-lorry': LORRY,
+  'flatbed': LORRY,
 };
 
 /** 1 is the driver's side, on the right, and -1 the passenger's. */

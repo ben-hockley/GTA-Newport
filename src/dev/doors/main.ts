@@ -57,6 +57,10 @@ const ROW = [
   { model: 'hot-hatch', x: 61 },
   { model: 'taxi', x: 67 },
   { model: 'police-car', x: 73 },
+  { model: 'bus', x: 80 },
+  { model: 'double-decker', x: 88 },
+  { model: 'box-lorry', x: 96 },
+  { model: 'flatbed', x: 104 },
 ] as const;
 const START = new Vector3(-4, 0, 9);
 /** Middle and half size. The first is the ground, and the second stands beside the last car's right door. */

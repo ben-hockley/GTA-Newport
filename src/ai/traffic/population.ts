@@ -1,7 +1,7 @@
 /** Decides how many cars there are and where, and which of them have full physics. Nobody should see them come or go. */
 import type { Car } from './car.ts';
 import { type Demand, rush, type Start } from './demand.ts';
-import { modelFor, parkedModel } from './models.ts';
+import { isLong, MAIN_ROAD, modelFor, parkedModel, SIZES } from './models.ts';
 import type { Bay, Parking } from './parking.ts';
 import type { Simulation } from './simulation.ts';
 
@@ -209,7 +209,8 @@ export class Population {
       if (framed ? away < FAR && !view.hides(start.x, start.y, start.z) : away > Math.min(UNSEEN, this.#around)) return false;
     }
     const { track, s, district } = start;
-    this.#simulation.add(modelFor(this.#demand.kindAt(district, this.#random()), this.models, this.#random()), track, s, speed);
+    const model = modelFor(this.#demand.kindAt(district, this.#random()), this.models, this.#random());
+    this.#simulation.add(track.limit >= MAIN_ROAD || !isLong(SIZES.get(model)) ? model : modelFor('van', this.models, 0), track, s, speed);
     this.#driving++;
     this.#maybePark(track, s, away);
     return true;
@@ -238,7 +239,7 @@ export class Population {
   /** Some drivers look for a bay on the road that they are on. */
   #maybePark(track: Bay['track'], s: number, away: number): void {
     const car = this.#simulation.cars.at(-1);
-    if (!car || away > 330 || this.#random() > 0.25) return;
+    if (!car || isLong(car.size) || away > 330 || this.#random() > 0.25) return;
     for (const lane of car.route) {
       const bay = this.#parking.find(lane, lane === track ? s + 45 : 14);
       if (!bay) continue;

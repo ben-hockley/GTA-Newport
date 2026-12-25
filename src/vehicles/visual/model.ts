@@ -9,7 +9,7 @@ import { BUMPERS, LOOKS, LOOSE, type Look, type ModelName, MODELS, type Pane, PA
 export const SLOTS = [
   'paint', 'trim', 'rubber', 'chrome', 'alloy', 'steel', 'tyre', 'under', 'cloth', 'dash', 'lining', 'reflector',
   'red', 'amber', 'clear', 'plate-front', 'plate-rear', 'badge', 'disc', 'window', 'gauge', 'cap', 'vinyl',
-  'white', 'cream', 'black', 'strip-blue', 'strip-yellow', 'strip-green', 'strip-red', 'beacon',
+  'white', 'cream', 'black', 'gold', 'wood', 'strip-blue', 'strip-yellow', 'strip-green', 'strip-red', 'beacon',
   'sign-white', 'sign-blue', 'sign-yellow', 'sign-paint', 'sign-band', 'sign-lit', 'led',
   'glass', 'lens',
   // Not in the files: the shade on the road below, from `shadeOf`.

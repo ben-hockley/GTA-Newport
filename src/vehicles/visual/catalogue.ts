@@ -4,6 +4,7 @@ import type { Vec3 } from '../../engine/contracts.ts';
 export const MODELS = [
   'hatchback', 'saloon', 'van', 'golf-buggy',
   'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car',
+  'bus', 'double-decker', 'box-lorry', 'flatbed',
 ] as const;
 export type ModelName = (typeof MODELS)[number];
 
@@ -61,6 +62,10 @@ const GRAPHITE = paint('graphite', '#3b3f44', 1, 4);
 const BLACK = paint('black', '#0a0a0b', 0, 3);
 const WHITE = paint('white', '#dcdcd6', 0, 3);
 const NAVY = paint('navy', '#14233f', 1, 3);
+
+/** The green of Newport's buses, from a photograph of one. */
+const NEWPORT = paint('Newport green', '#58b947', 0, 1);
+const LORRY_BUMPER = [[-4.3, 0], [-3.02, 0], [-3.02, 0.7], [-3.54, 0.92], [-4.3, 0.92]] as const;
 
 const door = (x: number, z: number, angle = 1.15): Joint => ({ kind: 'hinge', at: { x, y: 0, z }, axis: 'y', angle: x > 0 ? angle : -angle });
 const lid = (y: number, z: number, angle: number): Joint => ({ kind: 'hinge', at: { x: 0, y, z }, axis: 'x', angle });
@@ -300,6 +305,44 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     },
     colours: [
       paint('police white', '#e2e2de', 0, 1),
+    ],
+  },
+  // Only the driver has a door that opens. That of the passengers, on the left, is part of the body.
+  'bus': {
+    joints: { 'door-front-right': door(1.22, -4.88) },
+    beam: { x: 0.87, y: 0.85, z: -5.4 },
+    steering: { at: { x: 0.62, y: 1.54, z: -4.48 }, tilt: 40, ratio: 2.1 },
+    plates: 'current',
+    bumpers: { 'bumper-front': [[-6, 0], [-4.65, 0], [-4.65, 0.5], [-6, 0.5]], 'bumper-rear': [[6, 0], [4.8, 0], [4.8, 0.5], [6, 0.5]] },
+    colours: [NEWPORT],
+  },
+  'double-decker': {
+    joints: { 'door-front-right': door(1.22, -4.68) },
+    beam: { x: 0.87, y: 0.85, z: -5.2 },
+    steering: { at: { x: 0.62, y: 1.54, z: -4.28 }, tilt: 40, ratio: 2.1 },
+    plates: 'current',
+    bumpers: { 'bumper-front': [[-6, 0], [-4.45, 0], [-4.45, 0.5], [-6, 0.5]], 'bumper-rear': [[6, 0], [4.6, 0], [4.6, 0.5], [6, 0.5]] },
+    colours: [NEWPORT],
+  },
+  'box-lorry': {
+    joints: { 'door-front-left': door(-1.13, -3.55), 'door-front-right': door(1.13, -3.55) },
+    beam: { x: 0.75, y: 0.74, z: -3.88 },
+    steering: { at: { x: 0.6, y: 1.81, z: -2.75 }, tilt: 38, ratio: 2.2 },
+    plates: 'current',
+    bumpers: { 'bumper-front': LORRY_BUMPER },
+    colours: [
+      WHITE, NAVY,
+      paint('haulage red', '#8f1511', 0, 4), paint('depot blue', '#1c4f86', 0, 4), paint('council green', '#1d4b34', 0, 2), paint('orange', '#b9540f', 0, 1),
+    ],
+  },
+  'flatbed': {
+    joints: { 'door-front-left': door(-1.13, -3.55), 'door-front-right': door(1.13, -3.55) },
+    beam: { x: 0.75, y: 0.74, z: -3.88 },
+    steering: { at: { x: 0.6, y: 1.81, z: -2.75 }, tilt: 38, ratio: 2.2 },
+    plates: 'prefix',
+    bumpers: { 'bumper-front': LORRY_BUMPER },
+    colours: [
+      paint('works yellow', '#c79210', 0, 4), paint('depot blue', '#1c4f86', 0, 3), paint('haulage red', '#8f1511', 0, 3), paint('council green', '#1d4b34', 0, 2),
     ],
   },
 };

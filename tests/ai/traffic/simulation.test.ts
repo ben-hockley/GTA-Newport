@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Car } from '../../../src/ai/traffic/car.ts';
 import { Drivers } from '../../../src/ai/traffic/drivers.ts';
+import { isLong, MAIN_ROAD } from '../../../src/ai/traffic/models.ts';
 import { lineAt, type Network, type Track } from '../../../src/ai/traffic/network.ts';
 import { Reactions, type Shout } from '../../../src/ai/traffic/reactions.ts';
 import type { EntityId, World } from '../../../src/engine/contracts.ts';
@@ -151,6 +152,25 @@ describe('population', () => {
       for (const car of simulation.cars) all.add(car);
       before = now;
     });
+  });
+
+  it('keeps buses and lorries on main roads', async () => {
+    const { simulation } = await open(3);
+    town?.fill(new Watcher(0, 30), 17.5, 5);
+    let [main, side] = [0, 0];
+    const models = new Set<string>();
+    town?.run(60, () => {
+      for (const { size, track, vehicle, mood } of simulation.cars) {
+        if (!isLong(size) || track.isJunction) continue;
+        models.add(vehicle.model);
+        if (mood === 'parked') side = Infinity;
+        else if (track.limit < MAIN_ROAD) side++;
+        else main++;
+      }
+    });
+    expect(models.size).toBeGreaterThan(1);
+    expect(main).toBeGreaterThan(1000);
+    expect(side / main).toBeLessThan(0.1);
   });
 
   it('never has more cars than can be drawn', async () => {

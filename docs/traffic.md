@@ -35,6 +35,7 @@ Within about 55 m of the player, more when they drive fast, cars have full physi
 - They drive round what stands in their lane when the other side is free. If it never is, oncoming drivers wait for them.
 - They stop for whoever is in front of the bonnet. When someone stands there and both wait for each other, the driver sounds the horn after some seconds and edges forward at walking pace, so that people step aside. It does the same after 18 seconds of people who keep crossing. For the player that takes at least 25 seconds.
 - Some pull in to a bay and stay for a while.
+- Buses and lorries, which are those over 6.5 m, start on roads with a limit of 30 mph or more. They avoid side streets and corners that are too sharp for them, never go through a junction side by side, and do not use bays. See `isLong` in `models.ts`.
 
 A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of trying to get round the same thing, it follows its line without physics for a few seconds, past whatever holds it up. It does so at walking pace, because people may stand there. This is the last resort: in half an hour of rush hour at Old Green it happens to a car or two.
 
@@ -56,7 +57,7 @@ Police cars (#36) can drive with their own `Simulation` or, simpler, be added to
 
 ## Known limits
 
-- Vans stand in for buses, lorries, ambulances and tractors, and superminis for motorbikes, until the next parts of #37.
+- Vans stand in for ambulances and tractors, and superminis for motorbikes, until the next parts of #37.
 - Main roads outside the centre can be empty for a while, because the traffic gathers around junctions.
-- Buses do not run, and the bus lanes stay empty.
+- Buses drive about like everyone else: they follow no route, do not stop at bus stops, carry no passengers, and the bus lanes stay empty.
 - In the rush hour a few cars at Old Green get round the parked ones in Upper Dock Street only with the last resort above.

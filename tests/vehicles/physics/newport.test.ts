@@ -7,7 +7,7 @@ import { collisionGroups } from '../../../src/engine/layers.ts';
 import type { MeshBuilder } from '../../../src/world/roads/mesh.ts';
 import { controls, lean, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed'] as const;
 const lanes = new Map(nav.lanes.map((lane) => [lane.id, lane]));
 
 function addRoads(physics: RAPIER.World, mesh: MeshBuilder): void {
@@ -48,6 +48,23 @@ function route(first: string, length: number, turn: (options: readonly string[])
   return points;
 }
 
+/** Whether a bus gets round every bend of a lane: it turns by less than 75 degrees in any 9 m. */
+function wide(id: string): boolean {
+  const points = route(id, 1, () => undefined).map(({ at }) => at);
+  const heading = (i: number): number => Math.atan2((points[i + 1]?.x ?? 0) - (points[i]?.x ?? 0), (points[i + 1]?.z ?? 0) - (points[i]?.z ?? 0));
+  for (let i = 0; i < points.length - 1; i++) {
+    let gone = 0;
+    for (let j = i + 1; j < points.length - 1 && gone < 9; j++) {
+      gone += points[j]?.distanceTo(points[j - 1] ?? new Vector3()) ?? 0;
+      if (Math.cos(heading(j) - heading(i)) < 0.26) return false;
+    }
+  }
+  return true;
+}
+
+/** Whether a bus can go on from a lane for this many more without a bend that is too sharp for it. */
+const goesOn = (id: string, further: number): boolean => wide(id) && (further === 0 || (lanes.get(id)?.next ?? []).some((next) => goesOn(next, further - 1)));
+
 let mesh: MeshBuilder;
 beforeAll(async () => {
   ({ mesh } = await import('../../world/roads/data.ts'));
@@ -59,21 +76,28 @@ describe('on the roads of Newport', () => {
     addRoads(ground.physics, mesh);
     ground.physics.step();
     let seed = 7;
-    const line = route('queensway-1/f0', 5000, (options) => options[(seed = (seed * 31 + 17) % 1009) % Math.max(1, options.length)]);
+    const long = MODELS.indexOf(model) >= MODELS.indexOf('bus');
+    const line = route('queensway-1/f0', long ? 2400 : 5000, (all) => {
+      const options = long ? all.filter((id) => goesOn(id, 8)) : all;
+      return options[(seed = (seed * 31 + 17) % 1009) % Math.max(1, options.length)];
+    });
     const [a, b] = [line[0]?.at ?? new Vector3(), line[4]?.at ?? new Vector3()];
     const car = ground.fleet.spawn(model, a, Math.atan2(b.x - a.x, a.z - b.z));
     let near = 0;
     const seen = { off: 0, lean: 0, air: 0, slowest: Infinity };
-    const forward = new Vector3();
+    const forward = new Vector3(0, 0, -1).applyQuaternion(car.rotation);
+    // The driver of a long vehicle takes the front wheels along the lane, not the middle.
+    const own = new Vector3().copy(car.position);
     const aim = new Vector3();
     ground.run(500, (time) => {
-      const distanceTo = (i: number): number => line[i]?.at.distanceTo(car.position) ?? Infinity;
+      const distanceTo = (i: number): number => line[i]?.at.distanceTo(own) ?? Infinity;
+      own.copy(car.position).addScaledVector(forward, long ? 2.6 : 0);
       while (near < line.length - 1 && distanceTo(near + 1) <= distanceTo(near)) near++;
       if (near > line.length - 12) return false;
       const ahead = line[Math.min(line.length - 1, near + Math.round(2 + car.speed * 0.28))];
       if (!ahead) return false;
       forward.set(0, 0, -1).applyQuaternion(car.rotation);
-      aim.copy(ahead.at).sub(car.position);
+      aim.copy(ahead.at).sub(own);
       const angle = Math.atan2(forward.x * aim.z - forward.z * aim.x, forward.x * aim.x + forward.z * aim.z);
       // Slow enough for the sharpest bend in the next 40 m.
       let limit = ahead.speed;
@@ -86,14 +110,15 @@ describe('on the roads of Newport', () => {
       }
       car.setControls(controls({ throttle: car.speed < limit ? 0.6 : 0, brake: car.speed > limit + 1 ? 0.5 : 0, steer: Math.max(-1, Math.min(1, angle * 2.2)) }));
       if (time > 3) {
-        const own = line[near]?.at ?? a;
-        seen.off = Math.max(seen.off, Math.hypot(own.x - car.position.x, own.z - car.position.z));
+        const lane = line[near]?.at ?? a;
+        seen.off = Math.max(seen.off, Math.hypot(lane.x - own.x, lane.z - own.z));
         seen.lean = Math.max(seen.lean, lean(car));
         if (car.wheels.filter(({ grounded }) => grounded).length < 2) seen.air++;
         seen.slowest = Math.min(seen.slowest, car.speed);
       }
       return undefined;
     });
+    expect(line.length).toBeGreaterThan(1000);
     expect(near, 'reaches the end').toBeGreaterThan(line.length - 13);
     // Half a lane, and the corner that the car cuts because it aims ahead.
     expect(seen.off).toBeLessThan(3);

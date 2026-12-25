@@ -1,0 +1,33 @@
+{
+  "name": "Usk Wayfarer",
+  "seats": 1,
+  "mass": 10800,
+  "size": { "length": 10.8, "width": 2.5, "height": 3.0 },
+  "clearance": 0.27,
+  "cabin": { "front": -5.2, "rear": 5.3, "base": 1.1 },
+  "wheelbase": 5.6,
+  "track": { "front": 2.14, "rear": 2.14 },
+  "wheelRadius": 0.48,
+  "centreOfMass": { "height": 0.95, "frontShare": 0.42 },
+  "suspension": {
+    "frequency": { "front": 1.25, "rear": 1.35 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.13,
+    "antiRoll": { "front": 0.2, "rear": 0.2 },
+    "rollCentre": 0.35
+  },
+  "tyres": {
+    "grip": { "front": 0.72, "rear": 0.8 },
+    "peakSlip": 9,
+    "slide": 0.82,
+    "loadSensitivity": 0.1
+  },
+  "engine": { "torque": [[600, 620], [1000, 1000], [1600, 1050], [2000, 900], [2300, 620], [2500, 300]], "idle": 600, "redline": 2400, "inertia": 1.4, "braking": 260 },
+  "gearbox": { "gears": [7.0, 3.7, 2.35, 1.6, 1.12, 0.8], "reverse": 6.0, "final": 4.6, "shiftSeconds": 0.5 },
+  "frontDrive": 0,
+  "brakes": { "torque": 39700, "frontShare": 0.6, "handbrake": 17800, "antiLock": true },
+  "steering": { "lock": 52, "speed": 80, "slip": 1.0, "assist": 0.5 },
+  "dragArea": 5.2,
+  "airControl": 0.3
+}

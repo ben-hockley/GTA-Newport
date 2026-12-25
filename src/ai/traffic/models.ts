@@ -41,6 +41,11 @@ export const SIZES: ReadonlyMap<string, Size> = new Map(
   ]),
 );
 
+/** Too long for bays, side streets and sharp corners. */
+export const isLong = (size: Size | undefined): boolean => size !== undefined && size.length > 6.5;
+/** Where those go: roads with at least this limit, in m/s. */
+export const MAIN_ROAD = 12;
+
 type Weights = Readonly<Record<string, number>>;
 /** The kinds in `data/map/districts.json`, and how often each model stands for them. */
 const KINDS: Readonly<Record<string, Weights>> = spawns.traffic;

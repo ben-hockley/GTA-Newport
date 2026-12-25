@@ -9,7 +9,7 @@ SLOTS = [
     "paint", "trim", "rubber", "chrome", "alloy", "steel", "tyre", "under", "cloth", "dash", "lining", "reflector",
     "red", "amber", "clear", "plate-front", "plate-rear", "badge", "disc", "window", "gauge", "cap", "vinyl",
     # Paint that is the same on every car, and strips that reflect headlights.
-    "white", "cream", "black", "strip-blue", "strip-yellow", "strip-green", "strip-red", "beacon",
+    "white", "cream", "black", "gold", "wood", "strip-blue", "strip-yellow", "strip-green", "strip-red", "beacon",
     # Lettering from `SIGNS`: blue on the car's paint, white on blue, dark on yellow, in the car's paint on white, white on its paint, dark on a lit panel, and lit on a dark one.
     "sign-white", "sign-blue", "sign-yellow", "sign-paint", "sign-band", "sign-lit", "led",
     "glass", "lens",
@@ -18,7 +18,7 @@ SLOTS = [
 LAMPS = ["none", "head", "tail", "brake", "reverse", "left", "right", "dash", "beacon-a", "beacon-b"]
 # Words, in the order of `SIGNS` in `src/vehicles/visual/plates.ts`. Those with a number at the end differ from vehicle to vehicle.
 SIGNS = [
-    "heddlu", "police", "taxi", "tacsi", "taxi-door", "ambulance", "ambiwlans", "usk-line",
+    "heddlu", "police", "taxi", "tacsi", "taxi-door", "ambulance", "ambiwlans", "newport",
     "route-0", "route-1", "route-2", "route-3", "number-0", "number-1", "number-2", "number-3",
     "haulage", "logistics", "scaffolding", "emergency",
 ]
@@ -230,8 +230,7 @@ def tube(path, radius, sides=8, closed=False, angle=70):
     if not closed:
         for ring, flip in ((0, True), ((len(path) - 1) * sides, False)):
             faces += [(ring, ring + i + 1, ring + i) if flip else (ring, ring + i, ring + i + 1) for i in range(1, sides - 1)]
-    result = shaded(points, [(a, c, b) for a, b, c in faces], angle)
-    return result
+    return shaded(points, faces, angle)
 
 
 def extruded(outline, half, bevel=0.0, angle=30.0):

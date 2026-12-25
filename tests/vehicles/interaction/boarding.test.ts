@@ -8,7 +8,7 @@ import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { Doors } from './scene.ts';
 
 const F = 'KeyF';
-const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed'] as const;
 let doors: Doors | undefined;
 afterEach(() => {
   doors?.dispose();
@@ -64,17 +64,20 @@ describe('getting in', () => {
     const random = (): number => (n = (n * 16807) % 2147483647) / 2147483647;
     let entered = 0;
     let slowest = 0;
+    const caught: number[] = [];
     const own = await open();
     // A wall behind it and a post beside it make some of the ways longer.
-    own.box([0.15, 1, 0.15], [-2.1, 1, 1.4]);
-    own.box([2, 1.5, 0.2], [0.8, 1.5, 4.4]);
+    const half = (HANDLING.get(model)?.size.length ?? 5) / 2;
+    own.box([0.15, 1, 0.15], [half > 3 ? -3.1 : -2.1, 1, 1.4]);
+    const wall = Math.max(4.4, half + 1.8);
+    own.box([2, 1.5, 0.2], [0.8, 1.5, wall]);
     own.world.physics.step();
     for (let i = 0; i < 100; i++) {
       const car = own.fleet.spawn(model, { x: 0, y: 0, z: 0 }, random() * 0.3 - 0.15);
       do {
         const angle = random() * Math.PI * 2;
         const far = 1.6 + random() * 3.6;
-        const { x: halfX, z: halfZ } = model === 'golf-buggy' ? { x: 0.75, z: 1.3 } : { x: 1.1, z: Math.min(2.7, (HANDLING.get(model)?.size.length ?? 5) / 2 + 0.6) };
+        const { x: halfX, z: halfZ } = model === 'golf-buggy' ? { x: 0.75, z: 1.3 } : { x: 1.1, z: half > 3 ? half + 0.6 : Math.min(2.7, half + 0.6) };
         own.stand(Math.sin(angle) * (halfX + far - 1), Math.cos(angle) * (halfZ + far - 1), random() * Math.PI * 2);
       } while (!own.actor.fits({ x: own.motor.body.position.x, y: 0.03, z: own.motor.body.position.z }));
       own.run(0.3);
@@ -93,13 +96,16 @@ describe('getting in', () => {
         expect(own.run(10, onFoot(own)), `number ${String(i)} gets out`).toBe(true);
       }
       // Nobody gets into a car that is behind a wall.
-      else expect(startZ, `number ${String(i)}`).toBeGreaterThan(4.6);
+      else if (startZ <= wall + 0.2) caught.push(i);
       standsFree(own);
       expect(car.occupants[0]).toBeNull();
       own.fleet.remove(car.entity);
       own.world.physics.step();
     }
-    expect(entered).toBeGreaterThan(90);
+    // The way round a long one is long enough to be caught by the post now and then.
+    expect(caught.length, caught.join()).toBeLessThanOrEqual(half > 3 ? 2 : 0);
+    // Beside a long one, more of the places are behind the wall.
+    expect(entered).toBeGreaterThan(half > 3 ? 80 : 90);
     expect(slowest).toBeLessThan(10);
   }, 120_000);
 

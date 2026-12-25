@@ -144,7 +144,7 @@ def grille(shape, line, rows, bar=0.012, slot="trim", depth=0.05, columns=(), fr
         cavity(mesh, part, points, faces, normals, depth, "trim", "rubber", (0, 0, s))
         for y in rows:
             xs = np.linspace(-0.9, 0.9, 73)
-            guess = np.column_stack([xs, np.full(len(xs), y), np.full(len(xs), -1.5 * s)])
+            guess = np.column_stack([xs, np.full(len(xs), y), np.full(len(xs), -s * (1.5 if shape.spec["length"] < 6 else shape.spec["length"] / 2))])
             keep = xs[line(guess) < 0.004]
             if len(keep) < 2:
                 continue
@@ -212,6 +212,10 @@ def on_flank(shape, z, y, sign):
 def on_bonnet(shape, x, z):
     """Read by someone in front of the car."""
     return lambda u, v: shape.on_top(x - u, z + v)
+
+
+def on_nose(shape, x, y):
+    return lambda u, v: shape.on_end(x - u, y + v)
 
 
 def on_tail(shape, x, y):
