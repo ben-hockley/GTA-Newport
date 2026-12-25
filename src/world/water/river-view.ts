@@ -52,13 +52,15 @@ export class RiverView implements WaterEffects {
     this.#surface.bare = bare;
   }
 
-  update(camera: PerspectiveCamera, dt: number, tide: Tide, reflect: boolean, buoyancy: Buoyancy | undefined): void {
+  update(camera: PerspectiveCamera, dt: number, tide: Tide, reflect: boolean, water: readonly Buoyancy[]): void {
     const { level, stream, time, hullCount, hulls, skyFill } = waterState;
     time.value = (time.value + dt) % CLOCK;
     level.value = tide.level;
     stream.value = tide.stream;
     skyFill.value = this.#scene.environmentIntensity;
-    hullCount.value = buoyancy?.dryHulls(camera.position, hulls) ?? 0;
+    let floating = 0;
+    for (const each of water) floating = each.dryHulls(camera.position, hulls, floating);
+    hullCount.value = floating;
     this.#surface.update(camera, tide.level, reflect, hullCount.value);
     this.#marks.update(time.value);
     this.#spray.update(time.value);

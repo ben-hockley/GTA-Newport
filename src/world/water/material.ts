@@ -43,17 +43,19 @@ export function flowAt(maps: WaterMaps, place: Node<'vec2'>): Node<'vec4'> {
 export interface WaterOptions {
   /** `scene.environment` and the last picture, for the reflections. Without them there are none but the sky's. */
   readonly mirror?: { readonly environment: Texture; readonly last: LastPicture };
+  /** Dock water: deep, without a stream, and dark and green because the silt has sunk. */
+  readonly still?: boolean;
 }
 
-export function createWaterMaterial(maps: WaterMaps, { mirror }: WaterOptions): MeshStandardNodeMaterial {
+export function createWaterMaterial(maps: WaterMaps, { mirror, still = false }: WaterOptions): MeshStandardNodeMaterial {
   const { level, stream, time, wetness } = waterState;
   const place = positionWorld.xz;
   const distance = positionWorld.distance(cameraPosition).toVar();
-  const map = flowAt(maps, place).toVar();
+  const map = (still ? vec4(0, 0, 0, 0) : flowAt(maps, place)).toVar();
   // The estuary beyond the map.
   const mapped = smoothstep(SOUTH_END, SOUTH_END - 30, place.y).toVar();
-  const depth = mix(float(6), level.sub(map.z), mapped).toVar();
-  const flow = mix(vec2(-0.15, 0.6), map.xy, mapped).mul(stream).toVar();
+  const depth = (still ? float(6) : mix(float(6), level.sub(map.z), mapped)).toVar();
+  const flow = (still ? vec2(0, 0) : mix(vec2(-0.15, 0.6), map.xy, mapped).mul(stream)).toVar();
 
   // --- Ripples ------------------------------------------------------------------------------------
   const turn = fract(time.div(CARRY)).toVar();
@@ -83,13 +85,13 @@ export function createWaterMaterial(maps: WaterMaps, { mirror }: WaterOptions): 
   const normal = normalize(vec3(bend.x.negate(), 1, bend.y.negate()).add(vec3(towards.x, 0, towards.y)));
 
   // --- Colour -------------------------------------------------------------------------------------
-  const silt = mix(uniform(new Color('#5a4c36')), uniform(new Color('#726147')), boils.mul(0.55).add(patches.mul(0.45)));
+  const silt = mix(uniform(new Color(still ? '#28302a' : '#5a4c36')), uniform(new Color(still ? '#3a4238' : '#726147')), boils.mul(0.55).add(patches.mul(0.45)));
   // Threads of scum that the stream draws out, and a thin line of it where the water laps at the mud.
   const thread = smoothstep(0.55, 0.95, map.w.mul(mapped).mul(0.72).add(long.w.mul(0.28))).mul(smoothstep(0.3, 1, short.z)).mul(0.4).mul(smoothstep(140, 30, distance));
   const lapping = smoothstep(0.22, 0.03, depth).mul(smoothstep(0.3, 0.7, short.z)).mul(0.45).mul(smoothstep(200, 60, distance));
   const foam = max(thread, lapping).toVar();
 
-  const material = new MeshStandardNodeMaterial({ name: 'river', transparent: true });
+  const material = new MeshStandardNodeMaterial({ name: still ? 'dock' : 'river', transparent: true });
   const shown = Fn(() => {
     discardInsideHulls();
     return float(1).sub(exp(max(depth, 0).mul(-7)));

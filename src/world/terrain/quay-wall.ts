@@ -12,6 +12,8 @@ const COPING_RISE = 0.14;
 const COPING_DEPTH = 0.45;
 /** Below the lowest mud beside a quay. */
 const WALL_FOOT = -10.5;
+/** Cosine of the turn below which two sides meet in a square corner and not in a bend. */
+const SQUARE = 0.5;
 
 /** Distance out from the bank line and height above the quayside, from the land to the foot. */
 function section(top: number): readonly (readonly [out: number, y: number])[] {
@@ -43,7 +45,7 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
     const profile = section(top);
     // The river lies to the east of the west bank, on the left when going south.
     const side = bank === 'west' ? 1 : -1;
-    const stations: { x: number; z: number; outX: number; outZ: number; along: number }[] = [];
+    const stations: { x: number; z: number; outX: number; outZ: number; along: number; lean: number }[] = [];
     let along = 0;
     points.forEach(([x = 0, z = 0], i) => {
       const [beforeX = x, beforeZ = z] = points[i - 1] ?? [];
@@ -51,8 +53,17 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       const dx = afterX - beforeX;
       const dz = afterZ - beforeZ;
       const length = Math.hypot(dx, dz) || 1;
-      along += Math.hypot(x - beforeX, z - beforeZ);
-      stations.push({ x, z, outX: (side * dz) / length, outZ: (-side * dx) / length, along });
+      const [before, after] = [Math.hypot(x - beforeX, z - beforeZ), Math.hypot(afterX - x, afterZ - z)];
+      along += before;
+      // The corner of a dock. The offsets of both sides add up there, and each side gets its own edge to stay sharp.
+      const turn = ((x - beforeX) * (afterX - x) + (z - beforeZ) * (afterZ - z)) / (before * after || 1);
+      const corner = before > 0 && after > 0 && turn < SQUARE;
+      const outX = corner ? (z - beforeZ) / before + (afterZ - z) / after : dz / length;
+      const outZ = corner ? (x - beforeX) / before + (afterX - x) / after : dx / length;
+      // How much further along its own side the mitre gets with each metre out, so that the stones stay square.
+      const lean = corner ? (side * (outX * (x - beforeX) - outZ * (z - beforeZ))) / before : 0;
+      stations.push({ x, z, outX: side * outX, outZ: -side * outZ, along, lean });
+      if (corner) stations.push({ x, z, outX: side * outX, outZ: -side * outZ, along, lean: -lean });
     });
 
     const quad = (index: number[], a: number, b: number, c: number, d: number): void => {
@@ -69,13 +80,15 @@ export function createQuayWalls(quays: readonly Quay[]): BufferGeometry {
       const height = Math.hypot(out1 - out0, y1 - y0);
       const first = positions.length / 3;
       // Every face has its own corners, so that the edges stay sharp.
-      for (const { x, z, outX, outZ, along: u } of stations) {
+      for (const { x, z, outX, outZ, along: u, lean } of stations) {
         positions.push(x + outX * out0, y0, z + outZ * out0, x + outX * out1, y1, z + outZ * out1);
-        uvs.push(-side * u, up, -side * u, up - height);
+        uvs.push(-side * (u + lean * out0), up, -side * (u + lean * out1), up - height);
       }
       up -= height;
       for (let i = 0; i + 1 < stations.length; i++) {
         const a = first + i * 2;
+        // Both edges of a corner are in one place.
+        if (stations[i]?.along === stations[i + 1]?.along) continue;
         quad(part + 2 < profile.length ? coping : face, a, a + 2, a + 1, a + 3);
       }
     }
