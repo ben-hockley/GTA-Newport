@@ -1,7 +1,7 @@
 /**
  * How the player gets into a vehicle, drives it and gets out. One thing happens at a time, and each is a stage.
  *
- *     foot -> walk -> (smash) -> (open -> pull) -> enter -> (slide) -> drive
+ *     foot -> walk -> (lift) -> (smash) -> (open -> pull) -> enter -> (slide) -> drive
  *     drive -> stop -> (slide) -> leave -> foot, or drive -> foot at speed
  *
  * `docs/vehicles.md` explains what the player can do.
@@ -23,10 +23,11 @@ import { Doors } from './doors.ts';
 import { ExitFinder } from './exits.ts';
 import { doorEntering, doorLeaving, ENTER, entering, EXIT, footEntering, footLeaving, leaving, type Stand } from './paths.ts';
 import { Posture } from './posture.ts';
+import { throwOff } from './thrown.ts';
 import { DRAG, Pulled } from './pulled.ts';
 import { type Footprint, nextStep, type Point } from './route.ts';
 
-export type Stage = 'foot' | 'walk' | 'smash' | 'open' | 'pull' | 'enter' | 'slide' | 'drive' | 'stop' | 'leave' | 'crawl';
+export type Stage = 'foot' | 'walk' | 'lift' | 'smash' | 'open' | 'pull' | 'enter' | 'slide' | 'drive' | 'stop' | 'leave' | 'crawl';
 
 /** Metres from the vehicle's side at which F works. */
 const REACH = 5;
@@ -47,6 +48,8 @@ const SMASH = { from: 2, hit: 18, to: 27, rate: 1.15, away: 0.78 } as const;
 const SLIDE = 0.75;
 const CRAWL = 0.7;
 const PULL = DRAG + 0.12;
+/** Seconds that it takes to pick up a motorbike. */
+const LIFT = 0.95;
 /** Frames of the roll after a jump out of a moving car. */
 const ROLL = { from: 17, to: 80, rate: 1.3 } as const;
 /** Metres a second above which that hurts, and health points for each one more. */
@@ -183,6 +186,10 @@ export class Boarding {
       case 'walk':
         this.#walk(actor, vehicle, cabin, dt);
         break;
+      case 'lift':
+        if (this.#time > 0.25) vehicle.raise();
+        if (this.#time >= LIFT) this.#open(actor, vehicle);
+        break;
       case 'smash':
         this.#smash(actor, vehicle, dt);
         break;
@@ -297,9 +304,9 @@ export class Boarding {
     const at = this.#inside(vehicle, actor.feet);
     [from.x, from.z] = [at.x, at.z];
     for (const side of SIDES) {
-      const seat = seatOn(side);
+      const seat = seatOn(side, cabin.astride);
       if (!cabin.seats[seat]) continue;
-      if ((this.#tried & (1 << seat)) !== 0) continue;
+      if ((this.#tried & (1 << seatOn(side))) !== 0) continue;
       // Whoever sits at the wheel is pulled out through their own door.
       if (seat === 1 && (vehicle.occupants[0] != null || vehicle.occupants[1] != null)) continue;
       entering(actor, cabin, side, this.#hasDoor(vehicle, side) ? ENTER.from : DOORLESS.enter, 0, this.#path);
@@ -352,7 +359,7 @@ export class Boarding {
       return;
     }
     if (this.#stuck > STUCK || this.#time > PATIENCE) {
-      this.#tried |= 1 << this.#seat;
+      this.#tried |= 1 << seatOn(this.#side);
       if (this.#time > PATIENCE || !this.#choose(actor, vehicle, cabin)) this.#cancel(actor);
       return;
     }
@@ -389,6 +396,11 @@ export class Boarding {
     actor.hold();
     this.events.boards?.(vehicle, this.#sizeOf(vehicle), this.#sizeOf(vehicle).height);
     if (!this.#hasDoor(vehicle)) vehicle.locked = false;
+    if (vehicle.fallen) {
+      this.#go('lift');
+      actor.animator.play('pull-out', { rate: 1.6, blend: 0.2 });
+      return;
+    }
     if (vehicle.locked) {
       this.#go('smash');
       actor.animator.play('punch-right', { from: SMASH.from, to: SMASH.to, rate: SMASH.rate, blend: 0.18 });
@@ -552,7 +564,7 @@ export class Boarding {
         if (side < 0 && vehicle.occupants[1] != null) continue;
         if (!this.#findDoor(actor, vehicle, cabin, side)) continue;
         this.#side = side;
-        if (side > 0) this.#leave(actor, vehicle, cabin);
+        if (side > 0 || cabin.astride) this.#leave(actor, vehicle, cabin);
         else this.#go('slide');
         return;
       }
@@ -573,7 +585,7 @@ export class Boarding {
 
   /** Whether the player can stand where the clip ends, or a little to the side of it. Fills in `#spot`. */
   #findDoor(actor: Actor, vehicle: Vehicle, cabin: Cabin, side: Side): boolean {
-    const seat = cabin.seats[seatOn(side)];
+    const seat = cabin.seats[seatOn(side, cabin.astride)];
     if (!seat) return false;
     // They have to be able to stand up in the open door too.
     leaving(actor, cabin, side, EXIT.free, 0, this.#path);
@@ -602,7 +614,7 @@ export class Boarding {
     this.#ground = spot.y;
     leaving(actor, cabin, this.#side, EXIT.to, spot.y, this.#path);
     [this.#goal.x, this.#goal.z] = [spot.x - this.#path.x, spot.z - this.#path.z];
-    this.#seat = seatOn(this.#side);
+    this.#seat = seatOn(this.#side, cabin.astride);
     this.#closed = false;
     const at = this.#at;
     const place = this.#inside(vehicle, actor.object.position);
@@ -698,7 +710,24 @@ export class Boarding {
       this.#world.get(actor.entity, 'damageable')?.applyDamage({ amount: (speed - HURTS) * HURT, type: 'fall', source: null, point: { x, y, z }, impulse: { x: 0, y: 0, z: 0 } });
     }
     this.#world.camera.shake(Math.min(0.6, speed / 40), 0.35);
+    vehicle.topple(side > 0 ? 1 : -1);
     this.#done(actor);
+  }
+
+  /** Thrown off a motorbike, or off it before they fell with it. Returns whether they were on it. */
+  thrown(vehicle: Vehicle, velocity: Readonly<Vec3>): boolean {
+    const actor = this.#actor;
+    if (!actor || this.vehicle !== vehicle || !this.#sat) return false;
+    vehicle.setControls(STILL);
+    this.posture.rest(actor);
+    actor.animator.hips = undefined;
+    actor.animator.mode = 'ground';
+    actor.animator.stop('body');
+    this.#rise(actor, vehicle);
+    throwOff(actor, velocity);
+    this.#world.camera.shake(Math.min(0.7, Math.hypot(velocity.x, velocity.z) / 30), 0.4);
+    this.#done(actor);
+    return true;
   }
 
   /** Out at once, whatever they were doing. */
@@ -747,6 +776,11 @@ export class Boarding {
       path.x += this.#shifted(this.#goal.x, frame);
       path.z += this.#shifted(this.#goal.z, frame);
       return 1 - MathUtils.smoothstep(frame, EXIT.lower, EXIT.down);
+    }
+    if (this.stage === 'lift') {
+      entering(actor, cabin, this.#side, DOORLESS.enter, this.#ground, path);
+      path.heading = (this.#side * Math.PI) / 2;
+      return 0;
     }
     if (this.stage === 'smash') {
       const { window } = cabin.door;
@@ -822,6 +856,10 @@ export class Boarding {
     }
     const entersOutside = (this.stage === 'enter' || this.stage === 'open') && frame > ENTER.grab && frame < ENTER.wide - 8;
     if (entersOutside) hands[near] = this.#hold(vehicle, door.outside, doorEntering(frame));
+    else if (cabin.astride) {
+      // Both hands on the bars from the start to the end.
+      if (this.stage === 'enter' || (this.stage === 'leave' && frame < EXIT.free - 14)) this.posture.holdWheel(actor.animator, vehicle, this.#body);
+    }
     // Left to the clip, the arm would go through the open door.
     else if (this.stage === 'enter' && frame >= ENTER.wide - 8 && frame < ENTER.shut) hands[near] = this.#hold(vehicle, door.inside, doorEntering(frame));
     else if (this.stage === 'enter' && frame >= ENTER.shut && this.#seat === 0) this.posture.holdWheel(actor.animator, vehicle, this.#body);

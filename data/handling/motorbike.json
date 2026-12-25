@@ -1,0 +1,40 @@
+{
+  "name": "Ebbw Kestrel",
+  "seats": 1,
+  "mass": 275,
+  "size": { "length": 2.04, "width": 0.72, "height": 1.12 },
+  "clearance": 0.16,
+  "cabin": { "front": -0.55, "rear": 0.75, "base": 0.72 },
+  "bike": { "lean": 44, "stand": 11 },
+  "wheelbase": 1.42,
+  "track": { "front": 0.36, "rear": 0.36 },
+  "wheelRadius": 0.31,
+  "centreOfMass": { "height": 0.5, "frontShare": 0.48 },
+  "suspension": {
+    "frequency": { "front": 2.0, "rear": 2.1 },
+    "bump": 0.4,
+    "rebound": 0.5,
+    "travel": 0.1,
+    "antiRoll": { "front": 0, "rear": 0 },
+    "rollCentre": 1
+  },
+  "tyres": {
+    "grip": { "front": 1.02, "rear": 1.1 },
+    "peakSlip": 8,
+    "slide": 0.8,
+    "loadSensitivity": 0.06
+  },
+  "engine": {
+    "torque": [[1000, 34], [3000, 48], [5500, 58], [8500, 62], [10500, 54], [11500, 0]],
+    "idle": 1200,
+    "redline": 11000,
+    "inertia": 0.02,
+    "braking": 14
+  },
+  "gearbox": { "gears": [2.85, 2.0, 1.55, 1.27, 1.1, 0.98], "reverse": 6, "final": 5.4, "shiftSeconds": 0.12 },
+  "frontDrive": 0,
+  "brakes": { "torque": 900, "frontShare": 0.6, "handbrake": 420, "antiLock": true },
+  "steering": { "lock": 32, "speed": 150, "slip": 0.9, "assist": 0.6 },
+  "dragArea": 0.55,
+  "airControl": 1.6
+}

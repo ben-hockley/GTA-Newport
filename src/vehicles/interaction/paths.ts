@@ -46,8 +46,44 @@ function carry(out: Stand, heading: number, x: number, z: number): void {
   out.z += z * cos - x * sin;
 }
 
+/** Beside a motorbike: how far from its middle someone stands, and how high the leg goes that swings over its tail. */
+const [BESIDE, SWING] = [0.72, 1.12];
+const mounts = (frame: number): number => MathUtils.smoothstep(frame, ENTER.wide, ENTER.pull - 4);
+const dismounts = (frame: number): number => MathUtils.smoothstep(frame, EXIT.open + 6, EXIT.free);
+
+/** Between standing beside a motorbike, at 0, and sitting on it, at 1. */
+function astride(actor: Actor, cabin: Cabin, side: Side, share: number, ground: number, out: Stand): Stand {
+  seated(actor, cabin.seats[0] ?? cabin.door.outside, out);
+  const { y, z } = out;
+  seatedHips(actor, hips);
+  out.x += side * BESIDE * (1 - MathUtils.smoothstep(share, 0.15, 0.9));
+  out.y = MathUtils.lerp(ground, y, MathUtils.smoothstep(share, 0.2, 1));
+  // They stand where their hips will be.
+  out.z = MathUtils.lerp(z + hips.z, z, MathUtils.smoothstep(share, 0.3, 1));
+  out.heading = side * 0.5 * (1 - MathUtils.smoothstep(share, 0, 0.5));
+  return out;
+}
+
+/** The leg on the far side goes over the tail. The other stays on the ground until the end. */
+function footAstride(cabin: Cabin, side: Side, foot: 0 | 1, share: number, ground: number, out: Vector3): void {
+  footwell(cabin, 0, foot, out);
+  const swings = (foot === 0) === side > 0;
+  outside.set(side * (swings ? BESIDE + 0.12 : BESIDE - 0.2), ground + ANKLE, (cabin.seats[0]?.z ?? 0) + (swings ? 0.12 : -0.08));
+  if (!swings) {
+    out.lerp(outside, 1 - MathUtils.smoothstep(share, 0.82, 1));
+    return;
+  }
+  const [x, y, z] = [out.x, out.y, out.z];
+  const over = MathUtils.smoothstep(share, 0.08, 0.85);
+  const high = Math.sin(over * Math.PI);
+  out.y = MathUtils.lerp(outside.y, y, over) + high * (SWING - (outside.y + y) / 2);
+  out.x = MathUtils.lerp(outside.x, x, over);
+  out.z = MathUtils.lerp(outside.z, z, over) + high * 0.42;
+}
+
 /** `ground` is the height of the ground at the door. */
 export function entering(actor: Actor, cabin: Cabin, side: Side, frame: number, ground: number, out: Stand): Stand {
+  if (cabin.astride) return astride(actor, cabin, side, mounts(frame), ground, out);
   const clip = actor.clip('car-enter');
   const flip = -side;
   clip.root(frame, root);
@@ -66,6 +102,7 @@ export function entering(actor: Actor, cabin: Cabin, side: Side, frame: number, 
 }
 
 export function leaving(actor: Actor, cabin: Cabin, side: Side, frame: number, ground: number, out: Stand): Stand {
+  if (cabin.astride) return astride(actor, cabin, side, 1 - dismounts(frame), ground, out);
   const clip: ActorClip = actor.clip('car-exit');
   const flip = -side;
   clip.root(frame, root);
@@ -101,6 +138,10 @@ function stride(out: Vector3, share: number, over: number): void {
  * road and the floor. Returns false while the clip decides.
  */
 export function footEntering(cabin: Cabin, side: Side, foot: 0 | 1, frame: number, ground: number, out: Vector3): boolean {
+  if (cabin.astride) {
+    footAstride(cabin, side, foot, mounts(frame), ground, out);
+    return true;
+  }
   const seat = cabin.seats[seatOn(side)];
   // The foot away from the door goes first.
   const leads = (foot === 0) === side > 0;
@@ -114,6 +155,10 @@ export function footEntering(cabin: Cabin, side: Side, foot: 0 | 1, frame: numbe
 
 /** The same for getting out. `x` and `z` are how far the place to stand is from where the clip ends. */
 export function footLeaving(cabin: Cabin, side: Side, foot: 0 | 1, frame: number, ground: number, x: number, z: number, out: Vector3): boolean {
+  if (cabin.astride) {
+    footAstride(cabin, side, foot, 1 - dismounts(frame), ground, out);
+    return frame < EXIT.free;
+  }
   const seat = cabin.seats[seatOn(side)];
   const last = (foot === 0) === side > 0;
   if (!seat || frame > (last ? 74 : 80)) return false;

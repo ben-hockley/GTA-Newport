@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Vec3 } from '../../../src/engine/contracts.ts';
 import { vehicles } from '../../../src/engine/vehicles.ts';
 import type { DamagedCar } from '../../../src/vehicles/damage/car.ts';
@@ -106,7 +106,7 @@ describe.each(MODELS.filter((name) => name !== 'trailer'))('the %s', (model) => 
     expect(yard.explosions).toHaveLength(1);
     expect(vehicle.wrecked).toBe(true);
     // Whatever has hinges comes off.
-    if (model !== 'golf-buggy') expect(Object.values(car.fittings.off).some((place) => place !== undefined)).toBe(true);
+    if (model !== 'golf-buggy' && model !== 'motorbike') expect(Object.values(car.fittings.off).some((place) => place !== undefined)).toBe(true);
 
     vehicles.repair(vehicle);
     expect(car.crush.whole).toBe(true);
@@ -134,6 +134,31 @@ describe('a trailer', () => {
     vehicles.repair(lorry);
     expect(car.crush.whole).toBe(true);
     expect(car.health).toBe(FULL);
+  });
+});
+
+describe('a motorbike', () => {
+  it('throws its rider off when it hits a wall, but not from a nudge, and is stood up by a repair', () => {
+    const unseat = vi.spyOn(vehicles, 'unseat').mockImplementation((vehicle) => { vehicle.topple(1); });
+    yard.box([4, 1.5, 0.5], [0, 1.5, -9]);
+    const { vehicle, car } = yard.spawn('motorbike');
+    vehicle.occupants[0] = yard.person(50, 50).entity;
+    yard.launch(vehicle, 3);
+    yard.run(3);
+    expect(unseat).not.toHaveBeenCalled();
+    vehicle.place({ x: 0, y: 0, z: 0 }, 0);
+    yard.run(0.2);
+    let speed = 0;
+    unseat.mockImplementation((bike, { z }) => { speed = z; bike.topple(1); });
+    yard.launch(vehicle, 16);
+    yard.run(0.8);
+    expect(unseat).toHaveBeenCalledTimes(1);
+    expect(speed).toBeLessThan(-10);
+    expect(vehicle.fallen).toBe(true);
+    expect(car.health).toBeLessThan(FULL);
+    vehicles.repair(vehicle);
+    expect(vehicle.fallen).toBe(false);
+    unseat.mockRestore();
   });
 });
 

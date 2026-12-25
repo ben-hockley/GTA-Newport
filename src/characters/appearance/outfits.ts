@@ -3,7 +3,7 @@ import type { Appearance, Worn } from './assemble.ts';
 import { type FaceInfo, KITS } from './kit.ts';
 import { pick, seeded, weighted } from './random.ts';
 
-export const ROLES = ['civilian', 'police', 'armedPolice', 'paramedic', 'shopWorker', 'dockWorker', 'security', 'student', 'pensioner'] as const;
+export const ROLES = ['civilian', 'police', 'armedPolice', 'paramedic', 'shopWorker', 'dockWorker', 'security', 'student', 'pensioner', 'motorcyclist'] as const;
 export type Role = (typeof ROLES)[number];
 type Sex = 'male' | 'female';
 type Random = () => number;
@@ -127,6 +127,11 @@ const UNIFORMS: Record<Exclude<Role, 'civilian' | 'student' | 'pensioner'>, (ran
     const shop = pick(r, [0x1f5a4a, 0x7a2433, 0x2a3f7a, 0xb0601c]);
     return [sex === 'male' ? wear('polo', shop) : wear('overshirt', shop), wear('trousers', 0x23252a), wear(sex === 'male' ? 'oxfords' : 'flats', 0x17130f)];
   },
+  motorcyclist: (r, sex) => [
+    sex === 'male' && r() < 0.5 ? wear('field-jacket', pick(r, [0x17181a, 0x2a1d16]), BLACK) : wear('puffer', pick(r, [0x17181a, 0x17181a, 0x5a1a1a, 0x1d2c4a])),
+    r() < 0.5 ? jeans(r) : wear('work-trousers', 0x17181a),
+    wear('boots', 0x121110),
+  ],
   dockWorker: (r, sex) => {
     const bright = pick(r, [HI_VIS.orange, HI_VIS.orange, HI_VIS.yellow]);
     const boots = wear('boots', 0x4a3220);
@@ -221,7 +226,7 @@ function chooseHat(random: Random, sex: Sex, role: Role): Worn | undefined {
 /** Someone of this role. The same seed always gives the same person. */
 export function createAppearance(seed: number, role: Role = 'civilian', only?: Sex): Appearance {
   const random = seeded(seed);
-  const men = role === 'dockWorker' ? 0.85 : role === 'security' ? 0.8 : role === 'armedPolice' ? 0.75 : 0.5;
+  const men = role === 'dockWorker' ? 0.85 : role === 'security' ? 0.8 : role === 'armedPolice' ? 0.75 : role === 'motorcyclist' ? 0.85 : 0.5;
   const chance = random();
   const sex: Sex = only ?? (chance < men ? 'male' : 'female');
   const { bodies, faces } = KITS[sex];
@@ -237,7 +242,8 @@ export function createAppearance(seed: number, role: Role = 'civilian', only?: S
   else worn = UNIFORMS[role](random, sex);
 
   const hair = chooseHair(random, sex, who);
-  if (hair.style) worn.push(wear(hair.style, hair.color));
+  // A closed helmet, from `rider-helmet.ts`, leaves no room for any.
+  if (hair.style && role !== 'motorcyclist') worn.push(wear(hair.style, hair.color));
   const hat = chooseHat(random, sex, role);
   if (hat) worn.push(hat);
   if (random() < (who.age > 0.8 ? 0.6 : 0.16)) worn.push(wear('glasses', pick(random, [0x17171a, 0x3a2a1c, 0x5a5d62]), 0x808080));

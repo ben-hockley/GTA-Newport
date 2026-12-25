@@ -141,6 +141,8 @@ export interface ActorAnimator {
   readonly hands: [LimbTarget | undefined, LimbTarget | undefined];
   readonly ankles: [LimbTarget | undefined, LimbTarget | undefined];
   hips: Vector3 | undefined;
+  /** On something without walls, such as a motorbike: hands and feet are then put where they belong at any distance. */
+  astride?: boolean;
   readonly playing: { readonly clip: string; readonly frame: number };
   /** An object in the right hand. -z is the barrel and +y is up; in `palm`, -z goes along the fingers. */
   grip(name: 'pistol' | 'rifle' | 'palm'): Object3D;

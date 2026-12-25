@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Three vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon and a van. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. You should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -50,7 +50,7 @@ To see the finished lighting on a whole street, by day, at night and in the rain
 
 To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall with stairs, slopes, gaps, walls, ladders and a pool. Its menu takes you to each of them.
 
-To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a row of vehicles: open ones, a locked one, one with a driver to pull out, one beside a wall, and two golf buggies.
+To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a row of vehicles: open ones, a locked one, one with a driver to pull out, one beside a wall, two golf buggies, and one of every other vehicle, up to an articulated lorry, an ambulance and a motorbike.
 
 To try out the weapons and taking cover, open <http://localhost:5173/dev/range>. It is a shooting range with people and boards at 5, 25 and 80 m, walls to hide behind and two cars. Rounds never run out there.
 
@@ -136,6 +136,8 @@ In a vehicle:
 | C, held | Look back |
 | E | Horn |
 | H | Headlights |
+
+A motorbike throws you off in a crash. Press F beside it to pick it up and get back on.
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 

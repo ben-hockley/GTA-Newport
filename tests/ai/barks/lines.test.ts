@@ -7,7 +7,7 @@ import index from '../../../assets/audio/voices/index.json';
 import places from '../../../data/barks/places.json';
 
 const all = VOICE_NAMES.flatMap((voice) => Object.entries(VOICES[voice].lines).flatMap(([about, lines]) => lines.map((line) => ({ voice, about, line }))));
-const ROLES: readonly PersonRole[] = ['civilian', 'police', 'armedPolice', 'paramedic', 'shopWorker', 'dockWorker', 'security', 'student', 'pensioner'];
+const ROLES: readonly PersonRole[] = ['civilian', 'police', 'armedPolice', 'paramedic', 'shopWorker', 'dockWorker', 'security', 'student', 'pensioner', 'motorcyclist'];
 
 describe('lines', () => {
   it('are many, short and all different', () => {

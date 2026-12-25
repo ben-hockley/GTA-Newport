@@ -1,4 +1,4 @@
-/** The people at the wheel. Each car has someone in it, but only those close to the camera are drawn. */
+/** The people at the wheel, or at the handlebars. Each car has someone in it, but only those close to the camera are drawn. */
 import type { Object3D } from 'three/webgpu';
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
 import { people, type Person, type PersonRole } from '../../engine/people.ts';
@@ -7,6 +7,8 @@ import type { Car } from './car.ts';
 
 /** Metres within which drivers can be seen through the glass, and beyond which they are not drawn any more. */
 const [SHOWN, HIDDEN] = [38, 50];
+/** Nothing hides the rider of a motorbike, or that there is none. They count as this many times closer than they are. */
+const IN_THE_OPEN = 0.36;
 const MOST = 10;
 /** Frames between two new people, because each takes a millisecond. */
 const PAUSE = 4;
@@ -15,6 +17,11 @@ const UNDER = 4;
 /** Metres by which a car has to be closer than another to get its person. */
 const CLOSER = 8;
 const ROLES: readonly PersonRole[] = ['civilian', 'civilian', 'civilian', 'civilian', 'pensioner', 'student', 'shopWorker', 'dockWorker'];
+const OWN_ROLE: Readonly<Record<string, PersonRole>> = { motorbike: 'motorcyclist', ambulance: 'paramedic' };
+
+/** Metres from the camera, as far as seeing the driver goes. */
+const distance = ({ model, position }: Car['vehicle'], x: number, z: number): number =>
+  Math.hypot(position.x - x, position.z - z) * (model === 'motorbike' ? IN_THE_OPEN : 1);
 
 interface Driver {
   /** Sits there while nobody is drawn. */
@@ -76,7 +83,7 @@ export class Drivers {
       this.#all.set(car, driver);
       vehicle.occupants[0] = driver.entity;
     }
-    const away = Math.hypot(vehicle.position.x - x, vehicle.position.z - z);
+    const away = distance(vehicle, x, z);
     if (driver.person) {
       // Every level of detail is another object.
       for (const part of driver.person.actor.object.children) if (part.castShadow) {
@@ -92,8 +99,8 @@ export class Drivers {
     let [car, last]: [Car | undefined, Car | undefined] = [undefined, undefined];
     let [least, most] = [SHOWN, 0];
     for (const [each, { entity, person }] of this.#all) {
-      const { position, occupants } = each.vehicle;
-      const away = Math.hypot(position.x - x, position.z - z);
+      const { occupants } = each.vehicle;
+      const away = distance(each.vehicle, x, z);
       if (!person && away < least && occupants[0] === entity) [car, least] = [each, away];
       if (person && away > most && occupants[0] === person.entity) [last, most] = [each, away];
     }
@@ -105,7 +112,8 @@ export class Drivers {
       this.#hide(last, other);
     }
     this.#pause = PAUSE;
-    const person = people.create({ seed: Math.floor(this.#random() * 2 ** 31), role: ROLES[Math.floor(this.#random() * ROLES.length)] ?? 'civilian' });
+    const role = OWN_ROLE[car.vehicle.model] ?? ROLES[Math.floor(this.#random() * ROLES.length)] ?? 'civilian';
+    const person = people.create({ seed: Math.floor(this.#random() * 2 ** 31), role });
     // Whoever seats them does so in the next frame. Until then they are under the road, or the car would run them over.
     const { x: atX, y, z: atZ } = car.vehicle.position;
     [feet.x, feet.y, feet.z] = [atX, y - UNDER, atZ];

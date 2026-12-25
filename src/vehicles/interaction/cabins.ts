@@ -21,6 +21,8 @@ export interface Cabin {
   readonly rest: Vec3;
   readonly pedal: Vec3;
   /** How far back and down someone moves to get their head under the top of the door. */
+  /** They sit on it and not in it, with a leg on each side, and get on from either. */
+  readonly astride?: boolean;
   readonly duck: { readonly back: number; readonly down: number };
 }
 
@@ -45,6 +47,15 @@ const TRACTOR: Cabin = {
   duck: { back: 0, down: 0 },
 };
 
+const VAN: Cabin = {
+  seats: [at(0.46, 0.92, -0.83), at(-0.62, 0.92, -0.83), at(-0.2, 0.92, -0.83)],
+  door: { outside: at(1.03, 1.02, -0.5), inside: at(0.81, 1.02, -0.62), window: at(0.93, 1.55, -0.95) },
+  rim: 0.205,
+  rest: at(0.33, 0.54, -1.3),
+  pedal: at(0.56, 0.55, -1.32),
+  duck: { back: 0.1, down: 0 },
+};
+
 export const CABINS: Readonly<Record<ModelName, Cabin>> = {
   'hatchback': {
     seats: [at(0.36, 0.53, 0.08), at(-0.36, 0.53, 0.08), at(0.36, 0.58, 1.02), at(-0.36, 0.58, 1.02), at(0, 0.58, 1.02)],
@@ -62,14 +73,7 @@ export const CABINS: Readonly<Record<ModelName, Cabin>> = {
     pedal: at(0.48, 0.37, -0.41),
     duck: { back: 0.2, down: 0.06 },
   },
-  'van': {
-    seats: [at(0.46, 0.92, -0.83), at(-0.62, 0.92, -0.83), at(-0.2, 0.92, -0.83)],
-    door: { outside: at(1.03, 1.02, -0.5), inside: at(0.81, 1.02, -0.62), window: at(0.93, 1.55, -0.95) },
-    rim: 0.205,
-    rest: at(0.33, 0.54, -1.3),
-    pedal: at(0.56, 0.55, -1.32),
-    duck: { back: 0.1, down: 0 },
-  },
+  'van': VAN,
   'golf-buggy': {
     seats: [at(0.27, 0.77, 0.22), at(-0.27, 0.77, 0.22)],
     // The front post of the roof, which they hold as they get in and out.
@@ -163,6 +167,17 @@ export const CABINS: Readonly<Record<ModelName, Cabin>> = {
   'box-lorry': LORRY,
   'flatbed': LORRY,
   'articulated-lorry': TRACTOR,
+  'ambulance': VAN,
+  'motorbike': {
+    seats: [at(0, 0.945, 0.185)],
+    door: { outside: at(0.32, 1.06, -0.2), inside: at(0.32, 1.06, -0.2), window: at(0.36, 1.3, 0.2) },
+    rim: 0.32,
+    // On the pegs.
+    rest: at(-0.21, 0.45, 0.24),
+    pedal: at(0.21, 0.45, 0.24),
+    duck: { back: 0, down: 0 },
+    astride: true,
+  },
   // Nobody rides in it, and nobody opens it.
   'trailer': { ...LORRY, seats: [] },
 };
@@ -170,7 +185,8 @@ export const CABINS: Readonly<Record<ModelName, Cabin>> = {
 /** 1 is the driver's side, on the right, and -1 the passenger's. */
 export type Side = 1 | -1;
 export const SIDES: readonly Side[] = [1, -1];
-export const seatOn = (side: Side): 0 | 1 => (side > 0 ? 0 : 1);
+/** The seat that someone who comes from this side gets into. */
+export const seatOn = (side: Side, astride = false): 0 | 1 => (side > 0 || astride ? 0 : 1);
 export const doorOn = (side: Side): OpeningPart => (side > 0 ? 'door-front-right' : 'door-front-left');
 /** Whether there is a door on this side to open, shut and break. */
 export const hasDoor = (model: ModelName, side: Side): boolean => LOOKS[model].joints[doorOn(side)] !== undefined;

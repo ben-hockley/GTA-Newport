@@ -10,6 +10,7 @@ import { InterpolatedTransform } from '../../engine/interpolation.ts';
 import { collisionGroups, queryGroups } from '../../engine/layers.ts';
 import { FIXED_STEP } from '../../engine/loop.ts';
 import { headingRotation, type Vehicle, type VehicleLights, type WheelState, type WheelSurface } from '../../engine/vehicles.ts';
+import { Balance } from './balance.ts';
 import type { Coupling } from './coupling.ts';
 import { Drivetrain } from './drivetrain.ts';
 import type { Handling } from './handling.ts';
@@ -47,6 +48,9 @@ const CATCH_FROM = 25 * DEGREES;
 const CATCH_FULL = 60 * DEGREES;
 /** What is left of the radius and grip of a tyre without air, and how much of its load it drags with. */
 const FLAT = { radius: 0.8, grip: 0.62, drag: 0.075 } as const;
+/** A motorbike is held upright by this much per radian and per rad/s, and lies on the road with this share of its grip. */
+const UPRIGHT = { spring: 70, damping: 14 } as const;
+const LIES = 0.55;
 /** Seconds in which a difference in pose is smoothed away after the switch to following. */
 const BLEND = 0.25;
 
@@ -205,16 +209,20 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   kinematic = false;
   /** Set for both halves of an articulated lorry. */
   coupling: Coupling | undefined;
+  /** Only motorbikes have one. */
+  readonly #balance: Balance | undefined;
 
   #handling: Handling;
   /** The lower box, which gets shorter when the ends are crushed. */
   #lower: Collider | undefined;
+  #upper: Collider | undefined;
   readonly #physics: PhysicsWorld;
   readonly #controller: DynamicRayCastVehicleController;
   readonly #controls: DriveControls = { throttle: 0, brake: 0, steer: 0, handbrake: false };
   readonly #centre = new Vector3();
   #yawInertia = 1;
   #tiltInertia = 1;
+  #rollInertia = 1;
   #still = 0;
   /** Rapier has not moved it yet. */
   #fresh = true;
@@ -234,6 +242,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     this.#physics = physics;
     this.#handling = handling;
     this.engine = new Drivetrain(handling);
+    this.#balance = handling.bike && new Balance(handling.bike);
     this.occupants = Array.from({ length: handling.seats }, () => null);
     headingRotation(heading, rotation);
     this.body = physics.createRigidBody(
@@ -268,6 +277,34 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     return this.coupling?.trailer === this ? this.coupling.tractor : undefined;
   }
 
+  get lean(): number {
+    return this.#balance?.lean ?? 0;
+  }
+
+  get fallen(): boolean {
+    return (this.#balance?.fallen ?? 0) !== 0;
+  }
+
+  topple(side: 1 | -1): void {
+    if (!this.#balance || this.fallen) return;
+    this.#balance.fallen = side;
+    // What others bump into lies beside the line of its tyres now.
+    const { size } = this.#handling;
+    this.#lower?.setHalfExtents({ x: size.height * 0.36, y: 0.1, z: size.length / 2 - 0.12 });
+    this.#lower?.setTranslationWrtParent({ x: -side * size.height * 0.45, y: 0.26, z: 0 });
+    this.#upper?.setEnabled(false);
+    this.body.wakeUp();
+  }
+
+  raise(): void {
+    if (!this.#balance || !this.fallen) return;
+    this.#balance.fallen = 0;
+    this.#upper?.setEnabled(true);
+    this.#shape();
+    this.body.wakeUp();
+    this.#still = 0;
+  }
+
   /** It has stood still for long enough to sleep. */
   get resting(): boolean {
     return this.#still > REST_STEPS || this.body.isSleeping();
@@ -295,12 +332,21 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     // as not to be like a wall, would push it away with a force that nothing limits.
     for (const shape of shapes) {
       const collider = this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setSolverGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
-      this.#lower ??= collider;
+      if (!this.#lower) this.#lower = collider;
+      else this.#upper ??= collider;
     }
   }
 
   /** Shortens what others bump into by so many metres at the front and at the rear. */
   crumple(front: number, rear: number): void {
+    [this.#crumpled.front, this.#crumpled.rear] = [front, rear];
+    if (!this.fallen) this.#shape();
+  }
+
+  readonly #crumpled = { front: 0, rear: 0 };
+
+  #shape(): void {
+    const { front, rear } = this.#crumpled;
     const { size, clearance, cabin, shift = 0 } = this.#handling;
     const [round, lower, height] = [0.08, (cabin.base - clearance) / 2, clearance + (cabin.base - clearance) / 2];
     this.#lower?.setHalfExtents({ x: size.width / 2 - round, y: lower - round, z: (size.length - front - rear) / 2 - round });
@@ -333,6 +379,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     const [pitch, yaw, roll] = [0.85 * box(size.length, size.height), 0.9 * box(size.length, size.width), box(size.width, size.height)];
     this.#yawInertia = yaw;
     this.#tiltInertia = pitch;
+    this.#rollInertia = roll;
     this.body.setAdditionalMassProperties(mass, this.#centre, { x: pitch, y: yaw, z: roll }, { x: 0, y: 0, z: 0, w: 1 }, true);
 
     const controller = this.#controller;
@@ -421,6 +468,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
     // Pedals. The one against the direction of travel brakes, and then turns the vehicle round.
     let { throttle, brake } = controls;
+    const { fallen } = this;
+    if (fallen) [throttle, brake] = [0, 1];
     const reversing = throttle < 0 ? speed < TURNABOUT : throttle === 0 && this.engine.gear < 0 && speed < TURNABOUT;
     if (throttle * speed < 0 && Math.abs(speed) > TURNABOUT) {
       brake = Math.max(brake, Math.abs(throttle));
@@ -432,7 +481,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     const idle = throttle === 0 && Math.abs(speed) < HOLD;
     this.#keepPlace(idle && carried);
     const moved = carried || this.#travel.lengthSq() > MOVED || spinning.lengthSq() > MOVED;
-    this.#still = idle && !moved && this.wheels.every(isGrounded) ? this.#still + 1 : 0;
+    this.#still = idle && !moved && this.wheels.every(isGrounded) && this.#balance?.moves !== true ? this.#still + 1 : 0;
     const other = this.coupling?.other(this);
     if (this.#still > REST_STEPS && other?.resting !== false) {
       body.sleep();
@@ -441,6 +490,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     }
 
     this.#steer(dt, speed, yawRate);
+    this.#balance?.step(dt, speed, yawRate, this.occupants[0] != null);
 
     const controller = this.#controller;
     controller.updateVehicle(dt, EXCLUDE_SENSORS, WHEEL_GROUPS);
@@ -470,7 +520,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       if (handbrake) stopping += brakes.handbrake / 2;
       if (wheel.grounded) {
         grounded++;
-        this.#tyre(wheel, dt, pull * share, stopping, handbrake, inertia, total, yawRate, roadGrip);
+        this.#tyre(wheel, dt, pull * share, stopping, handbrake, inertia, total, yawRate, fallen ? roadGrip * LIES : roadGrip);
       } else {
         wheel.slip = 0;
         wheel.loose = false;
@@ -480,6 +530,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       wheel.angle += wheel.spin * dt;
     }
 
+    if (this.#balance) turn.addScaledVector(forward, (right.y * UPRIGHT.spring - spinning.dot(forward) * UPRIGHT.damping) * this.#rollInertia);
     const drag = 0.5 * AIR * handling.dragArea * this.velocity.length();
     impulse.addScaledVector(this.velocity, -drag);
     this.#airborne = grounded === 0 ? this.#airborne + dt : 0;
@@ -773,6 +824,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       wheel.angle += wheel.spin * FIXED_STEP;
       if (wheel.front) wheel.steer += (bend - wheel.steer) * 0.2;
     }
+    this.#balance?.step(FIXED_STEP, this.speed, this.#followSpin.y, this.occupants[0] != null);
     this.lights.brake = this.#controls.brake > 0.05;
     this.lights.reverse = this.speed < -0.2;
     if (this.coupling?.tractor === this) this.coupling.trail(position, rotation);
@@ -831,13 +883,15 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   applyBody(object: Object3D, alpha: number): void {
     this.apply(object, alpha);
+    this.#balance?.apply(object, alpha);
   }
 
   applyWheel(index: number, object: Object3D, alpha: number): void {
     const wheel = this.wheels[index];
     if (!wheel) return;
     const length = wheel.lastLength + (wheel.length - wheel.lastLength) * alpha;
-    object.position.set(wheel.x, this.#handling.wheelRadius + wheel.restLength - length, wheel.z);
+    // Both wheels of an axle of a motorbike are the same one.
+    object.position.set(this.#balance ? 0 : wheel.x, this.#handling.wheelRadius + wheel.restLength - length, wheel.z);
     object.quaternion.setFromAxisAngle(Y, -(wheel.lastSteer + (wheel.steer - wheel.lastSteer) * alpha));
     object.quaternion.multiply(pose.setFromAxisAngle(X, -(wheel.lastAngle + (wheel.angle - wheel.lastAngle) * alpha)));
   }

@@ -21,7 +21,7 @@ const MOUTH = 1.55;
 const RAINY: ReadonlySet<Weather> = new Set(['drizzle', 'heavyRain', 'storm']);
 
 const JOBS: Readonly<Partial<Record<PersonRole, string>>> = {
-  shopWorker: 'Shop worker', dockWorker: 'Dock worker', security: 'Security guard', police: 'Officer', armedPolice: 'Officer', paramedic: 'Paramedic',
+  shopWorker: 'Shop worker', dockWorker: 'Dock worker', security: 'Security guard', police: 'Officer', armedPolice: 'Officer', paramedic: 'Paramedic', motorcyclist: 'Motorcyclist',
 };
 
 /** Finds and plays a clip. Undefined if there is none. */

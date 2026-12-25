@@ -10,6 +10,7 @@ import { isModel } from '../visual/catalogue.ts';
 import { visuals } from '../visual/visuals.ts';
 import { CABINS, doorOn, hasDoor } from './cabins.ts';
 import { Posture } from './posture.ts';
+import { throwOff } from './thrown.ts';
 
 /** Lets the player get in and out, and shows everyone who has an actor in their seat. */
 class VehicleInteraction implements System {
@@ -74,10 +75,30 @@ class VehicleInteraction implements System {
     vehicles.eject = () => {
       boarding.eject();
     };
+    vehicles.unseat = (vehicle, velocity) => {
+      if (!isModel(vehicle.model) || CABINS[vehicle.model].astride !== true) return;
+      const rider = vehicle.occupants[0] ?? null;
+      const { x, y, z, w } = vehicle.rotation;
+      // Onto the side that it was pushed to.
+      const right = velocity.x * (1 - 2 * (y * y + z * z)) + velocity.z * 2 * (x * z - w * y);
+      vehicle.topple(right > 0 ? -1 : 1);
+      if (rider === null || boarding.thrown(vehicle, velocity)) return;
+      vehicle.occupants[0] = null;
+      vehicle.setControls({ throttle: 0, brake: 0, steer: 0, handbrake: false });
+      // Whoever put them there lets go of them now.
+      world.events.emit('vehicleExited', { vehicle: vehicle.entity, occupant: rider, seat: 0 });
+      const actor = actors.of(rider);
+      if (!actor) return;
+      new Posture().rest(actor);
+      actor.animator.hips = undefined;
+      actor.animator.mode = 'ground';
+      throwOff(actor, velocity);
+    };
     this.#stop = [
       () => {
         vehicles.breakWindow = () => false;
         vehicles.eject = () => undefined;
+        vehicles.unseat = () => undefined;
       },
       world.events.on('timeChanged', ({ hours }) => {
         boarding.dark = hours < 7 || hours > 17.5;

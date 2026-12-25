@@ -9,7 +9,7 @@ import numpy as np
 from fittings import lettering, on_bonnet, on_flank, on_plane, on_tail
 from parts import blob, box, soft_box
 from passenger import across, band, flank, passenger, spokes
-from surface import both, either, end, top
+from surface import both, either, end, smooth_max, top
 
 
 def reflectors(low, high, inner, outer, lip=0.0):
@@ -406,6 +406,49 @@ def hot_hatch(mesh, detail):
 def taxi(mesh, detail):
     """Usk Hackney: an upright cab with round lamps, and a lit sign in both languages."""
     return passenger(mesh, detail, TAXI)
+
+
+def ambulance_marks(mesh, shape, detail):
+    """The raised roof with its blue lamps, and the words. In front they are the wrong way round, for mirrors."""
+    size = (0.026, 0.045, 0.08)[min(detail, 2)]
+    add = lambda *args: mesh.add("body", *args)
+    pod = lambda p: smooth_max(soft_box(p, (0, 2.36, 0.86), (0.815, 0.23, 1.62), 0.13), -(p[:, 2] + 0.62) * 0.8 + (p[:, 1] - 2.36) * 0.6, 0.06)
+    add(*blob(pod, (-0.95, 2.05, -0.95), (0.95, 2.72, 2.62), size), "paint")
+    for sign, lamp in ((1, "beacon-b"), (-1, "beacon-a")):
+        for z, half in ((-0.38, (0.3, 0.05, 0.12)), (2.28, (0.14, 0.05, 0.1))):
+            x = sign * (0.36 if z < 0 else 0.6)
+            shell = lambda p, x=x, z=z, half=half: soft_box(p, (x, 2.63, z), half, 0.035)
+            low, high = np.array((x, 2.63, z)) - half - 0.05, np.array((x, 2.63, z)) + half + 0.05
+            add(*blob(shell, low, high, size * 0.8), "beacon", lamp)
+        if detail < 2:
+            front = shape.on_end(0.26 * sign, 0.71)[0]
+            add(*box(front + (0, 0.09, -0.012), (0.11, 0.03, 0.014), 0.004), "beacon", lamp)
+            # Lamps that light up the ground beside it.
+            add(*box((sign * 0.818, 2.4, 1.6), (0.012, 0.07, 0.2), 0.004), "clear")
+    if detail > 1:
+        return
+    lettering(mesh, "bonnet", "ambulance", "sign-white", on_bonnet(shape, 0, -2.13), (1.06, 0.212), (10, 4), mirrored=True)
+    lettering(mesh, "body", "ambiwlans", "sign-white", on_plane((0, 2.42, -0.585), (-1, 0, 0), (0, 0.8, 0.6)), (1.2, 0.2), (1, 1), 0.012, mirrored=True)
+    lettering(mesh, "body", "ambiwlans", "sign-white", on_plane((0, 2.4, 2.48), (1, 0, 0), (0, 1, 0)), (1.25, 0.2), (1, 1), 0.006)
+    lettering(mesh, "door-back-left", "ambulance", "sign-white", on_tail(shape, -0.42, 1.2), (0.6, 0.12), (4, 2))
+    lettering(mesh, "door-back-right", "emergency", "sign-white", on_tail(shape, 0.45, 1.19), (0.56, 0.11), (4, 2))
+    for sign, name in ((1, "body"), (-1, "door-side-left")):
+        lettering(mesh, name, "ambiwlans", "sign-white", on_flank(shape, 0.27, 1.6, sign), (1.25, 0.25), (6, 5))
+        lettering(mesh, "body", "ambulance", "sign-white", on_flank(shape, 1.72, 1.6, sign), (1.25, 0.25), (6, 5))
+
+
+AMBULANCE = {
+    "sides": [(checks(-2.02, 2.48, 0.62, 1.14, 10, 0), "strip-green")],
+    "back": [(chevrons(0.56, 1.06, 0.3), "strip-red")],
+    "extras": ambulance_marks,
+}
+
+
+def ambulance(mesh, detail):
+    """Brecon Haul with a raised roof, in yellow with green squares."""
+    from cars import van
+
+    return {**van(mesh, detail, AMBULANCE), "height": 2.66}
 
 
 def police_car(mesh, detail):

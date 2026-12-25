@@ -66,6 +66,7 @@ Both switches are smooth enough to do in view, but a kinematic vehicle is as imm
 | `posture.ts` | Someone in their seat, with their hands on the wheel |
 | `exits.ts` | Finds a place to get out where a person fits and has ground to stand on |
 | `pulled.ts` | A driver who is pulled out |
+| `thrown.ts` | A rider who comes off a motorbike |
 | `bays.ts`, `parked.system.ts` | The parked cars in the bays that districts mark, and those with a place of their own, such as the golf buggies at Celtic Manor |
 
 F picks the nearest vehicle that the player can see and reach, and prefers one that they face. Someone at the wheel is always pulled out through their own door. Getting out tries the driver's door, then the passenger's, and then a window. `vehicles.breakWindow` breaks the glass of a front door for whoever wants to shoot out of it. If there is no room anywhere, the player stays in. Faster than 6 m/s they jump out.
@@ -77,6 +78,8 @@ The events are `vehicleEntered`, `vehicleExited` and `crime` with the type `vehi
 **A new model** needs an entry in `cabins.ts`. Look at it with `/dev/doors`. The hips belong 15 cm ahead of the crease of the seat in `cars.py` and 16 cm above it. `tests/vehicles/interaction/headroom.test.ts` checks that the head of every build, with any hair or hat, stays under the roof and in front of the headrest, and that all arms reach the wheel. If the head hits the door frame on the way in, raise `duck`.
 
 `data/vehicle-spawns.json` says which models are parked where: `carParks` by district, `kerbside` beside the roads, and `placed` for single vehicles with a place of their own.
+
+**Motorbikes.** `astride` in `cabins.ts` says that people swing a leg over it, from either side, and hold the `bars` in `LOOKS`. In a crash of about 16 km/h or more (`THROWS` in `src/vehicles/damage/impacts.ts`), `vehicles.unseat` throws the rider off as a ragdoll and leaves the bike on its side. An empty bike falls over from a softer knock (`KNOCKS`). F picks up a bike that lies there and mounts it.
 
 The steering wheel turns about 100 degrees at full lock, and not the 500 of a real one. Full lock takes a third of a second, and hands could not follow more.
 
@@ -90,6 +93,8 @@ Rapier's `DynamicRayCastVehicleController` casts a ray down from each wheel and 
 4. Drag, and a little control in the air.
 
 A trailer is a second vehicle on a ball joint, which `coupling.ts` looks after. `hitch` in the handling file says where the joint is and how much of the trailer's weight it carries. While the lorry only follows its line, the trailer is drawn along behind it.
+
+A motorbike, which has `bike` in its handling file, is a narrow car for the physics: four wheels close together and a force that keeps it upright. Only what is drawn leans, as far as speed and bend ask for, and only two of the wheels are drawn (`balance.ts`). `lean` is the furthest it leans and `stand` how it rests on its stand, in degrees. `vehicle.topple(side)` lays it down, and `raise()` or a repair puts it up again.
 
 No tyre may push harder than it takes to stop the vehicle within the step. That is what keeps it still on a hill.
 

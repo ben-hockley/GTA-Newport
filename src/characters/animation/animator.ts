@@ -27,6 +27,9 @@ const LIMBS = [leg('Left'), leg('Right')] as const;
 const GRAVITY = 9.81;
 
 /** What the character is on or in. `air` is anything that falls. */
+/** Feet that are far apart, as astride a motorbike, take the knees with them. */
+const splay = (x: number): number => Math.sign(x) * Math.min(0.8, Math.max(0, Math.abs(x) - 0.17) * 12);
+
 export type Mode = 'ground' | 'air' | 'swim' | 'ladder' | 'cover' | 'seat';
 /** What the character holds, and so how it stands. */
 export type Stance = 'none' | 'pistol' | 'rifle' | 'fists' | 'carry' | 'panic';
@@ -85,7 +88,7 @@ interface Playing {
 
 type State = 'gait' | 'start' | 'stop' | 'turn' | 'leap' | 'action';
 
-/** 0 is close: everything. 1 leaves out the ground, fingers and hands. 2 leaves out the feet too. */
+/** 0 is close: everything. 1 leaves out the ground, fingers and hands, except for riders. 2 leaves out the feet too. */
 export type Detail = 0 | 1 | 2;
 
 const smooth = (from: number, to: number, speed: number, dt: number): number => from + (to - from) * (1 - Math.exp(-speed * dt));
@@ -134,6 +137,8 @@ export class CharacterAnimator {
   readonly ankles: [AnkleTarget | undefined, AnkleTarget | undefined] = [undefined, undefined];
   /** Where the hips must be, in the character's own space. The clip decides if left out. */
   hips: Vector3 | undefined;
+  /** On something without walls, where hands and feet that miss their place are seen from afar. */
+  astride = false;
   /**
    * Where the left hand holds a rifle, in the space of the `rifle` grip, such as (0, 0.02, -0.35) for the fore-end.
    * The clip decides if left out.
@@ -378,7 +383,7 @@ export class CharacterAnimator {
       this.#feet.reset();
       if (this.mode === 'air' && this.detail < 2) this.#feet.tuck(this.rig);
     }
-    if (this.detail === 0) this.#hold(dt);
+    if (this.detail === 0 || this.astride) this.#hold(dt);
     if (this.#action?.clip.name.startsWith('get-up')) this.#lift(dt);
     else this.#rolled.fill(0);
   }
@@ -960,7 +965,7 @@ export class CharacterAnimator {
       local.copy(target.position).sub(this.object.position).applyQuaternion(spin.copy(this.object.quaternion).invert());
       const f = foot * 3;
       const [x, y, z] = [rig.at[f] ?? 0, rig.at[f + 1] ?? 0, rig.at[f + 2] ?? 0];
-      rig.reach(upper, lower, foot, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, 0, 1, -0.5);
+      rig.reach(upper, lower, foot, x + (local.x - x) * share, y + (local.y - y) * share, z + (local.z - z) * share, splay(local.x), 1, -0.5);
     });
     if (this.stance === 'rifle' && !this.hands[1] && !this.#layer && !this.#action) this.#raise();
     if (this.support && this.stance === 'rifle' && !this.hands[0]) {

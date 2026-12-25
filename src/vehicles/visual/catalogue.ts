@@ -4,7 +4,7 @@ import type { Vec3 } from '../../engine/contracts.ts';
 export const MODELS = [
   'hatchback', 'saloon', 'van', 'golf-buggy',
   'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car',
-  'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry', 'trailer',
+  'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry', 'trailer', 'ambulance', 'motorbike',
 ] as const;
 export type ModelName = (typeof MODELS)[number];
 
@@ -38,6 +38,8 @@ export interface Look {
    * hands never have to let go.
    */
   readonly steering: { readonly at: Vec3; readonly tilt: number; readonly ratio: number };
+  /** The middle of the right grip of a motorbike's handlebars. Only motorbikes have it, and only one wheel on each axle. */
+  readonly bars?: Vec3;
   readonly plates: PlateStyle;
   /** Their outlines from the side, as (z, y): the same as in `tools/blender/vehicles/`. Only those that can come off. */
   readonly bumpers: Readonly<Partial<Record<(typeof BUMPERS)[number], readonly (readonly [z: number, y: number])[]>>>;
@@ -365,6 +367,37 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     bumpers: {},
     panes: [],
     colours: [NAVY],
+  },
+  'ambulance': {
+    joints: {
+      'bonnet': lid(1.17, -1.82, 0.85),
+      'door-front-left': door(-0.93, -1.6),
+      'door-front-right': door(0.93, -1.6),
+      'door-side-left': { kind: 'slide', out: 0.075, along: 1.2 },
+      'door-back-left': { kind: 'hinge', at: { x: -0.83, y: 0, z: 2.56 }, axis: 'y', angle: -1.75 },
+      'door-back-right': { kind: 'hinge', at: { x: 0.83, y: 0, z: 2.56 }, axis: 'y', angle: 1.75 },
+    },
+    beam: { x: 0.69, y: 0.84, z: -2.55 },
+    steering: { at: { x: 0.46, y: 1.17, z: -1.11 }, tilt: 38, ratio: 2.65 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.9, 0], [-1.5, 0], [-1.5, 0.5], [-1.9, 0.685], [-2.9, 0.685]],
+      'bumper-rear': [[2.9, 0], [2.02, 0], [2.02, 0.52], [2.9, 0.52]],
+    },
+    colours: [paint('ambulance yellow', '#d8c81a', 0, 1)],
+  },
+  'motorbike': {
+    joints: {},
+    beam: { x: 0, y: 0.875, z: -0.62 },
+    // About the fork, which leans back. The whole front turns with the wheel.
+    steering: { at: { x: 0, y: 0.98, z: -0.385 }, tilt: 65, ratio: 1 },
+    bars: { x: 0.32, y: 1.06, z: -0.2 },
+    plates: 'current',
+    bumpers: {},
+    panes: [],
+    colours: [
+      paint('signal red', '#8c0f12', 0, 4), BLACK, paint('racing green', '#0d2f1f', 1, 2), paint('cobalt', '#12408f', 1, 2), paint('sunset orange', '#c2500c', 1, 1), SILVER,
+    ],
   },
 };
 

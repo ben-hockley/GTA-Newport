@@ -254,9 +254,13 @@ VAN = {
 }
 
 
-def van(mesh, detail):
-    """Brecon Haul: a panel van from the late 1990s, with a sliding door on the pavement side."""
+def van(mesh, detail, dress=None):
+    """Brecon Haul: a panel van from the late 1990s, with a sliding door on the pavement side.
+
+    `dress` turns it into something else: `sides` and `back` are colours like those of a `Panel`, and `extras` adds the rest.
+    """
     spec = VAN
+    sides, back = (dress["sides"], dress["back"]) if dress else ((), ())
     shape = Shape(spec)
     front_door = side([(-1.12, 0.33), (-0.4, 0.33), (-0.4, 1.2), (-0.42, 2.03, 0.06), (-0.9, 2.035, 0.16), (-1.55, 1.255, 0.04), (-1.63, 1.12), (-1.63, 0.8, 0.03), (-1.32, 0.76, 0.1), (-1.14, 0.5, 0.1)], 0.04)
     front_glass = side([(-1.43, 1.235), (-0.51, 1.215), (-0.52, 1.92, 0.05), (-0.86, 1.925, 0.09)], 0.035)
@@ -289,15 +293,15 @@ def van(mesh, detail):
               lamps=[(both(band(1.0, 1.13), right), "right"), (both(band(1.0, 1.13), left), "left"), (band(0.87, 1.0), "reverse"), (band(0.6, 0.87), "tail")]),
         Panel("air", air, "trim", 0.0025, special=grille(shape, air, (0.768, 0.798, 0.828, 0.853), 0.014)),
         Panel("intake", intake, "trim", 0.0025, special=grille(shape, intake, (0.31, 0.34, 0.37), 0.012)),
-        Panel("front-door", front_door, "paint", 0.0055, inner=(0.05, "dash", 0)),
-        Panel("slide", slide, "paint", 0.0055, inner=(0.04, "lining", 0)),
+        Panel("front-door", front_door, "paint", 0.0055, inner=(0.05, "dash", 0), slots=sides),
+        Panel("slide", slide, "paint", 0.0055, inner=(0.04, "lining", 0), slots=sides),
         Panel("seam", both(lambda p: np.abs(p[:, 0]) - 0.0055, back_door), "rubber", None, 0, -0.02, cuts=seam),
-        Panel("back-door", back_door, "paint", 0.0055, inner=(0.04, "lining", 0)),
+        Panel("back-door", back_door, "paint", 0.0055, inner=(0.04, "lining", 0), slots=back),
         Panel("bonnet", bonnet, "paint", 0.0045, inner=(0.022, "under", 0)),
         Panel("rail", rail, "rubber", None, 0.015, -0.012),
         Panel("front-bumper", front_bumper, "trim", 0.003, 0.02),
         Panel("rear-bumper", rear_bumper, "trim", 0.003, 0.02, inner=(0.03, "lining", 0)),
-        Panel("shell", None, "paint", None, 0.02, inner=(0.04, "lining", 1.0, -0.2)),
+        Panel("shell", None, "paint", None, 0.02, inner=(0.04, "lining", 1.0, -0.2), slots=sides),
     ]
     doors = {"door-front": front_door, "door-side": slide, "door-back": back_door, "bonnet": bonnet}
     cut_body(mesh, shape, panels, doors, *grid(spec, detail), detail)
@@ -312,11 +316,12 @@ def van(mesh, detail):
         mirror(mesh, shape, -1.3, 1.36, (0.17, 0.27, 0.1), "trim", 0.1, detail, arm=(-0.07, 0.1))
         handle(mesh, "door-front-*", shape, -0.5, 1.02, "trim", 0.18)
         handle(mesh, "door-side-left", FlippedSide(shape), -0.24, 1.02, "trim", 0.18, both_sides=False)
-        for z0, z1, name in ((-1.6, -0.43, "door-front-*"), (0.88, 1.1, "body"), (2.02, 2.42, "body")):
+        for z0, z1, name in () if dress else ((-1.6, -0.43, "door-front-*"), (0.88, 1.1, "body"), (2.02, 2.42, "body")):
             twice(mesh, name, strip(*along_side(shape, [(z0, 0.84), (z1, 0.84)], (12, 5)[detail]), 0.085, 0.012), "trim")
         middle = strip(*along_side(shape, [(-0.33, 0.84), (0.83, 0.84)], (8, 3)[detail]), 0.085, 0.012)
-        mesh.add("body", *middle, "trim")
-        mesh.add("door-side-left", *placed(middle, flip=True), "trim")
+        if not dress:
+            mesh.add("body", *middle, "trim")
+            mesh.add("door-side-left", *placed(middle, flip=True), "trim")
         wiper(mesh, shape, (0.5, 1.19), (0.12, 1.31), ((0.4, 1.255), (-0.28, 1.33)), detail=detail)
         wiper(mesh, shape, (-0.12, 1.19), (-0.48, 1.31), ((-0.2, 1.255), (-0.72, 1.35)), detail=detail)
         mesh.add("body", *tube([shape.on_top(0.62, -0.72)[0] + (0, d, d * 0.8) for d in (-0.01, 0.02, 0.35)], [0.012, 0.004, 0.002], 6), "rubber")
@@ -335,6 +340,8 @@ def van(mesh, detail):
         plate(mesh, "door-back-left", shape, 0.78, False, 0, x=-0.42, detail=detail)
     else:
         simple_extras(mesh, shape, (-1.3, 1.4), (0.55, 0.78), detail, "trim", (0.17, 0.27, 0.1), -0.42)
+    if dress:
+        dress["extras"](mesh, shape, detail)
     wheel(mesh, "wheel", {
         "rim": 0.203, "slot": "cap", "face": [(0, 0.72), (0.3, 0.7), (0.42, 0.5), (0.62, 0.42), (0.8, 0.5), (0.9, 0.82), (1.0, 0.86)],
         "holes": [(10, [(0.118 + 0.016 * np.cos(a), 0.016 * np.sin(a)) for a in np.linspace(0, 6.283, 12, endpoint=False)], 0, 0.0)], "depth": 0.008, "cap": 0.17, "cap_slot": "trim", "nuts": 5, "nut_ring": 0.3,

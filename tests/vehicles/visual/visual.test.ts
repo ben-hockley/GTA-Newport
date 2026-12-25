@@ -52,8 +52,10 @@ describe.each(MODELS)('%s', (model) => {
     const [body, wheel] = [solid(model, 0, 'whole'), solid(model, 0, 'wheel')];
     body.computeBoundingBox();
     wheel.computeBoundingBox();
+    // The wheels of a motorbike stick out at both ends.
+    const overWheels = handling.wheelbase + 2 * handling.wheelRadius;
     const size = body.boundingBox?.getSize(new Vector3());
-    expect(Math.abs((size?.z ?? 0) - handling.size.length)).toBeLessThan(0.06);
+    expect(Math.abs(Math.max(size?.z ?? 0, overWheels) - handling.size.length)).toBeLessThan(0.06);
     expect(wheel.boundingBox?.max.y).toBeCloseTo(handling.wheelRadius, 2);
   });
 

@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import cars  # noqa: E402
 import large  # noqa: E402
+import motorbike  # noqa: E402
 import road_cars  # noqa: E402
 from parts import LAMPS, SLOTS, Mesh  # noqa: E402
 from surface import unit  # noqa: E402
@@ -188,7 +189,7 @@ class Glb:
 
 def drawer(model):
     """The function that draws a model."""
-    return next(getattr(module, model) for module in (cars, road_cars, large) if hasattr(module, model))
+    return next(getattr(module, model) for module in (cars, road_cars, large, motorbike) if hasattr(module, model))
 
 
 def make(model, budgets):
