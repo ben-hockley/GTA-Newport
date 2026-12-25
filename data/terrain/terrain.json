@@ -59,7 +59,8 @@
     { "id": "rodney-parade", "x": 380, "z": 240, "radius": 48 },
     { "id": "velodrome", "x": 800, "z": 850, "radius": 60 },
     { "id": "llanwern-steelworks", "x": 1180, "z": 560, "radius": 60 },
-    { "id": "celtic-manor", "x": 1080, "z": -575, "radius": 32 }
+    { "id": "celtic-manor", "x": 1030, "z": -580, "radius": 72 },
+    { "id": "celtic-clubhouse", "x": 1004, "z": -716, "radius": 22 }
   ],
   "quays": [
     { "id": "riverfront", "bank": "west", "fromZ": 25, "toZ": 500, "top": -0.6 },
