@@ -11,6 +11,8 @@ export const RADIUS = 0.3;
 /** How far from a wanted place the nearest place to walk may be. */
 const REACH = { x: 1.6, y: 2, z: 1.6 };
 
+const STRANGER = { x: 0.5, y: 0.8, z: 0.5 };
+
 /** Where someone may go, as the number of a filter of the crowd. */
 export const Way = {
   /** Pavements and crossings. */
@@ -44,6 +46,7 @@ export class Navigation {
   readonly #query: NavMeshQuery;
   readonly crowd: Crowd;
   readonly #filters: Readonly<Record<WayName, QueryFilter>>;
+  #stranger: CrowdAgent | undefined;
   readonly #chunks = new Map<string, Loaded>();
 
   static async load(agents: number): Promise<Navigation> {
@@ -133,6 +136,28 @@ export class Navigation {
       obstacleAvoidanceType: 1, queryFilterType: Way[way],
     });
     return agent.agentIndex < 0 ? undefined : agent;
+  }
+
+  /** Puts someone in everyone's way who goes where they like: the player. Undefined takes them out again. */
+  stand(at: Readonly<Vec3> | undefined): void {
+    let agent = this.#stranger;
+    // The mesh holds an agent back at walls and edges, and the player climbs.
+    if (agent && (!at || Math.hypot(agent.raw.get_npos(0) - at.x, agent.raw.get_npos(2) - at.z) > 0.6)) {
+      this.crowd.removeAgent(agent);
+      agent = undefined;
+    }
+    if (at && !agent) {
+      const { success, nearestRef, nearestPoint } = this.#query.findNearestPoly(at, { filter: this.#filters.free, halfExtents: STRANGER });
+      // On a roof or in a hole nobody minds them.
+      if (success && nearestRef) {
+        agent = this.crowd.addAgent(nearestPoint, { radius: RADIUS + 0.1, height: 1.8, maxAcceleration: 0, maxSpeed: 0, collisionQueryRange: 1, pathOptimizationRange: 1, separationWeight: 0, updateFlags: 0, queryFilterType: Way.free });
+        if (agent.agentIndex < 0) agent = undefined;
+      }
+    }
+    this.#stranger = agent;
+    if (!agent || !at) return;
+    agent.raw.set_npos(0, at.x);
+    agent.raw.set_npos(2, at.z);
   }
 
   remove(agent: CrowdAgent): void {
