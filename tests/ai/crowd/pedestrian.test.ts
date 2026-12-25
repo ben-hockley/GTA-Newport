@@ -84,10 +84,13 @@ test('gunfire empties a street within 5 seconds', async () => {
 });
 
 /** A vehicle that comes for someone from the north. */
-function drive(at: Pedestrian, speed: number, seconds: number): Car {
+function drive(at: Pedestrian, speed: number, seconds: number, look?: (car: Car) => void): Car {
   const car: Car = { entity: 6000 as EntityId, x: at.position.x, y: at.position.y, z: at.position.z - speed * 1.5 - 2, ax: 0, az: 1, vx: 0, vz: speed, speed, halfLength: 2.2, halfWidth: 0.9, driver: PLAYER };
   street.town.cars.near.push(car);
-  street.run(seconds, () => { car.z += speed / 30; });
+  street.run(seconds, () => {
+    car.z += speed / 30;
+    look?.(car);
+  });
   street.town.cars.near.length = 0;
   return car;
 }
@@ -99,33 +102,39 @@ test('people get out of the way of cars, some of them with a dive', async () => 
   let safe = 0;
   for (const each of people) {
     if (!street.people.includes(each) || !each.awake) continue;
-    drive(each, 9, 3);
-    if (each.health === each.maxHealth) safe++;
+    const hits: number[] = [];
+    drive(each, 9, 3, (car) => {
+      // In front of it, and not on the way out of it already.
+      if (each.mode !== 'clip' && each.position.z > car.z && street.town.cars.touching(each.position, 0.28, { x: 0, z: 0 })) hits.push(car.z);
+    });
+    if (hits.length === 0) safe++;
   }
   expect(safe).toBeGreaterThan(people.length * 0.6);
   expect(street.played).toContain('car-dive');
 });
 
-test('a car that hits someone knocks them down, and kills them if it is fast', async () => {
+test('someone who is knocked down does something about it when they are up again', async () => {
   street = await openStreet(SHOPS.x, SHOPS.z);
   const each = street.add();
   street.run(1);
-  const deaths: unknown[] = [];
-  street.world.events.on('death', ({ cause }) => { deaths.push(cause); });
-  const touch = (speed: number): void => {
-    street.town.cars.near.push({ entity: 6000 as EntityId, x: each.position.x, y: each.position.y, z: each.position.z - 2.3, ax: 0, az: 1, vx: 0, vz: speed, speed, halfLength: 2.2, halfWidth: 0.9, driver: PLAYER });
-    street.run(0.1);
-    street.town.cars.near.length = 0;
+  const person = each.person as { held: boolean };
+  const hurt = (amount: number): void => {
+    street.world.get(each.entity, 'damageable')?.applyDamage({ amount, type: 'bullet', source: null, point: { x: each.position.x + 3, y: each.position.y, z: each.position.z }, impulse: { x: 0, y: 0, z: 0 } });
   };
-  touch(6);
-  expect(each.mode).toBe('clip');
-  expect(each.health).toBeLessThan(100);
-  street.run(6);
-  expect(each.mode).not.toBe('clip');
-  touch(25);
-  street.run(4);
+  // The health system takes hold of them first.
+  person.held = true;
+  hurt(20);
+  street.run(1);
+  expect(each.mode).toBe('held');
+  person.held = false;
+  each.person.onRelease?.({ feet: each.position.clone(), heading: 0 });
+  expect(each.mode).toBe('flee');
+  street.run(1);
+  expect(each.speed).toBeGreaterThan(2);
+  person.held = true;
+  hurt(200);
+  street.run(1);
   expect(each.mode).toBe('dead');
-  expect(deaths).toEqual(['collision']);
 });
 
 test('some of those who are hit fight back and others run', async () => {
@@ -139,7 +148,7 @@ test('some of those who are hit fight back and others run', async () => {
     // Whoever does it stands next to them.
     const foe = street.world.createEntity();
     street.world.attach(foe, 'transform', { position: each.position.clone().add({ x: 1, y: 0, z: 0 }) } as never);
-    each.applyDamage({ amount: 8, type: 'melee', source: foe, point: each.position, impulse: at });
+    street.world.get(each.entity, 'damageable')?.applyDamage({ amount: 8, type: 'melee', source: foe, point: each.position, impulse: at });
     modes.add(each.mode);
   }
   expect([...modes].sort()).toEqual(['fight', 'flee']);

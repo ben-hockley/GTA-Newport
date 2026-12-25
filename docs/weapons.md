@@ -32,7 +32,7 @@ armoury.take(); // They lose everything but their fists.
 
 Whoever shoots counts their own rounds and keeps to the pace of the gun. `body` is their own body, or the vehicle that they sit in, which their bullets do not hit.
 
-**To be hurt**, a collider's rigid body needs `userData.entity` with a `damageable`. People's colliders are in the layer `characters`. A capsule is wider than a person, so a bullet may also go past an ear: `partHit` decides, from the top and the middle of the capsule. `applyDamage` gets the part of the body, and the damage before armour. #33 decides what each part is worth.
+**To be hurt**, a collider's rigid body needs `userData.entity` with a `damageable`. People's colliders are in the layer `characters`. A capsule is wider than a person, so a bullet may also go past an ear: `partHit` decides, from the top and the middle of the capsule. `applyDamage` gets the part of the body, and the damage before armour. [health.md](health.md) says what each part is worth.
 
 **Events.** Each pull of a trigger emits `shotFired`, with the distance at which it can be heard. These crimes are emitted: `shooting`, once for shots that follow within 1.5 s of each other; `assault` and `murder`, for people only; and `explosion` for a petrol bomb. `weaponChanged` follows every shot and every change of weapon.
 

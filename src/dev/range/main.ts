@@ -11,11 +11,9 @@ import { BoxGeometry, CanvasTexture, Mesh, MeshStandardNodeMaterial, PlaneGeomet
 import { exposeGame } from '../../../tools/shot/expose.ts';
 import '../../audio/audio.system.ts';
 import '../../characters/animation/animation.system.ts';
-import { CharacterAnimator } from '../../characters/animation/animator.ts';
-import { loadClips } from '../../characters/animation/clips.ts';
-import { animators } from '../../characters/animation/crowd.ts';
-import { createAppearance } from '../../characters/appearance/outfits.ts';
+import '../../characters/people/people.system.ts';
 import '../../characters/player/player.system.ts';
+import '../../characters/ragdoll/ragdoll.system.ts';
 import { actors } from '../../engine/actors.ts';
 import { runInBrowser } from '../../engine/browser.ts';
 import '../../engine/camera/shake.system.ts';
@@ -29,6 +27,7 @@ import { gameState } from '../../engine/state.ts';
 import { teleportPlayer } from '../../engine/teleport.ts';
 import { vehicles } from '../../engine/vehicles.ts';
 import { armoury } from '../../engine/weapons.ts';
+import '../../gameplay/health/health.system.ts';
 import '../../gameplay/weapons/weapons.system.ts';
 import { WEAPONS } from '../../gameplay/weapons/catalogue.ts';
 import '../../render/materials/materials.system.ts';
@@ -135,17 +134,8 @@ class Range implements System {
       const body = world.physics.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(x, 1.015, z));
       world.physics.createCollider(RAPIER.ColliderDesc.cuboid(0.53, 1.015, 0.03).setCollisionGroups(collisionGroups('static')), body);
     }
-    const { PeopleFactory } = await import('../../characters/appearance/person.ts');
-    const [factory, clips] = await Promise.all([PeopleFactory.load(graphics.renderer), loadClips()]);
     PEOPLE.forEach(([x, z], i) => {
-      const person = factory.create(createAppearance(5 + i));
-      // Towards the player.
-      person.object.position.set(x, 0, z);
-      person.object.rotation.y = Math.PI;
-      world.scene.add(person.object);
-      const animator = new CharacterAnimator(person, clips);
-      animators.add(animator, true);
-      this.#targets.push(new Target(world, animator, x, z));
+      this.#targets.push(new Target(world, 5 + i, x, z));
     });
     for (const { model, x, z, heading } of CARS) vehicles.spawn(model, { x, y: 0, z }, heading);
   }

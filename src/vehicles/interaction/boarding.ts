@@ -680,6 +680,14 @@ export class Boarding {
     this.#done(actor);
   }
 
+  /** Out at once, whatever they were doing. */
+  eject(): void {
+    const [actor, vehicle] = [this.#actor, this.vehicle];
+    if (!actor || this.stage === 'foot') return;
+    vehicle?.setControls(STILL);
+    this.#abandon(actor);
+  }
+
   /** The vehicle has gone from under the player, such as when its part of the city is unloaded. */
   #abandon(actor: Actor): void {
     const { vehicle } = this;
