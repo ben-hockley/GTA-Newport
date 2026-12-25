@@ -124,9 +124,9 @@ def coachwork(mesh, detail, spec):
     crown = s["upper"][1] + 0.07 if "upper" in s else high + 0.13
     dark = side([(nose + 0.4, WAIST), (rear - 0.16, WAIST), (rear - 0.16, crown, 0.4), (nose + (0.62 if "upper" in s else 0.4), crown, 0.5 if "upper" in s else 0.15)], 0.02)
     rings = [lambda p, z=z, r=r: np.hypot(p[:, 2] - z, p[:, 1] - spec["wheel_radius"]) - r - 0.1 for z, r in shape.wheels]
-    calm = lambda p: np.abs(p[:, 2]) - spec["wheelbase"] / 2 + 0.6
-    waves = [lambda p, up=up, high_=high_, turn=turn, thick=thick: np.maximum(np.abs(p[:, 1] - up - high_ * np.sin(2.3 * p[:, 2] + turn)) - thick * (1.2 + 0.8 * np.sin(1.6 * p[:, 2] + turn)) * np.clip(-calm(p) / 0.7, 0.05, 1), calm(p))
-             for up, high_, turn, thick in ((1.02, 0.06, 0.4, 0.036), (1.04, 0.075, 2.6, 0.014))]
+    calm = lambda p: np.abs(p[:, 2]) - spec["wheelbase"] / 2 + 0.4
+    waves = [lambda p, up=up, high_=high_, turn=turn, thick=thick: np.maximum(np.abs(p[:, 1] - up - high_ * np.sin(2.3 * p[:, 2] + turn)) - thick * (1.2 + 0.8 * np.sin(1.6 * p[:, 2] + turn)) * np.clip(-calm(p) / 0.8, 0.25, 1), calm(p))
+             for up, high_, turn, thick in ((1.01, 0.06, 0.4, 0.052), (1.04, 0.08, 2.6, 0.02))]
     livery = [(ring, "paint") for ring in rings] + [(wave, "gold") for wave in waves]
     if "upper" in s:
         low, top_ = high + 0.13, s["upper"][0] - 0.07
@@ -423,7 +423,7 @@ def container(mesh, detail, half, low, high, front, rear, words):
     size = min(2.9, length * 0.62)
     for sign in (1, -1):
         lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), y + 0.2, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), 0.004)
-    lettering(mesh, "body", words, "sign-paint", on_plane((0, high - 0.42, rear - 0.015), (1, 0, 0), (0, 1, 0)), (1.5, 0.42), (1, 1), 0.006)
+    lettering(mesh, "body", words, "sign-paint", on_plane((0, high - 0.42, rear - 0.015), (1, 0, 0), (0, 1, 0)), (1.12, 0.31), (1, 1), 0.006)
 
 
 def box_lorry(mesh, detail):

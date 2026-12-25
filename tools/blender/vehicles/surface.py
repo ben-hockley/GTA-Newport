@@ -97,7 +97,8 @@ def nets(field, low, high, size):
         there = [slice(None)] * 3
         here[axis], there[axis] = slice(0, -1), slice(1, None)
         cells = np.argwhere(inside[tuple(here)] != inside[tuple(there)])
-        cells = cells[(cells > 0).all(axis=1)]
+        if np.delete(cells, axis, axis=1).min(initial=1) == 0:
+            raise ValueError("The surface goes past its lower bounds, and would get a hole there")
         ahead = cells.copy()
         ahead[:, axis] += 1
         a, b = values[tuple(cells.T)], values[tuple(ahead.T)]
