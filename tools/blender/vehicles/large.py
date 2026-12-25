@@ -340,7 +340,7 @@ def cab(mesh, detail, spec, belt, high):
         low = shape.on_side(start + 0.06, belt + 0.05)[0] * (sign, 1, 1)
         head_ = np.array([at[0] + 0.2 * sign, (at[1] + low[1]) / 2, start - 0.1])
         sides = (6, 4, 3)[min(detail, 2)]
-        for corner, y in ((at, 0.3), (low, -0.3)):
+        for corner, y in ((at, 0.23), (low, -0.23)):
             mesh.add("body", *tube([corner - (0.03 * sign, 0, 0), head_ + (0, y, 0)], 0.014, sides), "trim")
         fine = (0.018, 0.04, 0.09)[min(detail, 2)]
         mesh.add("body", *blob(lambda p: soft_box(p, head_, (0.115, 0.27, 0.05), 0.04), head_ - (0.2, 0.4, 0.16), head_ + (0.2, 0.4, 0.16), fine), "trim")
@@ -427,8 +427,9 @@ def container(mesh, detail, half, low, high, front, rear, words):
         # Small lamps along the lower edge.
         for z in np.arange(front + 0.4, rear - 0.2, 1.6):
             twice(mesh, "body", box((half + 0.004, low + 0.045, z), (0.014, 0.035, 0.09), 0.004), "amber")
+    # Further from the wall at a distance, where the two would flicker.
     for sign in (1, -1):
-        lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), y + 0.2, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), 0.004)
+        lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), y + 0.2, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), (0.005, 0.014, 0.03)[min(detail, 2)])
 
 
 def box_lorry(mesh, detail):
@@ -514,7 +515,7 @@ def articulated_lorry(mesh, detail):
         add(box((0.9 * sign, 0.74, 0.05), (0.56, 0.52, 1.15), 0.1), slot)
     if detail < 2:
         for z in (-0.3, 0.4):
-            add(box((0.9, 0.74, z), (0.575, 0.535, 0.05), 0.1), "steel")
+            add(box((0.9, 0.74, z), (0.59, 0.55, 0.05), 0.11), "steel")
         add(box((0, 1.0, 0.1), (0.8, 0.03, 1.3)), "steel")
         twice(mesh, "body", tube([(0.45, 1.0, -0.86), (0.45, 2.3, -0.86)], 0.025, (8, 5)[detail]), "steel")
         add(tube([(-0.45, 2.28, -0.86), (0.45, 2.28, -0.86)], 0.025, (8, 5)[detail]), "steel")
@@ -544,8 +545,8 @@ def trailer(mesh, detail):
     container(mesh, detail, 1.25, low, 3.9, front, rear, "logistics")
     # Its haulier's colour all the way round, and the seams of the sheets on both sides of the words.
     middle, length = (front + rear) / 2, rear - front
-    add(box((0, low + 0.29, middle), (2.476, 0.4, length - 0.024)), "paint")
-    add(box((0, low + 0.55, middle), (2.476, 0.05, length - 0.024)), "paint")
+    add(box((0, low + 0.29, middle), (2.48, 0.4, length - 0.02)), "paint")
+    add(box((0, low + 0.57, middle), (2.48, 0.07, length - 0.02)), "paint")
     if detail < 2:
         for z in (2.6, 3.75, 4.9):
             for way in (-1, 1):
