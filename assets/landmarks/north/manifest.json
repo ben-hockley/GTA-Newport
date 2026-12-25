@@ -1,0 +1,463 @@
+{
+  "assets": [
+    {
+      "id": "landmark-celtic-clubhouse",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/clubhouse.py",
+        "modules": [
+          "../parts.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [42.95, 17.52, 40.84],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 7464 },
+        { "triangles": 3391 },
+        { "triangles": 785 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/clubhouse.glb",
+      "built": {
+        "key": "1afc292cd62eef338707b5620d245372958f1e3fb09497cca5df19b27678d07a",
+        "triangles": [7464, 3391, 785],
+        "files": [
+          {
+            "path": "assets/landmarks/north/clubhouse.glb",
+            "bytes": 275332,
+            "sha256": "78c7c427f0464ed51eff24499447839d70f32303814073a5abaee6ac3d8f2d66"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-gate",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/grounds.py",
+        "modules": [
+          "../parts.py",
+          "resort.py"
+        ],
+        "params": {
+          "what": "gate"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [11.3, 3.98, 2.07],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1798 },
+        { "triangles": 557 },
+        { "triangles": 237 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/gate.glb",
+      "built": {
+        "key": "51050847d0aaf972774b5be76404a16158f6b78f3c09abc1a6aee252794a6e66",
+        "triangles": [1798, 557, 237],
+        "files": [
+          {
+            "path": "assets/landmarks/north/gate.glb",
+            "bytes": 66024,
+            "sha256": "64ff163f709ae5197c27c9f46fdf16808e5db6108b426d42f404f6e2f6880b72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-golf-home",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/golf.py",
+        "modules": [
+          "../parts.py",
+          "course.json"
+        ],
+        "params": {
+          "ground": "home",
+          "at": [1080, 48, -730],
+          "fairways": [
+            {
+              "line": [
+                [1094, -774],
+                [1092, -750],
+                [1084, -726],
+                [1076, -708]
+              ],
+              "width": 19,
+              "mown": -14
+            }
+          ],
+          "greens": [
+            {
+              "at": [1068, -688],
+              "rx": 11,
+              "rz": 8.5,
+              "turn": 20,
+              "flags": [
+                [
+                  1065,
+                  -690,
+                  "18"
+                ]
+              ]
+            }
+          ],
+          "bunkers": [
+            [1084, -694, 4.6, 2.7, 60],
+            [1055.5, -696, 4, 2.4, 100],
+            [1100, -738, 4.6, 2.8, 80]
+          ],
+          "tees": [
+            {
+              "at": [1097, -788],
+              "faces": 188,
+              "number": "18",
+              "metres": "214 m"
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [56.93, 11.77, 116.96],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5762 },
+        { "triangles": 4371 },
+        { "triangles": 648 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/golf-home.glb",
+      "built": {
+        "key": "69d76de1eb62cd64bf6891bb94b387bcb88975505e272e735aae361eca42e972",
+        "triangles": [5762, 4371, 648],
+        "files": [
+          {
+            "path": "assets/landmarks/north/golf-home.glb",
+            "bytes": 183468,
+            "sha256": "6da7761440901a2b92729c2913ebe94d18e17d1e054bd03dc1c527d78cf2bb3f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-golf-lawn",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/golf.py",
+        "modules": [
+          "../parts.py",
+          "course.json"
+        ],
+        "params": {
+          "ground": "lawn",
+          "at": [1000, 51.4, -538],
+          "greens": [
+            {
+              "at": [1003, -541],
+              "rx": 17,
+              "rz": 9.5,
+              "turn": 8,
+              "flags": [
+                [
+                  992,
+                  -543,
+                  "1"
+                ],
+                [
+                  1004,
+                  -537,
+                  "2"
+                ],
+                [
+                  1013,
+                  -543,
+                  "3"
+                ]
+              ]
+            }
+          ],
+          "bunkers": [
+            [979.5, -541, 5, 3, 85],
+            [1003, -526, 6.2, 2.6, 3],
+            [985, -530, 4, 2.4, -35]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [45.54, 2.43, 30.91],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 2043 },
+        { "triangles": 1438 },
+        { "triangles": 287 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/golf-lawn.glb",
+      "built": {
+        "key": "804d2c06d6bb0d21f46bf947daa35b3da3ad795b28cdca9339167d6db52e2371",
+        "triangles": [2043, 1438, 287],
+        "files": [
+          {
+            "path": "assets/landmarks/north/golf-lawn.glb",
+            "bytes": 76784,
+            "sha256": "504cd2f4343fb6448b3ff3015ad06a0c079b08ae79be87112d7dad104fdbbcbc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-golf-long",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/golf.py",
+        "modules": [
+          "../parts.py",
+          "course.json"
+        ],
+        "params": {
+          "ground": "long",
+          "at": [1260, 34, -600],
+          "fairways": [
+            {
+              "line": [
+                [1230, -566],
+                [1250, -584],
+                [1270, -606],
+                [1286, -624]
+              ],
+              "width": 21,
+              "mown": -47
+            }
+          ],
+          "greens": [
+            {
+              "at": [1300, -641],
+              "rx": 11,
+              "rz": 9,
+              "turn": 35,
+              "flags": [
+                [
+                  1303,
+                  -643,
+                  "7"
+                ]
+              ]
+            }
+          ],
+          "bunkers": [
+            [1287, -644, 4.6, 2.7, 40],
+            [1302, -625, 4.4, 2.5, 10],
+            [1246, -601, 5, 3, 45],
+            [1272, -585, 4.6, 2.7, 50]
+          ],
+          "tees": [
+            {
+              "at": [1213, -551],
+              "faces": 135,
+              "number": "7",
+              "metres": "126 m"
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [104.89, 27.05, 108.53],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6915 },
+        { "triangles": 5481 },
+        { "triangles": 780 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/golf-long.glb",
+      "built": {
+        "key": "54829eb2aa2c13ec281dd7b818e4bbc2dc72610155adf1804fdb9c86f4249ad9",
+        "triangles": [6915, 5481, 780],
+        "files": [
+          {
+            "path": "assets/landmarks/north/golf-long.glb",
+            "bytes": 212000,
+            "sha256": "5cba81ab635a4e2b6ebc0e26cbd6efcb1d9f3e9099989272e4127516ce34fbdc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-golf-short",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/golf.py",
+        "modules": [
+          "../parts.py",
+          "course.json"
+        ],
+        "params": {
+          "ground": "short",
+          "at": [1120, 41, -720],
+          "fairways": [
+            {
+              "line": [
+                [1122, -712],
+                [1126, -734],
+                [1125, -752]
+              ],
+              "width": 15,
+              "mown": 4
+            }
+          ],
+          "greens": [
+            {
+              "at": [1123, -770],
+              "rx": 9.5,
+              "rz": 7.5,
+              "turn": -10,
+              "flags": [
+                [
+                  1126,
+                  -772,
+                  "3"
+                ]
+              ]
+            }
+          ],
+          "bunkers": [
+            [1111, -764, 3.8, 2.3, 70],
+            [1134.5, -763, 4, 2.4, 110]
+          ],
+          "tees": [
+            {
+              "at": [1117, -668],
+              "faces": 5,
+              "number": "3",
+              "metres": "102 m"
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [33.9, 9.39, 117.18],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3413 },
+        { "triangles": 2457 },
+        { "triangles": 416 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/golf-short.glb",
+      "built": {
+        "key": "4ea993932f73ef0d7c09b531ed6180ec64b349ec38b43f2b524ead8a29ec6b56",
+        "triangles": [3413, 2457, 416],
+        "files": [
+          {
+            "path": "assets/landmarks/north/golf-short.glb",
+            "bytes": 138344,
+            "sha256": "8c822f28cf0c9c4ce4497e0fde95bf9bf527e1e2563ab33883e8ff90258175e2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-hotel",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/resort.py",
+        "modules": [
+          "../parts.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [107.06, 36.2, 113.05],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 79890 },
+        { "triangles": 36764 },
+        { "triangles": 6190 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/hotel.glb",
+      "built": {
+        "key": "ca271e6abc1107b38110f45d2067022bb0fca1f69ee7a360d11b218baebfc25a",
+        "triangles": [79890, 36764, 6190],
+        "files": [
+          {
+            "path": "assets/landmarks/north/hotel.glb",
+            "bytes": 3011356,
+            "sha256": "92ee0ced569d1eb39e666c90a0e1e6b9cb5f5a626ce617ffdd83433984b379c7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-celtic-lookout",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/grounds.py",
+        "modules": [
+          "../parts.py",
+          "resort.py"
+        ],
+        "params": {
+          "what": "lookout"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [16.23, 7.8, 12.99],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5443 },
+        { "triangles": 934 },
+        { "triangles": 370 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/lookout.glb",
+      "built": {
+        "key": "a0f71bbc0b43fe2c256f2da9740aa8545ae76c3b5c6e484aefaa85d3fa83fb1a",
+        "triangles": [5443, 934, 370],
+        "files": [
+          {
+            "path": "assets/landmarks/north/lookout.glb",
+            "bytes": 166344,
+            "sha256": "36466b45387eeffbd9f61e0d47c4dba1ddf79999601eba770413b1bab40f1019"
+          }
+        ]
+      }
+    }
+  ]
+}

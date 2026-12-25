@@ -1,0 +1,36 @@
+# Celtic Manor
+
+The hilltop above the river in the north-east: a hotel, a golf clubhouse, four pieces of golf course, a lookout, and the lanes, hedges and woods round them. It belongs to issue #49. Sizes and photographs are in [reference/north.md](reference/north.md).
+
+## What is where
+
+| Place | Where | Model |
+| --- | --- | --- |
+| Hotel | 1022, -596 | `north/hotel`, from `resort.py` |
+| Clubhouse | 1012, -715, the course side looks west | `north/clubhouse` |
+| Last hole, below the hotel | from 1097, -788 to 1068, -688 | `north/golf-home`, from `golf.py` |
+| Short hole | from 1117, -668 to 1123, -770 | `north/golf-short` |
+| Long hole | from 1213, -551 to 1300, -641 | `north/golf-long` |
+| Practice green | 1003, -541 | `north/golf-lawn` |
+| Lookout over the city | 978, -523 | `north/lookout`, from `grounds.py` |
+| Stone with the name at the gate | 1046, -485 | `north/gate` |
+
+The scripts are in `tools/blender/landmarks/north/`. The hilltop was levelled in `data/terrain/terrain.json` (`celtic-manor` and `celtic-clubhouse`), because the hill used to end in a ridge west of the hotel that hid the city.
+
+## Grass that lies on the ground
+
+A hole is a sheet a few centimetres above the terrain. `golf.py` cuts it along the terrain's own triangles, so no hump comes through. It reads the heights from `course.json`, which `node tools/districts/slopes.ts` writes. After a change to the terrain there:
+
+1. `node tools/districts/slopes.ts`
+2. `npm run assets -- landmark-celtic-golf-home landmark-celtic-golf-short landmark-celtic-golf-long landmark-celtic-golf-lawn`
+3. `node tools/districts/build.ts celtic`
+
+`tests/world/districts/planting.test.ts` fails if step 1 was forgotten. `SLOPES` in `tools/districts/heights.ts` lists the places, for other models that are to lie on a slope.
+
+The first two levels of a hole have the same height above the ground. The second casts the shadows of the first, and would darken it if it were higher.
+
+## Budgets
+
+Everything in view, on Medium without a graphics card, with the same view before the district was built:
+
+BUDGET

@@ -58,6 +58,23 @@ This is `tests/world/districts/example/`, a yard off Commercial Road in Pill. A 
 ]
 ```
 
+### Woods and hedges
+
+`planting` in `plan.json` places plants by the hundred. `Planting` in `src/world/districts/types.ts` explains the fields.
+
+```json
+"planting": {
+  "woods": [{ "id": "west-bank", "corners": [[850, -800], [948, -800], [905, -522], [850, -560]], "spacing": 9, "plants": [["tree-lime", 4], ["tree-birch", 2], ["shrub", 3]] }],
+  "hedges": [
+    { "id": "catsash-right", "plant": "hedge-tall", "road": { "id": "catsash-1", "out": 4.9 }, "trees": { "prop": "tree-birch", "every": 28 } },
+    { "id": "field-2", "plant": "hedge-tall", "line": [[1240, -455], [1236, -400]] }
+  ],
+  "open": [[[1050, -700], [1090, -700], [1090, -670], [1050, -670]]]
+}
+```
+
+The builder leaves out what would stand on a road, in a building or in a reserved place, without a word. `open` keeps views and gates clear. All districts together have room for 40,000 props.
+
 ### Landmarks
 
 A model's name is its folder and file in `assets/landmarks/`: `centre/morgan` is `assets/landmarks/centre/morgan.glb`. A district can use another's models, and one model can stand in many places. `LandmarkPlace` in `src/world/landmarks/places.ts` explains the fields.
