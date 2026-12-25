@@ -56,7 +56,7 @@ To try out the weapons and taking cover, open <http://localhost:5173/dev/range>.
 
 To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
 
-To see how an arrest works, open <http://localhost:5173/?police-demo>. Two police officers stand beside you. Hit someone in front of them, then stand still: your hands go up. Run instead, and they run after you. Add `&wanted=3` to begin with three stars.
+To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol cars come for you within half a minute or so. Stand still and you are arrested, or take a car and lose them. Any number of stars from 1 to 6 works.
 
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
@@ -141,7 +141,7 @@ If the driver's door is blocked, you use the other one. You break the window of 
 
 For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars dent, smoke, burn and explode. Get away from one that is on fire.
 
-People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
+People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. Up to two stars, officers have batons and stun guns. From three stars some have guns, and road blocks with spikes stand on your way. A helicopter comes at four stars, and the bridges close at five. An arrest costs you a fine, and you are let go in Westgate Square.
 
 People talk: walk up to someone in the street, run into them or take their car to hear what they think. What they say is also written at the bottom of the screen. To turn that off, or to change the volume of voices, press Esc and open the settings.
 

@@ -9,14 +9,13 @@
 | `wanted.ts` | Stars, the search area, escaping and cooling off. Knows nothing of the world |
 | `surrender.ts` | Hands up, and whether an officer has got the player |
 | `custody.ts` | From the arrest to standing outside again |
-| `demo.system.ts` | `?police-demo` and `?wanted=3` |
+| `demo.system.ts` | `?wanted=3` |
 
 ## Try it
 
 Fire a gun in Commercial Street and wait: someone who saw it calls the police within half a minute or so, and a star appears. Leave the blue circle on the minimap to get away.
 
-- <http://localhost:5173/?police-demo> puts two constables beside the player, who run at them when they are wanted. They stand in for the police of #36 and do not find their way round walls.
-- <http://localhost:5173/?wanted=3> begins with three stars. Any number up to 6 works, also together with `police-demo`.
+<http://localhost:5173/?wanted=3> begins with three stars. Any number up to 6 works. [police.md](police.md) says who comes.
 
 ## Who notices
 
@@ -70,14 +69,14 @@ An officer on foot arrests the player who:
 - **lies on the ground** within 4 m of one, for 0.9 seconds.
 - **sits in a vehicle** that has stopped within 3.4 m of one, for 2.5 seconds, without accelerating.
 
-The game goes to `arrested`. The player loses all weapons, pays the fine or what they have, and is let go 4.5 seconds later. `RELEASE` in `custody.ts` is the place: Westgate Square, until Newport Central police station on Cardiff Road exists.
+The game goes to `arrested`. The player pays the fine or what they have, keeps their weapons, and is let go 4.5 seconds later. `RELEASE` in `custody.ts` is the place: Westgate Square, until Newport Central police station on Cardiff Road exists.
 
 ## From other folders
 
 ```ts
 import { police } from '../../engine/police.ts';
 
-const leave = police.join(officer);           // #36: they see crimes and make arrests from now on.
+const leave = police.join(officer);           // They see crimes and make arrests from now on.
 police.level; police.seen; police.area;       // What to send, and where to look.
 police.surrendering;                          // Stop hitting and shooting, and walk up to them.
 police.vehicle;                               // The one to look for.
@@ -92,5 +91,4 @@ Emit `crime` for anything new that the player does wrong. The same offence again
 
 ## Known limits
 
-- There are no police yet, so in the normal game only witnesses raise the level and nobody makes arrests.
-- The player begins with every weapon and shops do not exist yet (#40), so after an arrest the only way to get weapons back is to reload the page.
+- An arrest does not cost the weapons yet, because no shop sells new ones. When the gun shop (#40) is there, call `armoury.take()` in `custody.ts` again.
