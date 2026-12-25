@@ -138,6 +138,8 @@ export class CharacterAnimator {
   ground: GroundProbe | undefined;
   /** Changes the finished pose, such as for a ragdoll. Call `ease` when it begins and when it ends. */
   override: ((pose: Pose) => void) | undefined;
+  /** The pose of `override` is where the body really is: nothing is added to it, and the feet are left alone. */
+  limp = false;
   onMark: MarkHandler | undefined;
   onStep: StepHandler | undefined;
   detail: Detail = 0;
@@ -330,8 +332,36 @@ export class CharacterAnimator {
     this.#choose(dt);
     this.#advance(dt);
     this.#compose(dt);
-    this.#correct(dt);
+    if (this.limp) this.#slump();
+    else this.#correct(dt);
     this.rig.solve(this.#pose);
+    if (!this.limp) this.#finish(dt);
+    this.rig.write(this.#matrices);
+    this.#fresh = true;
+    this.#moveSockets();
+    // Each level of detail has a mesh of its own, made when it is first needed.
+    for (const child of this.object.children) {
+      if (child instanceof SkinnedMesh && child.bindMode !== DetachedBindMode) child.bindMode = DetachedBindMode;
+    }
+  }
+
+  /** What was shown last, for whoever goes on from there. */
+  get pose(): Readonly<Pose> {
+    return this.#pose;
+  }
+
+  /** Forgets every lean and bend, so that none of them is left when the body gets up. */
+  #slump(): void {
+    this.rig.shift.fill(0);
+    this.#dip = this.#dipSpeed = this.#roll = this.#tilt = this.#upright = this.#reclined = this.#legs = this.#aimed = 0;
+    this.#lookYaw = this.#lookPitch = this.#gripping = 0;
+    this.#reach.fill(0);
+    this.#tread.fill(0);
+    this.#feet.reset();
+  }
+
+  /** The eyes, feet and hands, once the bones are in place. */
+  #finish(dt: number): void {
     this.#point();
     this.#look(dt);
     if (this.mode === 'ground' || this.mode === 'cover') {
@@ -342,13 +372,6 @@ export class CharacterAnimator {
       if (this.mode === 'air' && this.detail < 2) this.#feet.tuck(this.rig);
     }
     if (this.detail === 0) this.#hold(dt);
-    this.rig.write(this.#matrices);
-    this.#fresh = true;
-    this.#moveSockets();
-    // Each level of detail has a mesh of its own, made when it is first needed.
-    for (const child of this.object.children) {
-      if (child instanceof SkinnedMesh && child.bindMode !== DetachedBindMode) child.bindMode = DetachedBindMode;
-    }
   }
 
   // --- Choosing -------------------------------------------------------------------------------
