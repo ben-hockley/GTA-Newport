@@ -90,6 +90,7 @@ export async function openStreet(x: number, z: number): Promise<Street> {
       for (let i = 0; i < seconds * 30; i++) {
         signals.seconds += BEAT;
         perception.step(BEAT);
+        navigation.stand(town.player.y > -50 ? town.player : undefined);
         navigation.step(BEAT);
         for (const each of people) each.think(middle);
         look?.();
