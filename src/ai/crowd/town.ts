@@ -13,9 +13,11 @@ import { Router } from './router.ts';
 import type { Point, SpotKind, StreetCrossing, Streets, StreetSpot } from './streets.ts';
 
 /** How many people a place holds, where it is more than one. */
-const ROOM: Readonly<Partial<Record<SpotKind, number>>> = { chat: 3, 'bus-stop': 4, door: 4 };
+const ROOM: Readonly<Partial<Record<SpotKind, number>>> = { 'bus-stop': 4, door: 4 };
 /** Metres that people walk to get somewhere, at most. */
 const FAR = 230;
+/** Metres from the middle of the crowd within which places are twice as popular. */
+const CLOSE = 45;
 const NEAR = 30;
 
 /** Somewhere that someone is going, and their place there. */
@@ -59,6 +61,8 @@ export class Town {
   /** Where the player is, and how fast they go. */
   readonly player = new Vector3();
   readonly playerVelocity = new Vector3();
+  /** Where the crowd is thickest. */
+  readonly middle = new Vector3();
   /** Places near the crowd's middle. */
   readonly #near: number[] = [];
   readonly #taken = new Map<StreetSpot, number>();
@@ -82,6 +86,7 @@ export class Town {
 
   /** Finds what is near again. Now and then. */
   look({ x, z }: Readonly<Vec3>): void {
+    this.middle.set(x, 0, z);
     const { nodes, spots } = this.streets;
     const reach = FAR * FAR;
     this.#near.length = this.nodes.length = this.doors.length = 0;
@@ -105,7 +110,9 @@ export class Town {
       if (!spot || this.#full(spot) || (!doors && spot.kind === 'door')) continue;
       const far = Math.hypot(spot.at[0] - from.x, spot.at[2] - from.z);
       if (far < within[0] || far > within[1]) continue;
-      const score = appeal(spot, this.hour, this.raining) * random();
+      // More where the player can see them.
+      const close = Math.hypot(spot.at[0] - this.middle.x, spot.at[2] - this.middle.z) < CLOSE ? 2 : 1;
+      const score = appeal(spot, this.hour, this.raining) * close * random();
       if (score > most) [best, most] = [spot, score];
     }
     return best && this.take(best);
@@ -125,10 +132,14 @@ export class Town {
     return castRay(this.world.physics, high, DOWN, KNEE * 2, GROUND, hit) ? KNEE - hit.distance : 0;
   }
 
-  /** Whether no more than one person is there or on the way. */
-  alone(spot: StreetSpot): boolean {
-    const taken = this.#taken.get(spot) ?? 0;
-    return (taken & (taken - 1)) === 0;
+  /** The place opposite one to chat at, for whoever they talk to. */
+  opposite(spot: StreetSpot): StreetSpot | undefined {
+    return this.streets.spots.find((each) => each !== spot && each.kind === 'chat' && Math.hypot(each.at[0] - spot.at[0], each.at[2] - spot.at[2]) < 2);
+  }
+
+  /** Whether nobody has a place, or is on the way there. */
+  empty(spot: StreetSpot): boolean {
+    return !this.#taken.get(spot);
   }
 
   take(spot: StreetSpot): Goal | undefined {
@@ -140,14 +151,7 @@ export class Town {
     const [x, y, z] = spot.at;
     const [ahead, left] = [{ x: -Math.sin(spot.heading), z: -Math.cos(spot.heading) }, { x: -Math.cos(spot.heading), z: Math.sin(spot.heading) }];
     const goal: Goal = { spot, seat, x, y, z, heading: spot.heading };
-    if (spot.kind === 'chat') {
-      // Round a middle in front of the first.
-      const turn = (seat * Math.PI * 2) / 3;
-      const middle = { x: x + ahead.x * 0.6, z: z + ahead.z * 0.6 };
-      goal.heading = spot.heading + turn;
-      goal.x = middle.x + Math.sin(goal.heading) * 0.62;
-      goal.z = middle.z + Math.cos(goal.heading) * 0.62;
-    } else if (spot.kind === 'bus-stop') {
+    if (spot.kind === 'bus-stop') {
       goal.x += left.x * seat * 0.8 + ahead.x * (seat % 2) * 0.35;
       goal.z += left.z * seat * 0.8 + ahead.z * (seat % 2) * 0.35;
       goal.heading += (seat - 1) * 0.3;

@@ -15,11 +15,11 @@ crowd.stats; // How many people there are, how many are near, and milliseconds i
 
 | Where | How |
 | --- | --- |
-| Within 58 m of the player | Detour's crowd on a navigation mesh. They walk round each other, props, walls and vehicles, and are solid. |
+| Within 58 m of the player | Detour's crowd on a navigation mesh. They walk round each other, props, walls and vehicles, and are solid. Within 40 m a ray finds the ground under their feet. |
 | Further away | In a straight line along their pavement. |
 | Beyond 105 m of a point ahead of the camera | Nobody. People come and go where the camera does not look, or through doors. |
 
-`streets.json` is a graph of pavements, crossings and 464 places: doors, benches, bus stops, shop windows, corners to chat, smoke or shelter on. Someone picks a place by the hour and the weather, walks there with A* (`router.ts`), does something, and picks the next. They cross roads at crossings only, when the lights or the traffic allow.
+`streets.json` is a graph of pavements, crossings and 464 places: doors, benches, bus stops, shop windows, corners to chat, smoke or shelter on. Someone picks a place by the hour, the weather and how close it is to the player, walks there with A* (`router.ts`), does something, and picks the next. They cross roads at crossings only, when the lights or the traffic allow.
 
 `demand.ts` holds how many people each district has at each hour and in each weather. The graphics setting caps them at 100, 260 or 300.
 
@@ -60,8 +60,8 @@ Processor time for each frame in Commercial Street at midday on Medium, over 1,2
 
 | | Milliseconds |
 | --- | --- |
-| Thinking and moving, 239 people, 163 of them near | 1.15 |
-| Animating, 113 of them in view | 0.76 |
-| Drawing them | 0.51 |
+| Thinking and moving, 241 people, 196 of them near | 1.29 |
+| Animating, 81 of them in view | 0.59 |
+| Drawing them | 0.32 |
 
 Everyone but the nearest few is in one mesh (`src/characters/people/crowd-mesh.ts`): one draw call, and one for each shadow map. It keeps room for 340 people.

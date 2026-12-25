@@ -681,7 +681,8 @@ export class Pedestrian implements Watcher, Damageable {
       return;
     }
     // Nobody talks to themselves.
-    const list = DOINGS[kind === 'chat' && this.#goal && this.town.alone(this.#goal.spot) ? 'phone' : kind];
+    const other = kind === 'chat' && this.#goal ? this.town.opposite(this.#goal.spot) : undefined;
+    const list = DOINGS[kind === 'chat' && (!other || this.town.empty(other)) ? 'phone' : kind];
     this.#undo();
     const doing = list?.[Math.floor(this.random() * list.length)];
     if (doing) this.#do(doing);

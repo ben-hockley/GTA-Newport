@@ -19,6 +19,8 @@ const MOST = { low: 100, medium: 260, high: 300 } as const;
 /** Metres from the middle within which there are people, and beyond which they go. */
 const REACH = 105;
 const GONE = 125;
+/** Metres from the middle within which more people start. */
+const CLOSE = 45;
 /** Someone who appears in view must be this far away. */
 const UNNOTICED = 88;
 /** Metres between two places on a pavement where someone may appear. */
@@ -215,7 +217,9 @@ class PedestrianCrowd implements System, CrowdControl {
       const weight = (rates[each.district] ?? 0) * each.metres * Math.min(3, (town.streets.paths[each.path]?.width ?? 2) / 2);
       wanted += weight;
       if (feared(each.at[0], each.at[2])) continue;
-      this.#local.push({ sample: each, weight });
+      // Thicker near the middle, where people are seen best.
+      const thick = (each.at[0] - x) ** 2 + (each.at[2] - z) ** 2 < CLOSE * CLOSE ? 3 : 1;
+      this.#local.push({ sample: each, weight: weight * thick });
       welcome += weight;
     }
     const most = MOST[this.#world?.settings.graphics.preset ?? 'medium'];
@@ -296,10 +300,9 @@ class PedestrianCrowd implements System, CrowdControl {
           if (door) each.startFrom(goal);
           else each.startAt(goal);
           // Nobody chats alone.
-          for (let more = goal.spot.kind === 'chat' ? 1 + Math.floor(random() * 2) : 0; more > 0; more--) {
-            const seat = town.take(goal.spot);
-            if (seat) this.#make(Kind, town, this.#districtOf(goal.spot.node)).startAt(seat);
-          }
+          const other = goal.spot.kind === 'chat' ? town.opposite(goal.spot) : undefined;
+          const place = other && town.take(other);
+          if (place) this.#make(Kind, town, this.#districtOf(place.spot.node)).startAt(place);
           return;
         }
         town.leave(goal);
