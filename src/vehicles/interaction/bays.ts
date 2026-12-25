@@ -1,5 +1,8 @@
 /** Which parked cars there are. Until traffic (#30) and spawn points (#37), these are the only ones in the game. */
-import { parking } from '../../../data/districts/centre/spots.json';
+interface Marked { readonly x: number; readonly y: number; readonly z: number; readonly heading: number }
+
+/** The parking bays that each district's builder marks. */
+const DISTRICTS = import.meta.glob<readonly Marked[]>('../../../data/districts/*/spots.json', { eager: true, import: 'parking' });
 
 export interface Bay {
   readonly model: string;
@@ -32,10 +35,11 @@ function chance(n: number, salt: number): number {
 
 export const BAYS: readonly Bay[] = [
   ...KERB,
-  ...parking.flatMap(({ x, y, z, heading }, n): Bay[] => {
+  // Bays are counted within their district, so a new district leaves the cars of the others where they are.
+  ...Object.values(DISTRICTS).flatMap((parking) => parking.flatMap(({ x, y, z, heading }, n): Bay[] => {
     if (chance(n, 0) * ONE_IN >= 1) return [];
     // Half of them have backed in. `spots.json` counts headings to the left, as for people.
     const turned = chance(n, 1) < 0.5 ? Math.PI : 0;
     return [{ model: MODELS[Math.floor(chance(n, 2) * MODELS.length)] ?? 'hatchback', x, y, z, heading: turned - heading, locked: chance(n, 3) < 0.35 }];
-  }),
+  })),
 ];

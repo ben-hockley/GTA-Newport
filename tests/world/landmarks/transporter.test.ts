@@ -4,7 +4,7 @@ import { BufferGeometry, Vector3 } from 'three/webgpu';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { collisionGroups } from '../../../src/engine/layers.ts';
-import { drawn, keyOf } from '../../../src/world/landmarks/centre/slots.ts';
+import { drawn, keyOf } from '../../../src/world/landmarks/slots.ts';
 import { bridgeLines, cableHeight, gondolaLines } from '../../../src/world/landmarks/transporter/cables.ts';
 import { type Bank, Crossing } from '../../../src/world/landmarks/transporter/crossing.ts';
 import * as frame from '../../../src/world/landmarks/transporter/frame.ts';

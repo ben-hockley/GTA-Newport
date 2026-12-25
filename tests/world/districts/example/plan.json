@@ -1,0 +1,15 @@
+{
+  "area": { "minX": -110, "minZ": 780, "maxX": 10, "maxZ": 900 },
+  "rows": [
+    { "id": "road-west", "road": "commercial-road-2", "side": "right", "from": 20, "to": 60, "style": [["victorian-terrace", 1]], "wear": [0.6, 0.4], "seed": 5 }
+  ],
+  "singles": [
+    { "id": "corner-shop", "style": "high-street", "x": -46, "z": 822, "faces": 270, "width": 8, "depth": 10, "seed": 3, "storeys": 2 }
+  ],
+  "walls": [{ "from": [-90, 850], "to": [-90, 865], "height": 1.8, "finish": "red-brick-old" }],
+  "reserved": [{ "id": "statue", "corners": [[-34, 836], [-26, 836], [-26, 844], [-34, 844]] }],
+  "props": { "add": [{ "prop": "bench-timber", "x": -30, "z": 850, "turn": 0 }] },
+  "parking": [{ "from": [-40, 862], "to": [-20, 862], "faces": 0 }],
+  "spawns": [{ "id": "yard", "x": -30, "z": 855, "faces": 0 }],
+  "blocks": [{ "id": "yard", "corners": [[-52, 815], [-10, 815], [-10, 875], [-52, 875]] }]
+}

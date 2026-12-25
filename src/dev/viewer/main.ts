@@ -18,13 +18,14 @@ import {
   WebGPURenderer,
 } from 'three/webgpu';
 import type { AssetEntry, Manifest, MaterialEntry, ModelEntry } from '../../../tools/assets/schema.ts';
-import json from '../../../assets/manifest.json';
 import { exposeGame } from '../../../tools/shot/expose.ts';
 import { createLoader, type Loader, texturesOf } from './load.ts';
 import { createStage, LIGHTS } from './stage.ts';
 import { formatState, parseState, type State, VIEWS } from './state.ts';
 
-const manifest = json as unknown as Manifest;
+// The JSON's strings are wider than the types, which `tests/assets/` checks.
+const files = import.meta.glob<Manifest>(['../../../assets/manifest.json', '../../../assets/landmarks/*/manifest.json'], { import: 'default', eager: true });
+const manifest: Manifest = { assets: Object.values(files).flatMap(({ assets }) => assets) };
 
 const FIELD_OF_VIEW = 35;
 
@@ -158,7 +159,7 @@ async function start(status: HTMLElement): Promise<void> {
   controls.maxPolarAngle = Math.PI / 2 - 0.01;
 
   const first = manifest.assets[0];
-  if (!first) throw new Error('assets/manifest.json has no assets');
+  if (!first) throw new Error('the manifests have no assets');
   const state = parseState(location.search, first.id);
   let shown: Shown | undefined;
   let distance = 1; // from the camera to the asset when zoom is 1
@@ -190,7 +191,7 @@ async function start(status: HTMLElement): Promise<void> {
 
   const update = async (reframe: boolean): Promise<void> => {
     const asset = manifest.assets.find(({ id }) => id === state.asset);
-    if (!asset) throw new Error(`There is no asset called "${state.asset}" in assets/manifest.json.`);
+    if (!asset) throw new Error(`There is no asset called "${state.asset}" in assets/manifest.json or in a landmark folder's manifest.`);
     history.replaceState(null, '', formatState(state));
     status.textContent = 'Loading…';
 
