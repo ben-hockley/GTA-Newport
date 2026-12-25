@@ -1,6 +1,278 @@
 {
   "assets": [
     {
+      "id": "docks-containers",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "containers"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.84, 7.77, 14.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/containers.glb",
+      "built": {
+        "key": "5e0c1d46da117805284e5480f9ef01eb068e290dff73c2074fab8838cb082241",
+        "triangles": [11407, 2621, 220],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/containers.glb",
+            "bytes": 413908,
+            "sha256": "6b091f98847d5afefacbdeb5da055c84e28028e08b0d33ebfc01c73a371a8145"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-crane",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/crane.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "kind": "portal"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [11.4, 38.14, 27.45],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 4000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/crane.glb",
+      "built": {
+        "key": "e43cc759732c124027ece4177f06ed8536052905bf8fab07507b921143060ea8",
+        "triangles": [2410, 2224, 936],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/crane.glb",
+            "bytes": 157600,
+            "sha256": "a5745db36ec567a685aad6a9940e332bf933d81def512ffc0b688406b4474a9b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-gatehouse",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_buildings.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "gatehouse"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [19.4, 6.6, 11.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 3000 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/gatehouse.glb",
+      "built": {
+        "key": "209c38dde60acbd8a3c8a9f99457d10790e09359b3571391f6c83db7e04a1df8",
+        "triangles": [2374, 804, 700],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/gatehouse.glb",
+            "bytes": 87524,
+            "sha256": "a38cbf0b5e4f36cd2d8702dcb9ce02334accf7e8f6dacb88cf81e1b2d86b57a8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-gentlemen",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "gentlemen"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [7.36, 7.45, 8.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/gentlemen.glb",
+      "built": {
+        "key": "abede10178f7f869544b0e819bd4afc1c9d0d9728601d0fcfdb1f0f9b610e27c",
+        "triangles": [1632, 832, 282],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/gentlemen.glb",
+            "bytes": 77864,
+            "sha256": "259ca6360a3ae205880f1b7bd1221c5a4c9bf6c696d5259e58c4f996cac595db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-ghost-sign",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "ghost-sign"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [7.25, 3.8, 0.09],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 1500 },
+        { "triangles": 50 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/ghost-sign.glb",
+      "built": {
+        "key": "0738e3e2e4ae2dc690220fe6d4203ac750e42daf413fd399527a80417a71bb8e",
+        "triangles": [2622, 340, 12],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/ghost-sign.glb",
+            "bytes": 70588,
+            "sha256": "997c2ad28d75795fa37aa1ffcba783e4da79453db9c3484f636c84492b4cfd9c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-grab",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/crane.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "kind": "grab"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.26, 9.65, 15.95],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5000 },
+        { "triangles": 2500 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/grab.glb",
+      "built": {
+        "key": "76b794f0805d948ed01429bf7e77fb75d90f52c74a7412bf82d96e2257fcd6bf",
+        "triangles": [776, 342, 294],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/grab.glb",
+            "bytes": 40648,
+            "sha256": "a1b48a1feb9f43e1cdee63d01b71b36bd1a34829bf276dfa9e61380aaff36242"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-library",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "library"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [10.8, 18.5, 15.44],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 5000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/library.glb",
+      "built": {
+        "key": "a12e4e08adf0da5fe9c7e3c0e475d4748b18fe1665f8f742d42d49f5315d313b",
+        "triangles": [5161, 1865, 145],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/library.glb",
+            "bytes": 178968,
+            "sha256": "e2ebd0eed0fffc056d71a54a60d81c45c37e6c72658c742dbd257feb9ad4ed48"
+          }
+        ]
+      }
+    },
+    {
       "id": "docks-lock-bridge",
       "kind": "model",
       "source": {
@@ -72,6 +344,780 @@
             "path": "assets/landmarks/docks/lock-gates.glb",
             "bytes": 131716,
             "sha256": "738be5c733adf1d97d26302bab0dbfe571e143c7a38d6a0625bc6e654daedc64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-masonic-hall",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "masonic-hall"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [17.5, 12.9, 13.5],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 16000 },
+        { "triangles": 6000 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/masonic-hall.glb",
+      "built": {
+        "key": "60e60173d199318f7505c90ef18af655fafe2ba81206158d18dd9e1fcf671a21",
+        "triangles": [2491, 1563, 226],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/masonic-hall.glb",
+            "bytes": 114236,
+            "sha256": "680cc6edbcd93b44df89cbb22bfa8b1e28a64282f28fa1cb0c28376d3d9b7bf0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-moorings",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "moorings"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [27.68, 1.12, 0.66],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 1500 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/moorings.glb",
+      "built": {
+        "key": "6e0c70deae80525adeb85a846e9e68b1c54c4e9c182ae0335f1a326092174189",
+        "triangles": [1632, 682, 310],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/moorings.glb",
+            "bytes": 60112,
+            "sha256": "81e2b9446078c140a12662def4aef03737adb9b7d7aca3566a58ae48cf75cb6c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-mosque",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "mosque"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [20.2, 19.69, 18.56],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 5000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/mosque.glb",
+      "built": {
+        "key": "7650b407592821b66b663ae2eb4703ac3993daf9a762ab5c9bf3bbe45bc27088",
+        "triangles": [6056, 3111, 620],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/mosque.glb",
+            "bytes": 222584,
+            "sha256": "3bbf8d6c23fe162cb999549fe13237d9f539af753b88df3c4ed970e8fbde9400"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-mural",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "mural"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9.46, 9.77, 0.55],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 2000 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/mural.glb",
+      "built": {
+        "key": "fb89f751a38cca5c1fc42a0c75b40e90edc6efb7843966b712eeeacd009d6671",
+        "triangles": [551, 459, 260],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/mural.glb",
+            "bytes": 57684,
+            "sha256": "9822bb28ac115e14e1fb1b732bab7d30f8815eaf6aecf417e1ff9e674f9ba5d2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-oil-works",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/pill.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ],
+        "params": {
+          "part": "oil-works"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [19.6, 13.9, 11.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 16000 },
+        { "triangles": 6000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/oil-works.glb",
+      "built": {
+        "key": "b7e1ffb443350d8a6086a33c81acd25b57448ee344fb486a4ff26a9dc1608e87",
+        "triangles": [9822, 3578, 690],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/oil-works.glb",
+            "bytes": 270880,
+            "sha256": "1afbc37aff1a007aba2dfca51c1126e4704da067496c07dd35a69cf5e851a7df"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-pump-house",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_buildings.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "pump-house"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [36.5, 11.56, 16.44],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 12000 },
+        { "triangles": 4000 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/pump-house.glb",
+      "built": {
+        "key": "73bc753a3f51657e449047ca064fa8468851568a0f386ab796a299041a1af699",
+        "triangles": [3206, 1026, 276],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/pump-house.glb",
+            "bytes": 117244,
+            "sha256": "81509339162b2de29fc13dbbe00b4285e5ad9582c31e6a8ab62c7329a7cfb3b1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-ramp",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "ramp"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.8, 1.91, 12.06],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 600 },
+        { "triangles": 100 },
+        { "triangles": 40 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/ramp.glb",
+      "built": {
+        "key": "e18cc26ddbd7fdcf480d02b2fc156f64860b2d6df27aab69f1e13010cb3a7ada",
+        "triangles": [144, 72, 12],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/ramp.glb",
+            "bytes": 13912,
+            "sha256": "ae082f3afd405f4a8c496c7e2e2adc9e778d3734514c63697cd118d86e81a7ca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-scrap",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "scrap"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [32, 7.93, 19.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3500 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/scrap.glb",
+      "built": {
+        "key": "d7e5cc96ca00ca9228f5791ee0bd84153ed3ab9cb212917e12b1d712328b3b9d",
+        "triangles": [4644, 1662, 542],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/scrap.glb",
+            "bytes": 256052,
+            "sha256": "a4ba1534f35d05b09cbf5ae03ac7b36a9326356d7e607627823bbd63c186eb93"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-shed-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_buildings.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "shed-3"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [21.67, 12.75, 59.67],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3500 },
+        { "triangles": 700 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/shed-3.glb",
+      "built": {
+        "key": "cc05c83a755dadb1e6ad2596b5ab5143521f679a5960d7cbe2e427493b4e2253",
+        "triangles": [3464, 970, 372],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/shed-3.glb",
+            "bytes": 121020,
+            "sha256": "9943dd45f0515d7949efe0d0aae7d6e46920b48e3487e52439b03d55e5cb2fdc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-shed-5",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_buildings.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "shed-5"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [43, 12, 35],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3500 },
+        { "triangles": 700 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/shed-5.glb",
+      "built": {
+        "key": "538b8c747e707b247ecde03e44aa937f5d076a3ebafe8d0541e772808b42e297",
+        "triangles": [2397, 914, 266],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/shed-5.glb",
+            "bytes": 84456,
+            "sha256": "3febb83a9e224b40ddc4cc3779b5246cff0b77a7dca09a24df4c5100a029211f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-ship-blue",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ship.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "kind": "coaster",
+          "hull": "painted-metal #1f3f5c",
+          "below": "painted-metal #6d2a22",
+          "name": "SILVER SEVERN",
+          "cargo": "timber"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [92.9, 22.19, 14.72],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 18000 },
+        { "triangles": 6000 },
+        { "triangles": 1800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/ship-blue.glb",
+      "built": {
+        "key": "eeb42b7789c35d957ec0ba1221874195505aa920c46e07ebe25da07a2a2232a1",
+        "triangles": [6255, 3807, 1155],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/ship-blue.glb",
+            "bytes": 258560,
+            "sha256": "9b97dbded05f82b8cf1c3d3256a604e93ca10fe05648ba641a740a03b6c82c4d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-ship-red",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ship.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "kind": "coaster",
+          "hull": "painted-metal #7c2a22",
+          "below": "painted-metal #3c2420",
+          "name": "GWENLLIAN"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [92.9, 22.19, 14.72],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 16000 },
+        { "triangles": 6000 },
+        { "triangles": 1800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/ship-red.glb",
+      "built": {
+        "key": "394135f5bc1d99b91587cfa7335596a36a7542c80a043f51ea7fb78edcf74ec0",
+        "triangles": [4755, 2793, 921],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/ship-red.glb",
+            "bytes": 205036,
+            "sha256": "2c8a4ad53315130dff1cebb102a46e4f1240985a457732d7967af35237985519"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-silos",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "silos"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [31.15, 28.7, 6.5],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 3000 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/silos.glb",
+      "built": {
+        "key": "8c34bd84cb6116abc1fc42a9d122d27366028a7297140dd42a532fc4bbd80139",
+        "triangles": [2415, 1577, 954],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/silos.glb",
+            "bytes": 100640,
+            "sha256": "0bfd442c3e290225f08e248cc637f0dae9f679b83e92ca8f55337f9c2cf03a13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-st-michael",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/st_michael.py",
+        "modules": [
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [19.63, 32.7, 32.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 22000 },
+        { "triangles": 8000 },
+        { "triangles": 1800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/st-michael.glb",
+      "built": {
+        "key": "14ecf862bae2d1416503468c557191156aa612911ff84b6fa2984c0393343282",
+        "triangles": [9723, 4763, 854],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/st-michael.glb",
+            "bytes": 359332,
+            "sha256": "8ecd3560581aca56649526d445e99003eefda31929650736ed8535ef42035de5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-timber",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "timber"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [21.23, 6.11, 10.82],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/timber.glb",
+      "built": {
+        "key": "ad218aac8b7122e40f9364131a3595a0b343a90af5b3f0792949e3e8a14ff1ac",
+        "triangles": [4296, 1252, 120],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/timber.glb",
+            "bytes": 148784,
+            "sha256": "a1b099f4aa46ddf157cad687067e5c2b010bf080e1c46d76a8ea78310dd0df6e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-track",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "track"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [30, 0.08, 1.66],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 400 },
+        { "triangles": 60 },
+        { "triangles": 30 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/track.glb",
+      "built": {
+        "key": "f63d18001476826583a846d7ac7c04f9102553b038789c5c6983ed8240a3570d",
+        "triangles": [200, 40, 20],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/track.glb",
+            "bytes": 11628,
+            "sha256": "fc157d2caf5e03c21733be9876bad13ecad4c7f75921cb64b8a407bc4e91338c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-tug",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ship.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "kind": "tug",
+          "hull": "painted-metal #22303a",
+          "below": "painted-metal #6d2a22",
+          "name": "PILLGWENLLY"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [23, 12, 7.95],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8000 },
+        { "triangles": 3000 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/tug.glb",
+      "built": {
+        "key": "faaf7c4c70434dacec110f37f7f8fae5d23fc7d4129dfc93a0b39c4eb11dd258",
+        "triangles": [3362, 2024, 364],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/tug.glb",
+            "bytes": 132824,
+            "sha256": "001c294bd204a7104c6b6e78ceba5b1ef4a4cd1fb37faecc232702216bd5f90e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-turbine",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "turbine"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [68.41, 112.52, 13.5],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 1500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/turbine.glb",
+      "built": {
+        "key": "52055252bcab0a627b5bb94698a5eae72cc67853399d4659f71057b89dbd07ec",
+        "triangles": [578, 462, 290],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/turbine.glb",
+            "bytes": 46276,
+            "sha256": "0e75534a518a7aa1499945dd1cc1eb07c3da86133c8c4487c25e8d6ff45fc3b4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-wagons",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_yard.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "wagons"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [27.6, 2.92, 2.94],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 2000 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/wagons.glb",
+      "built": {
+        "key": "fbc2a746ae2927e2abe194428dd8f1e8174c66a914182a6f11e05fe423d5417e",
+        "triangles": [1508, 1188, 596],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/wagons.glb",
+            "bytes": 76876,
+            "sha256": "6c3ee68417954d1657ed02cb387c933370bbd8d81c43f95fa0a422d73fc9f948"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-waterloo-hotel",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/waterloo.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "street.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [18.35, 23.55, 16.35],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 26000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/waterloo-hotel.glb",
+      "built": {
+        "key": "5ffd99a16aefbd0e415417ac335ba679367f018ce4379a22678edc8a6849787f",
+        "triangles": [10206, 4802, 1441],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/waterloo-hotel.glb",
+            "bytes": 363688,
+            "sha256": "59a657f7e3b919ff49ff1b4f51fd263120b44dbfbd5f232ce3ba863623206497"
           }
         ]
       }

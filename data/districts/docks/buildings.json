@@ -1,1 +1,5 @@
-[]
+[
+{"x":-232,"y":2.5522,"z":1198,"turn":-3.1416,"width":32,"depth":26,"seed":3,"style":"industrial-shed","wear":0.7,"drop":1.3572},
+{"x":-196,"y":1.92,"z":1196,"turn":-3.1416,"width":18,"depth":24,"seed":8,"style":"warehouse","wear":0.8,"drop":1.0875},
+{"x":-124,"y":0.8604,"z":1190,"turn":-3.1416,"width":28,"depth":22,"seed":11,"style":"industrial-shed","wear":0.6,"drop":1.1554}
+]

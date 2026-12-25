@@ -38,6 +38,8 @@ This is `tests/world/districts/example/`, a yard off Commercial Road in Pill. A 
   "rows": [
     { "id": "road-west", "road": "commercial-road-2", "side": "right", "from": 20, "to": 60, "style": [["victorian-terrace", 1]], "wear": [0.6, 0.4], "seed": 5 }
   ],
+  "terraces": [{ "id": "back-street", "from": [-100, 800], "to": [-86, 800], "style": [["victorian-terrace", 1]], "wear": 0.5, "seed": 7 }],
+  "footpaths": [{ "id": "back-street", "points": [[-101, 802], [-85, 802]], "width": 1.4 }],
   "singles": [
     { "id": "corner-shop", "style": "high-street", "x": -46, "z": 822, "faces": 270, "width": 8, "depth": 10, "seed": 3, "storeys": 2 }
   ],
@@ -57,6 +59,16 @@ This is `tests/world/districts/example/`, a yard off Commercial Road in Pill. A 
   { "model": "centre/morgan", "at": [-30, -0.66, 840], "faces": 90, "surface": "paving", "lamp": { "colour": "#ffd6a0", "candela": 5, "range": 6 } }
 ]
 ```
+
+### Streets that are not on the map
+
+`rows` follow the roads of `data/map/roads.json`. A back street of the district's own is made of three things, and Pill has many:
+
+- a `zone` for its surface, and wider `paving-slabs` below it for its pavements,
+- `terraces`, which put buildings on a straight line,
+- `footpaths`, one for each pavement. Without them nobody walks there or goes in at the doors.
+
+Leave an opening in the `gaps` of the row that the street comes out of. The game's traffic does not use such streets.
 
 ### Woods and hedges
 

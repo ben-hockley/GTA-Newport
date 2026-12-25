@@ -1,0 +1,12 @@
+[
+  {"model": "docks/mosque", "at": [-39.34, -0.23, 642.83], "faces": 98.9, "surface": "concrete", "lamp": {"colour": "#ffe6bd", "candela": 5, "range": 7}},
+  {"model": "docks/library", "at": [-89.24, -0.23, 775.55], "faces": 177.4, "surface": "concrete", "lamp": {"colour": "#ffe0b0", "candela": 5, "range": 7}},
+  {"model": "docks/mural", "at": [-77.85, -0.39, 761.72], "faces": 177.4, "surface": "concrete"},
+  {"model": "docks/masonic-hall", "at": [70.14, 0.11, 644.52], "faces": 84.1, "surface": "concrete", "lamp": {"colour": "#ffe0b0", "candela": 4, "range": 6}},
+  {"model": "docks/waterloo-hotel", "at": [-75.82, -0.51, 1076.79], "faces": 163.3, "surface": "concrete", "lamp": {"colour": "#ffdca8", "candela": 8, "range": 10}},
+  {"model": "docks/st-michael", "at": [-173.19, 0.3, 913.36], "faces": 169.7, "surface": "concrete"},
+  {"model": "docks/gentlemen", "at": [-52.29, -0.49, 920.45], "faces": 273.1, "surface": "concrete"},
+  {"model": "docks/oil-works", "at": [59.16, -0.6, 1004.41], "faces": 137.0, "surface": "concrete", "lamp": {"colour": "#ffe0b0", "candela": 5, "range": 8}},
+  {"model": "docks/ghost-sign", "at": [-48.61, -0.39, 671.08], "faces": 8.9, "surface": "concrete"},
+  {"model": "docks/ghost-sign", "at": [-60.75, -0.46, 748.8], "faces": 188.9, "surface": "concrete"}
+]

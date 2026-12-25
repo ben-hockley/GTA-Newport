@@ -35,3 +35,34 @@ References: [the architects' page](https://www.hlngroup.co.uk/) · [the hotel's 
 ## Celtic Manor: the golf course
 
 The real resort has three courses of 18 holes. The game has the last hole below the hotel, a short hole, a long one in the valley to the east and a practice green: striped fairways, paler greens, raised bunkers with pale sand, blue tee markers and red flags. The ground cannot be dug, so the lip round a bunker makes its hollow.
+
+## Caerleon: the amphitheatre and the barracks
+
+| What | Real size | In the game |
+| --- | --- | --- |
+| Amphitheatre, over the banks | About 90 by 70 m | 71 by 61 m, for the room between the streets |
+| Ways in | Two large and six small | Two large, four small, and two chambers behind the long sides |
+| Barracks | Rows of paired rooms, low footings only | Three rows, 45 by 41 m, walls up to 0.6 m |
+
+- Grass banks behind walls of reddish rubble, cut through by stone passages that slope with the bank.
+- A small chamber in the middle of a long side, with an arched niche of Roman brick and steps above it.
+- Pale earth in the rooms of the barracks, a larger block for the centurion at the end of each row, and round ovens.
+
+References: [Cadw's page on the amphitheatre and the barracks](https://cadw.gov.wales/visit/places-to-visit/caerleon-roman-fortress-and-baths) · [photographs](https://commons.wikimedia.org/wiki/Category:Caerleon_Amphitheatre)
+
+## Caerleon: the village
+
+| What | Real size | In the game |
+| --- | --- | --- |
+| Museum front (1850) | Four plain Greek columns, the lower part of each unfluted (estimated 11 m wide) | 10.8 m wide, 9.7 m to the top of the gable |
+| St Cadoc's church | Three gables at the east end, a battlemented tower | 35 m long, the tower 15.7 m |
+| Inn on the quay | Three floors, white, beside a ruined round tower about 4.5 m high | 18 m long, the tower 4.6 m |
+| Old bridge (1806 to 1812) | Three wide arches of sandstone with pointed cutwaters | Three arches of 31.5 m |
+
+- White, cream and pink render with black window frames, slate roofs and brick chimneys.
+- Two half-timbered inns with hanging baskets, one with a gable to the street.
+- A long house of dark rubble with pale stone windows in threes, and a stone porch with a tall window over it.
+- A red telephone box and a post box beside the shops.
+- The church is red-brown rubble with pale pointed windows, copings and crosses, and has dark yews round it.
+
+References: [the museum](https://museum.wales/roman/) · listed buildings on [Cadw's register](https://cadw.gov.wales/advice-support/cof-cymru/search-cadw-records), numbers 2948 (church), 2981, 2990 (museum), 2995 and 2996 (inn and tower) and 26120 (bridge) · [photographs](https://commons.wikimedia.org/wiki/Category:Caerleon)

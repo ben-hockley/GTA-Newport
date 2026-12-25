@@ -28,6 +28,20 @@ export interface Row {
   quiet?: boolean;
 }
 
+/** Buildings side by side on a straight line that is not one of the map's roads, such as a back street. */
+export interface Terrace {
+  id: string;
+  /** The line that the front walls stand on, from left to right as seen from the street. */
+  from: [number, number];
+  to: [number, number];
+  style: [BuildingStyle, number][];
+  seed: number;
+  /** 0 smart, 1 run down. */
+  wear: number;
+  depth?: number;
+  storeys?: number;
+}
+
 /** One building placed by hand. */
 export interface Single {
   id: string;
@@ -137,6 +151,7 @@ export interface Plan {
   walkways: Walkway[];
   stairs: Stairs[];
   rows: Row[];
+  terraces: Terrace[];
   singles: Single[];
   /** Convex places where a landmark of `landmarks.json` stands. Buildings and props keep out. */
   reserved: { id: string; corners: Point[] }[];
@@ -149,6 +164,11 @@ export interface Plan {
   parking: { from: [number, number]; to: [number, number]; faces: number }[];
   /** `on` puts one on the open top of the car park. */
   spawns: { id: string; x: number; z: number; faces: number; on?: 'car-park' }[];
+  /**
+   * Ways to walk that are not beside one of the map's roads, such as the pavements of a back street. Each end joins the
+   * nearest pavement or earlier footpath within 12 m.
+   */
+  footpaths: { id: string; points: [number, number][]; width: number }[];
   activities: { kind: SpotKind; x: number; z: number; faces: number }[];
   /** Everything between the streets inside these outlines is paved with asphalt. */
   blocks: { id: string; corners: [number, number][] }[];
@@ -161,7 +181,7 @@ export type PlanFile = Partial<Omit<Plan, 'props'>> & { props?: Partial<Plan['pr
 
 export function complete({ props, ...plan }: PlanFile): Plan {
   return {
-    views: [], walls: [], walkways: [], stairs: [], rows: [], singles: [], reserved: [], parking: [], spawns: [], activities: [], blocks: [], zones: [], planting: {},
+    views: [], walls: [], walkways: [], stairs: [], rows: [], terraces: [], singles: [], reserved: [], parking: [], spawns: [], footpaths: [], activities: [], blocks: [], zones: [], planting: {},
     ...plan,
     props: { clear: [], add: [], ...props },
   };

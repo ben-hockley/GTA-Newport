@@ -24,6 +24,12 @@ test('its plan becomes buildings, ground, props and marked places', () => {
   const { spawns, doors, parking } = example.spots;
   expect([spawns.length, parking.length]).toEqual([1, 8]);
   expect(doors.length).toBeGreaterThan(5);
+  // The street that is not on the map: houses on one line, their doors on its pavement and a way to walk past them.
+  const houses = example.layout.placed.filter(({ id }) => id === 'back-street');
+  expect(houses).toHaveLength(3);
+  expect(houses.every(({ plot }) => Math.abs(plot.z - 800) < 0.01)).toBe(true);
+  expect(doors.filter(({ row }) => row === 'back-street').every(({ z }) => z > 799)).toBe(true);
+  expect(example.spots.footpaths?.map(({ id, points }) => [id, points.length])).toEqual([['back-street', 2]]);
   // Nothing of the centre's own.
   expect(parking.every(({ where }) => where === 'yard')).toBe(true);
 });

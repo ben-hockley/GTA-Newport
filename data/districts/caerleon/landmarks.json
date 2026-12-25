@@ -1,0 +1,11 @@
+[
+  {"model": "north/amphitheatre", "at": [540, 2.42, -652], "faces": 150.55, "surface": "grass"},
+  {"model": "north/barracks", "at": [468, 3.2, -660], "faces": 180, "surface": "paving"},
+  {"model": "north/museum", "at": [514, 1.0, -583.5], "faces": 0, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 6, "range": 9}},
+  {"model": "north/church", "at": [470, -0.25, -580], "faces": 180, "surface": "paving"},
+  {"model": "north/old-bridge", "at": [590, 0, -630], "faces": 226.678, "surface": "paving", "piers": [{"x": 77.5, "z": 0, "width": 5.4, "length": 17}, {"x": 114, "z": 0, "width": 5.4, "length": 17}]},
+  {"model": "north/village-north", "at": [556.77, 2.16, -616.94], "faces": 150.55, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 6, "range": 9}},
+  {"model": "north/village-south", "at": [565.96, 2.16, -610.65], "faces": 330.55, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 6, "range": 9}},
+  {"model": "north/village-west", "at": [478.6, 0.32, -604.6], "faces": 192.7, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 6, "range": 9}},
+  {"model": "north/village-quay", "at": [586.8, 1.3, -594], "faces": 136.68, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 6, "range": 9}}
+]
