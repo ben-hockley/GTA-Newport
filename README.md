@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. The rest of the city has hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. The rest of the city has hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -174,6 +174,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
 
 [docs/centre.md](docs/centre.md) explains how the city centre is laid out and how to change it: edit `data/districts/centre/plan.json`, then run `node tools/districts/build.ts centre`. [docs/districts.md](docs/districts.md) explains how to add another district.
+
+[docs/riverfront.md](docs/riverfront.md) does the same for the riverfront, Clarence Place and Rodney Parade.
 
 [docs/transporter.md](docs/transporter.md) explains the Transporter Bridge: how its gondola runs, and how to draw thin steel that does not flicker.
 

@@ -1,0 +1,707 @@
+{
+  "assets": [
+    {
+      "id": "riverfront-boat-cabin",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/boat.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ],
+        "params": {
+          "colour": "#24466b",
+          "length": 7,
+          "cabin": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.48, 3.84, 7.31],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 900 },
+        { "triangles": 200 }
+      ],
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/boat-cabin.glb",
+      "built": {
+        "key": "c1743184485dbe26e975887811e2c170492a1946269206df37566732a6e59902",
+        "triangles": [579, 283, 65],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/boat-cabin.glb",
+            "bytes": 41668,
+            "sha256": "b95536db2bf8ad08837a4a8b22bade4ecdeff4370ee990db7198fed0dfb281a5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-boat-dinghy",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/boat.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ],
+        "params": {
+          "colour": "#c9c4b4",
+          "length": 4.6
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.66, 1.29, 4.91],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 900 },
+        { "triangles": 200 }
+      ],
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/boat-dinghy.glb",
+      "built": {
+        "key": "1c6e1c598e67279c8534953c5ec73808245b7d3a59ddf333f470712b2174b87d",
+        "triangles": [537, 241, 33],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/boat-dinghy.glb",
+            "bytes": 37216,
+            "sha256": "1fc9e18304efdc870515920223fc00291d314e44a57952752fa0e13d1e006336"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-boat-launch",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/boat.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ],
+        "params": {
+          "colour": "#7a2f28",
+          "length": 6
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.14, 1.29, 6.31],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 900 },
+        { "triangles": 200 }
+      ],
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/boat-launch.glb",
+      "built": {
+        "key": "6db71a36e643cdba8a118ba366f8fff54d3b91cfa764a46657cab2adbe1597be",
+        "triangles": [537, 241, 33],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/boat-launch.glb",
+            "bytes": 37028,
+            "sha256": "43786573b2ad9bb5a62eae2f4f577871d8124f7b0853f7f51b3e5f8d76c36b82"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-campus",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/campus.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [95.6, 21.8, 41.15],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/campus.glb",
+      "built": {
+        "key": "5e753fae40a7793cfbb94da5fa3cd18b09282e910c33660e8588f73cd2898916",
+        "triangles": [5050, 3450, 490],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/campus.glb",
+            "bytes": 161388,
+            "sha256": "89191e70d57fb006d146d7937d548d3af7004f68448c0bec030d93a162ee8b25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-cinema",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/cinema.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [29.16, 22.96, 39.18],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/cinema.glb",
+      "built": {
+        "key": "cf9f0db9eb954beeb08947fc1fd2dc8768f94e50d8cb0bb6e1c623719b2fb40d",
+        "triangles": [3825, 2229, 522],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/cinema.glb",
+            "bytes": 203992,
+            "sha256": "74694801fdbf388be9288e0f0cae2dfd1b55197cb4ade0e7dfdd4efafeb2ddd1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-clarence-row",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/clarence.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [37, 18, 13],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/clarence-row.glb",
+      "built": {
+        "key": "432936889764a392baaeb84f7e8fde7ba64ec72837313e7a87d5946c0c2030b8",
+        "triangles": [12366, 4201, 584],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/clarence-row.glb",
+            "bytes": 395108,
+            "sha256": "8194997171265020d12396efe114e2a6604d08a69e6573fbc47ca0d40c2199f7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-flats",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/flats.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [32.2, 18.09, 17.85],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 6000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/flats.glb",
+      "built": {
+        "key": "6355f3bcceaac5c5bd1e7a04c5fb14ea856b24070f2c4da03a8e2993772c5685",
+        "triangles": [9638, 4278, 864],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/flats.glb",
+            "bytes": 301368,
+            "sha256": "c46abfe7dbfbfe34ffde0248ea99ca458dda4c5b0eab980ed5bfa4ea82fac585"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-footbridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/footbridge.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [192.8, 70.03, 15.79],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/footbridge.glb",
+      "built": {
+        "key": "94f14635e23a8b1ff8336d94d0960ece92760466ee0e0f8a977b2fd59bfa7068",
+        "triangles": [12886, 5074, 1186],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/footbridge.glb",
+            "bytes": 340776,
+            "sha256": "f8daf7925f88a2d659a7bd4565ca46f40515cbe444e6bf58e527c7754e68a2fb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-gates",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/gates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [28.1, 9, 12.07],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 4000 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/gates.glb",
+      "built": {
+        "key": "a560c95515cedc8646cdcbe77b2cb5e99a0320bc333d01e9f1f143ed3f9478a4",
+        "triangles": [4988, 1530, 290],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/gates.glb",
+            "bytes": 165564,
+            "sha256": "64d0bad8dbbf0cf1d25812af7bf2ca37acf90364ef3acc9e98be227c58edd94f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-institute",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/institute.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [48.69, 30.4, 52.18],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/institute.glb",
+      "built": {
+        "key": "6db926becdb9a0b2b211e4c3f804c13815d959d47be7bd52adf2b912ef68a070",
+        "triangles": [12296, 4401, 819],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/institute.glb",
+            "bytes": 476880,
+            "sha256": "1cbd769054720f7fe0caa0a527b89341eb26a5ccda132c325a84866caa6cddbe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-moorings",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/moorings.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.98, 7.55, 7.51],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/moorings.glb",
+      "built": {
+        "key": "53e2d1cfc7486c22e19cb61444b98d2058dc41f14edc6cb34b385fe676bb73b0",
+        "triangles": [1056, 645, 432],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/moorings.glb",
+            "bytes": 82908,
+            "sha256": "c3babcb533f627460821b57c162019f2e90952793acf8d8425bab5017ff6752c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-pitch",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/pitch.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py",
+          "stadium.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [92.89, 15.11, 146.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 70000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/pitch.glb",
+      "built": {
+        "key": "1ae4b0e211372639bb309511b987933e77fd4f6eff12391a657c32a81677fcfc",
+        "triangles": [31471, 2962, 1040],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/pitch.glb",
+            "bytes": 648984,
+            "sha256": "df21bbb7d3192ac4885e38b77623d2eff83bcad3ee03184409b29fccf7f304a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-railing",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/railing.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ],
+        "params": {
+          "style": "steel"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.09, 1.36, 0.38],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 2000 },
+        { "triangles": 500 },
+        { "triangles": 100 }
+      ],
+      "collider": "box",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/railing.glb",
+      "built": {
+        "key": "50d344928eb60135e9e4d151076c808a6d62d3fe605087c2dc1dd7274d00b7c5",
+        "triangles": [344, 236, 80],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/railing.glb",
+            "bytes": 22924,
+            "sha256": "fee06881ca831f91915abc664fea51e5f7276338357f45aa4b78269026e55551"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-railing-red",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/railing.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ],
+        "params": {
+          "style": "iron"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.09, 1.27, 0.18],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 2000 },
+        { "triangles": 500 },
+        { "triangles": 100 }
+      ],
+      "collider": "box",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/railing-red.glb",
+      "built": {
+        "key": "09d40ef11e879fb522fa1dcbe973397cdda7d6d22cb1e2530113b439c0627e00",
+        "triangles": [668, 64, 56],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/railing-red.glb",
+            "bytes": 21748,
+            "sha256": "d9c62affac7da110c0fc35b10462c170d637df9cb199393ba1e9e1255122adc8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-stand-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/stand_east.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py",
+          "stadium.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [15.05, 19.81, 106.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 79000 },
+        { "triangles": 25000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/stand-east.glb",
+      "built": {
+        "key": "aa534587f4e8ade3cd94410b053f3f966093f29dbb41bc18215f7cdb84d89962",
+        "triangles": [17252, 3909, 558],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/stand-east.glb",
+            "bytes": 491708,
+            "sha256": "5d632b8ed9dbbbde2f432d6017ef8cef06bb70a802949fcff005b294c0065ccf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-stand-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/stand_west.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py",
+          "stadium.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [17.76, 20.66, 105.6],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 79000 },
+        { "triangles": 25000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/stand-west.glb",
+      "built": {
+        "key": "19eeeae5d9d223f7c4d59b06148e9ba72387778cd94fc9e950be33ca3f10a8f9",
+        "triangles": [17034, 3092, 676],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/stand-west.glb",
+            "bytes": 446872,
+            "sha256": "4940d9fcf8753e8f609246fb2a229e6114801870322726526d4e9916730824db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-theatre",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/theatre.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.92, 19.23, 71.44],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 12000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/theatre.glb",
+      "built": {
+        "key": "4fa2b23e3442b452f15d832697247200453fe5c3799afbc844257a6d955ac4fa",
+        "triangles": [2547, 1540, 412],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/theatre.glb",
+            "bytes": 145068,
+            "sha256": "75fc35bc1b76f1647fe3a5fb62fd465fc5decd8caa7531348ae810ab47e4c1b4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "riverfront-war-memorial",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/cenotaph.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "common.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9, 12, 8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 4000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/war-memorial.glb",
+      "built": {
+        "key": "dad96ca392ce70ec0d503eb03b6c46c03364b22c744989e07cddcdb174c6fecd",
+        "triangles": [5442, 1542, 130],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/war-memorial.glb",
+            "bytes": 145352,
+            "sha256": "61212eae4147330f26375b81cabef2bf76bd5417a524a37ee6e6400649b14ac1"
+          }
+        ]
+      }
+    }
+  ]
+}
