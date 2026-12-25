@@ -39,8 +39,10 @@ test('the game can stand on it and bump into it', () => {
 
 test('it can be seen from far away, and costs little there', () => {
   const far = readFar(packed('far.bin'));
-  expect(far.index.length / 3).toBeGreaterThan(0);
-  expect(far.index.length / 3).toBeLessThan(200);
+  const [flat] = far.parts;
+  expect(flat?.index.length).toBeGreaterThan(0);
+  expect(flat?.index.length).toBeLessThan(600);
+  expect(flat?.colour).toHaveLength(flat?.position.length ?? 0);
   expect(far.meta.area).toMatchObject({ minX: -91, maxX: -10 });
   const simplest = readLandmarks(packed('landmarks.bin'));
   const { sets, shadow, standing } = gather(example.landmarks.map((place) => ({ place, levels: [simplest.get(place.model) ?? []] })), true);

@@ -80,7 +80,7 @@ class Districts implements System {
   readonly #farMaterial = new MeshStandardNodeMaterial({ name: 'district-far', roughness: 0.92 });
   #world: World | undefined;
   #nearby: Nearby<Loaded> | undefined;
-  #far: Chosen | undefined;
+  readonly #far: Chosen[] = [];
   /** Which districts `#far` showed last. */
   #showing = '';
   #unsubscribe: (() => void) | undefined;
@@ -93,7 +93,7 @@ class Districts implements System {
     ]);
     for (const own of plots) streaming.addBuildings(own);
     this.#farMaterial.colorNode = attribute<'vec3'>('colour', 'vec3');
-    this.#makeFar(world, far);
+    await this.#makeFar(world, far);
     await this.#prepare(world, far);
 
     const nearby = new Nearby<Loaded>(PLANNED.map((id, i) => ({
@@ -126,31 +126,36 @@ class Districts implements System {
     world.scene.add(this.#warm.group);
   }
 
-  /** The light copies of all districts, in one mesh. */
-  #makeFar(world: World, far: readonly Far[]): void {
-    const corners = far.reduce((sum, { position }) => sum + position.length / 3, 0);
-    const [position, normal, colour] = [new Float32Array(corners * 3), new Int16Array(corners * 4), new Float32Array(corners * 3)];
-    const index = new Uint32Array(far.reduce((sum, own) => sum + own.index.length, 0));
-    const ranges = new Map<string, Range>();
-    let [v, k] = [0, 0];
-    far.forEach((own, i) => {
-      position.set(own.position, v * 3);
-      normal.set(own.normal, v * 4);
-      colour.set(own.colour, v * 3);
-      own.index.forEach((corner, n) => { index[k + n] = corner + v; });
-      ranges.set(PLANNED[i] ?? '', { start: k, count: own.index.length });
-      v += own.position.length / 3;
-      k += own.index.length;
-    });
-    if (k === 0) return;
-    const geometry = new BufferGeometry();
-    geometry.setAttribute('position', new BufferAttribute(position, 3));
-    geometry.setAttribute('normal', new BufferAttribute(normal, 4, true));
-    geometry.setAttribute('colour', new BufferAttribute(colour, 3));
-    const mesh = new Mesh<BufferGeometry, Material>(geometry, this.#farMaterial);
-    mesh.name = 'districts far';
-    this.#far = new Chosen(mesh, index, ranges);
-    world.scene.add(mesh);
+  /** The light copies of all districts: one mesh in flat colours, and one for each kind of glass and light. */
+  async #makeFar(world: World, far: readonly Far[]): Promise<void> {
+    for (const finish of new Set(far.flatMap(({ parts }) => parts.map((part) => part.finish)))) {
+      const own = far.map(({ parts }) => parts.find((part) => part.finish === finish));
+      const corners = own.reduce((sum, part) => sum + (part?.position.length ?? 0) / 3, 0);
+      const [position, normal] = [new Float32Array(corners * 3), new Int16Array(corners * 4)];
+      const colour = finish === undefined ? new Float32Array(corners * 3) : undefined;
+      const index = new Uint32Array(own.reduce((sum, part) => sum + (part?.index.length ?? 0), 0));
+      const ranges = new Map<string, Range>();
+      let [v, k] = [0, 0];
+      own.forEach((part, i) => {
+        if (!part) return;
+        position.set(part.position, v * 3);
+        normal.set(part.normal, v * 4);
+        if (part.colour) colour?.set(part.colour, v * 3);
+        part.index.forEach((corner, n) => { index[k + n] = corner + v; });
+        ranges.set(PLANNED[i] ?? '', { start: k, count: part.index.length });
+        v += part.position.length / 3;
+        k += part.index.length;
+      });
+      if (k === 0) continue;
+      const geometry = new BufferGeometry();
+      geometry.setAttribute('position', new BufferAttribute(position, 3));
+      geometry.setAttribute('normal', new BufferAttribute(normal, 4, true));
+      if (colour) geometry.setAttribute('colour', new BufferAttribute(colour, 3));
+      const mesh = new Mesh<BufferGeometry, Material>(geometry, finish === undefined ? this.#farMaterial : await this.#finishes.get(finish));
+      mesh.name = `districts far ${finish ?? 'flat'}`;
+      this.#far.push(new Chosen(mesh, index, ranges));
+      world.scene.add(mesh);
+    }
   }
 
   async #load(world: World, id: string): Promise<Loaded> {
@@ -204,14 +209,15 @@ class Districts implements System {
     for (let i = 0; i < PLANNED.length; i++) if (!nearby.get(i)?.shown) showing += `${String(i)} `;
     if (showing === this.#showing) return;
     this.#showing = showing;
-    this.#far?.choose(PLANNED.filter((_, i) => !nearby.get(i)?.shown));
+    const away = PLANNED.filter((_, i) => !nearby.get(i)?.shown);
+    for (const chosen of this.#far) chosen.choose(away);
   }
 
   dispose(): void {
     this.#unsubscribe?.();
     this.#nearby?.dispose();
     this.#warm.dispose();
-    if (this.#far) discard(this.#far.mesh);
+    for (const { mesh } of this.#far) discard(mesh);
     this.#farMaterial.dispose();
     this.#finishes.dispose();
   }

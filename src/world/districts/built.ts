@@ -33,6 +33,8 @@ export interface FarMeta {
   /** Everything that the district is made of, so that its materials can be made ready before play. */
   pavings: Paving[];
   finishes: Finish[];
+  /** One after the other in the lists. The first is everything in flat colours. */
+  parts: { /** For what keeps its own material. */ finish?: Finish; corners: number; triangles: number }[];
 }
 
 export interface LandmarksMeta {
@@ -104,24 +106,38 @@ export function readNear(file: Packed): Near {
   };
 }
 
-/** A light copy of ground and structures: flat colours and no detail. */
-export interface Far {
-  meta: FarMeta;
+export interface FarPart {
+  finish: Finish | undefined;
   position: Float32Array;
   normal: Int16Array;
-  /** Linear. */
-  colour: Float32Array;
+  /** Linear. Only without a finish. */
+  colour: Float32Array | undefined;
   index: Uint32Array;
 }
 
+/** A light copy of ground and structures: flat colours and no detail. Only glass and lights keep their materials. */
+export interface Far {
+  meta: FarMeta;
+  parts: FarPart[];
+}
+
 export function readFar(file: Packed): Far {
-  return {
-    meta: file.meta as FarMeta,
-    position: scaled(list(file, 'position'), UNIT.far),
-    normal: fours(list(file, 'normal')),
-    colour: scaled(list(file, 'colour'), 1 / ONE),
-    index: Uint32Array.from(list(file, 'index')),
-  };
+  const meta = file.meta as FarMeta;
+  const [position, normal, colour, index] = (['position', 'normal', 'colour', 'index'] as const).map((name) => list(file, name)) as [Int32Array, Int32Array, Int32Array, Int32Array];
+  let [v, k] = [0, 0];
+  const parts = meta.parts.map(({ finish, corners, triangles }): FarPart => {
+    const own = {
+      finish,
+      position: scaled(position.subarray(v * 3, (v + corners) * 3), UNIT.far),
+      normal: fours(normal.subarray(v * 3, (v + corners) * 3)),
+      colour: finish === undefined ? scaled(colour, 1 / ONE) : undefined,
+      index: Uint32Array.from(index.subarray(k, k + triangles * 3)),
+    };
+    v += corners;
+    k += triangles * 3;
+    return own;
+  });
+  return { meta, parts };
 }
 
 export const storedColour = (colour: Rgb): number[] => colour.map((value) => Math.round(value * ONE));

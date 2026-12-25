@@ -132,7 +132,8 @@ const APART = 0.08;
 const SMALLEST = 6;
 /** Corners of a block in `Works`: two triangles on each of six sides. */
 const BLOCK_CORNERS = 36;
-const UNSEEN: readonly Finish[] = ['clear-glass', 'light-tube', 'lit-sign'];
+/** At night these can be seen from further away than anything else, and flat colours cannot stand in for them. */
+const OWN: readonly Finish[] = ['clear-glass', 'light-tube', 'lit-sign'];
 
 const colourOf = (finish: Finish): number[] => {
   const [name, own] = finish.split(' ');
@@ -163,7 +164,7 @@ export async function bakeFar({ pieces, works }: Pick<Standing, 'pieces' | 'work
     }
   });
   for (const [finish, batch] of works.batches) {
-    if (UNSEEN.includes(finish)) continue;
+    if (OWN.includes(finish)) continue;
     const paint = colourOf(finish);
     for (let first = 0; first < batch.position.length / 3; first += BLOCK_CORNERS) {
       // Two corners apart lie across from each other on a side, in both of its triangles.
@@ -187,7 +188,20 @@ export async function bakeFar({ pieces, works }: Pick<Standing, 'pieces' | 'work
       }
     }
   }
-  const meta: FarMeta = { area, pavings: [...new Set(pieces.map(({ paving }) => paving))], finishes: [...works.batches.keys()] };
+  const flat = { corners: position.length / 3, triangles: index.length / 3 };
+  const own = OWN.flatMap((finish) => {
+    const batch = works.batches.get(finish);
+    if (!batch) return [];
+    const corners = new Corners();
+    for (let i = 0; i < batch.position.length; i += 3) {
+      corners.index.push(corners.add(batch.position.slice(i, i + 3).map((value) => whole(value, UNIT.far)), batch.normal.slice(i, i + 3).map((value) => Math.round(value * ONE)), []));
+    }
+    position.push(...corners.position);
+    normal.push(...corners.normal);
+    index.push(...corners.index);
+    return [{ finish, corners: corners.count, triangles: corners.index.length / 3 }];
+  });
+  const meta: FarMeta = { area, pavings: [...new Set(pieces.map(({ paving }) => paving))], finishes: [...works.batches.keys()], parts: [flat, ...own] };
   return pack(meta, { position: { values: position, size: 3 }, normal: { values: normal, size: 3 }, colour: { values: colour, size: 3 }, index: { values: index, size: 1 } });
 }
 

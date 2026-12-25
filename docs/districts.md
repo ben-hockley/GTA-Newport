@@ -104,7 +104,7 @@ To clash less, change the terrain in a small pull request of its own and merge i
 
 A district is in memory in two forms:
 
-- **Far:** always there. The simplest level of each landmark, and the ground and structures in flat colours with few triangles.
+- **Far:** always there. The simplest level of each landmark, and the ground and structures in flat colours with few triangles. Glass and lights keep their materials, because at night they are what one sees.
 - **Near:** loaded when the camera or the player comes within 320 m of its area, and let go beyond 420 m. Landmarks with all their levels, the ground with its textures, structures, lamps, and what is solid. The far form hides once this is on the graphics card.
 
 Buildings are not part of this. [Streaming](streaming.md) already does the same for them.
