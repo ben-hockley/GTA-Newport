@@ -230,6 +230,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
 
   // --- Damage -----------------------------------------------------------------------------------------------------
   const scratch = texture(textures.dirt, place.mul(vec2(2.3, 5.1)).add(shift));
+  const wide = texture(textures.dirt, place.mul(0.17).add(shift)).r;
   const bruise = shape.crease.mul(isPaint);
   // Long scrapes where it was hit hardest, down to the primer.
   const scrape = texture(textures.dirt, vec2(place.x.mul(0.8), place.y.mul(11)).add(shift)).r.mul(0.7).add(scratch.g.mul(0.3));
@@ -239,8 +240,8 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   const burnt = car.wear.w.mul(isWheel.mul(0.22).oneMinus());
   const reached = burnt.mul(2.3).sub(mix(smoothstep(-2.3, 1.6, positionGeometry.z), float(0.5), isWheel).mul(1.1));
   const soot = smoothstep(0, 0.85, reached.add(blotch.sub(0.5).mul(0.7)).add(scratch.r.sub(0.5).mul(0.25))).toVar();
-  const ash = smoothstep(0.35, 0.85, scratch.r.mul(0.55).add(blotch.mul(0.5)));
-  const rusty = smoothstep(0.42, 0.85, blotch.mul(0.75).add(grain.mul(0.3)));
+  const ash = smoothstep(0.35, 0.85, scratch.r.mul(0.3).add(blotch.mul(0.25)).add(wide.mul(0.5)));
+  const rusty = smoothstep(0.42, 0.75, wide.mul(0.6).add(blotch.mul(0.25)).add(grain.mul(0.2)));
   const charred = mix(mix(vec3(0.011, 0.0105, 0.01), vec3(0.075, 0.07, 0.066), ash.mul(0.75)), vec3(0.095, 0.038, 0.016), rusty.mul(smoothstep(0.8, 1, burnt)).mul(isTyre.oneMinus()).mul(0.75));
   colour = mix(colour, charred, soot);
   // Far away a car is in one piece, so parts that have come off are painted black.
@@ -254,7 +255,9 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
     const result = vec3(shape.normal).toVar();
     // Small folds between the large ones, which a grid is too coarse for.
     If(shape.crease.greaterThan(0.02), () => {
-      const folds = texture(textures.dirt, place.mul(0.55).add(shift)).rg.sub(0.5).add(texture(textures.dirt, place.yx.mul(1.3).add(shift)).rg.sub(0.5).mul(0.5));
+      // Some panels fold and others stay flat, or the whole car would look like scales.
+      const folded = smoothstep(0.38, 0.66, wide).mul(0.85).add(0.15);
+      const folds = texture(textures.dirt, place.mul(0.37).add(shift)).rg.sub(0.5).mul(1.3).add(texture(textures.dirt, place.yx.mul(0.9).add(shift)).rg.sub(0.5).mul(0.35)).mul(folded);
       result.assign(bent(result, place, folds.mul(shape.crease).mul(isPaint.mul(0.8).add(0.2)).mul(1.25)));
     });
     return result;
