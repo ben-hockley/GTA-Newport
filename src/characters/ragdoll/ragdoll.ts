@@ -18,6 +18,12 @@ const [FASTEST, FASTEST_TURN] = [32, 22];
 const STILL = 0.22;
 /** Seconds in which muscles still hold back. A dead body has none. */
 const STIFF = { living: 3.2, dead: 0.7 } as const;
+/**
+ * Limp people do not sit up or stay arched over their own legs, but joints that have reached their ends can hold them so.
+ * Metres that the chest or the pelvis is then above the lowest part, how hard it is tipped over in m/s², and for how many
+ * seconds at most: on a step or a car they may lie like that.
+ */
+const PROPPED = { chest: 0.22, pelvis: 0.2, tip: 7, most: 1.6 } as const;
 /** Metres below the ground at which a body is lifted out again. */
 const SUNK = 0.25;
 const GROUPS = collisionGroups('ragdolls');
@@ -86,6 +92,9 @@ export class Ragdoll {
   readonly #flow = new Vector3();
   readonly #came = new Vector3();
   #thuds = 0;
+  /** Seconds that it has been tipped over, and to which of its sides. */
+  #tipped = 0;
+  #side = 0;
 
   /** `place` and `turn` are where the person is drawn. `pose` is the last one shown. */
   constructor(physics: PhysicsWorld, rig: Rig, pose: Readonly<Pose>, place: Readonly<Vec3>, turn: Readonly<Quaternion>, velocity: Readonly<Vec3>, userData: unknown) {
@@ -251,7 +260,8 @@ export class Ragdoll {
     this.age += dt;
     const from = living ? STIFF.living : STIFF.dead;
     // Whoever lies on the ground does not twitch.
-    this.#tense(this.still > 0.15 ? 6 : from);
+    this.#tense(this.#side ? STIFF.dead : this.still > 0.15 ? 6 : from);
+    if (this.#side) this.#tip(dt);
     for (const body of this.bodies) {
       const { x, y, z } = body.linvel();
       const speed = Math.hypot(x, y, z);
@@ -260,6 +270,29 @@ export class Ragdoll {
       const turning = Math.hypot(turn.x, turn.y, turn.z);
       if (turning > FASTEST_TURN) body.setAngvel({ x: (turn.x / turning) * FASTEST_TURN, y: (turn.y / turning) * FASTEST_TURN, z: (turn.z / turning) * FASTEST_TURN }, false);
     }
+  }
+
+  /** Lets someone who is propped up fall on their side. */
+  #tip(dt: number): void {
+    const [pelvis, chest] = [this.bodies[0], this.bodies[CHEST]];
+    if (!pelvis || !chest) return;
+    this.#tipped += dt;
+    a.set(1, 0, 0).applyQuaternion(p.copy(chest.rotation())).setY(0);
+    if (a.lengthSq() < 0.04) return;
+    a.normalize();
+    for (const body of [pelvis, chest]) body.applyImpulse(b.copy(a).multiplyScalar(body.mass() * PROPPED.tip * dt * this.#side), true);
+  }
+
+  /** Which side they are to fall on, or 0 if they lie down already. */
+  #lean(pelvis: RigidBody, chest: RigidBody): number {
+    if (this.#tipped > PROPPED.most) return 0;
+    let low = Infinity;
+    for (const body of this.bodies) low = Math.min(low, body.worldCom().y);
+    if (chest.worldCom().y - low < PROPPED.chest && pelvis.worldCom().y - low < PROPPED.pelvis) return 0;
+    if (this.#side) return this.#side;
+    a.set(1, 0, 0).applyQuaternion(p.copy(chest.rotation()));
+    // The way they lean already.
+    return a.y > 0 ? -1 : 1;
   }
 
   /** After each physics step. */
@@ -274,6 +307,8 @@ export class Ragdoll {
     if (!pelvis || !chest) return;
     const [u, v] = [pelvis.linvel(), chest.linvel()];
     this.still = Math.hypot(u.x, u.y, u.z) < STILL && Math.hypot(v.x, v.y, v.z) < STILL ? this.still + dt : 0;
+    if (this.still > 0.05 || this.#side) this.#side = this.#lean(pelvis, chest);
+    if (this.#side) this.still = 0;
     this.#thud(dt);
     if (Math.round(this.age * 60) % 6 === 0) this.#rescue(pelvis);
   }

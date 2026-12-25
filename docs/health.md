@@ -53,6 +53,7 @@ The game goes to `dead`. After 0.7 seconds the words appear, after 2.3 the pictu
 - `tests/gameplay/health/impacts.test.ts` hits 500 people with cars, bullets and blasts and throws them off roofs, among walls, steps and slopes. Run it after any change to `src/characters/ragdoll/`.
 - A joint may open for a step or two when a bumper hits it at 100 km/h. Bones are drawn at their own length, so it does not show.
 - The physics engine makes a spring of a body that lands fast on straight legs. `#thud` in `ragdoll.ts` takes that away.
+- Joints at their ends can hold someone up like a tripod. `#tip` pushes them onto their side.
 - The dead fall asleep and then cost nothing. When a thirteenth falls, the oldest dead one becomes a still picture.
 
 ## Known limits

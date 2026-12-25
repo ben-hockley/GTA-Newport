@@ -118,3 +118,38 @@ test('500 impacts never make anyone fly apart, stretch or sink', { timeout: 120_
   // Fingers, and a knee of someone who has just begun to get up.
   expect(worst.drawn).toBeGreaterThan(-0.12);
 });
+
+test('nobody lies there propped up by their own arms and legs', { timeout: 60_000 }, async () => {
+  // Joints at their ends once held up six of these 80 people.
+  let [lay, propped] = [0, 0];
+  for (const first of [110, 140, 190, 220, 280, 410, 440, 450]) {
+    const street = await Street.create();
+    for (let n = 0; n < 10; n++) {
+      const [x, z] = [(n % 5) * SPACING - 60, Math.floor(n / 5) * 60 - 30];
+      const person = street.person(x, z, { heading: 1.2, seed: first + n });
+      const car = street.car(x - 0.25, z + 6.75, 30);
+      const stop = street.world.events.on('damage', ({ target }) => {
+        if (target !== person.entity) return;
+        stop();
+        car.setControls({ throttle: 0, brake: 1, steer: 0, handbrake: false });
+      });
+    }
+    /** How high the chest and the pelvis were when each of them last lay still, in metres. */
+    const heights = new Map<unknown, number>();
+    street.run(5, () => {
+      const bodies = new Map<unknown, RigidBody[]>();
+      street.world.physics.forEachRigidBody((body) => {
+        if (isLimp(body)) bodies.set(body.userData, [...(bodies.get(body.userData) ?? []), body]);
+      });
+      for (const [who, [pelvis, chest]] of bodies) {
+        if (!pelvis || !chest || a.copy(chest.linvel()).length() > 0.3) continue;
+        heights.set(who, Math.max(pelvis.worldCom().y, chest.worldCom().y));
+      }
+    });
+    lay += heights.size;
+    propped += [...heights.values()].filter((high) => high > 0.27).length;
+    street.dispose();
+  }
+  expect(lay).toBeGreaterThan(70);
+  expect(propped).toBeLessThan(3);
+});
