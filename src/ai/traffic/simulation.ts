@@ -69,6 +69,8 @@ const [HOPELESS, FREED] = [60, 9];
 const place = { x: 0, y: 0, z: 0 };
 const ahead = { x: 0, y: 0, z: 0 };
 
+/** Metres a second at which a driver edges forward through people who stand in the road. Too slow to hurt anyone. */
+const EDGE = 0.8;
 /** Metres. In lanes less wide than this, cars that meet have to take care. */
 const NARROW = 2.8;
 /** Seconds. */
@@ -363,7 +365,7 @@ export class Simulation {
     if (car.bay) accel = Math.min(accel, this.#dock(car, car.bay));
     else if (car.nudged > 0 && car.wantedSide === 0 && !car.from && !track.isJunction) car.wantedSide = -0.5;
     if (!car.vehicle.kinematic && !car.passing && car.stuck < 5 && Math.abs(car.offset - car.side) > 0.8) accel = Math.min(accel, this.#swing(car));
-    accel = Math.min(accel, this.#squeezeBy(car));
+    accel = Math.min(accel, this.#squeezeBy(car), this.#mindPeople(car));
     if (car.dodge > 0) car.wantedSide = car.dodgeSide * Math.min(1.3, (track.width - car.size.width) / 2 + 0.5);
     if (car.wary > 0 && v < 1.5) accel = Math.min(accel, -2);
     car.accel = accel;
@@ -768,13 +770,23 @@ export class Simulation {
       const sharp = Math.sign(off) * Math.max(0, Math.abs(off) - Math.max(0, gap) * (car.stuck > 4 ? 0.65 : 0.35));
       const side = car.wantedSide + (v < 3 && Math.abs(sharp) < Math.abs(settled) ? sharp : settled);
       if (Math.abs(aside - side) > wide + own + (standing ? (car.squeeze > 0 ? -0.45 : car.stuck > 4 ? 0.02 : 0.12) : elbow * 0.8)) continue;
+      // They wait for the car and the car waits for them. Someone has to go first, and the player gets longer.
+      if (thing.long < 0.5 && gap < 4 && thing.still > (thing.kind === 'player' ? 25 : 4) && car.stuck > 4 + car.temper.nerve * 5) {
+        if (car.edging <= 0) this.#honk(car, 0.5 + car.temper.nerve);
+        car.edging = 5;
+      }
+      if (car.edging > 0 && thing.long < 0.5) {
+        if (gap < 3) car.edging = Math.max(car.edging, 2);
+        accel = Math.min(accel, free(v, EDGE, car.temper.pull));
+        continue;
+      }
       // Beside it already: carry on slowly.
       if (gap < -half) {
         accel = Math.min(accel, free(v, 2.5, 1));
         continue;
       }
       // Stops where it can still steer out.
-      const space = standing && thing.kind === 'vehicle' && !car.passing && Math.abs(car.offset) < 1.2 ? 4.5 : 1.4;
+      const space = standing && thing.kind === 'vehicle' && !car.passing && car.edging <= 0 && Math.abs(car.offset) < 1.2 ? 4.5 : 1.4;
       const stop = follow(v, gap, clamp(lead, 0, 30), space, 0.7, car.temper.pull);
       if (stop < accel) {
         accel = stop;
@@ -928,6 +940,53 @@ export class Simulation {
     return accel;
   }
 
+  /** Whoever is in front of the bonnet, or will be in a moment, wherever the lane goes. */
+  #mindPeople(car: Car): number {
+    const { things } = this;
+    const { v, half, vehicle: { position: { x, y, z }, rotation } } = car;
+    const [fx, fz] = [-2 * (rotation.x * rotation.z + rotation.w * rotation.y), -(1 - 2 * (rotation.x ** 2 + rotation.y ** 2))];
+    const reach = half + 2.5 + v * 0.6 + (v * v) / 7;
+    let accel = Infinity;
+    for (let i = 0; i < things.count; i++) {
+      const thing = things.list[i];
+      if (!thing || thing.kind !== 'person') continue;
+      const [dx, dz] = [thing.x - x, thing.z - z];
+      if (Math.abs(dx) > reach || Math.abs(dz) > reach || Math.abs(thing.y - y) > 2) continue;
+      const along = dx * fx + dz * fz;
+      if (along < half * 0.5 || along > reach) continue;
+      const time = clamp((along - half) / Math.max(v, 1.5), 0, 1.2);
+      const across = dz * fx - dx * fz;
+      const later = across + (thing.vz * fx - thing.vx * fz) * time;
+      // Those who stand still at the edge are waiting for the car to go.
+      const wide = car.size.width / 2 + (thing.still > 1 ? 0.08 : 0.4);
+      // Now, by then, or in between.
+      if (Math.min(across, later) > wide || Math.max(across, later) < -wide) continue;
+      if (car.edging > 0) {
+        accel = Math.min(accel, free(v, EDGE, car.temper.pull));
+        continue;
+      }
+      accel = Math.min(accel, halt(v, Math.max(0, along - half - 0.9)));
+      if (accel < 0) car.reason = 'thing';
+      if (thing.still > 4 && car.stuck > 4 + car.temper.nerve * 5) {
+        if (car.edging <= 0) this.#honk(car, 0.5 + car.temper.nerve);
+        car.edging = 5;
+      }
+      if (v < 0.3 && car.stuck > 3 + car.temper.nerve * 5) this.#honk(car, 0.5 + car.temper.nerve);
+    }
+    return accel;
+  }
+
+  /** Whether someone on foot is so close that the car must not move sideways. */
+  #isByPeople(car: Car): boolean {
+    const { things } = this;
+    const { x, z } = car.vehicle.position;
+    for (let i = 0; i < things.count; i++) {
+      const thing = things.list[i];
+      if (thing && thing.kind !== 'vehicle' && (thing.x - x) ** 2 + (thing.z - z) ** 2 < (car.half + 2.5) ** 2) return true;
+    }
+    return false;
+  }
+
   /** In a street where two vans hardly fit, both keep to their kerb and slow down. */
   #squeezeBy(car: Car): number {
     const { track, v } = car;
@@ -956,8 +1015,9 @@ export class Simulation {
   }
 
   /** Lets such a car through, if there is still time to stop. */
-  #letThrough({ v, half, s, track: { claim }, panic }: Car): number {
-    if (claim.until <= this.#step || panic > 0) return Infinity;
+  #letThrough({ v, half, s, stuck, track: { claim }, panic }: Car): number {
+    // After a while it is their turn.
+    if (claim.until <= this.#step || panic > 0 || stuck > 14) return Infinity;
     const gap = claim.from - s - half;
     return gap < 0 || (v * v) / (2 * Math.max(gap, 0.1)) > 2.8 ? Infinity : halt(v, gap);
   }
@@ -1081,7 +1141,7 @@ export class Simulation {
 
   /** Backs out if it drives against something, or has stood nose to nose with a car for a while. */
   #free(car: Car, dt: number): void {
-    if (car.wary > 0) return;
+    if (car.wary > 0 || car.edging > 0) return;
     const pushes = car.accel > 0.3 && car.aim > 0.5;
     // Too close to get round it, or half in the way of those who come towards it.
     const awkward = car.close < 3 || (!car.passing && Math.abs(car.offset) > 0.9);
@@ -1119,9 +1179,11 @@ export class Simulation {
 
   /** Nothing else has helped. For a few seconds it follows its line without physics, and brushes past what is in the way. */
   #pullOut(car: Car): void {
+    if (this.#isByPeople(car)) return;
     car.freed = car.squeeze = FREED;
     car.backing = car.stuck = car.lost = 0;
-    car.side = clamp(car.offset, -1.5, 1.5);
+    // From where it stands, and back to the middle no faster than any other car.
+    car.side = clamp(car.offset, -4.5, 4.5);
     car.vehicle.setKinematic(true);
   }
 
@@ -1176,6 +1238,7 @@ export class Simulation {
     } else car.courage = Math.min(6, car.courage + dt * 0.2);
     car.dodge = Math.max(0, car.dodge - dt);
     car.squeeze = Math.max(0, car.squeeze - dt);
+    car.edging = Math.max(0, car.edging - dt);
     car.freed = Math.max(0, car.freed - dt);
     car.horn = Math.max(0, car.horn - dt);
     car.hush = Math.max(0, car.hush - dt);

@@ -65,6 +65,29 @@ describe('driving', () => {
     for (const car of queue) expect(car.v).toBeLessThan(0.1);
   });
 
+  it('does not run into someone who steps off the kerb', async () => {
+    const { simulation, outside } = await open();
+    const track = withSignal();
+    const middle = track.at(track.length - 60, { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 });
+    // Across from the left at walking pace, a second and a half before the car would be there.
+    const [rx, rz] = [-middle.tz, middle.tx];
+    let aside = -4;
+    const at = { x: 0, y: middle.y, z: 0 };
+    outside.gather = (things, dt): void => {
+      aside += dt * 1.4;
+      [at.x, at.z] = [middle.x + rx * aside, middle.z + rz * aside];
+      things.add(7778 as EntityId, 'person', at, rx * 1.4, rz * 1.4, 0.3, 0.3, 0, -1, dt);
+    };
+    const car = simulation.add('hatchback', track, track.length - 88, 8);
+    town?.run(8, () => {
+      const { x, z } = car.vehicle.position;
+      const [dx, dz] = [at.x - x, at.z - z];
+      const [along, across] = [dx * middle.tx + dz * middle.tz, dx * rx + dz * rz];
+      expect(Math.abs(along) < car.half && Math.abs(across) < car.size.width / 2).toBe(false);
+    });
+    expect(car.s).toBeGreaterThan(track.length - 60);
+  });
+
   it('stops for someone who stands in the lane, and sounds the horn', async () => {
     const { simulation, outside } = await open();
     // With nowhere to go round.
@@ -75,10 +98,28 @@ describe('driving', () => {
     simulation.hooks.horn = (car): void => { honked.push(car); };
     outside.gather = (things, dt): void => { things.add(7777 as EntityId, 'person', at, 0, 0, 0.3, 0.3, 0, -1, dt); };
     const car = simulation.add('van', track, 20, 9);
-    town?.run(25);
+    town?.run(16);
     expect(car.s + car.half).toBeLessThan(80);
     expect(car.v).toBeLessThan(0.1);
     expect(honked).toContain(car);
+  });
+
+  it('edges forward at last when someone who stands there waits for the car', async () => {
+    const { simulation, outside } = await open();
+    const track = network.tracks.find((each) => !each.isJunction && !each.bus && each.length > 120 && !each.opposite && !each.left && !each.right && each.width < 4);
+    if (!track) throw new Error('Every road has room');
+    const at = track.at(60, { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 });
+    let gone = false;
+    outside.gather = (things, dt): void => { if (!gone) things.add(7777 as EntityId, 'person', at, 0, 0, 0.3, 0.3, 0, -1, dt); };
+    const car = simulation.add('van', track, 30, 5);
+    town?.run(40, () => {
+      if (gone || car.s + car.half < 59.7) return;
+      // Slow enough not to hurt, so whoever stands there steps aside.
+      expect(car.v).toBeLessThan(1.2);
+      gone = true;
+    });
+    expect(gone).toBe(true);
+    expect(car.v).toBeGreaterThan(3);
   });
 });
 
