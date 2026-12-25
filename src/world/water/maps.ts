@@ -17,6 +17,14 @@ export const FLOW_AREA = {
   step: NEAR.step,
 };
 
+/** The same, as the box that the river's physics cover. */
+export const RIVER_AREA = {
+  minX: FLOW_AREA.minX,
+  maxX: FLOW_AREA.minX + (FLOW_AREA.columns - 1) * FLOW_AREA.step,
+  minZ: FLOW_AREA.minZ,
+  maxZ: FLOW_AREA.minZ + (FLOW_AREA.rows - 1) * FLOW_AREA.step,
+};
+
 export function createRandom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {

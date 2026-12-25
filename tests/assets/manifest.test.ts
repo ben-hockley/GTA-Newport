@@ -70,13 +70,13 @@ test('writing the committed manifests changes nothing, and each landmark folder 
   for (const file of manifestFiles()) expect(readFileSync(path.join(root, path.relative(ROOT, file)), 'utf8'), file).toBe(readFileSync(file, 'utf8').replaceAll('\r\n', '\n'));
   expect(readManifest(root).assets).toEqual(manifest.assets);
 
-  const crane = { ...model, id: 'landmark-crane', output: 'assets/landmarks/docks/crane.glb' };
-  mkdirSync(path.join(root, 'assets/landmarks/docks'));
+  const crane = { ...model, id: 'landmark-crane', output: 'assets/landmarks/example/crane.glb' };
+  mkdirSync(path.join(root, 'assets/landmarks/example'));
   writeManifest({ assets: [...manifest.assets, crane] }, root);
-  expect(JSON.parse(readFileSync(path.join(root, 'assets/landmarks/docks/manifest.json'), 'utf8'))).toEqual({ assets: [crane] });
+  expect(JSON.parse(readFileSync(path.join(root, 'assets/landmarks/example/manifest.json'), 'utf8'))).toEqual({ assets: [crane] });
 
-  writeFileSync(path.join(root, 'assets/landmarks/docks/manifest.json'), JSON.stringify({ assets: [model] }));
-  expect(() => readManifest(root)).toThrow(/bin is in .*docks.*, but belongs in/);
+  writeFileSync(path.join(root, 'assets/landmarks/example/manifest.json'), JSON.stringify({ assets: [model] }));
+  expect(() => readManifest(root)).toThrow(/bin is in .*example.*, but belongs in/);
 });
 
 test('the key changes with the entry, but not with the build record', () => {

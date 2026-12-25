@@ -5,8 +5,10 @@ import { materials } from '../../engine/materials.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
 import { loadTerrain } from '../terrain/load.ts';
 import { addAccess, buildLadders, buildSlipways, placeLadders, placeSlipways } from './access.ts';
+import { dockAt, docks } from './basins.ts';
 import { Buoyancy } from './buoyancy.ts';
 import { Course } from './course.ts';
+import { RIVER_AREA } from './maps.ts';
 import type { RiverView } from './river-view.ts';
 import { waterState } from './state.ts';
 import { readTide, Tide } from './tide.ts';
@@ -14,6 +16,8 @@ import { readTide, Tide } from './tide.ts';
 /** The running river, which both systems below share. */
 let tide = new Tide();
 let buoyancy: Buoyancy | undefined;
+/** The river's and one for each dock, in their order. */
+let water: readonly Buoyancy[] = [];
 let flowAt: ((x: number, z: number, out: { x: number; z: number }) => void) | undefined;
 
 let view: RiverView | undefined;
@@ -40,9 +44,12 @@ class RiverPhysics implements System {
     });
     const course = new Course(near);
     flowAt = (x, z, out) => {
-      course.flowAt(x, z, current.stream, out);
+      if (dockAt(x, z)) out.x = out.z = 0;
+      else course.flowAt(x, z, current.stream, out);
     };
-    buoyancy = new Buoyancy(world.physics, current.level, flowAt);
+    const flow = flowAt;
+    buoyancy = new Buoyancy(world.physics, RIVER_AREA, current.level, flow, (x, z) => dockAt(x, z) !== undefined);
+    water = [buoyancy, ...docks.map(({ area, level }) => new Buoyancy(world.physics, area, level, flow))];
     const slipways = buildSlipways(placeSlipways(near));
     this.#bodies = addAccess(world.physics, placeLadders(quays, near), slipways);
     slipways.dispose();
@@ -51,11 +58,13 @@ class RiverPhysics implements System {
   fixedUpdate(dt: number): void {
     tide.advance(dt);
     buoyancy?.update(tide.level, dt);
+    for (let i = 0; i < docks.length; i++) water[i + 1]?.update(docks[i]?.level ?? 0, dt);
   }
 
   dispose(): void {
     this.#unsubscribe?.();
-    buoyancy?.dispose();
+    for (const each of water) each.dispose();
+    water = [];
     buoyancy = undefined;
     for (const body of this.#bodies) this.#world?.physics.removeRigidBody(body);
   }
@@ -78,7 +87,7 @@ class RiverPicture implements System {
     if (!flowAt) throw new Error('world/water must start first');
     this.#world = world;
     view = new RiverView(world.scene, near, flowAt);
-    if (buoyancy) buoyancy.effects = view;
+    for (const each of water) each.effects = view;
     this.#unsubscribe = world.events.on('weatherChanged', ({ wetness }) => {
       waterState.wetness.value = wetness;
     });
@@ -94,12 +103,12 @@ class RiverPicture implements System {
 
   update(dt: number): void {
     const world = this.#world;
-    if (world) view?.update(world.camera.camera, dt, tide, world.settings.graphics.preset !== 'low', buoyancy);
+    if (world) view?.update(world.camera.camera, dt, tide, world.settings.graphics.preset !== 'low', water);
   }
 
   dispose(): void {
     this.#unsubscribe?.();
-    if (buoyancy) buoyancy.effects = undefined;
+    for (const each of water) each.effects = undefined;
     view?.dispose();
     view = undefined;
     // The materials belong to the library.

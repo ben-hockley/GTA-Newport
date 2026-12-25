@@ -11,6 +11,7 @@ import { addGround } from '../../../src/world/terrain/collision.ts';
 import { createQuayWalls } from '../../../src/world/terrain/quay-wall.ts';
 import { addAccess, buildSlipways, placeLadders, placeSlipways } from '../../../src/world/water/access.ts';
 import { Buoyancy } from '../../../src/world/water/buoyancy.ts';
+import { RIVER_AREA } from '../../../src/world/water/maps.ts';
 import { ground, quays } from '../../world/terrain/data.ts';
 import { DT, still } from './gym.ts';
 
@@ -143,7 +144,7 @@ test.each(SEEDS)('ten minutes of random keys, seed %i, along the quays, mud and 
   addGround(physics, ground, createQuayWalls(quays));
   addAccess(physics, placeLadders(quays, ground), buildSlipways(placeSlipways(ground)));
   let level = -2.5;
-  const river = new Buoyancy(physics, level, (_x, _z, out) => {
+  const river = new Buoyancy(physics, RIVER_AREA, level, (_x, _z, out) => {
     out.x = 0.2;
     out.z = 0.7;
   });

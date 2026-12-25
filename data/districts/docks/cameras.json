@@ -1,0 +1,7 @@
+{
+  "cameras": {
+    "docks-lock": { "position": [-6, 3.4, 1374], "target": [12, 0, 1358], "fov": 65 },
+    "docks-lock-bridge": { "position": [-58, 2.4, 1376], "target": [-36, 0, 1359], "fov": 60 },
+    "docks-lock-river": { "position": [58, 5, 1347], "target": [22, 0, 1358], "fov": 60 }
+  }
+}

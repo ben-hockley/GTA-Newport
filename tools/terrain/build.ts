@@ -4,6 +4,7 @@ import { deflateRawSync } from 'node:zlib';
 import { FAR, HIGH_WATER, NEAR, pack } from '../../src/world/terrain/format.ts';
 import { HeightField } from '../../src/world/terrain/heights.ts';
 import { loadMap } from '../map/load.ts';
+import { basinWall, digBasin, type Basin } from './basin.ts';
 import { fill, mix, smoothstep } from './grid.ts';
 import { readNatural, shapeFar, shapeNear, type Summit } from './natural.ts';
 import { solveProfiles } from './profiles.ts';
@@ -17,6 +18,7 @@ interface Settings {
   summits: Summit[];
   pads: Pad[];
   quays: Quay[];
+  basins: Basin[];
   underpasses: Underpass[];
 }
 
@@ -68,17 +70,20 @@ const near = fill(NEAR, (x, z, i) => {
   return roads[i] ? Math.min(met, height) : met;
 });
 for (const underpass of settings.underpasses) digUnderpass(near, NEAR, underpass);
+for (const basin of settings.basins) digBasin(near, cover, roads, NEAR, basin);
 
 const bytes = deflateRawSync(pack({ near, far, cover }), { level: 9 });
 await writeFile(new URL('heights.bin', DATA), bytes);
 
-const quays = settings.quays.map((quay) => ({
+const riverside = settings.quays.map((quay) => ({
   id: quay.id,
   bank: quay.bank,
   top: quay.top,
   points: quayEdge(map, quay).map(([x, z]) => [round(x, 2), round(z, 2)]),
 }));
-await writeFile(new URL('quays.json', DATA), `${JSON.stringify({ quays })}\n`);
+const docks = settings.basins.map((basin) => ({ id: basin.id, bank: 'west', top: basin.top, points: basinWall(basin) }));
+const basins = settings.basins.map(({ id, level, water }) => ({ id, level, outline: water }));
+await writeFile(new URL('quays.json', DATA), `${JSON.stringify({ quays: [...riverside, ...docks], basins })}\n`);
 
 const lines = profiles.map(({ id, kind, samples }) =>
   JSON.stringify({
