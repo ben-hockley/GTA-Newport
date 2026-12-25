@@ -1,6 +1,6 @@
 import { Box3, BufferAttribute, BufferGeometry, type Frustum, type FrustumArray, Group, InstancedMesh, type Material, Mesh, type Object3D, Vector3 } from 'three/webgpu';
-import { levelAt } from '../centre/landmark.ts';
-import { type Batch, batches, joined, type Part, shadowOf } from '../centre/shapes.ts';
+import { levelAt } from '../landmark.ts';
+import { type Batch, batches, joined, type Part, shadowOf } from '../shapes.ts';
 import { FAR_SLOT, isSheet, WEAVES } from './lattice.ts';
 import { AFTER_WATER } from './lines.ts';
 import type { BridgeLooks } from './looks.ts';

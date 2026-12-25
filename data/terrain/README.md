@@ -9,7 +9,7 @@ The ground of the whole map: real hills, moved to where the game has them. World
 | `profiles.json` | The height of every road and railway along its length |
 | `quays.json` | The lines of the quay walls |
 
-After changing `terrain.json` or anything in `data/map/`, run `npm run terrain:build`, then `npm run roads:build`, and commit the results. The first run downloads about 40 MB into `.cache/`, and needs nothing installed. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
+After changing `terrain.json` or anything in `data/map/`, run `npm run terrain:build`, then `npm run roads:build` and `node tools/districts/build.ts`, and commit the results. If two branches changed the ground, see [docs/districts.md](../../docs/districts.md#files-that-clash). The first run downloads about 40 MB into `.cache/`, and needs nothing installed. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 
 ## Settings
 
@@ -17,7 +17,7 @@ After changing `terrain.json` or anything in `data/map/`, run `npm run terrain:b
 - `summits` raise or lower a hilltop to a height.
 - `pads` are level ground for a landmark. Their height follows from the hill and the nearest road.
 - `quays` replace the mud bank with a wall.
-- `underpasses` cut a trench for a subway, also under roads. A model in `assets/landmarks/centre/` lines and covers each one, so change its `floor` in `assets/manifest.json` as well.
+- `underpasses` cut a trench for a subway, also under roads. A model in `assets/landmarks/centre/` lines and covers each one, so change its `floor` in the `manifest.json` there as well.
 
 ## Using the heights
 

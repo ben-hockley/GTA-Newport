@@ -35,7 +35,7 @@ npm run shot -- --page "/dev/viewer?asset=street-cabinet&light=night"
 
 ## Add an asset
 
-1. Add an entry to [`assets/manifest.json`](../../assets/manifest.json). Copy the closest of the three examples below. Every field is explained in [`schema.ts`](schema.ts).
+1. Add an entry to [`assets/manifest.json`](../../assets/manifest.json), or to `assets/landmarks/<folder>/manifest.json` for a landmark. Copy the closest of the three examples below. Every field is explained in [`schema.ts`](schema.ts).
 2. Run `npm run assets -- <id>`. It downloads the source, converts it, checks it and fills in `built`.
 3. Look at it in the viewer: from the front, at each LOD, and at night.
 4. Commit the manifest and the output together. Never edit `built` or an output file by hand.

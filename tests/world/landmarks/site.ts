@@ -1,4 +1,4 @@
-/** The centre as a walker feels it: ground, roads, buildings and landmarks, all solid and nothing drawn. */
+/** A district as a walker feels it: ground, roads, buildings and landmarks, all solid and nothing drawn. */
 import RAPIER, { type World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import { readFileSync } from 'node:fs';
 import { BufferGeometry, Matrix4, Vector3 } from 'three/webgpu';
@@ -7,11 +7,14 @@ import { CharacterBody } from '../../../src/characters/player/body.ts';
 import type { EntityId } from '../../../src/engine/contracts.ts';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { addBuildings } from '../../../src/world/buildings/collision.ts';
-import { alleys } from '../../../src/world/districts/centre/site.ts';
-import { type LandmarkId, type LandmarkPlace, PLACES, turnOf } from '../../../src/world/landmarks/centre/places.ts';
+import { readNear } from '../../../src/world/districts/built.ts';
+import { unpack } from '../../../src/world/districts/pack.ts';
+import { addSolids } from '../../../src/world/districts/solid.ts';
+import { type LandmarkPlace, turnOf } from '../../../src/world/landmarks/places.ts';
+import { allChunks } from '../../../src/world/streaming/grid.ts';
 import { addGround } from '../../../src/world/terrain/collision.ts';
 import { colliderOf, createIo, listLods, sceneOf } from '../../../tools/assets/model.ts';
-import { buildCentre, type CentreFiles } from '../../../tools/districts/centre-files.ts';
+import { buildDistrict, type DistrictFiles } from '../../../tools/districts/files.ts';
 import { mesh, terrain } from '../roads/data.ts';
 
 export interface Triangles {
@@ -39,16 +42,17 @@ export function trianglesOf(node: Node, wanted: (material: string) => boolean = 
   return { points, index };
 }
 
-export async function readLandmark(id: LandmarkId) {
-  const scene = sceneOf(await io.readBinary(readFileSync(`assets/landmarks/centre/${id}.glb`)));
+/** `model` is its folder and name, such as `centre/castle`. */
+export async function readLandmark(model: string) {
+  const scene = sceneOf(await io.readBinary(readFileSync(`assets/landmarks/${model}.glb`)));
   const solid = colliderOf(scene);
-  if (!solid) throw new Error(`${id} has no collider`);
+  if (!solid) throw new Error(`${model} has no collider`);
   return { levels: listLods(scene), solid: trianglesOf(solid) };
 }
 
-export const placeOf = (id: LandmarkId): LandmarkPlace => {
-  const place = PLACES.find((each) => each.id === id);
-  if (!place) throw new Error(`${id} stands nowhere`);
+export const placeOf = ({ landmarks }: Pick<DistrictFiles, 'landmarks'>, model: string): LandmarkPlace => {
+  const place = landmarks.find((each) => each.model === model);
+  if (!place) throw new Error(`${model} stands nowhere`);
   return place;
 };
 
@@ -60,9 +64,10 @@ const addTriangles = (physics: PhysicsWorld, { points, index }: Triangles): void
   physics.createCollider(RAPIER.ColliderDesc.trimesh(Float32Array.from(points), Uint32Array.from(index), RAPIER.TriMeshFlags.MERGE_DUPLICATE_VERTICES | RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES));
 };
 
-export async function buildSite(): Promise<{ physics: PhysicsWorld; centre: CentreFiles }> {
+/** `folder` is where the district's files are, if not with the others. */
+export async function buildSite(id: string, folder?: string): Promise<{ physics: PhysicsWorld; district: DistrictFiles }> {
   const physics = await createPhysicsWorld();
-  const centre = buildCentre();
+  const district = await buildDistrict(id, folder);
   addGround(physics, terrain, new BufferGeometry());
   const roads: Triangles = { points: [], index: [] };
   for (const { positions, index } of mesh.layers.values()) {
@@ -71,25 +76,21 @@ export async function buildSite(): Promise<{ physics: PhysicsWorld; centre: Cent
     for (const vertex of index) roads.index.push(first + vertex);
   }
   addTriangles(physics, roads);
-  const { ground, plan } = centre;
-  const pieces = [...plan.blocks.map(({ corners }) => ground.sheet(corners)), ...[...alleys(plan), ...plan.zones].map((zone, i) => ground.zone(zone, i % 4))];
-  const paving = pieces.flatMap(({ triangles }) => Array.from(triangles));
-  addTriangles(physics, { points: paving, index: Array.from({ length: paving.length / 3 }, (_, i) => i) });
-  addBuildings(physics, centre.layout.placed.map(({ plot }) => plot));
-  const { blocks } = centre.built.works;
-  physics.createCollider(RAPIER.ColliderDesc.compound(
-    blocks.map(({ hx, hy, hz }) => new RAPIER.Cuboid(hx, hy, hz)),
-    blocks.map(({ x, y, z }) => ({ x, y, z })),
-    blocks.map(({ turn: [x, y, z, w] }) => ({ x, y, z, w })),
-  ));
-  for (const place of PLACES) {
-    const { solid: { points, index } } = await readLandmark(place.id);
+  // The very file that the game reads, as solid as the game makes it.
+  const near = district.binaries['near.bin'];
+  if (near) {
+    const solid = readNear(unpack(near));
+    allChunks().forEach((_, chunk) => { addSolids(physics, solid, chunk); });
+  }
+  addBuildings(physics, district.layout.placed.map(({ plot }) => plot));
+  for (const place of district.landmarks) {
+    const { solid: { points, index } } = await readLandmark(place.model);
     const world: number[] = [];
     for (let i = 0; i < points.length; i += 3) world.push(...inWorld(place, points[i] ?? 0, points[i + 1] ?? 0, points[i + 2] ?? 0));
     addTriangles(physics, { points: world, index });
   }
   physics.step();
-  return { physics, centre };
+  return { physics, district };
 }
 
 export type Area = readonly [minX: number, minZ: number, maxX: number, maxZ: number];
