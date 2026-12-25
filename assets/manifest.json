@@ -5777,6 +5777,43 @@
       }
     },
     {
+      "id": "vehicle-golf-buggy",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "golf_buggy",
+          "triangles": [23000, 8000, 2000, 400],
+          "scripts": "90a8b7f5f1844b1f"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.21, 2.07, 2.36],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/golf-buggy.glb",
+      "built": {
+        "key": "d8bc98d49a2a41afdad1fc50bd985745b1b85e278b2885f36272539f3da530b1",
+        "triangles": [17234, 6663, 1624, 319],
+        "files": [
+          {
+            "path": "assets/vehicles/golf-buggy.glb",
+            "bytes": 281672,
+            "sha256": "04730f9e81bc42f00b51a7ca37d87a4fb2e32de866e72bace81c0de76a17acfd"
+          }
+        ]
+      }
+    },
+    {
       "id": "vehicle-hatchback",
       "kind": "model",
       "source": {
@@ -5785,7 +5822,7 @@
         "params": {
           "model": "hatchback",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "937fc9342420ae75"
+          "scripts": "90a8b7f5f1844b1f"
         }
       },
       "licence": "original",
@@ -5802,13 +5839,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hatchback.glb",
       "built": {
-        "key": "627395d1daddbaaa60187102a43f0b67c39977b0088c3e1062870008baeb8122",
-        "triangles": [30416, 9606, 2437, 336],
+        "key": "7dfa97f69d7ad0c039129ebd3f73159b8df13f744d902736a835c274e649848d",
+        "triangles": [30258, 9592, 2440, 335],
         "files": [
           {
             "path": "assets/vehicles/hatchback.glb",
-            "bytes": 487256,
-            "sha256": "1d8c8f975a577a5d12784125f01fd39730212912b8521195480a3d7af8f5922f"
+            "bytes": 486208,
+            "sha256": "15ab4533fce44512b377dcc7177c2c6dc231585acf8377932d03057311670f61"
           }
         ]
       }
@@ -5822,7 +5859,7 @@
         "params": {
           "model": "saloon",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "937fc9342420ae75"
+          "scripts": "90a8b7f5f1844b1f"
         }
       },
       "licence": "original",
@@ -5839,13 +5876,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/saloon.glb",
       "built": {
-        "key": "4a791efc41cda29adfbf22714bee93cdec423aee899fb115f01b3dfb0a4697af",
-        "triangles": [30101, 9618, 2396, 340],
+        "key": "844c21be489c18be5c193a95e4febdb90cef4724fa66e94edf9ba8fa91b00149",
+        "triangles": [30080, 9620, 2395, 337],
         "files": [
           {
             "path": "assets/vehicles/saloon.glb",
-            "bytes": 498724,
-            "sha256": "755c1466743fd613b41c2e859765cbef7fc0986fc0b9f6f38de5230643da0398"
+            "bytes": 498400,
+            "sha256": "5dd4403f149c47ddabcd08c515c6c0f25e1d27716e378742ba1c03f1bbc54123"
           }
         ]
       }
@@ -5859,7 +5896,7 @@
         "params": {
           "model": "van",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "937fc9342420ae75"
+          "scripts": "90a8b7f5f1844b1f"
         }
       },
       "licence": "original",
@@ -5876,13 +5913,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/van.glb",
       "built": {
-        "key": "77ee77177baeb030cb3d2a2c3d159f3dee0bfb48547f04d6a0f805866a0fe0dd",
-        "triangles": [29961, 9764, 2396, 342],
+        "key": "dfa13fb4299d062b7f20fb13b6ea0aaf416d300c06cc0531542dd2ed03f34db5",
+        "triangles": [29939, 9766, 2384, 341],
         "files": [
           {
             "path": "assets/vehicles/van.glb",
-            "bytes": 479980,
-            "sha256": "fdd944730ab3802a1e5e48bcf9cc124c3b67f8976233eb893b737a9958085399"
+            "bytes": 479848,
+            "sha256": "c434ca7b7e63bfd5c5dea5eeb23e1174d68e5ef3be944a3abc96bd3f607aba75"
           }
         ]
       }

@@ -2,6 +2,7 @@
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Box3, BufferAttribute, BufferGeometry, Mesh, type Object3D, Vector3 } from 'three/webgpu';
+import buggyUrl from '../../../assets/vehicles/golf-buggy.glb?url';
 import hatchbackUrl from '../../../assets/vehicles/hatchback.glb?url';
 import saloonUrl from '../../../assets/vehicles/saloon.glb?url';
 import vanUrl from '../../../assets/vehicles/van.glb?url';
@@ -10,7 +11,7 @@ import type { ModelName } from './catalogue.ts';
 /** What a triangle is made of. The same order as `SLOTS` in `tools/blender/vehicles/parts.py`. */
 export const SLOTS = [
   'paint', 'trim', 'rubber', 'chrome', 'alloy', 'steel', 'tyre', 'under', 'cloth', 'dash', 'lining', 'reflector',
-  'red', 'amber', 'clear', 'plate-front', 'plate-rear', 'badge', 'disc', 'window', 'gauge', 'cap',
+  'red', 'amber', 'clear', 'plate-front', 'plate-rear', 'badge', 'disc', 'window', 'gauge', 'cap', 'vinyl',
   'glass', 'lens',
   // Not in the files: the shade on the road below, from `shadeOf`.
   'shade',
@@ -154,7 +155,7 @@ export function shadeOf(whole: BufferGeometry): BufferGeometry {
   return geometry;
 }
 
-const URLS: Readonly<Record<ModelName, string>> = { hatchback: hatchbackUrl, saloon: saloonUrl, van: vanUrl };
+const URLS: Readonly<Record<ModelName, string>> = { 'hatchback': hatchbackUrl, 'saloon': saloonUrl, 'van': vanUrl, 'golf-buggy': buggyUrl };
 
 export async function loadModels(): Promise<ReadonlyMap<ModelName, readonly Level[]>> {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);

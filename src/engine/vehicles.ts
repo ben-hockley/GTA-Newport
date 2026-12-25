@@ -100,7 +100,8 @@ export interface VehicleSource {
 
 /**
  * Breaks the glass of a front door, if it is still there, and writes the middle of the window in the vehicle's space.
- * `side` is 1 for the driver's door, on the right, and -1 for the other. Returns false if there is no such window.
+ * `side` is 1 for the driver's door, on the right, and -1 for the other. Where there is no door, only the place is written.
+ * Returns false if nobody can lean out there.
  */
 export type WindowBreaker = (vehicle: Vehicle, side: 1 | -1, out: Vec3) => boolean;
 

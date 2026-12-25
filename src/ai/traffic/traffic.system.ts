@@ -12,7 +12,7 @@ import { type Vehicle, vehicles } from '../../engine/vehicles.ts';
 import type { Car } from './car.ts';
 import { Demand } from './demand.ts';
 import { Drivers } from './drivers.ts';
-import { SIZES } from './models.ts';
+import { roadModels, SIZES } from './models.ts';
 import { Network } from './network.ts';
 import { Parking } from './parking.ts';
 import { Population, type View } from './population.ts';
@@ -182,7 +182,7 @@ class Traffic implements System, Surroundings {
     const [world, simulation, population, sight, drivers, reactions] = [this.#world, this.#simulation, this.#population, this.#sight, this.#drivers, this.#reactions];
     if (!world || !simulation || !population || !sight || !drivers || !reactions) return;
     if (this.#steps++ === 0) {
-      population.models = vehicles.models;
+      population.models = roadModels(vehicles.models);
       // Everything that stands about has to be known before the first car comes.
       simulation.things.begin();
       this.gather(simulation.things, 0);

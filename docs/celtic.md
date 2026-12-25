@@ -17,6 +17,18 @@ The hilltop above the river in the north-east: a hotel, a golf clubhouse, four p
 
 The scripts are in `tools/blender/landmarks/north/`. The hilltop was levelled in `data/terrain/terrain.json` (`celtic-manor` and `celtic-clubhouse`), because the hill used to end in a ridge west of the hotel that hid the city.
 
+## Golf buggies
+
+Five stand outside the clubhouse, at 1034, -722, and one beside each tee. Walk up to one and press F. They are never locked. `BUGGIES` in `src/vehicles/interaction/bays.ts` lists them.
+
+| What | Real one | In the game |
+| --- | --- | --- |
+| Size | 2.3 to 2.4 m long, 1.2 m wide, 1.8 m high | 2.36 by 1.22 by 1.82 m |
+| Wheelbase and wheels | 1.66 m, tyres of 46 cm | Same |
+| Top speed | 24 km/h, held back by a governor | About 38 km/h, or the long hole would be a bore |
+
+`data/handling/golf-buggy.json` says how it drives, and `golf_buggy` in `tools/blender/vehicles/cars.py` draws it. A lap from the clubhouse to the last tee, up the hole and back over the bank is a test, in `tests/world/landmarks/celtic.test.ts`. Traffic never uses them: `OFF_ROAD` in `src/ai/traffic/models.ts` keeps them off the roads.
+
 ## Grass that lies on the ground
 
 A hole is a sheet a few centimetres above the terrain. `golf.py` cuts it along the terrain's own triangles, so no hump comes through. It reads the heights from `course.json`, which `node tools/districts/slopes.ts` writes. After a change to the terrain there:
