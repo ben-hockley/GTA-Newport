@@ -59,10 +59,18 @@ test('gunfire empties a street within 5 seconds', async () => {
   const close = street.people.filter((each) => each.awake && apart(each.position, SHOPS) < 20).map((each) => ({ each, from: apart(each.position, SHOPS) }));
   expect(close.length).toBeGreaterThan(8);
   shoot();
-  street.run(1.5);
+  let nearest = Infinity;
+  const apartAll = (): void => {
+    for (const [i, a] of street.people.entries()) {
+      for (const b of street.people.slice(i + 1)) if ((a.mode === 'cower' && b.mode === 'flee') || (a.mode === 'flee' && b.mode === 'cower')) nearest = Math.min(nearest, apart(a.position, b.position));
+    }
+  };
+  street.run(1.5, apartAll);
   // Nobody strolls on.
   expect(close.filter(({ each }) => each.calm)).toHaveLength(0);
-  street.run(3.5);
+  street.run(3.5, apartAll);
+  // Those who run go round those who cower.
+  expect(nearest).toBeGreaterThan(0.4);
   const left = close.filter(({ each }) => street.people.includes(each) && each.mode !== 'cower' && apart(each.position, SHOPS) < 20);
   expect(left.length).toBeLessThanOrEqual(close.length * 0.15);
   // Nobody has come to look either, and those who ran are on their feet and not in a wall.
@@ -169,4 +177,34 @@ test('people hurry on or shelter in the rain, and leave the benches', async () =
   street.run(5);
   expect(street.people.some(({ kind }) => kind === 'sit')).toBe(false);
   expect(street.people.some(({ sheltered }) => sheltered)).toBe(true);
+});
+
+test('people get up from a bench on the side that they face', async () => {
+  street = await openStreet(SHOPS.x, SHOPS.z);
+  const { town } = street;
+  const benches = newport.spots.filter(({ kind, at }) => kind === 'sit' && Math.hypot(at[0] - SHOPS.x, at[2] - SHOPS.z) < 50);
+  const sitters = benches.flatMap((bench) => {
+    const goal = town.take(bench);
+    if (!goal) return [];
+    const each = street.add();
+    each.startAt(goal);
+    return [{ each, goal }];
+  });
+  expect(sitters.length).toBeGreaterThan(10);
+  street.run(0.5);
+  town.weather = 'heavyRain';
+  const last = new Map(sitters.map(({ each }) => [each, each.position.clone()]));
+  street.run(4, () => {
+    for (const { each, goal } of sitters) {
+      const before = last.get(each);
+      if (!before || !street.people.includes(each)) continue;
+      const aside = Math.abs((each.position.x - goal.x) * Math.cos(goal.heading) - (each.position.z - goal.z) * Math.sin(goal.heading));
+      const ahead = -(each.position.x - goal.x) * Math.sin(goal.heading) - (each.position.z - goal.z) * Math.cos(goal.heading);
+      // Beside the bench they may go where they like.
+      if (aside < 0.8) expect(ahead).toBeGreaterThan(-0.05);
+      expect(apart(before, each.position)).toBeLessThan(0.3);
+      before.copy(each.position);
+    }
+  });
+  expect(sitters.every(({ each }) => each.mode !== 'busy' && each.mode !== 'rise')).toBe(true);
 });

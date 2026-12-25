@@ -40,6 +40,8 @@ const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise
 export const BEAT = 1 / 30;
 /** Metres within which people avoid each other and what is in the way. Further away they keep to their line. */
 const NEAR = { in: 58, out: 68 } as const;
+/** Metres from a seat to the ground in front of it, where there is room to walk. */
+const LEGROOM = 0.75;
 /** Metres within which their feet touch the real ground. */
 const CLOSE = 40;
 /** How fast they turn, in radians a second. */
@@ -163,7 +165,7 @@ export class Pedestrian implements Watcher, Damageable {
 
   /** Whether they are under an umbrella. */
   get sheltered(): boolean {
-    return this.umbrella && this.town.raining && (this.mode === 'walk' || this.mode === 'wait' || this.mode === 'follow' || (this.mode === 'busy' && this.kind !== 'shelter'));
+    return this.umbrella && this.town.raining && (this.mode === 'walk' || this.mode === 'wait' || this.mode === 'follow' || (this.mode === 'busy' && this.kind !== 'shelter' && this.kind !== 'sit'));
   }
 
   get speed(): number {
@@ -249,7 +251,14 @@ export class Pedestrian implements Watcher, Damageable {
 
   #leaveGoal(): void {
     if (this.#goal) this.town.leave(this.#goal);
+    // Whoever jumps up from a bench must not end up behind it.
+    if (this.#goal?.spot.kind === 'sit' && this.mode === 'busy') this.#inFront(this.#goal, this.position);
     this.#goal = undefined;
+  }
+
+  #inFront({ x, z, heading }: Readonly<Goal>, out: { x: number; z: number }): void {
+    out.x = x - Math.sin(heading) * LEGROOM;
+    out.z = z - Math.cos(heading) * LEGROOM;
   }
 
   #leaveCrossing(): void {
@@ -329,9 +338,16 @@ export class Pedestrian implements Watcher, Damageable {
       position.z -= Math.cos(heading) * this.pace * 0.8 * dt;
       this.#face = heading;
     } else if (this.#goal) {
-      const share = Math.min(1, dt * 5);
-      position.x += (this.#goal.x - position.x) * share;
-      position.z += (this.#goal.z - position.z) * share;
+      const { x, z, heading } = this.#goal;
+      if (this.mode === 'settle') {
+        const share = Math.min(1, dt * 5);
+        position.x += (x - position.x) * share;
+        position.z += (z - position.z) * share;
+      } else if (this.#timer < LEGROOM / this.pace) {
+        // On their feet, and a step away from the bench.
+        position.x -= Math.sin(heading) * this.pace * dt;
+        position.z -= Math.cos(heading) * this.pace * dt;
+      }
     }
   }
 
@@ -492,7 +508,11 @@ export class Pedestrian implements Watcher, Damageable {
       return false;
     }
     this.#goal = goal;
-    if (goal) this.#way.push({ x: goal.x, y: goal.y, z: goal.z, crossing: -1 });
+    if (goal) {
+      const to = { x: goal.x, y: goal.y, z: goal.z, crossing: -1 };
+      if (goal.spot.kind === 'sit') this.#inFront(goal, to);
+      this.#way.push(to);
+    }
     this.#next = 0;
     this.#sent = -1;
     this.#still = 0;
@@ -667,7 +687,7 @@ export class Pedestrian implements Watcher, Damageable {
       if (kind === 'sit') {
         animator.play('stand-up');
         this.mode = 'rise';
-        this.#timer = 1.7;
+        this.#timer = 1.6 + LEGROOM / this.pace;
       } else this.go();
       return;
     }
