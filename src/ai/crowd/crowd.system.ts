@@ -163,6 +163,8 @@ class PedestrianCrowd implements System, CrowdControl {
     this.#odd = !this.#odd;
     if (this.#odd) {
       town.cars.look(world, this.#middle, GONE + AHEAD);
+      town.playerWalks = player !== undefined && actors.of(world.player)?.held !== true;
+      town.navigation.stand(town.playerWalks ? town.player : undefined);
       town.navigation.step(parts.BEAT);
       this.#player(world, town);
       let near = 0;
