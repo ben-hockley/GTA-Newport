@@ -19,7 +19,7 @@
     "transporter-bridge": { "position": [20, 1, 1130], "target": [158, 36.5, 1230] },
     "tredegar-house": { "position": [-830, 1.9, 1130], "target": [-880, 9.2, 1080] },
     "brynglas-tunnels": { "position": [0, 9.7, -350], "target": [-60, 36.6, -380] },
-    "caerleon-amphitheatre": { "position": [580, 4.8, -600], "target": [540, 3.3, -640] },
+    "caerleon-amphitheatre": { "position": [569, 6.6, -642], "target": [532, 2.6, -655] },
     "rodney-parade": { "position": [325, 1, 285], "target": [380, 8.9, 240] },
     "maindee": { "position": [620, 1.1, 155], "target": [620, 12.8, 90] },
     "spytty": { "position": [740, 0.4, 910], "target": [800, 6.7, 850] },
