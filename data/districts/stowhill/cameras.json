@@ -8,6 +8,7 @@
     "stowhill-bandstand": {"position": [-330.0, 29.4, 741.8], "target": [-352, 32, 702], "fov": 72},
     "stowhill-pavilion-view": {"position": [-344.3, 34.2, 700.6], "target": [-150, 18, 960], "fov": 60},
     "stowhill-cascade": {"position": [-383, 6.9, 835], "target": [-370, 16, 778], "fov": 62},
+    "stowhill-cascade-near": {"position": [-364, 7.8, 812.5], "target": [-372, 7.2, 807], "fov": 62},
     "stowhill-park-gate": {"position": [-338.0, 4.1, 870.0], "target": [-348.3008441080818, 6, 851.6243364081171], "fov": 62},
     "stowhill-hill-top": {"position": [-284.0, 37.9, 293.8], "target": [-330, 48, 300], "fov": 66},
     "stowhill-trail": {"position": [-396, 39.7, 448], "target": [-372, 35, 510], "fov": 62},

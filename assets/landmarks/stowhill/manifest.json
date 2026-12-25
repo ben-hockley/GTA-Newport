@@ -130,21 +130,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 13613 },
-        { "triangles": 4773 },
-        { "triangles": 1620 }
+        { "triangles": 15293 },
+        { "triangles": 5853 },
+        { "triangles": 2340 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/cascade.glb",
       "built": {
-        "key": "17613d353a82ff10c9acc46eaecfb2dbc0a7bd1a5e2890658d3772e83b56c9db",
-        "triangles": [13613, 4773, 1620],
+        "key": "b6742808e7c140fdaeedf283d7400231ed734054edd9d13884fc5edd45cc0c73",
+        "triangles": [15293, 5853, 2340],
         "files": [
           {
             "path": "assets/landmarks/stowhill/cascade.glb",
-            "bytes": 598456,
-            "sha256": "95c956a1eba07a3b1998b3b2003f6cdb05958e9a05680f60b8dee95b5c4e8f9e"
+            "bytes": 679704,
+            "sha256": "9fd9529e6a90bb50ba5e657f411f6cdf6b29e985054d5ed9b770327ecff0e36a"
           }
         ]
       }

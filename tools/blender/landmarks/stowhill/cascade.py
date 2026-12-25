@@ -127,6 +127,13 @@ def cascade(ground, count: int, pond):
             foot = height(ground, z + b + 1.2) - 0.8
             m.prism(ROCK, oval(x, z, a + 0.35, b + 0.35, n, i), foot, y - 0.46)
             fall = falls[i]
+            # A rim holds the water. It is lower where the water leaves.
+            rim = oval(x, z, a + 0.35, b + 0.35, n, i)
+            for k in range(n):
+                j = (k + 1) % n
+                mx, mz = (rim[k][0] + rim[j][0]) / 2, (rim[k][1] + rim[j][1]) / 2
+                leaves = mz > z and abs(mx - fall) < WIDE[i % 4] + 0.1
+                m.prism(ROCK, [ring[k], ring[j], rim[j], rim[k]], y - 0.5, y - 0.04 if leaves else y + 0.07)
             foot_y = row[i + 1][2] if i + 1 < count else py
             spill(m, fall, y, lip_of(row, i, fall), foot_y, WIDE[i % 4], i)
             # Rocks round the edge, but for where the water comes and goes.
