@@ -119,6 +119,19 @@ describe('on the road', () => {
     expect(patrol.vehicle.flat).toEqual([false, false, false, false]);
   });
 
+  test('barriers stand on the road, and not on top of a ramp that is in it', () => {
+    physics.createCollider(RAPIER.ColliderDesc.cuboid(0.8, 0.45, 0.8).setTranslation(1, 0.45, 0));
+    physics.step();
+    barriers.addRow(span);
+    const place = new Matrix4();
+    let count = 0;
+    for (const mesh of barriers.object.children) for (let i = 0; mesh instanceof InstancedMesh && mesh.visible && i < mesh.count; i++, count++) {
+      mesh.getMatrixAt(i, place);
+      expect(place.elements[13]).toBeCloseTo(0);
+    }
+    expect(count).toBeGreaterThan(3);
+  });
+
   test('a row of barriers closes the road from kerb to kerb, until it is taken away', () => {
     barriers.addRow(span);
     physics.step();

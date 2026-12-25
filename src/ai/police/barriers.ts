@@ -67,6 +67,8 @@ export interface Strip {
   readonly sides: Map<EntityId, number[]>;
 }
 
+/** Metres above the rest of the row that are still road, such as a traffic island. */
+const STEP = 0.3;
 const matrix = new Matrix4();
 const place = new Vector3();
 const turn = new Quaternion();
@@ -146,11 +148,15 @@ export class Barriers {
   /** The middle of each piece of a line across the road. */
   #places({ x, y, z, tx, tz, width }: Span, long: number): Vec3[] {
     const count = Math.max(1, Math.round(width / long));
-    return Array.from({ length: count }, (_, i) => {
+    const places = Array.from({ length: count }, (_, i) => {
       const aside = (i - (count - 1) / 2) * long;
       const at = { x: x - tz * aside, y, z: z + tx * aside };
       return { ...at, y: this.#ground(at.x, y, at.z) ?? y };
     });
+    // Not on top of what stands in the road, such as a ramp or a bin.
+    const level = places.map((at) => at.y).sort((a, b) => a - b)[count >> 1] ?? y;
+    for (const at of places) if (at.y > level + STEP) at.y = level;
+    return places;
   }
 
   #draw(): void {
