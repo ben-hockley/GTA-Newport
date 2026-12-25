@@ -1,0 +1,11 @@
+{
+  "cameras": {
+    "pill-waterloo": { "position": [-52, 2.6, 1078], "target": [-84, 8, 1066], "fov": 70 },
+    "pill-mural": { "position": [-54, 2.4, 782], "target": [-88, 5, 766], "fov": 62 },
+    "pill-lane": { "position": [-108, 1.8, 694], "target": [-160, 2, 694], "fov": 65 },
+    "pill-commercial-road": { "position": [-36, 2.2, 664], "target": [-50, 4, 722], "fov": 65 },
+    "pill-church": { "position": [-147, 2.4, 917.3], "target": [-174, 11, 906], "fov": 68 },
+    "pill-masonic-hall": { "position": [86, 2.4, 640], "target": [66, 5.5, 651], "fov": 70 },
+    "pill-oil-works": { "position": [57, 2.6, 1040], "target": [47, 7, 1005], "fov": 65 }
+  }
+}
