@@ -4,7 +4,8 @@
  */
 import RAPIER, { type Collider, type RigidBody, type World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import { MathUtils, type PerspectiveCamera, Vector3 } from 'three/webgpu';
-import type { CameraView, InputState, Settings } from '../contracts.ts';
+import type { ActorView } from '../actors.ts';
+import type { InputState, Settings } from '../contracts.ts';
 import { queryGroups } from '../layers.ts';
 
 /** Who the camera follows. Change it once a frame, before the camera moves. */
@@ -41,6 +42,12 @@ const TRAIL_UP = 0.13;
 /** Seconds without looking around after which the camera begins to swing behind the character. */
 const RETURN_AFTER = 1.6;
 const RETURN_RATE = 0.9;
+/** Where it goes to aim, and how fast. */
+const AIMING = { back: 1.5, side: 0.56, up: 0.1, rate: 13 } as const;
+/** While aiming the mouse turns it this much less, for each degree that the view is narrower. */
+const FINER = 0.014;
+/** How fast the kick of a gun wears off. */
+const SETTLING = 7;
 /** A jump further than this is not followed but cut to. */
 const CUT = 4;
 /** Posts thinner than this do not push the camera in. */
@@ -67,12 +74,16 @@ export function isThin(collider: Collider): boolean {
 }
 const isThick = (collider: Collider): boolean => !isThin(collider);
 
-export class ShoulderView implements CameraView {
+export class ShoulderView implements ActorView {
   subject: ShoulderSubject | undefined;
   /** Radians to the left of north: where the player looks, and so where "forwards" is. */
   yaw = 0;
   /** Radians upwards. */
   pitch = -0.14;
+  aims: number | undefined;
+  shoulder = 1;
+  lift = 0;
+  steady = false;
 
   readonly #physics: PhysicsWorld;
   readonly #input: InputState;
@@ -82,6 +93,11 @@ export class ShoulderView implements CameraView {
   #back: number = DISTANCES[0].back;
   #side: number = DISTANCES[0].side;
   #wide = 0;
+  #aimed = 0;
+  #narrow = 0;
+  #lifted = 0;
+  /** What is left of the kick of a gun, in radians, which goes back by itself. */
+  readonly #kicked = { up: 0, left: 0 };
   #still = 0;
   #placed = false;
   /** The shoulders, trailing behind. */
@@ -104,6 +120,22 @@ export class ShoulderView implements CameraView {
     this.pitch = -0.14;
   }
 
+  look(yaw: number, pitch = this.pitch): void {
+    this.yaw = yaw;
+    this.pitch = MathUtils.clamp(pitch, LOWEST, HIGHEST);
+  }
+
+  get aimed(): number {
+    return this.#aimed;
+  }
+
+  kick(up: number, left: number): void {
+    this.#kicked.up += up;
+    this.#kicked.left += left;
+    this.pitch = Math.min(HIGHEST, this.pitch + up);
+    this.yaw += left;
+  }
+
   /** The next distance. */
   next(): void {
     this.#choice = (this.#choice + 1) % DISTANCES.length;
@@ -113,12 +145,19 @@ export class ShoulderView implements CameraView {
     const { subject } = this;
     if (!subject) return;
     this.#look(subject, dt);
-    const { back, side, up } = DISTANCES[this.#choice] ?? DISTANCES[0];
+    const far = DISTANCES[this.#choice] ?? DISTANCES[0];
+    this.#aimed += ((this.aims === undefined ? 0 : 1) - this.#aimed) * (1 - Math.exp(-dt * AIMING.rate));
+    if (this.aims !== undefined) this.#narrow = this.aims;
+    const aimed = this.#aimed;
+    const back = MathUtils.lerp(far.back, Math.min(far.back, AIMING.back), aimed);
+    const side = MathUtils.lerp(far.side, AIMING.side, aimed) * this.shoulder;
+    this.#lifted += (this.lift - this.#lifted) * (1 - Math.exp(-dt * 8));
+    const up = MathUtils.lerp(far.up, AIMING.up, aimed) + this.#lifted;
     const yaw = this.yaw + (this.#input.held('lookBack') ? Math.PI : 0);
     const { pitch } = this;
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
     this.#wide += (subject.sprint - this.#wide) * (1 - Math.exp(-dt * 3.5));
-    camera.fov = this.#settings.camera.fieldOfView + SPRINT_VIEW * this.#wide;
+    camera.fov = this.#settings.camera.fieldOfView + SPRINT_VIEW * this.#wide - this.#narrow * aimed;
 
     const goal = this.#goal.copy(subject.feet);
     goal.y += subject.shoulders;
@@ -144,15 +183,18 @@ export class ShoulderView implements CameraView {
     this.#roll(this.#way.subVectors(trail, at));
     this.#roll(this.#way.set(0, up, 0));
     const [sin, cos] = [Math.sin(yaw), Math.cos(yaw)];
-    const wantedSide = Math.min(side, this.#room(this.#way.set(cos, 0, -sin), side));
+    // To the left if it is negative. The way there from the other shoulder has been rolled along already.
+    const hand = Math.sign(side) || 1;
+    const wantedSide = hand * Math.min(Math.abs(side), this.#room(this.#way.set(cos * hand, 0, -sin * hand), Math.abs(side)));
     // In at once, and out slowly.
-    this.#side = began || wantedSide < this.#side ? wantedSide : this.#side + (wantedSide - this.#side) * (1 - Math.exp(-dt * 5));
+    const closer = wantedSide * this.#side >= 0 && Math.abs(wantedSide) < Math.abs(this.#side);
+    this.#side = began || closer ? wantedSide : this.#side + (wantedSide - this.#side) * (1 - Math.exp(-dt * (5 + 6 * aimed)));
     at.x += cos * this.#side;
     at.z -= sin * this.#side;
     const level = Math.cos(pitch);
     const way = this.#way.set(sin * level, -Math.sin(pitch), cos * level);
     const wantedBack = this.#clearPosts(at, way, this.#room(way, back));
-    this.#back = began || wantedBack < this.#back ? wantedBack : this.#back + (wantedBack - this.#back) * (1 - Math.exp(-dt * 4.5));
+    this.#back = began || wantedBack < this.#back ? wantedBack : this.#back + (wantedBack - this.#back) * (1 - Math.exp(-dt * (this.aims === undefined ? 4.5 : AIMING.rate)));
     at.addScaledVector(way, this.#back);
     camera.position.copy(at);
     this.#last.copy(at);
@@ -164,14 +206,29 @@ export class ShoulderView implements CameraView {
   }
 
   #look(subject: ShoulderSubject, dt: number): void {
-    const [x, y] = [this.#input.axis('lookX'), this.#input.axis('lookY')];
+    const fine = this.steady ? 0 : 1 - this.#aimed * Math.min(0.6, 0.15 + this.#narrow * FINER);
+    const [x, y] = [this.#input.axis('lookX') * fine, this.#input.axis('lookY') * fine];
+    this.#settle(x, y, dt);
     this.yaw -= x;
     this.pitch = MathUtils.clamp(this.pitch + y, LOWEST, HIGHEST);
     this.#still = x === 0 && y === 0 ? this.#still + dt : 0;
+    if (this.aims !== undefined) this.#still = 0;
     if (this.#still < RETURN_AFTER || subject.speed < 0.5) return;
     // Someone who walks to the side is followed round, but not someone who comes towards the camera.
     const off = turnBetween(this.yaw, subject.heading);
     this.yaw += Math.sin(off) * RETURN_RATE * Math.min(1, subject.speed / 4) * Math.min(1, this.#still - RETURN_AFTER) * dt;
+  }
+
+  /** Takes back most of what a gun has kicked, less what the player has already pulled back. */
+  #settle(x: number, y: number, dt: number): void {
+    const kicked = this.#kicked;
+    if (y < 0) kicked.up = Math.max(0, kicked.up + y);
+    if (x * kicked.left > 0) kicked.left -= Math.sign(kicked.left) * Math.min(Math.abs(x), Math.abs(kicked.left));
+    const back = 1 - Math.exp(-dt * SETTLING);
+    this.pitch -= kicked.up * back * 0.8;
+    this.yaw -= kicked.left * back * 0.8;
+    kicked.up *= 1 - back;
+    kicked.left *= 1 - back;
   }
 
   /** How far the ball can go from `#at`. `way` is a unit vector. */

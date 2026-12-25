@@ -4680,6 +4680,62 @@
       }
     },
     {
+      "id": "sound-fire",
+      "kind": "sound",
+      "sound": "fire",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1343.html",
+        "files": [
+          {
+            "path": "bigsoundbank/petrol-fire/FIREIgn_Gasoline fire 4 (ID 1343)_BigSoundBank.com.wav",
+            "sha256": "b3a80eb0e68ef16ad35f6de3e37a72d917d327feeaa50accd180088538fc4ab3"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/fire.ogg",
+      "built": {
+        "key": "aba25b332f8a9f3a410ff357ecb88d742dd89767ae3e4c3fe70ed09471537667",
+        "files": [
+          {
+            "path": "assets/audio/fire.ogg",
+            "bytes": 130259,
+            "sha256": "86083a25bbfbb905e6a7f984458b4f3e71993f4b07b9f70da546f8a6ca479fa8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-fire-catch",
+      "kind": "sound",
+      "sound": "fire-catch",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1343.html",
+        "files": [
+          {
+            "path": "bigsoundbank/petrol-fire/FIREIgn_Gasoline fire 4 (ID 1343)_BigSoundBank.com.wav",
+            "sha256": "b3a80eb0e68ef16ad35f6de3e37a72d917d327feeaa50accd180088538fc4ab3"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/fire-catch.ogg",
+      "built": {
+        "key": "f4a8a4acd66da3a06670b61650096c1c0efff2b1ca5543cc86824c7a14d1964b",
+        "files": [
+          {
+            "path": "assets/audio/fire-catch.ogg",
+            "bytes": 41324,
+            "sha256": "ce472c206fc2058391d04875de180a04e1c3c1aab204ebcbfe043cf750dc78df"
+          }
+        ]
+      }
+    },
+    {
       "id": "sound-gear-change",
       "kind": "sound",
       "sound": "gear-change",
@@ -4759,6 +4815,230 @@
             "path": "assets/audio/gulls.ogg",
             "bytes": 501922,
             "sha256": "d2213b13543ea242f1ada67c8370e2a0e07e31c634d0bfb1a2ac160d70136509"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gun-cock",
+      "kind": "sound",
+      "sound": "gun-cock",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1984.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gun-cock/GUNMech_Pistol cocking 1 (ID 1984)_BigSoundBank.com.wav",
+            "sha256": "e017942eaeb58280dec5e0d55e6d8cb7ec150ffe658b866a6af002905d98549c"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gun-cock.ogg",
+      "built": {
+        "key": "042828a24b9d5f74cf3d2327014c9db0dbd0d13754c1f5a2e6c406c4c46b5a4a",
+        "files": [
+          {
+            "path": "assets/audio/gun-cock.ogg",
+            "bytes": 8758,
+            "sha256": "e9f00bc2e92fc48d58bbfa65d8e723edbfba89d866aa863813ac9186ab899006"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gun-load",
+      "kind": "sound",
+      "sound": "gun-load",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1988.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gun-load/GUNMech_Gun loading 1 (ID 1988)_BigSoundBank.com.wav",
+            "sha256": "4f752adea78fc7a3aa6c06a13dbd563eadb7c0a5e4d083748306f79b8a963265"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gun-load.ogg",
+      "built": {
+        "key": "653c5935a8ce27143e6a332c70d4fc33aad7e5b77a8cb2f1c3b7fda712060fd5",
+        "files": [
+          {
+            "path": "assets/audio/gun-load.ogg",
+            "bytes": 6580,
+            "sha256": "b3e81c7df6ed2f4a10974ca50629aca07b78855686caa86e4311ab0f0d28f767"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gun-pistol",
+      "kind": "sound",
+      "sound": "gun-pistol",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0438.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gun-pistol/GUNPis_Shot in 357 magnum 9 mm (ID 0438)_BigSoundBank.com.mp3",
+            "sha256": "9189342d8e59a51e2503250a46104514d982e86d69be95f993895d0e1b51241a"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gun-pistol.ogg",
+      "built": {
+        "key": "a6e68f10d57e51bce7cf7f03e7029362eaa5495c7b31a6b50818d9c2bd01a3f7",
+        "files": [
+          {
+            "path": "assets/audio/gun-pistol.ogg",
+            "bytes": 14306,
+            "sha256": "bdc9bbbab79e93cd545d2253e36a3da0235206d2c7ccb8330ef88ef6e25f444e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gun-rifle",
+      "kind": "sound",
+      "sound": "gun-rifle",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0397.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gun-rifle/GUNShotg_Shot of winchester magnum xtr (ID 0397)_BigSoundBank.com.wav",
+            "sha256": "1731564e3fc12f928ef8037937d2e17b1091f298c487ba96d8cad9da98237e79"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gun-rifle.ogg",
+      "built": {
+        "key": "0c8240380777d9a8527738069cd20befd4268a0fbb2ce12ec3312608fb29c690",
+        "files": [
+          {
+            "path": "assets/audio/gun-rifle.ogg",
+            "bytes": 16933,
+            "sha256": "dfc64bdc094c7134e7d8abe01a2068c9529f713ad9cbb028a10ce82660d092ca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gun-shotgun",
+      "kind": "sound",
+      "sound": "gun-shotgun",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0532.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gun-shotgun/GUNShotg_Shotgun shots (ID 0532)_BigSoundBank.com.wav",
+            "sha256": "4322f0a746d93be63afd46065b5b0857f5aacceaacc06d96e477805fc9ad0281"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gun-shotgun.ogg",
+      "built": {
+        "key": "d01f7e1fed7ed14e5755efdfd97f7ca952c9bab1281ffc50b1a5a0ee809d1d1e",
+        "files": [
+          {
+            "path": "assets/audio/gun-shotgun.ogg",
+            "bytes": 48567,
+            "sha256": "c120dcccd7ab4e12a2ade09d8b3cfbaa045a39862c6f1d51cbe67076919f90e1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-gun-smg",
+      "kind": "sound",
+      "sound": "gun-smg",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0437.html",
+        "files": [
+          {
+            "path": "bigsoundbank/gun-smg/GUNAuto_Shot beretta m12 9 mm (ID 0437)_BigSoundBank.com.mp3",
+            "sha256": "1ba752526b8334bdbd4c655a73cfe4c4170a7457c2124a32ab29d14a0cce98f2"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/gun-smg.ogg",
+      "built": {
+        "key": "417a582ea45f1077831c1d8e2dfaababa63900807c1aa1c340b798f4752dc034",
+        "files": [
+          {
+            "path": "assets/audio/gun-smg.ogg",
+            "bytes": 11571,
+            "sha256": "8c887c5451a573c01c0b216fe215951ea348ae34e76c77a3f66ae91e42bc7c12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-hit-metal",
+      "kind": "sound",
+      "sound": "hit-metal",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0530.html",
+        "files": [
+          {
+            "path": "bigsoundbank/hit-metal/GUNMisc_Paintball tirs impacts futs metalliques (ID 0530)_BigSoundBank.com.wav",
+            "sha256": "5bb5347964249ffe47fab8cf3d7ca414d30948723dba7f3e14ae3bb8f5f72824"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/hit-metal.ogg",
+      "built": {
+        "key": "c66bfdd0059fdac3bde689363f59a1fbfd7c76a470e8b61f663523716a223598",
+        "files": [
+          {
+            "path": "assets/audio/hit-metal.ogg",
+            "bytes": 25858,
+            "sha256": "b1daddd0c43ec35f5d299316b53b2ba3a1338f4809c98ea96708b3266477ca9c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-punch",
+      "kind": "sound",
+      "sound": "punch",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0444.html",
+        "files": [
+          {
+            "path": "bigsoundbank/punch/FGHTImpt_Punches (ID 0444)_BigSoundBank.com.wav",
+            "sha256": "ec54cb73e239aaabbc4e14caf8eeb4378febcc3db705a1caa132e668d8c90b2b"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/punch.ogg",
+      "built": {
+        "key": "f120466e650871fd278d92e6b1269c857393fd60f3798c8cf26b61049844f332",
+        "files": [
+          {
+            "path": "assets/audio/punch.ogg",
+            "bytes": 34879,
+            "sha256": "d95f1a1589da0ed7bf7f745a1290b940f4e235a593f4f79a4417bff06ec0835f"
           }
         ]
       }
@@ -4871,6 +5151,34 @@
       }
     },
     {
+      "id": "sound-shell-case",
+      "kind": "sound",
+      "sound": "shell-case",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s1355.html",
+        "files": [
+          {
+            "path": "bigsoundbank/shell-case/BLLTShel_Bullet case 9 mm on concrete 1 (ID 1355)_BigSoundBank.com.wav",
+            "sha256": "f6e057a50a6a1c6bc81107bfc449be7f2072fe278d4b9d8a899e5b461d5d9acc"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/shell-case.ogg",
+      "built": {
+        "key": "0bc231a0b8718bfd874ef0b3e65615f9913929b2ea03ad4d38ee1650c89b4916",
+        "files": [
+          {
+            "path": "assets/audio/shell-case.ogg",
+            "bytes": 11178,
+            "sha256": "ef742045e9feb9daf0963cf4e1315f1ce99a9db831ee12f4f6a0f17f1bafd0e2"
+          }
+        ]
+      }
+    },
+    {
       "id": "sound-siren",
       "kind": "sound",
       "sound": "siren",
@@ -4950,6 +5258,34 @@
             "path": "assets/audio/step-loose.ogg",
             "bytes": 59917,
             "sha256": "e1d7a12d429796dd6fe413c8d3f9fffb0380f9f6e227b24a642aa75204a66735"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-swing",
+      "kind": "sound",
+      "sound": "swing",
+      "source": {
+        "type": "raw",
+        "page": "https://bigsoundbank.com/s0572.html",
+        "files": [
+          {
+            "path": "bigsoundbank/swing/SWSH_Whoosh 1 (ID 0572)_BigSoundBank.com.wav",
+            "sha256": "ff06c297efb8cf1c9438473ed558d5ba0063638b0727687b8ab78fd6e9733769"
+          }
+        ]
+      },
+      "licence": "CC0-1.0",
+      "author": "Joseph Sardin, BigSoundBank",
+      "output": "assets/audio/swing.ogg",
+      "built": {
+        "key": "8d82fdb9f61db99fe489c3e788d6457aa078d58d10f682c9383b8dac0bd2b97d",
+        "files": [
+          {
+            "path": "assets/audio/swing.ogg",
+            "bytes": 44217,
+            "sha256": "062c55b6c8b3c944691afb45deaad1eed0d80d685f7d058e726ad6ae11959fde"
           }
         ]
       }
