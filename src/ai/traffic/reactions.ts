@@ -110,6 +110,12 @@ export class Reactions {
     if (player && nerve > 0.6) simulation.honk(car, 1.2);
   }
 
+  /** The car burns: out, as soon as it stands. Called again and again while it does. */
+  fire(car: Car): void {
+    this.#simulation.stop(car, 4);
+    if (this.#drivers.getOut(car)) this.#simulation.giveUp(car);
+  }
+
   /** Something frightening happens at a place. `reach` is how far away people mind. */
   danger(at: Readonly<Vec3>, reach: number): void {
     let first: Car | undefined;

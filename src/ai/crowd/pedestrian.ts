@@ -27,6 +27,8 @@ export type Mode =
   | 'enter' | 'exit'
   | 'follow'
   | 'flee' | 'cower' | 'watch' | 'call' | 'surrender' | 'fight'
+  /** After someone who should not be there: guards do it. */
+  | 'challenge'
   /** Out of the way of a vehicle. */
   | 'evade'
   /** A clip moves them: a fall, or getting up. */
@@ -35,7 +37,7 @@ export type Mode =
   /** Someone else moves them. */
   | 'held';
 
-const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise', 'follow', 'watch', 'call']);
+const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise', 'follow', 'watch', 'call', 'challenge']);
 /** Seconds between two thoughts. */
 export const BEAT = 1 / 30;
 /** Metres within which people avoid each other and what is in the way. Further away they keep to their line. */
@@ -48,6 +50,8 @@ const QUEUE = 4.5;
 const LEGROOM = 0.75;
 /** Metres within which their feet touch the real ground. */
 const CLOSE = 40;
+/** Metres from a trespasser at which a guard stops, and how fast they walk up to them. */
+const CHALLENGE = { stop: 3.2, pace: 1.9 } as const;
 /** How fast they turn, in radians a second. */
 const TURN = { calm: 5, scared: 10 } as const;
 /** Metres from a danger at which people think that they are safe. */
@@ -95,6 +99,9 @@ export class Pedestrian implements Watcher {
   readonly nosy: boolean;
   readonly helpful: boolean;
   readonly umbrella: boolean;
+  /** Places between which they walk up and down, instead of going about their own business. */
+  beat: readonly (readonly [x: number, z: number])[] | undefined;
+  #leg = 0;
   /** What they hold: `carried.ts` draws it. */
   holds: 'phone' | undefined;
   readonly #lane: number;
@@ -440,6 +447,7 @@ export class Pedestrian implements Watcher {
         if (this.#timer <= 0) this.#say();
         break;
       case 'fight': this.#fight(); break;
+      case 'challenge': this.#confront(); break;
       case 'evade':
         if (this.#timer <= 0) this.#shaken();
         break;
@@ -458,7 +466,7 @@ export class Pedestrian implements Watcher {
   /** Whether they stand in the crowd, which moves them and lets others walk round them. */
   #carry(near: boolean): void {
     const stands = this.mode === 'busy' || this.mode === 'wait' || this.mode === 'watch' || this.mode === 'call' || this.mode === 'cower' || this.mode === 'surrender';
-    const walks = this.mode === 'walk' || this.mode === 'follow' || this.mode === 'flee' || this.mode === 'fight';
+    const walks = this.mode === 'walk' || this.mode === 'follow' || this.mode === 'flee' || this.mode === 'fight' || this.mode === 'challenge';
     // Someone on a bench is not in anyone's way.
     const wanted = near && (walks || (stands && this.#goal?.spot.kind !== 'sit'));
     if (!wanted) {
@@ -535,6 +543,13 @@ export class Pedestrian implements Watcher {
     const joint = town.router.nearest(position.x, position.y, position.z);
     if (!joint) {
       this.done = true;
+      return;
+    }
+    if (this.beat) {
+      // To the other end of it, or home from wherever they are.
+      const end = this.beat[this.#leg++ % this.beat.length];
+      const node = end && town.router.nodeAt(end[0], end[1]);
+      if (node === undefined || !this.#plan(joint, undefined, node)) this.done = true;
       return;
     }
     if (!this.#plan(joint, town.choose(position, this.random, within)) && !this.#plan(joint)) this.done = true;
@@ -809,7 +824,8 @@ export class Pedestrian implements Watcher {
     const far = this.position.distanceTo(danger.position);
     const { perception } = this.town;
     const { kind, crime, source } = danger;
-    if (crime && source !== null && this.helpful && far < perception.range) this.#report = danger;
+    // Whoever only heard it cannot say who did it.
+    if (crime && source !== null && this.helpful && perception.sees(this.position, this.heading, step.copy(danger.position).setY(danger.position.y + 1))) this.#report = danger;
     if (kind === 'gunfire' || kind === 'explosion') {
       if (this.mode === 'cower' && this.random() < 0.8) {
         this.#timer = Math.max(this.#timer, 2);
@@ -970,6 +986,48 @@ export class Pedestrian implements Watcher {
     this.#timer = between(this.random, 3, 6);
     this.#face = this.#towards(from);
     this.#do('hands-up');
+  }
+
+  /** Tells someone to leave, and walks up to them. Ask again while they are in sight: it ends `seconds` after the last time. */
+  challenge(whom: Vector3, seconds: number): void {
+    if (this.mode !== 'challenge') {
+      if (this.mode !== 'walk' && this.mode !== 'wait' && this.mode !== 'watch' && this.mode !== 'busy' && this.mode !== 'follow') return;
+      this.#startle();
+      this.#leaveCrossing();
+      this.#use('free');
+      this.mode = 'challenge';
+      this.person.animator.lookAt = whom;
+      this.#blow = 0;
+    }
+    this.#suspect.copy(whom);
+    this.#timer = seconds;
+  }
+
+  readonly #suspect = new Vector3();
+
+  /** Something for the arms while they do that. */
+  gesture(clip: PersonClip): void {
+    if (this.mode !== 'challenge') return;
+    this.#undo();
+    this.#do(clip);
+  }
+
+  #confront(): void {
+    if (this.#timer <= 0) {
+      this.#use('back');
+      this.go();
+      return;
+    }
+    this.#face = this.#towards(this.#suspect);
+    if (this.position.distanceTo(this.#suspect) < CHALLENGE.stop) {
+      this.#agent?.resetMoveTarget();
+      this.#blow = 0;
+      return;
+    }
+    this.#pace(CHALLENGE.pace);
+    if ((this.#blow -= BEAT) > 0) return;
+    this.#blow = 0.3;
+    if (this.#agent) this.town.navigation.go(this.#agent, this.#suspect, 'free');
   }
 
   /** Stands and stares, or films it. */

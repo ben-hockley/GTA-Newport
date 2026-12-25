@@ -1,18 +1,20 @@
 /**
- * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 16 places in both, one for
+ * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 18 places in both, one for
  * each part that moves by itself. A closed car is drawn as its whole body, a steering wheel and four wheels.
  */
-import { BatchedMesh, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
+import { BatchedMesh, Box3, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
 import type { Vehicle } from '../../engine/vehicles.ts';
-import { chance, choosePaint, isModel, type Look, LOOKS, type ModelName, OPENING, type OpeningPart } from './catalogue.ts';
-import { BLOCK, CAR_ROWS, createBody, createGlass, FIRST_WHEEL, ROW, type VehicleTextures } from './material.ts';
+import { CrushTexture } from './bent.ts';
+import { chance, choosePaint, isModel, type Look, LOOKS, LOOSE, type LoosePart, type ModelName, OPENING, type OpeningPart, type Pane, PANES } from './catalogue.ts';
+import type { Crush } from './crush.ts';
+import { BLOCK, CAR_ROWS, createBody, createGlass, FIRST_WHEEL, ROW, SHADE, STEER, type VehicleTextures } from './material.ts';
 import { jointMatrix } from './joints.ts';
 import { type Level, LEVELS, OPENING_LEVELS, type Piece } from './model.ts';
-import { createDirt, createFlakes } from './patterns.ts';
+import { createCracks, createDirt, createFlakes } from './patterns.ts';
 import { createPlates, plateOf } from './plates.ts';
 
 export const MAX_CARS = 128;
-const [BODY, FIRST_OPENING, STEER, SHADE] = [0, 1, 10, 15];
+const [BODY, FIRST_PART] = [0, 1];
 /** Metres that the shade floats above the road, so that they do not fight over the same pixels. */
 const LIFT = 0.022;
 /** Metres at which the next level of detail starts, for a field of view of 60 degrees. */
@@ -44,6 +46,25 @@ export interface VehicleLook {
   readonly open: Record<OpeningPart, number>;
   /** Doors whose window is gone. From far away it does not show. */
   readonly smashed: Partial<Record<OpeningPart, boolean>>;
+  readonly damage: Damage;
+}
+
+/** What has happened to a car. As it is at first, nothing has. */
+export interface Damage {
+  /** Its dents. */
+  crush: Crush | undefined;
+  /** 0 is clean, and 1 burnt out. */
+  soot: number;
+  /** 1 is cracked and 2 gone. */
+  panes: Readonly<Partial<Record<Pane, 0 | 1 | 2>>>;
+  /** Lamps that are broken: front left, front right, rear left and rear right. */
+  lamps: readonly boolean[];
+  /** Tyres without air, in the order of the wheels. */
+  flat: readonly boolean[];
+  /** How far parts that do not shut any more have swung open by themselves, from 0 to 1. */
+  swings: Readonly<Partial<Record<LoosePart, number | undefined>>>;
+  /** Parts that have come off, and where they are in the world. Null if they have gone for good. */
+  off: Readonly<Partial<Record<LoosePart, Matrix4 | null | undefined>>>;
 }
 
 const materialOf = ({ material }: BatchedMesh): Material => material;
@@ -54,6 +75,10 @@ class Drawn implements VehicleLook {
   dirt = 0.35;
   readonly open: Record<OpeningPart, number>;
   readonly smashed: Partial<Record<OpeningPart, boolean>> = {};
+  readonly damage: Damage = { crush: undefined, soot: 0, panes: {}, lamps: [false, false, false, false], flat: [false, false, false, false], swings: {}, off: {} };
+  /** The dents that the graphics card knows. */
+  crushed: Crush | undefined;
+  crushVersion = -1;
   readonly vehicle: Vehicle;
   readonly slot: number;
   readonly model: ModelName;
@@ -66,6 +91,8 @@ class Drawn implements VehicleLook {
   readonly matrix = new Matrix4();
   level = -1;
   apart = false;
+  /** A bit for each part that has come off, by 1 + its place in `LOOSE`, and the same again for those that are gone for good. */
+  lost = 0;
 
   constructor(vehicle: Vehicle, model: ModelName, slot: number, number: number, radius: number) {
     this.vehicle = vehicle;
@@ -84,8 +111,15 @@ class Drawn implements VehicleLook {
 
   /** Whether its parts have to be drawn one by one. */
   get isApart(): boolean {
-    for (const part of OPENING) if (this.open[part] > 0 || this.smashed[part]) return true;
+    const { swings, off } = this.damage;
+    for (const part of OPENING) if (this.open[part] > 0) return true;
+    for (const part of LOOSE) if (off[part] !== undefined || (swings[part] ?? 0) > 0) return true;
     return false;
+  }
+
+  /** How far a part is open, whoever opened it. */
+  opening(part: LoosePart): number {
+    return Math.max(part in this.open ? this.open[part as OpeningPart] : 0, this.damage.swings[part] ?? 0);
   }
 }
 
@@ -93,8 +127,12 @@ const [vector, right, up, back] = [new Vector3(), new Vector3(), new Vector3(), 
 const feet = [new Vector3(), new Vector3(), new Vector3(), new Vector3()];
 const local = new Matrix4();
 const world = new Matrix4();
+const hub = new Vector3();
+const shift = new Vector3();
 const quaternion = new Quaternion();
 const object = new Object3D();
+const tilt = new Quaternion();
+const BACK = new Vector3(0, 0, 1);
 const FLIP = new Matrix4().makeRotationY(Math.PI);
 
 /** The level of detail for this distance. `now` is the current one, or -1. */
@@ -123,14 +161,16 @@ export class VehicleRenderer {
   readonly #glass: BatchedMesh;
   readonly #shapes = new Map<ModelName, readonly LevelIds[]>();
   readonly #radii = new Map<ModelName, number>();
+  readonly #boxes = new Map<ModelName, Map<string, Box3>>();
   readonly #drawn = new Map<Vehicle, Drawn>();
   readonly #free: number[] = [];
   readonly #values: Float32Array;
+  readonly #crush = new CrushTexture(MAX_CARS);
   #made = 0;
 
   constructor(models: ReadonlyMap<ModelName, readonly Level[]>) {
     this.object.name = 'vehicles';
-    this.#textures = { cars: createCarTexture(), plates: createPlates(), flakes: createFlakes(), dirt: createDirt() };
+    this.#textures = { cars: createCarTexture(), plates: createPlates(), flakes: createFlakes(), dirt: createDirt(), cracks: createCracks() };
     this.#values = this.#textures.cars.image.data as Float32Array;
     const pieces = [...models.values()].flatMap((levels) => levels.flatMap((level) => [...level.values()]));
     const batch = (kind: keyof Piece): BatchedMesh => {
@@ -153,12 +193,24 @@ export class VehicleRenderer {
       const wheel = levels[0]?.get('wheel')?.solid;
       wheel?.computeBoundingBox();
       this.#radii.set(model, wheel?.boundingBox?.max.y ?? 0);
+      const boxes = new Map<string, Box3>();
+      for (const [name, { solid }] of levels[0] ?? []) {
+        solid?.computeBoundingBox();
+        if (solid?.boundingBox) boxes.set(name, solid.boundingBox.clone());
+      }
+      // A few long triangles of the bumpers reach far up the wings.
+      for (const [name, outline] of Object.entries(LOOKS[model].bumpers)) {
+        const box = boxes.get(name);
+        const [along, up] = [outline.map(([z]) => z), outline.map(([, y]) => y)];
+        box?.intersect(new Box3(new Vector3(-Infinity, Math.min(...up), Math.min(...along)), new Vector3(Infinity, Math.max(...up), Math.max(...along))));
+      }
+      this.#boxes.set(model, boxes);
       this.#shapes.set(model, levels.map((level) => new Map([...level].map(([name, { solid, glass }]): [string, Ids] =>
         [name, [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
     }
     for (const level of pieces) for (const geometry of [level.solid, level.glass]) geometry?.dispose();
-    this.#solid.material = createBody(this.#textures);
-    this.#glass.material = createGlass(this.#textures);
+    this.#solid.material = createBody(this.#textures, this.#solid, this.#crush);
+    this.#glass.material = createGlass(this.#textures, this.#glass, this.#crush);
     for (const mesh of [this.#solid, this.#glass]) {
       for (let i = 0; i < MAX_CARS * BLOCK; i++) mesh.setVisibleAt(mesh.addInstance(0), false);
     }
@@ -187,6 +239,11 @@ export class VehicleRenderer {
     return this.#drawn.get(vehicle);
   }
 
+  /** The size and place of a part on the car. */
+  boxOf({ model }: Vehicle, part: LoosePart): Box3 | undefined {
+    return isModel(model) ? this.#boxes.get(model)?.get(part) : undefined;
+  }
+
   /** Where a vehicle was drawn last. */
   matrixOf(vehicle: Vehicle): Matrix4 | undefined {
     return this.#drawn.get(vehicle)?.matrix;
@@ -206,6 +263,7 @@ export class VehicleRenderer {
       mesh.dispose();
     }
     for (const map of Object.values(this.#textures) as DataTexture[]) map.dispose();
+    this.#crush.map.dispose();
   }
 
   #place(drawn: Drawn, camera: PerspectiveCamera, zoom: number, alpha: number, time: number): void {
@@ -216,20 +274,27 @@ export class VehicleRenderer {
     const apart = level < OPENING_LEVELS && drawn.isApart;
     const shapes = this.#shapes.get(drawn.model)?.[level];
     if (!shapes) return;
-    const changed = level !== drawn.level || apart !== drawn.apart;
+    const lost = this.#lostParts(drawn);
+    const changed = level !== drawn.level || apart !== drawn.apart || lost !== drawn.lost;
+    drawn.lost = lost;
     drawn.level = level;
     drawn.apart = apart;
 
     const first = drawn.slot * BLOCK;
     this.#show(first + BODY, shapes.get(apart ? 'body' : 'whole'), matrix, changed);
-    if (apart || changed) {
-      for (let i = 0; i < OPENING.length; i++) {
-        const part = OPENING[i] ?? 'bonnet';
-        const joint = look.joints[part];
-        const shape = apart && joint ? shapes.get(part) : undefined;
-        if (shape && joint) world.multiplyMatrices(matrix, jointMatrix(joint, drawn.open[part], part.endsWith('right'), local));
-        this.#show(first + FIRST_OPENING + i, shape, world, changed);
-        if (shape && shape[1] >= 0) this.#glass.setVisibleAt(first + FIRST_OPENING + i, !drawn.smashed[part]);
+    if (apart || changed || drawn.isApart) {
+      const { off } = drawn.damage;
+      for (let i = 0; i < LOOSE.length; i++) {
+        const part = LOOSE[i] ?? 'bonnet';
+        const joint = part in look.joints ? look.joints[part as OpeningPart] : undefined;
+        const place = off[part];
+        // What has come off is drawn by itself, even where the rest of the car is in one piece.
+        const from = place ? this.#shapes.get(drawn.model)?.[Math.min(level, OPENING_LEVELS - 1)] : shapes;
+        const shape = place !== null && (apart || place) ? from?.get(part) : undefined;
+        if (place) world.copy(place);
+        else if (shape && joint) world.multiplyMatrices(matrix, jointMatrix(joint, drawn.opening(part), part.endsWith('right'), local));
+        else world.copy(matrix);
+        this.#show(first + FIRST_PART + i, shape, world, changed);
       }
     }
     const steer = shapes.get('steer');
@@ -247,6 +312,7 @@ export class VehicleRenderer {
     const wheel = shapes.get('wheel');
     for (let i = 0; i < 4; i++) {
       vehicle.applyWheel(i, object, alpha);
+      this.#bendAxle(drawn, i, object);
       local.compose(object.position, quaternion.copy(object.quaternion), object.scale);
       // The model is a right wheel. On the left its outside has to face the other way.
       if (i % 2 === 0) local.multiply(FLIP);
@@ -256,6 +322,27 @@ export class VehicleRenderer {
     }
     this.#shade(drawn, shapes.get('shade'), changed);
     this.#describe(drawn, time);
+  }
+
+  /** A wheel goes some of the way that the metal around it has gone, and leans. */
+  #bendAxle({ damage: { crush } }: Drawn, i: number, { position, quaternion: turn }: Object3D): void {
+    if (!crush || crush.whole) return;
+    crush.at(hub.copy(position), shift);
+    position.x += shift.x * 0.5;
+    position.z += shift.z * 0.4;
+    const side = i % 2 === 0 ? -1 : 1;
+    const lean = Math.min(0.24, Math.hypot(shift.x, shift.z) * 0.9);
+    turn.premultiply(tilt.setFromAxisAngle(BACK, lean * side));
+  }
+
+  #lostParts({ damage: { off } }: Drawn): number {
+    let bits = 0;
+    for (let i = 0; i < LOOSE.length; i++) {
+      const place = off[LOOSE[i] ?? 'bonnet'];
+      if (place !== undefined) bits |= 2 << i;
+      if (place === null) bits |= 2 << (i + LOOSE.length);
+    }
+    return bits;
   }
 
   /** Lays the shade on the road, which is wherever the wheels stand. */
@@ -275,7 +362,8 @@ export class VehicleRenderer {
   }
 
   /** Writes what the shader has to know about the car. */
-  #describe({ slot, vehicle, paint, metallic, dirt, plate, seed }: Drawn, time: number): void {
+  #describe(drawn: Drawn, time: number): void {
+    const { slot, vehicle, paint, metallic, dirt, plate, seed, damage, smashed } = drawn;
     const { head, brake, reverse, indicators } = vehicle.lights;
     // Bulbs take a moment to warm up and cool down.
     const beat = (time * 1.45 + seed) % 1;
@@ -284,7 +372,25 @@ export class VehicleRenderer {
     this.#write(slot, ROW.paint, paint.r, paint.g, paint.b, metallic);
     this.#write(slot, ROW.lamps, head ? 14 : 0, head ? 0.16 : 0, brake ? 0.62 : 0, reverse ? 1.6 : 0);
     this.#write(slot, ROW.signals, left ? flash : 0, right ? flash : 0, head ? 0.5 : 0, dirt);
-    this.#write(slot, ROW.rest, plate, seed, 0, 0);
+    let [glass, digit] = [0, 1];
+    for (const pane of PANES) {
+      // Someone may have broken the window of a front door to shoot out of it, or to get in.
+      const gone = pane.startsWith('front-') && smashed[`door-${pane}` as OpeningPart] === true;
+      glass += digit * (gone ? 2 : (damage.panes[pane] ?? 0));
+      digit *= 3;
+    }
+    const bits = (list: readonly boolean[]): number => list.reduce((sum, on, i) => sum + (on ? 1 << i : 0), 0);
+    this.#write(slot, ROW.rest, plate, seed, bits(damage.lamps), drawn.radius);
+    this.#write(slot, ROW.wear, glass, drawn.lost & ((2 << LOOSE.length) - 1), bits(damage.flat), damage.soot);
+    const { crush } = damage;
+    const dented = crush && !crush.whole;
+    if (dented && (crush !== drawn.crushed || crush.version !== drawn.crushVersion)) {
+      drawn.crushed = crush;
+      drawn.crushVersion = crush.version;
+      this.#crush.write(slot, crush);
+    }
+    if (dented) this.#write(slot, ROW.box, crush.box.width / 2, crush.box.height, -crush.box.length / 2, crush.box.length);
+    else this.#write(slot, ROW.box, 0, 1, 0, 1);
   }
 
   #write(slot: number, row: number, x: number, y: number, z: number, w: number): void {

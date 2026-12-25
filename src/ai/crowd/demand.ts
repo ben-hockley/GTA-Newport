@@ -28,6 +28,7 @@ const ROLES: Readonly<Partial<Record<string, readonly (readonly [role: PersonRol
   residents: [['civilian', 0.72], ['pensioner', 0.2], ['student', 0.08]],
   dockers: [['dockWorker', 1]],
   steelworkers: [['dockWorker', 1]],
+  security: [['security', 1]],
 };
 
 function read(curve: typeof DAY, hour: number): number {

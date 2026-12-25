@@ -43,7 +43,7 @@ vehicles.remove(car.entity);
 | --- | --- |
 | Models | `applyBody`, `applyWheel` and `lights`. `src/vehicles/visual/` draws every vehicle by itself |
 | Sound ([audio.md](audio.md)) | Nothing: every vehicle sounds by itself, from `engine`, each wheel's `slip` and `surface`, and sudden changes of speed |
-| Damage (#34) | `power`. A `slip` above about 2 m/s should squeal and leave marks |
+| Damage ([damage.md](damage.md)) | `power`, `flat`, `bend` and `wrecked`, which damage sets, and `vehicles.repair`. A `slip` above about 2 m/s should squeal and leave marks |
 | Traffic (#30) | `setKinematic` and `follow`, below |
 
 ### Distant traffic

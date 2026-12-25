@@ -52,7 +52,7 @@ export function faces(seed: number): View {
 }
 
 export function roles(seed: number): View {
-  const people = ROLES.flatMap((role, i) => [0, 1].map((n) => place(createAppearance(seed + n * 31 + i * 7, role, n ? 'female' : 'male'), (i - 3.5) * 1.15 + n * 0.5, n ? -1.4 : 0, n ? 'folded' : 'idle')));
+  const people = ROLES.flatMap((role, i) => [0, 1].map((n) => place(createAppearance(seed + n * 31 + i * 7, role, n ? 'female' : 'male'), (i - (ROLES.length - 1) / 2) * 1.15 + n * 0.5, n ? -1.4 : 0, n ? 'folded' : 'idle')));
   return { people, position: [0, 1.7, 9], target: [0, 0.95, -0.6], fov: 34, shadows: 16 };
 }
 

@@ -2,6 +2,7 @@
 import RAPIER, { type Collider } from '@dimforge/rapier3d-compat';
 import { Object3D, Vector3 } from 'three/webgpu';
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
+import { effects, type Plume } from '../../engine/effects.ts';
 import { type Lamp, lamps } from '../../engine/lamps.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
@@ -38,11 +39,11 @@ interface Fire {
   readonly source: EntityId;
   readonly spots: readonly Vector3[];
   readonly sound: SoundHandle;
+  readonly plume: Plume;
   /** Seen after dark. */
   readonly lamp: Lamp;
   age: number;
   bite: number;
-  due: number;
 }
 
 export class Fires {
@@ -142,16 +143,20 @@ export class Fires {
     middle.y = spots[0]?.y ?? point.y;
     if (this.#fires.length >= MOST_FIRES) this.#end(0);
     const lamp = lamps.add({ position: [middle.x, middle.y + 1.7, middle.z], colour: '#ff8a3c', candela: GLOW, range: 13, angle: 1.45, shadows: false });
-    this.#fires.push({ at: middle, def, source, spots, sound: sounds.play('fire', { at: middle }), lamp, age: 0, bite: 0, due: 0 });
+    const plume = effects.plume(middle, spots);
+    plume.size = def.radius * 0.8;
+    plume.shade = 0.95;
+    plume.ground = middle.y;
+    this.#fires.push({ at: middle, def, source, spots, sound: sounds.play('fire', { at: middle }), plume, lamp, age: 0, bite: 0 });
     sounds.play('fire-catch', { at: middle });
     events.emit('crime', { type: 'explosion', offender: source, victim: null, position: middle });
-    for (let i = 0; i < 26; i++) this.#effects.flame(this.#point.copy(spots[i % spots.length] ?? middle).addScaledVector(UP, this.#random() * 0.6), 2.2);
   }
 
   #end(i: number): void {
     const [fire] = this.#fires.splice(i, 1);
     if (!fire) return;
     fire.sound.stop(1.2);
+    fire.plume.stop();
     lamps.remove(fire.lamp);
   }
 
@@ -177,18 +182,12 @@ export class Fires {
       this.#effects.flame(at, 0.1, 0.22);
     }
     for (const fire of this.#fires) {
-      const { spots, def, age } = fire;
+      const { plume, def, age } = fire;
       const left = Math.min(1, (def.seconds - age) / 2.5);
       if (dt > 0) fire.lamp.candela = GLOW * left * (0.75 + this.#random() * 0.45);
-      fire.due += dt * 85 * left;
-      while (fire.due >= 1) {
-        fire.due--;
-        const spot = spots[Math.floor(this.#random() * spots.length)];
-        if (!spot) continue;
-        this.#point.set(spot.x + (this.#random() - 0.5) * 0.7, spot.y + 0.08, spot.z + (this.#random() - 0.5) * 0.7);
-        this.#effects.flame(this.#point, 0.6 + left, 1.3);
-        if (this.#random() < 0.16) this.#effects.smoke(this.#point.addScaledVector(UP, 1.1));
-      }
+      // It flares up as the petrol spreads.
+      plume.flames = left * (age < 0.5 ? 1.5 : 1);
+      plume.smoke = 0.35 * left;
     }
   }
 
