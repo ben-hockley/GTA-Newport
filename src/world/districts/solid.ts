@@ -40,8 +40,7 @@ export function addSolids(physics: PhysicsWorld, { ground, blocks }: Pick<Near, 
     const body = physics.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     body.userData = { surface };
     // Pavings meet at the same corners. Joined, wheels do not catch on the edges between them.
-    const flags = RAPIER.TriMeshFlags.MERGE_DUPLICATE_VERTICES | RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES;
-    physics.createCollider(RAPIER.ColliderDesc.trimesh(Float32Array.from(points), Uint32Array.from(index), flags).setCollisionGroups(collisionGroups('static')), body);
+    physics.createCollider(RAPIER.ColliderDesc.trimesh(Float32Array.from(points), Uint32Array.from(index), RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES).setCollisionGroups(collisionGroups('static')), body);
     bodies.push(body);
   }
   const own = blocks.filter(({ x, z }) => chunkIndex(x, z) === chunk);

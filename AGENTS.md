@@ -157,7 +157,7 @@ Edit only what your issue owns. A row for a subfolder takes priority over a row 
 | #22 | `src/vehicles/physics/`, `data/handling/` |
 | #23 | `assets/vehicles/`, `src/vehicles/visual/`, `docs/vehicle-spec.md` |
 | #24 | `src/vehicles/interaction/`, `src/vehicles/camera/` |
-| #25 | `data/districts/centre/`, `src/world/districts/centre/` |
+| #25 | `data/districts/centre/` |
 | #26 | `assets/landmarks/centre/`, `docs/reference/centre.md` |
 | #27 | `src/audio/`, `assets/audio/` |
 | #28 | `src/ui/` |
@@ -189,3 +189,6 @@ Edit only what your issue owns. A row for a subfolder takes priority over a row 
 | #55 | `tools/bot/` |
 | #56 | `src/ui/title/`, `README.md` |
 | #57 | cross-cutting, coordinated through this issue |
+| #128 | `src/world/districts/`, `src/world/landmarks/`, `tools/districts/`, `docs/districts.md` |
+
+A district's issue adds data only. [docs/districts.md](docs/districts.md) explains how, and what to do when two branches change the same generated file.

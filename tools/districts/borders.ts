@@ -8,7 +8,6 @@ import { footprints, overlap } from '../../src/world/districts/layout.ts';
 import { unpack } from '../../src/world/districts/pack.ts';
 import type { PlanFile, Point } from '../../src/world/districts/types.ts';
 import type { DistrictProps } from '../../src/world/props/districts.ts';
-import type { Placement } from '../../src/world/props/field.ts';
 import { groundOf, isSolid } from '../../src/world/props/scatter.ts';
 import { contains } from '../map/geometry.ts';
 import { DISTRICTS } from './files.ts';
@@ -50,7 +49,7 @@ export function claimOf(id: string, folder = path.join(DISTRICTS, id)): Claim {
   for (const plot of (json(folder, 'buildings.json') ?? []) as Plot[]) for (const { corners } of footprints(plot)) outlines.push({ what: 'a building', corners });
   for (const { corners } of ((json(folder, 'plan.json') ?? {}) as PlanFile).reserved ?? []) outlines.push({ what: 'a reserved place', corners });
   for (const { turn, ...prop } of ((json(folder, 'props.json') ?? {}) as DistrictProps).add ?? []) {
-    const placement = { ...prop, turn: (-turn * Math.PI) / 180 } as Placement;
+    const placement = { ...prop, turn: (-turn * Math.PI) / 180 };
     if (isSolid(placement.prop)) outlines.push({ what: 'a prop', corners: groundOf(placement) });
   }
   const paved = new Set<string>();

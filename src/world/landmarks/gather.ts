@@ -118,5 +118,5 @@ export async function gatherDistrict({ places, urls }: Order): Promise<District>
 
 export function buffersOf({ gathered: { sets, shadow }, solids }: District): ArrayBuffer[] {
   const lists = [...sets.map(({ batch }) => batch), ...(shadow ? [shadow.shape] : []), ...solids];
-  return [...new Set(lists.flatMap((list) => Object.values(list as object).filter(ArrayBuffer.isView).map(({ buffer }) => buffer as ArrayBuffer)))];
+  return [...new Set(lists.flatMap((list) => Object.values(list as object).filter((value) => ArrayBuffer.isView(value)).map(({ buffer }) => buffer as ArrayBuffer)))];
 }

@@ -15,8 +15,8 @@ describe('the parked cars', () => {
     for (const id of readdirSync('data/districts')) {
       const file = `data/districts/${id}/spots.json`;
       if (!existsSync(file)) continue;
-      const { parking } = JSON.parse(readFileSync(file, 'utf8')) as { parking: { x: number; z: number }[] };
-      const taken = parking.filter(({ x, z }) => BAYS.some((bay) => bay.x === x && bay.z === z)).length;
+      const { parking } = JSON.parse(readFileSync(file, 'utf8')) as { parking: { x: number; y: number; z: number }[] };
+      const taken = parking.filter(({ x, y, z }) => BAYS.some((bay) => bay.x === x && bay.y === y && bay.z === z)).length;
       expect(taken, id).toBeLessThanOrEqual(parking.length / 4 + 2);
     }
   });

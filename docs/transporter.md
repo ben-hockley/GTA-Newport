@@ -17,7 +17,7 @@
 | `frame.ts` | Sizes and places. The models have the same numbers in `frame.py`, and a test compares them |
 | `crossing.ts` | The timetable, movement and gates of the gondola, without graphics or physics |
 | `gondola-body.ts` | What is solid on the gondola, and the gates |
-| `piece.ts`, `load.ts` | One model with its levels of detail and shadow |
+| `piece.ts` | One model with its levels of detail and shadow |
 | `lattice.ts` | Netting, bars and grating close up, and whole lattices from far away |
 | `cables.ts`, `lines.ts` | Where each cable and rope runs, and how they are drawn |
 | `looks.ts` | Materials, and the floodlight on the steel at night |

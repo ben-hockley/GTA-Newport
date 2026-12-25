@@ -22,7 +22,7 @@ streaming.addSource({
 });
 ```
 
-Both throw an error once loading has begun. There is no need to divide plots into chunks or to call `addBuildings` from `collision.ts`: streaming divides them and makes them solid.
+Both throw an error once loading has begun. `streaming.addArrival((x, z) => …)` makes a jump wait for something else that has to be there first. There is no need to divide plots into chunks or to call `addBuildings` from `collision.ts`: streaming divides them and makes them solid.
 
 `streaming.loaded(x, z)` says whether a place is solid and its buildings are on screen. Before a jump to another place, `await streaming.arrive(x, z)`.
 

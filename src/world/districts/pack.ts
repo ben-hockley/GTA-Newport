@@ -45,12 +45,12 @@ export function unpack(bytes: Uint8Array): Packed {
   for (const { name, count, size } of entries) {
     const values = new Int32Array(count);
     for (let i = 0; i < count; i++) {
-      let [step, shift, byte] = [0, 0, 0];
-      do {
+      let byte = bytes[at++] ?? 0;
+      let step = byte & 127;
+      for (let shift = 7; byte > 127; shift += 7) {
         byte = bytes[at++] ?? 0;
         step |= (byte & 127) << shift;
-        shift += 7;
-      } while (byte > 127);
+      }
       values[i] = (i < size ? 0 : (values[i - size] ?? 0)) + ((step >>> 1) ^ -(step & 1));
     }
     lists[name] = values;

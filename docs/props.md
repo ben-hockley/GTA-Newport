@@ -6,7 +6,7 @@ With `npm run dev` running, <http://localhost:5173/dev/props> shows them on test
 
 ## Changing a district by hand
 
-Create `data/districts/<id>/props.json`. Everything in it is optional:
+For a district with a `plan.json`, put these under `props` in the plan, because the builder writes `props.json` ([districts.md](districts.md)). Otherwise create `data/districts/<id>/props.json`. Everything in it is optional:
 
 ```json
 {
