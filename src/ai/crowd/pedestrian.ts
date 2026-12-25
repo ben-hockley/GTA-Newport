@@ -704,8 +704,9 @@ export class Pedestrian implements Watcher {
       this.#agent?.resetMoveTarget();
       this.#face = Math.atan2(-(position.x - this.position.x), -(position.z - this.position.z));
       if (!this.#doing && this.random() < 0.01) {
-        this.#do(this.random() < 0.7 ? 'talk' : 'laugh');
-        this.#chat(this.#doing ?? 'laugh');
+        const doing = this.random() < 0.7 ? 'talk' : 'laugh';
+        this.#do(doing);
+        this.#chat(doing);
       }
       return;
     }
