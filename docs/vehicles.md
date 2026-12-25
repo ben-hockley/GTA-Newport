@@ -65,7 +65,7 @@ Both switches are smooth enough to do in view, but a kinematic vehicle is as imm
 | `posture.ts` | Someone in their seat, with their hands on the wheel |
 | `exits.ts` | Finds a place to get out where a person fits and has ground to stand on |
 | `pulled.ts` | A driver who is pulled out |
-| `bays.ts`, `parked.system.ts` | The parked cars of the city centre |
+| `bays.ts`, `parked.system.ts` | The parked cars in the bays that districts mark |
 
 F picks the nearest vehicle that the player can see and reach, and prefers one that they face. Someone at the wheel is always pulled out through their own door. Getting out tries the driver's door, then the passenger's, and then a window. `vehicles.breakWindow` breaks the glass of a front door for whoever wants to shoot out of it. If there is no room anywhere, the player stays in. Faster than 6 m/s they jump out.
 
