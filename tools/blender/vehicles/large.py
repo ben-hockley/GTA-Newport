@@ -48,7 +48,7 @@ BUS = {
     "radii": {"nose": 0.34, "tail": 0.24, "shoulder": 0.3},
     "height": 3.0,
     "style": {
-        "belt": 1.3, "high": 2.4, "screen": (1.2, 2.42), "sign": 2.66, "side_sign": 2.63, "stops": (-3.86, -2.46, -1.06, 0.34, 1.74, 3.14, 4.5), "back_glass": (1.72, 2.42), "back_sign": 2.66,
+        "belt": 1.3, "high": 2.4, "screen": (1.2, 2.42), "sign": 2.66, "side_sign": 2.67, "stops": (-3.86, -2.46, -1.06, 0.34, 1.74, 3.14, 4.5), "back_glass": (1.72, 2.42), "back_sign": 2.66,
         "decks": [(0.4, -2.0, 4.6)],
     },
 }
@@ -126,7 +126,7 @@ def coachwork(mesh, detail, spec):
     rings = [lambda p, z=z, r=r: np.hypot(p[:, 2] - z, p[:, 1] - spec["wheel_radius"]) - r - 0.1 for z, r in shape.wheels]
     calm = lambda p: np.abs(p[:, 2]) - spec["wheelbase"] / 2 + 0.4
     waves = [lambda p, up=up, high_=high_, turn=turn, thick=thick: np.maximum(np.abs(p[:, 1] - up - high_ * np.sin(2.3 * p[:, 2] + turn)) - thick * (1.2 + 0.8 * np.sin(1.6 * p[:, 2] + turn)) * np.clip(-calm(p) / 0.8, 0.25, 1), calm(p))
-             for up, high_, turn, thick in ((1.01, 0.06, 0.4, 0.052), (1.04, 0.08, 2.6, 0.02))]
+             for up, high_, turn, thick in ((1.01, 0.06, 0.4, 0.052), (1.04, 0.08, 2.6, 0.028))]
     livery = [(ring, "paint") for ring in rings] + [(wave, "gold") for wave in waves]
     if "upper" in s:
         low, top_ = high + 0.13, s["upper"][0] - 0.07
@@ -230,7 +230,7 @@ def coachwork(mesh, detail, spec):
     lettering(mesh, "body", "number-0", "led", on_tail(shape, -0.6, y), (0.44, 0.22), (3, 2), 0.004, lamp="dash")
     lettering(mesh, "body", "newport", "sign-band", on_tail(shape, 0.3, y), (1.0, 0.24), (6, 2))
     for sign in (1, -1):
-        lettering(mesh, "body", "newport", "sign-band", on_flank(shape, -1.7 if "upper" in s else 0.4, s["side_sign"], sign), (1.75, 0.35 if "upper" in s else 0.3), (6, 3))
+        lettering(mesh, "body", "newport", "sign-band", on_flank(shape, -1.7 if "upper" in s else 0.4, s["side_sign"], sign), (1.75, 0.35) if "upper" in s else (1.4, 0.24), (6, 3))
         z = s["stops"][0] + 0.75
         if sign < 0:
             lettering(mesh, "body", "route-0", "led", on_flank(shape, z, high - 0.13, sign), (1.1, 0.16), (3, 1), lamp="dash")
@@ -423,7 +423,6 @@ def container(mesh, detail, half, low, high, front, rear, words):
     size = min(2.9, length * 0.62)
     for sign in (1, -1):
         lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), y + 0.2, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), 0.004)
-    lettering(mesh, "body", words, "sign-paint", on_plane((0, high - 0.42, rear - 0.015), (1, 0, 0), (0, 1, 0)), (1.12, 0.31), (1, 1), 0.006)
 
 
 def box_lorry(mesh, detail):
