@@ -1,4 +1,5 @@
 import type { WantedLevel } from '../../engine/events.ts';
+import { police } from '../../engine/police.ts';
 import { add, Fader, roadSign, Text } from '../dom.ts';
 import { clock, distance, money } from '../format.ts';
 import { areaAt, closestStreet, streetSpot, type Street } from '../map/city.ts';
@@ -52,6 +53,7 @@ export class Hud {
   #shownDistance = -1;
   #subtitleSeconds = 0;
   #wanted: WantedLevel = 0;
+  #escaping = false;
 
   constructor(parent: HTMLElement) {
     this.root = add(parent, 'div', 'ui-hud');
@@ -164,6 +166,10 @@ export class Hud {
     this.#moneyFader.update(dt, reveal);
     this.#weaponFader.update(dt, reveal && readings.weapon !== undefined);
     this.#wantedFader.update(dt, this.#wanted > 0);
+    if (police.escaping !== this.#escaping) {
+      this.#escaping = police.escaping;
+      this.#stars.classList.toggle('ui-escaping', this.#escaping);
+    }
     this.minimap.update(pose, guide, dt);
   }
 

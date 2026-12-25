@@ -809,7 +809,8 @@ export class Pedestrian implements Watcher {
     const far = this.position.distanceTo(danger.position);
     const { perception } = this.town;
     const { kind, crime, source } = danger;
-    if (crime && source !== null && this.helpful && far < perception.range) this.#report = danger;
+    // Whoever only heard it cannot say who did it.
+    if (crime && source !== null && this.helpful && perception.sees(this.position, this.heading, step.copy(danger.position).setY(danger.position.y + 1))) this.#report = danger;
     if (kind === 'gunfire' || kind === 'explosion') {
       if (this.mode === 'cower' && this.random() < 0.8) {
         this.#timer = Math.max(this.#timer, 2);

@@ -87,6 +87,9 @@
 .ui-stars .ui-lit { fill: #ffd84a; }
 .ui-stars .ui-new { animation: ui-star 0.5s ease-in-out 4 alternate; }
 @keyframes ui-star { from { fill: #fff; } to { fill: #ffd84a; } }
+/* Out of the search area: they are about to give up. */
+.ui-stars.ui-escaping .ui-lit { animation: ui-escape 0.45s steps(2, jump-none) infinite alternate; }
+@keyframes ui-escape { from { fill: #ffd84a; } to { fill: #8b9698; } }
 .ui-money { font-size: 1.8em; font-weight: 600; line-height: 1.1; }
 .ui-clock { color: var(--quiet); font-size: 1.25em; }
 .ui-weapon { font-size: 1.15em; }
@@ -187,4 +190,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-fade { transition: none; }
   .ui-stars .ui-new { animation: none; }
+  .ui-stars.ui-escaping .ui-lit { animation: none; fill: #c9b768; }
 }
