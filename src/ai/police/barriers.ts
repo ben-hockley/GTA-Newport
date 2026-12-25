@@ -19,10 +19,18 @@ const STRIP = 0.24;
 /** Red and white in turns, as on every building site. */
 const COLOURS = [0xb3201c, 0xd8d8d4] as const;
 
+/** Yellow and black in turns, so that a driver sees it in time, with bright steel on top. */
 function spikes(): BufferGeometry {
-  const parts: BufferGeometry[] = [new BoxGeometry(PIECE * 0.97, 0.025, 0.3).translate(0, 0.0125, 0)];
-  for (let i = 0; i < 6; i++) for (const side of [-1, 1]) parts.push(new ConeGeometry(0.012, 0.075, 4).translate(-0.42 + i * 0.168, 0.06, side * 0.07));
-  return mergeGeometries(parts.map((part) => part.toNonIndexed()));
+  const parts: BufferGeometry[] = [];
+  const add = (shape: BufferGeometry, colour: number): void => {
+    const part = shape.toNonIndexed();
+    const colours = new Float32Array((part.attributes.position?.count ?? 0) * 3);
+    for (let i = 0; i < colours.length; i += 3) tint.setHex(colour).toArray(colours, i);
+    parts.push(part.setAttribute('color', new BufferAttribute(colours, 3)));
+  };
+  for (const side of [-1, 1]) add(new BoxGeometry(PIECE * 0.49, 0.03, 0.42).translate(side * PIECE * 0.25, 0.015, 0), side < 0 ? 0xd9a800 : 0x17181a);
+  for (let i = 0; i < 6; i++) for (const side of [-1, 1]) add(new ConeGeometry(0.018, 0.1, 5).translate(-0.42 + i * 0.168, 0.08, side * 0.1), 0xb9bec4);
+  return mergeGeometries(parts);
 }
 
 /** Paints a shape in one shade, darker towards the road, where the dirt is. */
@@ -85,7 +93,7 @@ export class Barriers {
   readonly #ground: (x: number, y: number, z: number) => number | undefined;
   readonly #strips = new Set<Strip>();
   readonly #rows = new Map<Span, { readonly body: RigidBody; readonly places: readonly Readonly<Vec3>[] }>();
-  readonly #spikes = new InstancedMesh(spikes(), new MeshStandardNodeMaterial({ color: 0x17181a, roughness: 0.5, metalness: 0.4 }), PIECES);
+  readonly #spikes = new InstancedMesh(spikes(), new MeshStandardNodeMaterial({ roughness: 0.55, vertexColors: true }), PIECES);
   readonly #blocks = new InstancedMesh(block(), new MeshStandardNodeMaterial({ roughness: 0.62, vertexColors: true }), BLOCKS);
   readonly #signs = new InstancedMesh(board(), new MeshStandardNodeMaterial({ roughness: 0.45, color: 0xc9c9c4 }), SIGNS);
 
