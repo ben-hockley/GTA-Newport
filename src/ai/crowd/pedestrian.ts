@@ -40,6 +40,10 @@ const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise
 export const BEAT = 1 / 30;
 /** Metres within which people avoid each other and what is in the way. Further away they keep to their line. */
 const NEAR = { in: 58, out: 68 } as const;
+/** Metres that people keep from the player: more than the width of both. */
+const ELBOWS = 0.66;
+/** Metres from the kerb at which people stop behind others who wait. */
+const QUEUE = 4.5;
 /** Metres from a seat to the ground in front of it, where there is room to walk. */
 const LEGROOM = 0.75;
 /** Metres within which their feet touch the real ground. */
@@ -473,9 +477,40 @@ export class Pedestrian implements Watcher {
     const { raw } = this.#agent;
     this.#from.copy(this.position);
     // Those in their place are not pushed out of it.
-    if (stands && this.#goal && this.mode === 'busy') this.#to.copy(this.position);
+    if (this.mode === 'busy' || this.mode === 'wait') this.#to.copy(this.position);
     else this.#to.set(raw.get_npos(0), raw.get_npos(1), raw.get_npos(2));
+    this.#giveWay();
+    if (this.mode === 'wait') {
+      this.#shuffle();
+      raw.set_npos(0, this.#to.x);
+      raw.set_npos(2, this.#to.z);
+    }
     this.#second = false;
+  }
+
+  /** Finds a place of their own at the kerb, away from those who were there before and from the road. */
+  #shuffle(): void {
+    const over = this.#way[this.#next];
+    const other = this.town.queues(this.position, this);
+    if (!over || !other) return;
+    const [dx, dz] = [this.position.x - other.x, this.position.z - other.z];
+    const [bx, bz] = [this.position.x - over.x, this.position.z - over.z];
+    const [near, back] = [Math.hypot(dx, dz) || 1, Math.hypot(bx, bz) || 1];
+    const metres = 0.7 * BEAT;
+    step.set(this.position.x + (dx / near + (bx / back) * 0.8) * metres, this.position.y, this.position.z + (dz / near + (bz / back) * 0.8) * metres);
+    this.town.navigation.slide(this.#to, step);
+  }
+
+  /** The player is never pushed by them, and pushes them. */
+  #giveWay(): void {
+    const { player, playerWalks } = this.town;
+    const [dx, dz] = [this.#to.x - player.x, this.#to.z - player.z];
+    const far = Math.sqrt(dx * dx + dz * dz);
+    if (!playerWalks || far > ELBOWS || far < 1e-3 || Math.abs(this.#to.y - player.y) > 1.5 || this.mode === 'fight') return;
+    step.set(player.x + (dx / far) * ELBOWS, this.#to.y, player.z + (dz / far) * ELBOWS);
+    this.town.navigation.slide(this.#to, step);
+    this.#agent?.raw.set_npos(0, this.#to.x);
+    this.#agent?.raw.set_npos(2, this.#to.z);
   }
 
   #pace(speed: number): void {
@@ -535,6 +570,9 @@ export class Pedestrian implements Watcher {
     if (to.crossing >= 0 && this.#crossing !== to.crossing) {
       this.#leaveCrossing();
       this.mode = 'wait';
+      // Last in the queue, even if they have waited here before.
+      this.town.waiting.delete(this);
+      this.town.waiting.add(this);
       this.#timer = 0;
       this.#still = 0;
       this.#agent?.resetMoveTarget();
@@ -543,7 +581,9 @@ export class Pedestrian implements Watcher {
     }
     const last = this.#next === this.#way.length - 1;
     const far = Math.hypot(to.x - this.position.x, to.z - this.position.z);
-    if (far < (last ? 0.45 : this.#agent ? 1.1 : 0.1)) {
+    // At a kerb, those who come later stop behind the others.
+    const kerb = (this.#way[this.#next + 1]?.crossing ?? -1) >= 0 && this.#crossing < 0 && this.#agent !== undefined;
+    if (far < (last ? 0.45 : kerb ? 0.5 : this.#agent ? 1.1 : 0.1) || (kerb && far < QUEUE && (this.#still > 1 || this.town.queues(this.position) !== undefined))) {
       if (to.crossing >= 0) this.#leaveCrossing();
       this.#next++;
       if (this.#filter === 'back') this.#use('calm');

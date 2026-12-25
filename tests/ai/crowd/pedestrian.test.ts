@@ -217,3 +217,62 @@ test('people get up from a bench on the side that they face', async () => {
   });
   expect(sitters.every(({ each }) => each.mode !== 'busy' && each.mode !== 'rise')).toBe(true);
 });
+
+/** Upper Dock Street at Old Green, where the player starts. Traffic does not stop for anyone there. */
+const START = { x: -0.7, y: 1.12, z: 30 };
+
+test('people walk round a player who stands still, and wait on the pavement in places of their own', async () => {
+  street = await openStreet(START.x, START.z);
+  const { people, town } = street;
+  town.player.copy(START);
+  for (let i = 0; i < 90; i++) street.add();
+  street.run(3);
+  const number = newport.crossings.findIndex(({ id }) => id === 'upper-dock-street/from');
+  const path = newport.paths.find(({ crossing }) => crossing === number);
+  const [a, b] = [path?.points[0], path?.points.at(-1)];
+  if (!a || !b) throw new Error('no such crossing');
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  // Nobody can cross for the first minute.
+  const free = town.canCross.bind(town);
+  let shut = true;
+  town.canCross = (...of) => !(shut && of[0] === number) && free(...of);
+  const beats = new Map<Pedestrian, number>();
+  let [touching, onRoad, together, most] = [0, 0, 0, 0];
+  const look = (): void => {
+    const waiting = people.filter(({ mode, position }) => mode === 'wait' && apart(position, START) < 25);
+    most = Math.max(most, waiting.length);
+    for (const each of people) if (each.person.solid && each.kind !== 'sit' && apart(each.position, START) < 0.55) touching++;
+    for (const [i, each] of waiting.entries()) {
+      const { position } = each;
+      const along = ((position.x - a[0]) * (b[0] - a[0]) + (position.z - a[2]) * (b[2] - a[2])) / long;
+      // The kerb is 0.7 m from each end.
+      if (along > 1.1 && along < long - 1.1) onRoad++;
+      // They may shuffle for a moment to find it.
+      beats.set(each, waiting.slice(i + 1).some((other) => apart(other.position, position) < 0.4) ? (beats.get(each) ?? 0) + 1 : 0);
+      if ((beats.get(each) ?? 0) > 45) together++;
+    }
+  };
+  street.run(60, look);
+  expect(most).toBeGreaterThan(5);
+  expect({ touching, onRoad, together }).toEqual({ touching: 0, onRoad: 0, together: 0 });
+  // Those who waited get across afterwards.
+  shut = false;
+  let crossed = 0;
+  street.run(20, () => { crossed = Math.max(crossed, people.filter(({ crossing }) => crossing === number).length); });
+  expect(crossed).toBeGreaterThan(3);
+});
+
+test('people cross in front of a car that has stopped for them, but not through it', async () => {
+  street = await openStreet(START.x, START.z);
+  const { town } = street;
+  const number = newport.crossings.findIndex(({ id }) => id === 'upper-dock-street/from');
+  const [from, to] = [{ x: -2.31, y: 1.06, z: 29.87 }, { x: -10.7, y: 1.18, z: 27.98 }];
+  const car: Car = { entity: 6000 as EntityId, x: -5, y: 1.1, z: 0, ax: 0.22, az: 0.976, vx: 0, vz: 0, speed: 0, halfLength: 2.2, halfWidth: 0.9, driver: PLAYER };
+  town.cars.near.push(car);
+  // Its front is 1.4 m from the line that they walk along, or on it.
+  Object.assign(car, { x: -5.6 - 3.6 * car.ax, z: 29.1 - 3.6 * car.az });
+  expect(town.canCross(number, from, to, 1.4, 1)).toBe(true);
+  Object.assign(car, { x: -5.6 - 2 * car.ax, z: 29.1 - 2 * car.az });
+  expect(town.canCross(number, from, to, 1.4, 1)).toBe(false);
+  town.cars.near.length = 0;
+});
