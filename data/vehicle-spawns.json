@@ -1,18 +1,18 @@
 {
   "traffic": {
-    "small-car": { "hatchback": 4, "supermini": 4, "hot-hatch": 1 },
+    "small-car": { "hatchback": 8, "supermini": 8, "hot-hatch": 2, "motorbike": 1 },
     "saloon": { "saloon": 4, "estate": 3, "suv": 3, "executive": 1, "hatchback": 1 },
     "luxury-car": { "executive": 4, "sports": 3, "suv": 2 },
     "taxi": { "taxi": 1 },
-    "van": { "van": 1 },
+    "van": { "van": 14, "ambulance": 1 },
     "bus": { "bus": 2, "double-decker": 3 },
     "lorry": { "box-lorry": 3, "flatbed": 2, "articulated-lorry": 2 },
-    "ambulance": { "van": 1 },
+    "ambulance": { "ambulance": 1 },
     "tractor": { "van": 1 },
-    "motorbike": { "supermini": 1 },
+    "motorbike": { "motorbike": 1 },
     "golf-buggy": { "executive": 1 }
   },
-  "kerbside": { "hatchback": 5, "supermini": 5, "saloon": 4, "estate": 3, "suv": 3, "van": 2, "hot-hatch": 1, "executive": 1 },
+  "kerbside": { "hatchback": 5, "supermini": 5, "saloon": 4, "estate": 3, "suv": 3, "van": 2, "hot-hatch": 1, "executive": 1, "motorbike": 1 },
   "carParks": {
     "default": { "hatchback": 5, "supermini": 4, "saloon": 4, "estate": 3, "suv": 3, "van": 2, "hot-hatch": 1, "executive": 1, "taxi": 1 },
     "celtic": { "executive": 5, "sports": 4, "suv": 4, "estate": 2, "saloon": 1, "taxi": 1 },
@@ -22,6 +22,7 @@
     { "model": "hatchback", "at": [-6.05, 1.15, 37.6], "faces": 192.9, "locked": false },
     { "model": "saloon", "at": [-8.2, 1.1, 47.2], "faces": 192.9, "locked": true },
     { "model": "van", "at": [-10.1, 1.06, 56], "faces": 192.9, "locked": false },
+    { "model": "motorbike", "at": [-11.2, 1.04, 60.8], "faces": 192.9, "locked": false },
     { "model": "golf-buggy", "at": [1033.26, 50.8, -726.5], "faces": 283, "locked": false },
     { "model": "golf-buggy", "at": [1033.72, 50.8, -724.5], "faces": 283, "locked": false },
     { "model": "golf-buggy", "at": [1034.17, 50.8, -722.5], "faces": 283, "locked": false },

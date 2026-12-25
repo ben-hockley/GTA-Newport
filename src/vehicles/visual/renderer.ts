@@ -335,7 +335,8 @@ export class VehicleRenderer {
       local.compose(object.position, quaternion.copy(object.quaternion), object.scale);
       // The model is a right wheel. On the left its outside has to face the other way.
       if (i % 2 === 0) local.multiply(FLIP);
-      this.#show(first + FIRST_WHEEL + i, wheel, world.multiplyMatrices(matrix, local), changed);
+      // The two of an axle of a motorbike are the same one.
+      this.#show(first + FIRST_WHEEL + i, look.bars && i % 2 === 0 ? undefined : wheel, world.multiplyMatrices(matrix, local), changed);
       // Where the tyre stands, on the car.
       feet[i]?.copy(object.position).setY(object.position.y - drawn.radius);
     }
@@ -365,10 +366,12 @@ export class VehicleRenderer {
   }
 
   /** Lays the shade on the road, which is wherever the wheels stand. */
-  #shade({ vehicle, slot, matrix }: Drawn, shape: Ids | undefined, changed: boolean): void {
+  #shade({ vehicle, slot, matrix, look }: Drawn, shape: Ids | undefined, changed: boolean): void {
     const [frontLeft, frontRight, rearLeft, rearRight] = feet;
     if (!frontLeft || !frontRight || !rearLeft || !rearRight) return;
-    right.addVectors(frontRight, rearRight).sub(frontLeft).sub(rearLeft).normalize();
+    // A motorbike leans, and the road does not.
+    if (look.bars) right.set(Math.cos(vehicle.lean), -Math.sin(vehicle.lean), 0);
+    else right.addVectors(frontRight, rearRight).sub(frontLeft).sub(rearLeft).normalize();
     back.addVectors(rearLeft, rearRight).sub(frontLeft).sub(frontRight).normalize();
     up.crossVectors(back, right).normalize();
     vector.addVectors(frontLeft, frontRight).add(rearLeft).add(rearRight).multiplyScalar(0.25).addScaledVector(up, LIFT);

@@ -70,6 +70,13 @@ export interface Vehicle extends Drivable, Transform {
    */
   readonly trailer: Vehicle | undefined;
   readonly pulledBy: Vehicle | undefined;
+  /** How far a motorbike leans, in radians to the left. Others do not, so theirs is 0. `applyBody` has it in it. */
+  readonly lean: number;
+  /** A motorbike that lies on its side. Whoever wants to ride it has to pick it up. */
+  readonly fallen: boolean;
+  /** Throws a motorbike on its left or right side, and picks it up again. Others stay as they are. */
+  topple(side: 1 | -1): void;
+  raise(): void;
   locked: boolean;
   readonly occupants: (EntityId | null)[];
   /** Multiplies engine power. For damage: 0 is a dead engine. */
@@ -133,6 +140,12 @@ class Vehicles implements VehicleSource {
    * lost parts. For garages.
    */
   repair: (vehicle: Vehicle) => void = () => undefined;
+
+  /**
+   * Set by `src/vehicles/interaction/`. Throws whoever rides a motorbike off it with this velocity, in m/s, and lets the
+   * bike fall. Does nothing to vehicles that people sit inside.
+   */
+  unseat: (vehicle: Vehicle, velocity: Readonly<Vec3>) => void = () => undefined;
 
   /** Called by `src/vehicles/physics/`. */
   provide(source: VehicleSource | undefined): void {

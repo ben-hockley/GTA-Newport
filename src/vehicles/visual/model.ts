@@ -205,11 +205,11 @@ const piece = (parts: readonly Arrays[]): Piece => ({ solid: join(parts, false),
 function wheelsOf(wheel: Arrays, model: ModelName): Arrays[] {
   const handling = HANDLING.get(model);
   if (!handling) return [];
-  const { track, wheelbase, wheelRadius } = handling;
-  return [-1, 1].flatMap((side) => [-1, 1].map((end): Arrays => {
+  const { track, wheelbase, wheelRadius, bike } = handling;
+  return (bike ? [1] : [-1, 1]).flatMap((side) => [-1, 1].map((end): Arrays => {
     const [position, normal] = [wheel.position.slice(), wheel.normal.slice()];
     for (let i = 0; i < position.length; i += 3) {
-      position[i] = side * ((position[i] ?? 0) + (end < 0 ? track.front : track.rear) / 2);
+      position[i] = side * ((position[i] ?? 0) + (bike ? 0 : end < 0 ? track.front : track.rear) / 2);
       position[i + 1] = (position[i + 1] ?? 0) + wheelRadius;
       position[i + 2] = side * (position[i + 2] ?? 0) + (end * wheelbase) / 2;
     }

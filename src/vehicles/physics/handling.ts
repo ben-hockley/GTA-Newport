@@ -26,6 +26,8 @@ export interface Handling {
    * names its `trailer`, another file here, which comes and goes with it. Both files give the same `load`.
    */
   hitch?: { z: number; height: number; load: number; trailer?: string };
+  /** Only for motorbikes: how far they lean at most, and how far to the left on their stand, in degrees. See `balance.ts`. */
+  bike?: { lean: number; stand: number };
   wheelbase: number;
   /** Distance between the left and right wheels. */
   track: Axles;

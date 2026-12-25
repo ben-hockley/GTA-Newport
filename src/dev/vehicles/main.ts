@@ -73,7 +73,7 @@ for (const model of MODELS) {
 }
 
 /** The views are made for cars. They move closer for something smaller, and away from something longer. */
-const scaleOf = (model: ModelName): number => (lengthOf(model) < 3 ? 0.68 : Math.max(1, lengthOf(model) / 4.8));
+const scaleOf = (model: ModelName): number => (model === 'motorbike' ? 0.5 : lengthOf(model) < 3 ? 0.68 : Math.max(1, lengthOf(model) / 4.8));
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);

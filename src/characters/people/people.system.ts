@@ -15,7 +15,7 @@ class PeopleSystem implements System, PeopleSource {
   #world: World | undefined;
   #factory: PeopleFactory | undefined;
   #clips: ClipLibrary | undefined;
-  #parts: { PersonBody: typeof PersonBody; createAppearance: typeof import('../appearance/outfits.ts').createAppearance } | undefined;
+  #parts: { PersonBody: typeof PersonBody; createRiderHelmet: typeof import('../appearance/rider-helmet.ts').createRiderHelmet; createAppearance: typeof import('../appearance/outfits.ts').createAppearance } | undefined;
   #mesh: CrowdMesh | undefined;
   readonly #all: PersonBody[] = [];
   #next = 0;
@@ -23,11 +23,11 @@ class PeopleSystem implements System, PeopleSource {
   async init(world: World): Promise<void> {
     this.#world = world;
     // Loaded here so that importing this file stays quick: they bring in most of three.js.
-    const [{ PeopleFactory }, { loadClips }, { createAppearance }, { PersonBody }, { CrowdMesh }] = await Promise.all([
-      import('../appearance/person.ts'), import('../animation/clips.ts'), import('../appearance/outfits.ts'), import('./body.ts'), import('./crowd-mesh.ts'),
+    const [{ PeopleFactory }, { loadClips }, { createAppearance }, { PersonBody }, { CrowdMesh }, { createRiderHelmet }] = await Promise.all([
+      import('../appearance/person.ts'), import('../animation/clips.ts'), import('../appearance/outfits.ts'), import('./body.ts'), import('./crowd-mesh.ts'), import('../appearance/rider-helmet.ts'),
     ]);
     [this.#factory, this.#clips] = await Promise.all([PeopleFactory.shared(graphics.renderer), loadClips()]);
-    this.#parts = { PersonBody, createAppearance };
+    this.#parts = { PersonBody, createAppearance, createRiderHelmet };
     this.#mesh = new CrowdMesh(this.#factory.createCrowdMaterial);
     world.scene.add(this.#mesh.mesh);
     people.provide(this);
@@ -38,6 +38,7 @@ class PeopleSystem implements System, PeopleSource {
     if (!world || !factory || !clips || !parts) throw new Error('People are not ready');
     const appearance = parts.createAppearance(seed, role);
     const body = new parts.PersonBody(world, factory.create(appearance, level, this.#mesh), clips, seed, role, appearance.kit === 'female');
+    if (role === 'motorcyclist') body.animator.socket('Head').add(parts.createRiderHelmet(seed));
     this.#all.push(body);
     body.onDispose = () => {
       const at = this.#all.indexOf(body);

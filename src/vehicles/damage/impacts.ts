@@ -4,6 +4,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import { effects } from '../../engine/effects.ts';
 import { Layer } from '../../engine/layers.ts';
+import { vehicles } from '../../engine/vehicles.ts';
 import type { Crash, DamagedCar } from './car.ts';
 import { BUMP, dentDepth, endsOf } from './rules.ts';
 
@@ -17,6 +18,10 @@ const DRIVEN = 0.5;
 const [GIVES, MOST] = [0.4, 5];
 /** m/s at which metal that is dragged along throws sparks. */
 const SCRAPES = 6;
+/** A change of speed, in m/s, that throws a rider off, and one that knocks over a motorbike without one. */
+const [THROWS, KNOCKS] = [4.5, 2.2];
+/** The share of it that the rider does not feel. */
+const CARRIES = 0.85;
 const SOLID = Layer.static | Layer.vehicles;
 
 const [now, point, change] = [new Vector3(), new Vector3(), new Vector3()];
@@ -177,6 +182,10 @@ export class Impacts {
     if (found) found.calm = CALM;
     car.crash(this.#crash, other === undefined ? this.#driverOf(vehicle.entity) : this.#driverOf(other));
     this.#show(car, low, high, way, strength);
+    if (vehicle.handling.bike && strength > (vehicle.occupants[0] == null ? KNOCKS : THROWS)) {
+      // The rider goes on as fast as the bike was before it hit something.
+      vehicles.unseat(vehicle, point.copy(vehicle.body.linvel()).addScaledVector(total, -CARRIES));
+    }
     // While the metal gives way the car goes on, or it would stop half a metre short of what it hit.
     const depth = dentDepth(strength, Math.max(high.x - low.x, high.z - low.z));
     if (depth < 0.06 || !vehicle.body.isDynamic()) return;

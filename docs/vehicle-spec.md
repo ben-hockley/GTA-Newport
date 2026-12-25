@@ -75,6 +75,11 @@ The table is a `spec` for `Shape` in `body.py`, with a `style` that says what li
 | `seat`, `bench`, `wheel_at` | Seats and steering wheel. `cabins.ts` and `LOOKS` must say the same |
 | `extras` | A function that adds what no other car has |
 
+## Ambulance and motorbike
+
+- The ambulance is the van with a `dress`: colours for its sides and back, and `ambulance_marks` in `road_cars.py`, which adds the raised roof, the lamps and the words. Those in front are back to front, to be read in mirrors.
+- `motorbike.py` draws the Ebbw Kestrel. What turns with the handlebars is the part `steer`: `steering` in `LOOKS` gives the axis, along the fork. It has no doors, no windows and one number plate.
+
 ## Buses and lorries
 
 `large.py` draws these. All are boxes with curved ends, cut into panels like the cars.

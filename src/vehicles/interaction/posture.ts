@@ -33,6 +33,9 @@ export function rimAt({ steering: { at, tilt } }: Look, radius: number, angle: n
 export const wheelTurn = (vehicle: Vehicle, { steering }: Look): number => -(vehicle.wheels[0]?.steer ?? 0) * steering.ratio;
 
 const [first, second, middle] = [new Vector3(), new Vector3(), new Vector3()];
+const ground = new Vector3();
+/** Where a rider's left foot is while they wait. */
+const GROUND: Readonly<Vec3> = { x: -0.36, y: 0.1, z: 0.2 };
 const heading = new Quaternion();
 const stand: Stand = { x: 0, y: 0, z: 0, heading: 0 };
 
@@ -43,6 +46,8 @@ export class Posture {
   readonly #hips = new Vector3();
   readonly #eyes = new Vector3();
   #braking = 0;
+  /** How far the left foot of a rider is on the ground, from 0 to 1. */
+  #down = 0;
 
   /** Where someone is, in the vehicle's space, to where they are drawn. `body` is the vehicle in this frame. */
   static place(actor: Actor, body: Object3D, at: Readonly<Stand>): void {
@@ -58,6 +63,7 @@ export class Posture {
     if (!hips) return;
     const { animator } = actor;
     animator.mode = 'seat';
+    animator.astride = cabin.astride === true;
     animator.hips = seatedHips(actor, this.#hips);
     animator.velocity.copy(vehicle.velocity);
     seated(actor, hips, stand);
@@ -99,6 +105,7 @@ export class Posture {
   rest({ animator }: Actor): void {
     animator.hands[0] = animator.hands[1] = animator.ankles[0] = animator.ankles[1] = undefined;
     animator.lookAt = undefined;
+    animator.astride = false;
   }
 
   #drive({ animator }: Actor, vehicle: Vehicle, cabin: Cabin, body: Object3D, dt: number): void {
@@ -108,7 +115,14 @@ export class Posture {
     this.#braking += (braking - this.#braking) * (1 - Math.exp(-dt * 14));
     const [rest, pedal] = this.#ankles;
     this.#put(rest.position, cabin.rest, 0, body);
-    this.#put(pedal.position, cabin.pedal, -BRAKE * this.#braking, body);
+    this.#put(pedal.position, cabin.pedal, cabin.astride ? 0 : -BRAKE * this.#braking, body);
+    if (cabin.astride) {
+      // Whoever stops puts a foot down.
+      this.#down += ((Math.abs(vehicle.speed) < 1.2 ? 1 : 0) - this.#down) * (1 - Math.exp(-dt * 9));
+      this.#put(ground, GROUND, 0, body);
+      ground.y += (vehicle.position.y + 0.1 - ground.y) * 0.8;
+      rest.position.lerp(ground, this.#down);
+    }
     animator.ankles[0] = rest;
     animator.ankles[1] = pedal;
     // Into the bend.
@@ -120,6 +134,10 @@ export class Posture {
   holdWheel(animator: Actor['animator'], vehicle: Vehicle, body: Object3D): void {
     if (!isModel(vehicle.model)) return;
     const [look, { rim }] = [LOOKS[vehicle.model], CABINS[vehicle.model]];
+    if (look.bars) {
+      this.#holdBars(animator, vehicle, look, look.bars, body);
+      return;
+    }
     const turn = wheelTurn(vehicle, look);
     this.#hands.forEach((hand, side) => {
       const own = side === 0 ? Math.PI - HOLD : HOLD;
@@ -139,6 +157,22 @@ export class Posture {
       fist.along.crossVectors(second, first).normalize();
       fist.along.applyQuaternion(body.quaternion);
       fist.thumb.applyQuaternion(body.quaternion);
+      animator.hands[side] = hand;
+    });
+  }
+
+  /** One fist round each end of the handlebars. */
+  #holdBars(animator: Actor['animator'], vehicle: Vehicle, look: Look, bars: Readonly<Vec3>, body: Object3D): void {
+    const { at, tilt, ratio } = look.steering;
+    const lean = (tilt * Math.PI) / 180;
+    heading.setFromAxisAngle(first.set(0, Math.sin(lean), Math.cos(lean)), -(vehicle.wheels[0]?.steer ?? 0) * ratio);
+    middle.set(at.x, at.y, at.z);
+    this.#hands.forEach((hand, side) => {
+      const own = side === 0 ? -1 : 1;
+      hand.position.set(bars.x * own, bars.y, bars.z).sub(middle).applyQuaternion(heading).add(middle).applyQuaternion(body.quaternion).add(body.position);
+      // The thumbs point at each other, and the knuckles ahead and a little down.
+      hand.fist.thumb.set(-own, 0, 0).applyQuaternion(heading).applyQuaternion(body.quaternion);
+      hand.fist.along.set(0, -0.42, -0.91).applyQuaternion(heading).applyQuaternion(body.quaternion);
       animator.hands[side] = hand;
     });
   }

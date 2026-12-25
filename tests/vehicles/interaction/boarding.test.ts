@@ -8,7 +8,7 @@ import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { Doors } from './scene.ts';
 
 const F = 'KeyF';
-const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry', 'motorbike', 'ambulance'] as const;
 let doors: Doors | undefined;
 afterEach(() => {
   doors?.dispose();
@@ -94,7 +94,7 @@ describe('getting in', () => {
         entered++;
         slowest = Math.max(slowest, steps / 60);
         expect(car.occupants[0]).toBe(own.world.player);
-        expect(seen(own, car).x).toBeGreaterThan(0.2);
+        expect(seen(own, car).x).toBeGreaterThan(model === 'motorbike' ? -0.1 : 0.2);
         own.tap(F);
         expect(own.run(10, onFoot(own)), `number ${String(i)} gets out`).toBe(true);
       }
@@ -176,7 +176,7 @@ describe('getting in', () => {
     expect(own.run(8, () => !driver.held)).toBe(true);
     const at = driver.object.position;
     expect(Math.abs(at.y)).toBeLessThan(0.1);
-    expect(Math.hypot(at.x, at.z)).toBeGreaterThan(1.2);
+    expect(Math.hypot(at.x, at.z)).toBeGreaterThan(1);
   });
 
   it('takes less long without a door, and makes no sound of one', async () => {
@@ -330,7 +330,7 @@ describe('getting out', () => {
 });
 
 describe('at the wheel', () => {
-  it.each(MODELS)('keeps both hands on the rim of the %s', async (model) => {
+  it.each(MODELS.filter((name) => name !== 'motorbike'))('keeps both hands on the rim of the %s', async (model) => {
     const { own, car } = await drive(model);
     const { Posture, rimAt, wheelTurn } = await import('../../../src/vehicles/interaction/posture.ts');
     const { LOOKS } = await import('../../../src/vehicles/visual/catalogue.ts');

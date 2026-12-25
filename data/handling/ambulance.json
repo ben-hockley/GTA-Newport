@@ -1,0 +1,39 @@
+{
+  "name": "Brecon Haul ambulance",
+  "seats": 3,
+  "mass": 2650,
+  "size": { "length": 5.2, "width": 1.96, "height": 2.66 },
+  "clearance": 0.2,
+  "cabin": { "front": -1.75, "rear": 2.55, "base": 1.15 },
+  "wheelbase": 3.1,
+  "track": { "front": 1.68, "rear": 1.68 },
+  "wheelRadius": 0.33,
+  "centreOfMass": { "height": 0.82, "frontShare": 0.55 },
+  "suspension": {
+    "frequency": { "front": 1.15, "rear": 1.3 },
+    "bump": 0.25,
+    "rebound": 0.35,
+    "travel": 0.12,
+    "antiRoll": { "front": 0.25, "rear": 0.2 },
+    "rollCentre": 0.1
+  },
+  "tyres": {
+    "grip": { "front": 0.8, "rear": 0.86 },
+    "peakSlip": 10,
+    "slide": 0.82,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[700, 220], [1400, 400], [2000, 460], [2800, 440], [3800, 320], [4300, 160]],
+    "idle": 750,
+    "redline": 4000,
+    "inertia": 0.28,
+    "braking": 70
+  },
+  "gearbox": { "gears": [3.9, 2.15, 1.35, 0.95, 0.72], "reverse": 3.8, "final": 4.2, "shiftSeconds": 0.45 },
+  "frontDrive": 1,
+  "brakes": { "torque": 9600, "frontShare": 0.74, "handbrake": 3600, "antiLock": true },
+  "steering": { "lock": 38, "speed": 90, "slip": 1.05, "assist": 0.45 },
+  "dragArea": 1.45,
+  "airControl": 0.5
+}

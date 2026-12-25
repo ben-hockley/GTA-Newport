@@ -20,7 +20,7 @@ officer.updateLevel(camera); // Now and then, not for everyone in every frame.
 officer.dispose();
 ```
 
-- Roles are `civilian`, `police`, `armedPolice`, `paramedic`, `shopWorker`, `dockWorker`, `security`, `student` and `pensioner`. Everyone is an adult.
+- Roles are `civilian`, `police`, `armedPolice`, `paramedic`, `shopWorker`, `dockWorker`, `security`, `student`, `pensioner` and `motorcyclist`. Everyone is an adult.
 - The same seed always gives the same person. `createCrowd` also keeps people who will be seen together from looking alike.
 - Making a person takes a few milliseconds, and so does each new level of detail, so spread a crowd over many frames.
 - An `Appearance` is plain data. To dress someone by hand, list clothes from `kit.json` with two colours each. Clothes hide whatever they cover, so any top goes with any trousers.

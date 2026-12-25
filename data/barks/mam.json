@@ -1,7 +1,7 @@
 {
   "speaker": "Passer-by",
   "woman": true,
-  "roles": ["civilian", "dockWorker", "shopWorker", "security", "police", "armedPolice", "paramedic"],
+  "roles": ["civilian", "dockWorker", "shopWorker", "security", "police", "armedPolice", "paramedic", "motorcyclist"],
   "lines": {
     "greet": [
       "Alright, love?",

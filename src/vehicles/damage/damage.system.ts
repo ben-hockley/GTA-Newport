@@ -37,6 +37,7 @@ class VehicleDamage implements System {
       const known = this.#cars.get(entity);
       if (!known) return;
       known.car.repair();
+      known.car.vehicle.raise();
       const look = visuals.of(known.car.vehicle);
       if (look) for (const door of Object.keys(look.smashed)) look.smashed[door as keyof typeof look.smashed] = false;
       if (trailer) repair(trailer);
