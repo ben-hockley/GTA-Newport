@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Falls – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 270px; box-sizing: border-box; }
+      #panel[hidden] { display: none; }
+      #panel .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>Each button sends something at the person on the road. They stand up again by themselves, or are replaced if they died.</p>
+      <div class="buttons" id="people"></div>
+      <p>These send it at you.</p>
+      <div class="buttons" id="player"></div>
+      <p>Click the picture to walk and shoot: W A S D, right mouse button to aim, left to shoot. The van and the hatchback can be driven: F gets in.</p>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/falls/main.ts"></script>
+  </body>
+</html>

@@ -125,9 +125,20 @@ export class PersonBody implements PersonHandle {
     // Whoever moves them needs every frame of them.
     animators.remove(this.animator);
     animators.add(this.animator, this.held);
-    if (landing) this.place(landing.feet, landing.heading);
+    if (landing) this.#putDown(landing);
     this.#harden();
     if (landing) this.onRelease?.(landing);
+  }
+
+  /** Someone who has just stood up where they are drawn goes on from that pose. */
+  #putDown({ feet, heading }: Readonly<Landing>): void {
+    const { x, y, z } = this.drawn.object.position;
+    if (Math.hypot(feet.x - x, feet.y - y, feet.z - z) > 0.3) {
+      this.place(feet, heading);
+      return;
+    }
+    this.heading = heading;
+    this.#place.snap(feet, this.#turn.setFromAxisAngle(UP, heading));
   }
 
   #harden(): void {

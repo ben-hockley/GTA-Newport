@@ -33,6 +33,7 @@ In every frame, move and turn `person.object`, and tell the animator:
 | `support` | Where the left hand holds a rifle, in the space of its grip |
 | `ground` | A function that finds the ground at a place, for slopes, kerbs and steps. Without it the ground is flat. |
 | `override` | Changes the finished pose, such as for a ragdoll. Call `ease` when it starts and ends. |
+| `limp` | `override` says where the body really is: the feet, hands and eyes are left alone |
 
 Walking, running and sprinting are mixed by speed, and strafing and walking backwards follow from the way `velocity` points. Starts, stops, jumps and landings pick their own clips.
 

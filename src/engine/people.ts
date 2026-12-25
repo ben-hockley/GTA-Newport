@@ -91,6 +91,8 @@ export type Adopter = (person: Person) => boolean;
 class People implements PeopleSource {
   #source: PeopleSource | undefined;
   #adopter: Adopter | undefined;
+  // Replaced, never changed, so handlers can subscribe during a call.
+  #handlers: readonly ((person: Person) => void)[] = [];
 
   /** Called by `src/characters/`. */
   provide(source: PeopleSource | undefined): void {
@@ -104,7 +106,17 @@ class People implements PeopleSource {
 
   create(options: Readonly<PersonOptions>): Person {
     if (!this.#source) throw new Error('People are not ready. Make them after the game has started.');
-    return this.#source.create(options);
+    const person = this.#source.create(options);
+    for (const handler of this.#handlers) handler(person);
+    return person;
+  }
+
+  /** Called with everyone who is made from now on, before whoever asked for them gets them. Returns a function that stops it. */
+  onCreate(handler: (person: Person) => void): () => void {
+    this.#handlers = [...this.#handlers, handler];
+    return () => {
+      this.#handlers = this.#handlers.filter((each) => each !== handler);
+    };
   }
 
   /** Called by `src/ai/crowd/`, which looks after everyone on foot. */

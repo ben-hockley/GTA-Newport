@@ -70,9 +70,13 @@ class VehicleInteraction implements System {
       }
       return true;
     };
+    vehicles.eject = () => {
+      boarding.eject();
+    };
     this.#stop = [
       () => {
         vehicles.breakWindow = () => false;
+        vehicles.eject = () => undefined;
       },
       world.events.on('timeChanged', ({ hours }) => {
         boarding.dark = hours < 7 || hours > 17.5;
