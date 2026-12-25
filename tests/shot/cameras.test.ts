@@ -1,10 +1,12 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { pick, readCameras, sampleRoute, type Route } from '../../tools/shot/cameras.ts';
 
 const { cameras, routes } = readCameras(path.resolve(import.meta.dirname, '../..'));
 
-describe('data/cameras.json', () => {
+describe('the named cameras', () => {
   const poses = [
     ...Object.entries(cameras),
     ...Object.entries(routes).flatMap(([name, route]) =>
@@ -26,6 +28,24 @@ describe('data/cameras.json', () => {
   it('has the defaults of both tools', () => {
     expect(cameras).toHaveProperty('old-green');
     expect(routes).toHaveProperty('streets');
+  });
+});
+
+describe('cameras of districts', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'cameras-'));
+  afterAll(() => { rmSync(root, { recursive: true }); });
+  const write = (file: string, cameras: object): void => {
+    mkdirSync(path.join(root, path.dirname(file)), { recursive: true });
+    writeFileSync(path.join(root, file), JSON.stringify({ cameras }));
+  };
+  const pose = { position: [0, 2, 0], target: [0, 2, 9] };
+
+  it('are read with the others, and need names of their own', () => {
+    write('data/cameras.json', { bridge: pose });
+    write('data/districts/docks/cameras.json', { 'docks-gate': pose });
+    expect(Object.keys(readCameras(root).cameras)).toEqual(['bridge', 'docks-gate']);
+    write('data/districts/pill/cameras.json', { bridge: pose });
+    expect(() => readCameras(root)).toThrow('data/districts/pill/cameras.json: another file has "bridge"');
   });
 });
 

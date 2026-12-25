@@ -1,29 +1,65 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOUNDS } from '../audio/sounds.ts';
 import type { AssetEntry, Manifest } from './schema.ts';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
-export const MANIFEST = path.join(ROOT, 'assets/manifest.json');
+const MAIN = 'assets/manifest.json';
+/** Each folder in here has a list of its own, so that two districts never change the same file. */
+const LANDMARKS = 'assets/landmarks';
 export const RAW = path.join(ROOT, 'assets/raw');
 export const CACHE = path.join(ROOT, '.cache');
 
 export const sha256 = (data: string | Uint8Array): string =>
   createHash('sha256').update(data).digest('hex');
 
-export function readManifest(file = MANIFEST): Manifest {
-  return JSON.parse(readFileSync(file, 'utf8')) as Manifest;
+/** The file that lists an asset: the manifest in its folder for landmarks, and the main one for everything else. */
+export function manifestOf({ output }: Pick<AssetEntry, 'output'>, root = ROOT): string {
+  const [, folder] = /^assets\/landmarks\/([^/]+)\//.exec(output) ?? [];
+  return folder === undefined ? path.join(root, MAIN) : path.join(root, LANDMARKS, folder, 'manifest.json');
 }
 
-/** Sorts by id, so that agents adding different assets rarely touch the same lines. */
-export function writeManifest(manifest: Manifest, file = MANIFEST): void {
-  const assets = manifest.assets.toSorted((a, b) => (a.id < b.id ? -1 : 1));
+/** Every manifest there is. */
+export function manifestFiles(root = ROOT): string[] {
+  const landmarks = path.join(root, LANDMARKS);
+  const folders = existsSync(landmarks) ? readdirSync(landmarks).sort() : [];
+  return [path.join(root, MAIN), ...folders.map((folder) => path.join(landmarks, folder, 'manifest.json')).filter((file) => existsSync(file))];
+}
+
+/** All assets of the game, from every manifest. */
+export function readManifest(root = ROOT): Manifest {
+  return { assets: manifestFiles(root).flatMap((file) => {
+    const { assets } = JSON.parse(readFileSync(file, 'utf8')) as Manifest;
+    for (const asset of assets) {
+      const own = manifestOf(asset, root);
+      if (own !== file) throw new Error(`${asset.id} is in ${path.relative(root, file)}, but belongs in ${path.relative(root, own)}`);
+    }
+    return assets;
+  }) };
+}
+
+/** Writes each asset to the manifest that it belongs in. Files that would stay the same are left alone. */
+export function writeManifest(manifest: Manifest, root = ROOT): void {
+  const files = new Map<string, AssetEntry[]>(manifestFiles(root).map((file) => [file, []]));
+  for (const asset of manifest.assets) {
+    const file = manifestOf(asset, root);
+    files.set(file, [...(files.get(file) ?? []), asset]);
+  }
+  for (const [file, assets] of files) {
+    const text = textOf(assets);
+    if (!existsSync(file) || readFileSync(file, 'utf8').replaceAll('\r\n', '\n') !== text) writeFileSync(file, text);
+  }
+}
+
+/** Sorted by id, so that agents adding different assets rarely touch the same lines. */
+function textOf(list: readonly AssetEntry[]): string {
+  const assets = list.toSorted((a, b) => (a.id < b.id ? -1 : 1));
   const json = JSON.stringify({ assets }, null, 2)
     // Keeps lists of numbers and one-number objects on one line, so that the file stays readable.
     .replace(/\[\s+([-\d.,\s]+?)\s+\]/g, (_, numbers: string) => `[${numbers.replace(/\s+/g, ' ')}]`)
     .replace(/\{\s+("\w+": [-\d.]+)\s+\}/g, '{ $1 }');
-  writeFileSync(file, `${json}\n`);
+  return `${json}\n`;
 }
 
 /** Folder that holds an asset's source files. */

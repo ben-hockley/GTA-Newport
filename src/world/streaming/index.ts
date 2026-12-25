@@ -15,6 +15,7 @@ const JUMP = 60;
 class Streaming {
   #plots: Plot[] = [];
   #sources: ChunkSource[] = [];
+  #others: ((x: number, z: number) => Promise<unknown>)[] = [];
   #streamer: Streamer | undefined;
   #started = false;
 
@@ -28,6 +29,12 @@ class Streaming {
   addSource(source: ChunkSource): void {
     this.#open();
     this.#sources.push(source);
+  }
+
+  /** Adds something else that `arrive` waits for. Call it as `addBuildings`. */
+  addArrival(load: (x: number, z: number) => Promise<unknown>): void {
+    this.#open();
+    this.#others.push(load);
   }
 
   #open(): void {
@@ -48,12 +55,15 @@ class Streaming {
     this.#started = false;
     this.#plots = [];
     this.#sources = [];
+    this.#others = [];
   }
 
   /** Resolves when everything around a place is there. Does nothing if the camera is near it already. */
   async arrive(x: number, z: number): Promise<void> {
     const streamer = this.#streamer;
-    if (streamer && Math.hypot(x - streamer.eye.x, z - streamer.eye.z) > JUMP) await streamer.arrive(x, z);
+    if (!streamer) return;
+    const far = Math.hypot(x - streamer.eye.x, z - streamer.eye.z) > JUMP;
+    await Promise.all([far ? streamer.arrive(x, z) : undefined, ...this.#others.map((load) => load(x, z))]);
   }
 
   /** Whether a place is solid, and its buildings are on screen in enough detail to drive past. */
