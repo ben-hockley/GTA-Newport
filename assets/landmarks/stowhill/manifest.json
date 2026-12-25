@@ -1,0 +1,524 @@
+{
+  "assets": [
+    {
+      "id": "stowhill-bandstand",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/park.py",
+        "modules": [
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "bandstand"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        11.6,
+        9.6,
+        11.6
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 11242
+        },
+        {
+          "triangles": 1234
+        },
+        {
+          "triangles": 584
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/bandstand.glb",
+      "built": {
+        "key": "6073e12bd7f928ec3f0963035823f26fc591696eb0dc709c000228aa6270f355",
+        "triangles": [
+          11242,
+          1234,
+          584
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/bandstand.glb",
+            "bytes": 284668,
+            "sha256": "c369a1565b9880aa9e228bafdc2b5cdec1a5d2bbbf2b90dcc95e40e79153bbbb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-cathedral",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/cathedral.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        63.69,
+        34.11,
+        34.2
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 13663
+        },
+        {
+          "triangles": 3365
+        },
+        {
+          "triangles": 1244
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/cathedral.glb",
+      "built": {
+        "key": "c193db4f6e969615ff912c5f6fc428cba361bb15fb1f3ab8aed4ce3620c4cb8a",
+        "triangles": [
+          13663,
+          3365,
+          1244
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/cathedral.glb",
+            "bytes": 432296,
+            "sha256": "fa9e785ee5120920004c9a5a262f70a64e640aeb126da567c14d7d31a0531a1c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-circle",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/park.py",
+        "modules": [
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "circle"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        18.51,
+        2.71,
+        22.55
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 1050
+        },
+        {
+          "triangles": 420
+        },
+        {
+          "triangles": 270
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/circle.glb",
+      "built": {
+        "key": "33a2ee93f48a2fb59ed08f2dd54bc246885f7ce7f83f1414fa0b96aa69e30cfb",
+        "triangles": [
+          1050,
+          420,
+          270
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/circle.glb",
+            "bytes": 69156,
+            "sha256": "00a0459831aba9c21a38c68ee2a1d6045b098d830fa8e0fcd589f6abfd6c76ff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-civic",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/civic.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        97.76,
+        61.7,
+        53.57
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 23571
+        },
+        {
+          "triangles": 5416
+        },
+        {
+          "triangles": 1129
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/civic.glb",
+      "built": {
+        "key": "725f1780b1b1401eae146bd71d0626c038326e6fb9039a64fbc4ccd593276953",
+        "triangles": [
+          23571,
+          5416,
+          1129
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/civic.glb",
+            "bytes": 686884,
+            "sha256": "89c86c6e8ae2a2dc83e61cf51a031f12fd4c073947bb75ebc289f62bb38f9217"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-gates",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/park.py",
+        "modules": [
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "gates"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        22.04,
+        6.12,
+        4.85
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 2924
+        },
+        {
+          "triangles": 1080
+        },
+        {
+          "triangles": 460
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/gates.glb",
+      "built": {
+        "key": "ec6079b75c7bf067f631a2cea7ed7f97c81140d4f0e9176ecce6a496bec3a8fc",
+        "triangles": [
+          2924,
+          1080,
+          460
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/gates.glb",
+            "bytes": 118800,
+            "sha256": "d195a929733bef83d67c676d66a7a6906c5d2024c1bb5f55e892bbe0bf3454ef"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-lodge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/park.py",
+        "modules": [
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "lodge"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        11.95,
+        12.5,
+        10.5
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 2086
+        },
+        {
+          "triangles": 2086
+        },
+        {
+          "triangles": 306
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/lodge.glb",
+      "built": {
+        "key": "8048ffa15d11f7f98aa6f64a2bab0511b710f94df79833a644966988aabfa673",
+        "triangles": [
+          2086,
+          2086,
+          306
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/lodge.glb",
+            "bytes": 80228,
+            "sha256": "8b622e1f9a393b54bf2e3320fee4ce612ed2234bfe1cf5fe931adbd840937579"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-pavilion",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/pavilion.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        47.7,
+        17.82,
+        20.93
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 12640
+        },
+        {
+          "triangles": 5133
+        },
+        {
+          "triangles": 883
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/pavilion.glb",
+      "built": {
+        "key": "2d21acbd792e233fc0d91f48e4d587ec5bc416f0a89b66e29ee0175d2b87cd6c",
+        "triangles": [
+          12640,
+          5133,
+          883
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/pavilion.glb",
+            "bytes": 452408,
+            "sha256": "7e1aefe79a0e584be6b4db7f9813edf31e8342579e429b3f067e30a8268ec496"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-teahouse",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/park.py",
+        "modules": [
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "teahouse"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        15.5,
+        6.15,
+        6.9
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 4190
+        },
+        {
+          "triangles": 1074
+        },
+        {
+          "triangles": 530
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/teahouse.glb",
+      "built": {
+        "key": "fca214bff8d9aae87bc6ac43b7a5cb796f526d7b2e0dd1c3be298483443264e1",
+        "triangles": [
+          4190,
+          1074,
+          530
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/teahouse.glb",
+            "bytes": 129728,
+            "sha256": "450b445794ce22fe8c16653f70cf242092c8734cf5397532cb9794b5759c3060"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-terrace",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/terrace.py",
+        "modules": [
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [
+        48.84,
+        25.35,
+        82.99
+      ],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        {
+          "triangles": 37345
+        },
+        {
+          "triangles": 7435
+        },
+        {
+          "triangles": 2360
+        }
+      ],
+      "collider": "mesh",
+      "textures": {
+        "max": 1024
+      },
+      "output": "assets/landmarks/stowhill/terrace.glb",
+      "built": {
+        "key": "2e925265d668f8b245a90bf99c71ba035289d44a8b2f8da1aa5447e020f57434",
+        "triangles": [
+          37345,
+          7435,
+          2360
+        ],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/terrace.glb",
+            "bytes": 1007732,
+            "sha256": "f1628986f258e8e0f986c08125fe8aab9665ca893a3aa89f63cf4795406f6fdc"
+          }
+        ]
+      }
+    }
+  ]
+}

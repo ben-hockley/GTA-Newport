@@ -53,6 +53,8 @@
     { "id": "riverfront-theatre", "x": 105, "z": 245, "radius": 26 },
     { "id": "st-woolos-cathedral", "x": -330, "z": 330, "radius": 26 },
     { "id": "royal-gwent-hospital", "x": -230, "z": 560, "radius": 36 },
+    { "id": "belle-vue-pavilion", "x": -359, "z": 693, "radius": 15 },
+    { "id": "belle-vue-terrace", "x": -334, "z": 718, "radius": 17 },
     { "id": "tredegar-house", "x": -880, "z": 1080, "radius": 45 },
     { "id": "caerleon-amphitheatre", "x": 540, "z": -640, "radius": 32 },
     { "id": "rodney-parade", "x": 380, "z": 240, "radius": 48 },
