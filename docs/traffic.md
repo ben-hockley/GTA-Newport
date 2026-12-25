@@ -33,9 +33,10 @@ Within about 55 m of the player, more when they drive fast, cars have full physi
 - They keep the speed limit more or less, slow down for bends and wet roads, and keep more distance in rain and fog.
 - At a junction a car asks for leave to go. It gets it when the paths it crosses are free for long enough and there is room behind the junction. Whoever has waited long gets more daring.
 - They drive round what stands in their lane when the other side is free. If it never is, oncoming drivers wait for them.
+- They stop for whoever is in front of the bonnet. When someone stands there and both wait for each other, the driver sounds the horn after some seconds and edges forward at walking pace, so that people step aside. For the player that takes at least 25 seconds.
 - Some pull in to a bay and stay for a while.
 
-A car that gets nowhere backs out and tries again. After 60 seconds it follows its line without physics for a few seconds, past whatever holds it up. This is the last resort: in half an hour of rush hour at Old Green it happens to about one car in a hundred.
+A car that gets nowhere backs out and tries again. After 60 seconds it follows its line without physics for a few seconds, past whatever holds it up. This is the last resort: in half an hour of rush hour at Old Green it happens to a car or two.
 
 ## What others can use
 
