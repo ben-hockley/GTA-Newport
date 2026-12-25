@@ -27,10 +27,16 @@ A hole is a sheet a few centimetres above the terrain. `golf.py` cuts it along t
 
 `tests/world/districts/planting.test.ts` fails if step 1 was forgotten. `SLOPES` in `tools/districts/heights.ts` lists the places, for other models that are to lie on a slope.
 
-The first two levels of a hole have the same height above the ground. The second casts the shadows of the first, and would darken it if it were higher.
+The second level of a hole casts the shadows of the first, and would darken it if it were higher. So both are cut along the same triangles, and the second lies 5 cm lower.
 
 ## Budgets
 
 Everything in view, on Medium without a graphics card, with the same view before the district was built:
 
-BUDGET
+| View | Draw calls | Of these new | Triangles | Of these new |
+| --- | --- | --- | --- | --- |
+| `celtic-golf` | 237 | 25 | 2,016,000 | 408,000 |
+| `celtic-doors` | 199 | 23 | 1,521,000 | 346,000 |
+| `celtic-overlook` | 253 | 17 | 2,178,000 | 427,000 |
+
+Shadows are included. The district adds about 40 MB to the memory of the graphics card.

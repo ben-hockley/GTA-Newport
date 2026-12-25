@@ -26,9 +26,9 @@ BLACK = "painted-metal #17181a"
 BLUE = "painted-metal #2c5ba8"
 OAK = "painted-metal #7d6a4c"
 
-LIFT = (0.06, 0.06, 0.42)
-"""Above the ground, by level. Far away the ground itself is drawn with less care. The first two are alike,
-because the second casts the shadows of the first."""
+LIFT = (0.08, 0.03, 0.42)
+"""Above the ground, by level. Far away the ground itself is drawn with less care. The second casts the
+shadows of the first, so it must not be the higher one."""
 SWATH = 4.0
 """Width of a mown stripe."""
 
@@ -130,7 +130,7 @@ def drape(m: Model, ground: Ground, slots: tuple[str, ...], outline: list, lift:
         known, faces = meshes[slots[number % len(slots)]]
         for _, row in bands(piece, 0, 1, ground.z, step):
             for _, cell in bands(row, 1, 0, ground.x, step):
-                halves = bands(cell, 1, 1, ground.x + ground.z, step) if m.near else [(0, cell)]
+                halves = bands(cell, 1, 1, ground.x + ground.z, step) if not m.far else [(0, cell)]
                 for _, part in halves:
                     face = []
                     for x, z in part:
@@ -160,7 +160,7 @@ def bunker(m: Model, ground: Ground, x: float, z: float, rx: float, rz: float, t
             ring.append((wx - ground.at[0], ground.height(wx, wz) + LIFT[m.level] + rise - (0.05 if grow > 1.4 else 0), wz - ground.at[2]))
         rings.append(ring)
     points = [p for ring in rings for p in ring]
-    faces = [(k * count + (i + 1) % count, k * count + i, (k + 1) * count + i, (k + 1) * count + (i + 1) % count) for k in range(3) for i in range(count)]
+    faces = [(k * count + i, k * count + (i + 1) % count, (k + 1) * count + (i + 1) % count, (k + 1) * count + i) for k in range(3) for i in range(count)]
     m.add(LIP, points, faces)
 
 
@@ -178,25 +178,35 @@ def flag(m: Model, ground: Ground, x: float, z: float, number: str) -> None:
             m.turned(BLACK, [(0.054, 0.004), (0, 0.004)], 10)
 
 
-def tee(m: Model, ground: Ground, x: float, z: float, faces: float, number: str, metres: str) -> None:
-    """A mown platform with two markers, and a board that says how far it is."""
+def platform(ground: Ground, x: float, z: float, faces: float) -> tuple[list, float]:
+    """The corners of a tee in the model's metres, and its level."""
     a = math.radians(faces)
-    corner = [(sx * 4.2, sz * 5.5) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    outline = [(x + px * math.cos(a) - pz * math.sin(a), z + px * math.sin(a) + pz * math.cos(a)) for px, pz in corner]
-    drape(m, ground, TEE, outline, 0.02, faces)
-    if m.far:
-        return
-    for s in (-1, 1):
-        px, pz = x + s * 2.6 * math.cos(a) + 1.5 * math.sin(a), z + s * 2.6 * math.sin(a) - 1.5 * math.cos(a)
-        m.turned(BLUE, [(0.04, ground.height(px, pz) - 0.05), (0.11, ground.height(px, pz) + 0.1), (0, ground.height(px, pz) + 0.2)], 8 if m.near else 5, px - ground.at[0], pz - ground.at[2])
-    px, pz = x + 5.6 * math.cos(a) - 2 * math.sin(a), z + 5.6 * math.sin(a) + 2 * math.cos(a)
-    with m.at(px - ground.at[0], ground.height(px, pz), pz - ground.at[2], -faces):
-        for dx in (-0.42, 0.42):
-            m.box(OAK, dx - 0.05, dx + 0.05, -0.2, 1.3, -0.05, 0.05, skip="b")
-        m.box("painted-metal #1f3d2c", -0.6, 0.6, 0.6, 1.24, 0.05, 0.1)
-        if m.near:
-            m.text(WHITE, number, 0.26, -0.3, 0.8, 0.1, 0.01)
-            m.text(WHITE, metres, 0.16, 0.22, 0.84, 0.1, 0.01)
+    corners = [(x + px * math.cos(a) - pz * math.sin(a), z + px * math.sin(a) + pz * math.cos(a)) for px, pz in ((-3.6, -5.2), (3.6, -5.2), (3.6, 5.2), (-3.6, 5.2))]
+    top = max(ground.height(*corner) for corner in corners) + 0.12
+    return [(px - ground.at[0], pz - ground.at[2]) for px, pz in corners], top
+
+
+def tee(m: Model, ground: Ground, x: float, z: float, faces: float, number: str, metres: str) -> None:
+    """A level platform with grass banks and two markers, and a board that says how far it is."""
+    corners, top = platform(ground, x, z, faces)
+    cx, cz = x - ground.at[0], z - ground.at[2]
+    foot = [(cx + (px - cx) * 1.35, cz + (pz - cz) * 1.25) for px, pz in corners]
+    low = min(ground.height(px + ground.at[0], pz + ground.at[2]) for px, pz in foot) - 0.3
+    m.prism(LIP, foot, low, top, top=False, taper=corners)
+    with m.at(cx, top, cz, -faces):
+        for i in range(3):
+            m.add(TEE[i % 2], [(-3.6 + 2.4 * i, 0, 5.2), (-1.2 + 2.4 * i, 0, 5.2), (-1.2 + 2.4 * i, 0, -5.2), (-3.6 + 2.4 * i, 0, -5.2)], [(0, 1, 2, 3)])
+        if m.far:
+            return
+        for s in (-1, 1):
+            m.turned(BLUE, [(0.04, 0), (0.11, 0.1), (0, 0.2)], 8 if m.near else 5, s * 2.6, -1.5)
+        with m.at(3.1, 0, 3.6):
+            for dx in (-0.42, 0.42):
+                m.box(OAK, dx - 0.05, dx + 0.05, -0.1, 1.3, -0.05, 0.05, skip="b")
+            m.box("painted-metal #1f3d2c", -0.6, 0.6, 0.6, 1.24, 0.05, 0.1)
+            if m.near:
+                m.text(WHITE, number, 0.26, -0.3, 0.8, 0.1, 0.01)
+                m.text(WHITE, metres, 0.16, 0.22, 0.84, 0.1, 0.01)
 
 
 def hole(m: Model, params: dict) -> None:
@@ -227,5 +237,10 @@ def build(params: dict) -> None:
             for x, z, _ in g["flags"]:
                 y = ground.height(x, z)
                 m.box("solid", x - ground.at[0] - 0.03, x - ground.at[0] + 0.03, y, y + 2.3, z - ground.at[2] - 0.03, z - ground.at[2] + 0.03, skip="b")
+
+        for t in params.get("tees", []):
+            corners, top = platform(ground, *t["at"], t["faces"])
+            cx, cz = t["at"][0] - ground.at[0], t["at"][1] - ground.at[2]
+            m.prism("solid", [(cx + (px - cx) * 1.35, cz + (pz - cz) * 1.25) for px, pz in corners], top - 1.6, top, taper=corners)
 
     build_levels(lambda m: hole(m, params), solid, seed=18)
