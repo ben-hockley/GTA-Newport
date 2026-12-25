@@ -3,7 +3,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { type BufferGeometry, Matrix4, Vector3 } from 'three/webgpu';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { choosePaint, LOOKS, type ModelName, MODELS, OPENING } from '../../../src/vehicles/visual/catalogue.ts';
+import { BUMPERS, choosePaint, LOOKS, LOOSE, type ModelName, MODELS, OPENING } from '../../../src/vehicles/visual/catalogue.ts';
 import { BLOCK, FIRST_WHEEL } from '../../../src/vehicles/visual/material.ts';
 import { type Level, LEVELS, readModel, SLOTS } from '../../../src/vehicles/visual/model.ts';
 import { canDraw, plateOf, PLATES, registration } from '../../../src/vehicles/visual/plates.ts';
@@ -18,7 +18,7 @@ const models = {} as Record<ModelName, Level[]>;
 beforeAll(async () => {
   for (const model of MODELS) {
     const data = Uint8Array.from(readFileSync(new URL(`assets/vehicles/${model}.glb`, root)));
-    models[model] = readModel((await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer, '')).scene);
+    models[model] = readModel((await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer, '')).scene, model);
   }
 });
 
@@ -42,14 +42,14 @@ describe.each(MODELS)('%s', (model) => {
   });
 
   it('has a joint for each part that opens, and the other way round', () => {
-    const parts = [...(models[model][0]?.keys() ?? [])].filter((name) => !['body', 'whole', 'steer', 'wheel', 'shade'].includes(name));
+    const parts = [...(models[model][0]?.keys() ?? [])].filter((name) => !['body', 'whole', 'steer', 'wheel', 'shade', ...BUMPERS].includes(name));
     expect(parts.toSorted()).toEqual(Object.keys(LOOKS[model].joints).toSorted());
   });
 
   it('has the size and the wheels that the physics expects', () => {
     const handling = HANDLING.get(model);
     if (!handling) throw new Error('no handling');
-    const [body, wheel] = [solid(model, 0, 'body'), solid(model, 0, 'wheel')];
+    const [body, wheel] = [solid(model, 0, 'whole'), solid(model, 0, 'wheel')];
     body.computeBoundingBox();
     wheel.computeBoundingBox();
     const size = body.boundingBox?.getSize(new Vector3());
@@ -89,7 +89,7 @@ describe('levels of detail', () => {
   });
 
   it('leave room for every part of a car', () => {
-    expect(1 + OPENING.length).toBeLessThan(FIRST_WHEEL);
+    expect(1 + LOOSE.length).toBeLessThan(FIRST_WHEEL);
     expect(FIRST_WHEEL + 4).toBeLessThan(BLOCK);
   });
 });

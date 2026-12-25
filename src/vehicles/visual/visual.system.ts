@@ -71,10 +71,11 @@ class VehicleVisuals implements System {
     const matrix = this.#renderer?.matrixOf(vehicle);
     if (!matrix || !isModel(vehicle.model)) return;
     const { beam } = LOOKS[vehicle.model];
+    const damage = this.#renderer?.of(vehicle)?.damage;
     for (let i = 0; i < pair.length; i++) {
       const lamp = pair[i];
       if (!lamp) continue;
-      lamp.on = vehicle.lights.head;
+      lamp.on = vehicle.lights.head && damage?.lamps[i] !== true;
       if (!lamp.on) continue;
       lamp.position.set(i === 0 ? -beam.x : beam.x, beam.y, beam.z).applyMatrix4(matrix);
       lamp.direction.set(0, DIP, -1).transformDirection(matrix);

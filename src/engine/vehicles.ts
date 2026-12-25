@@ -66,6 +66,12 @@ export interface Vehicle extends Drivable, Transform {
   readonly occupants: (EntityId | null)[];
   /** Multiplies engine power. For damage: 0 is a dead engine. */
   power: number;
+  /** Tyres without air, in the order of the wheels. For damage: they lose grip, and drag. */
+  readonly flat: boolean[];
+  /** How far bent steering pulls it to the right by itself, in radians. For damage. */
+  bend: number;
+  /** Burnt out. It will not start again, and nobody gets in. For damage. */
+  wrecked: boolean;
 
   /** True while it follows `follow` and costs almost nothing. Others bounce off it like a wall. */
   readonly kinematic: boolean;
@@ -114,6 +120,11 @@ class Vehicles implements VehicleSource {
    * before they wake up somewhere else.
    */
   eject: () => void = () => undefined;
+  /**
+   * Set by `src/vehicles/damage/`. Puts a vehicle back in the state in which it was built: health, metal, glass, tyres and
+   * lost parts. For garages.
+   */
+  repair: (vehicle: Vehicle) => void = () => undefined;
 
   /** Called by `src/vehicles/physics/`. */
   provide(source: VehicleSource | undefined): void {

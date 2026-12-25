@@ -44,6 +44,8 @@ const POWER_SLIDE = 0.75;
 /** Drift angles, in radians, between which the assistance starts to hold a slide back from becoming a spin. */
 const CATCH_FROM = 25 * DEGREES;
 const CATCH_FULL = 60 * DEGREES;
+/** What is left of the radius and grip of a tyre without air, and how much of its load it drags with. */
+const FLAT = { radius: 0.8, grip: 0.62, drag: 0.075 } as const;
 /** Seconds in which a difference in pose is smoothed away after the switch to following. */
 const BLEND = 0.25;
 
@@ -79,6 +81,7 @@ class Wheel implements WheelState {
   lastSteer = 0;
 
   // Worked out from the handling.
+  radius = 0.3;
   x = 0;
   z = 0;
   spring = 0;
@@ -194,10 +197,15 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   readonly occupants: (EntityId | null)[];
   locked = false;
   power = 1;
+  readonly flat = [false, false, false, false];
+  bend = 0;
+  wrecked = false;
   speed = 0;
   kinematic = false;
 
   #handling: Handling;
+  /** The lower box, which gets shorter when the ends are crushed. */
+  #lower: Collider | undefined;
   readonly #physics: PhysicsWorld;
   readonly #controller: DynamicRayCastVehicleController;
   readonly #controls: DriveControls = { throttle: 0, brake: 0, steer: 0, handbrake: false };
@@ -262,7 +270,29 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     // Both groups. Without the second it would belong to every layer, and people, who leave vehicles out of theirs so
     // as not to be like a wall, would push it away with a force that nothing limits.
     for (const shape of shapes) {
-      this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setSolverGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
+      const collider = this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setSolverGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
+      this.#lower ??= collider;
+    }
+  }
+
+  /** Shortens what others bump into by so many metres at the front and at the rear. */
+  crumple(front: number, rear: number): void {
+    const { size, clearance, cabin } = this.#handling;
+    const [round, lower, height] = [0.08, (cabin.base - clearance) / 2, clearance + (cabin.base - clearance) / 2];
+    this.#lower?.setHalfExtents({ x: size.width / 2 - round, y: lower - round, z: (size.length - front - rear) / 2 - round });
+    this.#lower?.setTranslationWrtParent({ x: 0, y: height, z: (front - rear) / 2 });
+  }
+
+  /** Lets the air out of tyres, and back in. */
+  #inflate(): void {
+    const { wheelRadius } = this.#handling;
+    for (let i = 0; i < 4; i++) {
+      const wheel = this.wheels[i];
+      const radius = wheelRadius * (this.flat[i] ? FLAT.radius : 1);
+      if (!wheel || wheel.radius === radius) continue;
+      wheel.radius = radius;
+      this.#controller.setWheelRadius(i, radius);
+      this.body.wakeUp();
     }
   }
 
@@ -293,6 +323,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       wheel.droop = wheel.restLength + sag;
       wheel.length = wheel.lastLength = wheel.restLength;
       controller.setWheelChassisConnectionPointCs(i, { x: wheel.x, y: wheelRadius + wheel.restLength, z: wheel.z });
+      wheel.radius = wheelRadius;
       controller.setWheelRadius(i, wheelRadius);
       controller.setWheelSuspensionRestLength(i, wheel.droop);
       controller.setWheelMaxSuspensionTravel(i, sag + suspension.travel);
@@ -319,6 +350,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   /** Before the physics world moves on. `roadGrip` comes from the weather. */
   step(dt: number, roadGrip: number): void {
+    this.#inflate();
     if (this.kinematic) return;
     if (this.#fresh) {
       // A new body that its springs hold up in its very first step is never moved at all: it hangs there for good,
@@ -476,7 +508,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       const drift = Math.atan2(sideways, speed);
       wanted += drift * steering.assist * Math.min(1, (speed - 4) / 6);
     }
-    wanted = clamp(wanted, -lock, lock);
+    wanted = clamp(wanted + this.bend, -lock, lock);
     const [left] = this.wheels;
     const now = left?.steer ?? 0;
     // Back to the middle goes faster: the tyres help.
@@ -551,8 +583,9 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   /** The force of one tyre, and what it does to the wheel's spin. */
   #tyre(wheel: Wheel, dt: number, pull: number, stopping: number, handbrake: boolean, inertia: number, total: number, yawRate: number, roadGrip: number): void {
-    const { tyres, wheelRadius: radius, suspension, centreOfMass, mass, brakes } = this.#handling;
-    const { normal } = wheel;
+    const { tyres, wheelRadius, suspension, centreOfMass, mass, brakes } = this.#handling;
+    const { normal, radius } = wheel;
+    const flat = radius < wheelRadius;
     const { forward: along, side } = demand;
     const [cos, sin] = [Math.cos(wheel.steer), Math.sin(wheel.steer)];
     along.copy(forward).multiplyScalar(cos).addScaledVector(right, sin);
@@ -566,7 +599,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     const vy = cross.dot(side);
 
     const cap = wheel.load * tyres.grip[wheel.front ? 'front' : 'rear'] * surfaceGrip(wheel.surface, roadGrip)
-      * loadFactor(wheel.load / wheel.restLoad, tyres.loadSensitivity);
+      * loadFactor(wheel.load / wheel.restLoad, tyres.loadSensitivity) * (flat ? FLAT.grip : 1);
     if (cap <= 0) return;
 
     // The forces that would stop it dead in this step, gravity and a floor that speeds up included. Nothing may push harder, or it would shake.
@@ -575,7 +608,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     const stopY = -carried * ((0.6 * vy) / dt - GRAVITY * side.y - wheel.carryChange.dot(side));
 
     // Along: what the engine and the brakes ask for.
-    const rolling = SURFACES[wheel.surface].drag * wheel.load;
+    const rolling = (SURFACES[wheel.surface].drag + (flat ? FLAT.drag : 0)) * wheel.load;
     let resist = stopping / radius + rolling;
     if (brakes.antiLock && !handbrake) resist = Math.min(resist, Math.max(cap * 0.92, rolling));
     let fx = pull / radius;
@@ -764,9 +797,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   applyWheel(index: number, object: Object3D, alpha: number): void {
     const wheel = this.wheels[index];
     if (!wheel) return;
-    const { wheelRadius } = this.#handling;
     const length = wheel.lastLength + (wheel.length - wheel.lastLength) * alpha;
-    object.position.set(wheel.x, wheelRadius + wheel.restLength - length, wheel.z);
+    object.position.set(wheel.x, this.#handling.wheelRadius + wheel.restLength - length, wheel.z);
     object.quaternion.setFromAxisAngle(Y, -(wheel.lastSteer + (wheel.steer - wheel.lastSteer) * alpha));
     object.quaternion.multiply(pose.setFromAxisAngle(X, -(wheel.lastAngle + (wheel.angle - wheel.lastAngle) * alpha)));
   }

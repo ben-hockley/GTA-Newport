@@ -247,7 +247,7 @@ export class Boarding {
     const { feet } = actor;
     const { position } = vehicle;
     const far = Math.hypot(position.x - feet.x, position.z - feet.z);
-    if (far > REACH + 6 || Math.abs(vehicle.speed) > TOO_FAST) return Infinity;
+    if (vehicle.wrecked || far > REACH + 6 || Math.abs(vehicle.speed) > TOO_FAST) return Infinity;
     if (other.set(0, 1, 0).applyQuaternion(turn.copy(vehicle.rotation)).y < 0.6) return Infinity;
     const at = this.#inside(vehicle, feet);
     const size = this.#sizeOf(vehicle);

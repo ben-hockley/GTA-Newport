@@ -34,7 +34,7 @@ beforeAll(async () => {
   }
   for (const model of MODELS) {
     const data = Uint8Array.from(readFileSync(new URL(`../../../assets/vehicles/${model}.glb`, import.meta.url)));
-    const level = readModel((await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer, '')).scene)[0];
+    const level = readModel((await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer, '')).scene, model)[0];
     const [shut, open] = [level?.get('whole')?.solid, level?.get('body')?.solid];
     if (shut && open) bodies[model] = { shut, open };
   }

@@ -64,6 +64,8 @@ To hear every sound by itself, and an engine with a throttle, open <http://local
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
+To crash, shoot and blow up cars at the press of a button, open <http://localhost:5173/dev/crash>. To see eight cars explode in the street, and how fast the game runs meanwhile, open <http://localhost:5173/?blast-demo>.
+
 Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
 
 ### Update to the latest version
@@ -137,7 +139,7 @@ In a vehicle:
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars dent, smoke, burn and explode. Get away from one that is on fire.
 
 People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
 

@@ -9,6 +9,13 @@ export const OPENING = [
   'bonnet', 'boot', 'door-front-left', 'door-front-right', 'door-rear-left', 'door-rear-right', 'door-side-left', 'door-back-left', 'door-back-right',
 ] as const;
 export type OpeningPart = (typeof OPENING)[number];
+/** Parts that can come off. */
+export const BUMPERS = ['bumper-front', 'bumper-rear'] as const;
+export const LOOSE = [...OPENING, ...BUMPERS] as const;
+export type LoosePart = (typeof LOOSE)[number];
+/** Windows, by the number that `model.ts` gives the glass of each. */
+export const PANES = ['windscreen', 'rear', 'front-left', 'front-right', 'rear-left', 'rear-right'] as const;
+export type Pane = (typeof PANES)[number];
 
 /** A hinge turns the part about an axis through `at`. A slide pulls it out and then moves it. */
 export type Joint =
@@ -28,6 +35,8 @@ export interface Look {
    */
   readonly steering: { readonly at: Vec3; readonly tilt: number; readonly ratio: number };
   readonly plates: PlateStyle;
+  /** Their outlines from the side, as (z, y): the same as in `tools/blender/vehicles/cars.py`. */
+  readonly bumpers: Readonly<Record<(typeof BUMPERS)[number], readonly (readonly [z: number, y: number])[]>>;
   readonly colours: readonly Paint[];
 }
 
@@ -64,6 +73,10 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     beam: { x: 0.6, y: 0.68, z: -1.9 },
     steering: { at: { x: 0.36, y: 0.9, z: -0.23 }, tilt: 24, ratio: 2.8 },
     plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.4, 0], [-1.2, 0], [-1.2, 0.4], [-1.5, 0.585], [-1.66, 0.6], [-1.75, 0.725], [-2.4, 0.725]],
+      'bumper-rear': [[2.4, 0], [1.2, 0], [1.2, 0.42], [1.5, 0.535], [2.4, 0.535]],
+    },
     colours: [
       SILVER, GRAPHITE, BLACK, WHITE, NAVY,
       paint('flame red', '#a3130f', 0, 4), paint('sky blue', '#3f6f97', 1, 3), paint('lagoon', '#11595c', 1, 2), paint('mustard', '#b98312', 0, 1), paint('burgundy', '#4a0d16', 1, 2),
@@ -81,6 +94,10 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     beam: { x: 0.57, y: 0.68, z: -2.33 },
     steering: { at: { x: 0.38, y: 0.92, z: -0.14 }, tilt: 24, ratio: 2.65 },
     plates: 'prefix',
+    bumpers: {
+      'bumper-front': [[-2.7, 0], [-1.3, 0], [-1.3, 0.42], [-1.65, 0.565], [-2.7, 0.565]],
+      'bumper-rear': [[2.7, 0], [1.3, 0], [1.3, 0.42], [1.65, 0.585], [2.7, 0.585]],
+    },
     colours: [
       paint('silver', '#a3a49f', 1, 3), BLACK, NAVY,
       paint('racing green', '#0f2a1d', 1, 4), paint('maroon', '#4c1015', 1, 4), paint('champagne', '#8d8067', 1, 3), paint('steel blue', '#4b6076', 1, 3), paint('white', '#d3d1c6', 0, 2), paint('red', '#8c1713', 0, 1),
@@ -98,6 +115,10 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     beam: { x: 0.69, y: 0.84, z: -2.55 },
     steering: { at: { x: 0.46, y: 1.17, z: -1.11 }, tilt: 38, ratio: 2.65 },
     plates: 'prefix',
+    bumpers: {
+      'bumper-front': [[-2.9, 0], [-1.5, 0], [-1.5, 0.5], [-1.9, 0.685], [-2.9, 0.685]],
+      'bumper-rear': [[2.9, 0], [2.02, 0], [2.02, 0.52], [2.9, 0.52]],
+    },
     colours: [
       { ...WHITE, share: 14 }, SILVER, NAVY, GRAPHITE,
       paint('post red', '#96150f', 0, 2), paint('depot blue', '#1c4f86', 0, 3), paint('works yellow', '#c79210', 0, 1), paint('council green', '#1d4b34', 0, 1),
