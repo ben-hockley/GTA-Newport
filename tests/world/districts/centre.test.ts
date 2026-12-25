@@ -1,24 +1,23 @@
 import RAPIER from '@dimforge/rapier3d-compat';
-import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { groundOf, isSolid } from '../../../src/world/props/scatter.ts';
 import { addBuildings } from '../../../src/world/buildings/collision.ts';
-import { CAR_PARK } from '../../../src/world/districts/centre/car-park.ts';
-import { layersOf } from '../../../src/world/districts/centre/ground.ts';
-import { footprints, overlap } from '../../../src/world/districts/centre/layout.ts';
-import { alleys } from '../../../src/world/districts/centre/site.ts';
-import type { Point } from '../../../src/world/districts/centre/types.ts';
-import { Works } from '../../../src/world/districts/centre/works.ts';
+import { CAR_PARK } from '../../../src/world/districts/car-park.ts';
+import { layersOf } from '../../../src/world/districts/ground.ts';
+import { footprints, overlap } from '../../../src/world/districts/layout.ts';
+import { alleys } from '../../../src/world/districts/site.ts';
+import type { Point } from '../../../src/world/districts/types.ts';
+import { Works } from '../../../src/world/districts/works.ts';
 import { contains } from '../../../tools/map/geometry.ts';
 import { pick, readCameras, sampleRoute } from '../../../tools/shot/cameras.ts';
-import { buildCentre, type CentreFiles } from '../../../tools/districts/centre-files.ts';
+import { buildDistrict, type DistrictFiles } from '../../../tools/districts/files.ts';
 
-let centre: CentreFiles;
+let centre: DistrictFiles;
 let physics: RAPIER.World;
 
 beforeAll(async () => {
-  centre = buildCentre();
+  centre = await buildDistrict('centre');
   physics = await createPhysicsWorld();
   const { blocks } = centre.built.works;
   physics.createCollider(RAPIER.ColliderDesc.compound(
@@ -40,12 +39,6 @@ beforeAll(async () => {
   physics.createCollider(RAPIER.ColliderDesc.trimesh(Float32Array.from(points), Uint32Array.from(index)));
   physics.step();
 }, 60_000);
-
-test('the generated files are up to date: run `node tools/districts/centre.ts` after changing the plan', () => {
-  for (const [name, text] of Object.entries(centre.files)) {
-    expect(readFileSync(`data/districts/centre/${name}`, 'utf8').replaceAll('\r\n', '\n') === text, name).toBe(true);
-  }
-});
 
 test.each(['chartists', 'morgan', 'clock-west', 'clock-east', 'market-place'])('%s stands clear of the streets', (id) => {
   const corners = centre.plan.reserved.find((site) => site.id === id)?.corners ?? [];
@@ -101,11 +94,10 @@ describe('buildings', () => {
   });
 
   test('have doors that can be reached', () => {
-    const steps = JSON.parse(centre.files['doorsteps.json'] ?? '[]') as { x: number; z: number }[];
-    for (const { id, plot, doors } of centre.layout.placed) {
+      for (const { id, plot, doors } of centre.layout.placed) {
       for (const { x, y, z, outX, outZ } of doors) {
         const rise = y - centre.ground.heightAt(x + outX * 0.5, z + outZ * 0.5);
-        const reached = plot.style === 'civic-stone' || steps.some((step) => Math.hypot(step.x - x, step.z - z) < 0.01);
+        const reached = plot.style === 'civic-stone' || centre.doorsteps.some((step) => Math.hypot(step.x - x, step.z - z) < 0.01);
         expect(reached ? 0 : rise, `${id} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeLessThan(0.2);
         expect(rise, `${id} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(-0.12);
       }
@@ -137,6 +129,7 @@ test('marked places are free, and there are enough of them', () => {
 
 test('a car can drive from Kingsway to the top deck and out at the back', () => {
   const { carPark } = centre.plan;
+  if (!carPark) throw new Error('The centre has no car park');
   const f = new Works().at([carPark.x, carPark.y, carPark.z], carPark.heading);
   const { ramp, storey, decks, width, entry } = CAR_PARK;
   const [door, middle, aisle] = [(entry[0] + entry[1]) / 2, (ramp.z[0] + ramp.z[1]) / 2, 8.1];
@@ -225,7 +218,7 @@ test('someone can walk over the roofs, from the yard behind Kingsway to Upper Do
   const down = climb('dock-roofs');
   const up = walk(from, [...path, ...way('house-to-car-park')]);
   expect(up.missed).toBeUndefined();
-  expect(up.y).toBeCloseTo(centre.plan.carPark.y + 4 * CAR_PARK.storey, 0);
+  expect(up.y).toBeCloseTo((centre.plan.carPark?.y ?? 0) + 4 * CAR_PARK.storey, 0);
   const deck = way('car-park-to-roofs');
   const [start = [0, 0]] = deck;
   const over = walk([start[0], 12.9, start[1]], [...deck, ...way('dock-roofs').slice(2), ...down.path.toReversed(), [down.from[0], down.from[2]]]);

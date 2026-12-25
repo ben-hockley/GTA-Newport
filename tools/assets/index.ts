@@ -37,7 +37,7 @@ async function main(): Promise<number> {
   }
   const unknown = positionals.filter((id) => !manifest.assets.some((asset) => asset.id === id));
   if (unknown.length > 0) {
-    console.error(`Not in assets/manifest.json: ${unknown.join(', ')}`);
+    console.error(`Not in assets/manifest.json or assets/landmarks/<folder>/manifest.json: ${unknown.join(', ')}`);
     return 1;
   }
 

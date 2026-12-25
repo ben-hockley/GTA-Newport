@@ -171,7 +171,7 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/art-direction.md](docs/art-direction.md) describes the look of the game and lists its materials. With the game running, <http://localhost:5173/dev/materials> shows them.
 
-[docs/centre.md](docs/centre.md) explains how the city centre is laid out and how to change it: edit `data/districts/centre/plan.json`, then run `node tools/districts/centre.ts`.
+[docs/centre.md](docs/centre.md) explains how the city centre is laid out and how to change it: edit `data/districts/centre/plan.json`, then run `node tools/districts/build.ts centre`. [docs/districts.md](docs/districts.md) explains how to add another district.
 
 [docs/transporter.md](docs/transporter.md) explains the Transporter Bridge: how its gondola runs, and how to draw thin steel that does not flicker.
 

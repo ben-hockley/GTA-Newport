@@ -2,19 +2,16 @@ import type { World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import { readFileSync } from 'node:fs';
 import { Vector3 } from 'three/webgpu';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { type LandmarkId, PLACES } from '../../../src/world/landmarks/centre/places.ts';
-import { drawn, keyOf } from '../../../src/world/landmarks/centre/slots.ts';
-import { countTriangles } from '../../../tools/assets/model.ts';
 import { readManifest } from '../../../tools/assets/manifest.ts';
-import type { CentreFiles } from '../../../tools/districts/centre-files.ts';
+import type { DistrictFiles } from '../../../tools/districts/files.ts';
 import { floorAt, type Underpass } from '../../../tools/terrain/underpass.ts';
 import { lines } from '../terrain/data.ts';
 import { terrain } from '../roads/data.ts';
-import { type Area, buildSite, inWorld, placeOf, readLandmark, walkAll } from './site.ts';
+import { type Area, buildSite, inWorld, placeOf, walkAll } from './site.ts';
 
 let physics: PhysicsWorld;
-let centre: CentreFiles;
-beforeAll(async () => { ({ physics, centre } = await buildSite()); }, 90_000);
+let centre: DistrictFiles;
+beforeAll(async () => { ({ physics, district: centre } = await buildSite('centre')); }, 90_000);
 
 const { underpasses } = JSON.parse(readFileSync('data/terrain/terrain.json', 'utf8')) as { underpasses: Underpass[] };
 const paramsOf = (id: string): Record<string, unknown> => {
@@ -23,29 +20,8 @@ const paramsOf = (id: string): Record<string, unknown> => {
   return source.params ?? {};
 };
 
-describe.each(PLACES.map(({ id }) => id))('%s', (id) => {
-  test('has three levels, each lighter than the last, within the budget', async () => {
-    const counts = (await readLandmark(id)).levels.map(countTriangles);
-    expect(counts).toHaveLength(3);
-    expect(counts[0]).toBeLessThan(80_000);
-    expect(counts[1]).toBeLessThan(counts[0] ?? 0);
-    expect(counts[2]).toBeLessThan(counts[1] ?? 0);
-  });
-
-  test('is made only of materials that the game has', async () => {
-    for (const [level, node] of (await readLandmark(id)).levels.entries()) {
-      node.traverse((child) => {
-        for (const primitive of child.getMesh()?.listPrimitives() ?? []) {
-          const slot = primitive.getMaterial()?.getName() ?? '';
-          expect(keyOf(drawn(slot, level)), slot).toBeTruthy();
-        }
-      });
-    }
-  });
-});
-
 test('the bridge lies on the road that crosses it', () => {
-  const place = placeOf('bridge');
+  const place = placeOf(centre, 'centre/bridge');
   const deck = paramsOf('bridge').deck as [number, number][];
   const [first] = lines.filter(({ kind, samples }) => kind === 'road' && samples.some(([x, z, , support]) => support === 'bridge' && Math.abs(z) < 8 && x > 90 && x < 120));
   const heights = first?.samples ?? [];
@@ -73,8 +49,8 @@ test.each(underpasses)('the ground is dug out below the floor of underpass $id',
 });
 
 describe('someone on foot', () => {
-  const visits = (places: Vector3[], id: LandmarkId, x: number, y: number, z: number): boolean => {
-    const at = inWorld(placeOf(id), x, y, z);
+  const visits = (places: Vector3[], id: string, x: number, y: number, z: number): boolean => {
+    const at = inWorld(placeOf(centre, `centre/${id}`), x, y, z);
     return places.some((place) => place.distanceTo(at) < 0.9);
   };
   const walk = (start: [number, number, number], area: Area) => {

@@ -1,19 +1,19 @@
 # The city centre
 
-High Street, Westgate Square, Commercial Street, Upper Dock Street, Kingsway, Friars Walk and John Frost Square, with the streets around them. `data/districts/centre/plan.json` says what stands where, by hand. `src/world/districts/centre/` turns it into buildings, ground and structures when the game starts.
+High Street, Westgate Square, Commercial Street, Upper Dock Street, Kingsway, Friars Walk and John Frost Square, with the streets around them. `data/districts/centre/plan.json` says what stands where, by hand. `node tools/districts/build.ts centre` turns it into buildings, ground and structures. [districts.md](districts.md) explains what all districts share.
 
 ## Change it
 
-1. Edit `data/districts/centre/plan.json`. `types.ts` explains every field.
-2. Run `node tools/districts/centre.ts`. It takes 5 seconds, writes the four files below and prints what does not fit: buildings that had no room, buildings in the way and props that stand in something.
+1. Edit `data/districts/centre/plan.json`. `src/world/districts/types.ts` explains every field.
+2. Run `node tools/districts/build.ts centre`. It takes about 10 seconds, writes the files below and prints what does not fit: buildings that had no room, buildings in the way and props that stand in something.
 3. Run `npx vitest run tests/world/districts`.
 
 | Generated file | What it holds |
 | --- | --- |
 | `buildings.json` | A plot for each building. Fitting them takes too long to do at every start |
-| `doorsteps.json` | Steps for doors above a sloping pavement |
 | `props.json` | Changes to the rules' props, as in [props.md](props.md). Everything in a doorway or a wall is cleared |
 | `spots.json` | Marked places, for other systems |
+| `near.bin`, `far.bin`, `landmarks.bin` | Ground, structures and steps at doors, and what is drawn from far away. [districts.md](districts.md#near-and-far) |
 
 Distances along a street (`from`, `to`, `gaps`) are metres from the road's first node in `data/map/roads.json`. Turns are degrees clockwise from north.
 
@@ -74,15 +74,15 @@ Newport Castle, Newport Bridge, the Steel Wave, the station, Newport Market with
 
 | To change | Edit | Then run |
 | --- | --- | --- |
-| A model | `tools/blender/landmarks/` | `npm run assets -- landmark-castle`, for example |
-| Where one stands | `PLACES` in `src/world/landmarks/centre/places.ts`, and `reserved` in `plan.json` | `node tools/districts/centre.ts` |
+| A model | `tools/blender/landmarks/` | `npm run assets -- landmark-castle`, for example, then `node tools/districts/build.ts centre` |
+| Where one stands | `data/districts/centre/landmarks.json`, and `reserved` in `plan.json` | `node tools/districts/build.ts centre` |
 | How a statue's people stand | `tools/landmarks/figures.ts` | `node tools/landmarks/figures.ts`, then the models `landmark-chartists` and `landmark-morgan` |
-| An underpass | `underpasses` in `data/terrain/terrain.json`, and the same floor in the params of its model in `assets/manifest.json` | `npm run terrain:build`, then the model |
+| An underpass | `underpasses` in `data/terrain/terrain.json`, and the same floor in the params of its model in `assets/landmarks/centre/manifest.json` | `npm run terrain:build`, then the model |
 | The mural | `tools/landmarks/mural.ts` | `node tools/landmarks/mural.ts` |
 
 - **`reserved`** lists the sites in `plan.json`. No building or prop is put there.
-- A part's material name says how it is drawn: see `slots.ts`. The names are the game's shared materials with a colour, and a few for glass and lights.
-- Each model has three levels, which change at 45 m and 170 m. All landmarks are drawn together, with one call for each material and one for their shadows, so another landmark costs triangles but hardly any calls. Reuse the materials that others have.
+- A part's material name says how it is drawn: see `src/world/landmarks/slots.ts`. The names are the game's shared materials with a colour, and a few for glass and lights.
+- Each model has three levels, which change at 45 m and 170 m. All landmarks of a district are drawn together, with one call for each material and one for their shadows, so another landmark costs triangles but hardly any calls. Reuse the materials that others have.
 - `tests/world/landmarks/` walks through the market and its passage, the arcade, the steps of Friars Walk, the castle and both underpasses with the player's own body. It fails if a place that can be reached has no way out on foot.
 
 The trench of an underpass is dug into the terrain under the road as well, because the terrain cannot have holes. The road above has its own collider.

@@ -8,13 +8,14 @@ import { collisionGroups } from '../../../engine/layers.ts';
 import { SystemOrder, systems } from '../../../engine/registry.ts';
 import { type SoundHandle, sounds, type StepSurface } from '../../../engine/sounds.ts';
 import { river } from '../../water/index.ts';
-import { lanterns, type Part } from '../centre/shapes.ts';
+import { loadModel } from '../load.ts';
+import type { Model } from '../read.ts';
+import { lanterns, type Part } from '../shapes.ts';
 import { bridgeLines, gondolaLines } from './cables.ts';
 import { type Bank, Crossing } from './crossing.ts';
 import { AT, CALLS, DECK, DESK, END, GIRDER, KERB, LONG, ROAD, STOP, TOWER, WALK, WIDE } from './frame.ts';
 import { GondolaBody } from './gondola-body.ts';
 import { createLines } from './lines.ts';
-import { loadModel, type Model } from './load.ts';
 import { BridgeLooks } from './looks.ts';
 import { Copies, Piece } from './piece.ts';
 
@@ -58,7 +59,7 @@ class TransporterBridge implements System {
     this.#world = world;
     const looks = new BridgeLooks();
     this.#looks = looks;
-    const [tower, boom, gondola, gate, west, east] = await Promise.all((['tower', 'boom', 'gondola', 'gate', 'west', 'east'] as const).map(loadModel)) as [Model, Model, Model, Model, Model, Model];
+    const [tower, boom, gondola, gate, west, east] = await Promise.all((['tower', 'boom', 'gondola', 'gate', 'west', 'east'] as const).map((name) => loadModel(`transporter/${name}`))) as [Model, Model, Model, Model, Model, Model];
     this.#bridge.name = 'transporter bridge';
     this.#bridge.position.set(...AT);
     const stand = async (name: string, model: Model, surface: StepSurface, x = 0, turned = false): Promise<void> => {

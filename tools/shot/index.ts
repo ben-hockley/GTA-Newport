@@ -16,7 +16,8 @@ const HELP = `Takes pictures of the game and saves them in .shots/
 
   npm run shot -- --cam old-green --time 17:30 --weather rain
 
-  --cam <names>       Cameras from data/cameras.json, separated by commas, or all. Default: old-green
+  --cam <names>       Cameras from data/cameras.json and data/districts/<id>/cameras.json,
+                      separated by commas, or all. Default: old-green
   --pos <x,y,z>       A camera position to use instead of --cam. Needs --target
   --target <x,y,z>    What that camera looks at
   --time <hh:mm>      Time of day

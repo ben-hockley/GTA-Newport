@@ -1,5 +1,5 @@
-/** Reads the named cameras and benchmark routes in `data/cameras.json`. */
-import { readFileSync } from 'node:fs';
+/** Reads the named cameras and benchmark routes in `data/cameras.json`, and the cameras of each district. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { CameraPose, Point } from './pose.ts';
 
@@ -15,7 +15,21 @@ export interface CameraFile {
 }
 
 export function readCameras(root: string): CameraFile {
-  return JSON.parse(readFileSync(path.join(root, 'data/cameras.json'), 'utf8')) as CameraFile;
+  const read = (file: string): Partial<CameraFile> => JSON.parse(readFileSync(path.join(root, file), 'utf8')) as Partial<CameraFile>;
+  const { cameras = {}, routes = {} } = read('data/cameras.json');
+  const all: CameraFile = { cameras: { ...cameras }, routes: { ...routes } };
+  const folder = path.join(root, 'data/districts');
+  for (const id of existsSync(folder) ? readdirSync(folder).sort() : []) {
+    const file = `data/districts/${id}/cameras.json`;
+    if (!existsSync(path.join(root, file))) continue;
+    const own = read(file);
+    for (const kind of ['cameras', 'routes'] as const) {
+      const taken = Object.keys(own[kind] ?? {}).find((name) => Object.hasOwn(all[kind], name));
+      if (taken !== undefined) throw new Error(`${file}: another file has "${taken}" in its ${kind} already. Start the name with the district's.`);
+      Object.assign(all[kind], own[kind]);
+    }
+  }
+  return all;
 }
 
 /** Looks up a name and, if it is missing, fails with the names there are. */
