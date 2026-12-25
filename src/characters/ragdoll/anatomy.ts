@@ -37,7 +37,7 @@ const limb = (side: 'Left' | 'Right', mirror: 1 | -1): Part[] => {
   return [
     { name: `${side} arm`, bone: arm, joint: arm, parent: 1, hit: 'arm', shapes: [{ from: arm, to: forearm, radius: 0.045, mass: 2.2 }], bends: [[-1.2, 1.5], both([-1.1, 0.7]), both([-1.5, 0.75])] },
     { name: `${side} forearm`, bone: forearm, joint: forearm, parent: first, hit: 'arm', shapes: [{ from: forearm, to: hand, beyond: 0.1, radius: 0.038, mass: 1.8 }], hinge: 'elbow' },
-    { name: `${side} thigh`, bone: thigh, joint: thigh, parent: 0, hit: 'leg', shapes: [{ from: thigh, to: shin, radius: 0.072, mass: 8 }], bends: [[-0.4, 1.3], both([-0.45, 0.45]), both([-0.6, 0.2])] },
+    { name: `${side} thigh`, bone: thigh, joint: thigh, parent: 0, hit: 'leg', shapes: [{ from: thigh, to: shin, radius: 0.072, mass: 8 }], bends: [[-0.2, 1.3], both([-0.45, 0.45]), both([-0.6, 0.2])] },
     {
       name: `${side} shin`, bone: shin, joint: shin, parent: first + 2, hit: 'leg', hinge: 'knee',
       shapes: [{ from: shin, to: foot, radius: 0.052, mass: 3.4 }, { from: foot, to: toe, beyond: 0.03, radius: 0.036, mass: 0.6 }],
@@ -53,7 +53,7 @@ export const PARTS: readonly Part[] = [
   {
     name: 'chest', bone: SPINE2, joint: SPINE1, parent: 0, hit: 'torso',
     shapes: [{ from: SPINE2, to: [0, 0.13, -0.03], radius: 0.125, mass: 20 }, { from: SPINE1, to: [0, 0.03, -0.02], radius: 0.112, mass: 6 }],
-    bends: [[-0.95, 0.35], [-0.5, 0.5], [-0.4, 0.4]],
+    bends: [[-0.8, 0.12], [-0.5, 0.5], [-0.4, 0.4]],
   },
   { name: 'head', bone: HEAD, joint: NECK, parent: 1, hit: 'head', shapes: [{ from: HEAD, to: [0, 0.13, -0.02], radius: 0.088, mass: 5 }], bends: [[-0.6, 0.6], [-0.9, 0.9], [-0.45, 0.45]] },
   ...limb('Left', 1),
@@ -61,4 +61,4 @@ export const PARTS: readonly Part[] = [
 ];
 
 /** Radians that a hinge bends, from straight. */
-export const HINGES: Readonly<Record<'knee' | 'elbow', Range>> = { knee: [0.02, 2.3], elbow: [0.02, 2.4] };
+export const HINGES: Readonly<Record<'knee' | 'elbow', Range>> = { knee: [0.02, 1.9], elbow: [0.02, 2.4] };

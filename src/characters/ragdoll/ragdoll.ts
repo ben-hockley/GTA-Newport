@@ -20,10 +20,10 @@ const STILL = 0.22;
 const STIFF = { living: 3.2, dead: 0.7 } as const;
 /**
  * Limp people do not sit up or stay arched over their own legs, but joints that have reached their ends can hold them so.
- * Metres that the chest or the pelvis is then above the lowest part, how hard it is tipped over in m/s², and for how many
- * seconds at most: on a step or a car they may lie like that.
+ * Metres that the chest or the pelvis is then above the lowest part, radians that the back is bent of someone face down,
+ * how hard they are tipped over in m/s², and for how many seconds at most: on a step or a car they may lie like that.
  */
-const PROPPED = { chest: 0.22, pelvis: 0.2, tip: 7, most: 1.6 } as const;
+const PROPPED = { chest: 0.22, pelvis: 0.2, bent: 0.45, tip: 11, most: 1.6 } as const;
 /** Metres below the ground at which a body is lifted out again. */
 const SUNK = 0.25;
 const GROUPS = collisionGroups('ragdolls');
@@ -288,9 +288,15 @@ export class Ragdoll {
     if (this.#tipped > PROPPED.most) return 0;
     let low = Infinity;
     for (const body of this.bodies) low = Math.min(low, body.worldCom().y);
-    if (chest.worldCom().y - low < PROPPED.chest && pelvis.worldCom().y - low < PROPPED.pelvis) return 0;
+    p.copy(chest.rotation());
+    // Face down with the back bent, they are on their knees and forehead.
+    const [ahead, up] = [a.set(0, 0, -1).applyQuaternion(p), b.set(0, 1, 0).applyQuaternion(p)];
+    q.copy(pelvis.rotation());
+    const bent = Math.atan2(up.dot(c.set(0, 0, -1).applyQuaternion(q)), up.dot(d.set(0, 1, 0).applyQuaternion(q)));
+    const curled = ahead.y < -0.45 && bent > PROPPED.bent;
+    if (!curled && chest.worldCom().y - low < PROPPED.chest && pelvis.worldCom().y - low < PROPPED.pelvis) return 0;
     if (this.#side) return this.#side;
-    a.set(1, 0, 0).applyQuaternion(p.copy(chest.rotation()));
+    a.set(1, 0, 0).applyQuaternion(p);
     // The way they lean already.
     return a.y > 0 ? -1 : 1;
   }
