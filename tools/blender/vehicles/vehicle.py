@@ -55,12 +55,17 @@ def simplified(parts, triangles, rough):
 def straightened(points, normals, faces, slots, lamps, uv):
     """Panels whose corner was joined with the fold beside it get a corner of their own, which faces the way they do.
 
-    Otherwise the fold's normal and its darkness spread over the panel as a spike.
+    Otherwise the fold's normal and its darkness spread over the panel as a spike. The folds themselves are narrower than
+    4 mm and stay as they are.
     """
-    way = unit(np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]]))
+    corners = points[faces]
+    way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    longest = np.linalg.norm(corners - np.roll(corners, 1, axis=1), axis=2).max(axis=1)
+    wide = np.linalg.norm(way, axis=1) > 0.004 * longest
+    way = unit(way)
     along = np.einsum("fci,fi->fc", normals[faces], way)
-    good = along > 0.85
-    wrong = (along < 0.6) & good.any(axis=1)[:, None] & np.isin(slots[faces[:, 0]], OUTSIDE)[:, None]
+    good = along > 0.9
+    wrong = (along < 0.8) & (wide & good.any(axis=1))[:, None] & np.isin(slots[faces[:, 0]], OUTSIDE)[:, None]
     face, corner = np.nonzero(wrong)
     if len(face) == 0:
         return points, normals, faces, slots, lamps, uv

@@ -361,12 +361,13 @@ def police_marks(mesh, shape, detail):
     add(*blob(lambda p: soft_box(p, at + (0, 0.088, 0), (0.165, 0.032, 0.12), 0.02), at + (-0.22, 0.03, -0.18), at + (0.22, 0.16, 0.18), size), "clear")
     if detail > 1:
         return
-    lettering(mesh, "bonnet", "heddlu", "sign-white", on_bonnet(shape, 0, -1.5), (0.92, 0.23), (8, 3))
-    lettering(mesh, "body", "police", "sign-white", on_tail(shape, 0, 0.475), (0.78, 0.145), (12, 5))
+    lettering(mesh, "bonnet", "heddlu", "sign-white", on_bonnet(shape, 0, -1.5), (1.02, 0.25), (8, 3))
+    lettering(mesh, "body", "heddlu", "sign-white", on_tail(shape, 0, 0.475), (0.78, 0.155), (12, 5))
+    # For whoever follows it, and for the camera, which look down on the roof.
+    lettering(mesh, "body", "heddlu", "sign-white", lambda u, v: shape.on_top(u, 0.86 - v, 1.0), (0.98, 0.27), (10, 4))
     for sign, name in ((1, "right"), (-1, "left")):
-        words = ("heddlu", "police") if sign > 0 else ("police", "heddlu")
-        lettering(mesh, f"door-front-{name}", words[0], "sign-white", on_flank(shape, -0.22, 0.42, sign), (0.7, 0.13), (10, 4))
-        lettering(mesh, f"door-rear-{name}", words[1], "sign-white", on_flank(shape, 0.62, 0.42, sign), (0.56, 0.105), (8, 4))
+        lettering(mesh, f"door-front-{name}", "heddlu", "sign-white", on_flank(shape, -0.22, 0.415, sign), (0.84, 0.158), (12, 5))
+        lettering(mesh, f"door-rear-{name}", "police", "sign-white", on_flank(shape, 0.62, 0.42, sign), (0.52, 0.1), (8, 4))
 
 
 POLICE["style"]["extras"] = police_marks
