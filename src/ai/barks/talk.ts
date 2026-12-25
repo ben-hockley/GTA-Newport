@@ -77,7 +77,7 @@ export class Talks implements BarkSource {
   say(who: EntityId, about: Occasion): boolean {
     const body = this.#world.get(who, 'transform');
     if (!body) return false;
-    const { matters, chance, rest, loud = false, speaker, hours: [opens = 0, closes = 24] = [] } = OCCASIONS[about];
+    const { matters, chance, rest, loud = false, speaker, hours } = OCCASIONS[about];
     const moment = this.#moment;
     const { seconds, hour } = moment;
     const duty = matters >= DUTY;
@@ -86,7 +86,7 @@ export class Talks implements BarkSource {
     const ear = this.#world.camera.camera.position;
     const far = Math.hypot(position.x - ear.x, position.y - ear.y, position.z - ear.z);
     if (!duty && far > (loud ? REACH.loud : REACH.calm)) return false;
-    if (hour < opens || hour >= closes) return false;
+    if (hours && (hour < (hours[0] ?? 0) || hour >= (hours[1] ?? 24))) return false;
     if ((this.#rested.get(about) ?? 0) > seconds) return false;
     // Small talk waits until it is quiet.
     if (calm && (this.#all.length > 0 || this.#peace > seconds)) return false;

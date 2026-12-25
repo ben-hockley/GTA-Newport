@@ -37,7 +37,7 @@ WHISPER = ("Systran/faster-whisper-small.en", "d1d751a5f8271d482d14ca55d9e2deeeb
 PIPER = ("rhasspy/piper-voices", "6f75de497640247e030d7607ac2a5fe335b6f8e9", "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx")
 RATE = 24000
 # How much of a line has to be heard before it is good enough, and how often to try.
-ALIKE, TRIES = 0.88, 4
+ALIKE, TRIES = 0.93, 5
 NUMBERS = {"£4": "four pounds", "£80": "eighty quid", "11": "eleven", "200": "two hundred", "190": "one hundred and ninety", "300": "three hundred",
            "17": "seventeen", "30": "thirty", "12": "twelve", "10": "ten", "15": "fifteen", "18": "eighteen", "40": "forty", "2": "two", "8": "eight", "1": "one", "3": "three", "4": "four", "5": "five"}
 # As the model has to read them to say them right. It has never heard of these.

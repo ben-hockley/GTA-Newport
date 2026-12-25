@@ -62,7 +62,7 @@ The first run downloads 1.4 GB of recordings and 4 GB of speech models, and need
 | The voices | One recording each of eight people from Wales, from [Google's recordings of English dialects](https://www.openslr.org/83/) (CC BY-SA 4.0). `tools/voices/casting.json` says who is who |
 | English | [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) (MIT) reads the line in that voice, with more feeling if it is shouted |
 | Welsh | [Piper's Bangor University voices](https://huggingface.co/rhasspy/piper-voices/tree/main/cy/cy_GB/bu_tts) (CC BY) say it, and Chatterbox gives it the voice |
-| Check | [Whisper](https://huggingface.co/Systran/faster-whisper-small.en) (MIT) listens to English lines and writes down what it hears. If too little matches, the line is spoken again, up to four times, and the best is kept |
+| Check | [Whisper](https://huggingface.co/Systran/faster-whisper-small.en) (MIT) listens to English lines and writes down what it hears. If too little matches, the line is spoken again, up to five times, and the best is kept |
 
 Chatterbox marks what it makes with a watermark that cannot be heard. The finished clips are CC BY-SA 4.0, because the voices are.
 

@@ -14,7 +14,7 @@ const HURRY = 3.5;
 /** How likely each is to come up. */
 const TOPICS: readonly (readonly [Occasion, number])[] = [['place', 5], ['rain', 3], ['chat', 2], ['gulls', 1.5], ['rugby', 1]];
 
-/** Says something about whatever comes to mind. `phone` is one side of a call. */
+/** Lets someone talk about whatever comes to mind. */
 export function natter(who: EntityId, random: () => number): boolean {
   let left = random() * TOPICS.reduce((sum, [, share]) => sum + share, 0);
   const first = TOPICS.findIndex(([, share]) => (left -= share) <= 0);
