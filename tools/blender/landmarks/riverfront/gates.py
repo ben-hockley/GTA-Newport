@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from common import Model, Opening, build_levels, front, math, spread  # noqa: E402
 
-BRICK = "red-brick #8a4a38"
+BRICK = "red-brick #7f4f40"
 STONE = "bath-stone #9f988a"
 IRON = "painted-metal #1f2123"
 GOLD = "painted-metal #c79a35"

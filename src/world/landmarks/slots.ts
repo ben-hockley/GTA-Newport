@@ -29,6 +29,8 @@ const SPECIAL: Record<string, Special> = {
   'glass-stained': { kind: 'pane', colour: '#5560b0', alpha: 0.86, glow: [0.3, 0.8] },
   /** Cushions of thin plastic, which let the light of the hall out at night. */
   etfe: { kind: 'glow', colour: '#c3cbce', glow: [0, 0.3] },
+  /** White steel that floodlights pick out at night. */
+  'steel-floodlit': { kind: 'glow', colour: '#ccd2d5', glow: [0, 0.07] },
   'light-lantern': { kind: 'glow', colour: '#ffe3b8', glow: [0.12, 4] },
   'light-tube': { kind: 'glow', colour: '#fff1d6', glow: [1.2, 3] },
   'light-sign': { kind: 'glow', colour: '#e6e1d2', glow: [0.3, 0.8] },

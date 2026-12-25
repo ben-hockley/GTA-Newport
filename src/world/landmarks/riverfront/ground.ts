@@ -35,7 +35,7 @@ const SEAT = 0.52;
 const GANGWAY = 0.75;
 
 const BANKS: readonly Bank[] = [
-  { place: 'east', front: 37.4, deep: 0.74, low: 1.36, rise: 0.36, rows: 12, from: -52, to: 52, gangways: [-39, -26, -13, 0, 13, 26, 39], standing: false, full: 0.78 },
+  { place: 'east', front: 38.14, deep: 0.74, low: 1.72, rise: 0.36, rows: 11, from: -52, to: 52, gangways: [-39, -26, -13, 0, 13, 26, 39], standing: false, full: 0.78 },
   { place: 'west', front: 42.6, deep: 0.78, low: 3.12, rise: 0.42, rows: 9, from: -31, to: 47, gangways: [-20, -6, 8, 22, 36], standing: false, full: 0.82 },
   { place: 'west', front: 37.4, deep: 0.62, low: 0.3, rise: 0.2, rows: 7, from: -31, to: 47, gangways: [], standing: true, full: 0.55 },
   { place: 'north', front: 62, deep: 0.8, low: 0.3, rise: 0.24, rows: 8, from: -34, to: 33, gangways: [], standing: true, full: 0.45 },

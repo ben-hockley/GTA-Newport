@@ -12,13 +12,13 @@ from common import Model, build_levels  # noqa: E402
 
 WHITE = "painted-metal #c9ced0"
 RED = "painted-metal #7d2323"
-LONG = 7.25
+LONG = 8.0
 
 
 def steel(m: Model) -> None:
     # The posts bend outwards at the foot and back over the walk at the top.
     line = [(0.0, -0.12), (0.14, 0.25), (0.19, 0.6), (0.13, 0.92), (-0.04, 1.2)]
-    count = 5
+    count = 6
     for i in range(count + 1):
         x = -LONG / 2 + LONG * i / count
         if i == count:

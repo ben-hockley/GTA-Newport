@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from common import Model, Opening, build_levels, front, slab, spread  # noqa: E402
 
-BRICK = "red-brick #7f4c3c"
+BRICK = "red-brick #7b5748"
 RENDER = "render #d9d5ca"
-WOOD = "timber-painted #8a6a4a"
+WOOD = "timber-painted #7d6b58"
 PAINT = "painted-metal #3a3f44"
 RAIL = "painted-metal #b9bec1"
 ZINC = "painted-metal #7f8a8f"

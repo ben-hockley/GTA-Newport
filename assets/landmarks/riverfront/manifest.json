@@ -189,13 +189,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/cinema.glb",
       "built": {
-        "key": "98b78b7dd7d2662514a67383e9af06b4f640502a5b39b493343e3f8fb16f5c63",
+        "key": "8b34cbf643e0b0d76e4fbe9c6efc453f9afbb55672256830d8d5c84df3d64d0c",
         "triangles": [3825, 2229, 522],
         "files": [
           {
             "path": "assets/landmarks/riverfront/cinema.glb",
-            "bytes": 203984,
-            "sha256": "562905b9925cf67222ef03a211c763b908f941ff3ee9d09023bd794baae1adf8"
+            "bytes": 203980,
+            "sha256": "b36dcde5d9905b19b29df4887ccbf869ceb9a7d7516c282147cc78af4edc081c"
           }
         ]
       }
@@ -227,13 +227,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/clarence-row.glb",
       "built": {
-        "key": "5304ddaf0b82a42d35aa2e0a45653823ce5dd47a2fa12f2d92a751b9a6ff6f51",
+        "key": "432936889764a392baaeb84f7e8fde7ba64ec72837313e7a87d5946c0c2030b8",
         "triangles": [12366, 4201, 584],
         "files": [
           {
             "path": "assets/landmarks/riverfront/clarence-row.glb",
-            "bytes": 395096,
-            "sha256": "305d28143b5c45cd5153f686007b63783e4d7b33f968a049617799994155c316"
+            "bytes": 395108,
+            "sha256": "8194997171265020d12396efe114e2a6604d08a69e6573fbc47ca0d40c2199f7"
           }
         ]
       }
@@ -265,13 +265,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/flats.glb",
       "built": {
-        "key": "9519655a13f0e98e5f666d73507a559cdff2651355da81e826ee6615a56afa01",
+        "key": "6355f3bcceaac5c5bd1e7a04c5fb14ea856b24070f2c4da03a8e2993772c5685",
         "triangles": [9638, 4278, 864],
         "files": [
           {
             "path": "assets/landmarks/riverfront/flats.glb",
             "bytes": 301368,
-            "sha256": "aba765f8bdf55933feff233c946fff7a15c6897d2b36cbd79de3a634b3a3ec08"
+            "sha256": "c46abfe7dbfbfe34ffde0248ea99ca458dda4c5b0eab980ed5bfa4ea82fac585"
           }
         ]
       }
@@ -303,13 +303,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/footbridge.glb",
       "built": {
-        "key": "86cf3044c0ea626b7416ce2dda484506b067835101c58a6ebc0a085dace9084f",
+        "key": "a09f44db11daea33235c323d4162df560a1bbd0e98d02a2556fdff0026a0d7e7",
         "triangles": [12886, 5074, 1186],
         "files": [
           {
             "path": "assets/landmarks/riverfront/footbridge.glb",
-            "bytes": 336708,
-            "sha256": "269d7d7ac42e4b1fa21afe917ca37cbf7bd5d0756726a656189d5d49a7ade1d6"
+            "bytes": 340784,
+            "sha256": "e3414b18a6d693f43badd042f3a62702e2e168c35614461466f93cd839b673cb"
           }
         ]
       }
@@ -341,13 +341,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/gates.glb",
       "built": {
-        "key": "5cce0a3226dc6995b22c8f14d5f9fd4741a343eb7bd17c60d6a213da0eb1554a",
+        "key": "a560c95515cedc8646cdcbe77b2cb5e99a0320bc333d01e9f1f143ed3f9478a4",
         "triangles": [4988, 1530, 290],
         "files": [
           {
             "path": "assets/landmarks/riverfront/gates.glb",
             "bytes": 165564,
-            "sha256": "682051fea7a797858ab5016f6cbe518c8f88b2749216e3731a7ccbff86fe2e00"
+            "sha256": "64d0bad8dbbf0cf1d25812af7bf2ca37acf90364ef3acc9e98be227c58edd94f"
           }
         ]
       }
@@ -379,13 +379,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/institute.glb",
       "built": {
-        "key": "7e6eb52d5a8b0f60e0f83ba5c8e820eef9df9cdf8817bfaa527a2a65e890057d",
+        "key": "c3eac5389b45e3c7caf3d184af0e978d6dee11b16294687cd839e358da2f9434",
         "triangles": [12282, 4387, 813],
         "files": [
           {
             "path": "assets/landmarks/riverfront/institute.glb",
             "bytes": 472660,
-            "sha256": "28b36635aba9abc762565abf74307f10581a292701b26c0f1da1c1d891f6e03c"
+            "sha256": "a12817d0fb1df90503e45c5074df72ebd5c059c4bae46a120bb699259f2920f4"
           }
         ]
       }
@@ -485,7 +485,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [7.34, 1.36, 0.38],
+      "size": [8.09, 1.36, 0.38],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -497,13 +497,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/railing.glb",
       "built": {
-        "key": "7bf9d012626894b64cc4efcce6db078a42dc7c52072ab0ecd6aac4e431e409f5",
-        "triangles": [302, 204, 70],
+        "key": "50d344928eb60135e9e4d151076c808a6d62d3fe605087c2dc1dd7274d00b7c5",
+        "triangles": [344, 236, 80],
         "files": [
           {
             "path": "assets/landmarks/riverfront/railing.glb",
-            "bytes": 21000,
-            "sha256": "679264556e2b7ac3b660e9a6df902c48bc2e4a7f4240764cc96d168d94a7f654"
+            "bytes": 22924,
+            "sha256": "fee06881ca831f91915abc664fea51e5f7276338357f45aa4b78269026e55551"
           }
         ]
       }
@@ -526,7 +526,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [7.34, 1.27, 0.18],
+      "size": [8.09, 1.27, 0.18],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -538,13 +538,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/railing-red.glb",
       "built": {
-        "key": "f1892bcd16ef5f37bac3c5792c3b579105a18f787ceecd131245dcd736ca2391",
+        "key": "09d40ef11e879fb522fa1dcbe973397cdda7d6d22cb1e2530113b439c0627e00",
         "triangles": [668, 64, 56],
         "files": [
           {
             "path": "assets/landmarks/riverfront/railing-red.glb",
-            "bytes": 21800,
-            "sha256": "cd33b9cafdb6b3dbd0f1a0ae191a8ff81559629949ce1eb3f44f54d6871d31b9"
+            "bytes": 21748,
+            "sha256": "d9c62affac7da110c0fc35b10462c170d637df9cb199393ba1e9e1255122adc8"
           }
         ]
       }
@@ -577,13 +577,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/stand-east.glb",
       "built": {
-        "key": "7b4908dc00e231d9daaaf996a7efe372d3efcf3569f1977175bc635e3c8066b4",
-        "triangles": [18308, 3869, 496],
+        "key": "aa534587f4e8ade3cd94410b053f3f966093f29dbb41bc18215f7cdb84d89962",
+        "triangles": [17252, 3909, 558],
         "files": [
           {
             "path": "assets/landmarks/riverfront/stand-east.glb",
-            "bytes": 506644,
-            "sha256": "3558599a2e253ef1a3cec1d0b3e300273c66055d6a0ae0783045380a86b4ddab"
+            "bytes": 491708,
+            "sha256": "5d632b8ed9dbbbde2f432d6017ef8cef06bb70a802949fcff005b294c0065ccf"
           }
         ]
       }
@@ -654,13 +654,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/theatre.glb",
       "built": {
-        "key": "9680de49ab4246af00d5f4ed54265f61c93d18a5bb0981715f06b0d272519323",
-        "triangles": [2475, 1468, 340],
+        "key": "97279678d637e3ac03b30978715a6189491225064c42cdc0b576f4fc1d1a408c",
+        "triangles": [2547, 1540, 412],
         "files": [
           {
             "path": "assets/landmarks/riverfront/theatre.glb",
-            "bytes": 140128,
-            "sha256": "7a21cbff22a9d92f66714c2613d167376d7a52bdc2af4ef8e20e150c585e73ed"
+            "bytes": 145064,
+            "sha256": "34e679246ac8d3bb0ddf6fac801ad866e3945480c4e9190bdbf828274754bb57"
           }
         ]
       }

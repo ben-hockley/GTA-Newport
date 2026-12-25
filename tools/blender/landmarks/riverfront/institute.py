@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from common import Model, Opening, build_levels, cornice, front, math, segment, side, spread  # noqa: E402
 
-BRICK = "red-brick #8f4a38"
+BRICK = "red-brick #84513f"
 STONE = "bath-stone #c2b28e"
 GRANITE = "concrete-cast #8d8c88"
 SLATE = "slate-roof"

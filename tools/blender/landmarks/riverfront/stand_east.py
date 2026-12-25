@@ -25,7 +25,13 @@ def roof(x: float) -> float:
 def shape(m: Model) -> None:
     h = LONG / 2
     m.box(CONCRETE, FRONT - 0.2, FRONT, FOOT, BASE + 0.05, -h, h, skip="br")
-    tier(m, FRONT, BASE, -1, 0, LONG, ROWS, DEEP, RISE, GAPS)
+    # The first step is the way along the front.
+    tier(m, FRONT, BASE, -1, 0, LONG, 1, DEEP, RISE, seated=False)
+    tier(m, FRONT + DEEP, BASE + RISE, -1, 0, LONG, ROWS - 1, DEEP, RISE, GAPS)
+    for i in range(6):
+        m.box(STEP, FRONT, FRONT + 1.15, -0.2, (BASE + RISE) * (i + 1) / 6, h + 0.35 * (5 - i), h + 0.35 * (6 - i), skip="b")
+    if not m.far:
+        rail(m, (FRONT + 1.15, 0, h + 2.1), (FRONT + 1.15, BASE + RISE, h), 1.0, 2, 1.0)
     if not m.far:
         for z0, z1 in zip((-h, *(g[1] for g in GAPS)), (*(g[0] for g in GAPS), h)):
             rail(m, (FRONT + 0.05, BASE, z0), (FRONT + 0.05, BASE, z1), 0.95, 2, 2.2)
@@ -69,10 +75,10 @@ def shape(m: Model) -> None:
             w = (BACK - SHELF) / 2
             m.box(GREY, -w, w, FOOT, EAVE_BACK, -0.3, 0.05, skip="kb")
             m.box(DARK, -0.7, 0.7, FOOT + 0.8, 2.6, 0.03, 0.09, skip="kb")
-        points = [(FRONT, FOOT, z), (SHELF, FOOT, z), (SHELF, TOP + 1.0, z), (FRONT, BASE + 1.0, z)]
+        points = [(FRONT + 1.15, FOOT, z), (SHELF, FOOT, z), (SHELF, TOP + 1.0, z), (FRONT + 1.15, BASE + 1.4, z)]
         m.add(CONCRETE, points, [(0, 1, 2, 3), (3, 2, 1, 0)])
         # A sheet of glass keeps the wind out.
-        glass = [(FRONT + 1, BASE + 1.4, z), (SHELF, TOP + 1.0, z), (SHELF, roof(SHELF), z), (FRONT + 1, roof(FRONT + 1), z)]
+        glass = [(FRONT + 1.15, BASE + 1.4, z), (SHELF, TOP + 1.0, z), (SHELF, roof(SHELF), z), (FRONT + 1.15, roof(FRONT + 1.15), z)]
         m.add("glass-clear", glass, [(0, 1, 2, 3), (3, 2, 1, 0)])
     with m.at(BACK, 0, 0, 90):
         m.box(BRICK, -h, h, FOOT, 2.6, -0.3, 0.1, skip="kb")
@@ -96,7 +102,9 @@ def solid(m: Model) -> None:
     plan = [(36.0, -h - 1.2), (BACK + 0.4, -h - 1.2), (BACK + 0.4, h + 1.2), (36.0, h + 1.2)]
     slab(m, "solid", plan, [roof(x) for x, _ in plan], 0.22)
     for z in (-h - 0.15, h - 0.05):
-        m.prism("solid", [(FRONT, z), (SHELF + 0.6, z), (SHELF + 0.6, z + 0.2), (FRONT, z + 0.2)], FOOT, [BASE + 1, TOP + 1, TOP + 1, BASE + 1])
+        x = FRONT if z < 0 else FRONT + 1.15
+        m.prism("solid", [(x, z), (SHELF + 0.6, z), (SHELF + 0.6, z + 0.2), (x, z + 0.2)], FOOT, [BASE + 1.4, TOP + 1, TOP + 1, BASE + 1.4])
+    m.add("solid", [(FRONT, 0, h + 2.1), (FRONT + 1.15, 0, h + 2.1), (FRONT + 1.15, BASE + 0.45, h), (FRONT, BASE + 0.45, h)], [(0, 1, 2, 3)])
 
 
 def build(_params: dict) -> None:

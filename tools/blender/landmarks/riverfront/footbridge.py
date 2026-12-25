@@ -13,7 +13,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import DARK, Model, build_levels, math  # noqa: E402
 
 STEEL = "painted-metal #dcdedd"
-CABLE = "painted-metal #b9bdbd"
+CABLE = "steel-floodlit #aeb6ba"
+MAST = "steel-floodlit"
+"""White steel. Floodlights at the foot of the masts pick it out at night."""
 DECKING = "concrete-cast #a5a39c"
 BASE = "concrete-cast #8d8b85"
 PIN = "painted-metal #8f9496"
@@ -46,7 +48,7 @@ def leg(m: Model, side: int, tip: tuple[float, float], thick: float) -> None:
     path = [tuple(p + (q - p) * i / steps for p, q in zip(a, b)) for i in range(steps + 1)]
     sides = 16 if m.near else 10 if not m.far else 5
     section = [(math.cos(math.tau * i / sides) * thick / 2, math.sin(math.tau * i / sides) * thick / 2) for i in range(sides)]
-    m.sweep(STEEL, path, section, scale=lambda t: 0.42 + 0.58 * math.sin(math.pi * min(1, 0.12 + t * 0.86)) ** 0.8)
+    m.sweep(MAST, path, section, scale=lambda t: 0.42 + 0.58 * math.sin(math.pi * min(1, 0.12 + t * 0.86)) ** 0.8)
 
 
 def cable(m: Model, a, b, radius: float) -> None:

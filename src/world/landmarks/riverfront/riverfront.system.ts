@@ -1,4 +1,4 @@
-/** What moves by the river: match nights at Rodney Parade, boats on the tide, and light on the footbridge's masts. See docs/riverfront.md. */
+/** What moves by the river: match nights at Rodney Parade and boats on the tide. See docs/riverfront.md. */
 import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshBasicNodeMaterial, Vector3 } from 'three/webgpu';
 import type { System, World } from '../../../engine/contracts.ts';
 import { type Lamp, lamps } from '../../../engine/lamps.ts';
@@ -17,8 +17,6 @@ const SEED = 1877;
 /** Nobody can make out the crowd from further away than this. */
 const CROWD_SEEN = 480;
 
-const UP = new Vector3(0, 1, 0);
-
 function standing(model: string): { at: Vector3; turn: number } {
   const place = places.find((each) => each.model === model);
   if (!place) throw new Error(`${model} stands nowhere`);
@@ -29,7 +27,6 @@ function standing(model: string): { at: Vector3; turn: number } {
 class Riverfront implements System {
   readonly #ground = new Group();
   readonly #floodlights: Lamp[] = [];
-  readonly #masts: Lamp[] = [];
   readonly #glow = new MeshBasicNodeMaterial({ name: 'floodlight-glass', color: new Color(1, 0.98, 0.92).multiplyScalar(9) });
   #world: World | undefined;
   #crowd: MatchCrowd | undefined;
@@ -55,9 +52,8 @@ class Riverfront implements System {
     for (const { x, y, z, out } of FLOODLIGHTS) {
       const from = new Vector3(x + out * 0.3, y, z).applyMatrix4(this.#ground.matrixWorld);
       const aim = new Vector3(x + out * 40, 0, z * 0.75).applyMatrix4(this.#ground.matrixWorld).sub(from).normalize();
-      this.#floodlights.push(lamps.add({ position: from.toArray(), direction: aim.toArray(), colour: '#f3f6ff', candela: 1500, range: 115, angle: 1.1, penumbra: 0.8, shadows: false }));
+      this.#floodlights.push(lamps.add({ position: from.toArray(), direction: aim.toArray(), colour: '#f3f6ff', candela: 1150, range: 115, angle: 0.82, penumbra: 0.8, shadows: false }));
     }
-    this.#lightMasts();
     this.#unsubscribe = world.events.on('timeChanged', ({ day, hours }) => { this.#setTime(day, hours); });
     this.#setTime(0, 9.5);
     this.#looks = new BridgeLooks();
@@ -79,7 +75,7 @@ class Riverfront implements System {
 
   dispose(): void {
     this.#unsubscribe?.();
-    for (const lamp of [...this.#floodlights, ...this.#masts]) lamps.remove(lamp);
+    for (const lamp of this.#floodlights) lamps.remove(lamp);
     this.#moorings?.dispose();
     this.#looks?.dispose();
     this.#crowd?.dispose();
@@ -94,17 +90,6 @@ class Riverfront implements System {
     const lit = floodlit(day, hours);
     for (const lamp of this.#floodlights) lamp.on = lit;
     if (this.#glass) this.#glass.visible = lit;
-  }
-
-  /** From the foot of the footbridge up along both pairs of masts, whose tips are named in `footbridge.py`. */
-  #lightMasts(): void {
-    const { at, turn } = standing('riverfront/footbridge');
-    const foot = new Vector3(3, 1.2, 0);
-    for (const [x, y] of [[60.5, 55.5], [-14, 67]] as const) {
-      const aim = new Vector3(x - foot.x, y - foot.y, 0).normalize();
-      const from = foot.clone().addScaledVector(aim, -4).applyAxisAngle(UP, turn).add(at);
-      this.#masts.push(lamps.add({ position: from.toArray(), direction: aim.applyAxisAngle(UP, turn).toArray(), colour: '#e4ecff', candela: 420, range: 90, angle: 0.24, penumbra: 0.7, shadows: false }));
-    }
   }
 }
 

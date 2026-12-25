@@ -135,6 +135,11 @@ def foyer(m: Model) -> None:
     # The canopy: a thin wing on three slim columns.
     slab(m, CANOPY, [(-8.5, -5.0), (-7.0, 7.5), (15.5, 3.6), (8.5, -9.5)], [10.9, 11.9, 8.2, 8.6], 0.42)
     slab(m, SOFFIT, [(-6.2, 6.7), (14.4, 3.1), (8.0, -8.6), (-7.6, -4.4)], [11.77, 8.12, 8.55, 10.82], 0.04)
+    # Violet lamps under it, which the foyer is known for at night. `landmarks.json` gives their light its colour.
+    for x in (-4.5, 0.5, 5.5):
+        for z in (-3.4, 2.4):
+            y = 10.95 - 0.15 * (x + 7)
+            m.box("light-tube #9a78ff", x - 0.5, x + 0.5, y - 0.08, y, z - 0.08, z + 0.08)
     for x, z, y in ((-2.2, 4.0, 10.9), (4.6, 2.4, 9.8), (10.6, 1.0, 8.7)):
         m.turned(LOUVRE, [(0.17, -0.6), (0.17, y)], 12 if m.near else 6, x, z)
     if not m.far:
