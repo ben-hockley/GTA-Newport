@@ -225,6 +225,9 @@ function markSpots(plan: Plan, ground: Ground, layout: Layout, props: readonly P
     parking,
     cover,
     activities: activities.filter(({ x, z, kind }) => kind === 'sit' || free(x, z, 0.2)),
+    ...(plan.footpaths.length > 0 && {
+      footpaths: plan.footpaths.map(({ id, points, width }) => ({ id, width, points: points.map(([x, z]) => [x, round(ground.heightAt(x, z)), z] as const) })),
+    }),
   };
 }
 

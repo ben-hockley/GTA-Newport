@@ -39,4 +39,6 @@ export interface Spots {
   parking: Parking[];
   cover: Cover[];
   activities: Activity[];
+  /** Pavements of streets that are not on the map. Left out where there are none. */
+  footpaths?: { id: string; width: number; points: (readonly [x: number, y: number, z: number])[] }[];
 }

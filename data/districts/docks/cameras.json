@@ -2,6 +2,10 @@
   "cameras": {
     "docks-lock": { "position": [-6, 3.4, 1374], "target": [12, 0, 1358], "fov": 65 },
     "docks-lock-bridge": { "position": [-58, 2.4, 1376], "target": [-36, 0, 1359], "fov": 60 },
-    "docks-lock-river": { "position": [58, 5, 1347], "target": [22, 0, 1358], "fov": 60 }
+    "docks-lock-river": { "position": [58, 5, 1347], "target": [22, 0, 1358], "fov": 60 },
+    "docks-quay": { "position": [-240, 2, 1317], "target": [-120, 4, 1326], "fov": 62 },
+    "docks-gate": { "position": [-62.5, 2.2, 1137], "target": [-68, 3, 1100], "fov": 70 },
+    "docks-scrap": { "position": [-100, 3, 1412], "target": [-140, 2, 1445], "fov": 65 },
+    "docks-pump-house": { "position": [-45, 3, 1384], "target": [-72, 6, 1345], "fov": 62 }
   }
 }
