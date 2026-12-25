@@ -193,12 +193,12 @@ def sign(m: Model) -> None:
     with m.at(10.0, 0, 21.0):
         for x in (-1.5, 1.5):
             m.box(FRAME, x - 0.06, x + 0.06, -0.6, 3.2, -0.05, 0.05, skip="b")
-        m.box("light-board #e9ebe6", -1.6, 1.6, 1.0, 3.2, -0.05, 0.08)
+        m.box("render #d3d6d2", -1.6, 1.6, 1.0, 3.2, -0.05, 0.08)
         if not m.far:
             m.box("painted-metal #b5231f", -1.45, -0.55, 2.2, 3.05, 0.08, 0.1, skip="k")
             m.text("painted-metal #f1efe8", "H", 0.6, -1.0, 2.32, 0.1, 0.02)
             for i, words in enumerate(("MAIN ENTRANCE", "PRIF FYNEDFA", "OUTPATIENTS", "CLEIFION ALLANOL")):
-                m.text("painted-metal #1d3f63", words, 0.13 if i > 1 else 0.17, 0.5 if i < 2 else 0, (2.75, 2.4, 1.75, 1.45)[i], 0.08, 0.015)
+                m.text("painted-metal #1d3f63", words, 0.2 if i > 1 else 0.19, 0.5 if i < 2 else 0, (2.75, 2.4, 1.75, 1.45)[i], 0.08, 0.015)
 
 
 def solid(m: Model) -> None:

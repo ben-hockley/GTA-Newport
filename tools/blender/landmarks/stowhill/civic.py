@@ -293,10 +293,10 @@ def tower(m: Model) -> None:
                         continue
                     corners = [(r * size, d * size) for r, d in ((r0, -w / 2), (r0, w / 2), (1, w / 2), (1, -w / 2))]
                     placed = [(r * math.sin(a) + d * math.cos(a), r * math.cos(a) - d * math.sin(a)) for r, d in corners]
-                    m.add("light-sign #3a3326", [(px, y + py, z + 0.05 - py * math.tan(lean)) for px, py in placed], [(3, 2, 1, 0), (0, 1, 2, 3)])
+                    m.add("light-lantern #57472a", [(px, y + py, z + 0.05 - py * math.tan(lean)) for px, py in placed], [(3, 2, 1, 0), (0, 1, 2, 3)])
                 for a, reach, w in ((math.radians(305), 0.5, 0.1), (math.radians(60), 0.8, 0.07)):
                     placed = [(r * math.sin(a) + d * math.cos(a), r * math.cos(a) - d * math.sin(a)) for r, d in ((-0.3, -w), (-0.3, w), (reach * size, w * 0.6), (reach * size, -w * 0.6))]
-                    m.add("light-sign #3a3326", [(px, y + py, z + 0.1 - py * math.tan(lean)) for px, py in placed], [(3, 2, 1, 0), (0, 1, 2, 3)])
+                    m.add("light-lantern #57472a", [(px, y + py, z + 0.1 - py * math.tan(lean)) for px, py in placed], [(3, 2, 1, 0), (0, 1, 2, 3)])
                 # The top stage with three small square openings.
                 h = 4.5
                 holes = [rect(x - 0.55, x + 0.55, 48.4, 49.6) for x in (-2.4, 0, 2.4)]

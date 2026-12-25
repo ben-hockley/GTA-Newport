@@ -42,6 +42,12 @@ def oval(x: float, z: float, a: float, b: float, count: int, seed: float = 0.0):
     return [(x + a * math.cos(math.tau * i / count) * (1 + 0.1 * math.sin(seed + i * 2.1)), z + b * math.sin(math.tau * i / count) * (1 + 0.08 * math.sin(seed * 2 + i * 1.3))) for i in range(count)]
 
 
+def pool(x: float, z: float, a: float, b: float, count: int):
+    """The pond's outline: an oval that swells and narrows gently."""
+    turns = [math.tau * i / count for i in range(count)]
+    return [(x + a * math.cos(t) * (1 + 0.07 * math.sin(2 * t + 1)), z + b * math.sin(t) * (1 + 0.1 * math.sin(3 * t))) for t in turns]
+
+
 def fern(m: Model, x: float, y: float, z: float, size: float, seed: int) -> None:
     if m.far:
         return
@@ -102,8 +108,7 @@ def cascade(ground, count: int, pond):
             for k, s in enumerate((-1, 1)):
                 fern(m, x + s * (a + 1.1), height(ground, z) - 0.05, z + 0.8 * s, 0.95, i + k)
         # The pond, with a stone kerb and an island.
-        ring = oval(px, pz, pa, pb, n * 2, 3)
-        outer = oval(px, pz, pa + 0.55, pb + 0.55, n * 2, 3)
+        ring, outer = pool(px, pz, pa, pb, n * 2), pool(px, pz, pa + 0.55, pb + 0.55, n * 2)
         m.prism(BED, ring, py - 0.6, py - 0.55)
         m.prism(WATER, ring, py - 0.02, py)
         for i in range(len(ring)):
@@ -123,7 +128,7 @@ def cascade(ground, count: int, pond):
     def solid(m: Model) -> None:
         for i, (x, z, y, a, b) in enumerate(pools(ground, count)):
             m.prism("solid", oval(x, z, a + 0.4, b + 0.4, 8, i), height(ground, z + b + 1.2) - 0.8, y - 0.1)
-        ring, outer = oval(px, pz, pa, pb, 12, 3), oval(px, pz, pa + 0.55, pb + 0.55, 12, 3)
+        ring, outer = pool(px, pz, pa, pb, 12), pool(px, pz, pa + 0.55, pb + 0.55, 12)
         m.prism("solid", ring, py - 2.4, py - 0.25)
         for i in range(12):
             j = (i + 1) % 12

@@ -3,7 +3,7 @@
     "stowhill-civic": {"position": [-477.6, 29.4, -28.1], "target": [-481, 51, -86], "fov": 72},
     "stowhill-street": {"position": [-169.8, 22.5, 260.5], "target": [-235, 33.5, 280], "fov": 62},
     "stowhill-cathedral": {"position": [-383, 43.4, 360], "target": [-342, 53, 334], "fov": 70},
-    "stowhill-lookout": {"position": [-246.0, 39.2, 390.2], "target": [60, 22, 1040], "fov": 50},
+    "stowhill-lookout": {"position": [-246.0, 39.2, 390.2], "target": [228, 20, 1020], "fov": 50},
     "stowhill-hospital": {"position": [-183.4, 9.3, 575.2], "target": [-233.3, 17, 557.3], "fov": 76},
     "stowhill-bandstand": {"position": [-330.0, 29.4, 741.8], "target": [-352, 32, 702], "fov": 72},
     "stowhill-pavilion-view": {"position": [-344.3, 34.2, 700.6], "target": [-150, 18, 960], "fov": 60},
