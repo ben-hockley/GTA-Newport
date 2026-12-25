@@ -10,7 +10,7 @@ SLOTS = [
     "red", "amber", "clear", "plate-front", "plate-rear", "badge", "disc", "window", "gauge", "cap", "vinyl",
     # Paint that is the same on every car, and strips that reflect headlights.
     "white", "cream", "black", "strip-blue", "strip-yellow", "strip-green", "strip-red", "beacon",
-    # Lettering from `SIGNS`: blue on white, white on blue, dark on yellow, in the car's paint on white, white on its paint, dark on a lit panel, and lit on a dark one.
+    # Lettering from `SIGNS`: blue on the car's paint, white on blue, dark on yellow, in the car's paint on white, white on its paint, dark on a lit panel, and lit on a dark one.
     "sign-white", "sign-blue", "sign-yellow", "sign-paint", "sign-band", "sign-lit", "led",
     "glass", "lens",
 ]

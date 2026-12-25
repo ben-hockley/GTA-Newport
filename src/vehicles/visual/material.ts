@@ -79,7 +79,7 @@ const LOOK: Readonly<Record<Slot, SlotLook>> = {
   'strip-green': { colour: [0.004, 0.19, 0.06], roughness: 0.4, dust: 0.8, coat: 1 },
   'strip-red': { colour: [0.52, 0.012, 0.01], roughness: 0.4, dust: 0.8, coat: 1 },
   'beacon': { colour: [0.012, 0.07, 0.5], roughness: 0.2, dust: 0.4, coat: 1 },
-  'sign-white': { colour: [0.76, 0.76, 0.73], roughness: 0.5, dust: 1, coat: 1 },
+  'sign-white': { colour: [1, 1, 1], roughness: 0.5, dust: 1, coat: 1 },
   'sign-blue': { colour: [0.006, 0.045, 0.36], roughness: 0.4, dust: 0.8, coat: 1 },
   'sign-yellow': { colour: [0.72, 0.52, 0.03], roughness: 0.45, dust: 0.8, coat: 1 },
   'sign-paint': { colour: [0.72, 0.72, 0.7], roughness: 0.45, dust: 1, coat: 1 },
@@ -197,7 +197,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   const at = attribute<'vec2'>('uv', 'vec2');
   const look = surfaces.element(int(slot)) as unknown as Vec4;
   const finish = finishes.element(int(slot)) as unknown as Vec4;
-  const [isPaint, isTyre, isPlate, isGauge, isCloth] = [slotIs(slot, 'paint', 'sign-band'), slotIs(slot, 'tyre'), slotIs(slot, 'plate-front', 'plate-rear'), slotIs(slot, 'gauge'), slotIs(slot, 'cloth', 'lining', 'dash')];
+  const [isPaint, isTyre, isPlate, isGauge, isCloth] = [slotIs(slot, 'paint', 'sign-white', 'sign-band'), slotIs(slot, 'tyre'), slotIs(slot, 'plate-front', 'plate-rear'), slotIs(slot, 'gauge'), slotIs(slot, 'cloth', 'lining', 'dash')];
   const isLens = slotIs(slot, 'red', 'amber', 'clear');
   const isWheel = step(FIRST_WHEEL - 0.5, car.part);
   const { place, seed } = unroll();

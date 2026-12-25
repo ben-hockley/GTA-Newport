@@ -126,6 +126,11 @@ def cut_body(mesh, shape, panels, doors, bounds, size, detail):
     from parts import LAMPS, SLOTS
 
     skin = Skin(shape, *bounds, size)
+    if detail < 2:
+        # Triangles follow the creases, which are narrower than the grid. Otherwise reflections in them break up.
+        for line, _, width in shape.swages:
+            for level in (-width, 0.0, width):
+                skin.cut(lambda p, line=line, level=level: (p[:, 1] - line(p[:, 2]) - level) / np.sqrt(1 + line.slope(p[:, 2]) ** 2))
     outline = arches(shape.spec)
     skin.cut(outline)
     for panel in panels:
