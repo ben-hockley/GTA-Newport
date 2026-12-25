@@ -47,6 +47,8 @@ export class Population {
   /** How many vehicles drive about, at most. */
   limit = 60;
   hours = 12;
+  /** How many cars there may be in all, with those in bays: the rest would not be drawn. */
+  room = Infinity;
   /** How many the roads around the view should have. */
   target = 0;
   readonly #simulation: Simulation;
@@ -138,7 +140,7 @@ export class Population {
       if (away < AROUND * AROUND) wanted += busy;
     }
     this.#around = Math.min(AROUND, Math.max(SMALLEST, AROUND * Math.sqrt(this.limit / Math.max(1, wanted))));
-    this.target = Math.min(this.limit, Math.round(wanted));
+    this.target = Math.min(this.limit, this.room, Math.round(wanted));
     this.#driving = this.#real = 0;
     let waiting = 0;
     for (const car of this.#simulation.cars) {
@@ -178,18 +180,18 @@ export class Population {
     const away = this.#distance(car, view);
     if (away > OUT_OF_SIGHT) return true;
     const spare = car.mood === 'left' || car.lost > 8 || car.stuck > 75;
-    const crowded = car.mood !== 'parked' && this.#driving > this.target + 3;
+    const crowded = car.scenery || car.mood === 'parked' ? this.#simulation.cars.length > this.room : this.#driving > this.target + 3;
     const far = car.scenery ? PARKED_FAR : Math.min(GONE, this.#around + 60);
     if (away < far && !((spare || crowded) && away > 45)) return false;
     if (view.frames(x, y + 0.7, z) && !view.hides(x, y, z)) return false;
-    if (crowded) this.#driving--;
+    if (crowded && car.mood !== 'parked') this.#driving--;
     return true;
   }
 
   // --- Coming ------------------------------------------------------------------------------------
 
   #tryStart(view: View, filling: boolean): boolean {
-    if (this.#closeCount === 0) return false;
+    if (this.#closeCount === 0 || this.#simulation.cars.length >= this.room) return false;
     const start = this.#demand.starts[this.#close[Math.floor(this.#random() * this.#closeCount)] ?? 0];
     if (!start) return false;
     // Not right in front of a junction, where others have already decided to go.
@@ -255,7 +257,7 @@ export class Population {
     if (away > PARKED_NEAR + 20 || (!filling && away < 45)) return;
     // The same bays every day, so that a row does not change behind the player's back.
     const n = Math.imul(this.#bay + 1, 0x9e3779b1) >>> 0;
-    if (n % 100 >= 38 || this.#countParked() >= PARKED) return;
+    if (n % 100 >= 38 || this.#countParked() >= Math.min(PARKED, this.room - Math.min(this.limit, this.room))) return;
     // Someone is about to drive over it into the next one.
     if (bay.ahead.some(({ car }) => car !== undefined && car.mood !== 'parked')) return;
     if (!filling && view.frames(bay.x, bay.y + 0.7, bay.z) && !view.hides(bay.x, bay.y, bay.z)) return;

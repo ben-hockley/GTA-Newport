@@ -25,6 +25,10 @@ const LIMITS = { low: 36, medium: 60, high: 76 } as const;
 const SOLID = queryGroups('static');
 /** Metres from the camera within which drivers mind people. */
 const PEOPLE_REACH = 110;
+/** `MAX_CARS` in `src/vehicles/visual/renderer.ts`, with a few to spare. Vehicles beyond that would be there but not be drawn. */
+const DRAWN = 126;
+/** Places kept for the parked cars of the centre (`src/vehicles/interaction/bays.ts`), which come when their streets do. */
+const [KEPT, CENTRE_Z, CENTRE_REACH] = [64, 150, 750];
 /** The hours when cars have their lights on, and the visibility in metres below which they do too. */
 const [DAWN, DUSK, MURK] = [7.4, 16.4, 900];
 
@@ -45,6 +49,8 @@ class Sight implements View {
   playerX = 0;
   playerZ = 0;
   speed = 0;
+  /** Since the last step, to another part of town. */
+  jumped = false;
   readonly #eye = new Vector3();
   readonly #way = new Vector3();
   readonly #frustum = new Frustum();
@@ -61,6 +67,7 @@ class Sight implements View {
     const { camera } = this.#world.camera;
     this.#eye.setFromMatrixPosition(camera.matrixWorld);
     this.#frustum.setFromProjectionMatrix(this.#matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem);
+    this.jumped = Math.hypot(this.#eye.x - this.x, this.#eye.z - this.z) > 50;
     this.x = this.#eye.x;
     this.z = this.#eye.z;
   }
@@ -184,6 +191,7 @@ class Traffic implements System, Surroundings {
     sight.look();
     this.#findPlayer(world, sight);
     population.limit = LIMITS[world.settings.graphics.preset];
+    if (this.#steps % 60 === 1 || sight.jumped) population.room = this.#countRoom(world, sight);
     population.step(sight);
     if (this.#steps % 60 === 1) this.#checkBays(simulation);
     this.#listenToPlayer(world, reactions);
@@ -290,6 +298,17 @@ class Traffic implements System, Surroundings {
     if (!vehicle || !size || this.#simulation?.of(entity)) return;
     const { position, rotation: { x, y, z, w }, velocity } = vehicle;
     this.#things?.add(entity, entity === this.#driven ? 'player' : 'vehicle', position, velocity.x, velocity.z, size.length / 2, size.width / 2, -2 * (x * z + w * y), -(1 - 2 * (x * x + y * y)), this.#dt);
+  };
+
+  /** How many of the vehicles that can be drawn are left for the traffic. */
+  #countRoom(world: World, { x, z }: Sight): number {
+    this.#others = 0;
+    world.each('drivable', this.#countOther);
+    return Math.max(0, DRAWN - (Math.hypot(x, z - CENTRE_Z) < CENTRE_REACH ? Math.max(KEPT, this.#others) : this.#others));
+  }
+  #others = 0;
+  readonly #countOther = (_: Drivable, entity: EntityId): void => {
+    if (!this.#ofTraffic(entity)) this.#others++;
   };
 
   /** Cars that do not belong to the traffic stand in some bays. */

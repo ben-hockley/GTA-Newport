@@ -20,6 +20,8 @@
 
 `target` is the number that the roads within 280 m should have at that hour, up to the limit of the graphics preset: 36 on Low, 60 on Medium and 76 on High. Main roads have their rush at 8 and at 17:30, and streets are busiest in the afternoon. At 3 at night there are few. The mix of vehicles comes from `vehicles` in `data/map/districts.json`. Kinds without a model yet are drawn as the closest one there is, see `models.ts`.
 
+The vehicle renderer draws 128 vehicles, and about 60 of them are parked in the city centre. So there the traffic has 62 places for everything it adds, also on High, and fills few bays of its own.
+
 When there would be more cars than the limit, the circle gets smaller instead of the streets emptier. When many wait for long, fewer new ones come.
 
 Cars appear outside the picture, behind something, or so far away that they are a few pixels. After a teleport and at the start, 22 seconds of traffic pass at once, so that the roundabouts are full in the first picture.
@@ -55,5 +57,6 @@ Police cars (#36) can drive with their own `Simulation` or, simpler, be added to
 
 - Only the hatchback, the saloon and the van drive about until #37 brings more.
 - Lines are written as subtitles until #38 brings voices.
+- Main roads outside the centre can be empty for a while, because the traffic gathers around junctions.
 - Buses do not run, and the bus lanes stay empty.
 - In the rush hour a few cars at Old Green get round the parked ones in Upper Dock Street only with the last resort above.

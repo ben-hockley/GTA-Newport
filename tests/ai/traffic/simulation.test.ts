@@ -112,6 +112,16 @@ describe('population', () => {
     });
   });
 
+  it('never has more cars than can be drawn', async () => {
+    const { simulation } = await open(3);
+    const watcher = new Watcher(0, 30);
+    watcher.playerX = watcher.playerZ = 1e6;
+    const population = town?.fill(watcher, 17.5, 9);
+    if (population) population.room = 45;
+    town?.run(20, () => { expect(simulation.cars.length).toBeLessThanOrEqual(45); });
+    expect(population?.driving).toBeGreaterThan(35);
+  });
+
   it('is quiet at night', async () => {
     await open(3);
     const watcher = new Watcher(0, 30);
