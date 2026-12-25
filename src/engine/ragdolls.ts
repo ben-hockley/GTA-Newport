@@ -38,6 +38,8 @@ export interface RagdollSource {
 
 class Ragdolls implements RagdollSource {
   #source: RagdollSource | undefined;
+  /** Set by `src/gameplay/health/`. Someone limp has lost this many m/s at once, against the ground or a wall. */
+  onLand: (entity: EntityId, speed: number, point: Readonly<Vec3>) => void = () => undefined;
 
   /** Called by `src/characters/ragdoll/`. */
   provide(source: RagdollSource | undefined): void {

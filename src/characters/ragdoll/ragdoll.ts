@@ -27,6 +27,10 @@ const [ANG_X, ANG_Y, ANG_Z] = [3, 4, 5];
 const [HINGE, BALL] = [[ANG_X], [ANG_X, ANG_Y, ANG_Z]];
 const UP = new Vector3(0, 1, 0);
 const NUMBERS = 7;
+/** How much of their speed people keep when they bounce off something. */
+const BOUNCE = 0.12;
+/** Slower than this they do not bounce. */
+const FAST = 4;
 
 /** Rapier has limits and motors for each axis of a ball joint, but its typed interface shows limits for hinges only. */
 interface Raw {
@@ -78,6 +82,10 @@ export class Ragdoll {
   /** Turn of each part in the frame that is drawn. */
   readonly #turns = PARTS.map(() => new Quaternion());
   #stiff = 0;
+  /** Metres a second of the whole body now, and the most of a moment ago. */
+  readonly #flow = new Vector3();
+  readonly #came = new Vector3();
+  #thuds = 0;
 
   /** `place` and `turn` are where the person is drawn. `pose` is the last one shown. */
   constructor(physics: PhysicsWorld, rig: Rig, pose: Readonly<Pose>, place: Readonly<Vec3>, turn: Readonly<Quaternion>, velocity: Readonly<Vec3>, userData: unknown) {
@@ -100,7 +108,7 @@ export class Ragdoll {
       } else at.fromArray(rig.at, part.joint * 3).applyQuaternion(turn).add(place);
       const body = physics.createRigidBody(
         RAPIER.RigidBodyDesc.dynamic().setTranslation(at.x, at.y, at.z).setRotation(turned).setLinvel(velocity.x, velocity.y, velocity.z)
-          .setLinearDamping(0.05).setAngularDamping(0.6).setCcdEnabled(true).setAdditionalSolverIterations(6),
+          .setLinearDamping(0.05).setAngularDamping(0.6).setCcdEnabled(true).setAdditionalSolverIterations(4),
       );
       body.userData = userData;
       rest(part.joint, a);
@@ -224,6 +232,11 @@ export class Ragdoll {
     return this.bodies.reduce((sum, each) => sum + each.mass(), 0);
   }
 
+  /** Of the whole body, in m/s, after the latest step. */
+  get speed(): number {
+    return this.#flow.length();
+  }
+
   get asleep(): boolean {
     return this.bodies.every((body) => body.isSleeping());
   }
@@ -261,7 +274,41 @@ export class Ragdoll {
     if (!pelvis || !chest) return;
     const [u, v] = [pelvis.linvel(), chest.linvel()];
     this.still = Math.hypot(u.x, u.y, u.z) < STILL && Math.hypot(v.x, v.y, v.z) < STILL ? this.still + dt : 0;
+    this.#thud(dt);
     if (Math.round(this.age * 60) % 6 === 0) this.#rescue(pelvis);
+  }
+
+  /**
+   * People land with a thud. The physics engine makes a spring of a body that comes down fast on straight legs, so this
+   * takes away what bounces back too hard.
+   */
+  #thud(dt: number): void {
+    const flow = this.#flow.set(0, 0, 0);
+    let mass = 0;
+    for (const body of this.bodies) {
+      const own = body.mass();
+      mass += own;
+      flow.addScaledVector(a.copy(body.linvel()), own);
+    }
+    flow.divideScalar(mass);
+    const came = this.#came;
+    // Down and along are two things: someone who falls off a moving car goes on along the road.
+    const down = came.y < -FAST ? flow.y + came.y * BOUNCE : 0;
+    const fast = Math.hypot(came.x, came.z);
+    const back = fast > FAST ? -(flow.x * came.x + flow.z * came.z) / fast - fast * BOUNCE : 0;
+    // Once this has gone on for a while it is something else that pushes them, such as a car.
+    if ((down > 0 || back > 0) && ++this.#thuds <= 6) {
+      a.set(0, -Math.max(0, down), 0);
+      if (back > 0) a.addScaledVector(b.set(came.x / fast, 0, came.z / fast), back);
+      flow.add(a);
+      for (const body of this.bodies) body.setLinvel(b.copy(body.linvel()).add(a), true);
+      return;
+    }
+    if (down > 0 || back > 0) came.copy(flow);
+    else came.multiplyScalar(Math.exp(-6 * dt));
+    if (Math.abs(flow.y) >= Math.abs(came.y)) came.y = flow.y;
+    if (Math.hypot(flow.x, flow.z) >= Math.hypot(came.x, came.z)) [came.x, came.z] = [flow.x, flow.z];
+    this.#thuds = 0;
   }
 
   /** Lifts a body out of the ground, should it ever get in. */

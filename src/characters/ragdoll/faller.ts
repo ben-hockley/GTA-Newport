@@ -5,7 +5,7 @@ import type { Actor, ActorClip, ClipRoot, Landing } from '../../engine/actors.ts
 import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
-import type { Knock } from '../../engine/ragdolls.ts';
+import { type Knock, ragdolls } from '../../engine/ragdolls.ts';
 import type { CharacterAnimator } from '../animation/animator.ts';
 import { animators } from '../animation/crowd.ts';
 import { Ragdoll } from './ragdoll.ts';
@@ -17,6 +17,12 @@ const TURNS = 0.25;
 const PATIENCE = 7;
 /** Seconds in the river before the player swims. */
 const SOAKED = 0.9;
+/** Losing less speed than this at once hurts nobody. */
+const HARD = 4;
+/** What friction takes in a second, and some more. */
+const SLIDE = 30;
+/** Metres of water that someone may lie under, and that nobody drowns in. */
+const [DEEP, SHALLOW] = [12, 0.5];
 /** Which way the head is when the clips begin, and how they are played. */
 const UPS = {
   back: { clip: 'get-up-back', head: 1, rate: 1.15, blend: 0.55 },
@@ -58,6 +64,10 @@ export class Faller {
   #time = 0;
   #soaked = 0;
   #sleeps = false;
+  /** How fast the body went a moment ago. */
+  #fast = 0;
+  /** How much of it is gone. */
+  #lost = 0;
 
   /** `swims`: gets out of the river by themselves. */
   constructor(physics: PhysicsWorld, actor: Actor, animator: CharacterAnimator, knock: Readonly<Knock>, swims: boolean) {
@@ -134,6 +144,7 @@ export class Faller {
     if (!doll || doll.asleep) return;
     doll.record(dt);
     if (this.dead) return;
+    this.#feel(doll, dt);
     this.#soak(doll, dt);
     if (this.stage !== 'limp') return;
     if (this.wet) {
@@ -143,12 +154,25 @@ export class Faller {
     if ((doll.still > LIES && doll.age > 0.7) || doll.age > PATIENCE) this.#prepare(doll);
   }
 
+  /** Tells how hard the body has hit something: how much speed it lost, faster than any slide would take it. */
+  #feel(doll: Ragdoll, dt: number): void {
+    const { speed } = doll;
+    this.#fast = Math.max(speed, this.#fast - SLIDE * dt);
+    const lost = this.#fast - speed;
+    if (lost > this.#lost) this.#lost = lost;
+    else if (this.#lost > HARD) {
+      ragdolls.onLand(this.entity, this.#lost, doll.bodies[0]?.translation() ?? this.actor.feet);
+      this.#fast = speed;
+      this.#lost = 0;
+    } else this.#lost = lost;
+  }
+
   #soak(doll: Ragdoll, dt: number): void {
     const at = doll.bodies[0]?.translation();
     if (!at) return;
-    // The way down from high above meets the surface first.
-    from.set(at.x, at.y + 6, at.z);
-    this.wet = castRay(this.#physics, from, DOWN, 6, WATER, hit) && !castRay(this.#physics, from.copy(at), DOWN, 0.5, STATIC, hit);
+    // The way down from high above meets the surface first. In shallow water they get up.
+    from.set(at.x, at.y + DEEP, at.z);
+    this.wet = castRay(this.#physics, from, DOWN, DEEP - SHALLOW, WATER, hit);
     this.#soaked = this.wet ? this.#soaked + dt : 0;
   }
 
