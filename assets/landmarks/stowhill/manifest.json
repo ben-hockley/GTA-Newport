@@ -20,41 +20,131 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        11.6,
-        9.6,
-        11.6
-      ],
+      "size": [11.6, 9.6, 11.6],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 11242
-        },
-        {
-          "triangles": 1234
-        },
-        {
-          "triangles": 584
-        }
+        { "triangles": 11242 },
+        { "triangles": 1234 },
+        { "triangles": 584 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/bandstand.glb",
       "built": {
         "key": "6073e12bd7f928ec3f0963035823f26fc591696eb0dc709c000228aa6270f355",
-        "triangles": [
-          11242,
-          1234,
-          584
-        ],
+        "triangles": [11242, 1234, 584],
         "files": [
           {
             "path": "assets/landmarks/stowhill/bandstand.glb",
             "bytes": 284668,
             "sha256": "c369a1565b9880aa9e228bafdc2b5cdec1a5d2bbbf2b90dcc95e40e79153bbbb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-blue-house",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/houses.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "blue"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [11.6, 15.02, 10.64],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 940 },
+        { "triangles": 402 },
+        { "triangles": 130 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/blue-house.glb",
+      "built": {
+        "key": "3d01e5bc6d7328c621d3fea93b33f602bcbc8377cbe14e8d7517f73a14348ee7",
+        "triangles": [940, 402, 130],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/blue-house.glb",
+            "bytes": 67884,
+            "sha256": "1624fd1832b6d1735db2c5c9d5a962b5332160332f305b3d9c7b4220fb1848c5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-cascade",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/cascade.py",
+        "modules": [
+          "park.py",
+          "pavilion.py",
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "ground": [
+            [0, -0.03],
+            [4, -0.75],
+            [8, -1.54],
+            [12, -2.41],
+            [16, -3.35],
+            [20, -4.35],
+            [24, -5.43],
+            [28, -6.6],
+            [32, -7.88],
+            [36, -9.39],
+            [40, -11.07],
+            [44, -12.82],
+            [48, -14.48],
+            [52, -15.86],
+            [56, -16.92],
+            [60, -17.69],
+            [64, -18.27]
+          ],
+          "pools": 10,
+          "pond": [-3, 75, -18.45, 13, 8]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [28.42, 21.36, 84.06],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 10965 },
+        { "triangles": 3339 },
+        { "triangles": 1518 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/cascade.glb",
+      "built": {
+        "key": "14e1473d5f9039e1ce572e01ee1b73b609c6e79c73f694f2ffcaa605250f4339",
+        "triangles": [10965, 3339, 1518],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/cascade.glb",
+            "bytes": 484928,
+            "sha256": "c8b6b0c2fa7e3c679c15065aa615f93aec409ec243071f374d713d9588579eea"
           }
         ]
       }
@@ -76,41 +166,25 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        63.69,
-        34.11,
-        34.2
-      ],
+      "size": [63.69, 34.11, 34.2],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 13663
-        },
-        {
-          "triangles": 3365
-        },
-        {
-          "triangles": 1244
-        }
+        { "triangles": 13663 },
+        { "triangles": 3365 },
+        { "triangles": 1244 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/cathedral.glb",
       "built": {
-        "key": "c193db4f6e969615ff912c5f6fc428cba361bb15fb1f3ab8aed4ce3620c4cb8a",
-        "triangles": [
-          13663,
-          3365,
-          1244
-        ],
+        "key": "768b9a79b85d332d8df059fc2947d7b95db49410abb85677936c3e8e561d765f",
+        "triangles": [13663, 3365, 1244],
         "files": [
           {
             "path": "assets/landmarks/stowhill/cathedral.glb",
             "bytes": 432296,
-            "sha256": "fa9e785ee5120920004c9a5a262f70a64e640aeb126da567c14d7d31a0531a1c"
+            "sha256": "406db6f6cf05039ac74703ac2e00a5b64b420bd21418b4e399a3696bc1a5c875"
           }
         ]
       }
@@ -135,36 +209,20 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        18.51,
-        2.71,
-        22.55
-      ],
+      "size": [18.51, 2.71, 22.55],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 1050
-        },
-        {
-          "triangles": 420
-        },
-        {
-          "triangles": 270
-        }
+        { "triangles": 1050 },
+        { "triangles": 420 },
+        { "triangles": 270 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/circle.glb",
       "built": {
         "key": "33a2ee93f48a2fb59ed08f2dd54bc246885f7ce7f83f1414fa0b96aa69e30cfb",
-        "triangles": [
-          1050,
-          420,
-          270
-        ],
+        "triangles": [1050, 420, 270],
         "files": [
           {
             "path": "assets/landmarks/stowhill/circle.glb",
@@ -191,41 +249,68 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        97.76,
-        61.7,
-        53.57
-      ],
+      "size": [97.76, 61.7, 53.57],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 23571
-        },
-        {
-          "triangles": 5416
-        },
-        {
-          "triangles": 1129
-        }
+        { "triangles": 23571 },
+        { "triangles": 5416 },
+        { "triangles": 1129 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/civic.glb",
       "built": {
         "key": "725f1780b1b1401eae146bd71d0626c038326e6fb9039a64fbc4ccd593276953",
-        "triangles": [
-          23571,
-          5416,
-          1129
-        ],
+        "triangles": [23571, 5416, 1129],
         "files": [
           {
             "path": "assets/landmarks/stowhill/civic.glb",
             "bytes": 686884,
             "sha256": "89c86c6e8ae2a2dc83e61cf51a031f12fd4c073947bb75ebc289f62bb38f9217"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-cottages",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/houses.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "cottages",
+          "fall": 0.62
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [19.76, 15.77, 7.53],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1774 },
+        { "triangles": 590 },
+        { "triangles": 212 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/cottages.glb",
+      "built": {
+        "key": "61c058557d90362f99fcae05063e11a51bac3507414a1f6cfef5491b41187036",
+        "triangles": [1774, 590, 212],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/cottages.glb",
+            "bytes": 84680,
+            "sha256": "3a902f34d576cece7c382e527b6238da564c324f82ebe879091d6f1713fe3113"
           }
         ]
       }
@@ -250,41 +335,193 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        22.04,
-        6.12,
-        4.85
-      ],
+      "size": [22.04, 6.12, 4.85],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 2924
-        },
-        {
-          "triangles": 1080
-        },
-        {
-          "triangles": 460
-        }
+        { "triangles": 2924 },
+        { "triangles": 1080 },
+        { "triangles": 460 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/gates.glb",
       "built": {
         "key": "ec6079b75c7bf067f631a2cea7ed7f97c81140d4f0e9176ecce6a496bec3a8fc",
-        "triangles": [
-          2924,
-          1080,
-          460
-        ],
+        "triangles": [2924, 1080, 460],
         "files": [
           {
             "path": "assets/landmarks/stowhill/gates.glb",
             "bytes": 118800,
             "sha256": "d195a929733bef83d67c676d66a7a6906c5d2024c1bb5f55e892bbe0bf3454ef"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-graves",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "graves",
+          "seed": 1
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9.74, 2.5, 8.04],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 322 },
+        { "triangles": 286 },
+        { "triangles": 214 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/graves.glb",
+      "built": {
+        "key": "3cde1676f794594e30ea4f2771b99f39d8d12971cc0f22d285250e495a8edc82",
+        "triangles": [322, 286, 214],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/graves.glb",
+            "bytes": 39632,
+            "sha256": "c5be421520225a462ac4df6ab8de1472e572b79b2dcf6dfa6f7f1fa075d1db27"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-graves-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "graves",
+          "seed": 4
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9.74, 2.5, 6.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 338 },
+        { "triangles": 302 },
+        { "triangles": 226 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/graves-2.glb",
+      "built": {
+        "key": "4358ec36de12046ce94d7fcaf2a64e9f8e075e9dcf127aef1fed12f956ef6eab",
+        "triangles": [338, 302, 226],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/graves-2.glb",
+            "bytes": 40848,
+            "sha256": "38c9f4764e6ff811c0c035be075d34fb8841872196754fc351f50f48213c1caf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-hospital",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/hospital.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [96.43, 41.8, 44.39],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20420 },
+        { "triangles": 7448 },
+        { "triangles": 2312 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/hospital.glb",
+      "built": {
+        "key": "26cc3a3829cb1f5ec926c3f3aed979e5c5fa82028063d64517163c61f687ee8a",
+        "triangles": [20420, 7448, 2312],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/hospital.glb",
+            "bytes": 634220,
+            "sha256": "a87e43780115d42e692ff34229a42b7e497ce42d7822357435dce95ce1d27118"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-jump",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "jump"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [10.45, 3.15, 10.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 98 },
+        { "triangles": 50 },
+        { "triangles": 38 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/jump.glb",
+      "built": {
+        "key": "0d562c335000b7d6998b2bf1967d337d7ba868d93516bf8cb62456cef8a8abb1",
+        "triangles": [98, 50, 38],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/jump.glb",
+            "bytes": 14940,
+            "sha256": "5a7ef326cd26faaf7de3dff52ea4ac379ebc4771831be8145e0aaa9a41131384"
           }
         ]
       }
@@ -309,41 +546,151 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        11.95,
-        12.5,
-        10.5
-      ],
+      "size": [11.95, 12.5, 10.5],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 2086
-        },
-        {
-          "triangles": 2086
-        },
-        {
-          "triangles": 306
-        }
+        { "triangles": 2086 },
+        { "triangles": 1462 },
+        { "triangles": 306 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/lodge.glb",
       "built": {
-        "key": "8048ffa15d11f7f98aa6f64a2bab0511b710f94df79833a644966988aabfa673",
-        "triangles": [
-          2086,
-          2086,
-          306
-        ],
+        "key": "38810a543d2673e51b955e12195f18f026e44eafe835ba9f2a6ec97fa57577cf",
+        "triangles": [2086, 1462, 306],
         "files": [
           {
             "path": "assets/landmarks/stowhill/lodge.glb",
-            "bytes": 80228,
-            "sha256": "8b622e1f9a393b54bf2e3320fee4ce612ed2234bfe1cf5fe931adbd840937579"
+            "bytes": 108200,
+            "sha256": "c2656fb8578855dfad6e409bb139e2c4b727bb0fbc56343b3c41f640fba5ed42"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-lookout",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "lookout"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9.8, 4.16, 7.9],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 565 },
+        { "triangles": 321 },
+        { "triangles": 185 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/lookout.glb",
+      "built": {
+        "key": "6f280eb071991f4d7fab83ddc27c4bbde57dc470ce98a1e4e665640584014b8c",
+        "triangles": [565, 321, 185],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/lookout.glb",
+            "bytes": 41856,
+            "sha256": "ff395f8cdde7dfd251268ea677bc9d58adf2f4b5e88937493d0a82c064c5be2b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-lychgate",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "lychgate"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [15, 6.78, 5.9],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 436 },
+        { "triangles": 360 },
+        { "triangles": 224 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/lychgate.glb",
+      "built": {
+        "key": "588494fddc33b0c1db3da4ed0ef0ba9f19678452d56e36c2553176c9d335a92c",
+        "triangles": [436, 360, 224],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/lychgate.glb",
+            "bytes": 34468,
+            "sha256": "0914b6730f9806e16c783b73412b94bc3c26bba8816671f9a8659e3eb466431c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-mound",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "mound"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [7.5, 3.76, 7.82],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3764 },
+        { "triangles": 128 },
+        { "triangles": 106 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/mound.glb",
+      "built": {
+        "key": "ffb77ca719efdfaed81d3cb1f31880dbda56bdf98530a63dfaa64e4fb79c292d",
+        "triangles": [3764, 128, 106],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/mound.glb",
+            "bytes": 119152,
+            "sha256": "d12df6e9781f8a0014d39e02fe2fb02a3d436901fccfc0860c1630615c2c6d4d"
           }
         ]
       }
@@ -365,41 +712,117 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        47.7,
-        17.82,
-        20.93
-      ],
+      "size": [47.7, 17.82, 20.93],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 12640
-        },
-        {
-          "triangles": 5133
-        },
-        {
-          "triangles": 883
-        }
+        { "triangles": 12640 },
+        { "triangles": 5133 },
+        { "triangles": 883 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/pavilion.glb",
       "built": {
         "key": "2d21acbd792e233fc0d91f48e4d587ec5bc416f0a89b66e29ee0175d2b87cd6c",
-        "triangles": [
-          12640,
-          5133,
-          883
-        ],
+        "triangles": [12640, 5133, 883],
         "files": [
           {
             "path": "assets/landmarks/stowhill/pavilion.glb",
             "bytes": 452408,
             "sha256": "7e1aefe79a0e584be6b4db7f9813edf31e8342579e429b3f067e30a8268ec496"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-steps",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/yard.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "steps",
+          "width": 3,
+          "deep": 4.5,
+          "landing": 2.5,
+          "flights": [
+            [24, 0.3],
+            [24, 0.3],
+            [26, 0.3]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [3.6, 17.89, 30.13],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1484 },
+        { "triangles": 1188 },
+        { "triangles": 420 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/steps.glb",
+      "built": {
+        "key": "5a47576260191a61d9d4204029ee00245b2a27130843cb1fa5767bf8a31ad745",
+        "triangles": [1484, 1188, 420],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/steps.glb",
+            "bytes": 65372,
+            "sha256": "2715139e014072cd9da33a867737e768aca61bf94b1725ff76555e70ec5e4e09"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-tall-house",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/houses.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "tall"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9.9, 17.92, 12.13],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 984 },
+        { "triangles": 378 },
+        { "triangles": 202 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/tall-house.glb",
+      "built": {
+        "key": "906f8157b40c13d09e56846db143487d931964970b20d65fd0bd26a15245fdeb",
+        "triangles": [984, 378, 202],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/tall-house.glb",
+            "bytes": 60036,
+            "sha256": "a1ecc6ebe550948ff4a7d89eae53e07f8369f342a4675322b41b3e5a0388f848"
           }
         ]
       }
@@ -424,36 +847,20 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        15.5,
-        6.15,
-        6.9
-      ],
+      "size": [15.5, 6.15, 6.9],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 4190
-        },
-        {
-          "triangles": 1074
-        },
-        {
-          "triangles": 530
-        }
+        { "triangles": 4190 },
+        { "triangles": 1074 },
+        { "triangles": 530 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/teahouse.glb",
       "built": {
         "key": "fca214bff8d9aae87bc6ac43b7a5cb796f526d7b2e0dd1c3be298483443264e1",
-        "triangles": [
-          4190,
-          1074,
-          530
-        ],
+        "triangles": [4190, 1074, 530],
         "files": [
           {
             "path": "assets/landmarks/stowhill/teahouse.glb",
@@ -481,41 +888,68 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [
-        48.84,
-        25.35,
-        82.99
-      ],
+      "size": [53.76, 25.34, 82.67],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        {
-          "triangles": 37345
-        },
-        {
-          "triangles": 7435
-        },
-        {
-          "triangles": 2360
-        }
+        { "triangles": 36229 },
+        { "triangles": 7615 },
+        { "triangles": 2508 }
       ],
       "collider": "mesh",
-      "textures": {
-        "max": 1024
-      },
+      "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/terrace.glb",
       "built": {
-        "key": "2e925265d668f8b245a90bf99c71ba035289d44a8b2f8da1aa5447e020f57434",
-        "triangles": [
-          37345,
-          7435,
-          2360
-        ],
+        "key": "49a0f90e9321b3cbd8a743c97b438b5e9884f9e1206147cf637246020ab4f0a5",
+        "triangles": [36229, 7615, 2508],
         "files": [
           {
             "path": "assets/landmarks/stowhill/terrace.glb",
-            "bytes": 1007732,
-            "sha256": "f1628986f258e8e0f986c08125fe8aab9665ca893a3aa89f63cf4795406f6fdc"
+            "bytes": 999320,
+            "sha256": "de40cdf717a26c3ac85341acbe5d37b275324d42a09cbca2d23733768b8a2a0a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stowhill-victoria-place",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/stowhill/houses.py",
+        "modules": [
+          "hill.py",
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py"
+        ],
+        "params": {
+          "what": "terrace",
+          "fall": 0.66
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.53, 21.62, 12.47],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 10758 },
+        { "triangles": 4638 },
+        { "triangles": 708 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/stowhill/victoria-place.glb",
+      "built": {
+        "key": "0a19bfed8a1e5672f0acfff79470e5d19136f5568be250cafae7e52d00c29065",
+        "triangles": [10758, 4638, 708],
+        "files": [
+          {
+            "path": "assets/landmarks/stowhill/victoria-place.glb",
+            "bytes": 403876,
+            "sha256": "a3364773a35009c114db37ee850ecc0a49cbd91e0e84e3b5dbca3caf21ac679d"
           }
         ]
       }

@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. The rest of the city has hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. West of the centre, Stow Hill climbs past old houses to St Woolos Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are the Royal Gwent Hospital and Belle Vue Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. The rest of the city has hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -135,7 +135,7 @@ In a vehicle:
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet. If you die, you wake up outside Newport station four seconds later and £50 poorer.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet. If you die, you wake up outside the Royal Gwent Hospital four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
@@ -182,6 +182,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/celtic.md](docs/celtic.md) describes Celtic Manor and its golf course, and how to lay grass on a slope.
 
 [docs/caerleon.md](docs/caerleon.md) describes Caerleon, its Roman remains and its High Street, and how to change a house there.
+
+[docs/stowhill.md](docs/stowhill.md) describes Stow Hill, the Civic Centre, the Royal Gwent Hospital and Belle Vue Park, with the short cuts between them.
 
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 

@@ -133,6 +133,7 @@ def framed(m: Model, width: float, y0: float, y1: float, gable: float = 0.0, win
         m.glass("home", x0, x1, a, b, 0.02, a - 0.9)
         if not m.far:
             m.frame(TIMBER, rect(x0, x1, a, b), 0.1, 0, 0.08)
+        if m.near:
             grid(m, "painted-metal #d9d6cc", x0, x1, a, b, 0.45, 0.7, 0.03, 0.05, 0.04)
     if m.far:
         for y in (y0, y1 - 0.15):
@@ -141,7 +142,7 @@ def framed(m: Model, width: float, y0: float, y1: float, gable: float = 0.0, win
     for y in (y0, (y0 + y1) / 2 - 0.1, y1 - 0.18):
         for x0, x1 in clear(-h, h, y + 0.08, windows):
             m.box(TIMBER, x0, x1, y, y + 0.18, 0, 0.06, skip="k")
-    count = round(width / 0.62)
+    count = round(width / (0.62 if m.near else 1.24))
     for i in range(count + 1):
         x = -h + 0.08 + (width - 0.16) * i / count
         top = y1 if not gable else y1 + (gable - y1) * (1 - abs(x) / h) - 0.12

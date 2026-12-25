@@ -23,6 +23,8 @@ MID, LOW, LANDING, END = -3.3, -5.0, -7.15, -19.6
 WALL, BANK, EDGE = 19.0, 24.6, 56.0
 """Where the arcade stands, where the lawn starts to slope, and where the hill drops away."""
 WIDE, LOWER = 24.0, 19.0
+SIDE = (8.0, 11.6)
+"""Where the steps at each end come up, along z."""
 RISE, TREAD = 0.17, 0.298
 INNER, OUTER = 4.4, 7.4
 HALF = 2.6
@@ -121,8 +123,16 @@ def upper(m: Model) -> None:
     for s in (-1, 1):
         a, b = (s * 13.2, 0, WALL - 0.3), (s * WIDE, 0, WALL - 0.3)
         rail(m, *((a, b) if s > 0 else (b, a)))
-        a, b = (s * WIDE, 0, WALL - 0.3), (s * WIDE, 0, 6.8)
+        a, b = (s * WIDE, 0, WALL - 0.3), (s * WIDE, 0, SIDE[1])
         rail(m, *((a, b) if s > 0 else (b, a)))
+        # Steps come up at each end, from the path round the pavilion.
+        count = 9 if not m.far else 3
+        for i in range(count):
+            x0, x1 = sorted((s * (WIDE + 2.88 * i / count), s * (WIDE + 2.88 * (i + 1) / count)))
+            m.box(STEP, x0, x1, -2.6, -1.5 * (i + 1) / count, *SIDE, skip="b")
+        for z0, z1 in ((SIDE[0] - 0.35, SIDE[0]), (SIDE[1], SIDE[1] + 0.35)):
+            m.box(STONE, *sorted((s * (WIDE - 0.1), s * (WIDE + 1.5))), -2.8, 0.5, z0, z1, skip="b")
+            m.box(TERRA, *sorted((s * (WIDE - 0.2), s * (WIDE + 1.6))), 0.5, 0.62, z0 - 0.06, z1 + 0.06)
         # The flights run outwards along the wall, from a gap in the balusters.
         top = 13.0
         m.box("paving-slabs", *sorted((s * 10.4, s * top)), -1.0, 0, WALL - 0.4, WALL + 2.5, skip="b")
@@ -307,7 +317,13 @@ def solid(m: Model) -> None:
     block(-WIDE, WIDE, -9, MID, WALL, BANK)
     for s in (-1, 1):
         block(s * 13.2, s * WIDE, 0, 1.04, WALL - 0.5, WALL - 0.1)
-        block(s * WIDE - 0.2, s * WIDE + 0.2, -7, 1.04, 6.8, WALL)
+        block(s * WIDE - 0.2, s * WIDE + 0.2, -7, 1.04, SIDE[1], WALL)
+        block(s * WIDE - 0.2, s * WIDE + 0.2, -7, 0, 6.7, SIDE[1])
+        with m.at(turn=90 * s):
+            # Turned, x runs along -z or z, and z along x.
+            ramp(m, *sorted((-s * SIDE[0], -s * SIDE[1])), 0, WIDE, -1.5, WIDE + 2.88)
+        for z0, z1 in ((SIDE[0] - 0.35, SIDE[0]), (SIDE[1], SIDE[1] + 0.35)):
+            block(s * (WIDE - 0.1), s * (WIDE + 1.5), -2.8, 0.62, z0, z1)
         block(s * 10.4, s * 13, -7, 0, WALL, WALL + 2.5)
         block(s * 10.3, s * 13, 0, 1.04, WALL + 2.3, WALL + 2.5)
         block(s * 10.3, s * 10.6, 0, 1.04, WALL - 0.3, WALL + 2.4)

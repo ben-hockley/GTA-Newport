@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from hill import Model, battlements, build_levels, buttress, gable_roof, light, math, pierced, pointed, rect, side, spread  # noqa: E402
 
-WALL = "rubble-stone #75624f"
+WALL = "rubble-stone #94826b"
 ASHLAR = "bath-stone-weathered #a69a80"
 SLATE = "slate-roof #4b4a4c"
 STONE_TILE = "slate-roof #5f5449"
