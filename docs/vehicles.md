@@ -65,7 +65,7 @@ Both switches are smooth enough to do in view, but a kinematic vehicle is as imm
 | `posture.ts` | Someone in their seat, with their hands on the wheel |
 | `exits.ts` | Finds a place to get out where a person fits and has ground to stand on |
 | `pulled.ts` | A driver who is pulled out |
-| `bays.ts`, `parked.system.ts` | The parked cars in the bays that districts mark, and the golf buggies at Celtic Manor |
+| `bays.ts`, `parked.system.ts` | The parked cars in the bays that districts mark, and those with a place of their own, such as the golf buggies at Celtic Manor |
 
 F picks the nearest vehicle that the player can see and reach, and prefers one that they face. Someone at the wheel is always pulled out through their own door. Getting out tries the driver's door, then the passenger's, and then a window. `vehicles.breakWindow` breaks the glass of a front door for whoever wants to shoot out of it. If there is no room anywhere, the player stays in. Faster than 6 m/s they jump out.
 
@@ -74,6 +74,8 @@ The events are `vehicleEntered`, `vehicleExited` and `crime` with the type `vehi
 **Drivers and passengers (#30, #31).** Put an entity into `occupants`, and add an actor for it with `actors.add`. `PersonActor` in `src/characters/actor.ts` does most of that; `src/dev/doors/driver.ts` is an example. They then sit in their seat, hold the wheel and turn it, and can be pulled out. `hold` is called first, and `release` when they are up again: from then on they are yours. An occupant without an actor is not shown.
 
 **A new model** needs an entry in `cabins.ts`. Look at it with `/dev/doors`. The hips belong 15 cm ahead of the crease of the seat in `cars.py` and 16 cm above it. `tests/vehicles/interaction/headroom.test.ts` checks that the head of every build, with any hair or hat, stays under the roof and in front of the headrest, and that all arms reach the wheel. If the head hits the door frame on the way in, raise `duck`.
+
+`data/vehicle-spawns.json` says which models are parked where: `carParks` by district, `kerbside` beside the roads, and `placed` for single vehicles with a place of their own.
 
 The steering wheel turns about 100 degrees at full lock, and not the 500 of a real one. Full lock takes a third of a second, and hands could not follow more.
 

@@ -2,7 +2,7 @@
  * /dev/vehicles: the vehicles up close, parked in a street, with the game's own sky, weather and lighting.
  *
  * The address holds what is on screen: `car` is a name from `data/handling/`, `view` one of the names below, `paint` the
- * name of a colour, `dirt` and `open` go from 0 to 1, `lights` lists some of head, brake, reverse, left and right, and
+ * name of a colour, `dirt` and `open` go from 0 to 1, `lights` lists some of head, brake, reverse, left, right and beacons, and
  * `panel=0` hides the panel. `time`, `weather`, `season` and `graphics` work as in the game. For example:
  * `npm run shot -- --page "/dev/vehicles?car=saloon&view=rear&time=20:30&weather=heavyRain&lights=head,brake&panel=0"`.
  */
@@ -24,6 +24,7 @@ import { KINDS } from '../../render/weather/climate.ts';
 import { holdWeather } from '../../render/weather/weather.system.ts';
 import { lightsOf } from '../../street-lamps.ts';
 import { LOOKS, MODELS, type ModelName, OPENING } from '../../vehicles/visual/catalogue.ts';
+import { HANDLING } from '../../vehicles/physics/handling.ts';
 import { visuals } from '../../vehicles/visual/visuals.ts';
 import { BuildingFactory, BuildingField } from '../../world/buildings/block.ts';
 import { addBuildings } from '../../world/buildings/collision.ts';
@@ -59,10 +60,17 @@ type View = keyof typeof VIEWS;
 /** All face east on the left of the road at z = -160, whose surface is 12 cm below the pavement. */
 const HEADING = Math.PI / 2;
 const [ROAD, KERB_LANE] = [-0.12, -163.1];
-const PLACES: Readonly<Record<ModelName, number>> = { 'hatchback': -14, 'saloon': -21, 'van': -29, 'golf-buggy': -9.5 };
+const lengthOf = (model: ModelName): number => HANDLING.get(model)?.size.length ?? 5;
+/** One behind the other, with room for a door that opens to the back. */
+const PLACES = new Map<ModelName, number>();
+let back = -8;
+for (const model of MODELS) {
+  PLACES.set(model, back - lengthOf(model) / 2);
+  back -= lengthOf(model) + 2.2;
+}
 
-/** The views are made for cars, and move closer for something smaller. */
-const SCALE: Readonly<Partial<Record<ModelName, number>>> = { 'golf-buggy': 0.68 };
+/** The views are made for cars. They move closer for something smaller, and away from something longer. */
+const scaleOf = (model: ModelName): number => (lengthOf(model) < 3 ? 0.68 : Math.max(1, lengthOf(model) / 4.8));
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);
@@ -127,13 +135,13 @@ class Parked implements System {
   readonly cars = new Map<ModelName, Vehicle>();
 
   init(world: World): void {
-    for (const model of MODELS) this.cars.set(model, vehicles.spawn(model, { x: PLACES[model], y: ROAD, z: KERB_LANE }, HEADING));
+    for (const model of MODELS) this.cars.set(model, vehicles.spawn(model, { x: PLACES.get(model) ?? 0, y: ROAD, z: KERB_LANE }, HEADING));
     world.camera.pushView({
       update: (camera) => {
         const car = this.cars.get(shown.car);
         if (!car) return;
         const [from, to] = VIEWS[shown.view];
-        const scale = SCALE[shown.car] ?? 1;
+        const scale = scaleOf(shown.car);
         place(car, from, camera.position, scale);
         camera.lookAt(place(car, to, target, scale));
         camera.fov = 45;
@@ -146,6 +154,7 @@ class Parked implements System {
     for (const [model, car] of this.cars) {
       const on = model === shown.car;
       car.lights.head = on && lights.has('head');
+      car.lights.beacons = on && lights.has('beacons');
       const [left, right] = [on && lights.has('left'), on && lights.has('right')];
       car.lights.indicators = left && right ? 'hazard' : left ? 'left' : right ? 'right' : 'off';
       // These follow the pedals, and nobody is in the car.
@@ -174,7 +183,7 @@ class Parked implements System {
 const target = new Vector3();
 function place({ position }: Vehicle, [right, up, back]: Triple, out: Vector3, scale: number): Vector3 {
   const [sin, cos] = [Math.sin(HEADING), Math.cos(HEADING)];
-  return out.set(position.x + (right * cos - back * sin) * scale, position.y + up * Math.min(1, scale * 1.35), position.z + (right * sin + back * cos) * scale);
+  return out.set(position.x + (right * cos - back * sin) * scale, position.y + up * Math.max(scale, Math.min(1, scale * 1.35)), position.z + (right * sin + back * cos) * scale);
 }
 
 function connectPanel(panel: HTMLFormElement): void {

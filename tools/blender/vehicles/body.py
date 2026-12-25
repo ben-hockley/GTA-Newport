@@ -126,6 +126,11 @@ def cut_body(mesh, shape, panels, doors, bounds, size, detail):
     from parts import LAMPS, SLOTS
 
     skin = Skin(shape, *bounds, size)
+    if detail < 2:
+        # Triangles follow the creases, which are narrower than the grid. Otherwise reflections in them break up.
+        for line, _, width in shape.swages:
+            for level in (-width, 0.0, width):
+                skin.cut(lambda p, line=line, level=level: (p[:, 1] - line(p[:, 2]) - level) / np.sqrt(1 + line.slope(p[:, 2]) ** 2))
     outline = arches(shape.spec)
     skin.cut(outline)
     for panel in panels:
@@ -230,7 +235,12 @@ def liner(mesh, shape):
         ring = np.stack([np.sin(turn) * (radius + 0.012) + s["wheel_radius"], np.cos(turn) * (radius + 0.012) + at], axis=1)
         inner, outer = s["half_width"] - 0.36, s["half_width"] - 0.035
         for sign in (-1, 1):
-            points = np.concatenate([np.column_stack([np.full(len(ring), x * sign), ring]) for x in (inner, outer)] + [[(inner * sign, s["wheel_radius"], at)]])
+            # Where the body gets narrower towards its ends, so does the tunnel.
+            reach = np.full(len(ring), outer)
+            level = np.column_stack([np.maximum(ring[:, 0], s["clearance"] + 0.06), ring[:, 1]])
+            for x in np.arange(outer, inner, -0.01):
+                reach[(shape(np.column_stack([reach, level])) > -0.012) & (reach >= x - 1e-9)] = x
+            points = np.concatenate([np.column_stack([x * sign, ring]) for x in (np.full(len(ring), inner), reach)] + [[(inner * sign, s["wheel_radius"], at)]])
             normals = np.concatenate([np.column_stack([np.zeros(len(ring)), s["wheel_radius"] - ring[:, 0], at - ring[:, 1]])] * 2 + [[(sign, 0, 0)]])
             faces = []
             for i in range(len(ring) - 1):

@@ -193,7 +193,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   readonly #return = new Vector3();
   readonly wheels: readonly Wheel[] = [0, 1, 2, 3].map((index) => new Wheel(index));
   readonly engine: Drivetrain;
-  readonly lights = { head: false, indicators: 'off', brake: false, reverse: false } as VehicleLights & { brake: boolean; reverse: boolean };
+  readonly lights = { head: false, indicators: 'off', beacons: false, brake: false, reverse: false } as VehicleLights & { brake: boolean; reverse: boolean };
   readonly occupants: (EntityId | null)[];
   locked = false;
   power = 1;

@@ -16,7 +16,7 @@ import { controls, ProvingGround } from '../../vehicles/physics/proving-ground.t
 import { mesh, terrain } from '../roads/data.ts';
 import { trianglesOf } from './site.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports'] as const;
 const VEHICLES = 10;
 /** Metres from the middle of a landing's edge to where a vehicle starts, and to where it has left. */
 const AWAY = 16;

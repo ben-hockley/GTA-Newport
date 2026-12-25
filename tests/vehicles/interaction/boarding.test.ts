@@ -8,7 +8,7 @@ import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { Doors } from './scene.ts';
 
 const F = 'KeyF';
-const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car'] as const;
 let doors: Doors | undefined;
 afterEach(() => {
   doors?.dispose();
@@ -74,7 +74,7 @@ describe('getting in', () => {
       do {
         const angle = random() * Math.PI * 2;
         const far = 1.6 + random() * 3.6;
-        const { x: halfX, z: halfZ } = model === 'golf-buggy' ? { x: 0.75, z: 1.3 } : { x: 1.1, z: 2.7 };
+        const { x: halfX, z: halfZ } = model === 'golf-buggy' ? { x: 0.75, z: 1.3 } : { x: 1.1, z: Math.min(2.7, (HANDLING.get(model)?.size.length ?? 5) / 2 + 0.6) };
         own.stand(Math.sin(angle) * (halfX + far - 1), Math.cos(angle) * (halfZ + far - 1), random() * Math.PI * 2);
       } while (!own.actor.fits({ x: own.motor.body.position.x, y: 0.03, z: own.motor.body.position.z }));
       own.run(0.3);

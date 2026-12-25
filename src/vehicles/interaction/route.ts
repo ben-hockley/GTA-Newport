@@ -34,15 +34,23 @@ export function crosses(a: Readonly<Point>, b: Readonly<Point>, halfX: number, h
 const corners: readonly Point[] = [{ x: 0, z: 0 }, { x: 0, z: 0 }, { x: 0, z: 0 }, { x: 0, z: 0 }];
 const left = [0, 0, 0, 0];
 
+const start: Point = { x: 0, z: 0 };
+
 /** Fills in where to walk next and returns how far it is to the goal in all. */
-export function nextStep(from: Readonly<Point>, goal: Readonly<Point>, size: Footprint, out: Point): number {
-  const direct = Math.hypot(goal.x - from.x, goal.z - from.z);
+export function nextStep(at: Readonly<Point>, goal: Readonly<Point>, size: Footprint, out: Point): number {
+  const from = start;
+  [from.x, from.z] = [at.x, at.z];
   const [halfX, halfZ] = [size.x + TOUCH, size.z + TOUCH];
   out.x = goal.x;
   out.z = goal.z;
-  // Someone on the roof goes straight down.
-  const inside = Math.abs(from.x) < halfX && Math.abs(from.z) < halfZ;
-  if (inside || !crosses(from, goal, halfX, halfZ)) return direct;
+  if (Math.abs(from.x) < halfX && Math.abs(from.z) < halfZ) {
+    // Someone on the roof goes straight down. Whoever brushes along the side is counted as a step away from it.
+    if (Math.abs(from.x) < size.x && Math.abs(from.z) < size.z) return Math.hypot(goal.x - from.x, goal.z - from.z);
+    if (halfX - Math.abs(from.x) < halfZ - Math.abs(from.z)) from.x = Math.sign(from.x) * halfX;
+    else from.z = Math.sign(from.z) * halfZ;
+  }
+  const direct = Math.hypot(goal.x - from.x, goal.z - from.z);
+  if (!crosses(from, goal, halfX, halfZ)) return direct;
   corners.forEach((corner, i) => {
     corner.x = (size.x + ROUND) * (i === 0 || i === 3 ? -1 : 1);
     corner.z = (size.z + ROUND) * (i < 2 ? -1 : 1);

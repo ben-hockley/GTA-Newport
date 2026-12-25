@@ -19,7 +19,7 @@ The scripts are in `tools/blender/landmarks/north/`. The hilltop was levelled in
 
 ## Golf buggies
 
-Five stand outside the clubhouse, at 1034, -722, and one beside each tee. Walk up to one and press F. They are never locked. `BUGGIES` in `src/vehicles/interaction/bays.ts` lists them.
+Five stand outside the clubhouse, at 1034, -722, and one beside each tee. Walk up to one and press F. They are never locked. `placed` in `data/vehicle-spawns.json` lists them.
 
 | What | Real one | In the game |
 | --- | --- | --- |

@@ -74,7 +74,7 @@ export function leaving(actor: Actor, cabin: Cabin, side: Side, frame: number, g
   out.heading = (root.turn - end.turn) * flip;
   carry(out, -end.turn * flip, (root.x - end.x) * flip, root.z - end.z);
   out.y = MathUtils.lerp(out.y, ground, MathUtils.smoothstep(frame, EXIT.lower, EXIT.down));
-  const under = MathUtils.smoothstep(frame, 26, 44) * (1 - MathUtils.smoothstep(frame, 60, 72));
+  const under = MathUtils.smoothstep(frame, 18, 38) * (1 - MathUtils.smoothstep(frame, 60, 72));
   out.y -= cabin.duck.down * under;
   out.z += cabin.duck.back * under;
   return out;

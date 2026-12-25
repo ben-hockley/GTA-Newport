@@ -58,7 +58,7 @@ To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:51
 
 To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol cars come for you within half a minute or so. Stand still and you are arrested, or take a car and lose them. Any number of stars from 1 to 6 works.
 
-To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
 

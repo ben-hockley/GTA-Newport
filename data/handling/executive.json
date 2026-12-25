@@ -1,0 +1,39 @@
+{
+  "name": "Severn Chancellor",
+  "seats": 5,
+  "mass": 1720,
+  "size": { "length": 4.98, "width": 1.87, "height": 1.44 },
+  "clearance": 0.15,
+  "cabin": { "front": -0.8, "rear": 1.85, "base": 0.97 },
+  "wheelbase": 2.96,
+  "track": { "front": 1.6, "rear": 1.6 },
+  "wheelRadius": 0.345,
+  "centreOfMass": { "height": 0.53, "frontShare": 0.52 },
+  "suspension": {
+    "frequency": { "front": 1.3, "rear": 1.35 },
+    "bump": 0.28,
+    "rebound": 0.4,
+    "travel": 0.12,
+    "antiRoll": { "front": 0.35, "rear": 0.15 },
+    "rollCentre": 0.12
+  },
+  "tyres": {
+    "grip": { "front": 1.0, "rear": 1.03 },
+    "peakSlip": 8.5,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[700, 260], [1500, 430], [3000, 480], [4500, 450], [5800, 370], [6500, 240]],
+    "idle": 700,
+    "redline": 6200,
+    "inertia": 0.22,
+    "braking": 48
+  },
+  "gearbox": { "gears": [3.6, 2.2, 1.55, 1.18, 0.9], "reverse": 3.4, "final": 3.05, "shiftSeconds": 0.24 },
+  "frontDrive": 0,
+  "brakes": { "torque": 8300, "frontShare": 0.68, "handbrake": 4900, "antiLock": true },
+  "steering": { "lock": 38, "speed": 115, "slip": 1.1, "assist": 0.65 },
+  "dragArea": 0.68,
+  "airControl": 0.8
+}

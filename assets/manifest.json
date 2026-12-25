@@ -5777,6 +5777,80 @@
       }
     },
     {
+      "id": "vehicle-estate",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "estate",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.12, 1.83, 4.73],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/estate.glb",
+      "built": {
+        "key": "b295e211e801a4a1b44940900f230a9e80ad482ac176de839a9bba0af32b9135",
+        "triangles": [30730, 10052, 2423, 339],
+        "files": [
+          {
+            "path": "assets/vehicles/estate.glb",
+            "bytes": 509732,
+            "sha256": "5f9f367e74d70ec9ff5a58ffbdb47d8d3877d125ee1cb826fda1e351c719f51c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-executive",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "executive",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.12, 1.79, 4.99],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/executive.glb",
+      "built": {
+        "key": "c5a5d23ccb0a1b09be5512d9e3cffe26f66f189dbad44394ef01645ffa6f4741",
+        "triangles": [29862, 9887, 2388, 338],
+        "files": [
+          {
+            "path": "assets/vehicles/executive.glb",
+            "bytes": 503496,
+            "sha256": "62d32bae6503b9e6764f5dd4de653c67c0fd58710fc66a5bc35bc65aed726ed2"
+          }
+        ]
+      }
+    },
+    {
       "id": "vehicle-golf-buggy",
       "kind": "model",
       "source": {
@@ -5785,7 +5859,7 @@
         "params": {
           "model": "golf_buggy",
           "triangles": [23000, 8000, 2000, 400],
-          "scripts": "39202410f1b2d06b"
+          "scripts": "e6773313fa6453bb"
         }
       },
       "licence": "original",
@@ -5802,13 +5876,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/golf-buggy.glb",
       "built": {
-        "key": "1ddcec03726c6582dfe82b19f43b1128aa1609f7c573c4aa904fd91e5a903191",
+        "key": "211d281b461d7a753c8aedc8d8006ec5a432b337f0276bd7cbf6bf5061d12949",
         "triangles": [16936, 6625, 1596, 319],
         "files": [
           {
             "path": "assets/vehicles/golf-buggy.glb",
-            "bytes": 276676,
-            "sha256": "9293670d9dc347c4a7cca07a90584ff6466557b6ea0bcc7c40cedff0de1bae6c"
+            "bytes": 287120,
+            "sha256": "a67a1238b6dc8244472dc9b63e520240dd4bb5c3ef29382d5ba40fac38134c4a"
           }
         ]
       }
@@ -5822,7 +5896,7 @@
         "params": {
           "model": "hatchback",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "39202410f1b2d06b"
+          "scripts": "e6773313fa6453bb"
         }
       },
       "licence": "original",
@@ -5839,13 +5913,87 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hatchback.glb",
       "built": {
-        "key": "fd17bc884be65b620385b0d4836bac119661ebc5452cedde1b5e88a564dae581",
-        "triangles": [30258, 9592, 2440, 335],
+        "key": "17740951eb94e1b0f59ba84c233ebfa48dc47b48b59764fffaed00adcfb5a052",
+        "triangles": [30443, 9662, 2422, 333],
         "files": [
           {
             "path": "assets/vehicles/hatchback.glb",
-            "bytes": 486208,
-            "sha256": "15ab4533fce44512b377dcc7177c2c6dc231585acf8377932d03057311670f61"
+            "bytes": 490168,
+            "sha256": "eacb69587a8e1e618d909115d0bebe5a70e8abe5ef5f8fc399461a9f5c3d7d26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-hot-hatch",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "hot_hatch",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.04, 1.72, 4.06],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/hot-hatch.glb",
+      "built": {
+        "key": "a288c6d32a457ab5321d8fb05f2afaa41cfa3ffddcbec697fc3dac3b6463ae1b",
+        "triangles": [30276, 10001, 2388, 333],
+        "files": [
+          {
+            "path": "assets/vehicles/hot-hatch.glb",
+            "bytes": 470716,
+            "sha256": "fed0cc039897353498780561a5bc74b82b787a092ff3e893093c426f5b3216cf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-police-car",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "police_car",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.12, 1.9, 4.73],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/police-car.glb",
+      "built": {
+        "key": "e7aa90c756dea3180b6fd35b19e5596fb56a4911132c5675120de769bb92408e",
+        "triangles": [30503, 9994, 2407, 406],
+        "files": [
+          {
+            "path": "assets/vehicles/police-car.glb",
+            "bytes": 528212,
+            "sha256": "da6c45410a8b3afcd0aebc086867f3871870fa5dbf03c071bbaefe4d537d3c13"
           }
         ]
       }
@@ -5859,7 +6007,7 @@
         "params": {
           "model": "saloon",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "39202410f1b2d06b"
+          "scripts": "e6773313fa6453bb"
         }
       },
       "licence": "original",
@@ -5876,13 +6024,161 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/saloon.glb",
       "built": {
-        "key": "31ee6e371ff183ddfaba9db5057a6d5c66916a1b6e3ff7db178067fbd31da1ca",
-        "triangles": [30080, 9620, 2395, 337],
+        "key": "ce8f04e786f226d882a6e8478d636bffbf372ee2119cb3735cd0fa6d45331430",
+        "triangles": [30217, 9621, 2388, 335],
         "files": [
           {
             "path": "assets/vehicles/saloon.glb",
-            "bytes": 498400,
-            "sha256": "5dd4403f149c47ddabcd08c515c6c0f25e1d27716e378742ba1c03f1bbc54123"
+            "bytes": 503504,
+            "sha256": "6f09347428a7d12f814ad37c7e6d074cb8fdae31dbea4207fbe39562b7ce336d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-sports",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "sports",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.97, 1.61, 4.32],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/sports.glb",
+      "built": {
+        "key": "1b50d5a932cb106dfb8b5b9e65ca32718bf2c749e611c84abc993efde85ba8ef",
+        "triangles": [29850, 9854, 2375, 335],
+        "files": [
+          {
+            "path": "assets/vehicles/sports.glb",
+            "bytes": 475216,
+            "sha256": "c158d1d7ce944a4c8a5f0893cc302cf207d5a24366af9086f4ede3e747a26a23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-supermini",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "supermini",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.95, 1.82, 3.56],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/supermini.glb",
+      "built": {
+        "key": "bf34b8c2ebb9a490cd48d930719c60463b25c8f17b5debe170086512fd2e92f0",
+        "triangles": [30674, 9986, 2436, 339],
+        "files": [
+          {
+            "path": "assets/vehicles/supermini.glb",
+            "bytes": 485888,
+            "sha256": "90aa66c1c36ca02b9964aea7c1bee3d6f96e97fff23812c9e347f306884aca77"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-suv",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "suv",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.19, 2.15, 4.63],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/suv.glb",
+      "built": {
+        "key": "38a658fb1eb83cfcddd2625e57adec82c5404f451aa5b6a2a08ee762e9536086",
+        "triangles": [30646, 10032, 2397, 336],
+        "files": [
+          {
+            "path": "assets/vehicles/suv.glb",
+            "bytes": 499264,
+            "sha256": "5bb313217260e2053557b7115b011b5fe0af46467e19b65e8803c9194810ce2b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vehicle-taxi",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/vehicles/vehicle.py",
+        "params": {
+          "model": "taxi",
+          "triangles": [39500, 11800, 2950, 495],
+          "scripts": "e6773313fa6453bb"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.07, 2.28, 4.59],
+      "origin": "free",
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 3000 },
+        { "triangles": 500 }
+      ],
+      "collider": "none",
+      "textures": { "max": 1024 },
+      "output": "assets/vehicles/taxi.glb",
+      "built": {
+        "key": "1876f2d0349405f2fb2e0410c512375b78fe798b943b0c1834344ea053e11615",
+        "triangles": [30395, 9920, 2433, 369],
+        "files": [
+          {
+            "path": "assets/vehicles/taxi.glb",
+            "bytes": 516408,
+            "sha256": "3072502f1e715a71a8a7ebdd762e3231b1e333d948d80cdc3a01a1bf034a12b2"
           }
         ]
       }
@@ -5896,7 +6192,7 @@
         "params": {
           "model": "van",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "39202410f1b2d06b"
+          "scripts": "e6773313fa6453bb"
         }
       },
       "licence": "original",
@@ -5913,13 +6209,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/van.glb",
       "built": {
-        "key": "0cb70df353da2db168664f909a5f5e0bd940f60968af359068d94a65a4c7d9c9",
-        "triangles": [29939, 9766, 2384, 341],
+        "key": "374a2b7af583e0f5b2795f15da43ccc37d3acb2758e2819274cae1c4224366dd",
+        "triangles": [30006, 9770, 2397, 342],
         "files": [
           {
             "path": "assets/vehicles/van.glb",
-            "bytes": 479848,
-            "sha256": "c434ca7b7e63bfd5c5dea5eeb23e1174d68e5ef3be944a3abc96bd3f607aba75"
+            "bytes": 483192,
+            "sha256": "02c2ee1c2abf5c37f9f3d43c00bd61631622816661b9675e18343c1498fe82a5"
           }
         ]
       }
