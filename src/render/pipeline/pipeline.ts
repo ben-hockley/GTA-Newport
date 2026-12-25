@@ -16,7 +16,7 @@ import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { motionBlur } from 'three/addons/tsl/display/MotionBlur.js';
 import { sss } from 'three/addons/tsl/display/SSSNode.js';
 import { distance, exp, float, int, mix, mrt, normalize, normalView, output, packNormalToRGB, pass, renderOutput, roughness, sample, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, getViewPosition } from 'three/tsl';
-import { type DirectionalLight, type Node, type Object3D, type PerspectiveCamera, RenderPipeline, type Scene, type TextureNode, UnsignedByteType, type UniformNode, Vector3, type WebGPURenderer } from 'three/webgpu';
+import { BlendMode, CustomBlending, type DirectionalLight, MaterialBlending, type Node, type Object3D, OneFactor, type PerspectiveCamera, RenderPipeline, type Scene, type TextureNode, UnsignedByteType, type UniformNode, Vector3, type WebGPURenderer } from 'three/webgpu';
 import { directLight } from '../lighting/bounce.ts';
 import { skyUniforms } from '../sky/shader.ts';
 import { AirPass } from './air.ts';
@@ -77,7 +77,11 @@ export class Pipeline {
     scenePass.setResolutionScale(scale);
     scenePass.getTexture('normal').type = UnsignedByteType;
     // Roughness and the share of direct light travel along with the movement, which needs only two of its four numbers.
-    scenePass.setMRT(mrt({ output, normal: vec4(packNormalToRGB(normalView), 1), velocity: vec4(sceneVelocity, roughness, directLight) }));
+    // Normals of nothing at all, as smoke has them, leave those of the street behind it. The other outputs do not blend.
+    const over = new BlendMode(CustomBlending);
+    over.blendSrc = OneFactor;
+    scenePass.setMRT(mrt({ output, normal: vec4(packNormalToRGB(normalView), 1), velocity: vec4(sceneVelocity, roughness, directLight) })
+      .setBlendMode('output', new BlendMode(MaterialBlending)).setBlendMode('normal', over));
     const beauty = scenePass.getTextureNode();
     const depth = scenePass.getTextureNode('depth');
     const normals = scenePass.getTextureNode('normal');

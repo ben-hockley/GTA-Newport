@@ -115,9 +115,12 @@ function bent(normal: Vec3, place: Vec2, slope: Vec2): Vec3 {
   return normalize(t.mul(slope.x).add(b.mul(slope.y)).mul(scale).add(normal));
 }
 
+/** Which way the surface faces on the car as it was built. */
+const modelled = varying(normalGeometry);
+
 /** Unrolls the car onto a plane: the way its surface faces most decides which two of its axes count. */
 function unroll(): { place: Vec2; seed: Float } {
-  const facing = abs(varying(normalGeometry));
+  const facing = abs(modelled);
   const [onTop, onSide] = [step(max(facing.x, facing.z), facing.y), step(max(facing.y, facing.z), facing.x)];
   const p = positionGeometry;
   return { place: mix(mix(p.xy, p.zy, onSide), p.xz, onTop), seed: onTop.mul(0.31).add(onSide.mul(0.57)).add(0.1) };
@@ -162,10 +165,11 @@ class VehicleMaterial extends MeshPhysicalNodeMaterial {
 export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: CrushTexture): MeshPhysicalNodeMaterial {
   const car = readCar(textures);
   const shape = bendCar(mesh, crush, car);
-  const data = attribute<'vec4'>('data', 'vec4');
-  const slot = floor(varying(data.x).mul(255).add(0.5)).toVar();
-  const lamp = floor(varying(data.y).mul(255).add(0.5));
-  const sky = varying(data.z);
+  // As one number for the fragment shader, which may take only 16 of them.
+  const data = varying(attribute<'vec4'>('data', 'vec4'));
+  const slot = floor(data.x.mul(255).add(0.5)).toVar();
+  const lamp = floor(data.y.mul(255).add(0.5));
+  const sky = data.z;
   const at = attribute<'vec2'>('uv', 'vec2');
   const look = surfaces.element(int(slot)) as unknown as Vec4;
   const finish = finishes.element(int(slot)) as unknown as Vec4;
@@ -182,7 +186,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   const blotch = texture(textures.dirt, place.mul(0.62).add(shift)).r;
   const grain = texture(textures.dirt, place.mul(3.7).add(shift)).g;
   const streak = texture(textures.dirt, vec2(place.x.mul(1.3), place.y.mul(0.35)).add(shift)).b;
-  const upright = abs(varying(normalGeometry.y)).oneMinus();
+  const upright = abs(modelled.y).oneMinus();
   const spray = smoothstep(0.95, 0.12, height.add(blotch.sub(0.5).mul(0.55))).mul(upright.mul(0.6).add(0.4));
   const film = blotch.mul(0.5).add(streak.mul(upright).mul(0.5)).mul(0.34);
   const dirt = car.signals.w.mul(look.w).mul(spray.mul(grain.mul(0.7).add(0.62)).add(film)).mul(mix(float(1), float(0.45), wet)).clamp(0, 0.92).toVar();
@@ -239,7 +243,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   const charred = mix(mix(vec3(0.011, 0.0105, 0.01), vec3(0.075, 0.07, 0.066), ash.mul(0.75)), vec3(0.095, 0.038, 0.016), rusty.mul(smoothstep(0.8, 1, burnt)).mul(isTyre.oneMinus()).mul(0.75));
   colour = mix(colour, charred, soot);
   // Far away a car is in one piece, so parts that have come off are painted black.
-  const partOf = floor(varying(data.w).mul(255).add(0.5));
+  const partOf = floor(data.w.mul(255).add(0.5));
   const hole = step(car.part, 0.5).mul(step(0.5, partOf)).mul(hasBit(car.wear.y, partOf)).toVar();
   colour = mix(colour, vec3(0.006), hole);
   const spoilt = max(max(soot, hole), bare);

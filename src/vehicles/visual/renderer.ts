@@ -2,7 +2,7 @@
  * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 18 places in both, one for
  * each part that moves by itself. A closed car is drawn as its whole body, a steering wheel and four wheels.
  */
-import { BatchedMesh, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
+import { BatchedMesh, type Box3, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
 import type { Vehicle } from '../../engine/vehicles.ts';
 import { CrushTexture } from './bent.ts';
 import { chance, choosePaint, isModel, type Look, LOOKS, LOOSE, type LoosePart, type ModelName, OPENING, type OpeningPart, type Pane, PANES } from './catalogue.ts';
@@ -56,15 +56,15 @@ export interface Damage {
   /** 0 is clean, and 1 burnt out. */
   soot: number;
   /** 1 is cracked and 2 gone. */
-  readonly panes: Partial<Record<Pane, 0 | 1 | 2>>;
+  panes: Readonly<Partial<Record<Pane, 0 | 1 | 2>>>;
   /** Lamps that are broken: front left, front right, rear left and rear right. */
-  readonly lamps: [boolean, boolean, boolean, boolean];
+  lamps: readonly boolean[];
   /** Tyres without air, in the order of the wheels. */
-  readonly flat: [boolean, boolean, boolean, boolean];
+  flat: readonly boolean[];
   /** How far parts that do not shut any more have swung open by themselves, from 0 to 1. */
-  readonly swings: Partial<Record<LoosePart, number>>;
+  swings: Readonly<Partial<Record<LoosePart, number | undefined>>>;
   /** Parts that have come off, and where they are in the world. Null if they have gone for good. */
-  readonly off: Partial<Record<LoosePart, Matrix4 | null>>;
+  off: Readonly<Partial<Record<LoosePart, Matrix4 | null | undefined>>>;
 }
 
 const materialOf = ({ material }: BatchedMesh): Material => material;
@@ -161,6 +161,7 @@ export class VehicleRenderer {
   readonly #glass: BatchedMesh;
   readonly #shapes = new Map<ModelName, readonly LevelIds[]>();
   readonly #radii = new Map<ModelName, number>();
+  readonly #boxes = new Map<ModelName, Map<string, Box3>>();
   readonly #drawn = new Map<Vehicle, Drawn>();
   readonly #free: number[] = [];
   readonly #values: Float32Array;
@@ -192,6 +193,12 @@ export class VehicleRenderer {
       const wheel = levels[0]?.get('wheel')?.solid;
       wheel?.computeBoundingBox();
       this.#radii.set(model, wheel?.boundingBox?.max.y ?? 0);
+      const boxes = new Map<string, Box3>();
+      for (const [name, { solid }] of levels[0] ?? []) {
+        solid?.computeBoundingBox();
+        if (solid?.boundingBox) boxes.set(name, solid.boundingBox.clone());
+      }
+      this.#boxes.set(model, boxes);
       this.#shapes.set(model, levels.map((level) => new Map([...level].map(([name, { solid, glass }]): [string, Ids] =>
         [name, [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
     }
@@ -224,6 +231,11 @@ export class VehicleRenderer {
 
   of(vehicle: Vehicle): VehicleLook | undefined {
     return this.#drawn.get(vehicle);
+  }
+
+  /** The size and place of a part on the car. */
+  boxOf({ model }: Vehicle, part: LoosePart): Box3 | undefined {
+    return isModel(model) ? this.#boxes.get(model)?.get(part) : undefined;
   }
 
   /** Where a vehicle was drawn last. */

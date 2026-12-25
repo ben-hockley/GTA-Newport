@@ -131,7 +131,7 @@ export class Crush {
   }
 
   /** How far this place on the car has moved. The same as what is drawn. */
-  at({ x, y, z }: Readonly<Vec3>, out: Vec3): Vec3 {
+  at<T extends Vec3>({ x, y, z }: Readonly<Vec3>, out: T): T {
     const { width, height, length } = this.box;
     const places = [clamp(x / width + 0.5, 0, 1) * (GRID.x - 1), clamp(y / height, 0, 1) * (GRID.y - 1), clamp(z / length + 0.5, 0, 1) * (GRID.z - 1)] as const;
     const [px, py, pz] = places;
