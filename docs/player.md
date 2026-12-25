@@ -37,10 +37,10 @@ Jump does whatever fits: it vaults, climbs, or jumps when there is neither. Movi
 - **Taking hold of the player:** `actors.of(world.player)` in `src/engine/actors.ts` can lead them somewhere, hold them, and put them down again. Vehicles do this: see [vehicles.md](vehicles.md).
 - **Aiming and cover:** `actor.guard` makes the player face one way, crouch, or put their back to something, and `actor.view` moves the camera in to aim, to the other shoulder, or higher. Weapons do this: see [weapons.md](weapons.md).
 - **Cars:** from `vehicleEntered` to `vehicleExited` the player has no body, and their `transform` is the vehicle's.
-- **Health:** falls go to the player's `damageable` as damage of the type `fall`. Without one they do nothing.
+- **Health:** falls go to the player's `damageable` as damage of the type `fall`. See [health.md](health.md).
 - **Who was hit:** the player's body has the entity in `userData.entity`, like everything else.
 
-Vehicles do not push the player and are not pushed: what happens when one hits a person is up to the damage system.
+Vehicles do not push the player and are not pushed: `src/gameplay/health/strikes.ts` decides what happens when one hits a person.
 
 ## The camera
 

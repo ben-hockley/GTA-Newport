@@ -54,6 +54,8 @@ To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a 
 
 To try out the weapons and taking cover, open <http://localhost:5173/dev/range>. It is a shooting range with people and boards at 5, 25 and 80 m, walls to hide behind and two cars. Rounds never run out there.
 
+To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
+
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
@@ -133,7 +135,7 @@ In a vehicle:
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. There is nobody to use them on in the city yet, and cars take no damage from bullets.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. There is nobody to use them on in the city yet, and cars take no damage from bullets. If you die, you wake up outside Newport station four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
@@ -199,6 +201,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
 
 [docs/weapons.md](docs/weapons.md) explains the weapons and cover, how other people shoot and get hurt, and how to add a weapon. <http://localhost:5173/dev/range> is the shooting range.
+
+[docs/health.md](docs/health.md) explains health, armour, falling over and dying. <http://localhost:5173/dev/falls> has buttons that send cars, bats and blasts at someone, or at you.
 
 [docs/animation.md](docs/animation.md) explains how to animate people. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
 
