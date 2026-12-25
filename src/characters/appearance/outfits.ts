@@ -3,7 +3,7 @@ import type { Appearance, Worn } from './assemble.ts';
 import { type FaceInfo, KITS } from './kit.ts';
 import { pick, seeded, weighted } from './random.ts';
 
-export const ROLES = ['civilian', 'police', 'armedPolice', 'paramedic', 'shopWorker', 'dockWorker', 'student', 'pensioner'] as const;
+export const ROLES = ['civilian', 'police', 'armedPolice', 'paramedic', 'shopWorker', 'dockWorker', 'security', 'student', 'pensioner'] as const;
 export type Role = (typeof ROLES)[number];
 type Sex = 'male' | 'female';
 type Random = () => number;
@@ -136,6 +136,12 @@ const UNIFORMS: Record<Exclude<Role, 'civilian' | 'student' | 'pensioner'>, (ran
       [sex === 'male' ? 2 : 0, () => [wear('coveralls', pick(r, [0x23365a, 0x8a4a1c, 0x3a3d42])), wear('hivis-vest', bright), boots]],
     ])();
   },
+  security: (r, sex) => {
+    const boots = wear('boots', 0x121110);
+    return r() < 0.5
+      ? [wear('parka', HI_VIS.yellow, BLACK, 'hivis'), wear('work-trousers', BLACK), boots]
+      : [wear(sex === 'male' ? 'jumper' : 'sweatshirt', BLACK), wear('hivis-vest', HI_VIS.yellow), wear('work-trousers', BLACK), boots];
+  },
 };
 
 const STUDENT: readonly (readonly [number, Outfit])[] = [
@@ -202,6 +208,7 @@ function chooseHat(random: Random, sex: Sex, role: Role): Worn | undefined {
   switch (role) {
     case 'police': return random() < 0.85 ? wear('police-cap', BLACK) : undefined;
     case 'dockWorker': return random() < 0.8 ? wear('helmet', pick(random, [0xd8d8d2, 0xd8b41e, 0x2a5a9a])) : undefined;
+    case 'security': return random() < 0.8 ? wear(random() < 0.6 ? 'baseball-cap' : 'beanie', BLACK, BLACK) : undefined;
     case 'pensioner': return sex === 'male' && random() < 0.45 ? plain('flat-cap', [0x5a5448, 0x3f4348, 0x6b5c45]) : undefined;
     case 'civilian':
     case 'student':
@@ -214,7 +221,7 @@ function chooseHat(random: Random, sex: Sex, role: Role): Worn | undefined {
 /** Someone of this role. The same seed always gives the same person. */
 export function createAppearance(seed: number, role: Role = 'civilian', only?: Sex): Appearance {
   const random = seeded(seed);
-  const men = role === 'dockWorker' ? 0.85 : role === 'armedPolice' ? 0.75 : 0.5;
+  const men = role === 'dockWorker' ? 0.85 : role === 'security' ? 0.8 : role === 'armedPolice' ? 0.75 : 0.5;
   const chance = random();
   const sex: Sex = only ?? (chance < men ? 'male' : 'female');
   const { bodies, faces } = KITS[sex];

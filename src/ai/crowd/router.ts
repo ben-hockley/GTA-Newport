@@ -123,6 +123,17 @@ export class Router {
     return best;
   }
 
+  /** The number of the node nearest to a place. */
+  nodeAt(x: number, z: number): number | undefined {
+    let best: number | undefined;
+    let least = Infinity;
+    this.streets.nodes.forEach((at, i) => {
+      const far = (at[0] - x) ** 2 + (at[2] - z) ** 2;
+      if (far < least) [best, least] = [i, far];
+    });
+    return best;
+  }
+
   /** The way from a place on a pavement to a node, whichever way round is shorter. */
   way(from: Joint, goal: number, lane: number, random: Random, out: Waypoint[]): boolean {
     const path = this.streets.paths[from.path];

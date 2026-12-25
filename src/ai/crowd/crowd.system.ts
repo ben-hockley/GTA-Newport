@@ -8,6 +8,7 @@ import { perception } from '../perception/perception.ts';
 import type { Carried } from './carried.ts';
 import { density, roleIn } from './demand.ts';
 import { crowd, type CrowdControl } from './index.ts';
+import type { Guards } from './guards.ts';
 import type { Pedestrian } from './pedestrian.ts';
 import type { Joint } from './router.ts';
 import type { Streets } from './streets.ts';
@@ -73,6 +74,7 @@ class PedestrianCrowd implements System, CrowdControl {
   #world: World | undefined;
   #town: Town | undefined;
   #carried: Carried | undefined;
+  #guards: Guards | undefined;
   #parts: { Pedestrian: typeof Pedestrian; BEAT: number } | undefined;
   #samples: Sample[] = [];
   /** Those near the middle, and how many people each should have. */
@@ -105,12 +107,13 @@ class PedestrianCrowd implements System, CrowdControl {
     if (!systems.list().some(({ id }) => id === 'characters/people')) return;
     this.#world = world;
     // Loaded here so that importing this file stays quick.
-    const [{ Navigation }, { Town }, { Pedestrian, BEAT }, { Carried }, { default: streets }] = await Promise.all([
-      import('./navigation.ts'), import('./town.ts'), import('./pedestrian.ts'), import('./carried.ts'), import('../../../data/generated/crowd/streets.json'),
+    const [{ Navigation }, { Town }, { Pedestrian, BEAT }, { Carried }, { Guards }, { default: streets }] = await Promise.all([
+      import('./navigation.ts'), import('./town.ts'), import('./pedestrian.ts'), import('./carried.ts'), import('./guards.ts'), import('../../../data/generated/crowd/streets.json'),
     ]);
     // The JSON's strings and lists are wider than the types, which a test checks.
     const typed = streets as unknown as Streets;
     this.#town = new Town(world, await Navigation.load(Math.max(...Object.values(MOST)) + 40), typed);
+    this.#guards = new Guards(world, this.#town);
     this.#samples = sample(typed);
     this.#parts = { Pedestrian, BEAT };
     this.#carried = new Carried();
@@ -175,6 +178,7 @@ class PedestrianCrowd implements System, CrowdControl {
         if (each.person.solid) near++;
       }
       this.stats.near = near;
+      this.#guards?.step(dt * 2, this.#all);
       this.#sweep(dt * 2);
       this.#populate(town);
     }
@@ -243,10 +247,11 @@ class PedestrianCrowd implements System, CrowdControl {
         const seconds = (this.#dead.get(each) ?? 0) + dt;
         this.#dead.set(each, seconds);
         gone ||= seconds > BURIED && far > 30 && !this.#seen(each.position);
-      } else if (!gone && far > 45 && (many > 12 || (!each.calm && far > 85)) && each.mode !== 'held') gone = !this.#seen(each.position);
+      } else if (!gone && far > 45 && ((many > 12 && !each.beat) || (!each.calm && far > 85)) && each.mode !== 'held') gone = !this.#seen(each.position);
       if (!gone) continue;
       many--;
       this.#dead.delete(each);
+      this.#guards?.gone(each);
       each.dispose();
       this.#all[i] = this.#all[this.#all.length - 1] ?? each;
       this.#all.pop();
@@ -270,7 +275,9 @@ class PedestrianCrowd implements System, CrowdControl {
   }
 
   #populate(town: Town): void {
-    if (!this.#loaded || !people.ready || this.#local.length === 0) return;
+    if (!this.#loaded || !people.ready) return;
+    this.#guard(town);
+    if (this.#local.length === 0) return;
     const missing = this.#welcome - this.#all.length;
     if (missing <= 0) {
       this.#filling = false;
@@ -284,6 +291,22 @@ class PedestrianCrowd implements System, CrowdControl {
     // At the start nobody sees them come, and the game may take a moment longer.
     for (let i = 0; i < missing + 20 && this.#all.length < this.#wanted; i++) this.#add(town, true);
     this.#filling = false;
+  }
+
+  /** Sends a guard to a beat that has none. */
+  #guard(town: Town): void {
+    const Kind = this.#parts?.Pedestrian;
+    const found = Kind && this.#guards?.vacancy(this.#focus, REACH, (at) => !feared(at.x, at.z) && (this.#filling || !this.#noticed(at)));
+    if (!Kind || !found) return;
+    const seed = this.#seeds++;
+    const each = new Kind(town, people.create({ seed, role: 'security' }), seed);
+    each.beat = found.beat;
+    if (!each.start(found.joint, found.to)) {
+      each.dispose();
+      return;
+    }
+    this.#all.push(each);
+    found.fill(each);
   }
 
   /** Makes one person, or two who know each other. `anywhere`: even where the camera looks. */
@@ -362,7 +385,10 @@ class PedestrianCrowd implements System, CrowdControl {
     await town.navigation.follow(x, z);
     this.#middle.set(x, 0, z);
     this.#focus.copy(this.#middle);
-    for (const each of this.#all.splice(0)) each.dispose();
+    for (const each of this.#all.splice(0)) {
+      this.#guards?.gone(each);
+      each.dispose();
+    }
     this.#look(town);
     this.#filling = true;
     this.#populate(town);
