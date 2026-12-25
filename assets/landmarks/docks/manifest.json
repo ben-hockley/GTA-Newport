@@ -27,7 +27,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/lock-bridge.glb",
       "built": {
-        "key": "99d60d0bb45e4fc6de87c0ee63009b5fc9676bb8e415008e04c851525bdb0886",
+        "key": "6abc3a989bad7128216650d7166306ed4df30e37225e1627e05a86762cad1809",
         "triangles": [3366, 2890, 1402],
         "files": [
           {
@@ -65,13 +65,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/lock-gates.glb",
       "built": {
-        "key": "857a10398934615578fee7236b8a16fe51f2d2a42cc7eb0a5c164d38a44f48e4",
+        "key": "22c00b3a46cb88fb8e4bd551993a910fa01f64d59ffd99f8e64121ea43c11db5",
         "triangles": [2148, 1560, 952],
         "files": [
           {
             "path": "assets/landmarks/docks/lock-gates.glb",
-            "bytes": 131712,
-            "sha256": "48d0b80cba39b7a8c602c498eb125bedcf4391dbbd0fa524a789e21b56d8fedc"
+            "bytes": 131716,
+            "sha256": "738be5c733adf1d97d26302bab0dbfe571e143c7a38d6a0625bc6e654daedc64"
           }
         ]
       }

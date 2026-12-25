@@ -88,9 +88,9 @@ def gates(m: Model) -> None:
                 m.turned(BLACK, [(0.26, 0), (0.2, 0.12), (0.19, 0.42), (0.32, 0.52), (0.3, 0.64), (0, 0.7)], 10 if m.near else 6, -9.4, z)
             m.box(WHITE, -10.58, -10.42, 0, 4.6, 1.92, 2.08, skip="b")
             m.box(BLACK, -10.75, -10.25, 4.2, 5.5, 1.8, 2.14)
-            for k, colour in enumerate(("#d8392c", "#33a466")):
+            for k, lamp in enumerate(("light-lantern #d8392c", "painted-metal #16351f")):
                 with m.at(-10.5, 5.15 - k * 0.6, 2.15):
-                    m.box(f"light-lantern {colour}", -0.14, 0.14, -0.14, 0.14, 0, 0.05, skip="k")
+                    m.box(lamp, -0.14, 0.14, -0.14, 0.14, 0, 0.05, skip="k")
             # A timber fender runs out from the wall, to guide ships in.
             for i in range(6):
                 z = 5.5 + i * 3.4
