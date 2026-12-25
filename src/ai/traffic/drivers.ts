@@ -1,4 +1,5 @@
 /** The people at the wheel. Each car has someone in it, but only those close to the camera are drawn. */
+import type { Object3D } from 'three/webgpu';
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
 import { people, type Person, type PersonRole } from '../../engine/people.ts';
 import type { Car } from './car.ts';
@@ -14,6 +15,8 @@ interface Driver {
   /** Sits there while nobody is drawn. */
   readonly entity: EntityId;
   person: Person | undefined;
+  /** Parts of the person whose shadow is off, because the car around them has one. Each is a draw call in every shadow map. */
+  readonly dark: Set<Object3D>;
 }
 
 export class Drivers {
@@ -56,12 +59,17 @@ export class Drivers {
     if (!driver) {
       // Someone else has it.
       if (vehicle.occupants[0] != null) return;
-      driver = { entity: this.#world.createEntity(), person: undefined };
+      driver = { entity: this.#world.createEntity(), person: undefined, dark: new Set() };
       this.#all.set(car, driver);
       vehicle.occupants[0] = driver.entity;
     }
     const away = Math.hypot(vehicle.position.x - x, vehicle.position.z - z);
     if (driver.person) {
+      // Every level of detail is another object.
+      for (const part of driver.person.actor.object.children) if (part.castShadow) {
+        part.castShadow = false;
+        driver.dark.add(part);
+      }
       if (away > HIDDEN && vehicle.occupants[0] === driver.person.entity) this.#hide(car, driver);
     } else if (away < SHOWN && this.#pause <= 0 && this.#shown < MOST && people.ready && vehicle.occupants[0] === driver.entity) {
       this.#pause = PAUSE;
@@ -77,6 +85,7 @@ export class Drivers {
     car.vehicle.occupants[0] = driver.entity;
     driver.person?.dispose();
     driver.person = undefined;
+    driver.dark.clear();
     this.#shown--;
   }
 
@@ -89,6 +98,7 @@ export class Drivers {
     this.#world.destroyEntity(driver.entity);
     if (!person) return true;
     this.#shown--;
+    light(driver);
     // Not before they are on their feet again.
     if (person.held) person.onRelease = () => { people.adopt(person); };
     else people.adopt(person);
@@ -113,6 +123,7 @@ export class Drivers {
       vehicle.occupants[0] = null;
       this.#all.delete(car);
       this.#shown--;
+      light(driver);
       this.#world.destroyEntity(driver.entity);
       person.actor.release({ feet, heading: Math.atan2(-rx * side, -rz * side) });
       this.#world.events.emit('vehicleExited', { vehicle: vehicle.entity, occupant: person.entity, seat: 0 });
@@ -135,6 +146,11 @@ export class Drivers {
   dispose(): void {
     for (const car of [...this.#all.keys()]) this.drop(car);
   }
+}
+
+function light({ dark }: Driver): void {
+  for (const part of dark) part.castShadow = true;
+  dark.clear();
 }
 
 const feet: { -readonly [K in keyof Vec3]: Vec3[K] } = { x: 0, y: 0, z: 0 };
