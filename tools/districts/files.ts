@@ -26,6 +26,7 @@ import { NEAR, unpack } from '../../src/world/terrain/format.ts';
 import { HeightField } from '../../src/world/terrain/heights.ts';
 import { bakeFar, bakeLandmarks, bakeNear } from './bake.ts';
 import { modelNames, readModelFile } from './models.ts';
+import { grow, type Plant } from './planting.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -119,7 +120,10 @@ function finder(all: readonly Obstacle[]): (corners: readonly Point[]) => string
   };
 }
 
-function dressing(plan: Plan, streets: readonly Placement[], inArea: Inside, inTraffic: Inside, hits: (corners: readonly Point[]) => string | undefined): { file: object; kept: Placement[]; misplaced: string[] } {
+/** Nothing that was planted stands closer to a road than this. */
+const VERGE = 0.9;
+
+function dressing(plan: Plan, plants: readonly Plant[], streets: readonly Placement[], inArea: Inside, onRoad: Inside, inTraffic: Inside, hits: (corners: readonly Point[]) => string | undefined): { file: object; kept: Placement[]; misplaced: string[] } {
   const { clear, add } = plan.props;
   const misplaced: string[] = [];
   const cleared: { x: number; z: number; radius: number; props: string[] }[] = [];
@@ -144,7 +148,15 @@ function dressing(plan: Plan, streets: readonly Placement[], inArea: Inside, inT
     kept.push(placement);
     return true;
   });
-  return { file: { clear: [...clear, ...cleared], add: added }, kept, misplaced };
+  const planted = plants.filter(({ prop, x, z, turn, scale }) => {
+    if (!(prop in PROPS)) throw new Error(`plan.json: there is no prop called ${prop}`);
+    const placement = { prop, x, z, turn: heading(turn), ...(scale === undefined ? {} : { scale }) } as Placement;
+    const corners = groundOf(placement);
+    if (hits(corners) !== undefined || [[x, z] as const, ...corners].some(([cx, cz]) => onRoad(cx, cz) || onRoad(cx + VERGE, cz) || onRoad(cx - VERGE, cz) || onRoad(cx, cz + VERGE) || onRoad(cx, cz - VERGE))) return false;
+    kept.push(placement);
+    return true;
+  });
+  return { file: { clear: [...clear, ...cleared], add: [...added, ...planted] }, kept, misplaced };
 }
 
 const round = (value: number): number => Number(value.toFixed(2));
@@ -229,8 +241,14 @@ function readTown() {
   const roads = buildRoads(streets, (x, z) => terrain.heightAt(x, z));
   const surface = new Surface(roads, GROUND_LAYERS);
   const lanes = new Surface(roads, ['asphalt', 'asphalt-worn']);
+  const lines = new Map((profiles as { lines: { id: string; samples: [number, number][] }[] }).lines.map(({ id, samples }) => [id, samples.map(([x, z]): Point => [x, z])]));
   return {
     map,
+    roadLine: (id: string): readonly Point[] => {
+      const line = lines.get(id);
+      if (!line) throw new Error(`plan.json: there is no road called ${id}`);
+      return line;
+    },
     ground: new Ground({ terrain: (x, z) => terrain.heightAt(x, z), road: (x, z, ceiling) => surface.heightAt(x, z, ceiling) }),
     onRoad: (x: number, z: number): boolean => surface.heightAt(x, z, terrain.heightAt(x, z) + 1.5) !== undefined,
     inTraffic: (x: number, z: number): boolean => lanes.heightAt(x, z, terrain.heightAt(x, z) + 1.5) !== undefined,
@@ -290,7 +308,7 @@ function limitsOf(pieces: readonly Piece[], { works, lamps }: Built): Area {
 
 /** `folder` is where its files are, if not with the others. */
 export async function buildDistrict(id: string, folder = path.join(DISTRICTS, id)): Promise<DistrictFiles> {
-  const { map, ground, onRoad, inTraffic, streets } = town();
+  const { map, ground, onRoad, inTraffic, streets, roadLine } = town();
   const landmarks = readPlaces(folder);
   const own = readPlan(folder);
   const plan = own ?? complete({});
@@ -302,7 +320,7 @@ export async function buildDistrict(id: string, folder = path.join(DISTRICTS, id
   const heights = layersOf(zones);
   const pieces = [...plan.blocks.map(({ corners }) => ground.sheet(corners)), ...zones.map((zone, i) => ground.zone(zone, heights[i] ?? 0))];
   const hits = finder(obstacles(plan, layout, built, ground));
-  const { file, kept, misplaced } = dressing(plan, streets, own ? areaOf(id, plan, map) : () => false, inTraffic, hits);
+  const { file, kept, misplaced } = dressing(plan, grow(plan.planting, roadLine), streets, own ? areaOf(id, plan, map) : () => false, onRoad, inTraffic, hits);
   const spots = markSpots(plan, ground, layout, kept, built, hits);
   const groups = (value: object): string => `{\n${Object.entries(value).map(([name, list]) => `"${name}": ${lines(list as object[]).trimEnd()}`).join(',\n')}\n}\n`;
   const binaries: Record<string, Uint8Array> = {};
