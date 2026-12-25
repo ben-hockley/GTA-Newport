@@ -1,0 +1,687 @@
+{
+  "assets": [
+    {
+      "id": "maindee-allotment",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/yards.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "place": "allotment"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [22.72, 3.76, 18.46],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 5000 },
+        { "triangles": 1000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/allotment.glb",
+      "built": {
+        "key": "0b6a4ca0b7bfd0633085f5f190198ad84c6a0ef86201051afff935adff30f31f",
+        "triangles": [10986, 3655, 317],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/allotment.glb",
+            "bytes": 402876,
+            "sha256": "81867e4f4668cd3e4b06ca86434d3a916ff2401b1582fb14185d21c70e18f875"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/bridge.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "deck": [
+            [0, 0.03],
+            [5.01, -0.062],
+            [10.02, -0.17],
+            [15.03, -0.292],
+            [20.04, -0.409],
+            [25.05, -0.487],
+            [30.06, -0.498],
+            [35.07, -0.421],
+            [40.07, -0.249],
+            [45.08, 0.013],
+            [50.09, 0.352],
+            [55.1, 0.741],
+            [60.11, 1.146],
+            [65.12, 1.539],
+            [70.13, 1.901],
+            [75.14, 2.232],
+            [80.15, 2.537],
+            [85.16, 2.823],
+            [90.17, 3.092],
+            [95.18, 3.344],
+            [100.19, 3.577],
+            [105.2, 3.789],
+            [110.21, 3.977],
+            [115.22, 4.139],
+            [120.22, 4.274],
+            [125.23, 4.38],
+            [130.24, 4.455],
+            [135.25, 4.499],
+            [140.26, 4.512],
+            [145.27, 4.494],
+            [150.28, 4.444],
+            [155.29, 4.364],
+            [160.3, 4.255],
+            [165.31, 4.117],
+            [170.32, 3.954],
+            [175.33, 3.766],
+            [180.34, 3.556],
+            [185.35, 3.327],
+            [190.36, 3.08],
+            [195.37, 2.819],
+            [200.37, 2.543],
+            [205.38, 2.25],
+            [210.39, 1.933],
+            [215.4, 1.586],
+            [220.41, 1.212],
+            [225.42, 0.826],
+            [230.43, 0.456],
+            [235.44, 0.125],
+            [240.45, -0.159],
+            [245.46, -0.412]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [224.81, 50.61, 26.7],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 16000 },
+        { "triangles": 4000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/bridge.glb",
+      "built": {
+        "key": "0f6db2691f6df99e272b2332c974116b2fa29822f950900cf6d2ff66bfce4280",
+        "triangles": [11877, 4434, 1544],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/bridge.glb",
+            "bytes": 377720,
+            "sha256": "2308fce9e82d14ddc58bcfbf92b401bb024c5f6791e251231d8158fbc7384015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-church",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/church.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.74, 34.06, 29.15],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 70000 },
+        { "triangles": 18000 },
+        { "triangles": 3500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/church.glb",
+      "built": {
+        "key": "a48b9c260d0a9271977899759ca940c69332d18603a104ac501cc015cc5d69e7",
+        "triangles": [14689, 4915, 1171],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/church.glb",
+            "bytes": 503612,
+            "sha256": "97752245e10972d2d736f4994c49a063bd33ad88522497662ea9a98e9be511e5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-garages-5",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/yards.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "place": "garages",
+          "count": 5
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [14.07, 3.94, 5.82],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 1200 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/garages-5.glb",
+      "built": {
+        "key": "d9a8f5049382ee8cc092309e59697d7261979176318b0541c6421a5f743b45b0",
+        "triangles": [612, 162, 114],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/garages-5.glb",
+            "bytes": 40404,
+            "sha256": "18ad3162c951b0a002aa6fc3c70297de97644ca10d9677aa4a43d44e4217bc3f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-garages-8",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/yards.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "place": "garages",
+          "count": 8
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [22.32, 3.94, 5.82],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 1800 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/garages-8.glb",
+      "built": {
+        "key": "0ed9d750a9490eb5fb4c268f859d4c777c9c28562b7574b4dae19efa5d2efde8",
+        "triangles": [960, 240, 168],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/garages-8.glb",
+            "bytes": 54404,
+            "sha256": "d9869c83a9ed08dc41a01995e3d457ab772ec9c963426f1668d316a961bf4f21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-kiosk",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/yards.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "place": "kiosk"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [11.6, 7.9, 7.28],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 2000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/kiosk.glb",
+      "built": {
+        "key": "2bdb6fd09bdb25d8d70d4b31ed720042939da668932646246c171031d4530ed0",
+        "triangles": [840, 326, 104],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/kiosk.glb",
+            "bytes": 46600,
+            "sha256": "1012e94450c0876c7908e42166c7645751163cb309af2b4727301ebfd4ebca59"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-library",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/library.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [32.07, 14.5, 23.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 15000 },
+        { "triangles": 3000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/library.glb",
+      "built": {
+        "key": "236eedc9d96b39d6de6305712d041eb1657cf72ff2f78a2f19c0047d7057e55c",
+        "triangles": [6389, 2304, 1294],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/library.glb",
+            "bytes": 258172,
+            "sha256": "5537c3c415e8c7a5441621ad0875c0a238229e444f7f62f485130fdf576f213d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-lysaght",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/lysaght.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.84, 19.1, 20.86],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 70000 },
+        { "triangles": 18000 },
+        { "triangles": 3500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/lysaght.glb",
+      "built": {
+        "key": "43f6870af945ad91c478b8fbc6029c6b2b68f8a79a71d92515f059a752761a3a",
+        "triangles": [9102, 4350, 1364],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/lysaght.glb",
+            "bytes": 323384,
+            "sha256": "f9dffcf9e3546b7573851d361f5911b8c3239287e72d70efe42a8a35b3b4a8c4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-mural",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/mural.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.84, 6.24, 0.16],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 1200 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/mural.glb",
+      "built": {
+        "key": "9b164caa06ac8cf931b38e20f7c90428dbcfd9adea822c611693c38597386a46",
+        "triangles": [481, 271, 134],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/mural.glb",
+            "bytes": 53500,
+            "sha256": "4d4ae62409521ecf5c954b3eeaa3e01e4f0098f45328a9eb1bd6f7a09092fdb3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-patrick",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/patrick.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [27.76, 25.75, 35.68],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 50000 },
+        { "triangles": 14000 },
+        { "triangles": 3000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/patrick.glb",
+      "built": {
+        "key": "c6d1503a89c495f27d1bf1320994dd97f4eaeab0003bdb4559f6b5919bfc6dfc",
+        "triangles": [3275, 1715, 711],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/patrick.glb",
+            "bytes": 151824,
+            "sha256": "62343f034880705b48d7a2b98517434ed3acd6c67a96d586889b9e3d7c8b16c2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-playground",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/yards.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "place": "playground"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [16, 4, 10],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8000 },
+        { "triangles": 2500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/playground.glb",
+      "built": {
+        "key": "bf27195bb76b6a2d89afe8fcfbdfd65b3c5614acc5f97a5540dc2935f5b59d9c",
+        "triangles": [572, 480, 216],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/playground.glb",
+            "bytes": 43336,
+            "sha256": "7aa9bb72d69b326381d1638e711c5d5e7b773d3ace358a3c3ff20ef64c7fd9ed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-pools",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/pools.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": { "fall": 0.13 }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.24, 15.1, 32.79],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 60000 },
+        { "triangles": 15000 },
+        { "triangles": 3000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/pools.glb",
+      "built": {
+        "key": "bd21f0cc3eb171a8d0a1b41772abdc42cce6982726a387a9b613cae045bf3850",
+        "triangles": [6875, 2520, 685],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/pools.glb",
+            "bytes": 239664,
+            "sha256": "c5d0a38a7670a247f549c4c50f5ea9f64b18a6f939553725aef77b97ea3ca9d2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-railway-caerleon",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/railway.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "skew": 57.6,
+          "long": 38,
+          "rise": 0.002,
+          "bend": -0.00051,
+          "width": 9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38, 10.44, 11.35],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8000 },
+        { "triangles": 2500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/railway-caerleon.glb",
+      "built": {
+        "key": "dc2b0aff086d4188095bbcc857eae1ce48014626c2d6b48caa3e3236177072c0",
+        "triangles": [1890, 336, 112],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/railway-caerleon.glb",
+            "bytes": 73360,
+            "sha256": "1dc8e82ccaf0b49fba276569a455647ee7ad1b37f6afb80c2a0002b61eeda244"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-railway-chepstow",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/railway.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "skew": 47.3,
+          "long": 44,
+          "rise": 0.0102,
+          "bend": -0.00024,
+          "width": 9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [44, 10.54, 11.35],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8000 },
+        { "triangles": 2500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/railway-chepstow.glb",
+      "built": {
+        "key": "7b5718cb5f0148d76a0611a1aa7354f060f0282b483d0bb243f962396ece3247",
+        "triangles": [1914, 348, 112],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/railway-chepstow.glb",
+            "bytes": 73512,
+            "sha256": "0eefcff7b5a92ef0d73c2f3467cff165da7e9d821cbf22c3adb078bcb59bca8a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maindee-railway-wharf",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/maindee/railway.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "shared.py"
+        ],
+        "params": {
+          "skew": 130.9,
+          "long": 44,
+          "rise": -0.0161,
+          "bend": -0.00039,
+          "width": 9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [44, 10.59, 11.35],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8000 },
+        { "triangles": 2500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/maindee/railway-wharf.glb",
+      "built": {
+        "key": "f0d78f68322dde4295e5caba52ae36c7ca9bda7222e8d27bc22237fe4e59d2aa",
+        "triangles": [1902, 348, 112],
+        "files": [
+          {
+            "path": "assets/landmarks/maindee/railway-wharf.glb",
+            "bytes": 73684,
+            "sha256": "58b6763fa256b073a7a6093f42624a7ca3242de3790412efd9cb9a878c3ebac5"
+          }
+        ]
+      }
+    }
+  ]
+}

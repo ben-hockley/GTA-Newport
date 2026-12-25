@@ -39,6 +39,17 @@ export function footprints(plot: Plot): Footprint[] {
   });
 }
 
+/** Whether the upright boxes around two shapes meet. Quick, and no shapes that overlap fail it. */
+function close(a: readonly Point[], b: readonly Point[]): boolean {
+  for (const axis of [0, 1] as const) {
+    let [a0, a1, b0, b1] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const point of a) [a0, a1] = [Math.min(a0, point[axis]), Math.max(a1, point[axis])];
+    for (const point of b) [b0, b1] = [Math.min(b0, point[axis]), Math.max(b1, point[axis])];
+    if (a1 <= b0 || b1 <= a0) return false;
+  }
+  return true;
+}
+
 /** How far two convex shapes reach into each other. 0 or less if they do not. */
 export function overlap(a: readonly Point[], b: readonly Point[]): number {
   let least = Infinity;
@@ -128,7 +139,7 @@ export class Layout {
     for (const { corners } of footprints(plot)) {
       if (this.#hitsRoad(corners)) return false;
       // The backs of a row that bends reach into each other, which nobody sees.
-      if (this.#taken.some((other) => overlap(corners, other.shape.corners) > (other.id === id ? 3.5 : OVERLAP))) return false;
+      if (this.#taken.some((other) => close(corners, other.shape.corners) && overlap(corners, other.shape.corners) > (other.id === id ? 3.5 : OVERLAP))) return false;
     }
     return true;
   }
