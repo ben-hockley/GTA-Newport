@@ -5802,7 +5802,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/estate.glb",
       "built": {
-        "key": "f1a75f3598595fb0ae2265a3c221a1513b0fc0f9345a4645911a91707d0dcfd4",
+        "key": "b295e211e801a4a1b44940900f230a9e80ad482ac176de839a9bba0af32b9135",
         "triangles": [30730, 10052, 2423, 339],
         "files": [
           {
@@ -5839,7 +5839,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/executive.glb",
       "built": {
-        "key": "e34b10a848d89b7042f092cc17b1612a3263ba2b55bc4d0f024e1e803443a593",
+        "key": "c5a5d23ccb0a1b09be5512d9e3cffe26f66f189dbad44394ef01645ffa6f4741",
         "triangles": [29862, 9887, 2388, 338],
         "files": [
           {
@@ -5876,7 +5876,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/golf-buggy.glb",
       "built": {
-        "key": "d84d5e0db1f0f3900019f3f77cd91a19e76edffa33f64f9b525be904cba8e0ba",
+        "key": "211d281b461d7a753c8aedc8d8006ec5a432b337f0276bd7cbf6bf5061d12949",
         "triangles": [16936, 6625, 1596, 319],
         "files": [
           {
@@ -5913,7 +5913,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hatchback.glb",
       "built": {
-        "key": "15f1dcb11fcd6a493fbf29c1b42bc1c6b97f3b4674141a6862f3a264cbc84d10",
+        "key": "17740951eb94e1b0f59ba84c233ebfa48dc47b48b59764fffaed00adcfb5a052",
         "triangles": [30443, 9662, 2422, 333],
         "files": [
           {
@@ -5950,7 +5950,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hot-hatch.glb",
       "built": {
-        "key": "5dff158b329b8fe82b00c7aec38ab58278171a7970ecc5eed2fe4b6f57e95029",
+        "key": "a288c6d32a457ab5321d8fb05f2afaa41cfa3ffddcbec697fc3dac3b6463ae1b",
         "triangles": [30276, 10001, 2388, 333],
         "files": [
           {
@@ -6024,7 +6024,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/saloon.glb",
       "built": {
-        "key": "0ed96c4f17c9ffbad61c6ebb3d76ea1fcf05e468cf9bc0c78fa7ef1d37cef4ee",
+        "key": "ce8f04e786f226d882a6e8478d636bffbf372ee2119cb3735cd0fa6d45331430",
         "triangles": [30217, 9621, 2388, 335],
         "files": [
           {
@@ -6061,7 +6061,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/sports.glb",
       "built": {
-        "key": "9ce2e1e14ef11a05a2923790db0caac7fba46941df2478f9e89a9aa677aba8e1",
+        "key": "1b50d5a932cb106dfb8b5b9e65ca32718bf2c749e611c84abc993efde85ba8ef",
         "triangles": [29850, 9854, 2375, 335],
         "files": [
           {
@@ -6098,7 +6098,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/supermini.glb",
       "built": {
-        "key": "502ab93fe508d1259d53396fa8ec7550384a224459433abed9e4af589f1026df",
+        "key": "bf34b8c2ebb9a490cd48d930719c60463b25c8f17b5debe170086512fd2e92f0",
         "triangles": [30674, 9986, 2436, 339],
         "files": [
           {
@@ -6135,7 +6135,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/suv.glb",
       "built": {
-        "key": "0618de5f3d30ab1e441c93c234deacde58d3193d801b7ec8bf4a19ed3544d7f8",
+        "key": "38a658fb1eb83cfcddd2625e57adec82c5404f451aa5b6a2a08ee762e9536086",
         "triangles": [30646, 10032, 2397, 336],
         "files": [
           {
@@ -6172,7 +6172,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/taxi.glb",
       "built": {
-        "key": "72c0c25ab3b6565c1749f89c8c6c951bff16da3337c5768b54530861c3431992",
+        "key": "1876f2d0349405f2fb2e0410c512375b78fe798b943b0c1834344ea053e11615",
         "triangles": [30395, 9920, 2433, 369],
         "files": [
           {
@@ -6209,7 +6209,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/van.glb",
       "built": {
-        "key": "071f697b42ee6e5638756bad0a9de645cbe32a462c2d3185662471acd6ec8d3c",
+        "key": "374a2b7af583e0f5b2795f15da43ccc37d3acb2758e2819274cae1c4224366dd",
         "triangles": [30006, 9770, 2397, 342],
         "files": [
           {
