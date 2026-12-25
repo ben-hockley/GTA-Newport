@@ -102,6 +102,23 @@ export interface Doorstep {
   rise: number;
 }
 
+/** Woods and hedges, which the builder turns into props. It leaves out what would stand in a road, a building or a reserved place. */
+export interface Planting {
+  /** Trees and bushes at random in any outline, about `spacing` apart. Numbers beside the props are their shares. */
+  woods: { id: string; corners: Point[]; spacing: number; plants: [prop: string, share: number][] }[];
+  /** `hedge-tall` or `hedge-low` along a line, or beside a road: `out` metres from its middle, to the right if positive. */
+  hedges: {
+    id: string;
+    plant: string;
+    line?: Point[];
+    road?: { id: string; out: number; from?: number; to?: number };
+    /** Trees that were left to grow in it. */
+    trees?: { prop: string; every: number };
+  }[];
+  /** Outlines where nothing is planted: gates, fairways and views. */
+  open: Point[][];
+}
+
 export type SpotKind = 'phone' | 'smoke' | 'sit' | 'window-shop' | 'chat' | 'busk' | 'shelter' | 'lean';
 
 export interface Plan {
@@ -136,6 +153,7 @@ export interface Plan {
   /** Everything between the streets inside these outlines is paved with asphalt. */
   blocks: { id: string; corners: [number, number][] }[];
   zones: Zone[];
+  planting: Partial<Planting>;
 }
 
 /** What the file holds. Everything may be left out. */
@@ -143,7 +161,7 @@ export type PlanFile = Partial<Omit<Plan, 'props'>> & { props?: Partial<Plan['pr
 
 export function complete({ props, ...plan }: PlanFile): Plan {
   return {
-    views: [], walls: [], walkways: [], stairs: [], rows: [], singles: [], reserved: [], parking: [], spawns: [], activities: [], blocks: [], zones: [],
+    views: [], walls: [], walkways: [], stairs: [], rows: [], singles: [], reserved: [], parking: [], spawns: [], activities: [], blocks: [], zones: [], planting: {},
     ...plan,
     props: { clear: [], add: [], ...props },
   };
