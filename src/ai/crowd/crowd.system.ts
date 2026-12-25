@@ -9,6 +9,7 @@ import type { Carried } from './carried.ts';
 import { density, roleIn } from './demand.ts';
 import { crowd, type CrowdControl } from './index.ts';
 import type { Guards } from './guards.ts';
+import { SmallTalk } from './small-talk.ts';
 import type { Pedestrian } from './pedestrian.ts';
 import type { Joint } from './router.ts';
 import type { Streets } from './streets.ts';
@@ -75,6 +76,7 @@ class PedestrianCrowd implements System, CrowdControl {
   #town: Town | undefined;
   #carried: Carried | undefined;
   #guards: Guards | undefined;
+  #talk: SmallTalk | undefined;
   #parts: { Pedestrian: typeof Pedestrian; BEAT: number } | undefined;
   #samples: Sample[] = [];
   /** Those near the middle, and how many people each should have. */
@@ -114,6 +116,7 @@ class PedestrianCrowd implements System, CrowdControl {
     const typed = streets as unknown as Streets;
     this.#town = new Town(world, await Navigation.load(Math.max(...Object.values(MOST)) + 40), typed);
     this.#guards = new Guards(world, this.#town);
+    this.#talk = new SmallTalk(this.#town);
     this.#samples = sample(typed);
     this.#parts = { Pedestrian, BEAT };
     this.#carried = new Carried();
@@ -179,6 +182,7 @@ class PedestrianCrowd implements System, CrowdControl {
       }
       this.stats.near = near;
       this.#guards?.step(dt * 2, this.#all);
+      this.#talk?.step(dt * 2, this.#all);
       this.#sweep(dt * 2);
       this.#populate(town);
     }

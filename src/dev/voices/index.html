@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voices – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0 auto; max-width: 860px; padding: 24px; background: #10161a; color: #eef2f4; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 17px; margin: 24px 0 8px; }
+      p { margin: 0 0 10px; color: #b4c0c7; }
+      button { padding: 6px 12px; border: 1px solid #45545e; border-radius: 4px; background: #1d272d; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+      button:hover { background: #2a3840; }
+      button:focus-visible, select:focus-visible { outline: 2px solid #9fd0ff; outline-offset: 2px; }
+      button[aria-pressed='true'] { background: #9fd0ff; color: #10161a; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+      select { padding: 4px; background: #1d272d; color: inherit; border: 1px solid #45545e; border-radius: 4px; font: inherit; }
+    </style>
+  </head>
+  <body>
+    <h1>Voices</h1>
+    <p id="status" role="status">Loading…</p>
+    <p><label>Voice <select id="voice"></select></label> <button id="all" type="button" aria-pressed="false">Play all of them</button></p>
+    <main id="lines"></main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

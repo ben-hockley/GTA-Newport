@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { Car } from '../../../src/ai/traffic/car.ts';
 import { Drivers } from '../../../src/ai/traffic/drivers.ts';
 import { lineAt, type Network, type Track } from '../../../src/ai/traffic/network.ts';
-import { Reactions } from '../../../src/ai/traffic/reactions.ts';
+import { Reactions, type Shout } from '../../../src/ai/traffic/reactions.ts';
 import type { EntityId, World } from '../../../src/engine/contracts.ts';
 import { createNetwork, overlap, randomFrom, Town, Watcher } from './town.ts';
 
@@ -174,14 +174,14 @@ describe('population', () => {
 });
 
 describe('reactions', () => {
-  async function meet(nerve: number, out = false): Promise<{ car: Car; reactions: Reactions; said: string[]; honked: Car[] }> {
+  async function meet(nerve: number, out = false): Promise<{ car: Car; reactions: Reactions; said: Shout[]; honked: Car[] }> {
     const { simulation } = await open();
     const track = withSignal();
     const car = simulation.add('hatchback', track, 40, 6);
     Object.assign(car.temper, { nerve });
-    const [said, honked]: [string[], Car[]] = [[], []];
+    const [said, honked]: [Shout[], Car[]] = [[], []];
     simulation.hooks.horn = (each): void => { honked.push(each); };
-    const reactions = new Reactions(simulation, { getOut: () => out }, { hears: () => true, say: (text) => said.push(text) }, () => 0.1);
+    const reactions = new Reactions(simulation, { getOut: () => out }, { hears: () => true, say: (_car, about) => said.push(about) }, () => 0.1);
     return { car, reactions, said, honked };
   }
 

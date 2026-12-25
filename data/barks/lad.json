@@ -1,0 +1,101 @@
+{
+  "speaker": "Student",
+  "woman": false,
+  "roles": ["student"],
+  "lines": {
+    "greet": [
+      "Safe, butt.",
+      "Alright, bro? What's occurring?",
+      "Nice jacket. Is it meant to be like that?",
+      {"text": "Morning! I've not been to bed, mind.", "hours": [5, 11]},
+      {"text": "You out tonight, or what?", "hours": [17, 24]}
+    ],
+    "chat": [
+      "I've got a lecture now. Well, I had a lecture then.",
+      "It's not mitching if you're at uni. It's independent study.",
+      "I had beans for breakfast, dinner and tea. Personal best, that is.",
+      "My landlord says the damp is a feature.",
+      "I'm not lost, mun. I'm exploring in one direction.",
+      "I've wrote two hundred words. One hundred and ninety of them's the title."
+    ],
+    "phone": [
+      "Mam, can you lend me a tenner? Fine, can you give me a tenner?",
+      "I'm on my way now. No, I'm not in bed. That's the wind.",
+      "Bro, I've just seen the hardest gull of my life."
+    ],
+    "rain": [
+      {"text": "My daps are ruined! These were white!", "rain": true},
+      {"text": "I haven't got a coat. I've got a personality.", "rain": true},
+      {"text": "Is it raining, or is Newport just leaking?", "rain": true}
+    ],
+    "gulls": [
+      "That gull just mugged me. Did you see that? I got mugged!",
+      "He's not a bird, he's a gangster with wings.",
+      "I gave him one chip. Now he knows where I live.",
+      {"text": "Ych a fi! Ar fy esgid newydd!", "english": "Yuck! On my new shoe!"}
+    ],
+    "rugby": [
+      "I plays rugby, me. On the sofa, mostly.",
+      "I got picked for the seconds. There's only seconds."
+    ],
+    "place": [
+      {"text": "I climbed that floodlight once. Don't tell the groundsman.", "near": "rodney"},
+      {"text": "Cardiff's only ten minutes. But why would you?", "near": "station"},
+      {"text": "What's that big red thing for? I've been sat on it three years.", "near": "wave"},
+      {"text": "I'm only up here for the free wifi and the ducks.", "near": "belle"},
+      {"text": "Three hundred steps up that bridge, and I dropped my phone.", "near": "transporter"},
+      {"text": "Lent my bike to a mate at the velodrome. He's still going round.", "near": "spytty"}
+    ],
+    "bump": [
+      "Whoa! Contactless, is it?",
+      "Mind my phone, butt! It's already cracked!",
+      "Bro! That was my good shoulder!"
+    ],
+    "near": [
+      "You're off your head, you are!",
+      "Did you pass your test, or did you just pass it by?",
+      "I've got my whole overdraft ahead of me!"
+    ],
+    "hurt": [
+      "Ow! Not the face! It's all I've got!",
+      "What was that for? I haven't even done nothing!"
+    ],
+    "crash": [
+      "That's my nan's car! She's going to kill me, then you!",
+      "I've had this licence four hours!"
+    ],
+    "horn": [
+      "Chill out, bro! I've stalled it!"
+    ],
+    "blocked": [
+      "Shift it, butt! I'm late for being late!",
+      "Bro. Bro! The road. It's for roads!"
+    ],
+    "theft": [
+      "Bro, that's my car! It's not even paid for!",
+      "My laptop's in there! And my washing!"
+    ],
+    "panic": [
+      "Nope! Nope, nope, nope!",
+      "Go, go, go! Leave the chips!",
+      "I'm not dying before payday!",
+      "This is not on the syllabus!"
+    ],
+    "gunpoint": [
+      "I've got eleven pence and a bus ticket, I swear!"
+    ],
+    "fight": [
+      "You picked the wrong student, butt! I've had three coffees!"
+    ],
+    "gawp": [
+      "Oh, this is going straight online.",
+      "Did you get that? Tell me you got that!"
+    ],
+    "body": [
+      "Not moving. Bro. That is not moving."
+    ],
+    "police": [
+      "Police? Yeah, there's a madman. No, a different madman."
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "speaker": "Passer-by",
+  "woman": true,
+  "roles": ["civilian", "shopWorker", "paramedic"],
+  "lines": {
+    "greet": [
+      "Hiya, gorgeous! You're looking well!",
+      "Hello, stranger! I've heard about you.",
+      "Alright, my lovely? Can't stop. Well, I can.",
+      {"text": "Morning, lovely! You'll never guess what.", "hours": [5, 11]},
+      {"text": "Evening, lovely. Off somewhere nice?", "hours": [17, 24]},
+      {"text": "Noswaith dda!", "hours": [18, 24], "english": "Good evening!"}
+    ],
+    "chat": [
+      "You didn't hear this from me. But you're hearing it from me.",
+      "She's only gone and married the plumber! The other plumber!",
+      "I never said a word. I just raised one eyebrow.",
+      "He's got a new car, a new coat, and an old wife. You watch.",
+      "She said size twelve. I said, love, that's the shoe.",
+      "Nobody knows. I've told everyone nobody knows."
+    ],
+    "phone": [
+      "Are you sitting down? Sit down. Are you sat?",
+      "No! She never! With him? On a Wednesday?",
+      "I can't talk now, I'm in public. Anyway, listen."
+    ],
+    "rain": [
+      {"text": "My mascara's in Magor by now.", "rain": true},
+      {"text": "If this is the shower, I'd hate to see the bath.", "rain": true},
+      {"text": "Quick, get under here! I've got so much to tell you!", "rain": true}
+    ],
+    "gulls": [
+      "That gull's seen more of this town than I have, and he won't tell me a thing.",
+      "He had my doughnut off me and never even said thank you.",
+      "There's two of them on my roof. Separated, now, I heard."
+    ],
+    "rugby": [
+      "I don't care who wins, love. I'm watching the subs warm up.",
+      "Her brother plays number eight. He's nearer a four, if you ask me."
+    ],
+    "place": [
+      {"text": "I've had three husbands, and I met two of them on this terrace.", "near": "rodney"},
+      {"text": "You sees everyone at this station. Everyone! With their suitcases!", "near": "station"},
+      {"text": "There's a wedding in there every weekend. I've been to most of them. Not invited, mind.", "near": "celtic"},
+      {"text": "That big house has got ghosts. I'd haunt it myself, for the curtains.", "near": "tredegar"},
+      {"text": "He proposed to her by this bandstand. She said she'd think about it. That was June.", "near": "belle"},
+      {"text": "You can get anything on this road, my lovely. Including told.", "near": "maindee"}
+    ],
+    "bump": [
+      "Cheeky! Buy me a drink first!",
+      "Oh! Well, I'll be telling people about that!",
+      "Mind the hair! Mind the hair!"
+    ],
+    "near": [
+      "I saw your face! I never forgets a face!",
+      "Everyone's going to hear about this! Everyone!",
+      "You could have had my leg off! My good leg!"
+    ],
+    "hurt": [
+      "Ow! Wait till the girls hear about this!",
+      "You brute! I'm telling everyone!"
+    ],
+    "crash": [
+      "Oh, you've done it now! I knows your auntie!",
+      "My lovely little car! She was called Sharon!"
+    ],
+    "horn": [
+      "I'm on the phone! No, hands free! Mostly!"
+    ],
+    "blocked": [
+      "I'd get out and move you, but I'm in my slippers!",
+      "Come on, lovely, I'm missing it! I don't know what, but I'm missing it!"
+    ],
+    "theft": [
+      "Stop! That's my car! I'm in the middle of a phone call!",
+      "Wait! There's things in that glovebox nobody can see!"
+    ],
+    "panic": [
+      "Oh my days! Oh my days! Run!",
+      "I'm wearing the wrong shoes for this!",
+      "Tell everyone I was brave!",
+      "I've got too much left to say!",
+      {"text": "O mam bach! Rhedwch!", "english": "Oh, mother! Run!"}
+    ],
+    "gunpoint": [
+      "I'll tell you anything! I'll tell you about anyone!"
+    ],
+    "fight": [
+      "Hold my earrings, girls!"
+    ],
+    "gawp": [
+      "Ooh, who is it? Do we know him?",
+      "I'm not stopping. I'm just watching slowly."
+    ],
+    "body": [
+      "Oh, love them. Who's going to tell the family? I'll do it."
+    ],
+    "police": [
+      "Police? I've got it all. Names, times, what he was wearing."
+    ]
+  }
+}

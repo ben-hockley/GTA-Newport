@@ -36,7 +36,8 @@ class PeopleSystem implements System, PeopleSource {
   create({ seed, role = 'civilian', level = 2 }: Readonly<PersonOptions>): Person {
     const [world, factory, clips, parts] = [this.#world, this.#factory, this.#clips, this.#parts];
     if (!world || !factory || !clips || !parts) throw new Error('People are not ready');
-    const body = new parts.PersonBody(world, factory.create(parts.createAppearance(seed, role), level, this.#mesh), clips, seed, role);
+    const appearance = parts.createAppearance(seed, role);
+    const body = new parts.PersonBody(world, factory.create(appearance, level, this.#mesh), clips, seed, role, appearance.kit === 'female');
     this.#all.push(body);
     body.onDispose = () => {
       const at = this.#all.indexOf(body);

@@ -1,0 +1,101 @@
+{
+  "speaker": "Student",
+  "woman": true,
+  "roles": ["student"],
+  "lines": {
+    "greet": [
+      "Hiya! You alright?",
+      "Oh my god, hiya! Sorry, thought you was someone else.",
+      "Love the walk. Very mysterious.",
+      {"text": "Morning! Don't talk to me yet, though.", "hours": [5, 11]},
+      {"text": "Alright? You're out late, mind.", "hours": [20, 24]},
+      {"text": "Shwmae! Sut wyt ti?", "english": "Hiya! How are you?"}
+    ],
+    "chat": [
+      "I'll do it now, in a minute. By Friday, tops.",
+      "She was tamping! She threw a whole sandwich!",
+      "It was lush, it was. Until the fire alarm.",
+      "I said to him, it's not you, it's Swansea.",
+      "I'm not being funny, but I am hilarious.",
+      "He's so twp, he took a ruler to bed to see how long he slept."
+    ],
+    "phone": [
+      "Where to are you? By where? By there? I'm by there!",
+      "No, Mam, I'm eating fine. Crisps are potatoes, Mam.",
+      "Shut up. Shut up! No, don't shut up, tell me!"
+    ],
+    "rain": [
+      {"text": "Two hours on this hair. Two hours!", "rain": true},
+      {"text": "I'm absolutely soaking, and I only came out of a door.", "rain": true},
+      {"text": "Whoever said spring is here, I wants a word.", "rain": true}
+    ],
+    "gulls": [
+      "It took my whole wrap! The whole wrap!",
+      "Do not make eye contact with that gull. I'm serious.",
+      "He's got one leg and no fear."
+    ],
+    "rugby": [
+      "I loves the rugby. Which ones are ours?",
+      "I plays scrum half. That's why I'm so gobby."
+    ],
+    "place": [
+      {"text": "You got to sing on the terrace, even if you don't know the words. Especially then.", "near": "rodney"},
+      {"text": "Last train's gone. Looks like I lives here now.", "near": "station"},
+      {"text": "I'm not crying, I'm on this hill in a headwind.", "near": "cathedral"},
+      {"text": "Theatre's lush. I cried at the panto and it wasn't even sad.", "near": "riverfront"},
+      {"text": "Best sunset in Newport, this bandstand. Don't tell no one.", "near": "belle"},
+      {"text": "I did a school trip here. I got shut in with the Romans.", "near": "caerleon"}
+    ],
+    "bump": [
+      "Excuse me? I'm walking by here!",
+      "Er, personal space? Ever heard of it?",
+      "Watch the coffee! Watch the coffee!"
+    ],
+    "near": [
+      "Oh my god! You nearly killed me, you muppet!",
+      "It's a pavement! Pave! Ment!",
+      "I hope your phone falls down the toilet!"
+    ],
+    "hurt": [
+      "Ow! What is wrong with you?",
+      "Right, you are so blocked!"
+    ],
+    "crash": [
+      "Are you having a laugh? I just parked it!",
+      "I'm taking photos of this! Smile, you muppet!"
+    ],
+    "horn": [
+      "Alright! I was putting my seatbelt on, calm down!"
+    ],
+    "blocked": [
+      "Hello? Some of us have got brunch!",
+      "You can't just stand there! Well, you can. But don't!"
+    ],
+    "theft": [
+      "Er, excuse me! That's my actual car!",
+      "Get out! You haven't even moved the seat!"
+    ],
+    "panic": [
+      "Oh my god, oh my god, oh my god!",
+      "Run! No, the other way! Run!",
+      "I only came out for milk!",
+      "Somebody do something! Not me!"
+    ],
+    "gunpoint": [
+      "Take the bag! It's fake anyway!"
+    ],
+    "fight": [
+      "Oh, you want some? I did two weeks of kickboxing!"
+    ],
+    "gawp": [
+      "Is this a film? Are they filming?",
+      "Nobody in work's going to believe this."
+    ],
+    "body": [
+      "Oh my god. Are they alright? They're not alright."
+    ],
+    "police": [
+      "Police, please. Quick as you can, it's kicking off by here."
+    ]
+  }
+}

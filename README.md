@@ -60,7 +60,7 @@ To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol c
 
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
-To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
+To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -143,6 +143,8 @@ For now you start with every weapon: fists, a rounders bat, a kitchen knife, a p
 
 People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. Up to two stars, officers have batons and stun guns. From three stars some have guns, and road blocks with spikes stand on your way. A helicopter comes at four stars, and the bridges close at five. An arrest costs you a fine, and you are let go in Westgate Square.
 
+People talk: walk up to someone in the street, run into them or take their car to hear what they think. What they say is also written at the bottom of the screen. To turn that off, or to change the volume of voices, press Esc and open the settings.
+
 If you die, you wake up outside the Royal Gwent Hospital four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
@@ -220,6 +222,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track, and <http://localhost:5173/dev/doors> the place to try getting in and out. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
+
+[docs/voices.md](docs/voices.md) explains what people say, how to add a line, and how the voices are made. <http://localhost:5173/dev/voices> plays every line.
 
 [docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
 

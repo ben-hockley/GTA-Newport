@@ -5,6 +5,7 @@
 import type { CrowdAgent } from 'recast-navigation';
 import { Vector3 } from 'three/webgpu';
 import type { Landing } from '../../engine/actors.ts';
+import { barks } from '../../engine/barks.ts';
 import type { DamageHit, EntityId, Vec3 } from '../../engine/contracts.ts';
 import type { Person, PersonClip } from '../../engine/people.ts';
 import { witnesses } from '../../engine/witnesses.ts';
@@ -13,6 +14,7 @@ import type { Car } from './cars.ts';
 import { RADIUS, type WayName } from './navigation.ts';
 import { between, type Random, seeded } from './random.ts';
 import type { Joint, Waypoint } from './router.ts';
+import { natter } from './small-talk.ts';
 import type { SpotKind } from './streets.ts';
 import type { Goal, Town } from './town.ts';
 
@@ -184,6 +186,11 @@ export class Pedestrian implements Watcher {
   /** Whether they are under an umbrella. */
   get sheltered(): boolean {
     return this.umbrella && this.town.raining && (this.mode === 'walk' || this.mode === 'wait' || this.mode === 'follow' || (this.mode === 'busy' && this.kind !== 'shelter' && this.kind !== 'sit'));
+  }
+
+  /** Whether nothing keeps them from a word with someone. */
+  get idle(): boolean {
+    return this.mode === 'walk' || this.mode === 'wait' || this.mode === 'busy' || this.mode === 'follow';
   }
 
   get speed(): number {
@@ -406,6 +413,10 @@ export class Pedestrian implements Watcher {
     if (this.person.held || this.person.led) return;
     const { position } = this;
     this.#sore = Math.max(0, this.#sore - BEAT);
+    if (this.#hello > 0 && (this.#hello -= BEAT) <= 0) {
+      if (this.person.animator.lookAt === this.town.player) this.person.animator.lookAt = undefined;
+      if (this.#doing === 'wave') this.#undo();
+    }
     if (this.#alarm && this.town.perception.seconds >= this.#alarm.at) {
       const { danger } = this.#alarm;
       this.#alarm = undefined;
@@ -692,7 +703,11 @@ export class Pedestrian implements Watcher {
     if (leader.speed < 0.3 && far < 0.9) {
       this.#agent?.resetMoveTarget();
       this.#face = Math.atan2(-(position.x - this.position.x), -(position.z - this.position.z));
-      if (!this.#doing && this.random() < 0.01) this.#do(this.random() < 0.7 ? 'talk' : 'laugh');
+      if (!this.#doing && this.random() < 0.01) {
+        const doing = this.random() < 0.7 ? 'talk' : 'laugh';
+        this.#do(doing);
+        this.#chat(doing);
+      }
       return;
     }
     if (this.#doing) this.#clear();
@@ -766,7 +781,15 @@ export class Pedestrian implements Watcher {
     const list = DOINGS[kind === 'chat' && (!other || this.town.empty(other)) ? 'phone' : kind];
     this.#undo();
     const doing = list?.[Math.floor(this.random() * list.length)];
-    if (doing) this.#do(doing);
+    if (!doing) return;
+    this.#do(doing);
+    this.#chat(doing);
+  }
+
+  /** Says something that goes with what their arms do. */
+  #chat(clip: PersonClip): void {
+    if (clip === 'phone-talk') barks.say(this.entity, 'phone');
+    else if (clip === 'talk' || clip === 'argue') natter(this.entity, this.random);
   }
 
   /** Puts an umbrella up or away. The hand is where it would be with a phone. */
@@ -862,6 +885,7 @@ export class Pedestrian implements Watcher {
     this.#use('free');
     this.mode = 'flee';
     this.person.animator.stance = 'panic';
+    barks.say(this.entity, 'panic');
     this.#escape();
   }
 
@@ -957,6 +981,7 @@ export class Pedestrian implements Watcher {
     this.#startle();
     this.#danger = danger;
     this.mode = 'cower';
+    barks.say(this.entity, 'panic');
     this.#timer = between(this.random, 2.5, 7);
     const { animator } = this.person;
     // Most go down on their knees with their head low, and some only duck.
@@ -986,6 +1011,7 @@ export class Pedestrian implements Watcher {
     this.#timer = between(this.random, 3, 6);
     this.#face = this.#towards(from);
     this.#do('hands-up');
+    barks.say(this.entity, 'gunpoint');
   }
 
   /** Tells someone to leave, and walks up to them. Ask again while they are in sight: it ends `seconds` after the last time. */
@@ -1038,6 +1064,7 @@ export class Pedestrian implements Watcher {
     this.#timer = between(this.random, 8, 20);
     this.person.animator.lookAt = danger.position;
     if (this.random() < 0.75) this.#do('phone-text');
+    barks.say(this.entity, danger.kind === 'body' ? 'body' : 'gawp');
   }
 
   #watch(): void {
@@ -1057,6 +1084,7 @@ export class Pedestrian implements Watcher {
     this.#timer = between(this.random, 6, 10);
     this.#face = this.#towards(danger.position);
     this.#do('phone-talk');
+    barks.say(this.entity, 'police');
   }
 
   /** The police have answered. */
@@ -1072,6 +1100,7 @@ export class Pedestrian implements Watcher {
   /** They were hurt. Whether they fall or flinch is not decided here, but what they do about it is. */
   hurt({ type, source, point }: Readonly<DamageHit>): void {
     if (this.health <= 0 || (!this.awake && !this.person.held)) return;
+    if (type === 'melee' || type === 'collision') barks.say(this.entity, 'hurt');
     this.#grudge = { type, danger: {
       kind: type === 'melee' || type === 'collision' ? 'fight' : 'gunfire', position: new Vector3().copy(this.#at(source) ?? point), loud: 10,
       source, victim: this.entity, crime: 'assault', at: this.town.perception.seconds,
@@ -1111,6 +1140,7 @@ export class Pedestrian implements Watcher {
     this.mode = 'fight';
     this.#opponent = opponent;
     this.person.animator.stance = 'fists';
+    barks.say(this.entity, 'fight');
     this.#timer = 25;
     this.#blow = 0.7;
   }
@@ -1202,6 +1232,7 @@ export class Pedestrian implements Watcher {
     this.#leaveCrossing();
     this.#dropAgent();
     this.#sore = 6;
+    barks.say(this.entity, 'near');
     this.#danger = { kind: 'fight', position: new Vector3(car.x, car.y, car.z), loud: 0, source: car.driver, victim: this.entity, crime: undefined, at: this.town.perception.seconds };
     if (car.speed > 8 && seconds < 0.95 && this.random() < 0.6 && this.person.role !== 'pensioner') {
       // Head first, to the side.
@@ -1237,12 +1268,28 @@ export class Pedestrian implements Watcher {
     this.#do(this.random() < 0.6 ? 'argue' : 'point');
   }
 
+  /** Whether a place is in front of them. */
+  faces({ x, z }: Readonly<Vec3>): boolean {
+    return (this.position.x - x) * Math.sin(this.heading) + (this.position.z - z) * Math.cos(this.heading) > 0;
+  }
+
+  /** Looks at the player, and waves if they have a hand free. */
+  greet(): void {
+    this.person.animator.lookAt = this.town.player;
+    this.#hello = 3;
+    if (this.mode === 'walk' && this.random() < 0.5) this.#do('wave');
+  }
+
+  /** Seconds until they look ahead again. */
+  #hello = 0;
+
   /** The player runs into them. */
   bump(speed: number): void {
     if (this.#sore > 0 || !this.calm) return;
     this.#sore = 3;
     this.person.animator.play('hit-shoulder', { over: 'added', strength: Math.min(1, speed / 6) });
     this.person.animator.lookAt = this.town.player;
+    barks.say(this.entity, 'bump');
     if (speed > 4.5 && this.random() < 0.5 && (this.mode === 'walk' || this.mode === 'wait')) this.#do('argue');
   }
 
