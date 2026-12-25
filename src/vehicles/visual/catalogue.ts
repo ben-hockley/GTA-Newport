@@ -4,7 +4,7 @@ import type { Vec3 } from '../../engine/contracts.ts';
 export const MODELS = [
   'hatchback', 'saloon', 'van', 'golf-buggy',
   'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car',
-  'bus', 'double-decker', 'box-lorry', 'flatbed',
+  'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry', 'trailer',
 ] as const;
 export type ModelName = (typeof MODELS)[number];
 
@@ -344,6 +344,27 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     colours: [
       paint('works yellow', '#c79210', 0, 4), paint('depot blue', '#1c4f86', 0, 3), paint('haulage red', '#8f1511', 0, 3), paint('council green', '#1d4b34', 0, 2),
     ],
+  },
+  'articulated-lorry': {
+    joints: { 'door-front-left': door(-1.22, -2.75), 'door-front-right': door(1.22, -2.75) },
+    beam: { x: 0.81, y: 0.74, z: -3.08 },
+    steering: { at: { x: 0.6, y: 2.03, z: -1.95 }, tilt: 38, ratio: 2.2 },
+    plates: 'current',
+    bumpers: { 'bumper-front': [[-3.5, 0], [-2.51, 0], [-2.51, 0.7], [-2.74, 0.92], [-3.5, 0.92]] },
+    colours: [
+      NAVY,
+      paint('haulage red', '#8f1511', 0, 5), paint('depot blue', '#1c4f86', 0, 4), paint('council green', '#1d4b34', 0, 2), paint('orange', '#b9540f', 0, 1),
+    ],
+  },
+  // Nothing on it opens, comes off or breaks. Its words and bands have the colour of the lorry that pulls it.
+  'trailer': {
+    joints: {},
+    beam: { x: 0, y: 1.2, z: -7.6 },
+    steering: { at: { x: 0, y: 0, z: 0 }, tilt: 0, ratio: 0 },
+    plates: 'current',
+    bumpers: {},
+    panes: [],
+    colours: [NAVY],
   },
 };
 

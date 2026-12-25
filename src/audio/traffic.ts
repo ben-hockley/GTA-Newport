@@ -173,7 +173,7 @@ export class TrafficSound {
 
   readonly #consider = (_: unknown, entity: EntityId): void => {
     const vehicle = vehicles.of(entity);
-    if (!vehicle) return;
+    if (!vehicle || vehicle.pulledBy) return;
     const own = vehicle.occupants[0] === this.#world.player;
     if (own) this.own = vehicle;
     const { x, y, z } = vehicle.position;

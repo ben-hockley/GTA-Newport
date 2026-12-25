@@ -1,5 +1,6 @@
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
 import type { VehicleSource } from '../../engine/vehicles.ts';
+import { Coupling } from './coupling.ts';
 import { HANDLING } from './handling.ts';
 import { RoadVehicle } from './vehicle.ts';
 
@@ -27,15 +28,21 @@ export class Fleet implements VehicleSource {
     this.#vehicles.set(entity, vehicle);
     this.#world.attach(entity, 'transform', vehicle);
     this.#world.attach(entity, 'drivable', vehicle);
+    // The trailer comes after its tractor, which passes the pedals on in each step.
+    const { hitch } = handling;
+    if (hitch?.trailer !== undefined) new Coupling(this.#world.physics, vehicle, this.spawn(hitch.trailer, road, heading));
     return vehicle;
   }
 
+  /** Both halves, if it is one of an articulated lorry. */
   remove(entity: EntityId): void {
     const vehicle = this.#vehicles.get(entity);
     if (!vehicle) return;
     this.#vehicles.delete(entity);
+    const other = vehicle.coupling?.other(vehicle);
     this.#world.destroyEntity(entity);
     vehicle.dispose();
+    if (other) this.remove(other.entity);
   }
 
   of(entity: EntityId): RoadVehicle | undefined {

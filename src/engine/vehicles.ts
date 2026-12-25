@@ -64,6 +64,12 @@ export interface Vehicle extends Drivable, Transform {
   readonly wheels: readonly WheelState[];
   readonly engine: EngineState;
   readonly lights: VehicleLights;
+  /**
+   * The other half of an articulated lorry. The trailer is a vehicle of its own without seats. It comes, goes, follows and
+   * is placed with whatever pulls it, so leave all that to the front half.
+   */
+  readonly trailer: Vehicle | undefined;
+  readonly pulledBy: Vehicle | undefined;
   locked: boolean;
   readonly occupants: (EntityId | null)[];
   /** Multiplies engine power. For damage: 0 is a dead engine. */

@@ -92,7 +92,7 @@ class Drawn implements VehicleLook {
   readonly model: ModelName;
   readonly look: Look;
   readonly seed: number;
-  readonly plate: number;
+  plate: number;
   /** Of its wheels. */
   readonly radius: number;
   /** Where it was drawn last, without scale. */
@@ -236,6 +236,12 @@ export class VehicleRenderer {
     const slot = this.#free.pop();
     if (slot === undefined) return undefined;
     const drawn = new Drawn(vehicle, vehicle.model, slot, this.#made++, this.#radii.get(vehicle.model) ?? 0.3);
+    // A trailer has the number and the colour of what pulls it.
+    const lorry = vehicle.pulledBy && this.#drawn.get(vehicle.pulledBy);
+    if (lorry) {
+      drawn.plate = lorry.plate;
+      drawn.paint.copy(lorry.paint);
+    }
     this.#drawn.set(vehicle, drawn);
     return drawn;
   }

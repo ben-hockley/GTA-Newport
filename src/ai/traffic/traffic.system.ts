@@ -33,6 +33,8 @@ const [KEPT, CENTRE_Z, CENTRE_REACH] = [64, 150, 750];
 /** The hours when cars have their lights on, and the visibility in metres below which they do too. */
 const [DAWN, DUSK, MURK] = [7.4, 16.4, 900];
 
+const middle = { x: 0, y: 0, z: 0 };
+
 function randomFrom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
@@ -309,8 +311,15 @@ class Traffic implements System, Surroundings {
     const vehicle = vehicles.of(entity);
     const size = vehicle && SIZES.get(vehicle.model);
     if (!vehicle || !size || this.#simulation?.of(entity)) return;
+    const puller = vehicle.pulledBy && this.#simulation?.of(vehicle.pulledBy.entity);
+    // Drivers know the length of a lorry in its lane. Only a trailer that stands across the road counts by itself.
+    if (puller && !puller.loose) return;
     const { position, rotation: { x, y, z, w }, velocity } = vehicle;
-    this.#things?.add(entity, entity === this.#driven ? 'player' : 'vehicle', position, velocity.x, velocity.z, size.length / 2, size.width / 2, -2 * (x * z + w * y), -(1 - 2 * (x * x + y * y)), this.#dt);
+    const [ahead, across] = [-(1 - 2 * (x * x + y * y)), -2 * (x * z + w * y)];
+    middle.x = position.x - across * size.shift;
+    middle.y = position.y;
+    middle.z = position.z - ahead * size.shift;
+    this.#things?.add(entity, entity === this.#driven ? 'player' : 'vehicle', middle, velocity.x, velocity.z, size.length / 2, size.width / 2, across, ahead, this.#dt);
   };
 
   /** How many of the vehicles that can be drawn are left for the traffic. */

@@ -35,6 +35,16 @@ const LORRY: Cabin = {
   duck: { back: 0, down: 0 },
 };
 
+/** The same cab, higher up and with its nose nearer to the middle. */
+const TRACTOR: Cabin = {
+  seats: LORRY.seats.map(({ x, y, z }) => at(x, y + 0.22, z + 0.8)),
+  door: { outside: at(1.28, 1.59, -1.49), inside: at(1.07, 1.72, -1.6), window: at(1.19, 2.12, -1.9) },
+  rim: 0.23,
+  rest: at(0.48, 1.4, -2.15),
+  pedal: at(0.71, 1.41, -2.17),
+  duck: { back: 0, down: 0 },
+};
+
 export const CABINS: Readonly<Record<ModelName, Cabin>> = {
   'hatchback': {
     seats: [at(0.36, 0.53, 0.08), at(-0.36, 0.53, 0.08), at(0.36, 0.58, 1.02), at(-0.36, 0.58, 1.02), at(0, 0.58, 1.02)],
@@ -152,6 +162,9 @@ export const CABINS: Readonly<Record<ModelName, Cabin>> = {
   },
   'box-lorry': LORRY,
   'flatbed': LORRY,
+  'articulated-lorry': TRACTOR,
+  // Nobody rides in it, and nobody opens it.
+  'trailer': { ...LORRY, seats: [] },
 };
 
 /** 1 is the driver's side, on the right, and -1 the passenger's. */

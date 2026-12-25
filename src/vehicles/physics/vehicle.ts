@@ -5,11 +5,12 @@ import RAPIER, {
   type World as PhysicsWorld,
 } from '@dimforge/rapier3d-compat';
 import { type Object3D, Quaternion, Vector3 } from 'three/webgpu';
-import type { DriveControls, EntityId, Vec3 } from '../../engine/contracts.ts';
+import type { DriveControls, EntityId, Quat, Vec3 } from '../../engine/contracts.ts';
 import { InterpolatedTransform } from '../../engine/interpolation.ts';
 import { collisionGroups, queryGroups } from '../../engine/layers.ts';
 import { FIXED_STEP } from '../../engine/loop.ts';
 import { headingRotation, type Vehicle, type VehicleLights, type WheelState, type WheelSurface } from '../../engine/vehicles.ts';
+import type { Coupling } from './coupling.ts';
 import { Drivetrain } from './drivetrain.ts';
 import type { Handling } from './handling.ts';
 import { gripCurve, loadFactor, surfaceGrip, SURFACES } from './tyre.ts';
@@ -202,6 +203,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   wrecked = false;
   speed = 0;
   kinematic = false;
+  /** Set for both halves of an articulated lorry. */
+  coupling: Coupling | undefined;
 
   #handling: Handling;
   /** The lower box, which gets shorter when the ends are crushed. */
@@ -257,16 +260,37 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     return this.#handling;
   }
 
-  /** Two boxes: the body, with rounded edges that ride up kerbs, and the cabin. */
+  get trailer(): Vehicle | undefined {
+    return this.coupling?.tractor === this ? this.coupling.trailer : undefined;
+  }
+
+  get pulledBy(): Vehicle | undefined {
+    return this.coupling?.trailer === this ? this.coupling.tractor : undefined;
+  }
+
+  /** It has stood still for long enough to sleep. */
+  get resting(): boolean {
+    return this.#still > REST_STEPS || this.body.isSleeping();
+  }
+
+  get controls(): Readonly<DriveControls> {
+    return this.#controls;
+  }
+
+  /** Two boxes: the body, with rounded edges that ride up kerbs, and the cabin. Trailers have one more. */
   #addColliders(): void {
-    const { size, clearance, cabin } = this.#handling;
+    const { size, clearance, cabin, shift = 0, skirt } = this.#handling;
     const round = 0.08;
     const lower = (cabin.base - clearance) / 2;
     const shapes = [
-      RAPIER.ColliderDesc.roundCuboid(size.width / 2 - round, lower - round, size.length / 2 - round, round).setTranslation(0, clearance + lower, 0),
+      RAPIER.ColliderDesc.roundCuboid(size.width / 2 - round, lower - round, size.length / 2 - round, round).setTranslation(0, clearance + lower, shift),
       RAPIER.ColliderDesc.roundCuboid(size.width / 2 - 0.12 - round, (size.height - cabin.base) / 2 - round / 2, (cabin.rear - cabin.front) / 2 - round, round)
         .setTranslation(0, (size.height + cabin.base) / 2 - round / 2, (cabin.rear + cabin.front) / 2),
     ];
+    if (skirt) {
+      shapes.push(RAPIER.ColliderDesc.roundCuboid(size.width / 2 - 0.05 - round, (clearance + 0.1 - skirt.low) / 2 - round, (skirt.rear - skirt.front) / 2 - round, round)
+        .setTranslation(0, (clearance + 0.1 + skirt.low) / 2, (skirt.rear + skirt.front) / 2));
+    }
     // Both groups. Without the second it would belong to every layer, and people, who leave vehicles out of theirs so
     // as not to be like a wall, would push it away with a force that nothing limits.
     for (const shape of shapes) {
@@ -277,10 +301,10 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   /** Shortens what others bump into by so many metres at the front and at the rear. */
   crumple(front: number, rear: number): void {
-    const { size, clearance, cabin } = this.#handling;
+    const { size, clearance, cabin, shift = 0 } = this.#handling;
     const [round, lower, height] = [0.08, (cabin.base - clearance) / 2, clearance + (cabin.base - clearance) / 2];
     this.#lower?.setHalfExtents({ x: size.width / 2 - round, y: lower - round, z: (size.length - front - rear) / 2 - round });
-    this.#lower?.setTranslationWrtParent({ x: 0, y: height, z: (front - rear) / 2 });
+    this.#lower?.setTranslationWrtParent({ x: 0, y: height, z: shift + (front - rear) / 2 });
   }
 
   /** Lets the air out of tyres, and back in. */
@@ -300,8 +324,10 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   retune(handling: Handling): void {
     this.#handling = handling;
     this.engine.retune(handling);
-    const { mass, size, wheelbase, track, wheelRadius, centreOfMass, suspension } = handling;
-    this.#centre.set(0, centreOfMass.height, wheelbase * (0.5 - centreOfMass.frontShare));
+    const { mass, size, wheelbase, track, wheelRadius, centreOfMass, suspension, hitch } = handling;
+    const pulls = hitch?.trailer !== undefined;
+    // The part of a trailer that rests on its coupling is not on its wheels.
+    this.#centre.set(0, centreOfMass.height, hitch && !pulls ? (hitch.load * hitch.z) / mass : wheelbase * (0.5 - centreOfMass.frontShare));
     // A box, with the weight a little closer to the middle than spread evenly.
     const box = (a: number, b: number): number => (mass / 12) * (a * a + b * b);
     const [pitch, yaw, roll] = [0.85 * box(size.length, size.height), 0.9 * box(size.length, size.width), box(size.width, size.height)];
@@ -312,7 +338,9 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     const controller = this.#controller;
     this.wheels.forEach((wheel, i) => {
       const axle = wheel.front ? 'front' : 'rear';
-      const share = (wheel.front ? centreOfMass.frontShare : 1 - centreOfMass.frontShare) / 2;
+      let carried = mass * (wheel.front ? centreOfMass.frontShare : 1 - centreOfMass.frontShare);
+      if (hitch) carried += pulls ? hitch.load * (0.5 + (wheel.front ? -hitch.z : hitch.z) / wheelbase) : -hitch.load / 2;
+      const share = carried / mass / 2;
       const omega = 2 * Math.PI * suspension.frequency[axle];
       const sag = GRAVITY / (omega * omega);
       wheel.x = (wheel.side * track[axle]) / 2;
@@ -351,6 +379,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   /** Before the physics world moves on. `roadGrip` comes from the weather. */
   step(dt: number, roadGrip: number): void {
     this.#inflate();
+    if (this.coupling?.tractor === this) this.coupling.pass();
     if (this.kinematic) return;
     if (this.#fresh) {
       // A new body that its springs hold up in its very first step is never moved at all: it hangs there for good,
@@ -404,8 +433,10 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     this.#keepPlace(idle && carried);
     const moved = carried || this.#travel.lengthSq() > MOVED || spinning.lengthSq() > MOVED;
     this.#still = idle && !moved && this.wheels.every(isGrounded) ? this.#still + 1 : 0;
-    if (this.#still > REST_STEPS) {
+    const other = this.coupling?.other(this);
+    if (this.#still > REST_STEPS && other?.resting !== false) {
       body.sleep();
+      other?.body.sleep();
       return;
     }
 
@@ -675,6 +706,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   setKinematic(kinematic: boolean): void {
     if (kinematic === this.kinematic) return;
     this.kinematic = kinematic;
+    this.coupling?.other(this).setKinematic(kinematic);
     this.#still = 0;
     this.#carrier = null;
     for (const wheel of this.wheels) wheel.stepOff();
@@ -743,10 +775,17 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     }
     this.lights.brake = this.#controls.brake > 0.05;
     this.lights.reverse = this.speed < -0.2;
+    if (this.coupling?.tractor === this) this.coupling.trail(position, rotation);
   }
 
   place(road: Readonly<Vec3>, heading: number): void {
-    headingRotation(heading, rotation);
+    this.set(road, headingRotation(heading, rotation));
+    if (this.coupling?.tractor === this) this.coupling.align();
+  }
+
+  /** The same with any rotation, and without its trailer. */
+  set(road: Readonly<Vec3>, turned: Readonly<Quat>): void {
+    rotation.copy(turned);
     this.body.setTranslation(road, true);
     this.body.setRotation(rotation, true);
     this.velocity.set(0, 0, 0);

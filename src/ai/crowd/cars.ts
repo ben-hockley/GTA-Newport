@@ -2,8 +2,8 @@
 import type { Drivable, EntityId, Vec3, World } from '../../engine/contracts.ts';
 import { vehicles } from '../../engine/vehicles.ts';
 
-const HANDLING = import.meta.glob<{ size: { length: number; width: number; height: number } }>('../../../data/handling/*.json', { eager: true, import: 'default' });
-const SIZES = new Map(Object.entries(HANDLING).map(([path, { size }]) => [path.replace(/^.*\/|\.json$/g, ''), size]));
+const HANDLING = import.meta.glob<{ size: { length: number; width: number; height: number }; shift?: number }>('../../../data/handling/*.json', { eager: true, import: 'default' });
+const SIZES = new Map(Object.entries(HANDLING).map(([path, { size, shift = 0 }]) => [path.replace(/^.*\/|\.json$/g, ''), { ...size, shift }]));
 
 export interface Car {
   entity: EntityId;
@@ -50,11 +50,13 @@ export class Cars {
     }
     const size = SIZES.get(vehicle.model);
     car.entity = entity;
-    [car.x, car.y, car.z] = [position.x, position.y, position.z];
     // Minus z, turned.
     const [ax, az] = [-2 * (q.x * q.z + q.w * q.y), -(1 - 2 * (q.x * q.x + q.y * q.y))];
     const long = Math.sqrt(ax * ax + az * az) || 1;
     [car.ax, car.az, car.vx, car.vz] = [ax / long, az / long, velocity.x, velocity.z];
+    // The body of a trailer is not midway between its axles.
+    const shift = size?.shift ?? 0;
+    [car.x, car.y, car.z] = [position.x - car.ax * shift, position.y, position.z - car.az * shift];
     car.speed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
     car.halfLength = (size?.length ?? 4.4) / 2;
     car.halfWidth = (size?.width ?? 1.8) / 2;
@@ -89,7 +91,7 @@ export class Cars {
   touching(at: Readonly<Vec3>, radius: number, out: { x: number; z: number }): Car | undefined {
     for (const car of this.near) {
       const [dx, dz] = [at.x - car.x, at.z - car.z];
-      if (dx * dx + dz * dz > 40 || at.y - car.y > 1.5 || car.y - at.y > 2) continue;
+      if (dx * dx + dz * dz > (car.halfLength + 2) ** 2 || at.y - car.y > 1.5 || car.y - at.y > 2) continue;
       const along = dx * car.ax + dz * car.az;
       const across = dx * -car.az + dz * car.ax;
       const [deepAlong, deepAcross] = [car.halfLength + radius - Math.abs(along), car.halfWidth + radius - Math.abs(across)];

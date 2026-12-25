@@ -6,7 +6,7 @@
     "taxi": { "taxi": 1 },
     "van": { "van": 1 },
     "bus": { "bus": 2, "double-decker": 3 },
-    "lorry": { "box-lorry": 3, "flatbed": 2 },
+    "lorry": { "box-lorry": 3, "flatbed": 2, "articulated-lorry": 2 },
     "ambulance": { "van": 1 },
     "tractor": { "van": 1 },
     "motorbike": { "supermini": 1 },

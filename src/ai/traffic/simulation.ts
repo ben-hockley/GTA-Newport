@@ -425,7 +425,7 @@ export class Simulation {
       // Those who have just turned off another way still stick out into this one.
       for (const { track: sibling, split } of track.siblings) {
         for (const other of sibling.cars) {
-          if (other !== car && other.track === sibling && other.s - other.half < split + 0.5) this.#consider(car, other, start + other.s);
+          if (other !== car && other.track === sibling && other.s - other.back < split + 0.5) this.#consider(car, other, start + other.s);
         }
       }
       if (found[1] < Infinity) break;
@@ -443,7 +443,7 @@ export class Simulation {
   #consider(car: Car, other: Car, distance: number): void {
     // Side by side after a lane change: the one with the lower number goes first.
     if (distance < 0 || (distance < 0.5 && other.number > car.number)) return;
-    const gap = distance - car.half - other.half;
+    const gap = distance - car.half - other.back;
     if (gap >= this.#found[1]) return;
     this.#found[0] = other;
     this.#found[1] = gap;
@@ -531,7 +531,7 @@ export class Simulation {
   }
 
   #mayEnter(car: Car, track: Track, start: number, line: Stop | undefined, index: number): boolean {
-    const { v, half, panic } = car;
+    const { v, half, back, panic } = car;
     if (line?.signal && panic <= 0) {
       const state = this.#outside.signal(line.signal);
       const gap = Math.max(0.3, start - half);
@@ -555,7 +555,7 @@ export class Simulation {
     for (const conflict of track.conflicts) {
       const { other } = conflict;
       const into = timeFor(start + conflict.from - half, v, top);
-      const out = latest(start + conflict.to + half, v, track.slowest);
+      const out = latest(start + conflict.to + back, v, track.slowest);
       for (const holder of other.holders) if (holder !== car && !this.#passes(car, holder, conflict, into, out, start + track.length)) return false;
       // After somebody who has waited much longer.
       for (let i = 0; i < other.comingCount; i++) {
@@ -585,22 +585,22 @@ export class Simulation {
   }
 
   /** Whether a car with leave to go is out of the way before or after another needs the place. */
-  #passes({ v, half, waited }: Car, holder: Car, conflict: Conflict, into: number, out: number, remaining: number): boolean {
+  #passes({ v, half, back, waited }: Car, holder: Car, conflict: Conflict, into: number, out: number, remaining: number): boolean {
     const { other } = conflict;
     const at = holder.along(other);
-    if (at === undefined || at - holder.half > conflict.otherTo + 0.4) return true;
+    if (at === undefined || at - holder.back > conflict.otherTo + 0.4) return true;
     if (conflict.merges) {
       // Into the same lane: behind it, with some room.
-      const space = remaining - (other.length - at) - holder.half - half;
+      const space = remaining - (other.length - at) - holder.back - half;
       if (space > 3 + Math.max(0, v - holder.v) * 2 && holder.v > 1) return true;
-      return -space - 2 * (holder.half + half) > 4 + Math.max(0, holder.v - v) * 2.5 + holder.v * 0.5 && v > 2;
+      return -space - (holder.half + holder.back + half + back) > 4 + Math.max(0, holder.v - v) * 2.5 + holder.v * 0.5 && v > 2;
     }
     // Both have waited for each other, or it has broken down.
     if (waited > 20 && holder.v < 0.1 && at + holder.half < conflict.otherFrom) return true;
     const top = Math.max(holder.v, conflict.other.speedAt(0), 3);
     if (at + holder.half < conflict.otherFrom - 2 && out + Math.max(0.3, 0.8 - waited * 0.03) < timeFor(conflict.otherFrom - at - holder.half, holder.v, top)) return true;
     // Or well before.
-    return holder.v > 2.5 && holder.accel > -1 && latest(conflict.otherTo - at + holder.half, holder.v, Math.min(holder.v, other.slowest)) + Math.max(0.5, 1.1 - waited * 0.03) < into;
+    return holder.v > 2.5 && holder.accel > -1 && latest(conflict.otherTo - at + holder.back, holder.v, Math.min(holder.v, other.slowest)) + Math.max(0.5, 1.1 - waited * 0.03) < into;
   }
 
   #leavesTime({ car, distance }: Coming, conflict: Conflict, needed: number): boolean {
@@ -617,10 +617,10 @@ export class Simulation {
     if (track.turn === 'enter') {
       // It must not have to stop with its tail across the entry.
       let start = 0;
-      for (let i = index + 1; i < car.route.length && start < car.half * 3; i++) {
+      for (let i = index + 1; i < car.route.length && start < car.half + car.back * 2; i++) {
         const next = car.route[i];
         if (!next) break;
-        for (const other of next.cars) if (other.track === next && other.v < 2 && start + other.s - other.half < car.half * 2 + 1.5) return false;
+        for (const other of next.cars) if (other.track === next && other.v < 2 && start + other.s - other.back < car.half + car.back + 1.5) return false;
         start += next.length;
       }
     }
@@ -635,16 +635,16 @@ export class Simulation {
         break;
       }
     }
-    if (!exit || exit.length < car.half * 2 + 2) return true;
+    if (!exit || exit.length < car.half + car.back + 2) return true;
     let room = exit.length + 20;
     for (const other of exit.cars) {
       if (other === car) continue;
       const on = other.track === exit ? other.s : other.fromS;
       // Nobody knows when a car gets past something in its way.
-      room = Math.min(room, on - other.half + (exit.narrow > this.#step ? 0 : Math.max(0, other.v - 1) * 3));
+      room = Math.min(room, on - other.back + (exit.narrow > this.#step ? 0 : Math.max(0, other.v - 1) * 3));
     }
-    for (const before of exit.before) for (const other of before.holders) if (other !== car && other.track !== exit) room -= other.half * 2 + 2;
-    return room > car.half * 2 + 1;
+    for (const before of exit.before) for (const other of before.holders) if (other !== car && other.track !== exit) room -= other.half + other.back + 2;
+    return room > car.half + car.back + 1;
   }
 
   /** Before a roundabout: whether the road where it wants to leave has space for it and for all who are on their way there. */
@@ -653,26 +653,26 @@ export class Simulation {
     for (let i = index + 1; i < car.route.length && !exit; i++) if (!car.route[i]?.isJunction) exit = car.route[i];
     if (!exit) return true;
     let room = exit.length;
-    for (const other of exit.cars) if (other.track === exit && other.v < 2.5) room = Math.min(room, other.s - other.half);
+    for (const other of exit.cars) if (other.track === exit && other.v < 2.5) room = Math.min(room, other.s - other.back);
     if (room > 60) return true;
-    for (const other of this.cars) if (other !== car && other.track.isJunction && other.route.includes(exit)) room -= other.half * 2 + 2;
-    return room > car.half * 2 + 1;
+    for (const other of this.cars) if (other !== car && other.track.isJunction && other.route.includes(exit)) room -= other.half + other.back + 2;
+    return room > car.half + car.back + 1;
   }
 
   /** Keeps out of the way of those who were allowed into the junction first, although it may go too. */
   #giveWay(car: Car, track: Track, start: number): number {
-    const { v, half } = car;
+    const { v, half, back } = car;
     const mine = car.leave.get(track) ?? 0;
     const remaining = start + track.length;
     const top = Math.max(track.speedAt(0), 3);
     let accel = Infinity;
     for (const { other, from, to, otherFrom, otherTo, merges } of track.conflicts) {
-      if (start + to + half < 0) continue;
+      if (start + to + back < 0) continue;
       const gap = start + from - half - 0.5;
       for (const holder of other.holders) {
         if (holder === car || (holder.v < 0.1 && holder.still > 12)) continue;
         const at = holder.along(other);
-        if (at === undefined || at - holder.half > otherTo) continue;
+        if (at === undefined || at - holder.back > otherTo) continue;
         const first = (holder.leave.get(other) ?? 0) < mine;
         const inside = at + holder.half > otherFrom;
         // Both have stood here for long: somebody has to begin.
@@ -681,7 +681,7 @@ export class Simulation {
           // Whoever is closer to the lane goes first, and the other one follows.
           const ahead = remaining - (other.length - at);
           if (ahead < 0 || (ahead === 0 && !first)) continue;
-          const space = ahead - half - holder.half;
+          const space = ahead - half - holder.back;
           if (space > 0) accel = Math.min(accel, follow(v, space, holder.v, 1.5, 0.7, car.temper.pull));
           else if (gap > -0.5 && (first || inside)) accel = Math.min(accel, halt(v, Math.max(0, gap)));
           continue;
@@ -690,8 +690,8 @@ export class Simulation {
         if (!inside) {
           if (!first) continue;
           const fastest = Math.max(holder.v, other.speedAt(0), 3);
-          const clearAt = latest(otherTo - at + holder.half, holder.v, other.slowest);
-          if (timeFor(gap, v, top) > clearAt + 0.4 || latest(start + to + half, v, track.slowest) + 0.4 < timeFor(otherFrom - at - holder.half, holder.v, fastest)) continue;
+          const clearAt = latest(otherTo - at + holder.back, holder.v, other.slowest);
+          if (timeFor(gap, v, top) > clearAt + 0.4 || latest(start + to + back, v, track.slowest) + 0.4 < timeFor(otherFrom - at - holder.half, holder.v, fastest)) continue;
         }
         // Nose to nose, the one that came first goes on.
         if (inside && !first && gap < 1 && v < 0.3 && holder.v < 0.3) continue;
@@ -766,7 +766,7 @@ export class Simulation {
   #avoid(car: Car, wanted: number): number {
     const { things } = this;
     const { x, z } = car.vehicle.position;
-    const { v, half } = car;
+    const { v, half, back } = car;
     const own = car.size.width / 2;
     const reach = SIGHT - 5;
     const { blocks } = this;
@@ -776,7 +776,7 @@ export class Simulation {
     const toBay = car.bay ? car.bay.s - (car.along(car.bay.track) ?? -Infinity) : 0;
     for (let i = 0; i < things.count; i++) {
       const thing = things.list[i];
-      if (!thing || thing.entity === car.vehicle.entity) continue;
+      if (!thing || thing.entity === car.vehicle.entity || (thing.entity !== null && thing.entity === car.vehicle.trailer?.entity)) continue;
       const away = (thing.x - x) ** 2 + (thing.z - z) ** 2;
       if (away > (reach + thing.long) ** 2) continue;
       const at = this.#locate(car, thing);
@@ -791,14 +791,14 @@ export class Simulation {
       const drift = -thing.vx * there.tz + thing.vz * there.tx;
       let aside = (thing.x - there.x) * -there.tz + (thing.z - there.z) * there.tx;
       // Whatever stands beyond the bay that it turns into does not matter.
-      if (at + long + half < 0 || (car.bay && at > toBay + half)) continue;
+      if (at + long + back < 0 || (car.bay && at > toBay + half)) continue;
       const elbow = thing.kind === 'vehicle' ? (car.stuck > 4 ? TIGHT : ELBOW) : 0.55;
       const standing = thing.still > (thing.kind === 'vehicle' ? 1.2 : 2.5);
       if (standing) {
         // To be driven round.
         const [passLeft, passRight] = [aside - wide - own - elbow, aside + wide + own + elbow];
         if (passLeft < 0 && passRight > 0) {
-          this.#block(gap, at + long + half, passLeft, passRight);
+          this.#block(gap, at + long + back, passLeft, passRight);
         }
       } else if (gap > 0) {
         // Where it will be when the car gets there.
@@ -994,12 +994,12 @@ export class Simulation {
       const at = other.vehicle.position;
       const [dx, dz] = [at.x - x, at.z - z];
       const along = dx * fx + dz * fz;
-      if (along > half + other.half + 6 || Math.abs(dz * fx - dx * fz) > 5 || Math.abs(at.y - y) > 2) continue;
+      if (along > half + other.back + 6 || Math.abs(dz * fx - dx * fz) > 5 || Math.abs(at.y - y) > 2) continue;
       if (along < -0.5 || (along < 0.5 && other.number > number)) continue;
       // Not those who come towards it.
       const turn = other.vehicle.rotation;
       if (-2 * (turn.x * turn.z + turn.w * turn.y) * fx - (1 - 2 * (turn.x ** 2 + turn.y ** 2)) * fz < 0.3) continue;
-      accel = Math.min(accel, halt(v, Math.max(0, along - half - other.half - 1)));
+      accel = Math.min(accel, halt(v, Math.max(0, along - half - other.back - 1)));
     }
     return accel;
   }
@@ -1048,7 +1048,7 @@ export class Simulation {
     const s = track.opposite.nearest(x, z, track.opposite.length / 2, track.opposite.length);
     for (const other of track.opposite.cars) {
       const gap = s - other.s;
-      if (gap < -car.half - other.half || gap > 14 + v * 2) continue;
+      if (gap < -car.back - other.half || gap > 14 + v * 2) continue;
       car.wantedSide = Math.min(-0.05, (car.size.width - track.width) / 2 - 0.05);
       return free(v, 3.6, car.temper.pull);
     }
@@ -1091,7 +1091,7 @@ export class Simulation {
       if (other.track !== beside) continue;
       if (same) {
         const gap = other.s - s;
-        if (gap > -(other.half + car.half + 2 + Math.max(0, other.v - car.v) * 3) && gap < car.half + other.half + 2) return false;
+        if (gap > -(other.half + car.back + 2 + Math.max(0, other.v - car.v) * 3) && gap < car.half + other.back + 2) return false;
         // Or no way out of it on the other side.
         if (gap > 0 && gap < far + 14 && other.v < 2.5) return false;
       } else {
@@ -1126,7 +1126,7 @@ export class Simulation {
     const s = target.nearest(x, z, car.s, 30);
     for (const other of target.cars) {
       const on = (other.track === target ? other.s : other.fromS) - s;
-      const room = car.half + other.half + 4;
+      const room = car.back + other.back + 4;
       if (on >= 0 ? on < room + Math.max(0, car.v - other.v) * 3 + car.v * 0.5 : -on < room + Math.max(0, other.v - car.v) * 4 + other.v * 0.7) return;
       if (slow && on > 0 && on < 45 && other.v < lead.v + 1) return;
     }
@@ -1258,7 +1258,7 @@ export class Simulation {
       if (other === car) continue;
       const [dx, dz] = [other.vehicle.position.x - x, other.vehicle.position.z - z];
       const back = -(dx * here.tx + dz * here.tz);
-      if (back > 0 && back < car.half + other.half + room && Math.abs(-dx * here.tz + dz * here.tx) < 1.8) return false;
+      if (back > 0 && back < car.back + other.half + room && Math.abs(-dx * here.tz + dz * here.tx) < 1.8) return false;
     }
     return true;
   }
@@ -1385,7 +1385,7 @@ export class Simulation {
     let since = car.s;
     let kept = 0;
     for (const track of car.tail) {
-      if (since < car.half + 0.4) kept++;
+      if (since < car.back + 0.4) kept++;
       else this.#revoke(car, track);
       since += track.length;
     }

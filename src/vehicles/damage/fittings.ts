@@ -205,9 +205,12 @@ export class Fittings {
 
   /** The car has exploded. */
   burst(vehicle: RoadVehicle, random: () => number): void {
+    let left = this.#places.length;
     for (const { part, x, y, z } of this.#places) {
       const bumper = part.startsWith('bumper');
-      if (random() < (bumper ? 0.55 : part === 'bonnet' ? 0.95 : 0.62)) {
+      // Lorries have few parts. The last of them comes off if none has yet.
+      const must = --left === 0 && !this.#places.some((place) => this.off[place.part] !== undefined);
+      if (random() < (bumper ? 0.55 : part === 'bonnet' ? 0.95 : 0.62) || must) {
         const out = 2.5 + random() * 4;
         this.tear(part, vehicle, { x: Math.sign(x) * out, y: (part === 'bonnet' || part === 'boot' ? 7 : 2.5) + random() * 4 + y * 0.5, z: (z / 2) * out * 0.8 }, random);
       } else if (!bumper && this.off[part] === undefined) this.#loose.set(part, { open: 0.2 + random() * 0.5, speed: 1 });

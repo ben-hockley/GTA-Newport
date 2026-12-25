@@ -12,6 +12,9 @@ export const BLAST = { radius: 8, damage: 320 } as const;
 /** Changes of speed, in m/s, from which metal gives way and from which the people inside are hurt. */
 export const [BUMP, JOLT] = [1.3, 8];
 
+/** Where a vehicle's nose and tail are along z. The body of a trailer is not midway between its axles. */
+export const endsOf = ({ size, shift = 0 }: Pick<Handling, 'size' | 'shift'>): readonly [front: number, rear: number] => [shift - size.length / 2, shift + size.length / 2];
+
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
 /** Health lost in a crash that changes its speed by `change` m/s. `along` is from -1 for the nose to 1 for the tail. */

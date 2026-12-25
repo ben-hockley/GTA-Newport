@@ -8,7 +8,7 @@ import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { Doors } from './scene.ts';
 
 const F = 'KeyF';
-const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry'] as const;
 let doors: Doors | undefined;
 afterEach(() => {
   doors?.dispose();
@@ -69,11 +69,14 @@ describe('getting in', () => {
     // A wall behind it and a post beside it make some of the ways longer.
     const half = (HANDLING.get(model)?.size.length ?? 5) / 2;
     own.box([0.15, 1, 0.15], [half > 3 ? -3.1 : -2.1, 1, 1.4]);
-    const wall = Math.max(4.4, half + 1.8);
+    // Behind the trailer, if it has one.
+    const wall = model === 'articulated-lorry' ? 12.4 : Math.max(4.4, half + 1.8);
     own.box([2, 1.5, 0.2], [0.8, 1.5, wall]);
     own.world.physics.step();
     for (let i = 0; i < 100; i++) {
       const car = own.fleet.spawn(model, { x: 0, y: 0, z: 0 }, random() * 0.3 - 0.15);
+      // `fits` only knows the trailer once the world has taken a step.
+      if (car.trailer) own.world.physics.step();
       do {
         const angle = random() * Math.PI * 2;
         const far = 1.6 + random() * 3.6;

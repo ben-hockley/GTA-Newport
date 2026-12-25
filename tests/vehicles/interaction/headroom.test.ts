@@ -132,7 +132,7 @@ function room(inside: Inside, walker: Walker, head: readonly Vector3[], body: Ob
 const steered = (car: Vehicle, steer: number): Vehicle =>
   Object.create(car, { wheels: { value: car.wheels.map((wheel): unknown => Object.create(wheel, { steer: { value: steer } })) } }) as Vehicle;
 
-describe.each(MODELS)('in the %s', (model) => {
+describe.each(MODELS.filter((name) => name !== 'trailer'))('in the %s', (model) => {
   const fronts = CABINS[model].seats.map((at, seat) => ({ at, seat })).filter(({ at }) => at.z === CABINS[model].seats[0]?.z);
 
   it('has room above everyone in every front seat, with any hair or hat', async () => {
