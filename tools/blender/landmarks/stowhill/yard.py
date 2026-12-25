@@ -141,8 +141,11 @@ def lookout(m: Model, _params) -> None:
     m.sweep(SLAB, [(x, 0.75, z) for x, _, z in path], rect(-0.3, 0.3, 0, 0.13))
     bench(m, "painted-metal #6e2430", -1.8, 0.06, 0.2)
     bench(m, "painted-metal #6e2430", 1.8, 0.06, 0.2)
-    m.box(DARK, -0.9, -0.82, 0, 1.0, 3.3, 3.4, skip="b")
-    m.box(DARK, 0.82, 0.9, 0, 1.0, 3.3, 3.4, skip="b")
+    for s in (-1, 1):
+        # Posts under the middle of the board, with an arm along its slope.
+        a, b = sorted((s * 0.72, s * 0.8))
+        m.box(DARK, a, b, 0, 1.15, 3.32, 3.42, skip="b")
+        m.bar(DARK, (s * 0.76, 0.97, 3.72), (s * 0.76, 1.31, 3.03), 0.07)
     board = [(-1.0, 1.0, 3.75), (1.0, 1.0, 3.75), (1.0, 1.35, 3.0), (-1.0, 1.35, 3.0)]
     m.add("painted-metal #1d5049", board, [(3, 2, 1, 0), (0, 1, 2, 3)])
     if m.near:

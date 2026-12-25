@@ -48,8 +48,8 @@ Everything in view, on Medium without a graphics card, before and after:
 | `stowhill-civic` | 113 | 124 | 899,000 | 1,076,000 |
 | `stowhill-street` | 236 | 225 | 1,674,000 | 1,782,000 |
 | `stowhill-cathedral` | 328 | 288 | 2,281,000 | 1,943,000 |
-| `stowhill-lookout` | 263 | 211 | 2,062,000 | 1,793,000 |
+| `stowhill-lookout` | 270 | 211 | 2,121,000 | 1,793,000 |
 | `stowhill-bandstand` | 240 | 177 | 1,998,000 | 1,400,000 |
-| `stowhill-cascade` | 342 | 270 | 2,591,000 | 1,995,000 |
+| `stowhill-cascade` | 345 | 270 | 2,612,000 | 1,995,000 |
 
 Shadows, people and traffic are included, and they change from one run to the next. `stowhill-cascade` is 4% over the 2.5 million triangles of a frame. Of those, 705,000 are the nearest ground and at least 290,000 are Pill's, whose edge is close enough to be loaded in full. The district adds about 45 MB of textures and 95 MB in all to the memory of the graphics card, most of it for buildings that stand beside it now.

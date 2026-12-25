@@ -12,12 +12,15 @@ from hill import Model, build_levels, math  # noqa: E402
 from park import boulder  # noqa: E402
 
 ROCK = "rubble-stone #7a6d60"
+ROCKS = (ROCK, "rubble-stone #6b6257")
+WIDE = (0.8, 0.62, 0.95, 0.7)
 WATER = "glass-roof #33473f"
-FALL = "glass-roof #a8babb"
-FOAM = "painted-metal #dfe7e6"
+FALL = "glass-roof #7f9698"
+FOAM = ("painted-metal #dfe7e6", "painted-metal #b9c8c9", "painted-metal #98abad")
 BED = "painted-metal #262d24"
 FERN = "painted-metal #3f6233"
 KERB = "concrete-cast #9b8f7e"
+LAST = 2.6
 
 
 def height(ground, z: float) -> float:
@@ -28,13 +31,16 @@ def height(ground, z: float) -> float:
 
 
 def pools(ground, count: int):
-    """Middle (x, z), level, half width and half length of each pool."""
+    """Middle (x, z), level, half width and half length of each pool. They touch, so that the water drops from one to the next."""
     start, end = ground[0][0], ground[-1][0]
     step = (end - start) / count
     result = []
     for i in range(count):
-        z = start + step * (i + 0.5)
-        result.append((1.5 * math.sin(i * 1.7), z, height(ground, z - step * 0.3) + 0.05, 2.5 + 0.5 * math.sin(i * 2.6), step * 0.4))
+        z, b = start + step * (i + 0.5), step * 0.47
+        if i == count - 1:
+            # The last one reaches over the kerb of the pond.
+            z, b = z + LAST / 2, b + LAST / 2
+        result.append((1.3 * math.sin(i * 1.7), z, height(ground, z - b) + 0.05, 2.5 + 0.5 * math.sin(i * 2.6), b))
     return result
 
 
@@ -60,21 +66,50 @@ def fern(m: Model, x: float, y: float, z: float, size: float, seed: int) -> None
         m.add(FERN, leaf, [(0, 1, 2, 3), (3, 2, 1, 0)])
 
 
-def spill(m: Model, x: float, y: float, lip: float, nx: float, ny: float, run: float, w: float) -> None:
-    """Water over the lip of a pool at `y` and down into the next at `ny`, with white in it."""
-    line = [(x, y + 0.03, lip - 0.4), (x, y - 0.06, lip + 0.15), ((x + nx) / 2, (y + ny) / 2 - 0.1, (lip + run) / 2), (nx, ny + 0.03, run)]
-    points = [(px + s * w, py, pz) for px, py, pz in line for s in (-1, 1)]
-    m.add(FALL, points, [(2 * i + 2, 2 * i + 3, 2 * i + 1, 2 * i) for i in range(3)])
-    if not m.near:
+def lip_of(row, i: int, x: float) -> float:
+    """Where the lower edge of pool `i` is at `x`."""
+    px, pz, _, a, b = row[i]
+    return pz + b * math.sqrt(max(0.1, 1 - ((x - px) / a) ** 2))
+
+
+def spill(m: Model, x: float, y: float, lip: float, ny: float, w: float, seed: int) -> None:
+    """Water that slides over the lip of a pool at `y` and falls into the next at `ny`: a thin sheet, and over it white
+    strands that start, end and bend where they like."""
+    drop = y - ny
+    out = 0.55 + 0.14 * drop
+
+    def at(t: float):
+        """Height and distance along the fall, from the still water above (0) to the pool below (1)."""
+        if t < 0.25:
+            return y + 0.03 - 0.05 * (t / 0.25) ** 2, lip - 0.5 + 0.8 * t / 0.25
+        u = (t - 0.25) / 0.75
+        return y - 0.02 - (drop - 0.01) * u**1.4, lip + 0.3 + (out - 0.3) * math.sqrt(u)
+
+    def ribbon(slot: str, middle, half, t0: float, t1: float, rows: int, lift: float) -> None:
+        points = []
+        for j in range(rows + 1):
+            t = t0 + (t1 - t0) * j / rows
+            py, pz = at(t)
+            c, h = middle(t), half(j / rows)
+            points += [(c - h, py + lift, pz + lift), (c + h, py + lift, pz + lift)]
+        m.add(slot, points, [(2 * j + 2, 2 * j + 3, 2 * j + 1, 2 * j) for j in range(rows)])
+
+    rows = 7 if m.near else 4 if not m.far else 2
+    ribbon(FALL, lambda t: x + 0.05 * math.sin(seed + 5 * t), lambda u: w * (0.86 + 0.14 * math.sin(seed * 1.7 + 4 * u) + 0.12 * u), 0, 1, rows, 0)
+    count = 17 if m.near else 7 if not m.far else 3
+    for k in range(count):
+        a, b, c = (math.modf(abs(math.sin(seed * 12.9 + k * 78.2 + q * 37.7)) * 437.5)[0] for q in range(3))
+        off = w * 0.88 * (2 * (k + a) / count - 1)
+        t0, t1 = 0.12 + 0.4 * b * b, 1 - 0.28 * c * c
+        thin = w * (0.05 + 0.07 * a) * (1 if m.near else 1.7)
+        ribbon(FOAM[k % 3], lambda t: x + off * (1 + 0.12 * t) + 0.035 * math.sin(9 * t + k), lambda u: thin * (0.12 + math.sin(math.pi * min(1, 0.15 + 0.75 * u))), t0, t1, 4 if m.near else 2, 0.02 + 0.012 * (k % 3))
+    if m.far:
         return
-    for k in range(6):
-        off = w * (-0.8 + 0.32 * k)
-        thin = 0.05 + 0.03 * math.sin(k * 2.3)
-        strip = [(px + off + s * thin, py + 0.02, pz) for px, py, pz in line[1:] for s in (-1, 1)]
-        m.add(FOAM, strip, [(2, 3, 1, 0), (4, 5, 3, 2)])
-    for k in range(7):
-        a = k * 0.9
-        m.prism(FOAM, oval(nx + w * 0.9 * math.cos(a), run + 0.25 + 0.25 * math.sin(a), 0.16, 0.1, 6, k), ny, ny + 0.02)
+    # Where it lands, the water is white and spreads in rings that break up.
+    for k in range(12 if m.near else 5):
+        t = math.pi * (k + 0.5) / (12 if m.near else 5)
+        reach = 0.12 + 0.3 * abs(math.sin(k * 2.7 + seed))
+        m.prism(FOAM[k % 2], oval(x + (w + reach) * 0.95 * math.cos(t), lip + out + reach * math.sin(t), 0.1 + 0.12 * abs(math.sin(k * 1.9)), 0.07 + 0.05 * abs(math.cos(k)), 6, k), ny, ny + 0.015 + 0.004 * (k % 3))
 
 
 def cascade(ground, count: int, pond):
@@ -83,6 +118,7 @@ def cascade(ground, count: int, pond):
     def shape(m: Model) -> None:
         n = 14 if m.near else 9 if not m.far else 6
         row = pools(ground, count)
+        falls = [(x + row[min(i + 1, count - 1)][0]) / 2 for i, (x, *_) in enumerate(row)]
         for i, (x, z, y, a, b) in enumerate(row):
             ring = oval(x, z, a, b, n, i)
             m.prism(BED, ring, y - 0.5, y - 0.45)
@@ -90,21 +126,20 @@ def cascade(ground, count: int, pond):
             # The dam below, and the water that falls over it.
             foot = height(ground, z + b + 1.2) - 0.8
             m.prism(ROCK, oval(x, z, a + 0.35, b + 0.35, n, i), foot, y - 0.46)
-            if i + 1 < count:
-                nx, nz, ny, _, nb = row[i + 1]
-                lip = z + b * 0.98
-                run = max(lip + 0.6, nz - nb * 0.94)
-                spill(m, x, y, lip, nx, ny, run, 0.75)
-            # Rocks round the edge, but for where the water leaves.
-            stones = 11 if m.near else 7 if not m.far else 5
+            fall = falls[i]
+            foot_y = row[i + 1][2] if i + 1 < count else py
+            spill(m, fall, y, lip_of(row, i, fall), foot_y, WIDE[i % 4], i)
+            # Rocks round the edge, but for where the water comes and goes.
+            stones = 12 if m.near else 8 if not m.far else 5
             for k in range(stones):
                 t = math.tau * k / stones + 0.3 * math.sin(i * 3 + k)
-                if abs(math.cos(t)) < 0.38 and math.sin(t) > 0:
-                    continue
                 sx, sz = x + (a + 0.45) * math.cos(t), z + (b + 0.4) * math.sin(t)
+                gate = fall if math.sin(t) > 0 else falls[i - 1] if i else None
+                if gate is not None and abs(sx - gate) < 1.55 and abs(math.sin(t)) > 0.3:
+                    continue
                 low = min(y - 0.3, height(ground, sz) - 0.3)
                 with m.at(sx, low, sz, 57 * k + 20 * i):
-                    boulder(m, 1.75 + 0.5 * math.sin(k * 2.2 + i), y - low + 0.2 + 0.25 * math.sin(k * 1.4 + i), 1.35, k + 10 * i, ROCK)
+                    boulder(m, 1.45 + 0.5 * math.sin(k * 2.2 + i), y - low + 0.2 + 0.3 * math.sin(k * 1.4 + i), 1.25, k + 10 * i, ROCKS[(k + i) % 2])
             for k, s in enumerate((-1, 1)):
                 fern(m, x + s * (a + 1.1), height(ground, z) - 0.05, z + 0.8 * s, 0.95, i + k)
         # The pond, with a stone kerb and an island.
@@ -121,9 +156,6 @@ def cascade(ground, count: int, pond):
         for k in range(9 if m.near else 0):
             # Water lilies.
             m.prism("painted-metal #4f7a3a", oval(px - 6 + 1.1 * (k % 4) + 0.3 * k, pz - 2 + 1.3 * (k % 3), 0.34, 0.3, 7, k), py, py + 0.02)
-        last = row[-1]
-        lip, end = last[1] + last[4], pz - pb + 0.6
-        spill(m, last[0], last[2], lip, px + 2.2, py, end, 0.8)
 
     def solid(m: Model) -> None:
         for i, (x, z, y, a, b) in enumerate(pools(ground, count)):

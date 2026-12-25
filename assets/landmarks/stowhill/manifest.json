@@ -120,7 +120,7 @@
             [60, -17.69],
             [64, -18.27]
           ],
-          "pools": 10,
+          "pools": 12,
           "pond": [-3, 75, -18.45, 13, 8]
         }
       },
@@ -130,21 +130,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 10965 },
-        { "triangles": 3339 },
-        { "triangles": 1518 }
+        { "triangles": 13613 },
+        { "triangles": 4773 },
+        { "triangles": 1620 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/cascade.glb",
       "built": {
-        "key": "2f8f822be8b1376cb3f778e9d258d42390484ce145010e98a3b4a911a74cccf2",
-        "triangles": [10965, 3339, 1518],
+        "key": "17613d353a82ff10c9acc46eaecfb2dbc0a7bd1a5e2890658d3772e83b56c9db",
+        "triangles": [13613, 4773, 1620],
         "files": [
           {
             "path": "assets/landmarks/stowhill/cascade.glb",
-            "bytes": 485284,
-            "sha256": "8edde3f61630587fd606839be5f6a6285b08a004781e5ec8b763f91dfab98e4f"
+            "bytes": 598456,
+            "sha256": "95c956a1eba07a3b1998b3b2003f6cdb05958e9a05680f60b8dee95b5c4e8f9e"
           }
         ]
       }
@@ -592,21 +592,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 565 },
-        { "triangles": 321 },
-        { "triangles": 185 }
+        { "triangles": 589 },
+        { "triangles": 345 },
+        { "triangles": 209 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/lookout.glb",
       "built": {
-        "key": "4d956ad008740c5775092ee5d64d26ea8d0385ee421b5a3049273406964e80ea",
-        "triangles": [565, 321, 185],
+        "key": "14eedf3d7c5f9bed1d665aa1465e56d04de09442986661ba63ffb5e7befda344",
+        "triangles": [589, 345, 209],
         "files": [
           {
             "path": "assets/landmarks/stowhill/lookout.glb",
-            "bytes": 41856,
-            "sha256": "ff395f8cdde7dfd251268ea677bc9d58adf2f4b5e88937493d0a82c064c5be2b"
+            "bytes": 43284,
+            "sha256": "7511fed9e052e1b54067d1060adf0add2fd0aa259faf7bfa1867349285317189"
           }
         ]
       }
