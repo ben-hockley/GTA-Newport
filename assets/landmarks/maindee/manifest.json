@@ -164,13 +164,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/church.glb",
       "built": {
-        "key": "a48b9c260d0a9271977899759ca940c69332d18603a104ac501cc015cc5d69e7",
+        "key": "9976fbb40f740d611e3280b59f22b1aa691e2d6433eea6b75feb3c745cc5e4f9",
         "triangles": [14689, 4915, 1171],
         "files": [
           {
             "path": "assets/landmarks/maindee/church.glb",
-            "bytes": 503612,
-            "sha256": "97752245e10972d2d736f4994c49a063bd33ad88522497662ea9a98e9be511e5"
+            "bytes": 502972,
+            "sha256": "d857705f3df2f43ea29cf6da4a35b71aae74780e4715157b445ac9c6e27ce705"
           }
         ]
       }
@@ -372,13 +372,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/lysaght.glb",
       "built": {
-        "key": "43f6870af945ad91c478b8fbc6029c6b2b68f8a79a71d92515f059a752761a3a",
+        "key": "16ba5d050a5ef0905eade2624d4038debc2ba927a4cdb7698ee87cdb8ac7c293",
         "triangles": [9102, 4350, 1364],
         "files": [
           {
             "path": "assets/landmarks/maindee/lysaght.glb",
-            "bytes": 323384,
-            "sha256": "f9dffcf9e3546b7573851d361f5911b8c3239287e72d70efe42a8a35b3b4a8c4"
+            "bytes": 323388,
+            "sha256": "f7e0a9da4d8ce97550efb1f5196ec9671e7dd463ff41290918c8e8671c800cda"
           }
         ]
       }
@@ -452,13 +452,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/patrick.glb",
       "built": {
-        "key": "c6d1503a89c495f27d1bf1320994dd97f4eaeab0003bdb4559f6b5919bfc6dfc",
+        "key": "4a07a0ac07d4d90c81fe8e955d8c547cda505ff938c73edd8ea3a745e090c5b3",
         "triangles": [3275, 1715, 711],
         "files": [
           {
             "path": "assets/landmarks/maindee/patrick.glb",
             "bytes": 151824,
-            "sha256": "62343f034880705b48d7a2b98517434ed3acd6c67a96d586889b9e3d7c8b16c2"
+            "sha256": "8a480fd57a48274deb71c3925d6f7557647eb3c397613e66d39dfbb2a896e715"
           }
         ]
       }

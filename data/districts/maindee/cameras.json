@@ -8,8 +8,8 @@
     "maindee-church": { "position": [797, 31.4, 27], "target": [775, 48, -34], "fov": 68 },
     "maindee-library": { "position": [440, 1.2, 268], "target": [466, 3.5, 300], "fov": 66 },
     "maindee-lysaght": { "position": [560, 2.2, 604], "target": [600, 5, 630], "fov": 66 },
-    "maindee-st-patricks": { "position": [676, 1.0, 545], "target": [706, 9, 512], "fov": 70 },
-    "maindee-plots": { "position": [516, 3.5, 285], "target": [488, 0, 236], "fov": 62 },
+    "maindee-st-patricks": { "position": [671, 0.8, 542], "target": [706, 9, 512], "fov": 70 },
+    "maindee-plots": { "position": [524, 3.4, 249], "target": [490, 0, 246], "fov": 62 },
     "maindee-park": { "position": [502, 1.2, 358], "target": [474, 1, 334], "fov": 66 },
     "maindee-lane": { "position": [603, 5.0, -39], "target": [552, 1.5, -46], "fov": 66 },
     "maindee-over": { "position": [500, 60, 130], "target": [700, 20, -20], "fov": 62 }

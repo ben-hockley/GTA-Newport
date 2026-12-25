@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from shared import Model, Opening, build_levels, front, hipped, light, math, pierced, rect, segment_top, side, spread  # noqa: E402
 
-BRICK = "red-brick #7a4c3a"
+BRICK = "red-brick #70544a"
 WHITE = "render #d9d8d0"
 FRAME = "painted-metal #e1e2de"
 TILE = "concrete-tile-roof #5b4a42"

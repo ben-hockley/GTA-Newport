@@ -118,7 +118,8 @@ def south(m: Model) -> None:
         window_x = (x1 + EAST) / 2
         if not m.far:
             m.frame(STONE, pointed(m, window_x, 2.4, 1.5, 3.6), 0.28, 0, 0.07, sill=False)
-        m.add("glass-stained", [(px, py, 0.02) for px, py in pointed(m, window_x, 2.4, 1.5, 3.6)], [tuple(range(len(pointed(m, window_x, 2.4, 1.5, 3.6))))])
+        arch = pointed(m, window_x, 2.4, 1.5, 3.6)
+        m.add("glass-office", [(px, py, 0.02) for px, py in arch], [tuple(range(len(arch)))], [arch])
     with m.at(0, 0, NORTH[1], 180):
         m.panel(RUBBLE, rect(-x1, -WEST, FOOT, EAVES))
 
