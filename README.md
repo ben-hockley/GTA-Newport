@@ -139,7 +139,7 @@ If the driver's door is blocked, you use the other one. You break the window of 
 
 For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet.
 
-People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
+People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
 
 If you die, you wake up outside Newport station four seconds later and £50 poorer.
 

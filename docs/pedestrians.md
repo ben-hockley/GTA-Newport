@@ -37,6 +37,14 @@ crowd.stats; // How many people there are, how many are near, and milliseconds i
 
 `src/gameplay/health/` keeps their health and makes them flinch, stagger and fall: see [health.md](health.md). The crowd listens to `damage` and `death`, and `hurt` and `die` in `pedestrian.ts` say what they do about it. While they are off their feet their `mode` is `held`.
 
+## Guards
+
+`guards.ts` keeps a security guard on each beat of a `premises.json`, such as [Alexandra Docks'](../data/districts/docks/premises.json): an outline, and the two ends of each beat, which must be nodes of footpaths that join. Add another file to `PREMISES` for another place.
+
+A guard who sees the player inside the outline, within 32 m, tells them to leave and walks up to them. They say it again after 12 seconds. After 20, whichever guard sees the player calls the police with `police.report('trespass', …)`, which gives one star. Hiding does not stop the clock, but nobody reports a player whom no guard sees. After 25 seconds outside they forget it. The words are subtitles only, because voices are #38. `trespass.ts` has the rules and the times.
+
+Anyone else in the uniform (`security` in a district's `crowd`) does the same while they are there. A guard who was hurt or ran away is replaced after 150 seconds.
+
 ## What other folders can use
 
 | From `src/engine/` | For |

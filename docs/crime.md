@@ -24,7 +24,7 @@ A crime that nobody sees changes nothing. It counts when:
 
 - **An officer sees the player** at that moment, or is the one who is hurt and lives. It counts at once.
 - **A witness gets through on the phone.** That takes them 6 to 10 seconds, once they are safe. Someone who is stopped before that has told nobody, and someone who only heard it cannot say who did it.
-- **A guard reports it** with `police.report`.
+- **A guard reports it** with `police.report`. The docks' guards tell trespassers to leave first: see [pedestrians.md](pedestrians.md#guards).
 
 Two callers about the same crime tell of it once. A crime can be reported for 150 seconds.
 
@@ -81,7 +81,7 @@ const leave = police.join(officer);           // #36: they see crimes and make a
 police.level; police.seen; police.area;       // What to send, and where to look.
 police.surrendering;                          // Stop hitting and shooting, and walk up to them.
 police.vehicle;                               // The one to look for.
-police.report('trespass', guard.position);    // #45: tell the player to leave first, and give them a few seconds.
+police.report('trespass', position);          // The docks' guards do: see docs/pedestrians.md.
 if (police.respray()) wallet.spend(200);      // #40
 police.raise(2);                              // At least two stars, here and now.
 ```
