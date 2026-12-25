@@ -1,0 +1,19 @@
+[
+  { "model": "maindee/bridge", "at": [100, 0, 510], "faces": 183.5, "surface": "concrete" },
+  { "model": "maindee/pools", "at": [721.19, 21.28, 19.01], "faces": 284.23, "surface": "concrete", "lamp": { "colour": "#ffe2b4", "candela": 9, "range": 12 } },
+  { "model": "maindee/church", "at": [783, 37.38, -34], "faces": 180, "surface": "concrete", "lamp": { "colour": "#ffe2b4", "candela": 9, "range": 12 } },
+  { "model": "maindee/library", "at": [462.62, -0.72, 295.68], "faces": 261.03, "surface": "concrete", "lamp": { "colour": "#ffe2b4", "candela": 9, "range": 12 } },
+  { "model": "maindee/lysaght", "at": [599.13, -0.1, 626.68], "faces": 258.69, "surface": "concrete", "lamp": { "colour": "#fff1d6", "candela": 9, "range": 12 } },
+  { "model": "maindee/patrick", "at": [697.64, -0.95, 519.93], "faces": 157.07, "surface": "concrete", "lamp": { "colour": "#ffe2b4", "candela": 9, "range": 12 } },
+  { "model": "maindee/kiosk", "at": [622.93, 8.05, 89.37], "faces": 344.89, "surface": "concrete", "lamp": { "colour": "#fff1d6", "candela": 8, "range": 9 } },
+  { "model": "maindee/railway-chepstow", "at": [524.3, 4.74, 67.53], "faces": 240.25, "surface": "concrete" },
+  { "model": "maindee/railway-wharf", "at": [574.91, 5.25, 156.09], "faces": 240.26, "surface": "concrete" },
+  { "model": "maindee/railway-caerleon", "at": [382.92, 4.73, -85.28], "faces": 203.9, "surface": "concrete" },
+  { "model": "maindee/mural", "at": [610.58, 9.1, 70.78], "faces": 254.89, "surface": "concrete" },
+  { "model": "maindee/allotment", "at": [499, -1.06, 236], "faces": 180, "surface": "grass" },
+  { "model": "maindee/allotment", "at": [499, -1.06, 262], "faces": 180, "surface": "grass" },
+  { "model": "maindee/garages-8", "at": [487, -1.06, 181], "faces": 180, "surface": "concrete" },
+  { "model": "maindee/garages-8", "at": [487, -1, 166], "faces": 0, "surface": "concrete" },
+  { "model": "maindee/garages-5", "at": [656.5, -1.05, 643], "faces": 350, "surface": "concrete" },
+  { "model": "maindee/playground", "at": [481, -1.08, 350], "faces": 240, "surface": "grass" }
+]

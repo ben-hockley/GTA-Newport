@@ -1,0 +1,18 @@
+{
+  "cameras": {
+    "maindee-hero-bridge": { "position": [291, 2.2, 400], "target": [224, 13, 517], "fov": 68 },
+    "maindee-hero-hill": { "position": [703.5, 20.6, 41], "target": [722, 28.5, -12], "fov": 66 },
+    "maindee-hero-square": { "position": [598, 8.2, 90.5], "target": [660, 18, 58], "fov": 68 },
+    "maindee-pools": { "position": [709, 23.2, 4], "target": [721, 24.8, 19], "fov": 74 },
+    "maindee-bridge-deck": { "position": [118, 1.8, 514], "target": [220, 10, 517], "fov": 62 },
+    "maindee-arch": { "position": [478, 1.9, 58.5], "target": [540, 4.5, 71], "fov": 62 },
+    "maindee-church": { "position": [797, 31.4, 27], "target": [775, 48, -34], "fov": 68 },
+    "maindee-library": { "position": [440, 1.2, 268], "target": [466, 3.5, 300], "fov": 66 },
+    "maindee-lysaght": { "position": [560, 2.2, 604], "target": [600, 5, 630], "fov": 66 },
+    "maindee-st-patricks": { "position": [685, 0.8, 540.5], "target": [702, 8, 513], "fov": 70 },
+    "maindee-plots": { "position": [524, 3.4, 249], "target": [490, 0, 246], "fov": 62 },
+    "maindee-park": { "position": [502, 1.2, 358], "target": [474, 1, 334], "fov": 66 },
+    "maindee-lane": { "position": [603, 5.0, -39], "target": [552, 1.5, -46], "fov": 66 },
+    "maindee-over": { "position": [500, 60, 130], "target": [700, 20, -20], "fov": 62 }
+  }
+}
