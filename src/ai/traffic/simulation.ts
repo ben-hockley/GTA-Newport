@@ -550,6 +550,7 @@ export class Simulation {
       if (car.waited > 4) this.#detour(car, track, index);
       return false;
     }
+    if (track.turn === 'enter' && car.waited < 30 && isLong(car.size) && this.#hasLongOne(car)) return false;
     const top = Math.max(track.speedAt(0), 3);
     for (const conflict of track.conflicts) {
       const { other } = conflict;
@@ -571,6 +572,16 @@ export class Simulation {
       }
     }
     return true;
+  }
+
+  /** Whether another long vehicle is on the roundabout: two would take up most of it, and touch in its bends. */
+  #hasLongOne(car: Car): boolean {
+    const { x, z } = car.vehicle.position;
+    for (const other of this.cars) {
+      const at = other.vehicle.position;
+      if (other !== car && other.track.isJunction && isLong(other.size) && Math.hypot(at.x - x, at.z - z) < 45) return true;
+    }
+    return false;
   }
 
   /** Whether a car with leave to go is out of the way before or after another needs the place. */
@@ -972,10 +983,10 @@ export class Simulation {
     return accel;
   }
 
-  /** The ends of a long vehicle swing out in a bend, so two of them never go through a junction side by side. */
+  /** The ends of a long vehicle swing out in a bend, so two of them never go into a junction side by side. */
   #fallBehind(car: Car): number {
     const { v, half, number, track, vehicle: { position: { x, y, z }, rotation } } = car;
-    if ((!track.isJunction && track.length - car.s > half + 6) || car.stuck > 8) return Infinity;
+    if (track.isJunction || track.length - car.s > half + 6 || car.stuck > 8) return Infinity;
     const [fx, fz] = [-2 * (rotation.x * rotation.z + rotation.w * rotation.y), -(1 - 2 * (rotation.x ** 2 + rotation.y ** 2))];
     let accel = Infinity;
     for (const other of this.cars) {

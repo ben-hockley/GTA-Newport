@@ -29,7 +29,15 @@ interface DrawItem {
 }
 /** Equal shapes next to each other become one draw call. */
 const byShape = (list: DrawItem[]): void => { list.sort((a, b) => a.start - b.start || a.z - b.z); };
-const farFirst = (list: DrawItem[]): void => { list.sort((a, b) => b.z - a.z); };
+/** The shades lie on the road below all glass, so they can go first, equal ones together. `shades` has their places in the batch. */
+const farFirst = (shades: ReadonlySet<number>) => {
+  const compare = (a: DrawItem, b: DrawItem): number => {
+    const first = shades.has(a.start);
+    if (first !== shades.has(b.start)) return first ? -1 : 1;
+    return first ? a.start - b.start : b.z - a.z;
+  };
+  return (list: DrawItem[]): void => { list.sort(compare); };
+};
 
 /** Numbers of the geometries of a part in the two batches, or -1. */
 type Ids = readonly [solid: number, glass: number];
@@ -187,7 +195,8 @@ export class VehicleRenderer {
     [this.#solid, this.#glass] = [batch('solid'), batch('glass')];
     this.#solid.castShadow = true;
     this.#solid.setCustomSort(byShape);
-    this.#glass.setCustomSort(farFirst);
+    const shades = new Set<number>();
+    this.#glass.setCustomSort(farFirst(shades));
 
     for (const [model, levels] of models) {
       const wheel = levels[0]?.get('wheel')?.solid;
@@ -205,8 +214,12 @@ export class VehicleRenderer {
         box?.intersect(new Box3(new Vector3(-Infinity, Math.min(...up), Math.min(...along)), new Vector3(Infinity, Math.max(...up), Math.max(...along))));
       }
       this.#boxes.set(model, boxes);
+      // One shade does for all levels of detail.
+      const outline = levels[0]?.get('shade')?.glass;
+      const shade = outline ? this.#glass.addGeometry(outline) : -1;
+      if (shade >= 0) shades.add(this.#glass.getGeometryRangeAt(shade).indexStart);
       this.#shapes.set(model, levels.map((level) => new Map([...level].map(([name, { solid, glass }]): [string, Ids] =>
-        [name, [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
+        [name, name === 'shade' ? [-1, shade] : [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
     }
     for (const level of pieces) for (const geometry of [level.solid, level.glass]) geometry?.dispose();
     this.#solid.material = createBody(this.#textures, this.#solid, this.#crush);

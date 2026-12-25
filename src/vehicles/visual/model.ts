@@ -3,6 +3,7 @@
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Box3, BufferAttribute, BufferGeometry, Mesh, type Object3D, Vector3 } from 'three/webgpu';
+import { HANDLING } from '../physics/handling.ts';
 import { BUMPERS, LOOKS, LOOSE, type Look, type ModelName, MODELS, type Pane, PANES } from './catalogue.ts';
 
 /** What a triangle is made of. The same order as `SLOTS` in `tools/blender/vehicles/parts.py`. */
@@ -200,6 +201,26 @@ function join(parts: readonly Arrays[], seeThrough: boolean): BufferGeometry | u
 
 const piece = (parts: readonly Arrays[]): Piece => ({ solid: join(parts, false), glass: join(parts, true) });
 
+/** The four wheels in their places on the car. The model is a right one, so those on the left face the other way. */
+function wheelsOf(wheel: Arrays, model: ModelName): Arrays[] {
+  const handling = HANDLING.get(model);
+  if (!handling) return [];
+  const { track, wheelbase, wheelRadius } = handling;
+  return [-1, 1].flatMap((side) => [-1, 1].map((end): Arrays => {
+    const [position, normal] = [wheel.position.slice(), wheel.normal.slice()];
+    for (let i = 0; i < position.length; i += 3) {
+      position[i] = side * ((position[i] ?? 0) + (end < 0 ? track.front : track.rear) / 2);
+      position[i + 1] = (position[i + 1] ?? 0) + wheelRadius;
+      position[i + 2] = side * (position[i + 2] ?? 0) + (end * wheelbase) / 2;
+    }
+    for (let i = 0; i < normal.length; i += 4) {
+      normal[i] = side * (normal[i] ?? 0);
+      normal[i + 2] = side * (normal[i + 2] ?? 0);
+    }
+    return { ...wheel, position, normal };
+  }));
+}
+
 /** Turns a loaded file into geometry that all parts of a batch can share. */
 export function readModel(scene: Object3D, model: ModelName): Level[] {
   const look = LOOKS[model];
@@ -218,10 +239,13 @@ export function readModel(scene: Object3D, model: ModelName): Level[] {
     if (body) for (const [name, arrays] of takeBumpers(body, look)) parts.set(name, arrays);
     const pieces = new Map<string, Piece>();
     const closed = [...parts].filter(([name]) => name !== 'wheel' && name !== 'steer');
-    pieces.set('whole', piece(closed.map(([, arrays]) => arrays)));
-    const outline = pieces.get('whole')?.solid;
-    if (outline) pieces.set('shade', { solid: undefined, glass: shadeOf(outline) });
-    for (const [name, arrays] of parts) if (level < OPENING_LEVELS || name === 'wheel') pieces.set(name, piece(name === 'body' ? [arrays, beams(look)] : [arrays]));
+    const whole = piece(closed.map(([, arrays]) => arrays));
+    if (whole.solid) pieces.set('shade', { solid: undefined, glass: shadeOf(whole.solid) });
+    // From far away nobody sees wheels turn. As parts of the body they take no draw calls of their own.
+    const wheel = parts.get('wheel');
+    const far = level >= OPENING_LEVELS && wheel;
+    pieces.set('whole', far ? piece([...closed.map(([, arrays]) => arrays), ...wheelsOf(wheel, model)]) : whole);
+    for (const [name, arrays] of parts) if (level < OPENING_LEVELS) pieces.set(name, piece(name === 'body' ? [arrays, beams(look)] : [arrays]));
     return pieces;
   });
 }
