@@ -14,7 +14,7 @@ import type { Quaternion, Vector3 } from 'three/webgpu';
 import type { Actor, ActorAnimator, ActorClip, ActorClipName, ActorPlayOptions, Landing } from './actors.ts';
 import type { EntityId, Transform, Vec3 } from './contracts.ts';
 
-export type PersonRole = 'civilian' | 'police' | 'armedPolice' | 'paramedic' | 'shopWorker' | 'dockWorker' | 'student' | 'pensioner';
+export type PersonRole = 'civilian' | 'police' | 'armedPolice' | 'paramedic' | 'shopWorker' | 'dockWorker' | 'security' | 'student' | 'pensioner';
 
 export interface PersonOptions {
   /** The same seed and role always give the same person. */

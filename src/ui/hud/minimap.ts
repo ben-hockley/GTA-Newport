@@ -73,7 +73,9 @@ export class Minimap {
   update(pose: Readonly<MinimapPose>, guide: Guide, dt: number): void {
     const size = this.#size;
     if (size === 0) return;
-    const wanted = NEAR + (FAR - NEAR) * Math.min(1, Math.abs(pose.speed) / FAST);
+    // Far enough out to see the edge of the search area, if there is one.
+    const least = Math.min(FAR, Math.max(NEAR, (readings.search?.radius ?? 0) * 1.25));
+    const wanted = Math.max(least, NEAR + (FAR - NEAR) * Math.min(1, Math.abs(pose.speed) / FAST));
     this.#radius += (wanted - this.#radius) * Math.min(1, dt * 1.5);
     if (!this.#changed(pose, guide)) return;
 

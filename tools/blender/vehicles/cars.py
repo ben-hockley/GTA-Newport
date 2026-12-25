@@ -8,8 +8,8 @@ import numpy as np
 
 from body import Panel, Shape, cut_body
 from fittings import along_end, along_side, along_top, around, badge, dashboard, grille, handle, headlamp, mirror, plate, seat, steering_wheel, strip, twice, wheel, wiper
-from parts import box, pitch, placed, tube
-from surface import both, either, end, grown, side, top
+from parts import blob, box, extruded, pitch, placed, soft_box, tube, turned
+from surface import both, distance_to, either, end, grown, rounded, side, smooth_max, smooth_min, smooth_step, top
 
 HATCHBACK = {
     "length": 3.9, "half_width": 0.84, "clearance": 0.17, "wheelbase": 2.46, "wheel_radius": 0.29, "track": 0.72,
@@ -354,6 +354,211 @@ class FlippedSide:
 
 
 # --- Shared by all ------------------------------------------------------------------------------------------
+
+
+GOLF_BUGGY = {"length": 2.36, "wheelbase": 1.66, "wheel_radius": 0.23, "track": 0.475}
+
+
+def profile(outline, radius, width, edge=0.05):
+    """A body drawn from the side as (z, y). `width` is half its width at each point, and `edge` rounds its long edges."""
+    outline = rounded(outline, radius)
+    return lambda p: smooth_max(distance_to(outline, p[:, [2, 1]]), np.abs(p[:, 0]) - width(p), edge)
+
+
+def arch(z, radius, y=0.23):
+    """Room for a wheel."""
+    return lambda p: radius - np.hypot(p[:, 2] - z, p[:, 1] - y)
+
+
+def golf_buggy(mesh, detail):
+    """Usk Caddie: a petrol golf buggy for two, with a roof on four posts, no doors, and two bags on the back."""
+    spec = GOLF_BUGGY
+    axle, radius = spec["wheelbase"] / 2, spec["wheel_radius"]
+    size = (0.017, 0.03, 0.06)[detail]
+    fine = (0.011, 0.024, 0.06)[detail]
+    sides = (10, 6, 4)[detail]
+    add = lambda shape, slot, lamp="none", part="body": mesh.add(part, *shape, slot, lamp)
+    pair = lambda shape, slot, lamp="none": twice(mesh, "body", shape, slot, lamp)
+    line = lambda points, values: (lambda p: np.interp(p[:, 2], points, values))
+
+    # The nose: a wedge with a raised middle that is narrow between the wheels and wide at the screen.
+    wide = line((-1.16, -1.02, -0.7, -0.4), (0.4, 0.47, 0.53, 0.55))
+    nose = profile([(-1.115, 0.45), (-1.13, 0.6, 0.05), (-1.06, 0.7, 0.05), (-0.78, 0.83, 0.3), (-0.46, 0.93, 0.05), (-0.4, 0.9, 0.02), (-0.44, 0.5), (-0.56, 0.36), (-0.62, 0.45)], 0.03, lambda p: wide(p) - 0.3 * np.maximum(p[:, 1] - 0.62, 0), 0.07)
+    ridge = profile([(-1.1, 0.5), (-1.12, 0.66, 0.04), (-0.8, 0.875, 0.3), (-0.44, 0.965, 0.03), (-0.44, 0.6)], 0.03, line((-1.12, -0.44), (0.13, 0.33)), 0.05)
+    cowl = lambda p: smooth_max(smooth_min(nose(p), ridge(p), 0.02), np.where(np.abs(p[:, 0]) > 0.2, arch(-axle, 0.3)(p), -1.0), 0.02)
+    add(blob(cowl, (-0.65, 0.3, -1.2), (0.65, 1.05, -0.3), size), "paint")
+
+    # The back: a pod under the seat that swells over the wheels, with a well for the bags.
+    broad = line((-0.05, 0.3, 0.8, 1.17), (0.535, 0.575, 0.585, 0.52))
+    pod = profile([(-0.02, 0.31), (-0.05, 0.54, 0.04), (0.38, 0.6, 0.1), (0.56, 0.735, 0.12), (0.95, 0.755, 0.2), (1.15, 0.68, 0.06), (1.165, 0.5, 0.05), (1.1, 0.4), (0.5, 0.31)], 0.03, lambda p: broad(p) - 0.12 * np.maximum(p[:, 1] - 0.55, 0), 0.06)
+    well = lambda p: -soft_box(p, (0, 0.95, 1.05), (0.42, 0.5, 0.36), 0.05)
+    tail = lambda p: smooth_max(smooth_max(pod(p), np.where(np.abs(p[:, 0]) > 0.24, arch(axle, 0.3)(p), -1.0), 0.02), well(p), 0.02)
+    add(blob(tail, (-0.7, 0.2, -0.15), (0.7, 0.85, 1.25), size), "paint")
+
+    # Black plastic: a flare over each wheel, the sills between them, and the bumpers.
+    def flare(at, from_, to, inner, outer):
+        def field(p):
+            z, y = p[:, 2] - at, p[:, 1] - radius
+            ring = np.abs(np.hypot(z, y) - 0.318) - 0.02
+            angle = np.degrees(np.arctan2(y, z))
+            ends = np.maximum(from_ - angle, angle - to) * 0.0055
+            return smooth_max(smooth_max(ring, np.maximum(inner - p[:, 0], p[:, 0] - outer), 0.018), ends, 0.015)
+        return field
+
+    for at, from_, to in ((-axle, -4, 150), (axle, 4, 184)):
+        pair(blob(flare(at, from_, to, 0.36, 0.605), (0.3, 0.1, at - 0.42), (0.68, 0.65, at + 0.42), fine), "trim")
+    sill = profile([(-0.52, 0.225), (-0.52, 0.32), (0.52, 0.32), (0.52, 0.225)], 0.02, lambda p: 0.6 * np.ones(len(p)), 0.025)
+    add(blob(sill, (-0.7, 0.15, -0.6), (0.7, 0.4, 0.6), (0.02, 0.035, 0.07)[detail]), "trim")
+    bow = lambda p: p + np.column_stack([np.zeros(len(p)), np.zeros(len(p)), -0.12 * p[:, 0] ** 2])
+    front = lambda p: smooth_min(soft_box(bow(p), (0, 0.405, -1.12), (0.59, 0.06, 0.055), 0.045), soft_box(bow(p), (0, 0.29, -1.1), (0.23, 0.09, 0.05), 0.035), 0.03)
+    add(blob(front, (-0.62, 0.15, -1.24), (0.62, 0.5, -0.85), size), "trim")
+    rear = lambda p: soft_box(p, (0, 0.36, 1.125), (0.5, 0.06, 0.055), 0.04)
+    add(blob(rear, (-0.6, 0.25, 1.0), (0.6, 0.48, 1.24), size), "trim")
+
+    # Underneath: a frame, the engine and the axles.
+    add(box((0, 0.27, 0), (0.44, 0.13, 2.0)), "under")
+    add(box((0, 0.42, 0.42), (0.9, 0.3, 0.55)), "under")
+    add(box((0, 0.5, -0.8), (0.38, 0.4, 0.5)), "under")
+    if detail < 2:
+        for z in (-axle, axle):
+            add(tube([(-0.44, radius, z), (0.44, radius, z)], 0.028, 6), "steel")
+
+    # The floor, the board for the feet, the dash and the pedals.
+    add(box((0, 0.326, -0.22), (1.08, 0.02, 0.5), 0.004), "rubber")
+    add(box((0, 0.42, -0.52), (1.0, 0.24, 0.02), 0.004, pitch(-32)), "rubber")
+    if detail == 0:
+        for x in np.linspace(-0.45, 0.45, 13):
+            add(box((x, 0.338, -0.22), (0.022, 0.006, 0.42), 0.002), "trim")
+        for x, w in ((0.36, 0.075), (0.23, 0.1)):
+            add(box((x, 0.44, -0.475), (w, 0.13, 0.018), 0.006, pitch(-32)), "steel")
+    dash = profile([(-0.46, 0.7), (-0.47, 0.955, 0.03), (-0.36, 0.955, 0.04), (-0.325, 0.88, 0.03), (-0.37, 0.7, 0.03)], 0.02, lambda p: 0.52 * np.ones(len(p)), 0.03)
+    if detail < 2:
+        hollow = lambda p: np.minimum(soft_box(p, (-0.28, 0.875, -0.3), (0.17, 0.05, 0.1), 0.02), np.hypot(p[:, 0] - 0.0, p[:, 2] + 0.395) - 0.036 + 50 * np.maximum(0.88 - p[:, 1], 0))
+        shelf = lambda p: np.maximum(dash(p), -hollow(p))
+    add(blob(shelf if detail < 2 else dash, (-0.6, 0.6, -0.55), (0.6, 1.05, -0.25), size), "dash")
+
+    # The seat: two places side by side, with a gap between their backs.
+    place = seat(0.5, 0.42, 14, True, (), size=(0.022, 0.04, 0.08)[detail])
+    for x in (-0.262, 0.262):
+        add(placed(place, (x, 0.6, 0.41)), "vinyl")
+    if detail == 0:
+        for x in (-0.262, 0.262):
+            for dx in (-0.08, 0.08):
+                seam = [(x + dx, 0.6 + 0.085 + 0.003, z) for z in (-0.02, 0.1)]
+                add(tube([(px, py + 0.0, pz) for px, py, pz in seam], 0.003, 4), "lining")
+    back = profile([(0.5, 0.6), (0.555, 1.02), (0.585, 1.02), (0.56, 0.6)], 0.01, lambda p: 0.5 * np.ones(len(p)), 0.012)
+    add(blob(back, (-0.6, 0.5, 0.42), (0.6, 1.1, 0.66), (0.018, 0.035, 0.07)[detail]), "trim")
+    # Something to hold on to at each end of it.
+    loop = rounded([(0.02, 0.56), (0.05, 0.83, 0.12), (0.33, 0.83, 0.14), (0.44, 0.58)], 0)
+    loop = loop[:: (1, 3, 8)[detail]]
+    pair(tube([(0.56, y, z) for z, y in loop], 0.014, sides), "rubber")
+
+    # The roof and what carries it: a thick moulding with round corners, a gutter along its edge and two ribs.
+    plan = rounded([(-0.6, -0.62), (0.6, -0.62), (0.6, 0.98), (-0.6, 0.98)], 0.17)
+    rise = lambda p: 1.765 + 0.04 * (1 - (p[:, 0] / 0.6) ** 2) + 0.035 * (1 - ((p[:, 2] - 0.18) / 0.8) ** 2)
+
+    def roof(p):
+        out, up = distance_to(plan, p[:, [0, 2]]), p[:, 1] - rise(p)
+        rib = 0.011 * smooth_step(0.05, 0.02, np.abs(np.abs(p[:, 0]) - 0.27)) * smooth_step(-0.1, -0.2, out)
+        gutter = 0.012 * smooth_step(0.022, 0.008, np.abs(out + 0.075))
+        shell = smooth_max(up - rib + gutter, out, 0.03)
+        hollow = np.maximum(np.maximum(up + 0.03, out + 0.03), -0.055 - up)
+        return np.maximum(np.maximum(shell, -0.058 - up), -np.maximum(hollow, -1.0))
+
+    add(blob(roof, (-0.7, 1.62, -0.75), (0.7, 1.9, 1.1), (0.018, 0.035, 0.07)[detail]), "trim")
+    pair(tube([(0.51, 0.42, -0.5), (0.525, 0.88, -0.475), (0.535, 1.3, -0.38), (0.53, 1.745, -0.285)], 0.021, sides), "trim")
+    pair(tube([(0.5, 0.62, 0.6), (0.52, 1.1, 0.64), (0.53, 1.745, 0.74)], 0.021, sides), "trim")
+    if detail < 2:
+        add(tube([(-0.52, 1.2, 0.65), (0.52, 1.2, 0.65)], 0.014, sides), "trim")
+        add(tube([(-0.53, 1.745, -0.285), (0.53, 1.745, -0.285)], 0.014, sides), "trim")
+        add(tube([(-0.53, 1.745, 0.74), (0.53, 1.745, 0.74)], 0.014, sides), "trim")
+
+    # The lower half of a screen that folds down, clipped to the front posts.
+    low, high = np.array((0, 0.95, -0.478)), np.array((0, 1.37, -0.385))
+    lean = np.degrees(np.arctan2(high[2] - low[2], high[1] - low[1]))
+    add(box((low + high) / 2, (1.0, np.linalg.norm(high - low), 0.006), 0.0, pitch(lean)), "glass")
+    for at in (low, high):
+        add(tube([(-0.5, at[1], at[2]), (0.5, at[1], at[2])], 0.008, sides), "trim")
+    if detail == 0:
+        for share in (0.12, 0.88):
+            at = low + (high - low) * share
+            pair(box(at + (0.505, 0, 0.0), (0.05, 0.045, 0.035), 0.008), "rubber")
+
+    # The wheel on its column.
+    centre, tilt, ring = (0.27, 1.06, -0.09), 40, 0.175
+    if detail < 2:
+        steering_wheel(mesh, "steer", centre, tilt, ring, detail)
+        add(tube([(0.27, 1.04, -0.115), (0.27, 0.78, -0.33), (0.27, 0.5, -0.5)], 0.024, sides), "dash")
+        add(box((0.27, 0.93, -0.3), (0.13, 0.08, 0.035), 0.01, pitch(-30)), "gauge")
+    else:
+        turn = np.linspace(0, 2 * np.pi, 8, endpoint=False)
+        add(placed(tube(np.column_stack([np.cos(turn) * ring, np.sin(turn) * ring, turn * 0]), 0.016, 3, closed=True), centre, pitch(-tilt)), "rubber")
+
+    # Lamps: at the front two bulbs and an indicator in a dark panel that sweeps back, and at the back a red and an amber one.
+    on = lambda field, area, out: (lambda p: np.maximum(np.maximum(field(p) - out, -field(p) - 0.03), area(p)))
+    for sign, own in ((1, "right"), (-1, "left")):
+        swept = rounded([(0.19, 0.555), (0.43, 0.55), (0.46, 0.66), (0.4, 0.675), (0.24, 0.625)], 0.02)
+        panel = lambda p: np.maximum(distance_to(swept, np.column_stack([p[:, 0] * sign, p[:, 1]])), p[:, 2] + 0.85)
+        low_, high_ = sorted((0.14 * sign, 0.52 * sign))
+        add(blob(on(cowl, panel, 0.004), (low_, 0.48, -1.2), (high_, 0.74, -0.8), fine), "trim")
+        for x, y, r, slot, lamp in ((0.355, 0.607, 0.036, "clear", "head"), (0.27, 0.592, 0.024, "clear", "head"), (0.425, 0.62, 0.02, "amber", own)):
+            disc = lambda p: np.hypot(p[:, 0] - x * sign, p[:, 1] - y) - r
+            add(blob(on(cowl, disc, 0.009), (x * sign - r - 0.03, y - r - 0.03, -1.2), (x * sign + r + 0.03, y + r + 0.03, -0.8), min(fine, r * 0.4)), slot, lamp)
+        for x, w, slot, lamp in ((0.44, 0.05, "red", "brake"), (0.365, 0.02, "amber", own)):
+            patch = lambda p: soft_box(p, (x * sign, 0.6, 1.14), (w, 0.04, 0.1), 0.02)
+            add(blob(on(tail, patch, 0.006), (x * sign - 0.09, 0.5, 1.0), (x * sign + 0.09, 0.7, 1.25), fine), slot, lamp)
+    # The maker's mark is a bar in a square frame.
+    if detail < 2:
+        from surface import settle
+        at = settle(cowl, np.array([(0.0, 0.59, -1.13)]))[0]
+        badge(mesh, "body", at + (0, 0, -0.002), (0, 0.12, -1), 0.034, "frame")
+        for sign in (-1, 1):
+            line_ = settle(tail, np.array([(0.6 * sign, 0.47, z) for z in np.linspace(0.02, 0.46, 8)]))
+            add(tube(line_, 0.006, 4), "chrome")
+    add(box((0, 0.456, 0.93), (0.8, 0.012, 0.38), 0.003), "rubber")
+
+    golf_bags(mesh, detail)
+    wheel(mesh, "wheel", {
+        "rim": 0.108, "slot": "alloy", "face": [(0, 0.62), (0.3, 0.64), (0.62, 0.72), (0.88, 0.82), (0.95, 0.9), (1.0, 0.88)],
+        "holes": [(10, [(0.045, -0.006), (0.088, -0.0125), (0.093, 0.0), (0.088, 0.0125), (0.045, 0.006)], 0.004, 0.0)], "depth": 0.02, "cap": 0.3, "cap_slot": "trim",
+    }, radius, 0.21, detail)
+    return spec
+
+
+def golf_bags(mesh, detail):
+    """Two bags of clubs that stand in the well at the back, strapped to a bar."""
+    sides = (18, 10, 6)[detail]
+    lean = pitch(9)
+    for n, (x, bag, trim_) in enumerate(((0.2, "cloth", "vinyl"), (-0.2, "dash", "red"))):
+        foot = np.array((x, 0.47, 0.87))
+        add = lambda shape, slot: mesh.add("body", *placed(shape, foot, lean), slot)
+        rings = [(0.0, 0.0), (0.0, 0.105), (0.05, 0.112), (0.3, 0.105), (0.62, 0.112), (0.76, 0.122), (0.8, 0.12), (0.8, 0.1), (0.77, 0.0)]
+        add(turned(rings, sides, 40, "y"), bag)
+        if detail == 2:
+            add(box((0, 0.88, 0), (0.15, 0.2, 0.13)), "steel")
+            continue
+        for y in (0.06, 0.74):
+            add(turned([(y - 0.025, 0.112), (y - 0.022, 0.127), (y + 0.022, 0.127), (y + 0.025, 0.112)], sides, 30, "y"), trim_)
+        add(blob(lambda p: soft_box(p, (0, 0.3, 0.12), (0.075, 0.19, 0.05), 0.035), (-0.12, 0.05, 0.02), (0.12, 0.55, 0.22), (0.02, 0.04)[detail]), bag)
+        add(tube([(0.02, 0.18, 0.165), (0.02, 0.42, 0.172)], 0.004, 4), "chrome")
+        # Woods in knitted covers at the back of the bag, irons in front of them, and a putter.
+        clubs = ((-0.06, 0.05, 1.12, "wood"), (0.01, 0.06, 1.17, "wood"), (0.065, 0.045, 1.09, "wood"), (-0.07, -0.02, 0.98, "iron"), (-0.03, -0.035, 1.0, "iron"), (0.015, -0.03, 0.97, "iron"), (0.06, -0.02, 0.99, "iron"), (0.03, -0.07, 0.95, "iron"))
+        for i, (cx, cz, top_, kind) in enumerate(clubs if detail == 0 else clubs[::2]):
+            end_ = np.array((cx * 1.35, top_, cz * 1.3))
+            add(tube([(cx, 0.7, cz), end_], 0.0055, 5 if detail == 0 else 3), "chrome")
+            if kind == "wood":
+                cover = lambda p, end_=end_: smooth_min(soft_box(p, end_ + (0.012, 0.0, 0.01), (0.042, 0.035, 0.05), 0.033), soft_box(p, end_ + (0, -0.07, 0), (0.02, 0.07, 0.02), 0.018), 0.03)
+                add(blob(cover, end_ - (0.08, 0.18, 0.09), end_ + (0.09, 0.08, 0.1), (0.014, 0.03)[detail]), ("vinyl", "cloth", "red")[(i + n) % 3])
+            else:
+                turn = pitch(20 + i * 7) @ np.array([[np.cos(i), 0, np.sin(i)], [0, 1, 0], [-np.sin(i), 0, np.cos(i)]])
+                add(extruded_head(end_, turn), "steel")
+    if detail < 2:
+        mesh.add("body", *tube([(-0.36, 1.02, 0.64), (-0.34, 1.02, 0.86), (-0.2, 1.02, 1.085), (0, 1.02, 0.9), (0.2, 1.02, 1.085), (0.34, 1.02, 0.86), (0.36, 1.02, 0.64)], 0.008, 5), "rubber")
+
+
+def extruded_head(at, turn):
+    """The head of an iron."""
+    return placed(extruded([(-0.045, -0.02), (-0.045, 0.012), (0.01, 0.045), (0.022, 0.03), (0.012, -0.02)], 0.006, 0.002), at, turn)
 
 
 def grid(spec, detail):

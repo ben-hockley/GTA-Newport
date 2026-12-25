@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. West of the centre, Stow Hill climbs past old houses to St Woolos Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are the Royal Gwent Hospital and Belle Vue Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. The rest of the city has hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. In the north-east, Caerleon has its Roman amphitheatre, barracks, museum and High Street, and Celtic Manor stands on its hill with a hotel, a view over the whole city and a golf course with buggies to drive. In the south are Pill, Alexandra Docks and the Transporter Bridge. West of the centre, Stow Hill climbs past old houses to St Woolos Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are the Royal Gwent Hospital and Belle Vue Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. The other parts of the city have hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -50,17 +50,21 @@ To see the finished lighting on a whole street, by day, at night and in the rain
 
 To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall with stairs, slopes, gaps, walls, ladders and a pool. Its menu takes you to each of them.
 
-To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a row of vehicles: open ones, a locked one, one with a driver to pull out, and one beside a wall.
+To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a row of vehicles: open ones, a locked one, one with a driver to pull out, one beside a wall, and two golf buggies.
 
 To try out the weapons and taking cover, open <http://localhost:5173/dev/range>. It is a shooting range with people and boards at 5, 25 and 80 m, walls to hide behind and two cars. Rounds never run out there.
 
 To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
+
+To see how an arrest works, open <http://localhost:5173/?police-demo>. Two police officers stand beside you. Hit someone in front of them, then stand still: your hands go up. Run instead, and they run after you. Add `&wanted=3` to begin with three stars.
 
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
+
+To crash, shoot and blow up cars at the press of a button, open <http://localhost:5173/dev/crash>. To see eight cars explode in the street, and how fast the game runs meanwhile, open <http://localhost:5173/?blast-demo>.
 
 Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
 
@@ -135,7 +139,11 @@ In a vehicle:
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet. If you die, you wake up outside the Royal Gwent Hospital four seconds later and £50 poorer.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars dent, smoke, burn and explode. Get away from one that is on fire.
+
+People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
+
+If you die, you wake up outside the Royal Gwent Hospital four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
@@ -200,6 +208,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/lighting.md](docs/lighting.md) explains shadows, lamps, bounced light and post-processing, and how to add a lamp.
 
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
+
+[docs/crime.md](docs/crime.md) has the rules of the wanted level: who notices a crime, how to get away and how an arrest works.
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 

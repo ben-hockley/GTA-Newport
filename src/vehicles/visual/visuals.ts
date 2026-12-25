@@ -1,4 +1,6 @@
+import type { Box3 } from 'three/webgpu';
 import type { Vehicle } from '../../engine/vehicles.ts';
+import type { LoosePart } from './catalogue.ts';
 import type { VehicleLook, VehicleRenderer } from './renderer.ts';
 
 /**
@@ -19,6 +21,13 @@ class Visuals {
 
   of(vehicle: Vehicle): VehicleLook | undefined {
     return this.#renderer?.of(vehicle);
+  }
+
+  /** Copies the size and place of a part on its car to `out`. Returns false if nothing is known about it. */
+  boxOf(vehicle: Vehicle, part: LoosePart, out: Box3): boolean {
+    const box = this.#renderer?.boxOf(vehicle, part);
+    if (box) out.copy(box);
+    return box !== undefined;
   }
 }
 

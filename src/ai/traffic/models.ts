@@ -53,6 +53,11 @@ const STAND_INS: Readonly<Record<string, readonly string[]>> = {
   'golf-buggy': ['hatchback'],
 };
 
+/** These keep to private ground. */
+const OFF_ROAD: readonly string[] = ['golf-buggy'];
+
+export const roadModels = (models: readonly string[]): string[] => models.filter((name) => !OFF_ROAD.includes(name));
+
 /** The model for a kind of vehicle, out of those that exist. */
 export function modelFor(kind: string, models: readonly string[]): string {
   const found = [kind, ...(STAND_INS[kind] ?? [])].find((name) => models.includes(name));

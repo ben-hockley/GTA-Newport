@@ -9,7 +9,7 @@ import river from '../../../data/map/river.json';
 import roads from '../../../data/map/roads.json';
 import type { Car } from '../../../src/ai/traffic/car.ts';
 import { Demand } from '../../../src/ai/traffic/demand.ts';
-import { SIZES } from '../../../src/ai/traffic/models.ts';
+import { roadModels, SIZES } from '../../../src/ai/traffic/models.ts';
 import { Network } from '../../../src/ai/traffic/network.ts';
 import { Parking } from '../../../src/ai/traffic/parking.ts';
 import { Population, type View } from '../../../src/ai/traffic/population.ts';
@@ -110,7 +110,7 @@ export class Town {
     const parking = createParking(network);
     this.simulation.parking = parking;
     this.simulation.hooks.end = (car) => { this.simulation.remove(car); };
-    const population = new Population(this.simulation, createDemand(network), parking, this.fleet.models, randomFrom(seed));
+    const population = new Population(this.simulation, createDemand(network), parking, roadModels(this.fleet.models), randomFrom(seed));
     population.hours = hours;
     this.population = population;
     this.watcher = watcher;

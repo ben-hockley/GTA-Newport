@@ -1,4 +1,6 @@
 import type { System, World } from '../../engine/contracts.ts';
+import { queryGroups } from '../../engine/layers.ts';
+import { CastHit, castRay } from '../../engine/physics.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
 import { sounds } from '../../engine/sounds.ts';
 import { gameState } from '../../engine/state.ts';
@@ -17,6 +19,7 @@ import './screen/screen.css';
 
 /** Seconds between two cases that are heard falling. */
 const CLINK = 0.11;
+const GROUND = queryGroups('static');
 
 /** The player's weapons, and the guns of everyone else. docs/weapons.md explains it. */
 class Weapons implements System {
@@ -28,6 +31,8 @@ class Weapons implements System {
   #held = 'fists';
   #clink = 0;
   #textScale = 0;
+  readonly #ground = new CastHit();
+  #stop: (() => void) | undefined;
 
   init(world: World): void {
     this.#world = world;
@@ -76,6 +81,9 @@ class Weapons implements System {
       },
       carried: () => arsenal.carried(),
     });
+    this.#stop = world.events.on('explosion', ({ position, radius }) => {
+      if (castRay(world.physics, position, { x: 0, y: -1, z: 0 }, radius * 0.4, GROUND, this.#ground)) effects.marks.add('scorch', this.#ground.point, this.#ground.normal, radius * 0.95, random() * 6);
+    });
     // Until there are shops (#40), the player has one of each, with rounds for a while.
     for (const { id, gun, thrown } of WEAPONS) arsenal.give(id, gun ? gun.magazine * 5 : (thrown?.carried ?? 0));
   }
@@ -117,6 +125,7 @@ class Weapons implements System {
   }
 
   dispose(): void {
+    this.#stop?.();
     armoury.provide(undefined);
     this.#parts?.fighter.dispose();
     this.#parts?.fires.dispose();

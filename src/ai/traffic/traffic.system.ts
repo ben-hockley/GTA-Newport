@@ -12,7 +12,7 @@ import { type Vehicle, vehicles } from '../../engine/vehicles.ts';
 import type { Car } from './car.ts';
 import { Demand } from './demand.ts';
 import { Drivers } from './drivers.ts';
-import { SIZES } from './models.ts';
+import { roadModels, SIZES } from './models.ts';
 import { Network } from './network.ts';
 import { Parking } from './parking.ts';
 import { Population, type View } from './population.ts';
@@ -172,8 +172,19 @@ class Traffic implements System, Surroundings {
         if (car && seat === 0 && drivers.carOf(occupant) !== car) simulation.forget(car);
       }),
       events.on('death', ({ entity }) => {
+        // Shot through the window: the car rolls to a stop with them in it.
+        const seat = drivers.carOf(entity);
+        if (seat) simulation.giveUp(seat);
         const car = simulation.of(entity);
-        if (car) simulation.giveUp(car);
+        if (!car) return;
+        // Nobody survives that in the car.
+        drivers.drop(car);
+        simulation.giveUp(car);
+      }),
+      events.on('damage', ({ target, hit }) => {
+        if (hit.type !== 'fire') return;
+        const car = simulation.of(target);
+        if (car && car.mood !== 'left') reactions.fire(car);
       }),
     ];
   }
@@ -182,7 +193,7 @@ class Traffic implements System, Surroundings {
     const [world, simulation, population, sight, drivers, reactions] = [this.#world, this.#simulation, this.#population, this.#sight, this.#drivers, this.#reactions];
     if (!world || !simulation || !population || !sight || !drivers || !reactions) return;
     if (this.#steps++ === 0) {
-      population.models = vehicles.models;
+      population.models = roadModels(vehicles.models);
       // Everything that stands about has to be known before the first car comes.
       simulation.things.begin();
       this.gather(simulation.things, 0);

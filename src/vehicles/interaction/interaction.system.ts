@@ -8,7 +8,7 @@ import { sounds } from '../../engine/sounds.ts';
 import { Boarding } from './boarding.ts';
 import { isModel } from '../visual/catalogue.ts';
 import { visuals } from '../visual/visuals.ts';
-import { CABINS, doorOn } from './cabins.ts';
+import { CABINS, doorOn, hasDoor } from './cabins.ts';
 import { Posture } from './posture.ts';
 
 /** Lets the player get in and out, and shows everyone who has an actor in their seat. */
@@ -62,6 +62,7 @@ class VehicleInteraction implements System {
       out.x = x * side;
       out.y = y;
       out.z = z;
+      if (!hasDoor(vehicle.model, side)) return true;
       const look = visuals.of(vehicle);
       const door = doorOn(side);
       if (look && look.smashed[door] !== true) {

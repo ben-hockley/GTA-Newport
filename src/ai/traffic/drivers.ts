@@ -2,6 +2,7 @@
 import type { Object3D } from 'three/webgpu';
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
 import { people, type Person, type PersonRole } from '../../engine/people.ts';
+import { ragdolls } from '../../engine/ragdolls.ts';
 import type { Car } from './car.ts';
 
 /** Metres within which drivers can be seen through the glass, and beyond which they are not drawn any more. */
@@ -24,14 +25,14 @@ interface Driver {
 }
 
 export class Drivers {
-  readonly #world: Pick<World, 'createEntity' | 'destroyEntity' | 'events'>;
+  readonly #world: Pick<World, 'createEntity' | 'destroyEntity' | 'events' | 'get'>;
   readonly #all = new Map<Car, Driver>();
   readonly #random: () => number;
   #shown = 0;
   #pause = 0;
   #next = 0;
 
-  constructor(world: Pick<World, 'createEntity' | 'destroyEntity' | 'events'>, random: () => number) {
+  constructor(world: Pick<World, 'createEntity' | 'destroyEntity' | 'events' | 'get'>, random: () => number) {
     this.#world = world;
     this.#random = random;
   }
@@ -128,7 +129,13 @@ export class Drivers {
     this.#shown--;
     light(driver);
     // Not before they are on their feet again.
-    if (person.held) person.onRelease = () => { people.adopt(person); };
+    if (person.held) {
+      person.onRelease = () => {
+        people.adopt(person);
+        // They were shot at the wheel.
+        if (this.#world.get(person.entity, 'damageable')?.health === 0) ragdolls.drop(person.entity, { stays: true });
+      };
+    }
     else people.adopt(person);
     return true;
   }

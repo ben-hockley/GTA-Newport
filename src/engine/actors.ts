@@ -88,7 +88,7 @@ export interface ActorView extends CameraView {
 export type ActorClipName =
   | 'car-enter' | 'car-exit' | 'car-dive' | 'pull-out' | 'stagger' | 'get-up-back' | 'sit'
   | 'punch-left' | 'punch-right' | 'kick' | 'bat-swing' | 'knife-stab' | 'throw'
-  | 'pistol-fire' | 'pistol-reload' | 'rifle-fire' | 'rifle-reload';
+  | 'pistol-fire' | 'pistol-reload' | 'rifle-fire' | 'rifle-reload' | 'hands-up';
 
 /** Metres and radians, in the space of a person who began the clip at the origin, facing -z. */
 export interface ActorClip {

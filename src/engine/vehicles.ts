@@ -66,6 +66,12 @@ export interface Vehicle extends Drivable, Transform {
   readonly occupants: (EntityId | null)[];
   /** Multiplies engine power. For damage: 0 is a dead engine. */
   power: number;
+  /** Tyres without air, in the order of the wheels. For damage: they lose grip, and drag. */
+  readonly flat: boolean[];
+  /** How far bent steering pulls it to the right by itself, in radians. For damage. */
+  bend: number;
+  /** Burnt out. It will not start again, and nobody gets in. For damage. */
+  wrecked: boolean;
 
   /** True while it follows `follow` and costs almost nothing. Others bounce off it like a wall. */
   readonly kinematic: boolean;
@@ -100,7 +106,8 @@ export interface VehicleSource {
 
 /**
  * Breaks the glass of a front door, if it is still there, and writes the middle of the window in the vehicle's space.
- * `side` is 1 for the driver's door, on the right, and -1 for the other. Returns false if there is no such window.
+ * `side` is 1 for the driver's door, on the right, and -1 for the other. Where there is no door, only the place is written.
+ * Returns false if nobody can lean out there.
  */
 export type WindowBreaker = (vehicle: Vehicle, side: 1 | -1, out: Vec3) => boolean;
 
@@ -113,6 +120,11 @@ class Vehicles implements VehicleSource {
    * before they wake up somewhere else.
    */
   eject: () => void = () => undefined;
+  /**
+   * Set by `src/vehicles/damage/`. Puts a vehicle back in the state in which it was built: health, metal, glass, tyres and
+   * lost parts. For garages.
+   */
+  repair: (vehicle: Vehicle) => void = () => undefined;
 
   /** Called by `src/vehicles/physics/`. */
   provide(source: VehicleSource | undefined): void {
