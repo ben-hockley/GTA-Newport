@@ -424,7 +424,7 @@ export class DamagedCar implements Damageable {
       plume.size = 1.25;
     } else {
       plume.flames = this.burns ? 0.35 + 0.65 * (1 - health / STAGES.burns) : 0;
-      plume.smoke = this.burns ? 0.75 : clamp((STAGES.smokes - health) / (STAGES.smokes - STAGES.burns), 0.18, 0.8);
+      plume.smoke = this.burns ? 0.75 : clamp((STAGES.smokes - health) / (STAGES.smokes - STAGES.burns), 0.4, 0.9);
       plume.shade = this.burns ? 1 : clamp((STAGES.smokes - health) / 330, 0.08, 0.92);
       plume.size = this.burns ? 0.6 : 0.34;
     }

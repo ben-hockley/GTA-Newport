@@ -17,7 +17,7 @@ const [NEAR, FAR] = [35, 420];
 /** Linear colours. */
 const BITS: Readonly<Record<Debris, { readonly colours: readonly (readonly [number, number, number])[]; readonly size: number }>> = {
   glass: { colours: [[0.55, 0.62, 0.6], [0.36, 0.42, 0.41], [0.75, 0.8, 0.78]], size: 0.011 },
-  metal: { colours: [[0.05, 0.05, 0.052], [0.02, 0.02, 0.02], [0.13, 0.13, 0.135]], size: 0.038 },
+  metal: { colours: [[0.05, 0.05, 0.052], [0.02, 0.02, 0.02], [0.13, 0.13, 0.135]], size: 0.02 },
   stone: { colours: [[0.1, 0.095, 0.085], [0.05, 0.048, 0.045]], size: 0.022 },
 };
 
@@ -94,7 +94,7 @@ export class Sources implements EffectSource {
     const thinned = Math.min(1, Math.max(0.25, NEAR / Math.max(away, 1))) * this.quality;
     const { flames, smoke, size } = plume;
     const area = Math.min(9, 1 + size * size * 2);
-    plume.flameDue += dt * flames * (12 + 9 * area) * thinned;
+    plume.flameDue += dt * flames * (22 + 12 * area) * thinned;
     plume.smokeDue += dt * smoke * (7 + 3 * Math.min(4, size * 1.6)) * thinned;
     plume.sparkDue += dt * flames * 3 * thinned;
     for (; plume.flameDue >= 1; plume.flameDue--) this.#flame(plume, thinned);
@@ -113,7 +113,7 @@ export class Sources implements EffectSource {
   #flame(plume: Burning, thinned: number): void {
     const at = this.#somewhere(plume, 0.8);
     const strong = 0.55 + 0.45 * plume.flames;
-    const across = (0.3 + this.#random() * 0.22) * (0.65 + Math.min(1.6, plume.size) * 0.42) * strong / Math.sqrt(Math.max(thinned, 0.4));
+    const across = (0.22 + this.#random() * 0.24) * (0.65 + Math.min(1.6, plume.size) * 0.42) * strong / Math.sqrt(Math.max(thinned, 0.4));
     const speck = this.#sink.take();
     speck.x = at.x;
     speck.y = at.y - 0.05;
@@ -150,7 +150,7 @@ export class Sources implements EffectSource {
     speck.seconds = (1.6 + this.#random() * 1.3) * (0.7 + smoke * 0.5 + flames * 0.7);
     speck.size = wide;
     speck.grown = (wide * 3.6 + 0.5 * smoke) * (0.8 + this.#random() * 0.5) / Math.sqrt(Math.max(thinned, 0.5));
-    speck.opacity = Math.min(0.92, (0.22 + 0.5 * smoke) * (0.75 + dark * 0.45));
+    speck.opacity = Math.min(0.92, (0.3 + 0.48 * smoke) * (0.75 + dark * 0.45));
     speck.heat = flames > 0.3 ? 0.34 * flames : 0;
     speck.red = 0.62 * (1 - dark) + 0.022;
     speck.green = 0.62 * (1 - dark) + 0.02;

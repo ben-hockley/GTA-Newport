@@ -149,10 +149,11 @@ export class Particles {
 /** From soot at 0 through red and orange to nearly white at 1. */
 function glow(heat: Float): V3 {
   const t = heat.clamp(0, 1.2).toVar();
-  const red = smoothstep(0.02, 0.5, t);
-  const green = smoothstep(0.2, 0.95, t);
-  const blue = smoothstep(0.55, 1.25, t);
-  return vec3(red.mul(red).mul(3.4), green.mul(green).mul(2.35), blue.mul(blue).mul(1.7)).mul(t.mul(0.9).add(0.35));
+  const red = smoothstep(0.1, 0.62, t);
+  const green = smoothstep(0.14, 0.98, t);
+  const blue = smoothstep(0.5, 1.25, t);
+  // Even the coolest flames are orange. Pure red looks like paint.
+  return vec3(red.mul(red).mul(3.3), green.mul(green).mul(2.1).add(red.mul(red).mul(0.3)), blue.mul(blue).mul(1.6).add(red.mul(red).mul(0.025))).mul(t.mul(0.95).add(0.2));
 }
 
 function createMaterial(noise: Data3DTexture): MeshBasicNodeMaterial {
@@ -253,14 +254,13 @@ function createMaterial(noise: Data3DTexture): MeshBasicNodeMaterial {
     }).ElseIf(is(kind, 'flame'), () => {
       const height = plane.y.mul(0.5).add(0.5).toVar();
       // One field for all flames of a fire, that rises through them.
-      const rise = air.time.mul(1.55);
-      const at = vec3(place.x.mul(0.42), place.y.mul(0.24).sub(rise.mul(0.42)), place.z.mul(0.42)).toVar();
+      const at = vec3(place.x.mul(0.72), place.y.sub(air.time.mul(2.7)).mul(0.36), place.z.mul(0.72)).toVar();
       const bend = read(at.mul(0.6)).g.sub(0.5).mul(height).mul(0.9);
       const tongues = read(at.add(vec3(bend, 0, bend))).g.mul(0.62).add(read(at.mul(vec3(2.3, 1.7, 2.3))).g.mul(0.38)).toVar();
       const width = height.oneMinus().mul(0.55).add(0.45);
       const side = plane.x.add(bend.mul(0.5)).abs().div(width);
-      const inside = side.mul(side).oneMinus().mul(smoothstep(0, 0.16, height)).toVar();
-      const hot = inside.mul(0.95).add(tongues.sub(0.5).mul(2.1)).sub(height.mul(height.mul(0.85).add(0.15))).toVar();
+      const inside = side.mul(side).oneMinus().mul(smoothstep(0, 0.42, height.add(tongues.sub(0.45).mul(0.45)))).toVar();
+      const hot = inside.mul(0.95).add(tongues.sub(0.5).mul(2.5)).sub(height.mul(height.mul(0.85).add(0.15))).toVar();
       const strength = smoothstep(0.02, 0.5, hot).mul(smoothstep(0, 0.15, inside)).mul(smoothstep(0, 0.18, old)).mul(smoothstep(1, 0.5, old)).mul(smoothstep(0.1, 0.9, facing.z)).toVar();
       const heat = hot.mul(0.62).add(height.oneMinus().mul(0.2)).add(0.14);
       result.assign(vec4(glow(heat).mul(strength).mul(life.z).mul(air.fire).mul(tint), strength.mul(life.y)));

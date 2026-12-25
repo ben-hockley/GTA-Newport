@@ -68,7 +68,7 @@ const VIEWS: Readonly<Record<string, readonly [at: readonly [number, number, num
   street: [[4, 1.7, 26], [0, 3, 0], 55],
   top: [[2, 7.5, 5], [0, 0, 0], 50],
 };
-const START = new Vector3(39, 0, 9);
+const START = new Vector3(52, 0, 14);
 
 function find<T extends Element>(selector: string, type: new () => T): T {
   const element = document.querySelector(selector);

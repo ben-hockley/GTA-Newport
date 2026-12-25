@@ -3,7 +3,7 @@ import RAPIER, { type RigidBody, type World as PhysicsWorld } from '@dimforge/ra
 import { Box3, Matrix4, Object3D, Quaternion, Vector3 } from 'three/webgpu';
 import type { Vec3 } from '../../engine/contracts.ts';
 import { InterpolatedTransform } from '../../engine/interpolation.ts';
-import { collisionGroups } from '../../engine/layers.ts';
+import { collisionGroups, queryGroups } from '../../engine/layers.ts';
 import { sounds } from '../../engine/sounds.ts';
 import type { RoadVehicle } from '../physics/vehicle.ts';
 import { BUMPERS, LOOKS, LOOSE, type LoosePart, type ModelName } from '../visual/catalogue.ts';
@@ -18,8 +18,11 @@ const GROUPS = collisionGroups('projectiles');
 const MOST = 28;
 /** How fast a loose part has to hit its stop to be torn off, in shares of its way per second. */
 const RIPS = 5.5;
-/** kg for each cubic metre of its box. */
-const DENSITY = 95;
+/** In kg. */
+const WEIGHTS = { bumper: 7, door: 20, lid: 14 } as const;
+/** Seconds until cars bump into it. At first it is still inside of the one that it is from. */
+const GHOST = 0.7;
+const FREE = queryGroups('static', 'projectiles') & 0xffff | (GROUPS & 0xffff0000);
 
 const [axis, centre, size, speed, about] = [new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3()];
 const [turn, matrix, spare] = [new Quaternion(), new Matrix4(), new Matrix4()];
@@ -34,6 +37,7 @@ class Bit extends InterpolatedTransform {
   readonly matrix = new Matrix4();
   readonly owner: Fittings;
   readonly part: LoosePart;
+  age = 0;
 
   constructor(body: RigidBody, offset: Vector3, owner: Fittings, part: LoosePart) {
     super();
@@ -77,7 +81,7 @@ export class Scrap {
     );
     body.userData = { surface: 'metal' };
     const half = (whole: number): number => Math.max(0.025, whole / 2 - 0.03);
-    this.#physics.createCollider(RAPIER.ColliderDesc.cuboid(half(size.x), half(size.y), half(size.z)).setDensity(DENSITY).setFriction(0.6).setRestitution(0.15).setCollisionGroups(GROUPS).setSolverGroups(GROUPS), body);
+    this.#physics.createCollider(RAPIER.ColliderDesc.cuboid(half(size.x), half(size.y), half(size.z)).setMass(WEIGHTS[kindOf(part)]).setFriction(0.6).setRestitution(0.15).setCollisionGroups(FREE).setSolverGroups(FREE), body);
     const bit = new Bit(body, offset, owner, part);
     this.#bits.push(bit);
     bit.place(this.#object, 1);
@@ -96,8 +100,15 @@ export class Scrap {
     if (gone) bit.owner.off[bit.part] = null;
   }
 
-  fixedUpdate(): void {
-    for (const bit of this.#bits) if (!bit.body.isSleeping()) bit.record(bit.body.translation(), bit.body.rotation());
+  fixedUpdate(dt: number): void {
+    for (const bit of this.#bits) {
+      if (!bit.body.isSleeping()) bit.record(bit.body.translation(), bit.body.rotation());
+      if (bit.age < GHOST && (bit.age += dt) >= GHOST) {
+        const collider = bit.body.collider(0);
+        collider.setCollisionGroups(GROUPS);
+        collider.setSolverGroups(GROUPS);
+      }
+    }
   }
 
   update(alpha: number): void {
@@ -116,6 +127,8 @@ interface Swing {
 }
 
 const BOXES: Readonly<Record<'lid' | 'door' | 'bumper', readonly [number, number, number]>> = { lid: [1.2, 0.08, 0.8], door: [0.12, 1, 0.9], bumper: [1.6, 0.35, 0.3] };
+
+const kindOf = (part: LoosePart): keyof typeof BOXES => (part.startsWith('bumper') ? 'bumper' : part.startsWith('door') ? 'door' : 'lid');
 
 /** The parts of one car. */
 export class Fittings {
@@ -176,8 +189,7 @@ export class Fittings {
 
   #guess(part: LoosePart, out: Box3): void {
     const place = this.#places.find((each) => each.part === part);
-    const kind = part.startsWith('bumper') ? 'bumper' : part.startsWith('door') ? 'door' : 'lid';
-    if (place) out.setFromCenterAndSize(centre.copy(place), size.set(...BOXES[kind]));
+    if (place) out.setFromCenterAndSize(centre.copy(place), size.set(...BOXES[kindOf(part)]));
   }
 
   /** The car has exploded. */

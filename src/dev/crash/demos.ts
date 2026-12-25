@@ -73,7 +73,7 @@ export const DEMOS: Readonly<Record<string, Demo>> = {
   'post': { name: 'Into a post', ...into(POST) },
   'side': {
     name: 'Into its side',
-    at: [32, 6],
+    at: [31.5, 0.5],
     setUp: (stage) => {
       spawn(stage, stage.model === 'saloon' ? 'hatchback' : 'saloon', 32, 2, -Math.PI / 2);
       launch(spawn(stage, stage.model, 32.4, 2 + RUN_UP + 3), stage.speed);

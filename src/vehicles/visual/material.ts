@@ -237,9 +237,9 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   // Soot comes from the engine first. What has burnt out is grey ash, bare steel and the first rust.
   const burnt = car.wear.w.mul(isWheel.mul(0.5).oneMinus());
   const reached = burnt.mul(2.3).sub(mix(smoothstep(-2.3, 1.6, positionGeometry.z), float(0.5), isWheel).mul(1.1));
-  const soot = smoothstep(0.1, 0.55, reached.add(blotch.sub(0.5).mul(1.1))).toVar();
-  const ash = smoothstep(0.52, 0.68, scratch.r.mul(0.6).add(streak.mul(0.5)));
-  const rusty = smoothstep(0.5, 0.66, blotch.mul(0.75).add(grain.mul(0.3)));
+  const soot = smoothstep(0, 0.85, reached.add(blotch.sub(0.5).mul(0.7)).add(scratch.r.sub(0.5).mul(0.25))).toVar();
+  const ash = smoothstep(0.35, 0.85, scratch.r.mul(0.55).add(blotch.mul(0.5)));
+  const rusty = smoothstep(0.42, 0.85, blotch.mul(0.75).add(grain.mul(0.3)));
   const charred = mix(mix(vec3(0.011, 0.0105, 0.01), vec3(0.075, 0.07, 0.066), ash.mul(0.75)), vec3(0.095, 0.038, 0.016), rusty.mul(smoothstep(0.8, 1, burnt)).mul(isTyre.oneMinus()).mul(0.75));
   colour = mix(colour, charred, soot);
   // Far away a car is in one piece, so parts that have come off are painted black.

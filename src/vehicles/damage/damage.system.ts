@@ -57,7 +57,7 @@ class VehicleDamage implements System {
       car.step(dt);
       if (car.fittings.moving) car.fittings.step(dt, car.vehicle, this.#random);
     }
-    scrap.fixedUpdate();
+    scrap.fixedUpdate(dt);
   }
 
   /** Kept as one function, so that a step makes no new ones. */
