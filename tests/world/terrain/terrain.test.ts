@@ -8,7 +8,7 @@ import { createPatch } from '../../../src/world/terrain/ground-mesh.ts';
 import { HeightField } from '../../../src/world/terrain/heights.ts';
 import { CHUNK_CELLS, ChunkSelector, STRIDE } from '../../../src/world/terrain/lod.ts';
 import { createQuayWalls, WALL_OFFSET } from '../../../src/world/terrain/quay-wall.ts';
-import { ground, quays, terrain } from './data.ts';
+import { basins, ground, quays, terrain } from './data.ts';
 
 /** The same points on every run, spread over the map. */
 const places = Array.from({ length: 400 }, (_, i): [number, number] => [
@@ -52,12 +52,44 @@ test('physics stands on the same surface that is drawn, and on the quays', async
   for (const [x, z] of [...places, ...places.map(([x, z]) => [Math.round(x), Math.round(z)] as const)]) {
     if (!byQuay(x, z)) expect(drop(x, z)).toBeCloseTo(ground.heightAt(x, z), 1);
   }
-  for (const { points, top, bank } of quays) {
+  for (const { id, points, top, bank } of quays) {
+    if (basins.some((basin) => basin.id === id)) continue;
     const [x = 0, z = 0] = points[Math.floor(points.length / 2)] ?? [];
     const out = bank === 'west' ? 1 : -1;
     expect(drop(x + out, z)).toBeCloseTo(top + 0.14, 1);
     // Just past the wall there is only mud, far below.
     expect(drop(x + out * (WALL_OFFSET + 1), z)).toBeLessThan(top - 5);
+  }
+  world.free();
+});
+
+test('a dock has a level quayside, upright walls all round and deep water', async () => {
+  const world = await createPhysicsWorld();
+  addGround(world, ground, createQuayWalls(quays));
+  world.step();
+  const hit = new CastHit();
+  const drop = (x: number, z: number): number => {
+    expect(castRay(world, { x, y: 200, z }, { x: 0, y: -1, z: 0 }, 400, queryGroups('static'), hit)).toBe(true);
+    return hit.point.y;
+  };
+  expect(basins.map(({ id }) => id)).toEqual(['alexandra-docks']);
+  for (const { id, level, outline } of basins) {
+    const top = quays.find((quay) => quay.id === id)?.top ?? 0;
+    expect(level).toBeLessThan(top - 1);
+    outline.forEach(([ax = 0, az = 0], i) => {
+      const [bx = 0, bz = 0] = outline[(i + 1) % outline.length] ?? [];
+      // The gates, which meet at an angle, are a landmark.
+      if (ax !== bx && az !== bz) return;
+      const length = Math.hypot(bx - ax, bz - az);
+      const [outX, outZ] = [(bz - az) / length, (ax - bx) / length];
+      // Also right by the corners, where two walls meet.
+      for (const along of [0.4, length / 3, length / 2, length - 0.4]) {
+        const [x, z] = [ax + ((bx - ax) * along) / length, az + ((bz - az) * along) / length];
+        // The road over the lock hides the coping.
+        if (Math.abs(x + 36) > 8) expect(drop(x + outX * 0.3, z + outZ * 0.3)).toBeCloseTo(top + 0.14, 1);
+        if (Math.min(along, length - along) > 1) expect(drop(x - outX * 0.3, z - outZ * 0.3)).toBeLessThan(level - 5);
+      }
+    });
   }
   world.free();
 });

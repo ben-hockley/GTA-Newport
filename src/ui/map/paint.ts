@@ -47,6 +47,7 @@ export function trace(points: readonly Point[], closed = false): Path2D {
 interface Shapes {
   readonly land: Path2D;
   readonly water: Path2D;
+  readonly docks: readonly Path2D[];
   readonly banks: readonly Path2D[];
   readonly rail: readonly Path2D[];
   readonly streets: ReadonlyMap<Street, Path2D>;
@@ -62,6 +63,7 @@ function shapes(): Shapes {
       return all;
     }, new Path2D()),
     water: trace(city.water, true),
+    docks: city.docks.map((dock) => trace(dock, true)),
     banks: city.banks.map((bank) => trace(bank)),
     rail: city.rail.map((line) => trace(line)),
     streets: new Map(city.streets.map((street) => [street, trace(street.points)])),
@@ -76,7 +78,7 @@ const SOLID: number[] = [];
  * `scale` pixels to the metre. Streets are as wide as they are in the world, but never hair-thin.
  */
 export function paintCity(context: CanvasRenderingContext2D, extent: Extent, scale: number): void {
-  const { land, water, banks, rail, streets } = shapes();
+  const { land, water, docks, banks, rail, streets } = shapes();
   const pixel = 1 / scale;
   context.save();
   context.beginPath();
@@ -88,9 +90,11 @@ export function paintCity(context: CanvasRenderingContext2D, extent: Extent, sca
   context.fill(land);
   context.fillStyle = COLOURS.water;
   context.fill(water);
+  for (const dock of docks) context.fill(dock);
   context.strokeStyle = COLOURS.bank;
   context.lineWidth = Math.max(1.5, pixel);
   for (const bank of banks) context.stroke(bank);
+  for (const dock of docks) context.stroke(dock);
 
   const paintStreets = (overRail: boolean): void => {
     let start = 0;
