@@ -22,6 +22,9 @@ export const SLOPES: Record<string, Record<string, Grid>> = {
     long: { x: 1200, z: -664, step: 2, columns: 61, lines: 62 },
     lawn: { x: 966, z: -566, step: 2, columns: 39, lines: 31 },
   },
+  'tools/blender/landmarks/north/barracks.json': {
+    barracks: { x: 440, z: -682, step: 2, columns: 28, lines: 26 },
+  },
 };
 
 /** The text of such a file: rows from north to south, in centimetres. */

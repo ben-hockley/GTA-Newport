@@ -1,6 +1,658 @@
 {
   "assets": [
     {
+      "id": "landmark-caerleon-amphitheatre",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/amphitheatre.py",
+        "modules": [
+          "../parts.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [71.2, 4.09, 61.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 19160 },
+        { "triangles": 3502 },
+        { "triangles": 1004 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/amphitheatre.glb",
+      "built": {
+        "key": "4440ce8eb125c6879baa4c02cc04a2a7b50d7accd53183c078abbdfd08e4e540",
+        "triangles": [19160, 3502, 1004],
+        "files": [
+          {
+            "path": "assets/landmarks/north/amphitheatre.glb",
+            "bytes": 553444,
+            "sha256": "2d32681b9267a81789eb88065ce32ffb59ac332fde496a2778112cb7f5ddbe4d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-barracks",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/barracks.py",
+        "modules": [
+          "../parts.py",
+          "barracks.json"
+        ],
+        "params": {
+          "at": [468, 3.2, -660]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [45.31, 5.4, 40.85],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8242 },
+        { "triangles": 3984 },
+        { "triangles": 1398 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/barracks.glb",
+      "built": {
+        "key": "f49a4be0ec7a8fe3e2215cdad2c805c0d1f481791959ceb0e294605aba1b4af6",
+        "triangles": [8242, 3984, 1398],
+        "files": [
+          {
+            "path": "assets/landmarks/north/barracks.glb",
+            "bytes": 418736,
+            "sha256": "f69442e39f8fdbf2efa470e5e65c6ec3eae3f0a5ce4413f69cdb0edc1716334a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-church",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/church.py",
+        "modules": [
+          "../parts.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [37.57, 21.7, 21.43],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 7722 },
+        { "triangles": 3824 },
+        { "triangles": 1265 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/church.glb",
+      "built": {
+        "key": "23025e56b61476b896b5ffa9061bcffc6906dc0a7064317c3e7b60670943fbdd",
+        "triangles": [7722, 3824, 1265],
+        "files": [
+          {
+            "path": "assets/landmarks/north/church.glb",
+            "bytes": 315436,
+            "sha256": "e5a8d89675b0936b1fcfd360cc416d96b8df9e4b4790e9288fd2565c45eca309"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-museum",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/museum.py",
+        "modules": [
+          "../parts.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.55, 12.33, 31.52],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4980 },
+        { "triangles": 2335 },
+        { "triangles": 469 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/museum.glb",
+      "built": {
+        "key": "6fba70d8fa174767bc94b9d67b2203a0431cb0f6596658105f87623f0d14637a",
+        "triangles": [4980, 2335, 469],
+        "files": [
+          {
+            "path": "assets/landmarks/north/museum.glb",
+            "bytes": 183972,
+            "sha256": "0360752c20d010e69e426700a9b352e59c8a2ef403a43c02acf6f39aac4f8e35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-old-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/old_bridge.py",
+        "modules": [
+          "../parts.py"
+        ],
+        "params": {
+          "deck": [
+            [30.38, 1.336],
+            [35.45, 1.476],
+            [40.51, 1.62],
+            [45.57, 1.756],
+            [50.64, 1.887],
+            [55.7, 2.015],
+            [60.76, 2.146],
+            [65.82, 2.281],
+            [70.89, 2.423],
+            [75.95, 2.574],
+            [81.02, 2.735],
+            [86.08, 2.908],
+            [91.15, 3.094],
+            [96.21, 3.295],
+            [101.27, 3.512],
+            [106.34, 3.746],
+            [111.4, 3.998],
+            [116.46, 4.267],
+            [121.53, 4.554],
+            [126.59, 4.857],
+            [131.66, 5.177],
+            [136.71, 5.514],
+            [141.78, 5.873],
+            [146.84, 6.261],
+            [151.91, 6.691],
+            [156.97, 7.169],
+            [162.03, 7.696],
+            [167.1, 8.262]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [122.04, 22.17, 15.24],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4472 },
+        { "triangles": 1912 },
+        { "triangles": 616 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/old-bridge.glb",
+      "built": {
+        "key": "cbe9995457daa5d25796cb711cbd8a67caa5246b48f52320837aead824a08211",
+        "triangles": [4472, 1912, 616],
+        "files": [
+          {
+            "path": "assets/landmarks/north/old-bridge.glb",
+            "bytes": 154892,
+            "sha256": "2c0985c8957e1845db356c3f95751729ab7fde71d9114dcf73889d9e1f829f9b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-village-north",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/village.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py"
+        ],
+        "params": {
+          "houses": [
+            {
+              "x": [-30, -17],
+              "style": "timber",
+              "wall": "render #cfcdc4",
+              "trim": "#23303a",
+              "bays": 4,
+              "door": 2,
+              "name": "THE EAGLE & SALMON",
+              "name_at": [-20.6, 2.62],
+              "name_size": 0.22,
+              "letters": "#23303a",
+              "baskets": [-23.7, -17.7],
+              "sign": [
+                9.8,
+                "THE EAGLE",
+                "& SALMON"
+              ],
+              "hood": "plain",
+              "leaf": "#23303a",
+              "rise": 3.6,
+              "chimneys": [
+                [0.05, 2],
+                [0.62, 3]
+              ],
+              "wing": [-30, -24.4, 0.9],
+              "y": 0
+            },
+            {
+              "x": [-17, -10],
+              "wall": "render #c9b98f",
+              "trim": "#8d8674",
+              "bays": 2,
+              "door": 0,
+              "leaf": "#2f4d3c",
+              "y": 0.26
+            },
+            {
+              "x": [-10, 0],
+              "floors": 3,
+              "wall": "render #cfcdc4",
+              "bays": 3,
+              "door": 1,
+              "hood": "plain",
+              "shop": [2, 2],
+              "name": "CAERLEON STORES",
+              "name_size": 0.16,
+              "rise": 2.4,
+              "deep": 8.2,
+              "leaf": "#1d2023",
+              "y": 0.56
+            },
+            {
+              "x": [0, 6.5],
+              "wall": "render #c79a94",
+              "trim": "#d9d7cf",
+              "bays": 2,
+              "door": 1,
+              "leaf": "#1f3a52",
+              "eaves": 4.9,
+              "rise": 2.7,
+              "y": 0.62
+            },
+            {
+              "x": [6.5, 20],
+              "style": "timber",
+              "wall": "render #cfcdc4",
+              "bays": 5,
+              "door": 2,
+              "hood": "porch",
+              "name": "THE CENTURION",
+              "name_at": [9.2, 2.62],
+              "baskets": [11.4, 15.2, 17.3],
+              "braces": true,
+              "leaf": "#9c2427",
+              "rise": 3.2,
+              "sign": [
+                12.7,
+                "THE",
+                "CENTURION"
+              ],
+              "chimneys": [
+                [0.02, 2],
+                [0.55, 1],
+                [0.98, 2]
+              ],
+              "y": 0.44
+            },
+            {
+              "x": [20, 27],
+              "wall": "render #b9b3a3",
+              "trim": "#5c5a52",
+              "bays": 2,
+              "door": 0,
+              "shop": [1, 1],
+              "name": "BARA BRITH",
+              "shop_paint": "#30503f",
+              "shop_trim": "#476b57",
+              "leaf": "#30503f",
+              "y": 0.13
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [57.41, 13.91, 10],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 13972 },
+        { "triangles": 7129 },
+        { "triangles": 717 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/village-north.glb",
+      "built": {
+        "key": "0cedd715fbfc9c482a0ef6bc1b9123f8d9e95837c54283b6919bb4a9a12f30c5",
+        "triangles": [13972, 7129, 717],
+        "files": [
+          {
+            "path": "assets/landmarks/north/village-north.glb",
+            "bytes": 520540,
+            "sha256": "30c3b7c896343d3f19da30c246f34dfe2e50ba7be82ed7815db8c423e75b4014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-village-quay",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/village.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py"
+        ],
+        "params": {
+          "houses": [
+            {
+              "x": [-9, 9],
+              "style": "white",
+              "wall": "render #cfcdc4",
+              "trim": "#1d2023",
+              "floors": 3,
+              "bays": 5,
+              "door": 2,
+              "hood": "porch",
+              "eaves": 7.2,
+              "rise": 3.4,
+              "deep": 8.4,
+              "name": "THE CORACLE INN",
+              "name_at": [-4.6, 2.62],
+              "name_size": 0.34,
+              "letters": "#1d2023",
+              "baskets": [-8.5, -1.8, 1.8, 5.4, 8.5],
+              "leaf": "#1d2023",
+              "chimneys": [
+                [0.03, 2],
+                [0.97, 3]
+              ]
+            },
+            {
+              "x": [9, 16],
+              "style": "white",
+              "wall": "render #cfcdc4",
+              "trim": "#1d2023",
+              "bays": 2,
+              "door": 0,
+              "eaves": 4.6,
+              "rise": 2.7,
+              "deep": 6.6,
+              "chimneys": [
+                [0.97, 2]
+              ],
+              "hood": "plain"
+            }
+          ],
+          "terraces": [
+            [-10, 17, 0.35, 10, 0.08, 4.2]
+          ],
+          "tables": [
+            [-7, 0.08, 4, 8],
+            [-3.6, 0.08, 6.6, -10],
+            [3.8, 0.08, 4.2, 5],
+            [7.2, 0.08, 7, -6],
+            [11, 0.08, 4.4, 12],
+            [14, 0.08, 7.2, 0]
+          ],
+          "ruins": [
+            [-13.8, -0.2, -2.6]
+          ],
+          "planters": [
+            [-2.4, 0.08, 0.75, 1.4],
+            [2.4, 0.08, 0.75, 1.4]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [34.31, 16.07, 18.79],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6127 },
+        { "triangles": 3361 },
+        { "triangles": 544 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/village-quay.glb",
+      "built": {
+        "key": "fca4750c97bbff32f285b72bb000ed5d5f3aac9f4af9486384e7e892ba1a7995",
+        "triangles": [6127, 3361, 544],
+        "files": [
+          {
+            "path": "assets/landmarks/north/village-quay.glb",
+            "bytes": 334528,
+            "sha256": "200b8a861ea50f12047a116eea9a24efe990d5b148e9cf1375e0d29eec68be65"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-village-south",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/village.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py"
+        ],
+        "params": {
+          "houses": [
+            {
+              "x": [-24, -16],
+              "wall": "render #a9b7b8",
+              "trim": "#d9d7cf",
+              "bays": 3,
+              "door": 1,
+              "leaf": "#27445a",
+              "shop": [0, 0],
+              "name": "TESSERA",
+              "shop_paint": "#27445a",
+              "shop_trim": "#48677e",
+              "y": 0
+            },
+            {
+              "x": [-16, -9.5],
+              "wall": "render #cfcdc4",
+              "trim": "#1d2023",
+              "bays": 2,
+              "door": 1,
+              "leaf": "#7b2226",
+              "eaves": 4.9,
+              "y": 0.35
+            },
+            {
+              "x": [-9.5, -3],
+              "wall": "render #c9b98f",
+              "trim": "#6d5b45",
+              "bays": 2,
+              "door": 0,
+              "leaf": "#5a3f28",
+              "eaves": 5.2,
+              "y": 0.45
+            },
+            {
+              "x": [-3, 6],
+              "wall": "rubble-stone #5e5350",
+              "style": "priory",
+              "bays": 3,
+              "door": 1,
+              "doors": [1],
+              "hood": "plain",
+              "paint": "#d9d7cf",
+              "eaves": 5,
+              "rise": 3,
+              "leaf": "#2f4636",
+              "y": 0.63
+            },
+            {
+              "x": [6, 12.5],
+              "painted": [
+                "CROESO I GAERLEON",
+                "WELCOME TO CAERLEON",
+                "ISCA AUGUSTA"
+              ],
+              "wall": "render #cfcdc4",
+              "trim": "#4c4a45",
+              "bays": 2,
+              "door": 1,
+              "leaf": "#36506b",
+              "y": 0.54
+            }
+          ],
+          "phones": [
+            [15, 0.43, -1.2]
+          ],
+          "posts": [
+            [13.6, 0.47, -0.5]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.69, 12.18, 8.5],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9557 },
+        { "triangles": 4297 },
+        { "triangles": 562 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/village-south.glb",
+      "built": {
+        "key": "7cd9dde65b4718fd0061998c2528f17df0b729d6017a3ec56640ad94613e928b",
+        "triangles": [9557, 4297, 562],
+        "files": [
+          {
+            "path": "assets/landmarks/north/village-south.glb",
+            "bytes": 352936,
+            "sha256": "207f35705d2862514792e30465570b24bb1cff7895327c84e670333e0a1fe02f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-caerleon-village-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/north/village.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py"
+        ],
+        "params": {
+          "houses": [
+            {
+              "x": [-20, -3],
+              "style": "priory",
+              "wall": "rubble-stone #5e5350",
+              "bays": 6,
+              "door": 1,
+              "doors": [],
+              "oriel": 4,
+              "paint": "#1d2023",
+              "eaves": 5.6,
+              "rise": 3.3,
+              "deep": 8.6,
+              "slate": "slate-roof #5d5c5a",
+              "chimneys": [
+                [0.25, 3],
+                [0.7, 3]
+              ],
+              "y": 0
+            },
+            {
+              "x": [-3, 4],
+              "wall": "render #c79a94",
+              "trim": "#d9d7cf",
+              "bays": 2,
+              "door": 1,
+              "leaf": "#1d2023",
+              "y": 0.14
+            },
+            {
+              "x": [4, 11],
+              "wall": "render #cfcdc4",
+              "trim": "#3b4a40",
+              "bays": 2,
+              "door": 0,
+              "leaf": "#3b5a46",
+              "eaves": 4.8,
+              "y": 0.19
+            },
+            {
+              "x": [11, 19],
+              "wall": "render #c9b98f",
+              "trim": "#d9d7cf",
+              "bays": 3,
+              "door": 1,
+              "shop": [2, 2],
+              "name": "VIA JULIA BOOKS",
+              "shop_paint": "#5b2630",
+              "shop_trim": "#7c4450",
+              "leaf": "#5b2630",
+              "y": 0.34
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.24, 12.45, 10.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6303 },
+        { "triangles": 3594 },
+        { "triangles": 396 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/north/village-west.glb",
+      "built": {
+        "key": "4db40e4622c3b00d20ff5b9df562010b693d65c6ba6ba86bb6c7b2eb93c512a7",
+        "triangles": [6303, 3594, 396],
+        "files": [
+          {
+            "path": "assets/landmarks/north/village-west.glb",
+            "bytes": 275800,
+            "sha256": "60481cbddd536ceaad06ef71116f755d4f59165335aea1d1c6b951a499897780"
+          }
+        ]
+      }
+    },
+    {
       "id": "landmark-celtic-clubhouse",
       "kind": "model",
       "source": {
