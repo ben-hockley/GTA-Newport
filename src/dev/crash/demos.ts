@@ -73,7 +73,7 @@ export const DEMOS: Readonly<Record<string, Demo>> = {
   'post': { name: 'Into a post', ...into(POST) },
   'side': {
     name: 'Into its side',
-    at: [31.5, 0.5],
+    at: [31.5, -1.5],
     setUp: (stage) => {
       spawn(stage, stage.model === 'saloon' ? 'hatchback' : 'saloon', 32, 2, -Math.PI / 2);
       launch(spawn(stage, stage.model, 32.4, 2 + RUN_UP + 3), stage.speed);
@@ -81,7 +81,7 @@ export const DEMOS: Readonly<Record<string, Demo>> = {
   },
   'rear': {
     name: 'Into its back',
-    at: [32, 4],
+    at: [32, 0],
     setUp: (stage) => {
       spawn(stage, stage.model === 'saloon' ? 'hatchback' : 'saloon', 32, 0);
       launch(spawn(stage, stage.model, 32.5, RUN_UP + 4.5), stage.speed);

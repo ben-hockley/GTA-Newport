@@ -2,7 +2,7 @@
  * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 18 places in both, one for
  * each part that moves by itself. A closed car is drawn as its whole body, a steering wheel and four wheels.
  */
-import { BatchedMesh, type Box3, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
+import { BatchedMesh, Box3, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
 import type { Vehicle } from '../../engine/vehicles.ts';
 import { CrushTexture } from './bent.ts';
 import { chance, choosePaint, isModel, type Look, LOOKS, LOOSE, type LoosePart, type ModelName, OPENING, type OpeningPart, type Pane, PANES } from './catalogue.ts';
@@ -197,6 +197,12 @@ export class VehicleRenderer {
       for (const [name, { solid }] of levels[0] ?? []) {
         solid?.computeBoundingBox();
         if (solid?.boundingBox) boxes.set(name, solid.boundingBox.clone());
+      }
+      // A few long triangles of the bumpers reach far up the wings.
+      for (const [name, outline] of Object.entries(LOOKS[model].bumpers)) {
+        const box = boxes.get(name);
+        const [along, up] = [outline.map(([z]) => z), outline.map(([, y]) => y)];
+        box?.intersect(new Box3(new Vector3(-Infinity, Math.min(...up), Math.min(...along)), new Vector3(Infinity, Math.max(...up), Math.max(...along))));
       }
       this.#boxes.set(model, boxes);
       this.#shapes.set(model, levels.map((level) => new Map([...level].map(([name, { solid, glass }]): [string, Ids] =>

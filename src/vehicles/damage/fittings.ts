@@ -81,7 +81,17 @@ export class Scrap {
     );
     body.userData = { surface: 'metal' };
     const half = (whole: number): number => Math.max(0.025, whole / 2 - 0.03);
-    this.#physics.createCollider(RAPIER.ColliderDesc.cuboid(half(size.x), half(size.y), half(size.z)).setMass(WEIGHTS[kindOf(part)]).setFriction(0.6).setRestitution(0.15).setCollisionGroups(FREE).setSolverGroups(FREE), body);
+    const [x, y, z] = [half(size.x), half(size.y), half(size.z)];
+    const kind = kindOf(part);
+    const add = (desc: RAPIER.ColliderDesc, share: number): void => {
+      this.#physics.createCollider(desc.setMass(WEIGHTS[kind] * share).setFriction(0.6).setRestitution(0.15).setCollisionGroups(FREE).setSolverGroups(FREE), body);
+    };
+    if (kind === 'bumper') {
+      // It bends around the corners of the car, and there is nothing in between.
+      const outside = part === 'bumper-front' ? -1 : 1;
+      add(RAPIER.ColliderDesc.cuboid(x, y, z * 0.3).setTranslation(0, 0, outside * z * 0.7), 0.7);
+      for (const side of [-1, 1]) add(RAPIER.ColliderDesc.cuboid(0.05, y, z * 0.7).setTranslation(side * (x - 0.05), 0, -outside * z * 0.3), 0.15);
+    } else add(RAPIER.ColliderDesc.cuboid(x, y, z), 1);
     const bit = new Bit(body, offset, owner, part);
     this.#bits.push(bit);
     bit.place(this.#object, 1);
@@ -104,9 +114,10 @@ export class Scrap {
     for (const bit of this.#bits) {
       if (!bit.body.isSleeping()) bit.record(bit.body.translation(), bit.body.rotation());
       if (bit.age < GHOST && (bit.age += dt) >= GHOST) {
-        const collider = bit.body.collider(0);
-        collider.setCollisionGroups(GROUPS);
-        collider.setSolverGroups(GROUPS);
+        for (let i = 0; i < bit.body.numColliders(); i++) {
+          bit.body.collider(i).setCollisionGroups(GROUPS);
+          bit.body.collider(i).setSolverGroups(GROUPS);
+        }
       }
     }
   }

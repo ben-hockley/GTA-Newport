@@ -231,8 +231,9 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   // --- Damage -----------------------------------------------------------------------------------------------------
   const scratch = texture(textures.dirt, place.mul(vec2(2.3, 5.1)).add(shift));
   const bruise = shape.crease.mul(isPaint);
-  // Along the folds the paint has come off, down to the primer.
-  const bare = smoothstep(0.5, 0.78, bruise.mul(0.62).add(scratch.r.sub(0.5).mul(0.9)).add(scratch.g.sub(0.5).mul(0.35)).add(0.12)).mul(smoothstep(0.12, 0.4, bruise)).mul(0.8).toVar();
+  // Long scrapes where it was hit hardest, down to the primer.
+  const scrape = texture(textures.dirt, vec2(place.x.mul(0.8), place.y.mul(11)).add(shift)).r.mul(0.7).add(scratch.g.mul(0.3));
+  const bare = smoothstep(0.62, 0.74, scrape.add(bruise.mul(0.3)).sub(0.14)).mul(smoothstep(0.35, 0.8, bruise)).mul(0.75).toVar();
   colour = mix(colour, mix(vec3(0.16, 0.16, 0.165), vec3(0.035, 0.034, 0.033), scratch.g), bare);
   // Soot comes from the engine first. What has burnt out is grey ash, bare steel and the first rust.
   const burnt = car.wear.w.mul(isWheel.mul(0.22).oneMinus());
