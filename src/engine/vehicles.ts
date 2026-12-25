@@ -108,6 +108,11 @@ class Vehicles implements VehicleSource {
   #source: VehicleSource | undefined;
   /** Set by `src/vehicles/interaction/`. */
   breakWindow: WindowBreaker = () => false;
+  /**
+   * Set by `src/vehicles/interaction/`. Takes the player out of any vehicle at once, without a door or a clip, such as
+   * before they wake up somewhere else.
+   */
+  eject: () => void = () => undefined;
 
   /** Called by `src/vehicles/physics/`. */
   provide(source: VehicleSource | undefined): void {
