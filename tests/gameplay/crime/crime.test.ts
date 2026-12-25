@@ -240,7 +240,7 @@ describe('arrest', () => {
     expect(gameState.current).toBe('playing');
   });
 
-  test('hands up next to an officer: fined, disarmed and let go outside', () => {
+  test('hands up next to an officer: fined and let go outside with their weapons', () => {
     street.box([20, 0.5, 20], [RELEASE.x, -0.5, RELEASE.z]);
     wallet.earn(1000);
     const before = wallet.balance;
@@ -259,7 +259,8 @@ describe('arrest', () => {
     run(6);
     expect(gameState.current).toBe('playing');
     expect(wallet.balance).toBe(before - 100);
-    expect(take).toHaveBeenCalledExactlyOnceWith();
+    // Nobody sells new ones yet (#40).
+    expect(take).not.toHaveBeenCalled();
     expect(Math.hypot(me().x - RELEASE.x, me().z - RELEASE.z)).toBeLessThan(1);
     expect(levels.at(-1)).toBe(0);
     // Someone who saw it and calls only now is too late.
