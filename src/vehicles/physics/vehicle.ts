@@ -257,8 +257,10 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       RAPIER.ColliderDesc.roundCuboid(size.width / 2 - 0.12 - round, (size.height - cabin.base) / 2 - round / 2, (cabin.rear - cabin.front) / 2 - round, round)
         .setTranslation(0, (size.height + cabin.base) / 2 - round / 2, (cabin.rear + cabin.front) / 2),
     ];
+    // Both groups. Without the second it would belong to every layer, and people, who leave vehicles out of theirs so
+    // as not to be like a wall, would push it away with a force that nothing limits.
     for (const shape of shapes) {
-      this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
+      this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setSolverGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
     }
   }
 
@@ -325,8 +327,9 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     }
     if (body.isSleeping()) {
       this.lights.brake = controls.brake > 0.05;
-      // Only rays touch the floor, so nothing else would wake it when that sets off.
-      if (controls.throttle === 0 && !carried) return;
+      // Only rays touch the floor, so nothing else would wake it when that sets off. And while somebody walks through
+      // it, Rapier lets it fall although it sleeps.
+      if (controls.throttle === 0 && !carried && !body.isMoving()) return;
       body.wakeUp();
       this.#still = 0;
     }
