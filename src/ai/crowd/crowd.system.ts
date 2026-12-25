@@ -122,6 +122,8 @@ class PedestrianCrowd implements System, CrowdControl {
     this.#stop = [
       world.events.on('timeChanged', ({ hours }) => { if (this.#town) this.#town.hour = hours; }),
       world.events.on('weatherChanged', ({ weather }) => { if (this.#town) this.#town.weather = weather; }),
+      world.events.on('damage', ({ target, hit }) => { this.#all.find(({ entity }) => entity === target)?.hurt(hit); }),
+      world.events.on('death', ({ entity: who }) => { this.#all.find(({ entity }) => entity === who)?.die(); }),
       perception.notice((danger) => { for (const each of this.#all) each.notice(danger); }),
     ];
     people.provideAdopter((person) => this.#adopt(person));
@@ -163,6 +165,8 @@ class PedestrianCrowd implements System, CrowdControl {
     this.#odd = !this.#odd;
     if (this.#odd) {
       town.cars.look(world, this.#middle, GONE + AHEAD);
+      town.playerWalks = player !== undefined && actors.of(world.player)?.held !== true;
+      town.navigation.stand(town.playerWalks ? town.player : undefined);
       town.navigation.step(parts.BEAT);
       this.#player(world, town);
       let near = 0;

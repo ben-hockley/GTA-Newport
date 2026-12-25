@@ -5,7 +5,7 @@
 import type { CrowdAgent } from 'recast-navigation';
 import { Vector3 } from 'three/webgpu';
 import type { Landing } from '../../engine/actors.ts';
-import type { Damageable, DamageHit, EntityId, Vec3 } from '../../engine/contracts.ts';
+import type { DamageHit, EntityId, Vec3 } from '../../engine/contracts.ts';
 import type { Person, PersonClip } from '../../engine/people.ts';
 import { witnesses } from '../../engine/witnesses.ts';
 import type { Danger, Watcher } from '../perception/perception.ts';
@@ -40,6 +40,10 @@ const CALM: ReadonlySet<Mode> = new Set(['walk', 'wait', 'settle', 'busy', 'rise
 export const BEAT = 1 / 30;
 /** Metres within which people avoid each other and what is in the way. Further away they keep to their line. */
 const NEAR = { in: 58, out: 68 } as const;
+/** Metres that people keep from the player: more than the width of both. */
+const ELBOWS = 0.66;
+/** Metres from the kerb at which people stop behind others who wait. */
+const QUEUE = 4.5;
 /** Metres from a seat to the ground in front of it, where there is room to walk. */
 const LEGROOM = 0.75;
 /** Metres within which their feet touch the real ground. */
@@ -49,8 +53,6 @@ const TURN = { calm: 5, scared: 10 } as const;
 /** Metres from a danger at which people think that they are safe. */
 const SAFE = 60;
 const TAU = Math.PI * 2;
-
-const bodyParts: Readonly<Partial<Record<string, number>>> = { head: 2.5, arm: 0.6, leg: 0.7 };
 
 /** What people do at each place: some of these, one after the other. */
 const DOINGS: Readonly<Partial<Record<SpotKind, readonly (PersonClip | undefined)[]>>> = {
@@ -68,12 +70,17 @@ const STAY: Readonly<Partial<Record<SpotKind, readonly [number, number]>>> = {
   sit: [40, 150], chat: [30, 110], 'window-shop': [7, 22], busk: [200, 400], 'bus-stop': [40, 160], shelter: [40, 200],
 };
 
+interface Grudge {
+  readonly type: DamageHit['type'];
+  readonly danger: Readonly<Danger>;
+}
+
 const step = new Vector3();
 const feet = new Vector3();
 const root = { x: 0, z: 0, turn: 0 };
 const push = { x: 0, z: 0 };
 
-export class Pedestrian implements Watcher, Damageable {
+export class Pedestrian implements Watcher {
   readonly person: Person;
   readonly town: Town;
   readonly random: Random;
@@ -82,8 +89,6 @@ export class Pedestrian implements Watcher, Damageable {
   mode: Mode = 'walk';
   /** Whether they may be taken away: nothing more will happen to them. */
   done = false;
-  health = 100;
-  readonly maxHealth = 100;
   readonly pace: number;
   /** From 0 to 1. */
   readonly courage: number;
@@ -119,6 +124,8 @@ export class Pedestrian implements Watcher, Damageable {
   readonly #refuge = new Vector3();
   #opponent: EntityId | undefined;
   #blow = 0;
+  /** Who hurt them, while they could do nothing about it. */
+  #grudge: Grudge | undefined;
   /** For `clip`. */
   #playing: { name: PersonClip; frame: number; rate: number; then: () => void } | undefined;
   readonly #thrown = new Vector3();
@@ -147,11 +154,15 @@ export class Pedestrian implements Watcher, Damageable {
     this.#lane = between(random, -0.35, 1);
     person.onRelease = (landing) => { this.#released(landing); };
     this.#unwatch = town.perception.watch(this);
-    if (!town.world.get(person.entity, 'damageable')) town.world.attach(person.entity, 'damageable', this);
   }
 
   get entity(): EntityId {
     return this.person.entity;
+  }
+
+  /** `src/gameplay/health/` looks after it. */
+  get health(): number {
+    return this.town.world.get(this.entity, 'damageable')?.health ?? 100;
   }
 
   get awake(): boolean {
@@ -245,7 +256,6 @@ export class Pedestrian implements Watcher, Damageable {
     this.#dropAgent();
     this.#leaveCrossing();
     this.#leaveGoal();
-    this.town.world.detach(this.entity, 'damageable');
     this.person.dispose();
   }
 
@@ -278,7 +288,7 @@ export class Pedestrian implements Watcher, Damageable {
   step(dt: number): void {
     const { person, position } = this;
     if (person.held) {
-      if (this.mode !== 'held') this.#hold();
+      if (this.mode !== 'held' && this.mode !== 'dead') this.#hold();
       position.copy(person.position);
       return;
     }
@@ -467,9 +477,40 @@ export class Pedestrian implements Watcher, Damageable {
     const { raw } = this.#agent;
     this.#from.copy(this.position);
     // Those in their place are not pushed out of it.
-    if (stands && this.#goal && this.mode === 'busy') this.#to.copy(this.position);
+    if (this.mode === 'busy' || this.mode === 'wait') this.#to.copy(this.position);
     else this.#to.set(raw.get_npos(0), raw.get_npos(1), raw.get_npos(2));
+    this.#giveWay();
+    if (this.mode === 'wait') {
+      this.#shuffle();
+      raw.set_npos(0, this.#to.x);
+      raw.set_npos(2, this.#to.z);
+    }
     this.#second = false;
+  }
+
+  /** Finds a place of their own at the kerb, away from those who were there before and from the road. */
+  #shuffle(): void {
+    const over = this.#way[this.#next];
+    const other = this.town.queues(this.position, this);
+    if (!over || !other) return;
+    const [dx, dz] = [this.position.x - other.x, this.position.z - other.z];
+    const [bx, bz] = [this.position.x - over.x, this.position.z - over.z];
+    const [near, back] = [Math.hypot(dx, dz) || 1, Math.hypot(bx, bz) || 1];
+    const metres = 0.7 * BEAT;
+    step.set(this.position.x + (dx / near + (bx / back) * 0.8) * metres, this.position.y, this.position.z + (dz / near + (bz / back) * 0.8) * metres);
+    this.town.navigation.slide(this.#to, step);
+  }
+
+  /** The player is never pushed by them, and pushes them. */
+  #giveWay(): void {
+    const { player, playerWalks } = this.town;
+    const [dx, dz] = [this.#to.x - player.x, this.#to.z - player.z];
+    const far = Math.sqrt(dx * dx + dz * dz);
+    if (!playerWalks || far > ELBOWS || far < 1e-3 || Math.abs(this.#to.y - player.y) > 1.5 || this.mode === 'fight') return;
+    step.set(player.x + (dx / far) * ELBOWS, this.#to.y, player.z + (dz / far) * ELBOWS);
+    this.town.navigation.slide(this.#to, step);
+    this.#agent?.raw.set_npos(0, this.#to.x);
+    this.#agent?.raw.set_npos(2, this.#to.z);
   }
 
   #pace(speed: number): void {
@@ -529,6 +570,9 @@ export class Pedestrian implements Watcher, Damageable {
     if (to.crossing >= 0 && this.#crossing !== to.crossing) {
       this.#leaveCrossing();
       this.mode = 'wait';
+      // Last in the queue, even if they have waited here before.
+      this.town.waiting.delete(this);
+      this.town.waiting.add(this);
       this.#timer = 0;
       this.#still = 0;
       this.#agent?.resetMoveTarget();
@@ -537,7 +581,9 @@ export class Pedestrian implements Watcher, Damageable {
     }
     const last = this.#next === this.#way.length - 1;
     const far = Math.hypot(to.x - this.position.x, to.z - this.position.z);
-    if (far < (last ? 0.45 : this.#agent ? 1.1 : 0.1)) {
+    // At a kerb, those who come later stop behind the others.
+    const kerb = (this.#way[this.#next + 1]?.crossing ?? -1) >= 0 && this.#crossing < 0 && this.#agent !== undefined;
+    if (far < (last ? 0.45 : kerb ? 0.5 : this.#agent ? 1.1 : 0.1) || (kerb && far < QUEUE && (this.#still > 1 || this.town.queues(this.position) !== undefined))) {
       if (to.crossing >= 0) this.#leaveCrossing();
       this.#next++;
       if (this.#filter === 'back') this.#use('calm');
@@ -965,25 +1011,34 @@ export class Pedestrian implements Watcher, Damageable {
 
   // --- Being hurt --------------------------------------------------------------------------------
 
-  applyDamage(hit: Readonly<DamageHit>): void {
-    if (this.health <= 0) return;
-    const { events } = this.town.world;
-    const lost = Math.min(this.health, hit.amount * (bodyParts[hit.bodyPart ?? ''] ?? 1));
-    this.health -= lost;
-    events.emit('damage', { target: this.entity, hit, healthLost: lost });
-    if (this.health <= 0) {
-      this.health = 0;
-      this.#die(hit);
-      events.emit('death', { entity: this.entity, killer: hit.source, cause: hit.type, position: this.position });
-      return;
-    }
-    if (!this.awake) return;
-    this.person.animator.play(hit.bodyPart === 'head' ? 'hit-head' : hit.type === 'bullet' ? 'hit-shoulder' : 'hit-body', { over: 'added' });
-    const from = this.#at(hit.source) ?? hit.point;
-    const danger: Danger = { kind: hit.type === 'melee' ? 'fight' : 'gunfire', position: new Vector3().copy(from), loud: 10, source: hit.source, victim: this.entity, crime: 'assault', at: this.town.perception.seconds };
-    if (hit.type === 'melee' && hit.source !== null && this.courage > 0.62 && this.health > 35 && this.person.role !== 'pensioner') this.#defend(hit.source);
-    else if (this.mode !== 'fight') this.#flee(danger);
-    else if (this.health < 35) this.#flee(danger);
+  /** They were hurt. Whether they fall or flinch is not decided here, but what they do about it is. */
+  hurt({ type, source, point }: Readonly<DamageHit>): void {
+    if (this.health <= 0 || (!this.awake && !this.person.held)) return;
+    this.#grudge = { type, danger: {
+      kind: type === 'melee' || type === 'collision' ? 'fight' : 'gunfire', position: new Vector3().copy(this.#at(source) ?? point), loud: 10,
+      source, victim: this.entity, crime: 'assault', at: this.town.perception.seconds,
+    } };
+    // Later, when they are on their feet again.
+    if (!this.person.held) this.#answer(this.#grudge);
+  }
+
+  #answer({ type, danger }: Readonly<Grudge>): void {
+    this.#grudge = undefined;
+    const { source } = danger;
+    if (type === 'collision') {
+      this.#danger = danger;
+      this.#shaken();
+    } else if (type === 'melee' && source !== null && this.courage > 0.62 && this.health > 35 && this.person.role !== 'pensioner') this.#defend(source);
+    else if (this.mode !== 'fight' || this.health < 35) this.#flee(danger);
+  }
+
+  /** They lie where they fell until the crowd takes them away. */
+  die(): void {
+    if (this.mode === 'dead') return;
+    // In case nobody made them fall.
+    if (!this.person.held) this.person.animator.play('death-back', { hold: true });
+    this.#hold();
+    this.mode = 'dead';
   }
 
   #at(entity: EntityId | null | undefined): Readonly<Vec3> | undefined {
@@ -1038,21 +1093,6 @@ export class Pedestrian implements Watcher, Damageable {
   /** Seconds until a blow lands. */
   #landed = 0;
 
-  #die({ point, impulse, type }: Readonly<DamageHit>): void {
-    const falling = this.mode === 'clip' ? this.#playing : undefined;
-    if (!falling) this.#startle();
-    this.#leaveCrossing();
-    this.#dropAgent();
-    // Shot in the back, they fall on their face.
-    const [dx, dz] = [this.position.x - point.x || impulse.x, this.position.z - point.z || impulse.z];
-    const front = dx * -Math.sin(this.heading) + dz * -Math.cos(this.heading) > 0;
-    if (falling) {
-      falling.then = () => { this.mode = 'dead'; };
-      return;
-    }
-    this.#act(type === 'collision' ? 'knocked-down' : front ? 'death-front' : 'death-back', () => { this.mode = 'dead'; }, 1.15);
-  }
-
   #act(name: PersonClip, then: () => void, rate = 1): void {
     this.#dropAgent();
     this.mode = 'clip';
@@ -1070,7 +1110,7 @@ export class Pedestrian implements Watcher, Damageable {
     const touched = cars.touching(position, RADIUS, push);
     if (touched) {
       if (touched.speed > 2 && this.#comes(touched)) {
-        if (mode !== 'clip') this.#knock(touched);
+        // It hits them in a moment.
         return false;
       }
       if (mode !== 'clip') {
@@ -1139,30 +1179,6 @@ export class Pedestrian implements Watcher, Damageable {
     this.#do(this.random() < 0.6 ? 'argue' : 'point');
   }
 
-  #knock(car: Readonly<Car>): void {
-    this.#startle();
-    this.#leaveCrossing();
-    const { speed } = car;
-    this.heading = Math.atan2(car.vx, car.vz);
-    this.#thrown.set(car.vx, 0, car.vz).multiplyScalar(Math.min(1, 9 / speed));
-    const impulse = { x: car.vx * 70, y: 40, z: car.vz * 70 };
-    this.#act('knocked-down', () => { this.#lie(); }, 1.25);
-    this.applyDamage({ amount: Math.max(4, (speed - 3) * 8), type: 'collision', source: car.driver, point: new Vector3(car.x, car.y + 0.6, car.z), impulse });
-  }
-
-  /** On the ground. */
-  #lie(): void {
-    if (this.health <= 0) {
-      this.mode = 'dead';
-      return;
-    }
-    this.#act('get-up-back', () => {
-      this.#clear();
-      this.#danger ??= { kind: 'fight', position: this.position.clone(), loud: 0, source: null, victim: this.entity, crime: undefined, at: this.town.perception.seconds };
-      this.#flee(this.#danger);
-    });
-  }
-
   /** The player runs into them. */
   bump(speed: number): void {
     if (this.#sore > 0 || !this.calm) return;
@@ -1187,8 +1203,12 @@ export class Pedestrian implements Watcher, Damageable {
     this.#from.copy(this.position);
     this.#to.copy(this.position);
     this.heading = this.person.heading;
-    if (this.health <= 0) {
-      this.mode = 'dead';
+    // These are on the real ground already.
+    this.#lift = this.#ground = 0;
+    if (this.mode === 'dead') return;
+    if (this.#grudge) {
+      this.mode = 'walk';
+      this.#answer(this.#grudge);
       return;
     }
     const danger: Danger = { kind: 'fight', position: this.town.player.clone(), loud: 0, source: this.town.world.player, victim: this.entity, crime: 'vehicleTheft', at: this.town.perception.seconds };

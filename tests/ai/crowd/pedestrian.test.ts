@@ -84,10 +84,13 @@ test('gunfire empties a street within 5 seconds', async () => {
 });
 
 /** A vehicle that comes for someone from the north. */
-function drive(at: Pedestrian, speed: number, seconds: number): Car {
+function drive(at: Pedestrian, speed: number, seconds: number, look?: (car: Car) => void): Car {
   const car: Car = { entity: 6000 as EntityId, x: at.position.x, y: at.position.y, z: at.position.z - speed * 1.5 - 2, ax: 0, az: 1, vx: 0, vz: speed, speed, halfLength: 2.2, halfWidth: 0.9, driver: PLAYER };
   street.town.cars.near.push(car);
-  street.run(seconds, () => { car.z += speed / 30; });
+  street.run(seconds, () => {
+    car.z += speed / 30;
+    look?.(car);
+  });
   street.town.cars.near.length = 0;
   return car;
 }
@@ -99,33 +102,39 @@ test('people get out of the way of cars, some of them with a dive', async () => 
   let safe = 0;
   for (const each of people) {
     if (!street.people.includes(each) || !each.awake) continue;
-    drive(each, 9, 3);
-    if (each.health === each.maxHealth) safe++;
+    const hits: number[] = [];
+    drive(each, 9, 3, (car) => {
+      // In front of it, and not on the way out of it already.
+      if (each.mode !== 'clip' && each.position.z > car.z && street.town.cars.touching(each.position, 0.28, { x: 0, z: 0 })) hits.push(car.z);
+    });
+    if (hits.length === 0) safe++;
   }
   expect(safe).toBeGreaterThan(people.length * 0.6);
   expect(street.played).toContain('car-dive');
 });
 
-test('a car that hits someone knocks them down, and kills them if it is fast', async () => {
+test('someone who is knocked down does something about it when they are up again', async () => {
   street = await openStreet(SHOPS.x, SHOPS.z);
   const each = street.add();
   street.run(1);
-  const deaths: unknown[] = [];
-  street.world.events.on('death', ({ cause }) => { deaths.push(cause); });
-  const touch = (speed: number): void => {
-    street.town.cars.near.push({ entity: 6000 as EntityId, x: each.position.x, y: each.position.y, z: each.position.z - 2.3, ax: 0, az: 1, vx: 0, vz: speed, speed, halfLength: 2.2, halfWidth: 0.9, driver: PLAYER });
-    street.run(0.1);
-    street.town.cars.near.length = 0;
+  const person = each.person as { held: boolean };
+  const hurt = (amount: number): void => {
+    street.world.get(each.entity, 'damageable')?.applyDamage({ amount, type: 'bullet', source: null, point: { x: each.position.x + 3, y: each.position.y, z: each.position.z }, impulse: { x: 0, y: 0, z: 0 } });
   };
-  touch(6);
-  expect(each.mode).toBe('clip');
-  expect(each.health).toBeLessThan(100);
-  street.run(6);
-  expect(each.mode).not.toBe('clip');
-  touch(25);
-  street.run(4);
+  // The health system takes hold of them first.
+  person.held = true;
+  hurt(20);
+  street.run(1);
+  expect(each.mode).toBe('held');
+  person.held = false;
+  each.person.onRelease?.({ feet: each.position.clone(), heading: 0 });
+  expect(each.mode).toBe('flee');
+  street.run(1);
+  expect(each.speed).toBeGreaterThan(2);
+  person.held = true;
+  hurt(200);
+  street.run(1);
   expect(each.mode).toBe('dead');
-  expect(deaths).toEqual(['collision']);
 });
 
 test('some of those who are hit fight back and others run', async () => {
@@ -139,7 +148,7 @@ test('some of those who are hit fight back and others run', async () => {
     // Whoever does it stands next to them.
     const foe = street.world.createEntity();
     street.world.attach(foe, 'transform', { position: each.position.clone().add({ x: 1, y: 0, z: 0 }) } as never);
-    each.applyDamage({ amount: 8, type: 'melee', source: foe, point: each.position, impulse: at });
+    street.world.get(each.entity, 'damageable')?.applyDamage({ amount: 8, type: 'melee', source: foe, point: each.position, impulse: at });
     modes.add(each.mode);
   }
   expect([...modes].sort()).toEqual(['fight', 'flee']);
@@ -207,4 +216,63 @@ test('people get up from a bench on the side that they face', async () => {
     }
   });
   expect(sitters.every(({ each }) => each.mode !== 'busy' && each.mode !== 'rise')).toBe(true);
+});
+
+/** Upper Dock Street at Old Green, where the player starts. Traffic does not stop for anyone there. */
+const START = { x: -0.7, y: 1.12, z: 30 };
+
+test('people walk round a player who stands still, and wait on the pavement in places of their own', async () => {
+  street = await openStreet(START.x, START.z);
+  const { people, town } = street;
+  town.player.copy(START);
+  for (let i = 0; i < 90; i++) street.add();
+  street.run(3);
+  const number = newport.crossings.findIndex(({ id }) => id === 'upper-dock-street/from');
+  const path = newport.paths.find(({ crossing }) => crossing === number);
+  const [a, b] = [path?.points[0], path?.points.at(-1)];
+  if (!a || !b) throw new Error('no such crossing');
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  // Nobody can cross for the first minute.
+  const free = town.canCross.bind(town);
+  let shut = true;
+  town.canCross = (...of) => !(shut && of[0] === number) && free(...of);
+  const beats = new Map<Pedestrian, number>();
+  let [touching, onRoad, together, most] = [0, 0, 0, 0];
+  const look = (): void => {
+    const waiting = people.filter(({ mode, position }) => mode === 'wait' && apart(position, START) < 25);
+    most = Math.max(most, waiting.length);
+    for (const each of people) if (each.person.solid && each.kind !== 'sit' && apart(each.position, START) < 0.55) touching++;
+    for (const [i, each] of waiting.entries()) {
+      const { position } = each;
+      const along = ((position.x - a[0]) * (b[0] - a[0]) + (position.z - a[2]) * (b[2] - a[2])) / long;
+      // The kerb is 0.7 m from each end.
+      if (along > 1.1 && along < long - 1.1) onRoad++;
+      // They may shuffle for a moment to find it.
+      beats.set(each, waiting.slice(i + 1).some((other) => apart(other.position, position) < 0.4) ? (beats.get(each) ?? 0) + 1 : 0);
+      if ((beats.get(each) ?? 0) > 45) together++;
+    }
+  };
+  street.run(60, look);
+  expect(most).toBeGreaterThan(5);
+  expect({ touching, onRoad, together }).toEqual({ touching: 0, onRoad: 0, together: 0 });
+  // Those who waited get across afterwards.
+  shut = false;
+  let crossed = 0;
+  street.run(20, () => { crossed = Math.max(crossed, people.filter(({ crossing }) => crossing === number).length); });
+  expect(crossed).toBeGreaterThan(3);
+});
+
+test('people cross in front of a car that has stopped for them, but not through it', async () => {
+  street = await openStreet(START.x, START.z);
+  const { town } = street;
+  const number = newport.crossings.findIndex(({ id }) => id === 'upper-dock-street/from');
+  const [from, to] = [{ x: -2.31, y: 1.06, z: 29.87 }, { x: -10.7, y: 1.18, z: 27.98 }];
+  const car: Car = { entity: 6000 as EntityId, x: -5, y: 1.1, z: 0, ax: 0.22, az: 0.976, vx: 0, vz: 0, speed: 0, halfLength: 2.2, halfWidth: 0.9, driver: PLAYER };
+  town.cars.near.push(car);
+  // Its front is 1.4 m from the line that they walk along, or on it.
+  Object.assign(car, { x: -5.6 - 3.6 * car.ax, z: 29.1 - 3.6 * car.az });
+  expect(town.canCross(number, from, to, 1.4, 1)).toBe(true);
+  Object.assign(car, { x: -5.6 - 2 * car.ax, z: 29.1 - 2 * car.az });
+  expect(town.canCross(number, from, to, 1.4, 1)).toBe(false);
+  town.cars.near.length = 0;
 });
