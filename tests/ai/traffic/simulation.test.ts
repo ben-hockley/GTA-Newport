@@ -6,10 +6,12 @@ import { Reactions } from '../../../src/ai/traffic/reactions.ts';
 import type { EntityId, World } from '../../../src/engine/contracts.ts';
 import { createNetwork, overlap, randomFrom, Town, Watcher } from './town.ts';
 
-const network: Network = createNetwork();
+/** A new one for each test, because its lanes know the cars on them. */
+let network: Network = createNetwork();
 let town: Town | undefined;
 
 async function open(seed = 1): Promise<Town> {
+  network = createNetwork();
   town = await Town.create(network, seed);
   return town;
 }

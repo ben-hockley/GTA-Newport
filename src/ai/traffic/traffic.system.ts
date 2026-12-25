@@ -26,7 +26,7 @@ const SOLID = queryGroups('static');
 /** Metres from the camera within which drivers mind people. */
 const PEOPLE_REACH = 110;
 /** The hours when cars have their lights on, and the visibility in metres below which they do too. */
-const [DAWN, DUSK, MURK] = [7.4, 17.2, 900];
+const [DAWN, DUSK, MURK] = [7.4, 16.4, 900];
 
 function randomFrom(seed: number): () => number {
   let state = seed >>> 0;

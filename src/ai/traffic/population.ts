@@ -197,6 +197,8 @@ export class Population {
     const away = Math.hypot(start.x - view.x, start.z - view.z);
     if (away < (filling ? 14 : NEAR) || (filling && away > this.#around)) return false;
     const busy = start.busy * rush(start.through ? 'trunk' : 'residential', this.hours);
+    // More of them close by, where the player looks first.
+    if (filling && this.#random() < (away / this.#around) * 0.75) return false;
     if (this.#random() * this.#busiest > busy) return false;
     const speed = this.#speedAt(start);
     if (!this.#hasRoom(start, speed)) return false;
