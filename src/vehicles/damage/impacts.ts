@@ -70,7 +70,10 @@ export class Impacts {
     let trace = this.#traces.get(car);
     if (!trace) this.#traces.set(car, (trace = new Trace()));
     if (kinematic || body.isSleeping()) {
-      trace.known = false;
+      // What sleeps stands still, and may be hit in the next step.
+      trace.known = !kinematic;
+      trace.velocity.set(0, 0, 0);
+      trace.spin.set(0, 0, 0);
       trace.since = -1;
       return;
     }

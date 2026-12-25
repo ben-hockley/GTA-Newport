@@ -290,6 +290,8 @@ export class DamagedCar implements Damageable {
       if (reach < 0 || moved.copy(from).addScaledVector(along, reach).distanceTo(place.set(hip.x, clamp(y + along.y * reach, hip.y + 0.3, hip.y + 0.72), hip.z)) > HEAD) continue;
       const head = y + along.y * reach > hip.y + 0.56;
       target.applyDamage({ amount: amount * 0.75, type, source, point, impulse, bodyPart: head ? 'head' : 'torso' });
+      const { player, events } = this.#world;
+      if (amount > 0 && source === player && occupant !== player) events.emit('crime', { type: target.health <= 0 ? 'murder' : 'assault', offender: player, victim: occupant, position: point });
       break;
     }
   }

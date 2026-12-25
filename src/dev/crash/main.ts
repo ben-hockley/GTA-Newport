@@ -58,7 +58,7 @@ const BOXES: readonly (readonly [MaterialName, readonly [number, number, number]
 ];
 /** Where the camera is and looks, from what happens. */
 const VIEWS: Readonly<Record<string, readonly [at: readonly [number, number, number], to: readonly [number, number, number], fov: number]>> = {
-  front: [[3.4, 1.8, 0.35], [-0.1, 0.65, 1.7], 55],
+  front: [[4.3, 2, 0.5], [0, 0.6, 1.3], 55],
   side: [[6, 1.7, 0.8], [0, 0.8, 0.5], 45],
   left: [[-4.6, 1.9, -1.4], [0, 0.7, 0.8], 48],
   nose: [[1.9, 1.5, -4.4], [0, 0.6, -0.8], 45],

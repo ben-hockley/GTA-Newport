@@ -294,6 +294,7 @@ function createMaterial(noise: Data3DTexture): MeshBasicNodeMaterial {
   const strength = max(picture.r, max(picture.g, picture.b));
   material.maskNode = max(picture.a, strength).greaterThan(0.006);
   // The street behind keeps its normals. Light of its own is not darkened by the corners behind it.
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- as above
   material.mrtNode = mrt({ normal: vec4(0), velocity: vec4(sceneVelocity, 1, strength) });
   return material;
 }

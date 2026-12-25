@@ -172,6 +172,9 @@ class Traffic implements System, Surroundings {
         if (car && seat === 0 && drivers.carOf(occupant) !== car) simulation.forget(car);
       }),
       events.on('death', ({ entity }) => {
+        // Shot through the window: the car rolls to a stop with them in it.
+        const seat = drivers.carOf(entity);
+        if (seat) simulation.giveUp(seat);
         const car = simulation.of(entity);
         if (!car) return;
         // Nobody survives that in the car.
