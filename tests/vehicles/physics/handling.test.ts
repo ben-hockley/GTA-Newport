@@ -13,11 +13,11 @@ const get = (model: string): Handling => {
 
 describe.each([...HANDLING])('data/handling/%s.json', (_, handling) => {
   it('makes sense', () => {
-    const { size, cabin, clearance, wheelbase, centreOfMass, engine, gearbox, track, frontDrive, brakes } = handling;
+    const { size, cabin, clearance, wheelbase, centreOfMass, engine, gearbox, track, frontDrive, brakes, shift = 0 } = handling;
     expect(cabin.base).toBeGreaterThan(clearance + 0.2);
     expect(cabin.base).toBeLessThan(size.height - 0.2);
-    expect(Math.abs(cabin.front)).toBeLessThanOrEqual(size.length / 2);
-    expect(cabin.rear).toBeLessThanOrEqual(size.length / 2);
+    expect(shift - cabin.front).toBeLessThanOrEqual(size.length / 2);
+    expect(cabin.rear - shift).toBeLessThanOrEqual(size.length / 2);
     expect(wheelbase).toBeLessThan(size.length);
     expect(Math.max(track.front, track.rear)).toBeLessThan(size.width);
     for (const share of [centreOfMass.frontShare, frontDrive, brakes.frontShare]) {

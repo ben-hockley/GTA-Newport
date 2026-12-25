@@ -27,6 +27,8 @@ export class Car {
   readonly size: Size;
   /** Half its length. */
   readonly half: number;
+  /** From its middle to the end of whatever it pulls. The same as `half` for all but articulated lorries. */
+  readonly back: number;
   readonly temper: Temper;
   /** Spreads the work over the steps. */
   readonly number: number;
@@ -119,6 +121,7 @@ export class Car {
     this.vehicle = vehicle;
     this.size = size;
     this.half = size.length / 2;
+    this.back = size.back;
     this.temper = temper;
     this.number = number;
   }

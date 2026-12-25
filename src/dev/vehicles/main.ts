@@ -66,8 +66,10 @@ const lengthOf = (model: ModelName): number => HANDLING.get(model)?.size.length 
 const PLACES = new Map<ModelName, number>();
 let back = -8;
 for (const model of MODELS) {
+  // The trailer comes with its lorry.
+  if (model === 'trailer') continue;
   PLACES.set(model, back - lengthOf(model) / 2);
-  back -= lengthOf(model) + 2.2;
+  back -= lengthOf(model) + (model === 'articulated-lorry' ? 10 : 2.2);
 }
 
 /** The views are made for cars. They move closer for something smaller, and away from something longer. */
@@ -136,7 +138,9 @@ class Parked implements System {
   readonly cars = new Map<ModelName, Vehicle>();
 
   init(world: World): void {
-    for (const model of MODELS) this.cars.set(model, vehicles.spawn(model, { x: PLACES.get(model) ?? 0, y: ROAD, z: KERB_LANE }, HEADING));
+    for (const [model, x] of PLACES) this.cars.set(model, vehicles.spawn(model, { x, y: ROAD, z: KERB_LANE }, HEADING));
+    const trailer = this.cars.get('articulated-lorry')?.trailer;
+    if (trailer) this.cars.set('trailer', trailer);
     world.camera.pushView({
       update: (camera) => {
         const car = this.cars.get(shown.car);

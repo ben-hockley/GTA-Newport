@@ -133,7 +133,7 @@ export class Boarding {
   readonly #consider = (_: Drivable, entity: EntityId): void => {
     const vehicle = vehicles.of(entity);
     const actor = this.#actor;
-    if (!vehicle || !actor || !isModel(vehicle.model)) return;
+    if (!vehicle || !actor || vehicle.pulledBy || !isModel(vehicle.model)) return;
     const cost = this.#rate(actor, vehicle);
     if (cost < this.#cost) [this.#cost, this.#nearest] = [cost, vehicle];
   };

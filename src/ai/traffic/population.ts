@@ -212,7 +212,14 @@ export class Population {
       if (framed ? away < FAR && !view.hides(start.x, start.y, start.z) : away > Math.min(UNSEEN, this.#around)) return false;
     }
     const { track, s, district } = start;
-    this.#simulation.add(this.#pick(district, track.limit >= MAIN_ROAD), track, s, speed);
+    const model = this.#pick(district, track.limit >= MAIN_ROAD);
+    // A trailer needs room behind its lorry too, on the same straight piece of road.
+    const { back, length } = SIZES.get(model) ?? { back: 0, length: 0 };
+    if (back > length && (s < back + 2 || !this.#hasRoom(start, speed + back))) {
+      if (this.#late.length < MOST_LATE) this.#late.push(model);
+      return false;
+    }
+    this.#simulation.add(model, track, s, speed);
     this.#driving++;
     this.#maybePark(track, s, away);
     return true;
@@ -239,8 +246,8 @@ export class Population {
 
   #hasRoom({ track, x, y, z }: Start, speed: number): boolean {
     const { cars, things } = this.#simulation;
-    for (const { vehicle: { position }, v, mood } of cars) {
-      const room = mood === 'parked' ? 0 : Math.abs(position.y - y) > 4 ? 0 : 11 + speed * 1.3 + v * 0.6;
+    for (const { vehicle: { position }, v, mood, half, back } of cars) {
+      const room = mood === 'parked' ? 0 : Math.abs(position.y - y) > 4 ? 0 : 11 + back - half + speed * 1.3 + v * 0.6;
       if ((position.x - x) ** 2 + (position.z - z) ** 2 < room * room) return false;
     }
     for (let i = 0; i < things.count; i++) {

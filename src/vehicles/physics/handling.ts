@@ -17,6 +17,15 @@ export interface Handling {
   clearance: number;
   /** The upper box: where it starts and ends along z, with the front negative, and how high up it begins. */
   cabin: { front: number; rear: number; base: number };
+  /** Where the middle of the lower box is along z, if that is not midway between the axles. */
+  shift?: number;
+  /** A third box that hangs below the lower one, down to `low`: the wheels, legs and guards under a trailer. */
+  skirt?: { front: number; rear: number; low: number };
+  /**
+   * The coupling between the halves of an articulated lorry. `load` is what rests on it, in kilograms. The half that pulls
+   * names its `trailer`, another file here, which comes and goes with it. Both files give the same `load`.
+   */
+  hitch?: { z: number; height: number; load: number; trailer?: string };
   wheelbase: number;
   /** Distance between the left and right wheels. */
   track: Axles;

@@ -7,7 +7,7 @@ import { collisionGroups } from '../../../src/engine/layers.ts';
 import type { MeshBuilder } from '../../../src/world/roads/mesh.ts';
 import { controls, lean, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry'] as const;
 const lanes = new Map(nav.lanes.map((lane) => [lane.id, lane]));
 
 function addRoads(physics: RAPIER.World, mesh: MeshBuilder): void {
@@ -91,7 +91,7 @@ describe('on the roads of Newport', () => {
     const aim = new Vector3();
     ground.run(500, (time) => {
       const distanceTo = (i: number): number => line[i]?.at.distanceTo(own) ?? Infinity;
-      own.copy(car.position).addScaledVector(forward, long ? 2.6 : 0);
+      own.copy(car.position).addScaledVector(forward, long ? car.handling.wheelbase / 2 : 0);
       while (near < line.length - 1 && distanceTo(near + 1) <= distanceTo(near)) near++;
       if (near > line.length - 12) return false;
       const ahead = line[Math.min(line.length - 1, near + Math.round(2 + car.speed * 0.28))];

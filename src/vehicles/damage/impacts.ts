@@ -5,7 +5,7 @@ import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import { effects } from '../../engine/effects.ts';
 import { Layer } from '../../engine/layers.ts';
 import type { Crash, DamagedCar } from './car.ts';
-import { BUMP, dentDepth } from './rules.ts';
+import { BUMP, dentDepth, endsOf } from './rules.ts';
 
 /** A crash takes a few steps. All that happens within this many counts as one. */
 const STEPS = 3;
@@ -159,6 +159,7 @@ export class Impacts {
   #finish(car: DamagedCar, { low, high, change: total, turned, other }: Trace): void {
     const { vehicle } = car;
     const { size } = vehicle.handling;
+    const [front, rear] = endsOf(vehicle.handling);
     // A blow off the middle turns it instead of stopping it.
     const strength = total.length() + Math.min(6, turned) * size.length * 0.16;
     if (strength < BUMP || low.x === Infinity) return;
@@ -168,7 +169,7 @@ export class Impacts {
     if (way.lengthSq() < 0.04) return;
     way.normalize();
     // To the skin of the car: the contacts lie anywhere between the two.
-    this.#toSkin(low, high, way, size);
+    this.#toSkin(low, high, way, size.width, front, rear);
     this.#crash.low.copy(low);
     this.#crash.high.copy(high);
     this.#crash.change = strength;
@@ -184,9 +185,9 @@ export class Impacts {
     if (found) found.velocity.copy(vehicle.body.linvel());
   }
 
-  #toSkin(low: Vector3, high: Vector3, way: Readonly<Vec3>, { width, length }: { width: number; length: number }): void {
+  #toSkin(low: Vector3, high: Vector3, way: Readonly<Vec3>, width: number, front: number, rear: number): void {
     if (Math.abs(way.z) > Math.abs(way.x)) {
-      const end = (-Math.sign(way.z) * length) / 2;
+      const end = way.z > 0 ? front : rear;
       if (way.z > 0) low.z = Math.min(low.z, end);
       else high.z = Math.max(high.z, end);
       // Only as deep as what stands out.

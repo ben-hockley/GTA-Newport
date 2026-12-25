@@ -1,0 +1,36 @@
+{
+  "name": "Severn Hafren trailer",
+  "seats": 0,
+  "mass": 9000,
+  "size": { "length": 10.25, "width": 2.5, "height": 3.9 },
+  "shift": -2.5,
+  "clearance": 1.12,
+  "cabin": { "front": -7.55, "rear": 2.55, "base": 1.6 },
+  "skirt": { "front": -4.4, "rear": 2.5, "low": 0.45 },
+  "hitch": { "z": -6.4, "height": 1.2, "load": 2700 },
+  "wheelbase": 1.3,
+  "track": { "front": 2.1, "rear": 2.1 },
+  "wheelRadius": 0.5,
+  "centreOfMass": { "height": 1.5, "frontShare": 0.5 },
+  "suspension": {
+    "frequency": { "front": 1.5, "rear": 1.5 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.13,
+    "antiRoll": { "front": 0.2, "rear": 0.2 },
+    "rollCentre": 0.35
+  },
+  "tyres": {
+    "grip": { "front": 0.72, "rear": 0.8 },
+    "peakSlip": 9,
+    "slide": 0.82,
+    "loadSensitivity": 0.1
+  },
+  "engine": { "torque": [[600, 0], [2500, 0]], "idle": 600, "redline": 2400, "inertia": 0.1, "braking": 0 },
+  "gearbox": { "gears": [7.0, 3.7, 2.35, 1.6, 1.12, 0.8], "reverse": 6.0, "final": 4.6, "shiftSeconds": 0.5 },
+  "frontDrive": 0,
+  "brakes": { "torque": 24000, "frontShare": 0.5, "handbrake": 12000, "antiLock": true },
+  "steering": { "lock": 0, "speed": 80, "slip": 1.0, "assist": 0 },
+  "dragArea": 2,
+  "airControl": 0
+}

@@ -4,11 +4,11 @@ import { FIXED_STEP } from '../../../src/engine/loop.ts';
 import type { RoadVehicle } from '../../../src/vehicles/physics/vehicle.ts';
 import { controls, drift, KMH, lean, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry'] as const;
 /** Degrees that they lean at least in a bend, for those that are built to stay flat. */
-const FIRM: Readonly<Record<string, number>> = { 'sports': 2.2, 'hot-hatch': 2.4, 'police-car': 3, 'bus': 2, 'double-decker': 2, 'box-lorry': 2, 'flatbed': 1.8 };
+const FIRM: Readonly<Record<string, number>> = { 'sports': 2.2, 'hot-hatch': 2.4, 'police-car': 3, 'bus': 2, 'double-decker': 2, 'box-lorry': 2, 'flatbed': 1.8, 'articulated-lorry': 1.8 };
 /** Too long and heavy to spin round: their tail only steps out, by this many degrees at least. */
-const HEAVY: Readonly<Record<string, number>> = { 'bus': 12, 'double-decker': 12, 'box-lorry': 20, 'flatbed': 20 };
+const HEAVY: Readonly<Record<string, number>> = { 'bus': 12, 'double-decker': 12, 'box-lorry': 20, 'flatbed': 20, 'articulated-lorry': 20 };
 const ORIGIN = { x: 0, y: 0, z: 0 };
 
 async function moving(model: string, speed: number, surface = 'asphalt'): Promise<{ ground: ProvingGround; car: RoadVehicle }> {

@@ -5,7 +5,7 @@ import { collisionGroups, Layer } from '../../../src/engine/layers.ts';
 import { FIXED_STEP } from '../../../src/engine/loop.ts';
 import { controls, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car', 'bus', 'double-decker', 'box-lorry', 'flatbed', 'articulated-lorry'] as const;
 
 /** As the player and pedestrians make theirs, in `src/characters/player/body.ts` and `src/characters/people/body.ts`. */
 function person({ physics }: ProvingGround, x: number, z: number): RigidBody {

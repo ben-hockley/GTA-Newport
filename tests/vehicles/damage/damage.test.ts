@@ -87,7 +87,7 @@ describe('a crash', () => {
   });
 });
 
-describe.each(MODELS)('the %s', (model) => {
+describe.each(MODELS.filter((name) => name !== 'trailer'))('the %s', (model) => {
   it('dents and loses parts in crashes, burns, blows up once and can be repaired', () => {
     yard.box([4, 1.5, 0.5], [0, 1.5, -9]);
     const { vehicle, car } = yard.spawn(model);
@@ -111,6 +111,29 @@ describe.each(MODELS)('the %s', (model) => {
     vehicles.repair(vehicle);
     expect(car.crush.whole).toBe(true);
     expect(Object.values(car.fittings.off).every((place) => place === undefined)).toBe(true);
+  });
+});
+
+describe('a trailer', () => {
+  it('dents at its tail, but neither burns nor blows up, and is repaired with its lorry', () => {
+    const { vehicle: lorry } = yard.spawn('articulated-lorry');
+    const trailer = lorry.trailer;
+    if (!trailer) throw new Error('it has no trailer');
+    yard.run(0.1);
+    const car = yard.world.get(trailer.entity, 'damageable') as DamagedCar;
+    // The tail is 10.5 m behind the middle of the lorry.
+    const { vehicle: van } = yard.spawn('van', 0, 16);
+    yard.launch(van, 20);
+    yard.run(0.8);
+    expect(dent(car, 0, 1.4, 2.6)).toBeGreaterThan(0.02);
+    expect(dent(car, 0, 1.4, -7.5)).toBe(0);
+    yard.hurt(trailer.entity, { amount: 5000, type: 'explosion' });
+    yard.run(8);
+    expect(car.burns).toBe(false);
+    expect(trailer.wrecked).toBe(false);
+    vehicles.repair(lorry);
+    expect(car.crush.whole).toBe(true);
+    expect(car.health).toBe(FULL);
   });
 });
 

@@ -36,6 +36,7 @@ Within about 55 m of the player, more when they drive fast, cars have full physi
 - They stop for whoever is in front of the bonnet. When someone stands there and both wait for each other, the driver sounds the horn after some seconds and edges forward at walking pace, so that people step aside. It does the same after 18 seconds of people who keep crossing. For the player that takes at least 25 seconds.
 - Some pull in to a bay and stay for a while.
 - Buses and lorries, which are those over 6.5 m, start on roads with a limit of 30 mph or more: those that come up for a side street wait for the next main road. They avoid side streets and corners that are too sharp for them, never go into a junction side by side, wait until no other is on a roundabout, and do not use bays. See `isLong` in `models.ts`.
+- A lorry with a trailer counts as one long vehicle that is longer behind its middle than in front (`back` in `models.ts`). A trailer that comes to stand across the road, such as after a jackknife, counts by itself as soon as its lorry is off its line.
 
 A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of trying to get round the same thing, it follows its line without physics for a few seconds, past whatever holds it up. It does so at walking pace, because people may stand there. This is the last resort: in a quarter of an hour of rush hour at Old Green it happens to about ten cars, and to more when the roundabout locks up.
 

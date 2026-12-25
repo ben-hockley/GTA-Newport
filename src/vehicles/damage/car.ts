@@ -7,7 +7,7 @@ import { CABINS } from '../interaction/cabins.ts';
 import type { RoadVehicle } from '../physics/vehicle.ts';
 import { isModel, LOOKS, type Pane, PANES } from '../visual/catalogue.ts';
 import { Crush } from '../visual/crush.ts';
-import { BLAST, BURNING, crashLoss, dentDepth, FULL, HARSH, JOLT, powerAt, STAGES } from './rules.ts';
+import { BLAST, BURNING, crashLoss, dentDepth, endsOf, FULL, HARSH, JOLT, powerAt, STAGES } from './rules.ts';
 import type { Fittings } from './fittings.ts';
 
 type Writable<T> = { -readonly [K in keyof T]: T[K] };
@@ -78,7 +78,9 @@ export class DamagedCar implements Damageable {
     this.fittings = fittings;
     this.#random = random;
     const { size, cabin } = vehicle.handling;
-    this.crush = new Crush({ width: size.width, height: size.height, length: size.length, cabin }, vehicle.entity);
+    // The grid lies evenly round the axles, so for a trailer it goes past the tail.
+    const [front, rear] = endsOf(vehicle.handling);
+    this.crush = new Crush({ width: size.width, height: size.height, length: Math.max(-front, rear) * 2, cabin }, vehicle.entity);
   }
 
   get burns(): boolean {
@@ -127,7 +129,8 @@ export class DamagedCar implements Damageable {
     const { type, source } = hit;
     if (source !== null || type === 'explosion') this.#blame = source;
     // A crash or a bullet sets it on fire, and only the fire blows it up. Everyone has a moment to get out.
-    const least = type === 'fire' || type === 'explosion' ? 0 : Math.min(this.health, STAGES.burns * 0.99);
+    // A trailer has nothing that burns.
+    const least = this.vehicle.pulledBy ? Math.min(this.health, STAGES.smokes) : type === 'fire' || type === 'explosion' ? 0 : Math.min(this.health, STAGES.burns * 0.99);
     const before = this.health;
     this.health = Math.max(least, before - harm);
     if (this.health < 0.5) this.health = 0;
@@ -148,7 +151,7 @@ export class DamagedCar implements Damageable {
 
   #isEngine({ y, z }: Readonly<Vec3>): boolean {
     const { cabin } = this.vehicle.handling;
-    return z < cabin.front + 0.1 && y < cabin.base + 0.12;
+    return !this.vehicle.pulledBy && z < cabin.front + 0.1 && y < cabin.base + 0.12;
   }
 
   /** Metal, glass, lamps and tyres of a crash. */
@@ -159,9 +162,9 @@ export class DamagedCar implements Damageable {
     this.crush.hit({ low: from, high: to, way: into, depth, reach: 0.5 + depth * 1.1 + Math.min(0.35, across * 0.2) });
     this.#follow(change);
     const middle = place.set((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2);
-    const { length } = this.vehicle.handling.size;
+    const [front, rear] = endsOf(this.vehicle.handling);
     const point = this.toWorld(middle, new Vector3());
-    this.lose(crashLoss(change, (middle.z * 2) / length), { amount: change, type: 'collision', source, point, impulse: NO_PUSH });
+    this.lose(crashLoss(change, (middle.z * 2 - front - rear) / (rear - front)), { amount: change, type: 'collision', source, point, impulse: NO_PUSH });
     if (change < JOLT) return;
     for (const occupant of this.vehicle.occupants) {
       if (occupant === null) continue;
@@ -174,12 +177,13 @@ export class DamagedCar implements Damageable {
     const { crush, vehicle } = this;
     const { size, cabin, wheelbase, track } = vehicle.handling;
     const bent = (x: number, y: number, z: number): number => crush.at(about.set(x, y, z), moved).length();
-    const [side, end] = [size.width / 2, size.length / 2];
+    const side = size.width / 2;
+    const [front, rear] = endsOf(vehicle.handling);
     for (let i = 0; i < 4; i++) {
       const left = i % 2 === 0 ? -1 : 1;
-      if (!this.lamps[i] && bent(left * side * 0.75, 0.68, i < 2 ? -end : end) > LAMP) {
+      if (!this.lamps[i] && bent(left * side * 0.75, 0.68, i < 2 ? front : rear) > LAMP) {
         this.lamps[i] = true;
-        this.#scatter(place.set(left * side * 0.75, 0.68, i < 2 ? -end : end), 7);
+        this.#scatter(place.set(left * side * 0.75, 0.68, i < 2 ? front : rear), 7);
       }
       const gauge = (i < 2 ? track.front : track.rear) / 2;
       if (!vehicle.flat[i] && bent(left * gauge, 0.3, (i < 2 ? -wheelbase : wheelbase) / 2) > PUNCTURE) this.puncture(i);
@@ -197,7 +201,7 @@ export class DamagedCar implements Damageable {
       return moved.z;
     };
     vehicle.bend = clamp((back(track.front / 2) - back(-track.front / 2)) * 0.32, -0.075, 0.075);
-    vehicle.crumple(this.#pushedIn(-end, cabin.base), this.#pushedIn(end, cabin.base));
+    vehicle.crumple(this.#pushedIn(front, cabin.base), this.#pushedIn(rear, cabin.base));
     this.fittings.strain(crush, vehicle, this.#random);
     this.version++;
   }
@@ -313,12 +317,13 @@ export class DamagedCar implements Damageable {
 
   /** The side that faces a blast. */
   #blowIn(at: Readonly<Vec3>, into: Vector3, amount: number): void {
-    const { width, height, length } = this.vehicle.handling.size;
+    const { width, height } = this.vehicle.handling.size;
+    const [front, rear] = endsOf(this.vehicle.handling);
     into.y *= 0.3;
     if (into.lengthSq() < 1e-6) return;
     into.normalize();
-    Object.assign(low, { x: clamp(at.x - 0.7, -width / 2, width / 2), y: height * 0.2, z: clamp(at.z - 0.8, -length / 2, length / 2) });
-    Object.assign(high, { x: clamp(at.x + 0.7, -width / 2, width / 2), y: height * 0.8, z: clamp(at.z + 0.8, -length / 2, length / 2) });
+    Object.assign(low, { x: clamp(at.x - 0.7, -width / 2, width / 2), y: height * 0.2, z: clamp(at.z - 0.8, front, rear) });
+    Object.assign(high, { x: clamp(at.x + 0.7, -width / 2, width / 2), y: height * 0.8, z: clamp(at.z + 0.8, front, rear) });
     this.crush.hit({ low, high, way: into, depth: clamp(amount / 700, 0.03, 0.32), reach: 0.9 });
     this.soot = Math.max(this.soot, Math.min(0.3, amount / 900));
     if (amount > 60) for (const pane of PANES) if (this.#random() < amount / 140) this.breakPane(pane, 2);

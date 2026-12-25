@@ -8,8 +8,8 @@ it is made of blocks.
 import numpy as np
 
 from body import Panel, Shape, cut_body
-from fittings import badge, grille, headlamp, lettering, on_flank, on_nose, on_plane, on_tail, plate, seat, steering_wheel, strip, twice, wheel, wiper
-from parts import blob, box, extruded, placed, soft_box, tube
+from fittings import badge, facing, grille, headlamp, lettering, on_flank, on_nose, on_plane, on_tail, plate, seat, steering_wheel, strip, twice, wheel, wiper
+from parts import blob, box, extruded, placed, quads, soft_box, tube
 from surface import both, either, end, grown, side
 
 on_right = lambda p: 0.3 - p[:, 0]
@@ -266,13 +266,14 @@ LORRY = {
     "height": 3.45,
 }
 TRACTOR = {
-    **LORRY, "length": 5.9, "half_width": 1.24, "wheelbase": 3.6, "wheel_radius": 0.5, "track": 1.05, "arch": (0.59, 0.59),
-    "half": [(-3.05, 1.13), (-2.75, 1.19), (-2.25, 1.24), (-0.8, 1.24)],
-    "swages": [([(-2.95, 1.56), (-0.8, 1.56)], 0.008, 0.02)],
-    "top": [(-3.05, 2.9), (-2.45, 3.06), (-1.8, 3.12), (-0.7, 3.1)],
-    "nose": [(0.35, -2.87), (0.6, -2.95), (1.2, -2.95), (1.6, -2.91), (2.7, -2.66), (3.2, -2.5)],
-    "tail": [(0.3, -0.85), (3.2, -0.85)],
-    "height": 3.15,
+    **LORRY, "length": 6.2, "half_width": 1.24, "wheelbase": 3.6, "wheel_radius": 0.5, "track": 1.05, "arch": (0.59, 0.59),
+    "half": [(-3.2, 1.13), (-2.9, 1.19), (-2.4, 1.24), (-0.95, 1.24)],
+    "section": [(0.4, 0.985), (0.8, 1.0), (1.72, 1.0), (2.35, 0.965), (2.95, 0.92)],
+    "swages": [([(-3.1, 1.66), (-0.95, 1.66)], 0.008, 0.02)],
+    "top": [(-3.2, 2.9), (-2.6, 3.06), (-1.95, 3.12), (-0.85, 3.1)],
+    "nose": [(0.35, -3.02), (0.6, -3.1), (1.3, -3.1), (1.72, -3.06), (2.65, -2.8), (3.2, -2.62)],
+    "tail": [(0.3, -1.0), (3.2, -1.0)],
+    "height": 3.15, "floor": 1.26,
 }
 
 
@@ -283,7 +284,7 @@ def cab(mesh, detail, spec, belt, high):
     rear = spec["tail"][0][1]
     ahead = -nose - 0.8
     screen = end([(0, belt - 0.02), (0.6, belt - 0.01, 0.3), (1.0 * spec["half_width"] / 1.15, belt + 0.04, 0.06), (0.93 * spec["half_width"] / 1.15, high + 0.03, 0.1), (0, high + 0.06)], 0.06, True, beyond=ahead)
-    start, stop = nose + 0.34, axle + 0.2
+    start, stop = nose + 0.34, nose + 1.75
     foot = spec["clearance"] + 0.2
     door = side([(start, foot), (axle - radius - 0.1, foot), (axle - radius + 0.04, 0.98, 0.1), (axle - 0.2, spec["wheel_radius"] + radius + 0.09, 0.15), (stop, spec["wheel_radius"] + radius + 0.09), (stop, high + 0.07), (start + 0.42, high + 0.07, 0.12), (start + 0.03, belt)], 0.05)
     glass = side([(start + 0.15, belt + 0.03), (stop - 0.09, belt + 0.03), (stop - 0.09, high - 0.01), (start + 0.48, high - 0.01, 0.08)], 0.05)
@@ -311,7 +312,7 @@ def cab(mesh, detail, spec, belt, high):
     bounds = ((-x, 0.2, nose - 0.15), (x, spec["top"][-2][1] + 0.15, rear + 0.15))
     cut_body(mesh, shape, panels, {"door-front": door}, bounds, size, detail)
 
-    floor = foot + 0.42
+    floor = spec.get("floor", foot + 0.42)
     if detail < 2:
         # Floor, engine tunnel, dash, seats, and a wall behind them.
         half = spec["half_width"] - 0.08
@@ -320,8 +321,8 @@ def cab(mesh, detail, spec, belt, high):
         front_z = nose + 0.28
         mesh.add("body", *extruded([(front_z, belt - 0.02), (front_z + 0.38, belt + 0.06), (front_z + 0.52, belt - 0.02), (front_z + 0.44, belt - 0.38), (front_z, belt - 0.6)], half - 0.04, 0, 45), "dash")
         for x in (0.6, -0.6):
-            mesh.add("body", *placed(seat(0.52, 0.66, 14, size=(0.035, 0.06)[detail]), (x, floor + 0.36, axle + 0.12)), "cloth")
-            mesh.add("body", *box((x, floor + 0.15, axle - 0.1), (0.36, 0.3, 0.4)), "trim")
+            mesh.add("body", *placed(seat(0.52, 0.66, 14, size=(0.035, 0.06)[detail]), (x, floor + 0.36, nose + 1.67)), "cloth")
+            mesh.add("body", *box((x, floor + 0.15, nose + 1.45), (0.36, 0.3, 0.4)), "trim")
         steering_wheel(mesh, "steer", (0.6, belt + 0.31, nose + 1.15), 38, 0.23, detail=detail)
         twice(mesh, "door-front-*", box(shape.on_side(stop - 0.14, belt - 0.13)[0] + (0.012, 0, 0), (0.035, 0.04, 0.17), 0.012), "trim")
         for x0 in (0.45, -0.25):
@@ -339,7 +340,7 @@ def cab(mesh, detail, spec, belt, high):
         low = shape.on_side(start + 0.06, belt + 0.05)[0] * (sign, 1, 1)
         head_ = np.array([at[0] + 0.2 * sign, (at[1] + low[1]) / 2, start - 0.1])
         sides = (6, 4, 3)[min(detail, 2)]
-        for corner, y in ((at, 0.3), (low, -0.3)):
+        for corner, y in ((at, 0.23), (low, -0.23)):
             mesh.add("body", *tube([corner - (0.03 * sign, 0, 0), head_ + (0, y, 0)], 0.014, sides), "trim")
         fine = (0.018, 0.04, 0.09)[min(detail, 2)]
         mesh.add("body", *blob(lambda p: soft_box(p, head_, (0.115, 0.27, 0.05), 0.04), head_ - (0.2, 0.4, 0.16), head_ + (0.2, 0.4, 0.16), fine), "trim")
@@ -398,7 +399,13 @@ def container(mesh, detail, half, low, high, front, rear, words):
     """A box for goods: smooth sides with bright edges, and two doors at the back with bars."""
     add = lambda shape, slot, lamp="none": mesh.add("body", *shape, slot, lamp)
     middle, length, y = (front + rear) / 2, rear - front, (low + high) / 2
-    add(box((0, y, middle), (half * 2 - 0.03, high - low - 0.03, length - 0.03)), "white")
+    add(box((0, y, middle), (half * 2 - 0.05, high - low - 0.03, length - 0.03)), "white")
+    size, words_y = (min(2.9, length * 0.62), y + 0.2) if length < 8 else (6.3, y + 0.34)
+    # The sides have vertices where the words begin and end, so that both are in the same shade.
+    rows = [low + 0.02, words_y - size / 7.2, words_y + size / 7.2, high - 0.02]
+    for sign in (-1, 1):
+        points = np.array([(sign * (half - 0.015), row, z) for row in rows for z in (front + 0.02, rear - 0.02)])
+        add(facing((points, np.tile((float(sign), 0.0, 0.0), (len(points), 1)), np.array(quads((len(rows), 2)))), (sign, 0, 0)), "white")
     for sign in (-1, 1):
         for edge in (low + 0.045, high - 0.035):
             add(box((sign * (half - 0.035), edge, middle), (0.07, 0.09 if edge < y else 0.07, length), 0.012), "alloy")
@@ -420,9 +427,9 @@ def container(mesh, detail, half, low, high, front, rear, words):
         # Small lamps along the lower edge.
         for z in np.arange(front + 0.4, rear - 0.2, 1.6):
             twice(mesh, "body", box((half + 0.004, low + 0.045, z), (0.014, 0.035, 0.09), 0.004), "amber")
-    size = min(2.9, length * 0.62)
+    # Further from the wall at a distance, where the two would flicker.
     for sign in (1, -1):
-        lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), y + 0.2, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), 0.004)
+        lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), words_y, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), (0.005, 0.014, 0.03)[min(detail, 2)])
 
 
 def box_lorry(mesh, detail):
@@ -486,5 +493,76 @@ def flatbed(mesh, detail):
     side_guard(mesh, 1.12, -1.0, axle - 0.75, detail)
     for sign in (1, -1):
         lettering(mesh, "body", "scaffolding", "sign-band", on_plane((sign * 1.194, low + 0.2, middle + length / 4), (0, 0, -sign), (0, 1, 0)), (1.6, 0.34), (1, 1), 0.006)
+    wheel(mesh, "wheel", LORRY_WHEEL, spec["wheel_radius"], 0.27, detail)
+    return spec
+
+
+PIN = 1.5
+
+
+def articulated_lorry(mesh, detail):
+    """Severn Hafren: pulls the trailer below, whose pin rests on the plate behind its cab."""
+    spec = TRACTOR
+    cab(mesh, detail, spec, 1.72, 2.52)
+    rear, axle = spec["length"] / 2, spec["wheelbase"] / 2
+    add = lambda shape, slot, lamp="none": mesh.add("body", *shape, slot, lamp)
+    chassis(mesh, detail, spec, -2.6, rear, 0.98, [axle])
+    # The plate that the trailer turns on, open to the back.
+    add(box((0, 1.06, PIN), (0.86, 0.14, 0.5), 0.02), "steel")
+    twice(mesh, "body", box((0.27, 1.13, PIN + 0.42), (0.26, 0.05, 0.5), 0.02), "steel")
+    # A tank, a box for the batteries, and the frame with the cables behind the cab.
+    for sign, slot in ((1, "alloy"), (-1, "trim")):
+        add(box((0.9 * sign, 0.74, 0.05), (0.56, 0.52, 1.15), 0.1), slot)
+    if detail < 2:
+        for z in (-0.3, 0.4):
+            add(box((0.9, 0.74, z), (0.59, 0.55, 0.05), 0.11), "steel")
+        add(box((0, 1.0, 0.1), (0.8, 0.03, 1.3)), "steel")
+        twice(mesh, "body", tube([(0.45, 1.0, -0.86), (0.45, 2.3, -0.86)], 0.025, (8, 5)[detail]), "steel")
+        add(tube([(-0.45, 2.28, -0.86), (0.45, 2.28, -0.86)], 0.025, (8, 5)[detail]), "steel")
+        for x, slot in ((-0.16, "red"), (0, "strip-yellow"), (0.16, "trim")):
+            add(tube([(x, 1.5, -0.9), (x, 1.32, -0.7), (x * 1.3, 1.25, -0.45), (x, 1.45, -0.72), (x, 2.2, -0.86)], 0.013, (6, 4)[detail]), slot)
+        # The exhaust goes up behind the cab.
+        add(tube([(-1.0, 0.9, -0.8), (-1.0, 3.2, -0.8)], 0.07, (12, 6)[detail]), "chrome")
+    # What leads the wind over the trailer.
+    roof = [(-2.05, 3.02), (-1.75, 3.3), (-1.35, 3.55), (-1.1, 3.62), (-1.1, 3.02)]
+    add(extruded(roof, 1.06, 0.02, 35), "paint")
+    # A visor of dark plastic over the screen, on two arms.
+    add(extruded([(-2.86, 2.56), (-3.02, 2.53), (-2.94, 2.7), (-2.8, 2.79)], 1.0, 0.02, 35), "trim")
+    wheel(mesh, "wheel", LORRY_WHEEL, spec["wheel_radius"], 0.27, detail)
+    return spec
+
+
+# Its middle is midway between its two axles. The pin is 6.4 m in front of that.
+TRAILER = {"length": 10.2, "half_width": 1.25, "wheelbase": 1.3, "wheel_radius": 0.5, "track": 1.05, "clearance": 1.12, "height": 3.9}
+
+
+def trailer(mesh, detail):
+    """A box on two axles, with legs that hold it up when nothing pulls it."""
+    spec = TRAILER
+    front, rear, low = -7.6, 2.6, 1.22
+    add = lambda shape, slot, lamp="none": mesh.add("body", *shape, slot, lamp)
+    chassis(mesh, detail, spec, -4.7, rear, low - 0.02, [-0.65, 0.65])
+    container(mesh, detail, 1.25, low, 3.9, front, rear, "logistics")
+    # Its haulier's colour all the way round, and the seams of the sheets on both sides of the words.
+    middle, length = (front + rear) / 2, rear - front
+    add(box((0, low + 0.29, middle), (2.48, 0.4, length - 0.02)), "paint")
+    add(box((0, low + 0.57, middle), (2.48, 0.07, length - 0.02)), "paint")
+    if detail < 2:
+        for z in (2.6, 3.75, 4.9):
+            for way in (-1, 1):
+                twice(mesh, "body", box((1.236, (low + 3.9) / 2, middle + way * z), (0.01, 3.7 - low, 0.05)), "alloy")
+    # The boards that long vehicles have at the back.
+    twice(mesh, "body", box((0.87, low + 0.24, rear + 0.012), (0.62, 0.24, 0.016)), "red")
+    twice(mesh, "body", box((0.87, low + 0.24, rear + 0.016), (0.54, 0.16, 0.016)), "strip-yellow")
+    add(box((0, low - 0.03, -6.3), (2.0, 0.06, 2.3), 0.01), "steel")
+    twice(mesh, "body", box((0.62, 0.78, -4.15), (0.13, 0.8, 0.13), 0.01), "steel")
+    twice(mesh, "body", box((0.62, 0.38, -4.15), (0.26, 0.04, 0.26), 0.01), "steel")
+    side_guard(mesh, 1.17, -3.8, -1.45, detail)
+    if detail < 2:
+        add(tube([(0, low, -6.4), (0, low - 0.1, -6.4)], 0.05, (12, 6)[detail]), "steel")
+        add(tube([(-0.62, 0.95, -4.15), (0.62, 0.95, -4.15)], 0.03, (8, 5)[detail]), "steel")
+        # Where the cables of the tractor go in.
+        add(box((0, low + 0.2, front - 0.012), (0.6, 0.2, 0.03), 0.01), "trim")
+        add(box((-0.9, 0.8, -3.0), (0.42, 0.36, 0.9), 0.03), "trim")
     wheel(mesh, "wheel", LORRY_WHEEL, spec["wheel_radius"], 0.27, detail)
     return spec

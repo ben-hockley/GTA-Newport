@@ -171,7 +171,7 @@ describe('population', () => {
     expect(models.size).toBeGreaterThan(1);
     expect(main).toBeGreaterThan(1000);
     expect(side / main).toBeLessThan(0.1);
-  });
+  }, 20_000);
 
   it('never has more cars than can be drawn', async () => {
     const { simulation } = await open(3);

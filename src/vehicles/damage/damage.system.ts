@@ -2,7 +2,7 @@ import type { Box3 } from 'three/webgpu';
 import { Object3D } from 'three/webgpu';
 import type { Drivable, EntityId, System, World } from '../../engine/contracts.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
-import { vehicles } from '../../engine/vehicles.ts';
+import { type Vehicle, vehicles } from '../../engine/vehicles.ts';
 import { RoadVehicle } from '../physics/vehicle.ts';
 import { isModel, type LoosePart } from '../visual/catalogue.ts';
 import { visuals } from '../visual/visuals.ts';
@@ -33,13 +33,15 @@ class VehicleDamage implements System {
         vehicles.repair = () => undefined;
       },
     ];
-    vehicles.repair = ({ entity }) => {
+    const repair = ({ entity, trailer }: Vehicle): void => {
       const known = this.#cars.get(entity);
       if (!known) return;
       known.car.repair();
       const look = visuals.of(known.car.vehicle);
       if (look) for (const door of Object.keys(look.smashed)) look.smashed[door as keyof typeof look.smashed] = false;
+      if (trailer) repair(trailer);
     };
+    vehicles.repair = repair;
   }
 
   fixedUpdate(dt: number): void {

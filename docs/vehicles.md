@@ -36,6 +36,7 @@ vehicles.remove(car.entity);
 - Set controls in a system that runs before `SystemOrder.vehicles + 50`. They stay until the next call.
 - A negative `throttle` brakes first and then reverses.
 - The origin is on the ground, midway between the axles.
+- `vehicles.spawn('articulated-lorry', …)` makes its trailer too: `trailer` on the lorry, and `pulledBy` on the trailer. Removing, moving, repairing or driving the lorry takes the trailer along. `trailer` alone is no vehicle to spawn.
 - A vehicle that stands still falls asleep and costs next to nothing. The throttle or a push wakes it.
 - On something that moves, such as the gondola of the Transporter Bridge, tyres, `speed` and standing still are measured against that. `velocity` is always the one in the world. A parked vehicle wakes when what it stands on sets off, and does not sleep until that stops. A body moved by hand needs `setNextKinematicTranslation` before `SystemOrder.vehicles + 50`, or vehicles lag behind it a little.
 
@@ -87,6 +88,8 @@ Rapier's `DynamicRayCastVehicleController` casts a ray down from each wheel and 
 2. The engine, clutch and gearbox (`drivetrain.ts`).
 3. One force per tyre (`tyre.ts`). Grip rises to a best slip angle and then falls. Pulling and braking use up grip that cornering needs. A wheel asked for too much lets go, and spins or locks.
 4. Drag, and a little control in the air.
+
+A trailer is a second vehicle on a ball joint, which `coupling.ts` looks after. `hitch` in the handling file says where the joint is and how much of the trailer's weight it carries. While the lorry only follows its line, the trailer is drawn along behind it.
 
 No tyre may push harder than it takes to stop the vehicle within the step. That is what keeps it still on a hill.
 
