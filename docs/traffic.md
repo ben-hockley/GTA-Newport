@@ -57,7 +57,6 @@ Police cars (#36) can drive with their own `Simulation` or, simpler, be added to
 ## Known limits
 
 - Only the hatchback, the saloon and the van drive about until #37 brings more.
-- Lines are written as subtitles until #38 brings voices.
 - Main roads outside the centre can be empty for a while, because the traffic gathers around junctions.
 - Buses do not run, and the bus lanes stay empty.
 - In the rush hour a few cars at Old Green get round the parked ones in Upper Dock Street only with the last resort above.

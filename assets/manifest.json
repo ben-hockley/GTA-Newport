@@ -5982,6 +5982,29 @@
           }
         ]
       }
+    },
+    {
+      "id": "voices",
+      "kind": "voices",
+      "source": {
+        "type": "download",
+        "page": "https://www.openslr.org/83/",
+        "files": [
+          {
+            "path": "welsh_english_female.zip",
+            "url": "https://www.openslr.org/resources/83/welsh_english_female.zip",
+            "sha256": "3c2465b9618e33f42c7d2ee753b54ae593714e758e236efcdd56c14c5bd89f1d"
+          },
+          {
+            "path": "welsh_english_male.zip",
+            "url": "https://www.openslr.org/resources/83/welsh_english_male.zip",
+            "sha256": "eaf8de0f8872bb647d5c159bb33713cfd58966bd59d733f5f399793778ea5058"
+          }
+        ]
+      },
+      "licence": "CC-BY-SA-4.0",
+      "author": "Voices from Google's recordings of English dialects (OpenSLR 83). Spoken by Chatterbox (Resemble AI, MIT); Welsh by Piper's bu_tts (Bangor University, CC-BY)",
+      "output": "assets/audio/voices"
     }
   ]
 }

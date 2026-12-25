@@ -1,0 +1,120 @@
+{
+  "speaker": "Passer-by",
+  "woman": false,
+  "roles": ["civilian", "dockWorker", "shopWorker", "security", "police", "armedPolice", "paramedic"],
+  "lines": {
+    "greet": [
+      "Alright, butt?",
+      "Alright, boss? Busy?",
+      "How's it going, mun? Keeping out of trouble?",
+      {"text": "Shwmae? Popeth yn iawn?", "english": "Alright? Everything okay?"},
+      {"text": "Morning, butt. Kettle's on somewhere.", "hours": [5, 11]},
+      {"text": "Alright, butt? Knocking off time, is it?", "hours": [16, 22]}
+    ],
+    "chat": [
+      "I've measured it twice and it's still the wrong wall.",
+      "He said it's a two man job. So I sent for two men.",
+      "It'll be done tomorrow. Which tomorrow, I couldn't tell you.",
+      "I'm not lazy, I'm on standby.",
+      "If it moves, oil it. If it don't, have a cuppa.",
+      "Gaffer wants it done yesterday. I was off yesterday."
+    ],
+    "phone": [
+      "I'm five minutes away. No, I am. Five Newport minutes.",
+      "I can't hear you, butt, I'm on a roof. I'm on break.",
+      "Have you tried hitting it? Hit it, then ring me back."
+    ],
+    "rain": [
+      {"text": "Can't work in this. Shame. Pub?", "rain": true},
+      {"text": "This isn't rain, butt. This is the sea coming to look for us.", "rain": true},
+      {"text": "Wet? I've been in drier rivers.", "rain": true}
+    ],
+    "gulls": [
+      "That gull's had more dinner breaks than me.",
+      "He's nicked my pasty! Oi! Come back here with that!",
+      "Give that bird a hard hat, he's here every day."
+    ],
+    "rugby": [
+      "I was a prop. Well, I held a door open.",
+      "You don't need a neck for rugby. Look at me."
+    ],
+    "place": [
+      {"text": "There's no weather like docks weather. It comes in sideways.", "near": "docks"},
+      {"text": "See that crane? I've had my dinner up there.", "near": "docks"},
+      {"text": "Every bolt in that bridge, my bamp tightened. Twice, if he was cross.", "near": "transporter"},
+      {"text": "Proper steel, that was. You could hear it from Bishton.", "near": "steelworks"},
+      {"text": "Match day in here, you can't get a pie for love nor money.", "near": "rodney"},
+      {"text": "I put that footbridge up. Well, I held the ladder.", "near": "station"}
+    ],
+    "bump": [
+      "Oi, oi! Mind out, butt!",
+      "You trying to tackle me, or what?",
+      "Easy, tiger! I'm carrying an injury!"
+    ],
+    "near": [
+      "Oi! Are you having a laugh?",
+      "I'll put that car through its own window!",
+      "That's a pedal, butt! The big one! Press it!"
+    ],
+    "hurt": [
+      "Oof! Is that all you've got?",
+      "You'll regret that when I gets up!"
+    ],
+    "crash": [
+      "Oi! Look what you've done to my car!",
+      "That's coming out of your pocket, that is!"
+    ],
+    "horn": [
+      "Alright, alright, keep your hair on!"
+    ],
+    "blocked": [
+      "Get out of the road, mun!",
+      "Come on, butt, some of us have got work to go to!"
+    ],
+    "theft": [
+      "Oi! My tools are in there!",
+      "Get out of my car, you cheeky beggar!"
+    ],
+    "panic": [
+      "Get down! Get down!",
+      "Leg it, boys!",
+      "Sod this, I'm off home!",
+      "Drop your tools! Run!"
+    ],
+    "gunpoint": [
+      "Alright, butt, alright. Nobody needs to be a hero."
+    ],
+    "fight": [
+      "Right then, butt. Let's have you."
+    ],
+    "gawp": [
+      "That's going to need more than gaffer tape.",
+      "Well, that's not up to code."
+    ],
+    "body": [
+      "Stand back! Give them some room!"
+    ],
+    "police": [
+      "Yeah, police. Bring a van. Bring two vans."
+    ],
+    "warn": [
+      "Oi! This is private property. Out you go, now.",
+      "You can't be in here, mate. Back the way you came.",
+      "Site staff only! You need to leave."
+    ],
+    "insist": [
+      "I won't tell you again. Leave, or I'm calling the police.",
+      "Last chance, butt. Off the site, or I ring the police."
+    ],
+    "report": [
+      "Police, please. I've got a trespasser on site.",
+      "Right, that's it. I'm on to the police."
+    ],
+    "arrest": [
+      "Police! Stand still and put your hands up!",
+      "Hands where I can see them, butt!",
+      "Stop there! You're nicked!",
+      "Don't make me run, butt, I've just had my dinner!"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "speaker": "Pensioner",
+  "woman": false,
+  "roles": ["pensioner"],
+  "lines": {
+    "greet": [
+      "Alright, butt? Still here, I see. Me too.",
+      "How do. Tidy day for standing about.",
+      {"text": "Morning, butt. Been up since four, I have.", "hours": [5, 11]},
+      {"text": "Evening, butt. Past my bedtime, this is.", "hours": [18, 24]},
+      {"text": "Shwmae, butt!", "english": "Alright, mate!"}
+    ],
+    "chat": [
+      "This was all docks once. And that was all other docks.",
+      "I had a trial for Wales, I did. Snooker.",
+      "You could go out with a pound and come home with a wardrobe.",
+      "I'm not saying it was better. It was cheaper and there was more of it.",
+      "Doctor says walk more. So I walked out.",
+      "Forty years at the steelworks and I still can't boil an egg.",
+      "Don't get me started. No, go on, get me started."
+    ],
+    "phone": [
+      "I can't see you. It's a phone, mun, not a telly.",
+      "Tell your nan I'm in the library. No, the quiet one.",
+      "How do I turn this off? Hello? How do I turn you off?"
+    ],
+    "rain": [
+      {"text": "Good for the leeks, this.", "rain": true},
+      {"text": "I've seen the Usk drier than this pavement.", "rain": true},
+      {"text": "It'll clear up by June, butt.", "rain": true}
+    ],
+    "gulls": [
+      "That bird's got my chips, and my respect.",
+      "There's gulls here bigger than my first car.",
+      "Don't feed him. He'll bring his brothers."
+    ],
+    "rugby": [
+      "He dropped that ball in 1974, and I haven't forgiven him.",
+      "Backs, forwards, it don't matter. It's all about the pasty.",
+      {"text": "Cymru am byth!", "english": "Wales for ever!"}
+    ],
+    "place": [
+      {"text": "Best seat in the house, that wall. Free, too, till they noticed.", "near": "rodney"},
+      {"text": "I waited here for the London train once. Still waiting, in a way.", "near": "station"},
+      {"text": "Planted that tree, I did. Well, I leaned on it.", "near": "belle"},
+      {"text": "Eighteen holes! You'd think they'd have filled them in by now.", "near": "celtic"},
+      {"text": "There's Romans buried under here. Lovely plumbing, they had.", "near": "caerleon"},
+      {"text": "I helped paint that Transporter Bridge. You finish one end and it's Tuesday.", "near": "transporter"}
+    ],
+    "bump": [
+      "Oi! Watch the ribs, butt!",
+      "Good job I'm built like a coal shed!",
+      "In my day we said sorry first, then barged you!"
+    ],
+    "near": [
+      "What are you, blindfolded? Use the brake!",
+      "You daft beggar! I've only got the one pair of legs!",
+      "Is that your driving, or are you having a sneeze?"
+    ],
+    "hurt": [
+      "I've had harder slaps off my pension book!",
+      "Ow! That was my good side!"
+    ],
+    "crash": [
+      "You've bent it! That's a classic, that is! It's older than you!",
+      "Well, that's the bumper gone. It went to Barry with me, that bumper."
+    ],
+    "horn": [
+      "Beep all you like, butt, I've turned my ears down!"
+    ],
+    "blocked": [
+      "Come on, mun! I've got a pie going cold!",
+      "Is this a road or a museum?"
+    ],
+    "theft": [
+      "Oi! That's my motor! It pulls to the left, mind!",
+      "You won't get far, butt! There's no petrol in it!"
+    ],
+    "panic": [
+      "Leg it! Well, hobble it!",
+      "Take cover, boys! I've done this before!",
+      "I'm too old to die young! Run!",
+      "Every man for himself, and me first!"
+    ],
+    "gunpoint": [
+      "Easy, butt. I've got a bus pass and forty pence."
+    ],
+    "fight": [
+      "Come on then! I boxed for the docks!"
+    ],
+    "gawp": [
+      {"text": "I've seen some things in Newport, but never before dinner.", "hours": [6, 13]},
+      "Budge up, I can't see."
+    ],
+    "body": [
+      "Nobody gets up from that, butt."
+    ],
+    "police": [
+      "Hello, police? Yes, I'll hold. I've been holding since 1998."
+    ]
+  }
+}

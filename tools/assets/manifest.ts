@@ -126,6 +126,8 @@ export function checkEntries({ assets }: Manifest): string[] {
       if (!(asset.sound in SOUNDS)) report(`there is no recipe "${asset.sound}" in tools/audio/sounds.ts`);
       if (asset.output !== `assets/audio/${asset.sound}.ogg`) report(`output must be assets/audio/${asset.sound}.ogg`);
       if (source.type !== 'raw' && source.type !== 'script') report('sounds must come from assets/raw/ or a script');
+    } else if (asset.kind === 'voices') {
+      if (source.type !== 'download') report('voices must come from recordings that anyone can download');
     } else {
       if (!asset.output.endsWith('.glb')) report('output of a model must end in .glb');
       if (source.type !== 'blender' && !asset.entry) report('entry must name the .gltf or .glb file');
