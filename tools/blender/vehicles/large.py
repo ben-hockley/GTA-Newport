@@ -525,6 +525,8 @@ def articulated_lorry(mesh, detail):
     # What leads the wind over the trailer.
     roof = [(-2.05, 3.02), (-1.75, 3.3), (-1.35, 3.55), (-1.1, 3.62), (-1.1, 3.02)]
     add(extruded(roof, 1.06, 0.02, 35), "paint")
+    # A visor of dark plastic over the screen, on two arms.
+    add(extruded([(-2.86, 2.56), (-3.02, 2.53), (-2.94, 2.7), (-2.8, 2.79)], 1.0, 0.02, 35), "trim")
     wheel(mesh, "wheel", LORRY_WHEEL, spec["wheel_radius"], 0.27, detail)
     return spec
 
