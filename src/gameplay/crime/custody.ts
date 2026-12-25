@@ -10,7 +10,6 @@ import { gameState } from '../../engine/state.ts';
 import { teleportPlayer } from '../../engine/teleport.ts';
 import { vehicles } from '../../engine/vehicles.ts';
 import { wallet } from '../../engine/wallet.ts';
-import { armoury } from '../../engine/weapons.ts';
 import type { DeathScreen } from '../health/respawn.ts';
 import { FINES } from './rules.ts';
 
@@ -67,9 +66,8 @@ export class Custody {
     const time = this.#time;
     if (this.#done === 0 && time >= TIMES.words) {
       this.#done = 1;
-      const armed = armoury.carried().length > 1;
-      armoury.take();
-      this.#screen.words('Arrested', sentence(wallet.charge(FINES[this.#level]), armed));
+      // They give the weapons back until the gun shop (#40) can sell new ones. Then call `armoury.take()` here.
+      this.#screen.words('Arrested', sentence(wallet.charge(FINES[this.#level])));
     }
     if (this.#done === 1 && time >= TIMES.dark) {
       this.#done = 2;
@@ -103,7 +101,6 @@ export class Custody {
   }
 }
 
-export function sentence(fine: number, armed: boolean): string {
-  const parts = [fine > 0 ? `fines you £${String(fine)}` : '', armed ? 'keeps your weapons' : ''].filter(Boolean);
-  return `Newport Central police station ${parts.length > 0 ? parts.join(' and ') : 'lets you off with a caution'}.`;
+export function sentence(fine: number): string {
+  return `Newport Central police station ${fine > 0 ? `fines you £${String(fine)}` : 'lets you off with a caution'}.`;
 }
