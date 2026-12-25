@@ -21,7 +21,8 @@
     "map:validate": "node tools/map/validate.ts",
     "map:render": "node tools/map/render.ts",
     "terrain:build": "node tools/terrain/build.ts",
-    "roads:build": "node tools/roads/build.ts"
+    "roads:build": "node tools/roads/build.ts",
+    "crowd:build": "node tools/crowd/build.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

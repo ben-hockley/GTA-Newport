@@ -45,7 +45,7 @@ person.solid = true;                                        // A capsule that ot
 person.dispose();
 ```
 
-The owner decides everything: a person who is not moved stands still. Their level of detail follows the camera. They have an entity with a `transform`, and an actor, so they can sit in a vehicle: put `person.entity` into its `occupants`. While something else holds them, `held` is true and `move` does nothing; `onRelease` tells the owner that they are back on their feet. `people.adopt(person)` hands someone to the pedestrians for good.
+The owner decides everything: a person who is not moved stands still. Their level of detail follows the camera. They have an entity with a `transform`, and an actor, so they can sit in a vehicle: put `person.entity` into its `occupants`. While something else holds them, `held` is true and `move` does nothing; `onRelease` tells the owner that they are back on their feet. `people.adopt(person)` hands someone to the [pedestrians](pedestrians.md) for good.
 
 ## The far crowd
 

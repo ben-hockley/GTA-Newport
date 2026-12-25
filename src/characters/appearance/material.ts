@@ -81,6 +81,8 @@ class PersonLightingModel extends PhysicalLightingModel {
 
 class PersonMaterial extends MeshPhysicalNodeMaterial {
   model: () => PersonLightingModel = () => new PersonLightingModel(float(0), float(0), float(0.5));
+  /** For `src/render/pipeline/velocity.ts`. */
+  movedNode: V3 | undefined;
 
   override setupLightingModel(): PersonLightingModel {
     return this.model();
@@ -127,7 +129,8 @@ export function personSurface(textures: CharacterTextures): Surface {
   };
 }
 
-export function createPersonMaterial(textures: CharacterTextures): MeshPhysicalNodeMaterial {
+/** `crowd` is for a mesh of many people: where each vertex is in the world, and how far it has moved since the last frame. */
+export function createPersonMaterial(textures: CharacterTextures, crowd?: { position: V3; moved: V3 }): MeshPhysicalNodeMaterial {
   const surface = personSurface(textures);
   const skin = is(surface.kind, Kind.skin);
   const hair = is(surface.kind, Kind.hair);
@@ -135,11 +138,13 @@ export function createPersonMaterial(textures: CharacterTextures): MeshPhysicalN
   // Moves layers that lie under others away from the camera, straight along the line of sight, so that nothing on
   // screen moves.
   const camera = modelWorldMatrixInverse.mul(vec4(cameraPosition, 1)).xyz;
+  const place = crowd ? crowd.position.toVar() : positionLocal;
   const setBack = attribute<'vec4'>('normal', 'vec4').w.mul(SET_BACK);
   // Hair cards and hems show their backs.
   const material = new PersonMaterial({ name: 'person', side: DoubleSide, alphaTest: 0.42 });
   material.model = () => new PersonLightingModel(skin, hair, surface.strand);
-  material.positionNode = positionLocal.add(positionLocal.sub(camera).normalize().mul(setBack));
+  material.positionNode = place.add(place.sub(camera).normalize().mul(setBack));
+  if (crowd) material.movedNode = crowd.moved;
   material.colorNode = surface.color;
   material.normalNode = normalMap(vec3(surface.normal)).xyz;
   material.roughnessNode = mix(surface.roughness.max(0.05), 0.75, hair);
