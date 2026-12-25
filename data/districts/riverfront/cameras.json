@@ -6,7 +6,7 @@
   "riverfront-campus": { "position": [155.5, 1.5, 366], "target": [138, 7, 425], "fov": 74 },
   "riverfront-gates": { "position": [300, 1.1, 209], "target": [318, 2.4, 218], "fov": 74 },
   "riverfront-east-bank": { "position": [205, 1.2, 80], "target": [236, 2, 170], "fov": 74 },
-  "riverfront-moorings": { "position": [263, 0.4, 224], "target": [241, -1.6, 250], "fov": 70 },
+  "riverfront-moorings": { "position": [263, 0.4, 224], "target": [241, 0, 250], "fov": 70 },
   "riverfront-stand": { "position": [420, 5.4, 292], "target": [352, 4, 286], "fov": 74 },
   "riverfront-river": { "position": [210, 6, -5], "target": [170, 8, 300], "fov": 60 },
   "riverfront-above": { "position": [130, 170, 560], "target": [285, 0, 230], "fov": 62 }
