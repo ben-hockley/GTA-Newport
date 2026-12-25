@@ -30,7 +30,7 @@ const buggy = (x: number, y: number, z: number, faces: number): Bay => ({ model:
 const BUGGIES: readonly Bay[] = [
   ...[-726.5, -724.5, -722.5, -720.5, -718.5].map((z) => buggy(1034.17 + (z + 722.5) * 0.227, 50.8, z, 283)),
   buggy(1090.6, 43.6, -775.8, 195),
-  buggy(1112.6, 46.6, -667.2, 20),
+  buggy(1111.2, 46.7, -666.6, 4),
   buggy(1217.6, 44.8, -552.4, 130),
 ];
 

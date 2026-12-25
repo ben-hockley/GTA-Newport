@@ -50,5 +50,6 @@ Everything in view, on Medium without a graphics card, with the same view before
 | `celtic-golf` | 237 | 25 | 2,016,000 | 408,000 |
 | `celtic-doors` | 199 | 23 | 1,521,000 | 346,000 |
 | `celtic-overlook` | 253 | 17 | 2,178,000 | 427,000 |
+| The five buggies at the clubhouse, close by | 226 | 21 for the buggies | 2,450,000 | 321,000 for the buggies |
 
 Shadows are included. The district adds about 40 MB to the memory of the graphics card.
