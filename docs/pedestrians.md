@@ -44,7 +44,7 @@ crowd.stats; // How many people there are, how many are near, and milliseconds i
 | `people.adopt(person)` | Hands someone to the crowd for good, such as a driver who was pulled out. They run off. |
 | `crossings.busy(id)` | Whether someone is on a crossing, by its id in `walk.json` |
 | `witnesses.see(position)` | How many people see a place now |
-| `witnesses.onCall(handler)` | Someone who saw a crime has reached the police. Those stopped before that tell nobody. |
+| `witnesses.onCall(handler)` | Someone who saw a crime has reached the police. Those stopped before that tell nobody, and those who only heard it do not call. [crime.md](crime.md) says what follows. |
 
 Emit `shotFired`, `explosion` and `crime` as `src/engine/events.ts` describes, and people react by themselves. Vehicles need a `drivable` and an entry in `src/engine/vehicles.ts` to be seen.
 
