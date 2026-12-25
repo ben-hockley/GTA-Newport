@@ -149,11 +149,10 @@ export class Strikes {
       if (front) launch.addScaledVector(aside.set(Math.sign(local.x) || 1, 0, 0).applyQuaternion(turn), Math.min(3, (box.wide + RADIUS - Math.abs(local.x)) / 0.35));
       if (!ragdolls.stumble(entity, launch)) return;
     } else {
-      // The legs are swept away, and at speed the body goes up over the bonnet.
-      const share = kind === 'fall' ? 0.72 : 0.8;
-      launch.copy(actor.animator.velocity).multiplyScalar(0.3).addScaledVector(normal, speed * share);
-      launch.y = kind === 'fall' ? 0.9 : 1.6 + speed * 0.17;
-      ragdolls.drop(entity, { velocity: launch, impulse: flow.copy(normal).multiplyScalar(speed * (kind === 'fall' ? 5 : 7)), point: place, part: LEG });
+      // The bumper sweeps the legs away. The rest comes after, and meets the bonnet and the windscreen by itself.
+      launch.copy(actor.animator.velocity).multiplyScalar(0.3).addScaledVector(normal, speed * (kind === 'fall' ? 0.45 : 0.3));
+      launch.y = kind === 'fall' ? 0.5 : 1.2 + speed * 0.07;
+      ragdolls.drop(entity, { velocity: launch, impulse: flow.copy(normal).multiplyScalar(speed * (kind === 'fall' ? 7 : 10)), point: place, part: LEG });
     }
     const { body } = vehicle;
     if (kind !== 'stumble' && !vehicle.kinematic) body.applyImpulseAtPoint(flow.copy(normal).multiplyScalar(-speed * 45), place, true);

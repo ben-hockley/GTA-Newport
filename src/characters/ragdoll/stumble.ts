@@ -68,5 +68,6 @@ export class Stumble {
   end(): void {
     this.done = true;
     this.actor.release({ feet: this.#now, heading: this.#heading });
+    this.animator.velocity.set(0, 0, 0);
   }
 }

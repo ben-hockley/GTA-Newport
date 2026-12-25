@@ -218,7 +218,7 @@ export class Ragdoll {
     const size = Math.hypot(impulse.x, impulse.y, impulse.z);
     if (size < 1e-6) return;
     // Light parts get only as much as they can take, and the chest gets the rest, as if they were one.
-    const own = Math.min(size, body.mass() * 9);
+    const own = Math.min(size, body.mass() * 4);
     // At the point only if it is on the body: a wrong one would spin it like a top.
     const near = point && best < 0.09 ? point : body.worldCom();
     body.applyImpulseAtPoint(a.copy(impulse).multiplyScalar(own / size), near, true);

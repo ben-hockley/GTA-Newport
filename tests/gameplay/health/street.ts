@@ -102,8 +102,8 @@ export class Street {
     return body;
   }
 
-  person(x: number, z: number, { heading = 0, y = 0, seed = this.folk.length, role = 'civilian' as PersonRole } = {}): PersonBody {
-    people.create({ seed, role });
+  person(x: number, z: number, { heading = 0, y = 0, seed = this.folk.length, role }: { heading?: number; y?: number; seed?: number; role?: PersonRole } = {}): PersonBody {
+    people.create({ seed, role: role ?? 'civilian' });
     const person = this.#latest;
     if (!person) throw new Error('nobody was made');
     person.place({ x, y, z }, heading);

@@ -37,7 +37,7 @@ const limb = (side: 'Left' | 'Right', mirror: 1 | -1): Part[] => {
   return [
     { name: `${side} arm`, bone: arm, joint: arm, parent: 1, hit: 'arm', shapes: [{ from: arm, to: forearm, radius: 0.045, mass: 2.2 }], bends: [[-1.2, 1.5], both([-1.1, 0.7]), both([-1.5, 0.75])] },
     { name: `${side} forearm`, bone: forearm, joint: forearm, parent: first, hit: 'arm', shapes: [{ from: forearm, to: hand, beyond: 0.1, radius: 0.038, mass: 1.8 }], hinge: 'elbow' },
-    { name: `${side} thigh`, bone: thigh, joint: thigh, parent: 0, hit: 'leg', shapes: [{ from: thigh, to: shin, radius: 0.072, mass: 8 }], bends: [[-0.4, 1.7], both([-0.5, 0.5]), both([-0.75, 0.2])] },
+    { name: `${side} thigh`, bone: thigh, joint: thigh, parent: 0, hit: 'leg', shapes: [{ from: thigh, to: shin, radius: 0.072, mass: 8 }], bends: [[-0.4, 1.3], both([-0.45, 0.45]), both([-0.6, 0.2])] },
     {
       name: `${side} shin`, bone: shin, joint: shin, parent: first + 2, hit: 'leg', hinge: 'knee',
       shapes: [{ from: shin, to: foot, radius: 0.052, mass: 3.4 }, { from: foot, to: toe, beyond: 0.03, radius: 0.036, mass: 0.6 }],
