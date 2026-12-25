@@ -1,17 +1,12 @@
 /** What drivers do about horns, crashes, guns and explosions. */
+import type { Occasion } from '../../engine/barks.ts';
 import type { Vec3 } from '../../engine/contracts.ts';
 import type { Car } from './car.ts';
 import type { Drivers } from './drivers.ts';
 import type { Simulation } from './simulation.ts';
 
-/** Shouted through the window. Voices come with #38. */
-const LINES = {
-  crash: ['Oi! Look what you\'ve done to my car!', 'Are you blind or what, butt?', 'That\'s coming out of your pocket, that is!', 'Where did you learn to drive? The dodgems?'],
-  horn: ['Alright, alright, keep your hair on!', 'Go round, then!', 'What\'s your hurry, mun?', 'I\'m going, I\'m going!'],
-  blocked: ['Shift it, will you?', 'Get out of the road, mun!', 'Some of us have got work to go to!', 'Come on, butt, move!'],
-  guns: ['They\'ve got a gun!', 'Get down! Get down!', 'Go, go, go!', 'I\'m not dying in Newport!'],
-} as const;
-export type Shout = keyof typeof LINES;
+/** What they shout through the window. */
+export type Shout = Extract<Occasion, 'crash' | 'horn' | 'blocked' | 'panic'>;
 
 /** m/s: a crash that nobody drives on from. */
 const WRECKED = 11;
@@ -21,7 +16,7 @@ const [AFRAID, BLAST] = [95, 7];
 export interface Voices {
   /** Whether the player is close enough to hear and see it. */
   hears(car: Car): boolean;
-  say(text: string): void;
+  say(car: Car, about: Shout): void;
 }
 
 export class Reactions {
@@ -59,8 +54,7 @@ export class Reactions {
   shout(car: Car, about: Shout): void {
     if (this.#quiet > 0 || !this.#voices.hears(car)) return;
     this.#quiet = 5;
-    const lines = LINES[about];
-    this.#voices.say(lines[Math.floor(this.#random() * lines.length)] ?? lines[0]);
+    this.#voices.say(car, about);
   }
 
   /** The player sounds the horn from a car at this place that faces this way. */
@@ -135,7 +129,7 @@ export class Reactions {
         if (car.temper.nerve < 0.35) car.stuck = 3;
       }
     }
-    if (first) this.shout(first, 'guns');
+    if (first) this.shout(first, 'panic');
   }
 
   shot(origin: Readonly<Vec3>, audible: number): void {

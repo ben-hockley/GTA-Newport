@@ -124,8 +124,11 @@ test('every committed asset is up to date and follows the rules', async () => {
   }
 }, 60_000);
 
-test('git treats every kind of committed asset as binary', () => {
+test('git never changes the bytes of a committed asset', () => {
   const attributes = readFileSync(path.join(ROOT, '.gitattributes'), 'utf8');
   const kinds = new Set(readManifest().assets.flatMap(({ built }) => (built?.files ?? []).map((file) => path.extname(file.path))));
+  // JSON is text, which is safe as long as git leaves its line endings alone on Windows.
+  expect(attributes).toContain('* text=auto eol=lf');
+  kinds.delete('.json');
   for (const kind of kinds) expect(attributes).toContain(`*${kind} binary`);
 });

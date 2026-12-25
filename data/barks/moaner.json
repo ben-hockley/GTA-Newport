@@ -1,0 +1,102 @@
+{
+  "speaker": "Passer-by",
+  "woman": false,
+  "roles": ["civilian", "shopWorker", "paramedic"],
+  "lines": {
+    "greet": [
+      "Alright? I'm not, but thanks for asking.",
+      "Oh. Hello.",
+      "Don't mind me. Nobody else does.",
+      {"text": "Morning. If you can call it that.", "hours": [5, 11]},
+      {"text": "Evening. Well, that's another one gone.", "hours": [18, 24]}
+    ],
+    "chat": [
+      "Four pounds for a coffee! Does it come with a chair?",
+      "I wrote to the council. They wrote back. That's how it starts.",
+      "It's not the parking, it's the principle. And the parking.",
+      "They've moved the bus stop. Eight foot! Without a word!",
+      "I gave it one star. I'd have given it none, but you can't.",
+      "I'm not complaining, but I will be.",
+      "They call it progress. I call it a one way system."
+    ],
+    "phone": [
+      "I've been on hold so long, I knows all the words.",
+      "My reference number? It's longer than my marriage.",
+      "No, I don't want to press one. I want to press charges."
+    ],
+    "rain": [
+      {"text": "Of course it is. I washed the car.", "rain": true},
+      {"text": "Forecast said dry. Forecast wants sacking.", "rain": true},
+      {"text": "I've had one summer in my life, and I was in work.", "rain": true},
+      {"text": "Glaw. Eto.", "rain": true, "english": "Rain. Again."}
+    ],
+    "gulls": [
+      "I pays council tax, and that gull's got a better view than me.",
+      "It's looked at my car. Now it's going to do it. There. It's done it.",
+      "Shoo! Go on! I've got a form about you!"
+    ],
+    "rugby": [
+      "We'll lose. We won't even lose properly.",
+      "I only watch it for the disappointment."
+    ],
+    "place": [
+      {"text": "I could see better from the car park. I could breathe, too.", "near": "rodney"},
+      {"text": "The next train is delayed. The last one is also delayed. I am delayed.", "near": "station"},
+      {"text": "Eighty quid for golf? I can lose a ball at home.", "near": "celtic"},
+      {"text": "It's all uphill, this park. Both ways. I've checked.", "near": "belle"},
+      {"text": "Somebody signed off on that. A big red ring. Signed it off!", "near": "wave"},
+      {"text": "I came here to pay one bill. I've been to four windows.", "near": "civic"}
+    ],
+    "bump": [
+      "Oh, that's right, walk straight through me!",
+      "Lovely. A bruise. That'll go with the others.",
+      "Do I look like a door?"
+    ],
+    "near": [
+      "That's it! I've got your number plate!",
+      "Thirty, it says! Thirty! Can you count?",
+      "I'll be writing to somebody about you!"
+    ],
+    "hurt": [
+      "Ow! I knew today would be like this!",
+      "I want your name! I want everyone's name!"
+    ],
+    "crash": [
+      "Brilliant. Just brilliant. There goes my no claims!",
+      "Where did you learn to drive? The dodgems?"
+    ],
+    "horn": [
+      "Oh, beep beep yourself!"
+    ],
+    "blocked": [
+      "Is there a reason for this? Is there ever?",
+      "Go round, then! Oh no, you can't, there's you!"
+    ],
+    "theft": [
+      "Take it! See if you can get the heater to work!",
+      "That's it, take the car as well! Take everything!"
+    ],
+    "panic": [
+      "I'm not dying in Newport! I've got a complaint in!",
+      "I knew it! I said this would happen!",
+      "Every time I come to town! Every time!",
+      "Run! Not on the grass! Oh, run on the grass!"
+    ],
+    "gunpoint": [
+      "Oh, go on then. It's been that sort of week."
+    ],
+    "fight": [
+      "I've been waiting years for someone to start on!"
+    ],
+    "gawp": [
+      "And where's the police? Exactly.",
+      "That'll be on my council tax, that will."
+    ],
+    "body": [
+      "And they'll leave them there till Monday, I bet."
+    ],
+    "police": [
+      "Police? I'd like to report everything."
+    ]
+  }
+}

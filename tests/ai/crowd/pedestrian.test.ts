@@ -75,7 +75,9 @@ test('gunfire empties a street within 5 seconds', async () => {
   const left = close.filter(({ each }) => street.people.includes(each) && each.mode !== 'cower' && apart(each.position, SHOPS) < 20);
   expect(left.length).toBeLessThanOrEqual(close.length * 0.15);
   // Nobody has come to look either, and those who ran are on their feet and not in a wall.
-  for (const { position } of street.people) {
+  for (const { mode, position } of street.people) {
+    // Someone on the way in at a door leaves the pavement.
+    if (mode === 'enter') continue;
     const ground = street.town.navigation.nearest(position, 'free');
     expect(ground && apart(ground, position)).toBeLessThan(0.5);
   }

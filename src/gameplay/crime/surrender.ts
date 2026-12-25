@@ -1,6 +1,7 @@
 /** Whether an officer has got the player: with their hands up, on the ground, or in a vehicle that has stopped. */
 import { actors } from '../../engine/actors.ts';
-import type { InputAction, InputAxis, World } from '../../engine/contracts.ts';
+import { barks } from '../../engine/barks.ts';
+import type { EntityId, InputAction, InputAxis, World } from '../../engine/contracts.ts';
 import { police } from '../../engine/police.ts';
 import { ragdolls } from '../../engine/ragdolls.ts';
 import type { Vehicle } from '../../engine/vehicles.ts';
@@ -31,14 +32,19 @@ export class Surrender {
     this.#world = world;
   }
 
-  /** Metres to the nearest officer who could make an arrest. */
+  /** The officer who could make an arrest, if there is one near by. */
+  #officer: EntityId | undefined;
+
+  /** Metres to the nearest of them. */
   #nearest(): number {
     const at = this.#world.get(this.#world.player, 'transform')?.position;
     let nearest = Infinity;
+    this.#officer = undefined;
     if (!at) return nearest;
-    for (const { awake, onFoot, position } of police.officers) {
+    for (const { entity, awake, onFoot, position } of police.officers) {
       if (!awake || !onFoot || Math.abs(position.y - at.y) > HIGH) continue;
-      nearest = Math.min(nearest, Math.hypot(position.x - at.x, position.z - at.z));
+      const far = Math.hypot(position.x - at.x, position.z - at.z);
+      if (far < nearest) [nearest, this.#officer] = [far, entity];
     }
     return nearest;
   }
@@ -80,6 +86,7 @@ export class Surrender {
   #shout(): void {
     if (this.#shouted < REPEAT) return;
     this.#shouted = 0;
+    if (this.#officer !== undefined && barks.say(this.#officer, 'arrest')) return;
     this.#world.events.emit('subtitle', { speaker: 'Officer', text: 'Police! Stand still and put your hands up!', seconds: 4 });
   }
 

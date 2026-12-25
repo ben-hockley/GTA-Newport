@@ -66,6 +66,10 @@ To ask for something new, add a line to the list.
 
 Record the licence and author from the source's own page. Do not add anything whose licence forbids use in a game or requires sharing the game's code.
 
+### Voices
+
+The asset `voices` is everything that people say, spoken by a speech model. [docs/voices.md](../../docs/voices.md) explains it. It needs Python 3.11 or 3.12, and downloads several gigabytes the first time.
+
 ### Blender scripts
 
 These need Python 3.13. The first run installs Blender (`bpy` 5.3.1, about 1 GB) into `.cache/`; nothing else on the computer changes. Set `PYTHON` if Python 3.13 is not found.

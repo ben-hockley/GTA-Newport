@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. George Street Bridge, with its concrete towers and fans of cables, leads to Maindee: shops along Chepstow Road, terraces that climb the hill to the turquoise baths and St John's church, the Lysaght Institute, allotments and lock-up garages. In the north-east, Caerleon has its Roman amphitheatre, barracks, museum and High Street, and Celtic Manor stands on its hill with a hotel, a view over the whole city and a golf course with buggies to drive. In the south are Pill, Alexandra Docks and the Transporter Bridge. The other parts of the city have hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where the stands fill and the floodlights shine on the first evening and every third one after it. George Street Bridge, with its concrete towers and fans of cables, leads to Maindee: shops along Chepstow Road, terraces that climb the hill to the turquoise baths and St John's church, the Lysaght Institute, allotments and lock-up garages. In the north-east, Caerleon has its Roman amphitheatre, barracks, museum and High Street, and Celtic Manor stands on its hill with a hotel, a view over the whole city and a golf course with buggies to drive. In the south are Pill, Alexandra Docks and the Transporter Bridge. West of the centre, Stow Hill climbs past old houses to St Woolos Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are the Royal Gwent Hospital and Belle Vue Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. The other parts of the city have hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -60,7 +60,7 @@ To see how an arrest works, open <http://localhost:5173/?police-demo>. Two polic
 
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
-To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
+To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
@@ -143,7 +143,9 @@ For now you start with every weapon: fists, a rounders bat, a kitchen knife, a p
 
 People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
 
-If you die, you wake up outside Newport station four seconds later and £50 poorer.
+People talk: walk up to someone in the street, run into them or take their car to hear what they think. What they say is also written at the bottom of the screen. To turn that off, or to change the volume of voices, press Esc and open the settings.
+
+If you die, you wake up outside the Royal Gwent Hospital four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
@@ -193,6 +195,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/caerleon.md](docs/caerleon.md) describes Caerleon, its Roman remains and its High Street, and how to change a house there.
 
+[docs/stowhill.md](docs/stowhill.md) describes Stow Hill, the Civic Centre, the Royal Gwent Hospital and Belle Vue Park, with the short cuts between them.
+
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 
 [docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
@@ -218,6 +222,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track, and <http://localhost:5173/dev/doors> the place to try getting in and out. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
+
+[docs/voices.md](docs/voices.md) explains what people say, how to add a line, and how the voices are made. <http://localhost:5173/dev/voices> plays every line.
 
 [docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
 

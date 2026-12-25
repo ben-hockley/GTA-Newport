@@ -24,6 +24,8 @@ sounds.step(foot, 3.5, 'paving'); // speed in m/s, then what is under the foot
 
 Calls are cheap for sounds that nobody can hear, and do nothing before the first click. `playing` on the handle says whether a sound has ended.
 
+People talk through `barks` in `src/engine/barks.ts` instead: see [voices.md](voices.md).
+
 ## Add a sound
 
 1. Download it by hand, as [`tools/assets/README.md`](../tools/assets/README.md#downloads) describes.

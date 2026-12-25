@@ -1,0 +1,10 @@
+{
+  "nan": { "reference": "welsh_english_female/wef_04310_01988813355.wav", "welsh": "benyw-de-pro" },
+  "bampy": { "reference": "welsh_english_male/wem_08421_00468231177.wav", "welsh": "gwryw-de-1" },
+  "lad": { "reference": "welsh_english_male/wem_09334_00283028385.wav", "welsh": "gwryw-de-1" },
+  "lass": { "reference": "welsh_english_female/wef_03397_02005215640.wav", "welsh": "benyw-de-pro" },
+  "grafter": { "reference": "welsh_english_male/wem_06136_01105967254.wav", "welsh": "gwryw-de-1" },
+  "mam": { "reference": "welsh_english_female/wef_05223_00441057395.wav", "welsh": "benyw-de-pro" },
+  "moaner": { "reference": "welsh_english_male/wem_05223_01918349768.wav", "welsh": "gwryw-de-1" },
+  "gossip": { "reference": "welsh_english_female/wef_12484_00262279005.wav", "welsh": "benyw-de-pro" }
+}

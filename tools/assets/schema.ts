@@ -144,7 +144,14 @@ export interface SoundEntry extends Entry {
   output: string;
 }
 
-export type AssetEntry = MaterialEntry | ModelEntry | AnimationEntry | SoundEntry;
+/** Everything that people say. `data/barks/` holds the lines, and `tools/voices/` speaks them. */
+export interface VoicesEntry extends Entry {
+  kind: 'voices';
+  /** Folder that receives a `.bin` with the clips of each voice, and `index.json`, which says where each clip is. */
+  output: string;
+}
+
+export type AssetEntry = MaterialEntry | ModelEntry | AnimationEntry | SoundEntry | VoicesEntry;
 
 export interface Manifest {
   assets: AssetEntry[];

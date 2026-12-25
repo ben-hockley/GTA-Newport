@@ -6221,6 +6221,79 @@
       }
     },
     {
+      "id": "voices",
+      "kind": "voices",
+      "source": {
+        "type": "download",
+        "page": "https://www.openslr.org/83/",
+        "files": [
+          {
+            "path": "welsh_english_female.zip",
+            "url": "https://www.openslr.org/resources/83/welsh_english_female.zip",
+            "sha256": "3c2465b9618e33f42c7d2ee753b54ae593714e758e236efcdd56c14c5bd89f1d"
+          },
+          {
+            "path": "welsh_english_male.zip",
+            "url": "https://www.openslr.org/resources/83/welsh_english_male.zip",
+            "sha256": "eaf8de0f8872bb647d5c159bb33713cfd58966bd59d733f5f399793778ea5058"
+          }
+        ]
+      },
+      "licence": "CC-BY-SA-4.0",
+      "author": "Voices from Google's recordings of English dialects (OpenSLR 83). Spoken by Chatterbox (Resemble AI, MIT); Welsh by Piper's bu_tts (Bangor University, CC-BY)",
+      "output": "assets/audio/voices",
+      "built": {
+        "key": "261624e785ff7ea2b85c177013f15287b44024b92693261cf75d49c83d942694",
+        "files": [
+          {
+            "path": "assets/audio/voices/nan.bin",
+            "bytes": 707073,
+            "sha256": "c68da357e5c1be0809e5b3d9adfb494de074a80b06e0a26afa94e5c27fe85fa1"
+          },
+          {
+            "path": "assets/audio/voices/bampy.bin",
+            "bytes": 569020,
+            "sha256": "c4272a423889132ba7eacc70a4b0603fe5f9b501e102269db04c26f5d1ac47d5"
+          },
+          {
+            "path": "assets/audio/voices/lad.bin",
+            "bytes": 574793,
+            "sha256": "da29aa4d515b7f68430ed0d92a90a35d357bfd299172ccc8524bf63afaf1ad2a"
+          },
+          {
+            "path": "assets/audio/voices/lass.bin",
+            "bytes": 600947,
+            "sha256": "9d61f2a24fd47dd6c4747be2b0ddc4c9d0b993f1cb6e0da55949a31c872c603b"
+          },
+          {
+            "path": "assets/audio/voices/grafter.bin",
+            "bytes": 558442,
+            "sha256": "35d9cfbe8f63dfdd2763b66bfaeddc270af4bf8f318b2025eed37b05031d0417"
+          },
+          {
+            "path": "assets/audio/voices/mam.bin",
+            "bytes": 738512,
+            "sha256": "b7159de2d2bff2006b3abc22ecd6530348a9ca50e8e4341961a7cd3c1eab1f23"
+          },
+          {
+            "path": "assets/audio/voices/moaner.bin",
+            "bytes": 767936,
+            "sha256": "82b5d6f311aad3891eb9d83e91feded87750d4df2776b0131099396269fec9c5"
+          },
+          {
+            "path": "assets/audio/voices/gossip.bin",
+            "bytes": 722371,
+            "sha256": "3a6441d0161dad755af864d306558fed70575eddac260a432b5ceeb173f00101"
+          },
+          {
+            "path": "assets/audio/voices/index.json",
+            "bytes": 40540,
+            "sha256": "aa79d24007ab593b9925253263d6a34d7aa966dc1da508df3ea714d7cf1deaa9"
+          }
+        ]
+      }
+    },
+    {
       "id": "yellow-brick",
       "kind": "material",
       "source": {

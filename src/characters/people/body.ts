@@ -25,6 +25,7 @@ const middle = new Vector3();
 export class PersonBody implements PersonHandle {
   readonly entity;
   readonly role: PersonRole;
+  readonly woman: boolean;
   readonly animator: CharacterAnimator;
   readonly actor: PersonActor;
   /** What is drawn. */
@@ -43,10 +44,11 @@ export class PersonBody implements PersonHandle {
   #solid = false;
   #gone = false;
 
-  constructor(world: World, drawn: Person, clips: ClipLibrary, seed: number, role: PersonRole) {
+  constructor(world: World, drawn: Person, clips: ClipLibrary, seed: number, role: PersonRole, woman = false) {
     this.#world = world;
     this.drawn = drawn;
     this.role = role;
+    this.woman = woman;
     this.entity = world.createEntity();
     this.animator = new CharacterAnimator(drawn, clips, seed);
     this.actor = new OwnedActor(this, clips);

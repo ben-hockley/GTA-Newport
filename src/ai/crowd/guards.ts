@@ -1,5 +1,6 @@
 /** The security guards of private ground such as the docks: they walk their beats, and call the police about trespassers. */
 import { Vector3 } from 'three/webgpu';
+import { barks } from '../../engine/barks.ts';
 import type { EntityId, Vec3, World } from '../../engine/contracts.ts';
 import { police } from '../../engine/police.ts';
 import { gameState } from '../../engine/state.ts';
@@ -32,12 +33,6 @@ const PATIENCE = 4;
 const RELIEF = 150;
 /** Metres above the feet at which the player is looked for. */
 const CHEST = 1.2;
-
-const LINES: Readonly<Record<Answer, readonly string[]>> = {
-  warn: ['Oi! This is private property. Out you go, now.', 'You can\'t be in here, mate. Back the way you came.', 'Site staff only! You need to leave.'],
-  insist: ['I won\'t tell you again. Leave, or I\'m calling the police.', 'Last chance, butt. Off the docks or I ring the police.'],
-  report: ['Police, please. I\'ve got a trespasser on the docks.', 'Right, that\'s it. I\'m on to the police.'],
-};
 
 /** Whether a place is inside an outline. */
 export function within(outline: readonly Spot[], x: number, z: number): boolean {
@@ -139,9 +134,7 @@ export class Guards {
   }
 
   #act(answer: Answer, guard: Pedestrian, player: EntityId): void {
-    const lines = LINES[answer];
-    const text = lines[Math.floor(this.#town.random() * lines.length)];
-    if (text) this.#world.events.emit('subtitle', { speaker: 'Security guard', text, seconds: 4 });
+    barks.say(guard.entity, answer);
     guard.gesture(answer === 'report' ? 'phone-talk' : 'point');
     // Where the player is, because that is where the police should come.
     if (answer === 'report') police.report('trespass', this.#world.get(player, 'transform')?.position ?? guard.position);

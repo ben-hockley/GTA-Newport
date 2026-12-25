@@ -57,7 +57,6 @@ Police cars (#36) can drive with their own `Simulation` or, simpler, be added to
 ## Known limits
 
 - Vans stand in for buses, lorries, ambulances and tractors, and superminis for motorbikes, until the next parts of #37.
-- Lines are written as subtitles until #38 brings voices.
 - Main roads outside the centre can be empty for a while, because the traffic gathers around junctions.
 - Buses do not run, and the bus lanes stay empty.
 - In the rush hour a few cars at Old Green get round the parked ones in Upper Dock Street only with the last resort above.
