@@ -1,5 +1,5 @@
 import RAPIER from '@dimforge/rapier3d-compat';
-import { Scene } from 'three/webgpu';
+import { InstancedMesh, Matrix4, Scene } from 'three/webgpu';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import type { Car } from '../../../src/ai/crowd/cars.ts';
 import { seeded } from '../../../src/ai/crowd/random.ts';
@@ -82,7 +82,10 @@ describe('on the road', () => {
   beforeEach(async () => {
     await RAPIER.init();
     physics = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
-    barriers = new Barriers(physics, () => 0);
+    barriers = new Barriers(physics, (x, _, z) => {
+      const hit = physics.castRay(new RAPIER.Ray({ x, y: 1.1, z }, { x: 0, y: -1, z: 0 }), 1.1, true);
+      return hit ? 1.1 - hit.timeOfImpact : 0;
+    });
   });
   afterEach(() => {
     vehicles.provide(undefined);
@@ -121,6 +124,15 @@ describe('on the road', () => {
     physics.step();
     const open = (x: number): boolean => physics.castRay(new RAPIER.Ray({ x, y: BLOCK.high / 2, z: 5 }, { x: 0, y: 0, z: -1 }), 10, true) === null;
     for (let x = -3.9; x < 4; x += 0.3) expect(open(x)).toBe(false);
+    // Another one elsewhere does not lift this one onto itself.
+    const other = { ...span, z: 100 };
+    barriers.addRow(other);
+    const place = new Matrix4();
+    for (const mesh of barriers.object.children) for (let i = 0; mesh instanceof InstancedMesh && i < mesh.count; i++) {
+      mesh.getMatrixAt(i, place);
+      expect(place.elements[13]).toBeCloseTo(0);
+    }
+    barriers.removeRow(other);
     barriers.removeRow(span);
     physics.step();
     expect(open(0)).toBe(true);

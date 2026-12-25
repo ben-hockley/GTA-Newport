@@ -62,6 +62,7 @@ function board(): BufferGeometry {
 
 export interface Strip {
   readonly span: Span;
+  readonly places: readonly Readonly<Vec3>[];
   /** Which side of it each wheel was on, to notice those that cross it within one step. */
   readonly sides: Map<EntityId, number[]>;
 }
@@ -81,7 +82,7 @@ export class Barriers {
   readonly #physics: PhysicsWorld;
   readonly #ground: (x: number, y: number, z: number) => number | undefined;
   readonly #strips = new Set<Strip>();
-  readonly #rows = new Map<Span, RigidBody>();
+  readonly #rows = new Map<Span, { readonly body: RigidBody; readonly places: readonly Readonly<Vec3>[] }>();
   readonly #spikes = new InstancedMesh(spikes(), new MeshStandardNodeMaterial({ color: 0x17181a, roughness: 0.5, metalness: 0.4 }), PIECES);
   readonly #blocks = new InstancedMesh(block(), new MeshStandardNodeMaterial({ roughness: 0.62, vertexColors: true }), BLOCKS);
   readonly #signs = new InstancedMesh(board(), new MeshStandardNodeMaterial({ roughness: 0.45, color: 0xc9c9c4 }), SIGNS);
@@ -104,7 +105,7 @@ export class Barriers {
   }
 
   addStrip(span: Span): Strip {
-    const strip = { span, sides: new Map<EntityId, number[]>() };
+    const strip = { span, places: this.#places(span, PIECE), sides: new Map<EntityId, number[]>() };
     this.#strips.add(strip);
     this.#draw();
     return strip;
@@ -119,7 +120,9 @@ export class Barriers {
   addRow(span: Span): void {
     const body = this.#physics.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     body.userData = { surface: 'concrete' };
-    for (const { x, y, z } of this.#places(span, BLOCK.long)) {
+    // Looked up once, because from now on the highest thing here is the row itself.
+    const places = this.#places(span, BLOCK.long);
+    for (const { x, y, z } of places) {
       this.#physics.createCollider(
         RAPIER.ColliderDesc.cuboid(BLOCK.long / 2, BLOCK.high / 2, BLOCK.deep / 2)
           .setTranslation(x, y + BLOCK.high / 2, z)
@@ -128,14 +131,14 @@ export class Barriers {
         body,
       );
     }
-    this.#rows.set(span, body);
+    this.#rows.set(span, { body, places });
     this.#draw();
   }
 
   removeRow(span: Span): void {
-    const body = this.#rows.get(span);
-    if (!body) return;
-    this.#physics.removeRigidBody(body);
+    const row = this.#rows.get(span);
+    if (!row) return;
+    this.#physics.removeRigidBody(row.body);
     this.#rows.delete(span);
     this.#draw();
   }
@@ -152,11 +155,10 @@ export class Barriers {
 
   #draw(): void {
     let [spikes, blocks, signs] = [0, 0, 0];
-    for (const { span } of this.#strips) for (const at of this.#places(span, PIECE)) {
+    for (const { span, places } of this.#strips) for (const at of places) {
       if (spikes < PIECES) this.#spikes.setMatrixAt(spikes++, matrix.compose(place.copy(at), turn.setFromAxisAngle(UP, yawOf(span)), one));
     }
-    for (const span of this.#rows.keys()) {
-      const places = this.#places(span, BLOCK.long);
+    for (const [span, { places }] of this.#rows) {
       for (const at of places) if (blocks < BLOCKS) this.#blocks.setMatrixAt(blocks++, matrix.compose(place.copy(at), turn.setFromAxisAngle(UP, yawOf(span)), one));
       // One for each way into town, a quarter of the width from either kerb.
       for (const share of [0.27, 0.73]) {
@@ -196,7 +198,7 @@ export class Barriers {
   }
 
   dispose(): void {
-    for (const body of this.#rows.values()) this.#physics.removeRigidBody(body);
+    for (const { body } of this.#rows.values()) this.#physics.removeRigidBody(body);
     this.#rows.clear();
     this.#strips.clear();
     this.object.removeFromParent();
