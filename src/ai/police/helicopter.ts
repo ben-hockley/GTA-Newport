@@ -36,6 +36,8 @@ const plain = (shape: BufferGeometry): BufferGeometry => {
   made.deleteAttribute('uv');
   return made;
 };
+const coloured = (shape: BufferGeometry, { r, g, b }: Color): BufferGeometry =>
+  shape.setAttribute('color', new BufferAttribute(Float32Array.from({ length: (shape.attributes.position?.count ?? 0) * 3 }, (_, i) => [r, g, b][i % 3] ?? 0), 3));
 const box = (wide: number, high: number, long: number, x: number, y: number, z: number): BufferGeometry => plain(new BoxGeometry(wide, high, long).translate(x, y, z));
 const pipe = (radius: number, from: Vector3, to: Vector3): BufferGeometry => {
   const along = to.clone().sub(from);
@@ -71,11 +73,9 @@ function patch(outline: readonly (readonly [radius: number, along: number])[], s
 /** About 10 m long, and it faces -z. An invented type, a little like the ones that the police fly. */
 function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon: Mesh } {
   const object = new Group();
-  const dark = new MeshStandardNodeMaterial({ color: 0x0d1a33, roughness: 0.32, metalness: 0.15 });
-  const bright = new MeshStandardNodeMaterial({ color: 0xe2b400, roughness: 0.4 });
+  // One mesh for all that is painted, because each costs a draw call for the picture and one for every shadow.
+  const paint = new MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.36, metalness: 0.15 });
   const glass = new MeshStandardNodeMaterial({ color: 0x0a0f14, roughness: 0.06, metalness: 0.5 });
-  const metal = new MeshStandardNodeMaterial({ color: 0x24272b, roughness: 0.5, metalness: 0.6 });
-  const letters = new MeshStandardNodeMaterial({ color: 0xe9edf2, roughness: 0.45 });
 
   // The cabin: a drop, wider than it is high, that runs out into the boom.
   const outline: readonly (readonly [radius: number, along: number])[] = [[0, -2.72], [0.4, -2.62], [0.72, -2.3], [0.93, -1.75], [1.02, -1.05], [1.03, -0.2], [0.97, 0.7], [0.76, 1.5], [0.46, 2.15], [0.27, 2.7]];
@@ -102,7 +102,8 @@ function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon
   // White stripes with a chequered band, as on the cars.
   const band: BufferGeometry[] = [];
   for (let i = 0; i < 9; i++) for (const side of [-1, 1]) band.push(box(0.012, 0.13, 0.16, side * 0.252 * (1 - i * 0.022), 1.72 + (i % 2 === 0 ? 0.065 : -0.065), 3.45 + i * 0.16));
-  for (const [shape, material] of [[hull, dark], [nose, glass], [trim, bright], [mergeGeometries(skids), metal], [mergeGeometries(band), letters]] as const) {
+  const painted = mergeGeometries([coloured(hull, new Color(0x0d1a33)), coloured(trim, new Color(0xe2b400)), coloured(mergeGeometries(skids), new Color(0x24272b)), coloured(mergeGeometries(band), new Color(0xe9edf2))]);
+  for (const [shape, material] of [[painted, paint], [nose, glass]] as const) {
     const mesh = new Mesh(shape, material);
     mesh.castShadow = mesh.receiveShadow = true;
     object.add(mesh);
@@ -115,10 +116,8 @@ function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon
     object.add(new Mesh(mergeGeometries([1, -1].map((side) => patch(outline, side))), skin));
   }
   // Red on the left, green on the right and white at the tail, as on every aircraft.
-  const small = ([[[6, 0.2, 0.1], -1.08, 1.86, 5.65], [[0.1, 5, 0.6], 1.08, 1.86, 5.65], [[5, 5, 5], 0, 3.12, 7.62]] as const).map(([colour, x, y, z]) => {
-    const shape = plain(new SphereGeometry(0.045, 8, 6).translate(x, y, z));
-    return shape.setAttribute('color', new BufferAttribute(Float32Array.from({ length: (shape.attributes.position?.count ?? 0) * 3 }, (_, k) => colour[k % 3] ?? 0), 3));
-  });
+  const small = ([[[6, 0.2, 0.1], -1.08, 1.86, 5.65], [[0.1, 5, 0.6], 1.08, 1.86, 5.65], [[5, 5, 5], 0, 3.12, 7.62]] as const)
+    .map(([colour, x, y, z]) => coloured(plain(new SphereGeometry(0.045, 8, 6).translate(x, y, z)), new Color(...colour)));
   object.add(new Mesh(mergeGeometries(small), new MeshBasicNodeMaterial({ vertexColors: true })));
 
   const blur = new MeshBasicNodeMaterial({ color: 0x0b0c0e, transparent: true, opacity: 0.13, depthWrite: false, side: DoubleSide });
@@ -130,8 +129,7 @@ function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon
   const tail = new Group();
   tail.position.set(0.16, 2.2, 7.05);
   tail.add(new Mesh(plain(new CircleGeometry(0.72, 24).rotateY(Math.PI / 2)), blur));
-  tail.add(new Mesh(mergeGeometries([box(0.03, 1.4, 0.1, 0, 0, 0), box(0.03, 0.1, 1.4, 0, 0, 0)]), blade));
-  tail.add(new Mesh(plain(new TorusGeometry(0.76, 0.035, 6, 28).rotateY(Math.PI / 2)), dark));
+  tail.add(new Mesh(mergeGeometries([box(0.03, 1.4, 0.1, 0, 0, 0), box(0.03, 0.1, 1.4, 0, 0, 0), plain(new TorusGeometry(0.76, 0.035, 6, 28).rotateY(Math.PI / 2))]), blade));
   const lens = new Mesh(new CircleGeometry(0.16, 16), new MeshBasicNodeMaterial({ color: new Color(6, 6.2, 6.6) }));
   lens.position.set(-0.42, 0.5, -1.8);
   const beacon = new Mesh(new SphereGeometry(0.07, 8, 6).translate(0, 0.68, 0.4), new MeshBasicNodeMaterial({ color: new Color(8, 0.3, 0.2) }));
