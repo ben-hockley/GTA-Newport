@@ -31,11 +31,11 @@ crowd.stats; // How many people there are, how many are near, and milliseconds i
 | A fight, a crime or a body in view | Some film it, some run, some call the police |
 | A gun pointed at them | Hands up, or run |
 | A punch | One in three hits back, and the rest run |
-| A vehicle that comes for them | Step aside or dive. Those it hits fall, and are hurt by how fast it was. |
+| A vehicle that comes for them | Step aside or dive. Those it hits stagger or fall. Afterwards they run, or tell the driver what they think. |
 | The player runs into them | Stumble, and may complain |
 | Rain | Umbrellas, shelters, a quicker pace, and nobody on benches |
 
-Until [#33](https://github.com/ben-hockley/GTA-Newport/issues/33) gives people health of their own, `Pedestrian` is their `damageable` with 100 points. It leaves an entity that already has one alone.
+`src/gameplay/health/` keeps their health and makes them flinch, stagger and fall: see [health.md](health.md). The crowd listens to `damage` and `death`, and `hurt` and `die` in `pedestrian.ts` say what they do about it. While they are off their feet their `mode` is `held`.
 
 ## What other folders can use
 

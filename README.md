@@ -135,7 +135,7 @@ In a vehicle:
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. There is nobody to use them on in the city yet, and cars take no damage from bullets. If you die, you wake up outside Newport station four seconds later and £50 poorer.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet. If you die, you wake up outside Newport station four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 

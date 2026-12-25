@@ -57,6 +57,6 @@ The game goes to `dead`. After 0.7 seconds the words appear, after 2.3 the pictu
 
 ## Known limits
 
-- No ambulance comes: paramedics need traffic and a crowd first. The follow-up issue is linked from #33.
+- No ambulance comes: paramedics need traffic first. The follow-up issue is linked from #33.
 - People who sit in vehicles do not fall out of them.
 - Someone who gets up from an awkward pose sometimes swings a leg round quickly.

@@ -14,6 +14,7 @@ import { Navigation } from '../../../src/ai/crowd/navigation.ts';
 import { BEAT, Pedestrian } from '../../../src/ai/crowd/pedestrian.ts';
 import type { Streets } from '../../../src/ai/crowd/streets.ts';
 import { Town } from '../../../src/ai/crowd/town.ts';
+import { Vitals } from '../../../src/gameplay/health/vitals.ts';
 import { perception } from '../../../src/ai/perception/perception.ts';
 
 export const newport = streets as unknown as Streets;
@@ -35,6 +36,7 @@ function nobody(world: GameWorld, role: PersonRole, played: PersonClip[]): Perso
     dispose: () => { world.destroyEntity(entity); },
   };
   world.attach(entity, 'transform', person as never);
+  world.attach(entity, 'damageable', new Vitals(world, entity, 0, () => undefined));
   return person as unknown as Person;
 }
 
@@ -66,6 +68,9 @@ export async function openStreet(x: number, z: number): Promise<Street> {
   const people: Pedestrian[] = [];
   const played: PersonClip[] = [];
   const notice = perception.notice((danger) => { for (const each of people) each.notice(danger); });
+  // As the crowd does.
+  const hurt = world.events.on('damage', ({ target, hit }) => people.find(({ entity }) => entity === target)?.hurt(hit));
+  const died = world.events.on('death', ({ entity: who }) => people.find(({ entity }) => entity === who)?.die());
   const random = seeded(7);
   const near = newport.paths.flatMap(({ points, crossing }, i) => {
     const [a, b] = points;
@@ -102,6 +107,8 @@ export async function openStreet(x: number, z: number): Promise<Street> {
     },
     dispose() {
       notice();
+      hurt();
+      died();
       stop();
       for (const each of people) each.dispose();
       navigation.dispose();
