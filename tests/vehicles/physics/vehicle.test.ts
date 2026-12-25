@@ -4,7 +4,9 @@ import { FIXED_STEP } from '../../../src/engine/loop.ts';
 import type { RoadVehicle } from '../../../src/vehicles/physics/vehicle.ts';
 import { controls, drift, KMH, lean, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car'] as const;
+/** Degrees that they lean at least in a bend, for those that are built to stay flat. */
+const FIRM: Readonly<Record<string, number>> = { 'sports': 2.2, 'hot-hatch': 2.4, 'police-car': 3 };
 const ORIGIN = { x: 0, y: 0, z: 0 };
 
 async function moving(model: string, speed: number, surface = 'asphalt'): Promise<{ ground: ProvingGround; car: RoadVehicle }> {
@@ -83,14 +85,17 @@ describe.each(MODELS)('the %s on flat ground', (model) => {
       roll = Math.max(roll, lean(car));
       return undefined;
     });
-    expect(roll).toBeGreaterThan(3.5);
+    expect(roll).toBeGreaterThan(FIRM[model] ?? 3.5);
     // Outwards: to the left in a right-hand bend.
     expect(new Vector3(1, 0, 0).applyQuaternion(car.rotation).y).toBeGreaterThan(0.04);
     // The nose goes down under the brakes and up under power.
     const nose = (): number => new Vector3(0, 0, -1).applyQuaternion(car.rotation).y;
     car.setControls(controls({ throttle: 1 }));
-    ground.run(2);
-    expect(nose()).toBeGreaterThan(0.004);
+    ground.run(1);
+    // Not while it changes gear.
+    let highest = -1;
+    ground.run(1, () => { highest = Math.max(highest, nose()); return undefined; });
+    expect(highest).toBeGreaterThan(0.004);
     car.setControls(controls({ brake: 1 }));
     ground.run(0.5);
     expect(nose()).toBeLessThan(-0.025);

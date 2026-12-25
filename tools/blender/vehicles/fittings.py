@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from parts import blob, border, box, extruded, pick, pitch, placed, rim, shaded, soft_box, tube, turned, yaw
+from parts import SIGNS, blob, border, box, extruded, pick, pitch, placed, quads, rim, shaded, soft_box, tube, turned, yaw
 from surface import Skin, distance_to, rounded, smooth_max, smooth_min, unit
 
 
@@ -182,6 +182,46 @@ def plate(mesh, part, shape, y, front, lean=None, x=0.0, detail=0):
     faces = facing((points, normals, np.array([(0, 1, 2), (0, 2, 3)])), normals[0])[2]
     uv = np.array([(0, 0), (1, 0), (1, 1), (0, 1)], float)
     mesh.add(part, points, normals, faces, "plate-front" if front else "plate-rear", uv=uv)
+
+
+def lettering(mesh, part, name, slot, place, size, count=(8, 2), lift=0.005, mirrored=False, lamp="none"):
+    """Words from `SIGNS` on a sheet that follows a surface.
+
+    `place` turns (right, up), in metres from the middle as it is read, into a point and a normal. `mirrored` is for
+    ambulances, whose bonnet is read in mirrors.
+    """
+    across, up = (np.linspace(-half / 2, half / 2, n + 1) for half, n in zip(size, count))
+    found = [place(u, v) for v in up for u in across]
+    points = np.array([at + unit(np.asarray(normal, float)) * lift for at, normal in found])
+    normals = np.array([unit(np.asarray(normal, float)) for _, normal in found])
+    faces = np.array(quads((len(up), len(across))))
+    u, v = np.meshgrid(np.linspace(0, 1, len(across)), np.linspace(0, 1, len(up)))
+    u = 1 - u if mirrored else u
+    uv = np.column_stack([SIGNS.index(name) + 0.004 + 0.992 * u.ravel(), v.ravel()])
+    mesh.add(part, *facing((points, normals, faces), normals[len(normals) // 2]), slot, lamp, uv=uv)
+
+
+def on_flank(shape, z, y, sign):
+    """For `lettering`: a place on the right side, or on the left for a `sign` of -1. It reads from left to right on both."""
+    def place(u, v):
+        at, normal = shape.on_side(z - u * sign, y + v)
+        return at * (sign, 1, 1), normal * (sign, 1, 1)
+    return place
+
+
+def on_bonnet(shape, x, z):
+    """Read by someone in front of the car."""
+    return lambda u, v: shape.on_top(x - u, z + v)
+
+
+def on_tail(shape, x, y):
+    return lambda u, v: shape.on_end(x + u, y + v, False)
+
+
+def on_plane(at, right, up):
+    """A flat one, whose own directions are these."""
+    at, right, up = (np.array(way, float) for way in (at, right, up))
+    return lambda u, v: (at + right * u + up * v, np.cross(right, up))
 
 
 # --- Wheels -------------------------------------------------------------------------------------------------

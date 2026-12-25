@@ -18,14 +18,18 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 
 import cars  # noqa: E402
+import road_cars  # noqa: E402
 from parts import LAMPS, SLOTS, Mesh  # noqa: E402
+from surface import unit  # noqa: E402
 
 RAYS = 40
 AO_REACH = 0.9
 # What reflects the street. A direction that is a little wrong shows at once, so these keep more triangles.
-OUTSIDE = [SLOTS.index(name) for name in ("paint", "glass")]
+OUTSIDE = [SLOTS.index(name) for name in ("paint", "white", "cream", "black", "strip-blue", "strip-yellow", "strip-green", "strip-red", "glass")]
 # What is stuck on to panels.
 FITTED = [SLOTS.index(name) for name in ("trim", "chrome", "badge", "plate-front", "plate-rear")]
+# Sheets with words, millimetres above a panel. They get the shade of that panel, and give it none.
+WORDS = [SLOTS.index(name) for name in SLOTS if name.startswith("sign-")]
 # On panels, metres below which a strip or a handle does not count: its shade would spread over the whole panel.
 NEAR = 0.14
 
@@ -44,8 +48,33 @@ def simplified(parts, triangles, rough):
         for name, (points, normals, faces, slots, lamps, uv) in parts.items():
             kept = np.fromfile(f"{folder}/{name}.result", "<u4").reshape(-1, 3)
             used, index = np.unique(kept, return_inverse=True)
-            result[name] = (points[used], normals[used], index.reshape(-1, 3), slots[used], lamps[used], uv[used])
+            result[name] = straightened(points[used], normals[used], index.reshape(-1, 3), slots[used], lamps[used], uv[used])
     return result
+
+
+def straightened(points, normals, faces, slots, lamps, uv):
+    """Panels whose corner was joined with the fold beside it get a corner of their own, which faces the way they do.
+
+    Otherwise the fold's normal and its darkness spread over the panel as a spike. The folds themselves are narrower than
+    4 mm and stay as they are.
+    """
+    corners = points[faces]
+    way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    longest = np.linalg.norm(corners - np.roll(corners, 1, axis=1), axis=2).max(axis=1)
+    wide = np.linalg.norm(way, axis=1) > 0.004 * longest
+    way = unit(way)
+    along = np.einsum("fci,fi->fc", normals[faces], way)
+    good = along > 0.9
+    wrong = (along < 0.8) & (wide & good.any(axis=1))[:, None] & np.isin(slots[faces[:, 0]], OUTSIDE)[:, None]
+    face, corner = np.nonzero(wrong)
+    if len(face) == 0:
+        return points, normals, faces, slots, lamps, uv
+    old = faces[face, corner]
+    turned = unit(np.einsum("fci,fc->fi", normals[faces[face]], good[face].astype(float)))
+    faces = faces.copy()
+    faces[face, corner] = np.arange(len(face)) + len(points)
+    also = lambda values: np.concatenate([values, values[old]])
+    return also(points), np.concatenate([normals, turned]), faces, also(slots), also(lamps), also(uv)
 
 
 def occlusion(trees, materials, points, normals, faces, slots):
@@ -58,7 +87,7 @@ def occlusion(trees, materials, points, normals, faces, slots):
     flat = np.sqrt(1 - height**2)
     local = np.column_stack([flat * np.cos(golden * i), flat * np.sin(golden * i), height])
     result = np.empty(len(points))
-    panels = np.isin(slots, OUTSIDE)
+    panels = np.isin(slots, OUTSIDE + WORDS)
     # A little way into its own triangles, or a vertex on the edge of a hole would count as lying in the wall of it.
     inwards = np.zeros_like(points)
     for corner in range(3):
@@ -93,7 +122,7 @@ def solid(spec, parts):
     def tree(points, faces):
         return BVHTree.FromPolygons(points.tolist(), faces.tolist())
 
-    clear = {SLOTS.index("glass"), SLOTS.index("lens")}
+    clear = {SLOTS.index("glass"), SLOTS.index("lens"), *WORDS}
     points, faces, materials, start = [], [], [], 0
     for name, (p, _, f, slots, *_) in parts.items():
         f = f[~np.isin(slots[f[:, 0]], list(clear))]
@@ -153,10 +182,15 @@ class Glb:
             file.write(struct.pack("<II", len(self.data), 0x004E4942) + self.data)
 
 
+def drawer(model):
+    """The function that draws a model."""
+    return next(getattr(module, model) for module in (cars, road_cars) if hasattr(module, model))
+
+
 def make(model, budgets):
     from concurrent.futures import ThreadPoolExecutor
 
-    draw = getattr(cars, model)
+    draw = drawer(model)
     meshes = [Mesh() for _ in range(3)]
     spec = [draw(mesh, detail) for detail, mesh in enumerate(meshes)][0]
     with ThreadPoolExecutor() as pool:

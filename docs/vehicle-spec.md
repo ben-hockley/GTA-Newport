@@ -1,6 +1,6 @@
 # How vehicles are made
 
-Every vehicle is an original design, built by a script and drawn by one renderer. This page explains how to add one that looks like the first three: the Corwen Pip (small hatchback), the Severn Regent (older saloon) and the Brecon Haul (panel van). [vehicles.md](vehicles.md) explains how they drive.
+Every vehicle is an original design, built by a script and drawn by one renderer. This page explains how to add one that looks like the first three, which are drawn by hand: the Corwen Pip (small hatchback), the Severn Regent (older saloon) and the Brecon Haul (panel van). [vehicles.md](vehicles.md) explains how they drive.
 
 With `npm run dev` running, <http://localhost:5173/dev/vehicles> shows them parked in a street. Its panel changes the view, colour, dirt, lights, time and weather, and opens the doors.
 
@@ -39,7 +39,7 @@ The distances are for a field of view of 60 degrees. Wheels count four times.
 ## Add a vehicle
 
 1. **Handling first.** Add `data/handling/<model>.json`, and drive it on the test track.
-2. **Describe the body** in `tools/blender/vehicles/cars.py`: copy the closest of the three, both its table and its function. The table holds curves: how wide the car is along its length, how its side bulges, and the outline of bonnet, windscreen, roof and tail from the side. The function draws panels on top of that shape.
+2. **Describe the body.** A car is a table in `tools/blender/vehicles/road_cars.py`, which `passenger.py` draws: copy the closest, change its numbers and leave out steps 3 and 4. See [Cars from tables](#cars-from-tables). For anything that this cannot draw, copy the closest vehicle in `cars.py`, both its table and its function. The table holds curves: how wide the car is along its length, how its side bulges, and the outline of bonnet, windscreen, roof and tail from the side. The function draws panels on top of that shape.
 3. **Draw the panels** as outlines: `side` takes (z, y), `end` takes (x, y) and `top` takes (x, z). Each `Panel` says what it is made of, how wide its gap is and how far it folds in. They are tried in order, and the last one takes what is left, so put small ones first. `doors` says which outlines become parts that move.
 4. **Add the fittings** with the functions in `fittings.py`: lamps, grille, mirrors, handles, wipers, seats, dashboard, plates, wheels and badge.
 5. **Look at it quickly:** `python tools/blender/vehicles/vehicle.py <model> /tmp/<model>.glb` with the Python in `.cache/blender-*/bin/`. It takes about a minute and prints the triangles of every part.
@@ -54,9 +54,32 @@ npm run shot -- --page "/dev/vehicles?car=saloon&view=rear&time=21:30&lights=hea
 npm run shot -- --page "/dev/vehicles?car=saloon&view=door&time=17:00&weather=heavyRain&panel=0"
 ```
 
+10. **Put it on the road** in `data/vehicle-spawns.json`: see [traffic.md](traffic.md) and [vehicles.md](vehicles.md).
+
 Something that is not a car leaves out what it does not have. The Usk Caddie, a golf buggy, is drawn from soft shapes and tubes without `cut_body`, has no plates, and has no doors: its `joints` in `LOOKS` are empty. Getting in then skips the door and its sounds, and `door` in `CABINS` says what people hold instead.
 
 After any change to a script in `tools/blender/vehicles/`, repeat step 6 for every vehicle, because they share the scripts.
+
+## Cars from tables
+
+The table is a `spec` for `Shape` in `body.py`, with a `style` that says what lies on that shape. These are its main keys, with what they mean:
+
+| Key | Meaning |
+| --- | --- |
+| `half`, `section`, `lean` | Half the width along the car, its share of that by height, and how far the cabin leans in |
+| `nose`, `tail`, `screen`, `back`, `top`, `roof` | The outline from the side, as (height, z) or (z, height) |
+| `doors` | Where the front door starts, where it meets the next, and where that ends at the belt and at the top. With two numbers there is only one door on a side |
+| `quarter`, `screen_glass`, `back_glass` | The other windows. Those in the doors follow from the pillars |
+| `lid`, `bonnet`, `head`, `tail`, `grilles`, `fog` | Outlines on the ends and on top. `bowls` are the lamps behind the headlight's glass |
+| `livery`, `lid_slots`, `rear_slots`, `bumper_slots` | Shapes on the panels that are made of something else, such as coloured strips |
+| `seat`, `bench`, `wheel_at` | Seats and steering wheel. `cabins.ts` and `LOOKS` must say the same |
+| `extras` | A function that adds what no other car has |
+
+## Words and blue lamps
+
+`lettering` in `fittings.py` puts words on a surface. `SIGNS` in `parts.py` names them, `SIGNS` in `src/vehicles/visual/plates.ts` draws them, and both have the same order. The slot of a sign gives the colour of the sheet and of its letters. Signs in Welsh and English come in pairs: Welsh first or in front.
+
+Blue lamps are of the slot `beacon` with the lamps `beacon-a` and `beacon-b`, which flash in turn while `vehicle.lights.beacons` is on.
 
 ## What the file holds
 

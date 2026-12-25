@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Vec3 } from '../../../src/engine/contracts.ts';
 import { vehicles } from '../../../src/engine/vehicles.ts';
 import type { DamagedCar } from '../../../src/vehicles/damage/car.ts';
+import { MODELS } from '../../../src/vehicles/visual/catalogue.ts';
 import { crashLoss, dentDepth, FULL, powerAt, STAGES } from '../../../src/vehicles/damage/rules.ts';
 import { Yard } from './yard.ts';
 
@@ -83,6 +84,33 @@ describe('a crash', () => {
     expect(car.health).toBeGreaterThan(0);
     expect(car.health).toBeLessThanOrEqual(STAGES.burns);
     expect(yard.explosions).toHaveLength(0);
+  });
+});
+
+describe.each(MODELS)('the %s', (model) => {
+  it('dents and loses parts in crashes, burns, blows up once and can be repaired', () => {
+    yard.box([4, 1.5, 0.5], [0, 1.5, -9]);
+    const { vehicle, car } = yard.spawn(model);
+    const { length } = vehicle.handling.size;
+    yard.launch(vehicle, 18);
+    yard.run(0.8);
+    expect(dent(car, 0, 0.5, -length / 2)).toBeGreaterThan(0.12);
+    expect(dent(car, 0, 0.5, length / 2)).toBe(0);
+    expect(car.health).toBeLessThan(FULL * 0.85);
+    expect(car.health).toBeGreaterThan(0);
+    expect(car.lamps[0] && car.lamps[1]).toBe(true);
+
+    for (let i = 0; i < 40; i++) yard.hurt(vehicle.entity, { amount: 41, point: { x: vehicle.position.x, y: 0.7, z: vehicle.position.z }, impulse: { x: 0, y: 0, z: 12 } });
+    expect(car.burns).toBe(true);
+    yard.run(11);
+    expect(yard.explosions).toHaveLength(1);
+    expect(vehicle.wrecked).toBe(true);
+    // Whatever has hinges comes off.
+    if (model !== 'golf-buggy') expect(Object.values(car.fittings.off).some((place) => place !== undefined)).toBe(true);
+
+    vehicles.repair(vehicle);
+    expect(car.crush.whole).toBe(true);
+    expect(Object.values(car.fittings.off).every((place) => place === undefined)).toBe(true);
   });
 });
 

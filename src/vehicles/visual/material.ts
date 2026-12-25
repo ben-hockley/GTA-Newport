@@ -9,12 +9,12 @@ import {
   abs, atan, attribute, batchIndirectIndex, cameraViewMatrix, cross, dFdx, dFdy, dot, float, floor, Fn, fract, fwidth, If, int, ivec2, max, min, mix, mod, normalGeometry, normalize, normalView,
   positionGeometry, positionView, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
 } from 'three/tsl';
-import { AddEquation, type BatchedMesh, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector4 } from 'three/webgpu';
+import { AddEquation, type BatchedMesh, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector3, Vector4 } from 'three/webgpu';
 import { rainState, roofAt, trickles } from '../../engine/rain.ts';
 import { type Bent, bend, type CrushTexture } from './bent.ts';
 import { LOOSE } from './catalogue.ts';
 import { SLOTS, type Slot } from './model.ts';
-import { COLUMNS, ROWS } from './plates.ts';
+import { COLUMNS, FIRST_SIGN, ROWS, SIGNS } from './plates.ts';
 
 type Float = Node<'float'>;
 type Vec2 = Node<'vec2'>;
@@ -71,12 +71,33 @@ const LOOK: Readonly<Record<Slot, SlotLook>> = {
   'window': { colour: [0.008, 0.01, 0.011], roughness: 0.05, coat: 1 },
   'gauge': { colour: [0.01, 0.01, 0.011], roughness: 0.3 },
   'cap': { colour: [0.36, 0.365, 0.37], roughness: 0.42, metalness: 0.35, dust: 1 },
+  'white': { colour: [0.72, 0.72, 0.7], roughness: 0.45, dust: 1, coat: 1 },
+  'cream': { colour: [0.66, 0.56, 0.36], roughness: 0.45, dust: 1, coat: 1 },
+  'black': { colour: [0.008, 0.008, 0.009], roughness: 0.4, dust: 1, coat: 1 },
+  'strip-blue': { colour: [0.006, 0.045, 0.36], roughness: 0.4, dust: 0.8, coat: 1 },
+  'strip-yellow': { colour: [0.66, 0.72, 0.02], roughness: 0.4, dust: 0.8, coat: 1 },
+  'strip-green': { colour: [0.004, 0.19, 0.06], roughness: 0.4, dust: 0.8, coat: 1 },
+  'strip-red': { colour: [0.52, 0.012, 0.01], roughness: 0.4, dust: 0.8, coat: 1 },
+  'beacon': { colour: [0.012, 0.07, 0.5], roughness: 0.2, dust: 0.4, coat: 1 },
+  'sign-white': { colour: [1, 1, 1], roughness: 0.5, dust: 1, coat: 1 },
+  'sign-blue': { colour: [0.006, 0.045, 0.36], roughness: 0.4, dust: 0.8, coat: 1 },
+  'sign-yellow': { colour: [0.72, 0.52, 0.03], roughness: 0.45, dust: 0.8, coat: 1 },
+  'sign-paint': { colour: [0.72, 0.72, 0.7], roughness: 0.45, dust: 1, coat: 1 },
+  'sign-band': { colour: [1, 1, 1], roughness: 0.5, dust: 1, coat: 1 },
+  'sign-lit': { colour: [0.74, 0.6, 0.26], roughness: 0.35, dust: 0.4, coat: 1 },
+  'led': { colour: [0.006, 0.006, 0.006], roughness: 0.15, coat: 1 },
   'glass': { colour: [0, 0, 0], roughness: 0.04 },
   'lens': { colour: [0, 0, 0], roughness: 0.08 },
   'shade': { colour: [0, 0, 0], roughness: 1 },
 };
 const surfaces = uniformArray<'vec4'>(SLOTS.map((name) => new Vector4(...LOOK[name].colour, LOOK[name].dust ?? 0)));
 const finishes = uniformArray<'vec4'>(SLOTS.map((name) => new Vector4(LOOK[name].roughness, LOOK[name].metalness ?? 0, LOOK[name].coat ?? 0, 0)));
+
+/** The colour of the letters on each kind of sign, from the first to the last. The car's paint takes the place of `sign-paint`. */
+const FIRST_KIND = SLOTS.indexOf('sign-white');
+const inks = uniformArray<'vec3'>([[0.006, 0.035, 0.3], [0.75, 0.75, 0.75], [0.01, 0.012, 0.03], [0, 0, 0], [0.75, 0.75, 0.73], [0.01, 0.01, 0.01], [0.6, 0.2, 0.01]].map((ink) => new Vector3().fromArray(ink)));
+/** Of these signs there are four, one after the other, and each vehicle has one of them. */
+const VARIED = ['route-0', 'number-3'].map((name) => SIGNS.findIndex((sign) => sign.name === name)) as [number, number];
 
 const slotIs = (slot: Float, ...names: Slot[]): Float =>
   names.map((name) => step(abs(slot.sub(SLOTS.indexOf(name))), 0.5) as Float).reduce((sum, one) => sum.add(one));
@@ -155,7 +176,9 @@ function shining({ lamps, signals }: { lamps: Vec4; signals: Vec4 }, lamp: Float
     .add(is(4).mul(lamps.w))
     .add(is(5).mul(signals.x))
     .add(is(6).mul(signals.y))
-    .add(is(7).mul(signals.z));
+    .add(is(7).mul(fract(signals.z)))
+    .add(is(8).mul(hasBit(signals.z, float(1))).mul(26))
+    .add(is(9).mul(hasBit(signals.z, float(2))).mul(26));
 }
 
 class VehicleMaterial extends MeshPhysicalNodeMaterial {
@@ -174,11 +197,13 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   const at = attribute<'vec2'>('uv', 'vec2');
   const look = surfaces.element(int(slot)) as unknown as Vec4;
   const finish = finishes.element(int(slot)) as unknown as Vec4;
-  const [isPaint, isTyre, isPlate, isGauge, isCloth] = [slotIs(slot, 'paint'), slotIs(slot, 'tyre'), slotIs(slot, 'plate-front', 'plate-rear'), slotIs(slot, 'gauge'), slotIs(slot, 'cloth', 'lining', 'dash')];
+  const [isPaint, isTyre, isPlate, isGauge, isCloth] = [slotIs(slot, 'paint', 'sign-white', 'sign-band'), slotIs(slot, 'tyre'), slotIs(slot, 'plate-front', 'plate-rear'), slotIs(slot, 'gauge'), slotIs(slot, 'cloth', 'lining', 'dash')];
   const isLens = slotIs(slot, 'red', 'amber', 'clear');
   const isWheel = step(FIRST_WHEEL - 0.5, car.part);
   const { place, seed } = unroll();
   const metallic = isPaint.mul(car.paint.w);
+  /** Panels, in the colour of the car or another. */
+  const isPanel = max(isPaint, step(SLOTS.indexOf('white') - 0.5, slot).mul(step(slot, SLOTS.indexOf('strip-red') + 0.5)));
   const wet = rainState.wetness;
 
   // --- Dirt: thrown up from the road, thickest at the bottom and behind the wheels, with streaks above ------------
@@ -199,10 +224,17 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   const flop = mix(float(1), mix(float(0.5), float(1.18), facing.pow(1.4)).mul(flake.b.sub(0.5).mul(0.35).add(1)), metallic);
   let colour: Vec3 = mix(look.rgb, car.paint.rgb.mul(flop), isPaint);
 
-  // Number plates.
+  // Number plates and signs. On signs `at.x` is the number of the sign plus the place along it.
   const cell = vec2(mod(car.rest.x, COLUMNS), floor(car.rest.x.div(COLUMNS)));
-  const letters = texture(textures.plates, cell.add(vec2(at.x.oneMinus(), at.y.oneMinus()).clamp(0.005, 0.995)).div(vec2(COLUMNS, ROWS))).r;
+  const isSign = step(FIRST_KIND - 0.5, slot).mul(step(slot, SLOTS.indexOf('led') + 0.5));
+  const named = floor(at.x);
+  const number = named.add(mod(car.rest.x, 4).mul(step(VARIED[0] - 0.5, named)).mul(step(named, VARIED[1] + 0.5))).add(FIRST_SIGN);
+  const signCell = vec2(mod(number, COLUMNS), floor(number.div(COLUMNS)));
+  const onCell = mix(cell.add(vec2(at.x.oneMinus(), at.y.oneMinus()).clamp(0.005, 0.995)), signCell.add(vec2(fract(at.x), at.y.oneMinus()).clamp(0.005, 0.995)), isSign);
+  const letters = texture(textures.plates, onCell.div(vec2(COLUMNS, ROWS))).r.toVar();
   colour = mix(colour, vec3(0.012), letters.mul(isPlate));
+  const ink = mix(inks.element(int(slot.sub(FIRST_KIND).clamp(0, 6))) as unknown as Vec3, car.paint.rgb, slotIs(slot, 'sign-paint'));
+  colour = mix(colour, ink, letters.mul(isSign));
 
   // Tyres: `at.x` is metres around, and `at.y` metres across the tread, or 1 + the radius on the side.
   const onTread = step(at.y, 0.5);
@@ -232,7 +264,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   // --- Damage -----------------------------------------------------------------------------------------------------
   const scratch = texture(textures.dirt, place.mul(vec2(2.3, 5.1)).add(shift));
   const wide = texture(textures.dirt, place.mul(0.17).add(shift)).r;
-  const bruise = shape.crease.mul(isPaint);
+  const bruise = shape.crease.mul(isPanel);
   // Long scrapes where it was hit hardest, down to the primer.
   const scrape = texture(textures.dirt, vec2(place.x.mul(0.8), place.y.mul(11)).add(shift)).r.mul(0.7).add(scratch.g.mul(0.3));
   const bare = smoothstep(0.62, 0.74, scrape.add(bruise.mul(0.3)).sub(0.14)).mul(smoothstep(0.35, 0.8, bruise)).mul(0.75).toVar();
@@ -259,7 +291,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
       // Some panels fold and others stay flat, or the whole car would look like scales.
       const folded = smoothstep(0.38, 0.66, wide).mul(0.85).add(0.15);
       const folds = texture(textures.dirt, place.mul(0.37).add(shift)).rg.sub(0.5).mul(1.3).add(texture(textures.dirt, place.yx.mul(0.9).add(shift)).rg.sub(0.5).mul(0.35)).mul(folded);
-      result.assign(bent(result, place, folds.mul(shape.crease).mul(isPaint.mul(0.8).add(0.2)).mul(1.25)));
+      result.assign(bent(result, place, folds.mul(shape.crease).mul(isPanel.mul(0.8).add(0.2)).mul(1.25)));
     });
     return result;
   })().toVar() as Vec3;
@@ -276,7 +308,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
     return result;
   })() as Vec3;
   const drops = trickles(place, seed.add(car.rest.y).mul(3).fract());
-  const outside = inRain().mul(isPaint.add(isLens).clamp(0, 1));
+  const outside = inRain().mul(isPanel.add(isLens).clamp(0, 1));
   const water = drops.water.mul(outside);
   // Orange peel: no paint is as flat as a mirror.
   const peel = texture(textures.dirt, place.mul(1.9)).rg.sub(0.5).mul(0.006);
@@ -295,7 +327,7 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
   material.normalNode = speckled;
   material.clearcoatNormalNode = glossy;
   // Rain leaves a thin sheet of water on everything outside, which is what makes it shine.
-  const damp = wet.mul(inRain()).mul(max(isPaint, slotIs(slot, 'trim', 'rubber', 'tyre', 'alloy', 'cap', 'plate-front', 'plate-rear')));
+  const damp = wet.mul(inRain()).mul(max(isPanel, slotIs(slot, 'trim', 'rubber', 'tyre', 'alloy', 'cap', 'plate-front', 'plate-rear')));
   const metalRoughness = mix(finish.x, float(0.36), metallic);
   material.roughnessNode = mix(mix(mix(metalRoughness, float(0.95), dirt), metalRoughness.mul(0.45), damp.mul(0.8)), float(0.93), spoilt).clamp(0.04, 1);
   material.metalnessNode = mix(finish.y, float(0.72), metallic).mul(dirt.oneMinus()).mul(spoilt.oneMinus());
@@ -308,14 +340,15 @@ export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: 
 
   // --- Lamps ------------------------------------------------------------------------------------------------------
   const power = shining(car, lamp).mul(working(car));
-  const tone = select(slot.lessThan(SLOTS.indexOf('red') - 0.5), vec3(1, 0.93, 0.8), select(slot.lessThan(SLOTS.indexOf('red') + 0.5), vec3(1, 0.012, 0.006), select(slot.lessThan(SLOTS.indexOf('amber') + 0.5), vec3(1, 0.32, 0.02), vec3(1, 0.93, 0.8)))) as Vec3;
+  const tone = select(slot.lessThan(SLOTS.indexOf('red') - 0.5), vec3(1, 0.93, 0.8), select(slot.lessThan(SLOTS.indexOf('red') + 0.5), vec3(1, 0.012, 0.006), select(slot.lessThan(SLOTS.indexOf('amber') + 0.5), vec3(1, 0.32, 0.02), mix(vec3(1, 0.93, 0.8), vec3(0.015, 0.11, 1), slotIs(slot, 'beacon'))))) as Vec3;
   const indicating = step(4.5, lamp).mul(step(lamp, 6.5));
   const ribbed = fract(place.x.div(0.012)).sub(0.5).abs().mul(visible(place.x, 0.008)).mul(0.8).add(0.7);
-  const dial = isGauge.mul(car.signals.z);
+  const dial = isGauge.mul(fract(car.signals.z));
   const needles = smoothstep(0.42, 0.5, abs(fract(place.x.div(0.018)).sub(0.5))).mul(0.25);
   // Mirrors behind a headlight gather its light where they face you. Bulbs and coloured lenses shine all over.
   const gathered = mix(float(1), facing.pow(3).mul(0.9).add(0.1), slotIs(slot, 'reflector'));
-  material.emissiveNode = mix(tone, vec3(1, 0.32, 0.02), indicating).mul(power).mul(gathered).mul(mix(float(1), ribbed, isLens)).add(vec3(0.5, 0.75, 0.55).mul(dial).mul(needles.add(0.03)));
+  material.emissiveNode = mix(tone, vec3(1, 0.32, 0.02), indicating).mul(power).mul(gathered).mul(mix(float(1), ribbed, isLens)).mul(letters.mul(isSign).oneMinus())
+    .add(vec3(0.5, 0.75, 0.55).mul(dial).mul(needles.add(0.03))).add(vec3(1, 0.3, 0.015).mul(letters).mul(slotIs(slot, 'led')).mul(1.1));
   return material;
 }
 

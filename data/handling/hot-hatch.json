@@ -1,0 +1,39 @@
+{
+  "name": "Corwen Rarebit",
+  "seats": 5,
+  "mass": 1210,
+  "size": { "length": 4.05, "width": 1.77, "height": 1.41 },
+  "clearance": 0.14,
+  "cabin": { "front": -0.85, "rear": 1.75, "base": 0.95 },
+  "wheelbase": 2.54,
+  "track": { "front": 1.52, "rear": 1.52 },
+  "wheelRadius": 0.315,
+  "centreOfMass": { "height": 0.5, "frontShare": 0.61 },
+  "suspension": {
+    "frequency": { "front": 1.6, "rear": 1.75 },
+    "bump": 0.36,
+    "rebound": 0.5,
+    "travel": 0.085,
+    "antiRoll": { "front": 0.15, "rear": 0.5 },
+    "rollCentre": 0.02
+  },
+  "tyres": {
+    "grip": { "front": 1.12, "rear": 1.13 },
+    "peakSlip": 7.5,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[900, 130], [2000, 250], [3200, 280], [5000, 270], [6400, 220], [7000, 140]],
+    "idle": 900,
+    "redline": 6800,
+    "inertia": 0.12,
+    "braking": 42
+  },
+  "gearbox": { "gears": [3.4, 2.1, 1.5, 1.15, 0.92], "reverse": 3.4, "final": 3.9, "shiftSeconds": 0.17 },
+  "frontDrive": 1,
+  "brakes": { "torque": 6300, "frontShare": 0.76, "handbrake": 3000, "antiLock": true },
+  "steering": { "lock": 36, "speed": 155, "slip": 1.1, "assist": 0.55 },
+  "dragArea": 0.67,
+  "airControl": 1.0
+}

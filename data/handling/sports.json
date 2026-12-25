@@ -1,0 +1,39 @@
+{
+  "name": "Gwent Kestrel",
+  "seats": 2,
+  "mass": 1340,
+  "size": { "length": 4.3, "width": 1.87, "height": 1.31 },
+  "clearance": 0.13,
+  "cabin": { "front": -0.45, "rear": 1.4, "base": 0.88 },
+  "wheelbase": 2.5,
+  "track": { "front": 1.59, "rear": 1.59 },
+  "wheelRadius": 0.335,
+  "centreOfMass": { "height": 0.44, "frontShare": 0.49 },
+  "suspension": {
+    "frequency": { "front": 1.6, "rear": 1.65 },
+    "bump": 0.35,
+    "rebound": 0.5,
+    "travel": 0.08,
+    "antiRoll": { "front": 0.35, "rear": 0.15 },
+    "rollCentre": 0.02
+  },
+  "tyres": {
+    "grip": { "front": 1.14, "rear": 1.2 },
+    "peakSlip": 7.5,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[900, 250], [2000, 370], [4000, 430], [5500, 415], [7000, 340], [7700, 220]],
+    "idle": 850,
+    "redline": 7300,
+    "inertia": 0.13,
+    "braking": 55
+  },
+  "gearbox": { "gears": [3.2, 2.1, 1.55, 1.2, 0.96], "reverse": 3.1, "final": 3.55, "shiftSeconds": 0.14 },
+  "frontDrive": 0,
+  "brakes": { "torque": 7600, "frontShare": 0.62, "handbrake": 4600, "antiLock": true },
+  "steering": { "lock": 36, "speed": 150, "slip": 1.1, "assist": 0.62 },
+  "dragArea": 0.62,
+  "airControl": 1.0
+}

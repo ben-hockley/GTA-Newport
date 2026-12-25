@@ -43,9 +43,11 @@ export interface EngineState {
 }
 
 export interface VehicleLights {
-  /** Set these two. */
+  /** Set these three. */
   head: boolean;
   indicators: 'off' | 'left' | 'right' | 'hazard';
+  /** The flashing blue lamps of the emergency services. Other vehicles have none, so there it does nothing. */
+  beacons: boolean;
   /** These follow the pedals and the gear. */
   readonly brake: boolean;
   readonly reverse: boolean;

@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { BUMPERS, choosePaint, LOOKS, LOOSE, type ModelName, MODELS, OPENING } from '../../../src/vehicles/visual/catalogue.ts';
 import { BLOCK, FIRST_WHEEL } from '../../../src/vehicles/visual/material.ts';
 import { type Level, LEVELS, readModel, SLOTS } from '../../../src/vehicles/visual/model.ts';
-import { canDraw, plateOf, PLATES, registration } from '../../../src/vehicles/visual/plates.ts';
+import { canDraw, plateOf, PLATES, registration, SIGNS } from '../../../src/vehicles/visual/plates.ts';
 import { jointMatrix } from '../../../src/vehicles/visual/joints.ts';
 import { chooseLevel, DISTANCES } from '../../../src/vehicles/visual/renderer.ts';
 import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
@@ -111,6 +111,12 @@ describe('number plates', () => {
     expect(registration(plateOf(5, 'current'))).toMatch(/^C/);
     expect(new Set(Array.from({ length: 32 }, (_, car) => plateOf(car, 'prefix'))).size).toBe(32);
   });
+});
+
+it('the words on vehicles are in the same order in the scripts and in the game', () => {
+  const parts = readFileSync(new URL('tools/blender/vehicles/parts.py', root), 'utf8');
+  const listed = /^SIGNS = \[([^\]]*)\]/m.exec(parts)?.[1] ?? '';
+  expect([...listed.matchAll(/"([^"]+)"/g)].map(([, name]) => name)).toEqual(SIGNS.map(({ name }) => name));
 });
 
 describe('colours', () => {

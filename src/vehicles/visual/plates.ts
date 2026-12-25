@@ -1,13 +1,36 @@
 /**
- * Number plates. Every registration is invented, and drawn with strokes, so that it looks the same on every
- * computer without a font file.
+ * Number plates, and the words on vehicles. Every registration is invented, and drawn with strokes, so that it looks
+ * the same on every computer without a font file. So is every firm and phone number.
  */
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RedFormat, UnsignedByteType } from 'three/webgpu';
 import { chance, type PlateStyle } from './catalogue.ts';
 
 export const PLATES = 64;
 export const COLUMNS = 4;
-export const ROWS = PLATES / COLUMNS;
+/** What is written on vehicles. The names are those of `SIGNS` in `tools/blender/vehicles/parts.py`, in the same order. */
+interface Sign {
+  readonly name: string;
+  /** From top to bottom. The first is as tall as the others together. */
+  readonly lines: readonly string[];
+  /** Width divided by height, as it is on the vehicle. */
+  readonly shape: number;
+}
+const sign = (name: string, shape: number, ...lines: string[]): Sign => ({ name, lines, shape });
+export const SIGNS: readonly Sign[] = [
+  sign('heddlu', 4.6, 'HEDDLU'), sign('police', 4.9, 'POLICE'), sign('taxi', 4.6, 'TAXI'), sign('tacsi', 4.6, 'TACSI'),
+  sign('taxi-door', 3.1, 'CEIR WYSG CARS', 'CASNEWYDD · NEWPORT', '01632 960 037'),
+  sign('ambulance', 5, 'AMBULANCE'), sign('ambiwlans', 5, 'AMBIWLANS'), sign('usk-line', 5, 'Lein Wysg', 'USK LINE'),
+  // The first four go with the next four.
+  sign('route-0', 7, 'Caerllion · Caerleon'), sign('route-1', 7, 'Pilgwenlli · Pill'), sign('route-2', 7, 'Maendy · Maindee'), sign('route-3', 7, 'Yr Orsaf · Station'),
+  sign('number-0', 2, '27'), sign('number-1', 2, '41'), sign('number-2', 2, '8A'), sign('number-3', 2, 'X9'),
+  sign('haulage', 3.4, 'WENTLOOG', 'CLUDIANT · HAULAGE'), sign('logistics', 4, 'GONDOLA', 'LOGISTEG · LOGISTICS'),
+  sign('scaffolding', 4.5, 'PROSSER A’I FEIBION', 'SGAFFALDIAU · SCAFFOLDING'), sign('emergency', 5, 'ARGYFWNG', 'EMERGENCY'),
+];
+const PLATE_ROWS = PLATES / COLUMNS;
+/** Rows of plates, and then of signs. */
+export const ROWS = PLATE_ROWS + Math.ceil(SIGNS.length / COLUMNS);
+/** The place of the first sign. */
+export const FIRST_SIGN = PLATE_ROWS * COLUMNS;
 /** Pixels of one plate in the picture. */
 const [WIDTH, HEIGHT] = [512, 128];
 
@@ -89,7 +112,36 @@ function drawPlate(context: OffscreenCanvasRenderingContext2D, text: string, x: 
   context.restore();
 }
 
-/** All plates in one picture, 1 where there is a letter. */
+/** Fills its place in the picture, squeezed so that it has its own shape on the vehicle. */
+function drawSign(context: OffscreenCanvasRenderingContext2D, { lines, shape }: Sign, x: number, y: number): void {
+  const [margin, wide] = [0.07, HEIGHT * shape];
+  context.save();
+  context.beginPath();
+  context.rect(x, y, WIDTH, HEIGHT);
+  context.clip();
+  context.translate(x, y);
+  context.scale(WIDTH / wide, 1);
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillStyle = '#fff';
+  const first = lines.length > 1 ? 0.56 : 0.9;
+  let top = lines.length > 1 ? 0.05 : 0.07;
+  lines.forEach((line, i) => {
+    const tall = i === 0 ? first : 0.36 / (lines.length - 1);
+    const size = HEIGHT * tall * (line === line.toUpperCase() ? 1.12 : 1);
+    context.font = `bold ${String(size)}px Arial, Helvetica, sans-serif`;
+    const squeeze = Math.min(1.15, (wide * (1 - margin)) / context.measureText(line).width);
+    context.save();
+    context.translate(wide / 2, HEIGHT * (top + tall / 2) + size * 0.04);
+    context.scale(squeeze, 1);
+    context.fillText(line, 0, 0);
+    context.restore();
+    top += tall;
+  });
+  context.restore();
+}
+
+/** All plates and signs in one picture, 1 where there is a letter. */
 export function createPlates(): DataTexture {
   const [width, height] = [WIDTH * COLUMNS, HEIGHT * ROWS];
   const context = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
@@ -97,11 +149,12 @@ export function createPlates(): DataTexture {
   context.strokeStyle = '#fff';
   context.lineJoin = 'round';
   for (let i = 0; i < PLATES; i++) drawPlate(context, registration(i), (i % COLUMNS) * WIDTH, Math.floor(i / COLUMNS) * HEIGHT);
+  SIGNS.forEach((each, i) => { drawSign(context, each, (i % COLUMNS) * WIDTH, (PLATE_ROWS + Math.floor(i / COLUMNS)) * HEIGHT); });
   const { data } = context.getImageData(0, 0, width, height);
   const letters = new Uint8Array(width * height);
   for (let i = 0; i < letters.length; i++) letters[i] = data[i * 4 + 3] ?? 0;
   const map = new DataTexture(letters, width, height, RedFormat, UnsignedByteType);
-  map.name = 'Number plates';
+  map.name = 'Number plates and signs';
   map.magFilter = LinearFilter;
   map.minFilter = LinearMipmapLinearFilter;
   map.generateMipmaps = true;

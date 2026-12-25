@@ -7,7 +7,7 @@ import { FIXED_STEP } from '../../../src/engine/loop.ts';
 import type { RoadVehicle } from '../../../src/vehicles/physics/vehicle.ts';
 import { controls, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'sports', 'suv'] as const;
 /** Along the floor's way, across it and at an angle. */
 const HEADINGS = [0, Math.PI / 2, 0.7] as const;
 const TOP = 6;

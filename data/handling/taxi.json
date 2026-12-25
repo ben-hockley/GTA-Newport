@@ -1,0 +1,39 @@
+{
+  "name": "Usk Hackney",
+  "seats": 5,
+  "mass": 1690,
+  "size": { "length": 4.58, "width": 1.8, "height": 1.84 },
+  "clearance": 0.17,
+  "cabin": { "front": -0.9, "rear": 2.05, "base": 1.08 },
+  "wheelbase": 2.88,
+  "track": { "front": 1.53, "rear": 1.53 },
+  "wheelRadius": 0.325,
+  "centreOfMass": { "height": 0.63, "frontShare": 0.54 },
+  "suspension": {
+    "frequency": { "front": 1.2, "rear": 1.3 },
+    "bump": 0.28,
+    "rebound": 0.38,
+    "travel": 0.12,
+    "antiRoll": { "front": 0.4, "rear": 0.2 },
+    "rollCentre": 0.18
+  },
+  "tyres": {
+    "grip": { "front": 0.88, "rear": 0.92 },
+    "peakSlip": 9,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[700, 130], [1500, 235], [2200, 255], [3000, 235], [3900, 170], [4400, 90]],
+    "idle": 750,
+    "redline": 4100,
+    "inertia": 0.26,
+    "braking": 60
+  },
+  "gearbox": { "gears": [3.9, 2.2, 1.42, 1.0, 0.78], "reverse": 3.4, "final": 3.9, "shiftSeconds": 0.4 },
+  "frontDrive": 0,
+  "brakes": { "torque": 5900, "frontShare": 0.72, "handbrake": 4000, "antiLock": true },
+  "steering": { "lock": 48, "speed": 120, "slip": 1.2, "assist": 0.62 },
+  "dragArea": 0.95,
+  "airControl": 0.6
+}

@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 /** What drivers know about their vehicle, from `data/handling/`, and which model stands for each kind of traffic. */
+import spawns from '../../../data/vehicle-spawns.json';
 
 interface HandlingFile {
   readonly mass: number;
@@ -40,26 +41,32 @@ export const SIZES: ReadonlyMap<string, Size> = new Map(
   ]),
 );
 
-/** The kinds in `data/map/districts.json`, and the models that will do, best first. New models need no change here if named after the kind. */
-const STAND_INS: Readonly<Record<string, readonly string[]>> = {
-  'small-car': ['hatchback'],
-  taxi: ['saloon'],
-  'luxury-car': ['saloon'],
-  bus: ['van'],
-  lorry: ['van'],
-  ambulance: ['van'],
-  tractor: ['van'],
-  motorbike: ['hatchback'],
-  'golf-buggy': ['hatchback'],
-};
+type Weights = Readonly<Record<string, number>>;
+/** The kinds in `data/map/districts.json`, and how often each model stands for them. */
+const KINDS: Readonly<Record<string, Weights>> = spawns.traffic;
 
-/** These keep to private ground. */
-const OFF_ROAD: readonly string[] = ['golf-buggy'];
+/** These keep to private ground, or belong to others: the police drive their own. */
+const OFF_ROAD: readonly string[] = ['golf-buggy', 'police-car'];
 
 export const roadModels = (models: readonly string[]): string[] => models.filter((name) => !OFF_ROAD.includes(name));
 
-/** The model for a kind of vehicle, out of those that exist. */
-export function modelFor(kind: string, models: readonly string[]): string {
-  const found = [kind, ...(STAND_INS[kind] ?? [])].find((name) => models.includes(name));
-  return found ?? models[0] ?? 'hatchback';
+/** One of those that exist, by weight. `pick` is from 0 to 1. */
+function choose(weights: Weights, models: readonly string[], pick: number): string | undefined {
+  let total = 0;
+  for (const name in weights) if (models.includes(name)) total += weights[name] ?? 0;
+  let left = pick * total;
+  let last: string | undefined;
+  for (const name in weights) {
+    if (!models.includes(name)) continue;
+    last = name;
+    if ((left -= weights[name] ?? 0) < 0) return name;
+  }
+  return last;
 }
+
+/** The model for a kind of vehicle. */
+export const modelFor = (kind: string, models: readonly string[], pick: number): string =>
+  choose(KINDS[kind] ?? { [kind]: 1 }, models, pick) ?? models[0] ?? 'hatchback';
+
+/** The model that stands in a bay beside a road. */
+export const parkedModel = (models: readonly string[], pick: number): string => choose(spawns.kerbside, models, pick) ?? models[0] ?? 'hatchback';
