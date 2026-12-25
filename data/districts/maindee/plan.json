@@ -201,6 +201,9 @@
     { "id": "wharf-park-path", "paving": "asphalt-worn", "corners": [[468, 328], [503, 340], [502, 343], [467, 331]] }
   ],
   "props": {
+    "clear": [
+      {"x": 715, "z": 17, "radius": 16, "props": ["bin-wheelie", "bin-wheelie-full", "bin-bag", "bin-bag-blue"]}
+    ],
     "add": [
       { "prop": "lamp-street", "x": 585.38, "z": 2.42, "turn": 8.9 },
       { "prop": "lamp-street", "x": 555.75, "z": -2.22, "turn": 8.9 },

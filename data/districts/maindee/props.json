@@ -1,5 +1,6 @@
 {
 "clear": [
+{"x":715,"z":17,"radius":16,"props":["bin-wheelie","bin-wheelie-full","bin-bag","bin-bag-blue"]},
 {"x":354.2,"z":-59.68,"radius":0.05,"props":["bus-shelter"]},
 {"x":354.2,"z":-59.68,"radius":0.05,"props":["bus-shelter-glass"]},
 {"x":358.9,"z":25.29,"radius":0.05,"props":["aboard-barber"]},

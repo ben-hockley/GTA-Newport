@@ -534,13 +534,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/pools.glb",
       "built": {
-        "key": "bd21f0cc3eb171a8d0a1b41772abdc42cce6982726a387a9b613cae045bf3850",
+        "key": "3e45a5d6c8d1d8e46092ff695ffcdd63bca45e0247c6cb85a435b1776ef928da",
         "triangles": [6875, 2520, 685],
         "files": [
           {
             "path": "assets/landmarks/maindee/pools.glb",
-            "bytes": 239664,
-            "sha256": "c5d0a38a7670a247f549c4c50f5ea9f64b18a6f939553725aef77b97ea3ca9d2"
+            "bytes": 239872,
+            "sha256": "7123e6cda4b665039e9cab68bd4432538c49089e29499136667174a2ce3da758"
           }
         ]
       }
