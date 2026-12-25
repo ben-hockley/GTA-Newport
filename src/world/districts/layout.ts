@@ -100,6 +100,9 @@ export class Layout {
         }
       });
     }
+    for (const { id, ...terrace } of plan.terraces) {
+      for (const plot of buildingRow({ ...terrace, names, ground: (x, z) => ground.heightAt(x, z) })) this.#fit(id, plot);
+    }
   }
 
   #single({ id, x, z, faces, width, depth, seed, y, ...rest }: Single): void {

@@ -1,5 +1,5 @@
 /** Joins the pavements of `walk.json` to the places that people go to. */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { Detour, init, NavMesh, NavMeshParams, NavMeshQuery, QueryFilter, UnsignedCharArray } from 'recast-navigation';
 import { Flag, MAX_POLYS, ORIGIN, TILE, unpack } from '../../src/ai/crowd/grid.ts';
@@ -7,6 +7,7 @@ import type { Point, SpotKind, StreetCrossing, StreetPath, Streets, StreetSpot }
 import { borderPoints, contains } from '../map/geometry.ts';
 import { loadMap } from '../map/load.ts';
 import type { WalkFile, WalkPath } from '../roads/types.ts';
+import { districtSpots, type Place } from './spots.ts';
 
 const data = new URL('../../data/', import.meta.url);
 export const crowdFolder = new URL('generated/crowd/', data);
@@ -15,25 +16,15 @@ export const crowdFolder = new URL('generated/crowd/', data);
 const REACH = 45;
 /** Places closer together than this leave the pavement at the same node. */
 const TOGETHER = 3;
-
-interface Place {
-  x: number;
-  y: number;
-  z: number;
-  heading: number;
-  kind: string;
-  sign?: string;
-}
+/** Metres from the end of a footpath to the pavement that it joins. */
+const JOIN = 12;
 
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, data), 'utf8'));
 const round = (value: number): number => Math.round(value * 100) / 100;
 
-/** What each district marks as a place to go, from its `spots.json`. */
+/** The doors and other places to go of every district. */
 function placesOf(): Place[] {
-  return readdirSync(new URL('districts/', data)).filter((name) => existsSync(new URL(`districts/${name}/spots.json`, data))).flatMap((name) => {
-    const { doors = [], activities = [] } = read(`districts/${name}/spots.json`) as { doors?: Place[]; activities?: Place[] };
-    return [...doors.map((door) => ({ ...door, sign: door.kind === 'shop' ? 'shop' : '', kind: 'door' })), ...activities];
-  });
+  return districtSpots().flatMap(({ doors = [], activities = [] }) => [...doors.map((door) => ({ ...door, sign: door.kind === 'shop' ? 'shop' : '', kind: 'door' })), ...activities]);
 }
 
 /** Every tile on disk, in one navigation mesh. */
@@ -117,22 +108,51 @@ export function buildStreets(query: NavMeshQuery, shelters: readonly Shelter[]):
   })];
   const spots: StreetSpot[] = [];
   const dropped: Place[] = [];
-  for (const place of places) {
-    let best: { path: StreetPath; i: number; at: Point; away: number } | undefined;
+  interface OnPath { path: StreetPath; i: number; at: Point; away: number }
+  /** The closest point of any pavement. */
+  const nearest = (x: number, y: number, z: number, reach: number): OnPath | undefined => {
+    let best: OnPath | undefined;
     for (const path of paths) {
       if (path.crossing !== undefined) continue;
       for (let i = 1; i < path.points.length; i++) {
         const [a, b] = [path.points[i - 1], path.points[i]];
         if (!a || !b) continue;
         const [dx, dz] = [b[0] - a[0], b[2] - a[2]];
-        const t = Math.min(1, Math.max(0, ((place.x - a[0]) * dx + (place.z - a[2]) * dz) / (dx * dx + dz * dz || 1)));
+        const t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)));
         const at: Point = [round(a[0] + dx * t), round(a[1] + (b[1] - a[1]) * t), round(a[2] + dz * t)];
-        const away = Math.hypot(place.x - at[0], place.z - at[2]);
+        const away = Math.hypot(x - at[0], z - at[2]);
         // Another street may pass overhead.
-        if (away > Math.min(REACH, best?.away ?? Infinity) || Math.abs(at[1] - (Number.isNaN(place.y) ? at[1] : place.y)) > 6) continue;
+        if (away > Math.min(reach, best?.away ?? Infinity) || Math.abs(at[1] - (Number.isNaN(y) ? at[1] : y)) > 6) continue;
         best = { path, i, at, away };
       }
     }
+    return best;
+  };
+  /** The node at a point of a path, which is cut in two there unless a node is close. */
+  const nodeAt = ({ path, i, at }: OnPath): number => {
+    const near = [path.from, path.to].find((node) => Math.hypot((nodes[node]?.[0] ?? 0) - at[0], (nodes[node]?.[2] ?? 0) - at[2]) < TOGETHER);
+    if (near !== undefined) return near;
+    const node = nodes.push(at) - 1;
+    const rest: StreetPath = { ...path, from: node, points: [at, ...path.points.slice(i)] };
+    paths = paths.flatMap((each) => (each === path ? [{ ...path, to: node, points: [...path.points.slice(0, i), at] }, rest] : [each]));
+    return node;
+  };
+
+  for (const { width, points } of districtSpots().flatMap(({ footpaths = [] }) => footpaths)) {
+    const [first, last] = [points[0], points.at(-1)];
+    if (!first || !last) continue;
+    // One end after the other, because the first may cut the path that the second joins.
+    const [from, to] = [first, last].map(([x, y, z]): number => {
+      const joined = nearest(x, y, z, JOIN);
+      return joined ? nodeAt(joined) : nodes.push([x, y, z]) - 1;
+    });
+    if (from === undefined || to === undefined) continue;
+    const whole = [nodes[from] ?? first, ...points, nodes[to] ?? last];
+    paths.push({ from, to, width, district: districtAt(points[Math.floor(points.length / 2)] ?? first), points: whole });
+  }
+
+  for (const place of places) {
+    const best = nearest(place.x, place.y, place.z, REACH);
     if (!best) {
       dropped.push(place);
       continue;
@@ -142,15 +162,7 @@ export function buildStreets(query: NavMeshQuery, shelters: readonly Shelter[]):
       dropped.push(place);
       continue;
     }
-    const { path, i } = best;
-    const near = [path.from, path.to].find((node) => Math.hypot((nodes[node]?.[0] ?? 0) - best.at[0], (nodes[node]?.[2] ?? 0) - best.at[2]) < TOGETHER);
-    let node = near;
-    if (node === undefined) {
-      node = nodes.push(best.at) - 1;
-      const rest: StreetPath = { ...path, from: node, points: [best.at, ...path.points.slice(i)] };
-      paths = paths.flatMap((each) => (each === path ? [{ ...path, to: node ?? 0, points: [...path.points.slice(0, i), best.at] }, rest] : [each]));
-    }
-    spots.push({ kind: place.kind as SpotKind, at, heading: round(place.heading), node, ...(place.sign && { shop: true }) });
+    spots.push({ kind: place.kind as SpotKind, at, heading: round(place.heading), node: nodeAt(best), ...(place.sign && { shop: true }) });
   }
   return { streets: { districts: map.districts.districts.map(({ id }) => id), nodes, paths, crossings, spots }, dropped };
 }
