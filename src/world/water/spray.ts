@@ -1,6 +1,7 @@
 /** Drops thrown up by a splash. Each flies its own arc, which the graphics card works out from when it left the water. */
 import { attribute, cameraProjectionMatrix, cameraViewMatrix, float, length, max, mix, positionGeometry, smoothstep, varying, vec3, vec4 } from 'three/tsl';
 import { BufferAttribute, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshStandardNodeMaterial } from 'three/webgpu';
+import { levelAt } from './basins.ts';
 import { FOAM_COLOUR } from './marks.ts';
 import { createRandom } from './maps.ts';
 import { waterState } from './state.ts';
@@ -72,7 +73,7 @@ function sprayMaterial(): MeshStandardNodeMaterial {
   const age = waterState.time.sub(from.w);
   const height = speed.y.mul(age).sub(age.mul(age).mul(4.9));
   const flying = age.greaterThan(0).and(age.lessThan(LIFE)).and(height.greaterThan(-0.15));
-  const centre = vec3(from.x.add(speed.x.mul(age)), waterState.level.add(height), from.y.add(speed.z.mul(age)));
+  const centre = vec3(from.x.add(speed.x.mul(age)), levelAt(from.x, from.y).add(height), from.y.add(speed.z.mul(age)));
   // Drawn out along its path, as seen by the camera, and spreading into mist.
   const seen = cameraViewMatrix.mul(vec4(speed.x, speed.y.sub(age.mul(9.8)), speed.z, 0)).xy.toVar();
   const fast = length(seen);

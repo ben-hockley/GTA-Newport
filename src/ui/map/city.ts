@@ -1,4 +1,5 @@
 /** The city as the interface needs it, made once from `data/map/`. World metres throughout. */
+import dockJson from '../../../data/terrain/quays.json';
 import districtsJson from '../../../data/map/districts.json';
 import landmarksJson from '../../../data/map/landmarks.json';
 import railJson from '../../../data/map/rail.json';
@@ -72,6 +73,8 @@ export interface City {
   readonly landmarks: readonly Place[];
   readonly areas: readonly Area[];
   readonly water: readonly Point[];
+  /** Docks beside the river. */
+  readonly docks: readonly (readonly Point[])[];
   readonly banks: readonly (readonly Point[])[];
   readonly rail: readonly (readonly Point[])[];
 }
@@ -137,6 +140,7 @@ function build(map: MapData): City {
       return { english: name, welsh: welshName(name), border: borderPoints(border, map) };
     }),
     water: water(map.river),
+    docks: dockJson.basins.map(({ outline }) => outline.map(([x = 0, z = 0]): Point => [x, z])),
     banks: [west, east],
     rail: map.rail.lines.map(({ points }) => points),
   };

@@ -25,6 +25,14 @@ Folders outside `src/world/` find the river through physics. Its types are `Wate
 
 **Ragdolls and loose things.** A body with a collider in `ragdolls` just floats. Everything else floats or sinks by its density, so give props a true mass.
 
+## Docks
+
+Alexandra Docks are not tidal. Their gates hold the water at y -2.1 while the river outside goes up and down, so moored ships can be plain landmarks. `basins` in `data/terrain/terrain.json` says what is dug (`outline`), where the water stops at the gates (`water`), where the quay wall stands (`wall`), and what is dredged between the gates and the river (`approach`). Then `npm run terrain:build`. The level must be above high tide, or the river's sheet would show.
+
+`src/world/water/basins.ts` gives each dock a sheet and a buoyancy of its own. Rays, ladders, splashes and floating cars work as in the river, without a stream. A box around the dock tells the two apart, so the rest of that box must be dry land.
+
+A road may cross a lock: the ground is dug under it, as under the city centre's subways. A landmark has to hold the road up.
+
 ## Bridges and jetties
 
 Code in `src/world/` calls `river.addPier({ x, z, width, length })` from `src/world/water/index.ts` for each thing that stands in the river. `width` is across the stream and `length` along it, at the waterline. It gets foam on the side the water comes from, whichever way the tide runs. The function that comes back removes it. Up to 48 can stand at once.
@@ -33,7 +41,7 @@ The bridges in the game are still plain decks without piers. The landmark bridge
 
 ## How it is drawn
 
-One flat sheet lies under the whole map, and dry land is higher everywhere. It is cut into 100 m squares: as two huge triangles it jumped up and down by half a metre close to the camera. Its material lights it as silt with a mirror on top. Ripples are carried by a flow map made from the river's course and bed when the game starts. Rays through the picture of the frame before (`last-picture.ts`) add the banks and bridges to the sky's reflection. Copying the picture that is being drawn would mean stopping halfway, which cost more than 1 ms. This happens within 230 m of the river and not on the `low` setting. It fades out in the wet, because the picture's own wet reflections cover the river then.
+One flat sheet lies under the whole map, and dry land is higher everywhere. It is cut into 100 m squares: as two huge triangles it jumped up and down by half a metre close to the camera. Its material lights it as silt with a mirror on top. Ripples are carried by a flow map made from the river's course and bed when the game starts. Rays through the picture of the frame before (`last-picture.ts`) add the banks and bridges to the sky's reflection. Copying the picture that is being drawn would mean stopping halfway, which cost more than 1 ms. This happens within 230 m of the river, or 120 m of a dock, and not on the `low` setting. It fades out in the wet, because the picture's own wet reflections cover the river then.
 
 Raindrops make rings on the water, with `rings` from `src/engine/rain.ts`.
 

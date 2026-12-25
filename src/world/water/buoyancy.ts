@@ -5,7 +5,6 @@
 import RAPIER, { type Collider, type RigidBody, type World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import { type Matrix4, Quaternion, Vector3 } from 'three/webgpu';
 import { collisionGroups, Layer } from '../../engine/layers.ts';
-import { FLOW_AREA } from './maps.ts';
 
 /** On the river's rigid body, for a ray that is cast with `queryGroups('water')`. */
 export interface WaterBody {
@@ -20,6 +19,14 @@ export interface WaterEffects {
   splash(x: number, z: number, radius: number, speed: number, velocityX: number, velocityZ: number): void;
   /** Something of this radius is moving through the surface. Called every `radius` metres or so. */
   wake(x: number, z: number, radius: number, speed: number, velocityX: number, velocityZ: number): void;
+}
+
+/** Metres of the map that the water covers. What is dry there is above its surface. */
+export interface WaterArea {
+  readonly minX: number;
+  readonly maxX: number;
+  readonly minZ: number;
+  readonly maxZ: number;
 }
 
 interface Floating {
@@ -83,6 +90,7 @@ export class Buoyancy {
   readonly #body: RigidBody;
   readonly #sensor: Collider;
   readonly #flowAt: WaterBody['flowAt'];
+  readonly #without: ((x: number, z: number) => boolean) | undefined;
   readonly #things = new Map<number, Floating>();
   effects: WaterEffects | undefined;
   #level: number;
@@ -99,12 +107,14 @@ export class Buoyancy {
   readonly #size = new Vector3();
   readonly #flow = { x: 0, z: 0 };
 
-  constructor(physics: PhysicsWorld, level: number, flowAt: WaterBody['flowAt']) {
+  /** `without` tells where other water takes over inside the area. */
+  constructor(physics: PhysicsWorld, area: WaterArea, level: number, flowAt: WaterBody['flowAt'], without?: (x: number, z: number) => boolean) {
     this.#physics = physics;
     this.#level = level;
     this.#flowAt = flowAt;
-    const { minX, minZ, columns, rows, step } = FLOW_AREA;
-    const [width, length] = [(columns - 1) * step, (rows - 1) * step];
+    this.#without = without;
+    const { minX, maxX, minZ, maxZ } = area;
+    const [width, length] = [maxX - minX, maxZ - minZ];
     this.#centre = new Vector3(minX + width / 2, level - HALF_DEPTH, minZ + length / 2);
     this.#body = physics.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     this.#body.userData = { surface: 'water', flowAt } satisfies WaterBody;
@@ -141,10 +151,9 @@ export class Buoyancy {
 
   /**
    * Fills in the matrices that take the world to each hull that is still dry inside, where it fills the cube from
-   * -1 to 1. Returns how many there are.
+   * -1 to 1. Leaves the first `count` as they are, and returns how many there are then.
    */
-  dryHulls(eye: Readonly<{ x: number; z: number }>, out: readonly Matrix4[]): number {
-    let count = 0;
+  dryHulls(eye: Readonly<{ x: number; z: number }>, out: readonly Matrix4[], count = 0): number {
     for (const { body, centre, half, vehicle, flood, step } of this.#things.values()) {
       const matrix = out[count];
       if (!matrix) break;
@@ -171,6 +180,10 @@ export class Buoyancy {
     let thing = this.#things.get(body.handle);
     // A body has one box, however many colliders it has.
     if (thing?.step === this.#step) return;
+    if (this.#without) {
+      body.translation(this.#translation);
+      if (this.#without(this.#translation.x, this.#translation.z)) return;
+    }
     const entered = !thing;
     if (!thing) {
       thing = this.#measure(body, collider);

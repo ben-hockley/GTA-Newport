@@ -7,9 +7,10 @@ import { addGround } from '../../../src/world/terrain/collision.ts';
 import { HIGH_WATER, LOW_WATER } from '../../../src/world/terrain/format.ts';
 import { createQuayWalls } from '../../../src/world/terrain/quay-wall.ts';
 import { addAccess, buildSlipways, type LadderBody, placeLadders, placeSlipways } from '../../../src/world/water/access.ts';
+import { dockAt, docks } from '../../../src/world/water/basins.ts';
 import { Buoyancy, type WaterBody } from '../../../src/world/water/buoyancy.ts';
 import { Course, placeOnRiver, speedOver } from '../../../src/world/water/course.ts';
-import { FLOW_AREA } from '../../../src/world/water/maps.ts';
+import { FLOW_AREA, RIVER_AREA } from '../../../src/world/water/maps.ts';
 import { ground, lines, quays } from '../terrain/data.ts';
 
 const DT = 1 / 60;
@@ -21,9 +22,13 @@ async function createRiver(level: number, stream = 0.6) {
   addGround(physics, ground, createQuayWalls(quays));
   addAccess(physics, ladders, buildSlipways(slipways));
   const course = new Course(ground);
-  const river = new Buoyancy(physics, level, (x, z, out) => {
-    course.flowAt(x, z, stream, out);
-  });
+  const river = new Buoyancy(
+    physics, RIVER_AREA, level,
+    (x, z, out) => {
+      course.flowAt(x, z, stream, out);
+    },
+    (x, z) => dockAt(x, z) !== undefined,
+  );
   const splashes: number[] = [];
   const wakes: number[] = [];
   river.effects = { splash: (_x, _z, _radius, speed) => splashes.push(speed), wake: (_x, _z, _radius, speed) => wakes.push(speed) };
@@ -46,6 +51,38 @@ test('nothing dry is ever below high water', () => {
   for (const { samples } of lines) for (const [, , y] of samples) expect(y).toBeGreaterThan(HIGH_WATER + 0.8);
 });
 
+/** Its edges too, which `dockAt` leaves out. */
+const inDock = (x: number, z: number): boolean =>
+  docks.some(({ area }) => x >= area.minX && x <= area.maxX && z >= area.minZ && z <= area.maxZ);
+
+test('no dock is ever as low as the river', () => {
+  expect(docks.length).toBeGreaterThan(0);
+  for (const { level } of docks) expect(level).toBeGreaterThan(HIGH_WATER + 0.3);
+});
+
+test('at low tide things float on the dock, up to its gates, and not in the river outside', async () => {
+  const { physics, run, add } = await createRiver(LOW_WATER);
+  const [dock] = docks;
+  if (!dock) throw new Error('there is no dock');
+  const water = new Buoyancy(physics, dock.area, dock.level, (_x, _z, out) => {
+    out.x = out.z = 0;
+  });
+  const crate = (x: number, z: number): RigidBody => {
+    const body = add(RAPIER.ColliderDesc.cuboid(0.4, 0.4, 0.4), 300, 'projectiles', 0);
+    body.setTranslation({ x, y: 0, z }, true);
+    return body;
+  };
+  const [basin, lock, outside] = [crate(-200, 1360), crate(8, 1360), crate(24, 1360)];
+  run(12, () => {
+    water.update(dock.level, DT);
+  });
+  for (const body of [basin, lock]) expect(Math.abs(body.translation().y - dock.level)).toBeLessThan(0.4);
+  // Neither has drifted.
+  expect(lock.translation().x).toBeCloseTo(8, 0);
+  expect(outside.translation().y).toBeLessThan(LOW_WATER + 0.4);
+  expect(dockAt(24, 1360)).toBeUndefined();
+});
+
 test('the flow map covers all of the river', () => {
   const { minX, columns, step } = FLOW_AREA;
   const { shape } = ground;
@@ -53,6 +90,7 @@ test('the flow map covers all of the river', () => {
     for (let column = 0; column < shape.columns; column++) {
       if (ground.sample(column, row) > HIGH_WATER) continue;
       const x = shape.minX + column * step;
+      if (inDock(x, shape.minZ + row * step)) continue;
       expect(x).toBeGreaterThan(minX + step);
       expect(x).toBeLessThan(minX + (columns - 2) * step);
     }

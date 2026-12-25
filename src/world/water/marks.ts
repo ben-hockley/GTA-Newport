@@ -6,6 +6,7 @@ import {
   attribute, cameraPosition, float, Fn, length, max, mix, positionGeometry, smoothstep, texture, varying, vec2, vec3, vec4,
 } from 'three/tsl';
 import { BufferAttribute, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshStandardNodeMaterial, type Node } from 'three/webgpu';
+import { levelAt } from './basins.ts';
 import { discardInsideHulls } from './hulls.ts';
 import type { WaterMaps } from './material.ts';
 import { waterState } from './state.ts';
@@ -26,7 +27,7 @@ function square(): InstancedBufferGeometry {
 /** Just above the water. Further away the depth buffer is coarser, so it needs more. */
 const lifted = (x: Node<'float'>, z: Node<'float'>): Node<'vec3'> => {
   const away = vec2(x, z).sub(cameraPosition.xz).length();
-  return vec3(x, waterState.level.add(0.012).add(away.mul(0.0012)), z);
+  return vec3(x, levelAt(x, z).add(0.012).add(away.mul(0.0012)), z);
 };
 
 function foamMaterial(name: string): MeshStandardNodeMaterial {

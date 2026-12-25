@@ -1,0 +1,4 @@
+[
+  { "model": "docks/lock-gates", "at": [12.5, -0.56, 1360], "faces": 90, "surface": "metal", "lamp": { "colour": "#ffb9a0", "candela": 3, "range": 6 } },
+  { "model": "docks/lock-bridge", "at": [-36, -0.4, 1360], "faces": 171.5, "surface": "metal" }
+]

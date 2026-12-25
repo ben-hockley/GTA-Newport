@@ -8,7 +8,7 @@ import {
   DataTexture, DepthTexture, HalfFloatType, Matrix4, Node, NodeMaterial, type NodeFrame, NodeUpdateType, QuadMesh, RendererUtils, RenderTarget,
   type TextureNode, Vector2,
 } from 'three/webgpu';
-import { waterState } from './state.ts';
+import { levelAt } from './basins.ts';
 
 type State = ReturnType<typeof RendererUtils.resetRendererState>;
 
@@ -56,7 +56,8 @@ export class LastPicture extends Node<'float'> {
       // One pixel out of every four, for both: a mean colour would put a rim of sky around everything.
       const pixel = ivec2(uv().mul(this.size).mul(2).sub(0.5)).toVar();
       const place = getViewPosition(vec2(pixel).add(0.5).div(this.#full), this.#depths.load(pixel).r, this.#unproject).toVar();
-      const height = this.#world.mul(vec4(place, 1)).y.sub(waterState.level).abs();
+      const there = this.#world.mul(vec4(place, 1)).toVar();
+      const height = there.y.sub(levelAt(there.x, there.z)).abs();
       // The river itself counts as nothing, or it would find itself in its own reflection.
       const river = height.lessThan(place.z.mul(-0.002).add(0.05));
       return vec4(this.#from.load(pixel).rgb, river.select(float(NOWHERE), place.z.max(NOWHERE)));
