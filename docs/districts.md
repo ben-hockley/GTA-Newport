@@ -10,7 +10,8 @@ A district is a folder of data, `data/districts/<id>/`. The game, the builder an
 2. **Build it.** Run `node tools/districts/build.ts <id>`. It takes a few seconds and prints what does not fit: buildings without room, buildings in the way of a street and props that stand in something.
 3. **Test it.** Run `npx vitest run tests/world/districts tests/world/landmarks`.
 4. **Look at it.** Add its cameras (below), then run `npm run shot -- --cam pill-yard`, for example. Give it at least one thing at each view that says where in Newport one is.
-5. Commit the files that you wrote and the ones that were built.
+5. Run `npm run crowd:build`, so that people walk round what is new ([pedestrians.md](pedestrians.md)).
+6. Commit the files that you wrote and the ones that were built.
 
 | File | Who writes it | What it holds |
 | --- | --- | --- |
@@ -90,8 +91,9 @@ Several districts are built at the same time, so two branches may change the sam
 
 | Clash in | What to do |
 | --- | --- |
-| `data/terrain/heights.bin`, `profiles.json`, `quays.json`, `data/generated/nav/` | Keep both sides' changes to `data/map/` and `data/terrain/terrain.json`. Take either side of the generated files, only to end the merge. Run `npm run terrain:build`, then `npm run roads:build`, then `node tools/districts/build.ts` |
-| Built files of a district | Keep both sides of `plan.json` and `landmarks.json`, then `node tools/districts/build.ts <id>` |
+| `data/terrain/heights.bin`, `profiles.json`, `quays.json`, `data/generated/nav/` | Keep both sides' changes to `data/map/` and `data/terrain/terrain.json`. Take either side of the generated files, only to end the merge. Run `npm run terrain:build`, then `npm run roads:build`, then `node tools/districts/build.ts` and `npm run crowd:build` |
+| Built files of a district | Keep both sides of `plan.json` and `landmarks.json`, then `node tools/districts/build.ts <id>` and `npm run crowd:build` |
+| `data/generated/crowd/` | Take either side, then `npm run crowd:build` |
 | A `.glb` and its manifest entry | Keep both entries in the manifest, then `npm run assets` |
 
 Without an id, `node tools/districts/build.ts` builds every district. It is needed after any change to the ground or the roads, because buildings and pavings lie on them. The tests fail if it was forgotten.
