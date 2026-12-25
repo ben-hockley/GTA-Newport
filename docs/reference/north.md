@@ -19,6 +19,10 @@ What the models of issue #49 are based on. "Estimated" sizes were read off photo
 
 References: [the hotel's own pages and photographs](https://www.celtic-manor.com/)
 
+## Celtic Manor: the golf buggies
+
+Dark green two-seaters with a black roof on four posts, a cream bench, a screen that covers the lower half of the front, black flares over small fat tyres and room for two bags at the back. Theirs carry a real maker's name; ours is an invented one, the Usk Caddie, with a mark of its own.
+
 ## Celtic Manor: the clubhouse
 
 | What | Real size | In the game |

@@ -7,7 +7,7 @@ from surface import nets, unit
 # What a triangle is made of. The order is the number stored in the file: see `src/vehicles/visual/model.ts`.
 SLOTS = [
     "paint", "trim", "rubber", "chrome", "alloy", "steel", "tyre", "under", "cloth", "dash", "lining", "reflector",
-    "red", "amber", "clear", "plate-front", "plate-rear", "badge", "disc", "window", "gauge", "cap",
+    "red", "amber", "clear", "plate-front", "plate-rear", "badge", "disc", "window", "gauge", "cap", "vinyl",
     "glass", "lens",
 ]
 # What makes it shine.

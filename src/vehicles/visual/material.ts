@@ -57,6 +57,7 @@ const LOOK: Readonly<Record<Slot, SlotLook>> = {
   'tyre': { colour: [0.017, 0.017, 0.0175], roughness: 0.86, dust: 1 },
   'under': { colour: [0.009, 0.009, 0.009], roughness: 0.95, dust: 0.5 },
   'cloth': { colour: [0.075, 0.078, 0.086], roughness: 0.95 },
+  'vinyl': { colour: [0.42, 0.37, 0.29], roughness: 0.6, dust: 0.3 },
   'dash': { colour: [0.035, 0.035, 0.038], roughness: 0.7 },
   'lining': { colour: [0.12, 0.118, 0.11], roughness: 0.9 },
   'reflector': { colour: [0.75, 0.76, 0.78], roughness: 0.16, metalness: 1 },

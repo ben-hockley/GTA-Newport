@@ -54,6 +54,8 @@ npm run shot -- --page "/dev/vehicles?car=saloon&view=rear&time=21:30&lights=hea
 npm run shot -- --page "/dev/vehicles?car=saloon&view=door&time=17:00&weather=heavyRain&panel=0"
 ```
 
+Something that is not a car leaves out what it does not have. The Usk Caddie, a golf buggy, is drawn from soft shapes and tubes without `cut_body`, has no plates, and has no doors: its `joints` in `LOOKS` are empty. Getting in then skips the door and its sounds, and `door` in `CABINS` says what people hold instead.
+
 After any change to a script in `tools/blender/vehicles/`, repeat step 6 for every vehicle, because they share the scripts.
 
 ## What the file holds

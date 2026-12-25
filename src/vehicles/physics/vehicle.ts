@@ -213,6 +213,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   #yawInertia = 1;
   #tiltInertia = 1;
   #still = 0;
+  /** Rapier has not moved it yet. */
+  #fresh = true;
   #airborne = 0;
   /** Following: the last place, whether there is one, and what is left of the difference in pose. */
   #followed = false;
@@ -350,6 +352,12 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   step(dt: number, roadGrip: number): void {
     this.#inflate();
     if (this.kinematic) return;
+    if (this.#fresh) {
+      // A new body that its springs hold up in its very first step is never moved at all: it hangs there for good,
+      // however hard it is pushed. After one step of its own, all is well.
+      this.#fresh = false;
+      return;
+    }
     const { body, wheels } = this;
     const controls = this.#controls;
     let carried = false;

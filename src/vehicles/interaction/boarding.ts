@@ -18,7 +18,7 @@ import { HANDLING } from '../physics/handling.ts';
 import { isModel, LOOKS } from '../visual/catalogue.ts';
 import { jointMatrix } from '../visual/joints.ts';
 import { visuals } from '../visual/visuals.ts';
-import { type Cabin, CABINS, doorOn, seatOn, type Side, SIDES } from './cabins.ts';
+import { type Cabin, CABINS, doorOn, hasDoor, seatOn, type Side, SIDES } from './cabins.ts';
 import { Doors } from './doors.ts';
 import { ExitFinder } from './exits.ts';
 import { doorEntering, doorLeaving, ENTER, entering, EXIT, footEntering, footLeaving, leaving, type Stand } from './paths.ts';
@@ -57,6 +57,8 @@ const STATIC = queryGroups('static');
 const DOWN = { x: 0, y: -1, z: 0 };
 const STILL: DriveControls = { throttle: 0, brake: 0, steer: 0, handbrake: false };
 
+/** The part of each clip that is left where there is no door: from the open door to the seat, and from the seat to the ground. */
+const DOORLESS = { enter: ENTER.wide, seated: ENTER.pull, exit: EXIT.open + 6 } as const;
 const turnBetween = (from: number, to: number): number => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
 /** Radians to the left of north. */
@@ -297,7 +299,7 @@ export class Boarding {
       if ((this.#tried & (1 << seat)) !== 0) continue;
       // Whoever sits at the wheel is pulled out through their own door.
       if (seat === 1 && (vehicle.occupants[0] != null || vehicle.occupants[1] != null)) continue;
-      entering(actor, cabin, side, ENTER.from, 0, this.#path);
+      entering(actor, cabin, side, this.#hasDoor(vehicle, side) ? ENTER.from : DOORLESS.enter, 0, this.#path);
       const { x, z } = this.#path;
       if (!this.#exits.check(actor, vehicle, cabin.seats[seat] ?? cabin.door.outside, x, z, other)) continue;
       const ground = this.#inside(vehicle, other).y;
@@ -310,11 +312,15 @@ export class Boarding {
       this.#ground = ground;
     }
     if (best === Infinity) return false;
-    entering(actor, cabin, this.#side, ENTER.from, 0, this.#goal);
+    entering(actor, cabin, this.#side, this.#hasDoor(vehicle) ? ENTER.from : DOORLESS.enter, 0, this.#goal);
     this.#best = Infinity;
     this.#stuck = 0;
     this.#time = 0;
     return true;
+  }
+
+  #hasDoor(vehicle: Vehicle, side = this.#side): boolean {
+    return isModel(vehicle.model) && hasDoor(vehicle.model, side);
   }
 
   #go(stage: Stage): void {
@@ -379,6 +385,7 @@ export class Boarding {
     at.heading = turnBetween(headingOf(vehicle.rotation), headingOf(actor.object.quaternion));
     actor.hold();
     this.events.boards?.(vehicle, this.#sizeOf(vehicle), this.#sizeOf(vehicle).height);
+    if (!this.#hasDoor(vehicle)) vehicle.locked = false;
     if (vehicle.locked) {
       this.#go('smash');
       actor.animator.play('punch-right', { from: SMASH.from, to: SMASH.to, rate: SMASH.rate, blend: 0.18 });
@@ -387,8 +394,14 @@ export class Boarding {
   }
 
   #open(actor: Actor, vehicle: Vehicle): void {
+    const door = this.#hasDoor(vehicle);
     if (vehicle.occupants[0] == null) {
-      this.#enter(actor, ENTER.from);
+      this.#enter(actor, door ? ENTER.from : DOORLESS.enter);
+      return;
+    }
+    if (!door && isModel(vehicle.model)) {
+      this.#frame = ENTER.wide;
+      this.#pull(actor, vehicle, CABINS[vehicle.model]);
       return;
     }
     this.#go('open');
@@ -418,6 +431,7 @@ export class Boarding {
 
   /** Moves the door along with a clip. */
   #swing(vehicle: Vehicle, open: number, opens: number, advanced: number): void {
+    if (!this.#hasDoor(vehicle)) return;
     this.doors.set(vehicle, doorOn(this.#side), open);
     if (this.#frame >= opens && this.#frame - advanced < opens) sounds.play('car-door-open', { at: vehicle.position });
   }
@@ -455,13 +469,13 @@ export class Boarding {
     if (this.#seat === 0 && !this.#sat && this.#frame >= ENTER.reach) this.#start(actor, vehicle);
     this.#latch(vehicle, ENTER.shut);
     if (this.#sat) vehicle.setControls(this.#frame > ENTER.pull ? readControls(this.#world.input, vehicle.speed, this.#controls) : STILL);
-    if (this.#frame < ENTER.to) return;
+    if (this.#frame < (this.#hasDoor(vehicle) ? ENTER.to : DOORLESS.seated)) return;
     this.#settle(actor, this.#seat === 0 ? 'drive' : 'slide');
   }
 
   /** The door falls into its lock. */
   #latch(vehicle: Vehicle, shut: number): void {
-    if (this.#closed || this.#frame < shut) return;
+    if (this.#closed || this.#frame < shut || !this.#hasDoor(vehicle)) return;
     this.#closed = true;
     sounds.play('car-door-close', { at: vehicle.position });
   }
@@ -591,10 +605,10 @@ export class Boarding {
     const place = this.#inside(vehicle, actor.object.position);
     [at.x, at.y, at.z, at.heading] = [place.x, place.y, place.z, 0];
     this.#go('leave');
-    this.#frame = EXIT.from;
+    this.#frame = this.#hasDoor(vehicle) ? EXIT.from : DOORLESS.exit;
     this.posture.rest(actor);
     actor.animator.hips = undefined;
-    actor.animator.play('car-exit', { from: EXIT.from, to: EXIT.to, rate: EXIT_RATE, mirrored: this.#side > 0, blend: 0.25, hold: true });
+    actor.animator.play('car-exit', { from: this.#frame, to: EXIT.to, rate: EXIT_RATE, mirrored: this.#side > 0, blend: 0.25, hold: true });
   }
 
   #getOut(actor: Actor, vehicle: Vehicle, dt: number): void {
@@ -605,14 +619,16 @@ export class Boarding {
     if (this.#frame >= EXIT.down) actor.animator.mode = 'ground';
     this.#latch(vehicle, EXIT.shut);
     const { input } = this.#world;
-    const hurry = this.#frame >= EXIT.free && Math.hypot(input.axis('moveX'), input.axis('moveY')) > 0.3;
+    // Without a door nothing keeps them there.
+    const door = this.#hasDoor(vehicle);
+    const hurry = this.#frame >= EXIT.free && (!door || Math.hypot(input.axis('moveX'), input.axis('moveY')) > 0.3);
     if (!hurry && this.#frame < EXIT.to) return;
     if (hurry) {
       // Off at once, if there is room. The door falls shut by itself.
       const { x, y, z } = actor.object.position;
       if (!actor.fits(other.set(x, y + 0.03, z)) && this.#frame < EXIT.to) return;
       this.#spot.copy(other);
-      this.doors.drop(vehicle, doorOn(this.#side), doorLeaving(this.#frame), 0.25);
+      if (door) this.doors.drop(vehicle, doorOn(this.#side), doorLeaving(this.#frame), 0.25);
     }
     this.#land(actor, vehicle);
   }
@@ -659,8 +675,10 @@ export class Boarding {
     this.#controls.throttle = this.#controls.brake = 0;
     this.#controls.handbrake = false;
     vehicle.setControls(this.#controls);
-    this.doors.drop(vehicle, doorOn(side), 0.85, 1.2);
-    sounds.play('car-door-open', { at: vehicle.position });
+    if (this.#hasDoor(vehicle)) {
+      this.doors.drop(vehicle, doorOn(side), 0.85, 1.2);
+      sounds.play('car-door-open', { at: vehicle.position });
+    }
     this.posture.rest(actor);
     actor.animator.hips = undefined;
     this.#rise(actor, vehicle);

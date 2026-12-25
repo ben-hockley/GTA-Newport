@@ -46,7 +46,7 @@ Creases, scrapes and soot are added by the paint's shader. Whole and damaged car
 
 ## A new model
 
-It needs `bumpers` in `LOOKS`, in `src/vehicles/visual/catalogue.ts`: two outlines from the side, as z and y, around the triangles that come off as a bumper. Doors and lids are the ones in `joints`. Everything else follows from its size and `cabin`. Try each demo on `/dev/crash?car=<model>`.
+It needs `bumpers` in `LOOKS`, in `src/vehicles/visual/catalogue.ts`: two outlines from the side, as z and y, around the triangles that come off as a bumper. A vehicle whose bumpers stay on has `{}` there, and one without some of the windows lists its own in `panes`. Doors and lids are the ones in `joints`. Everything else follows from its size and `cabin`. Try each demo on `/dev/crash?car=<model>`.
 
 ## Known limits
 

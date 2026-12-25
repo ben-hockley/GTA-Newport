@@ -53,9 +53,9 @@ export interface PartPlace {
 
 /** Every part of a model that can come off, and where it is. */
 export function partsOf(model: ModelName, { size, cabin }: Pick<Handling, 'size' | 'cabin'>): PartPlace[] {
-  const { joints } = LOOKS[model];
+  const { joints, bumpers } = LOOKS[model];
   const [side, end] = [size.width / 2, size.length / 2];
-  const places: PartPlace[] = BUMPERS.map((part) => ({ part, x: 0, y: 0.45, z: part === 'bumper-front' ? -end : end }));
+  const places: PartPlace[] = BUMPERS.filter((part) => bumpers[part]).map((part) => ({ part, x: 0, y: 0.45, z: part === 'bumper-front' ? -end : end }));
   for (const part of OPENING) {
     const joint = joints[part];
     if (!joint) continue;

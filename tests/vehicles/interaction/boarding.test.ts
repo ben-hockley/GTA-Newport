@@ -1,13 +1,14 @@
 import { Quaternion, Vector3 } from 'three/webgpu';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GameEvents } from '../../../src/engine/events.ts';
+import { sounds } from '../../../src/engine/sounds.ts';
 import type { Vehicle } from '../../../src/engine/vehicles.ts';
 import { CABINS } from '../../../src/vehicles/interaction/cabins.ts';
 import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { Doors } from './scene.ts';
 
 const F = 'KeyF';
-const MODELS = ['hatchback', 'saloon', 'van'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy'] as const;
 let doors: Doors | undefined;
 afterEach(() => {
   doors?.dispose();
@@ -73,7 +74,7 @@ describe('getting in', () => {
       do {
         const angle = random() * Math.PI * 2;
         const far = 1.6 + random() * 3.6;
-        const { x: halfX, z: halfZ } = { x: 1.1, z: 2.7 };
+        const { x: halfX, z: halfZ } = model === 'golf-buggy' ? { x: 0.75, z: 1.3 } : { x: 1.1, z: 2.7 };
         own.stand(Math.sin(angle) * (halfX + far - 1), Math.cos(angle) * (halfZ + far - 1), random() * Math.PI * 2);
       } while (!own.actor.fits({ x: own.motor.body.position.x, y: 0.03, z: own.motor.body.position.z }));
       own.run(0.3);
@@ -169,6 +170,31 @@ describe('getting in', () => {
     expect(Math.hypot(at.x, at.z)).toBeGreaterThan(1.2);
   });
 
+  it('takes less long without a door, and makes no sound of one', async () => {
+    const own = await open();
+    const play = vi.spyOn(sounds, 'play');
+    const times = (['hatchback', 'golf-buggy'] as const).map((model) => {
+      const car = own.fleet.spawn(model, { x: 0, y: 0, z: 0 }, 0);
+      own.stand(1.9, 0.2, Math.PI / 2);
+      own.run(0.3);
+      own.tap(F);
+      let steps = 0;
+      expect(own.run(10, () => (steps++, own.boarding.stage === 'drive'))).toBe(true);
+      own.tap(F);
+      expect(own.run(10, () => (steps++, own.boarding.stage === 'foot'))).toBe(true);
+      standsFree(own);
+      const heard = play.mock.calls.filter(([name]) => name.startsWith('car-door')).length;
+      play.mockClear();
+      own.fleet.remove(car.entity);
+      own.world.physics.step();
+      return { seconds: steps / 60, heard };
+    });
+    play.mockRestore();
+    expect(times[0]?.heard).toBe(4);
+    expect(times[1]?.heard).toBe(0);
+    expect(times[1]?.seconds).toBeLessThan((times[0]?.seconds ?? 0) - 1);
+  });
+
   it('gives up when the player walks off', async () => {
     const own = await open();
     own.fleet.spawn('hatchback', { x: 0, y: 0, z: 0 }, 0);
@@ -236,7 +262,7 @@ describe('getting out', () => {
     let n = 11;
     const random = (): number => (n = (n * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 60; i++) {
-      const { own } = await drive(MODELS[i % 3] ?? 'van');
+      const { own } = await drive(MODELS[i % MODELS.length] ?? 'van');
       for (let k = 0; k < 7; k++) {
         const angle = random() * Math.PI * 2;
         const [x, z] = [Math.sin(angle) * (1.7 + random() * 1.6), Math.cos(angle) * (3.3 + random())];

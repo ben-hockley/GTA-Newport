@@ -47,6 +47,8 @@ const ROW = [
   { model: 'van', x: 0 },
   { model: 'saloon', x: 6.5, driven: true },
   { model: 'hatchback', x: 14 },
+  { model: 'golf-buggy', x: 20 },
+  { model: 'golf-buggy', x: 25, driven: false },
 ] as const;
 const START = new Vector3(-4, 0, 9);
 /** Middle and half size. The first is the ground, and the second stands beside the last car's right door. */

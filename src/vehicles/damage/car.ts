@@ -5,7 +5,7 @@ import { effects, type Plume } from '../../engine/effects.ts';
 import { sounds, type SoundHandle } from '../../engine/sounds.ts';
 import { CABINS } from '../interaction/cabins.ts';
 import type { RoadVehicle } from '../physics/vehicle.ts';
-import { isModel, type Pane, PANES } from '../visual/catalogue.ts';
+import { isModel, LOOKS, type Pane, PANES } from '../visual/catalogue.ts';
 import { Crush } from '../visual/crush.ts';
 import { BLAST, BURNING, crashLoss, dentDepth, FULL, HARSH, JOLT, powerAt, STAGES } from './rules.ts';
 import type { Fittings } from './fittings.ts';
@@ -225,9 +225,14 @@ export class DamagedCar implements Damageable {
     return out.set((pane.endsWith('right') ? 1 : -1) * (size.width / 2 - 0.1), y, middle + (pane.startsWith('front') ? -0.45 : 0.6));
   }
 
+  #has(pane: Pane): boolean {
+    const { model } = this.vehicle;
+    return !isModel(model) || (LOOKS[model].panes ?? PANES).includes(pane);
+  }
+
   /** 1 cracks it and 2 takes it out. It never gets better by itself. */
   breakPane(pane: Pane, state: 1 | 2): void {
-    if ((this.panes[pane] ?? 0) >= state) return;
+    if ((this.panes[pane] ?? 0) >= state || !this.#has(pane)) return;
     this.panes[pane] = state;
     this.version++;
     if (state < 2) return;
@@ -269,7 +274,7 @@ export class DamagedCar implements Damageable {
     const pane: Pane | undefined = y > size.height - 0.09 ? undefined
       : inside ? `${z < (cabin.front + cabin.rear) / 2 + 0.05 ? 'front' : 'rear'}-${x > 0 ? 'right' : 'left'}`
       : z < (cabin.front + cabin.rear) / 2 ? 'windscreen' : 'rear';
-    if (pane) {
+    if (pane && this.#has(pane)) {
       const hits = (this.#hits.get(pane) ?? 0) + 1;
       this.#hits.set(pane, hits);
       if ((this.panes[pane] ?? 0) < 2) sounds.play('glass-break', { at: point, volume: 0.5 });
