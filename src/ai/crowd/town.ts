@@ -16,6 +16,8 @@ import type { Point, SpotKind, StreetCrossing, Streets, StreetSpot } from './str
 const ROOM: Readonly<Partial<Record<SpotKind, number>>> = { 'bus-stop': 4, door: 4 };
 /** Metres that people walk to get somewhere, at most. */
 const FAR = 230;
+/** Metres between people who wait at a kerb. */
+const ELBOWS = 0.8;
 /** Metres from the middle of the crowd within which places are twice as popular. */
 const CLOSE = 45;
 const NEAR = 30;
@@ -61,6 +63,10 @@ export class Town {
   /** Where the player is, and how fast they go. */
   readonly player = new Vector3();
   readonly playerVelocity = new Vector3();
+  /** Those who wait at a kerb, and some who no longer do. */
+  readonly waiting = new Set<{ readonly mode: string; readonly done: boolean; readonly position: Readonly<Vec3> }>();
+  /** Whether the player is on foot, and in people's way. */
+  playerWalks = true;
   /** Where the crowd is thickest. */
   readonly middle = new Vector3();
   /** Places near the crowd's middle. */
@@ -176,6 +182,16 @@ export class Town {
     return found;
   }
 
+  /** Where someone waits at a kerb right there, or who did so before `me`. */
+  queues(at: Readonly<Vec3>, me?: object): Readonly<Vec3> | undefined {
+    for (const each of this.waiting) {
+      if (each === me) return undefined;
+      if (each.mode !== 'wait' || each.done) this.waiting.delete(each);
+      else if ((each.position.x - at.x) ** 2 + (each.position.z - at.z) ** 2 < ELBOWS * ELBOWS) return each.position;
+    }
+    return undefined;
+  }
+
   /** Whether someone can start to cross now. `patience` falls from 1 to 0 while they wait. */
   canCross(number: number, from: Readonly<Vec3>, to: Readonly<Vec3>, pace: number, patience: number): boolean {
     const crossing = this.streets.crossings[number];
@@ -191,10 +207,10 @@ export class Town {
   #clear(from: Readonly<Vec3>, to: Readonly<Vec3>, yields: boolean, seconds: number): boolean {
     for (const car of this.cars.near) {
       if (Math.abs(car.y - from.y) > 4) continue;
-      for (let t = 0.15; t < 1; t += 0.23) {
+      for (let t = 0.1; t < 1; t += 0.1) {
         const [dx, dz] = [from.x + (to.x - from.x) * t - car.x, from.z + (to.z - from.z) * t - car.z];
-        const far = Math.sqrt(dx * dx + dz * dz);
-        if (far < car.halfLength + 1.2) return false;
+        // Room to walk past its bumper, and no more: it may have stopped for them.
+        if (Math.abs(dx * car.ax + dz * car.az) < car.halfLength + 0.5 && Math.abs(dx * car.az - dz * car.ax) < car.halfWidth + 0.5) return false;
         if (car.speed < 0.7) continue;
         const ahead = (dx * car.vx + dz * car.vz) / car.speed;
         const beside = Math.abs(dx * car.vz - dz * car.vx) / car.speed;
