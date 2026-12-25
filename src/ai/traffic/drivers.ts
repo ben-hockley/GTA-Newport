@@ -9,6 +9,8 @@ const [SHOWN, HIDDEN] = [38, 50];
 const MOST = 10;
 /** Frames between two new people, because each takes a millisecond. */
 const PAUSE = 4;
+/** Metres below the road where a new driver waits to be seated. */
+const UNDER = 4;
 /** Metres by which a car has to be closer than another to get its person. */
 const CLOSER = 8;
 const ROLES: readonly PersonRole[] = ['civilian', 'civilian', 'civilian', 'civilian', 'pensioner', 'student', 'shopWorker', 'dockWorker'];
@@ -98,7 +100,10 @@ export class Drivers {
     }
     this.#pause = PAUSE;
     const person = people.create({ seed: Math.floor(this.#random() * 2 ** 31), role: ROLES[Math.floor(this.#random() * ROLES.length)] ?? 'civilian' });
-    person.place(car.vehicle.position, 0);
+    // Whoever seats them does so in the next frame. Until then they are under the road, or the car would run them over.
+    const { x: atX, y, z: atZ } = car.vehicle.position;
+    [feet.x, feet.y, feet.z] = [atX, y - UNDER, atZ];
+    person.place(feet, 0);
     car.vehicle.occupants[0] = person.entity;
     driver.person = person;
     this.#shown++;

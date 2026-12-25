@@ -96,6 +96,8 @@ export class Car {
   freed = 0;
   /** Seconds left of going past something with too little room. */
   squeeze = 0;
+  /** Seconds for which something in the road has held it up, on and off. */
+  thwarted = 0;
   /** Seconds left of edging forward through people who stand in the way. They step aside. */
   edging = 0;
   /** The parking bay that it is in, or on its way to, and the seconds before it leaves again. Infinity if it stays. */

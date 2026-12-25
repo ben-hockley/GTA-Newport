@@ -65,12 +65,16 @@ const there: Spot = createSpot();
 const MOST_TRIES = 6;
 /** Seconds after which a car that stands without a reason is taken out of the physics, and for how long. */
 const [HOPELESS, FREED] = [60, 9];
+/** The same for someone who tries in vain to get round one thing. */
+const THWARTED = 20;
 
 const place = { x: 0, y: 0, z: 0 };
 const ahead = { x: 0, y: 0, z: 0 };
 
 /** Metres a second at which a driver edges forward through people who stand in the road. Too slow to hurt anyone. */
 const EDGE = 0.8;
+/** Without physics it could go through someone. Below 2.2 nobody is hurt. */
+const CAREFUL = 1.9;
 /** Seconds after which a driver does so between people who keep crossing. */
 const STREAM = 18;
 /** Metres. In lanes less wide than this, cars that meet have to take care. */
@@ -346,6 +350,7 @@ export class Simulation {
     }
     // Back to the lane without haste.
     if (car.lost > 0.2) wanted = Math.min(wanted, 3.5);
+    if (car.freed > 0) wanted = Math.min(wanted, CAREFUL);
     let accel = free(v, wanted, temper.pull * (hurry ? 1.6 : 1));
     car.blocked = car.reason === 'thing' && car.still > 2;
     car.reason = 'nothing';
@@ -978,17 +983,6 @@ export class Simulation {
     return accel;
   }
 
-  /** Whether someone on foot is so close that the car must not move sideways. */
-  #isByPeople(car: Car): boolean {
-    const { things } = this;
-    const { x, z } = car.vehicle.position;
-    for (let i = 0; i < things.count; i++) {
-      const thing = things.list[i];
-      if (thing && thing.kind !== 'vehicle' && (thing.x - x) ** 2 + (thing.z - z) ** 2 < (car.half + 2.5) ** 2) return true;
-    }
-    return false;
-  }
-
   /** In a street where two vans hardly fit, both keep to their kerb and slow down. */
   #squeezeBy(car: Car): number {
     const { track, v } = car;
@@ -1017,9 +1011,14 @@ export class Simulation {
   }
 
   /** Lets such a car through, if there is still time to stop. */
-  #letThrough({ v, half, s, stuck, track: { claim }, panic }: Car): number {
-    // After a while it is their turn.
-    if (claim.until <= this.#step || panic > 0 || stuck > 14) return Infinity;
+  #letThrough({ v, half, s, stuck, track: { claim, cars }, panic }: Car): number {
+    if (claim.until <= this.#step || panic > 0) return Infinity;
+    if (stuck > 14) {
+      // After a while it is their turn, unless they would only fill the gap that the other one needs.
+      let queue = false;
+      for (const other of cars) if (other.s > s && other.s < s + 45 && other.v < 1) queue = true;
+      if (!queue) return Infinity;
+    }
     const gap = claim.from - s - half;
     return gap < 0 || (v * v) / (2 * Math.max(gap, 0.1)) > 2.8 ? Infinity : halt(v, gap);
   }
@@ -1123,6 +1122,9 @@ export class Simulation {
 
   /** Counts how long it has stood, and what for. */
   #wait(car: Car, dt: number, lead: Car | undefined, gap: number): void {
+    // Backing out and trying again does not count as getting on.
+    if (car.v > 3) car.thwarted = 0;
+    else if (car.reason === 'thing') car.thwarted += dt;
     if (car.v > 0.5) {
       car.still = car.stuck = car.jammed = 0;
       // Under way again.
@@ -1132,7 +1134,7 @@ export class Simulation {
     car.still += dt;
     if (car.reason === 'signal') car.stuck = 0;
     else car.stuck += dt;
-    if (!car.vehicle.kinematic && car.stuck > HOPELESS && car.still > HOPELESS) this.#pullOut(car);
+    if (!car.vehicle.kinematic && ((car.stuck > HOPELESS && car.still > HOPELESS) || car.thwarted > THWARTED)) this.#pullOut(car);
     else if (!car.vehicle.kinematic && car.backing <= 0) {
       if (car.lost > 1.5 && car.still > 1) this.#findRoad(car);
       else this.#free(car, dt);
@@ -1181,9 +1183,9 @@ export class Simulation {
 
   /** Nothing else has helped. For a few seconds it follows its line without physics, and brushes past what is in the way. */
   #pullOut(car: Car): void {
-    if (this.#isByPeople(car)) return;
-    car.freed = car.squeeze = FREED;
-    car.backing = car.stuck = car.lost = 0;
+    // Slowly, because people may stand there.
+    car.freed = car.squeeze = car.edging = FREED;
+    car.backing = car.stuck = car.lost = car.thwarted = 0;
     // From where it stands, and back to the middle no faster than any other car.
     car.side = clamp(car.offset, -4.5, 4.5);
     car.vehicle.setKinematic(true);
@@ -1347,9 +1349,9 @@ export class Simulation {
     place.x = dx / size;
     place.y = dy / size;
     place.z = dz / size;
-    // Points the way it slides.
-    if (car.v > 0.5 && dt > 0) {
-      const lean = clamp(car.sideSpeed / car.v, -0.5, 0.5);
+    // Points the way it slides. Without a jump at walking pace: it would keep that spin when it gets full physics.
+    if (dt > 0) {
+      const lean = clamp(car.sideSpeed / Math.max(car.v, 2.5), -0.5, 0.5);
       const [fx, fz] = [place.x, place.z];
       place.x = fx - fz * lean;
       place.z = fz + fx * lean;
