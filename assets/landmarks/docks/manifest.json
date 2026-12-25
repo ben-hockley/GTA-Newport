@@ -1,0 +1,80 @@
+{
+  "assets": [
+    {
+      "id": "docks-lock-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/lock.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "bridge"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [16.15, 8.36, 41.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 5000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/lock-bridge.glb",
+      "built": {
+        "key": "6abc3a989bad7128216650d7166306ed4df30e37225e1627e05a86762cad1809",
+        "triangles": [3366, 2890, 1402],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/lock-bridge.glb",
+            "bytes": 174600,
+            "sha256": "d0ff2f34df7a252313895bd53c74b034886ae1ee456e9cbf433f44b15b7bbd71"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docks-lock-gates",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/lock.py",
+        "modules": [
+          "parts.py"
+        ],
+        "params": {
+          "part": "gates"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [23.2, 16.1, 30],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 20000 },
+        { "triangles": 5000 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/lock-gates.glb",
+      "built": {
+        "key": "22c00b3a46cb88fb8e4bd551993a910fa01f64d59ffd99f8e64121ea43c11db5",
+        "triangles": [2148, 1560, 952],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/lock-gates.glb",
+            "bytes": 131716,
+            "sha256": "738be5c733adf1d97d26302bab0dbfe571e143c7a38d6a0625bc6e654daedc64"
+          }
+        ]
+      }
+    }
+  ]
+}
