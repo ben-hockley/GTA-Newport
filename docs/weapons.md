@@ -63,4 +63,4 @@ Add it to `data/weapons.json`, and a model to `PARTS` in `models.ts`. -z is the 
 ## Known limits
 
 - The recordings of the rifle, the revolver and hits on metal are the closest that the site had: a hunting rifle, a .357 and paintballs on barrels.
-- People who sit in vehicles cannot be hit, and vehicles take no damage from bullets until #34.
+- People who sit in vehicles are hit by bullets that pass close to their seat, and not limb by limb.

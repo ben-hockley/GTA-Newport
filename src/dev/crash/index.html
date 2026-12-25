@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crashes – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 270px; box-sizing: border-box; }
+      #panel[hidden] { display: none; }
+      #panel .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #panel label { display: flex; justify-content: space-between; gap: 8px; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>Press a button to see it happen. Or click the picture and do it yourself: F gets into a car, and Tab with the mouse chooses a weapon. The rounds never run out here.</p>
+      <label>Car <select name="car"></select></label>
+      <label>Speed <output></output><input name="speed" type="range" min="10" max="110" step="5" /></label>
+      <div class="buttons" id="demos"></div>
+      <div class="buttons"><button id="repair" type="button">Repair everything</button><button id="reset" type="button">Start again</button></div>
+      <p id="state"></p>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/crash/main.ts"></script>
+  </body>
+</html>

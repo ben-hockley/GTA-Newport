@@ -7,10 +7,12 @@
  */
 import {
   abs, atan, attribute, batchIndirectIndex, cameraViewMatrix, cross, dFdx, dFdy, dot, float, floor, Fn, fract, fwidth, If, int, ivec2, max, min, mix, mod, normalGeometry, normalize, normalView,
-  normalViewGeometry, positionGeometry, positionView, positionViewDirection, positionWorld, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
+  positionGeometry, positionView, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
 } from 'three/tsl';
-import { AddEquation, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector4 } from 'three/webgpu';
+import { AddEquation, type BatchedMesh, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector4 } from 'three/webgpu';
 import { rainState, roofAt, trickles } from '../../engine/rain.ts';
+import { type Bent, bend, type CrushTexture } from './bent.ts';
+import { LOOSE } from './catalogue.ts';
 import { SLOTS, type Slot } from './model.ts';
 import { COLUMNS, ROWS } from './plates.ts';
 
@@ -20,17 +22,18 @@ type Vec3 = Node<'vec3'>;
 type Vec4 = Node<'vec4'>;
 
 /** Instances that each car has in a batch. The wheels are the last four before the padding. */
-export const BLOCK = 16;
-export const FIRST_WHEEL = 11;
+export const BLOCK = 18;
+export const [STEER, FIRST_WHEEL, SHADE] = [1 + LOOSE.length, 2 + LOOSE.length, 6 + LOOSE.length];
 /** Rows of the texture with what each car looks like. */
-export const ROW = { paint: 0, lamps: 1, signals: 2, rest: 3 } as const;
-export const CAR_ROWS = 4;
+export const ROW = { paint: 0, lamps: 1, signals: 2, rest: 3, wear: 4, box: 5 } as const;
+export const CAR_ROWS = 6;
 
 export interface VehicleTextures {
   readonly cars: DataTexture;
   readonly plates: Texture;
   readonly flakes: Texture;
   readonly dirt: Texture;
+  readonly cracks: Texture;
 }
 
 interface SlotLook {
@@ -78,10 +81,27 @@ const slotIs = (slot: Float, ...names: Slot[]): Float =>
   names.map((name) => step(abs(slot.sub(SLOTS.indexOf(name))), 0.5) as Float).reduce((sum, one) => sum.add(one));
 
 /** What the vertex shader knows about the car that this instance belongs to. */
-function readCar({ cars }: VehicleTextures): Readonly<Record<keyof typeof ROW, Vec4>> & { readonly part: Float } {
+function readCar({ cars }: VehicleTextures): Readonly<Record<keyof typeof ROW, Vec4>> & { readonly slot: Float; readonly part: Float } {
   const instance = batchIndirectIndex as unknown as Node<'uint'>;
   const row = (y: number): Vec4 => textureLoad(cars, ivec2(int(instance.div(uint(BLOCK))), y));
-  return { paint: row(ROW.paint), lamps: row(ROW.lamps), signals: row(ROW.signals), rest: row(ROW.rest), part: float(instance.mod(uint(BLOCK))) };
+  return { paint: row(ROW.paint), lamps: row(ROW.lamps), signals: row(ROW.signals), rest: row(ROW.rest), wear: row(ROW.wear), box: row(ROW.box), slot: float(instance.div(uint(BLOCK))), part: float(instance.mod(uint(BLOCK))) };
+}
+
+type Car = ReturnType<typeof readCar>;
+
+/** Whether a whole number has the bit that stands for `place`, counted from 0. */
+const hasBit = (bits: Float, place: Float): Float => step(1, mod(floor(bits.div(pow(float(2), place)).add(0.001)), 2));
+
+function bendCar(mesh: BatchedMesh, crush: CrushTexture, car: Car): Bent {
+  const wheel = car.part.sub(FIRST_WHEEL);
+  const flat = step(0, wheel).mul(step(wheel, 3.5)).mul(hasBit(car.wear.z, max(wheel, 0)));
+  return bend(mesh, crush, { ...car, flat, radius: car.rest.w }, STEER);
+}
+
+/** 1 where the lamps at this place on the car still work. */
+function working(car: Car): Float {
+  const p = positionGeometry;
+  return hasBit(car.rest.z, step(0, p.x).add(step(0, p.z).mul(2))).oneMinus();
 }
 
 /** Leans a normal by a slope along two directions that `place` measures, without needing tangents in the mesh. */
@@ -95,9 +115,12 @@ function bent(normal: Vec3, place: Vec2, slope: Vec2): Vec3 {
   return normalize(t.mul(slope.x).add(b.mul(slope.y)).mul(scale).add(normal));
 }
 
+/** Which way the surface faces on the car as it was built. */
+const modelled = varying(normalGeometry);
+
 /** Unrolls the car onto a plane: the way its surface faces most decides which two of its axes count. */
 function unroll(): { place: Vec2; seed: Float } {
-  const facing = abs(varying(normalGeometry));
+  const facing = abs(modelled);
   const [onTop, onSide] = [step(max(facing.x, facing.z), facing.y), step(max(facing.y, facing.z), facing.x)];
   const p = positionGeometry;
   return { place: mix(mix(p.xy, p.zy, onSide), p.xz, onTop), seed: onTop.mul(0.31).add(onSide.mul(0.57)).add(0.1) };
@@ -134,12 +157,19 @@ function shining({ lamps, signals }: { lamps: Vec4; signals: Vec4 }, lamp: Float
     .add(is(7).mul(signals.z));
 }
 
-export function createBody(textures: VehicleTextures): MeshPhysicalNodeMaterial {
+class VehicleMaterial extends MeshPhysicalNodeMaterial {
+  /** For `src/render/pipeline/velocity.ts`. */
+  movedNode: Vec3 | undefined;
+}
+
+export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: CrushTexture): MeshPhysicalNodeMaterial {
   const car = readCar(textures);
-  const data = attribute<'vec4'>('data', 'vec4');
-  const slot = floor(varying(data.x).mul(255).add(0.5)).toVar();
-  const lamp = floor(varying(data.y).mul(255).add(0.5));
-  const sky = varying(data.z);
+  const shape = bendCar(mesh, crush, car);
+  // As one number for the fragment shader, which may take only 16 of them.
+  const data = varying(attribute<'vec4'>('data', 'vec4'));
+  const slot = floor(data.x.mul(255).add(0.5)).toVar();
+  const lamp = floor(data.y.mul(255).add(0.5));
+  const sky = data.z;
   const at = attribute<'vec2'>('uv', 'vec2');
   const look = surfaces.element(int(slot)) as unknown as Vec4;
   const finish = finishes.element(int(slot)) as unknown as Vec4;
@@ -156,7 +186,7 @@ export function createBody(textures: VehicleTextures): MeshPhysicalNodeMaterial 
   const blotch = texture(textures.dirt, place.mul(0.62).add(shift)).r;
   const grain = texture(textures.dirt, place.mul(3.7).add(shift)).g;
   const streak = texture(textures.dirt, vec2(place.x.mul(1.3), place.y.mul(0.35)).add(shift)).b;
-  const upright = abs(varying(normalGeometry.y)).oneMinus();
+  const upright = abs(modelled.y).oneMinus();
   const spray = smoothstep(0.95, 0.12, height.add(blotch.sub(0.5).mul(0.55))).mul(upright.mul(0.6).add(0.4));
   const film = blotch.mul(0.5).add(streak.mul(upright).mul(0.5)).mul(0.34);
   const dirt = car.signals.w.mul(look.w).mul(spray.mul(grain.mul(0.7).add(0.62)).add(film)).mul(mix(float(1), float(0.45), wet)).clamp(0, 0.92).toVar();
@@ -198,8 +228,40 @@ export function createBody(textures: VehicleTextures): MeshPhysicalNodeMaterial 
   const dust = mix(vec3(0.155, 0.128, 0.098), vec3(0.05, 0.041, 0.032), wet);
   colour = mix(colour, dust, dirt);
 
+  // --- Damage -----------------------------------------------------------------------------------------------------
+  const scratch = texture(textures.dirt, place.mul(vec2(2.3, 5.1)).add(shift));
+  const wide = texture(textures.dirt, place.mul(0.17).add(shift)).r;
+  const bruise = shape.crease.mul(isPaint);
+  // Long scrapes where it was hit hardest, down to the primer.
+  const scrape = texture(textures.dirt, vec2(place.x.mul(0.8), place.y.mul(11)).add(shift)).r.mul(0.7).add(scratch.g.mul(0.3));
+  const bare = smoothstep(0.62, 0.74, scrape.add(bruise.mul(0.3)).sub(0.14)).mul(smoothstep(0.35, 0.8, bruise)).mul(0.75).toVar();
+  colour = mix(colour, mix(vec3(0.16, 0.16, 0.165), vec3(0.035, 0.034, 0.033), scratch.g), bare);
+  // Soot comes from the engine first. What has burnt out is grey ash, bare steel and the first rust.
+  const burnt = car.wear.w.mul(isWheel.mul(0.22).oneMinus());
+  const reached = burnt.mul(2.3).sub(mix(smoothstep(-2.3, 1.6, positionGeometry.z), float(0.5), isWheel).mul(1.1));
+  const soot = smoothstep(0, 0.85, reached.add(blotch.sub(0.5).mul(0.7)).add(scratch.r.sub(0.5).mul(0.25))).toVar();
+  const ash = smoothstep(0.35, 0.85, scratch.r.mul(0.3).add(blotch.mul(0.25)).add(wide.mul(0.5)));
+  const rusty = smoothstep(0.42, 0.75, wide.mul(0.6).add(blotch.mul(0.25)).add(grain.mul(0.2)));
+  const charred = mix(mix(vec3(0.011, 0.0105, 0.01), vec3(0.075, 0.07, 0.066), ash.mul(0.75)), vec3(0.095, 0.038, 0.016), rusty.mul(smoothstep(0.8, 1, burnt)).mul(isTyre.oneMinus()).mul(0.75));
+  colour = mix(colour, charred, soot);
+  // Far away a car is in one piece, so parts that have come off are painted black.
+  const partOf = floor(data.w.mul(255).add(0.5));
+  const hole = step(car.part, 0.5).mul(step(0.5, partOf)).mul(hasBit(car.wear.y, partOf)).toVar();
+  colour = mix(colour, vec3(0.006), hole);
+  const spoilt = max(max(soot, hole), bare);
+
   // --- Shape ------------------------------------------------------------------------------------------------------
-  const smooth = normalViewGeometry;
+  const smooth = Fn(() => {
+    const result = vec3(shape.normal).toVar();
+    // Small folds between the large ones, which a grid is too coarse for.
+    If(shape.crease.greaterThan(0.02), () => {
+      // Some panels fold and others stay flat, or the whole car would look like scales.
+      const folded = smoothstep(0.38, 0.66, wide).mul(0.85).add(0.15);
+      const folds = texture(textures.dirt, place.mul(0.37).add(shift)).rg.sub(0.5).mul(1.3).add(texture(textures.dirt, place.yx.mul(0.9).add(shift)).rg.sub(0.5).mul(0.35)).mul(folded);
+      result.assign(bent(result, place, folds.mul(shape.crease).mul(isPaint.mul(0.8).add(0.2)).mul(1.25)));
+    });
+    return result;
+  })().toVar() as Vec3;
   const speckled = Fn(() => {
     const result = vec3(smooth).toVar();
     If(metallic.greaterThan(0.01), () => {
@@ -225,24 +287,26 @@ export function createBody(textures: VehicleTextures): MeshPhysicalNodeMaterial 
     return result;
   })() as Vec3;
 
-  const material = new MeshPhysicalNodeMaterial({ name: 'vehicle-body' });
+  const material = new VehicleMaterial({ name: 'vehicle-body' });
+  material.positionNode = shape.position;
+  material.movedNode = shape.moved;
   material.colorNode = vec4(colour, 1);
   material.normalNode = speckled;
   material.clearcoatNormalNode = glossy;
   // Rain leaves a thin sheet of water on everything outside, which is what makes it shine.
   const damp = wet.mul(inRain()).mul(max(isPaint, slotIs(slot, 'trim', 'rubber', 'tyre', 'alloy', 'cap', 'plate-front', 'plate-rear')));
   const metalRoughness = mix(finish.x, float(0.36), metallic);
-  material.roughnessNode = mix(mix(metalRoughness, float(0.95), dirt), metalRoughness.mul(0.45), damp.mul(0.8)).clamp(0.04, 1);
-  material.metalnessNode = mix(finish.y, float(0.72), metallic).mul(dirt.oneMinus());
-  material.clearcoatNode = finish.z.mul(mix(dirt.mul(0.9).oneMinus(), float(1), damp.mul(0.7))).mul(water.mul(0.3).add(1)).min(1).mul(openness(glossy));
+  material.roughnessNode = mix(mix(mix(metalRoughness, float(0.95), dirt), metalRoughness.mul(0.45), damp.mul(0.8)), float(0.93), spoilt).clamp(0.04, 1);
+  material.metalnessNode = mix(finish.y, float(0.72), metallic).mul(dirt.oneMinus()).mul(spoilt.oneMinus());
+  material.clearcoatNode = finish.z.mul(mix(dirt.mul(0.9).oneMinus(), float(1), damp.mul(0.7))).mul(water.mul(0.3).add(1)).min(1).mul(openness(glossy)).mul(spoilt.oneMinus());
   material.clearcoatRoughnessNode = mix(float(0.035).add(dirt.mul(0.5)), float(0.03), damp);
   // Colour under lacquer does not shine by itself: that would lay a grey veil over it. The lacquer does the shining.
-  material.specularIntensityNode = mix(float(1), float(0.12), finish.z.mul(dirt.oneMinus()));
+  material.specularIntensityNode = mix(float(1), float(0.12), finish.z.mul(dirt.oneMinus())).mul(max(soot, hole).mul(0.6).oneMinus());
   // The open sky also lights what faces it, but nothing deep inside a gap.
   material.aoNode = sky.mul(0.94).add(0.06);
 
   // --- Lamps ------------------------------------------------------------------------------------------------------
-  const power = shining(car, lamp);
+  const power = shining(car, lamp).mul(working(car));
   const tone = select(slot.lessThan(SLOTS.indexOf('red') - 0.5), vec3(1, 0.93, 0.8), select(slot.lessThan(SLOTS.indexOf('red') + 0.5), vec3(1, 0.012, 0.006), select(slot.lessThan(SLOTS.indexOf('amber') + 0.5), vec3(1, 0.32, 0.02), vec3(1, 0.93, 0.8)))) as Vec3;
   const indicating = step(4.5, lamp).mul(step(lamp, 6.5));
   const ribbed = fract(place.x.div(0.012)).sub(0.5).abs().mul(visible(place.x, 0.008)).mul(0.8).add(0.7);
@@ -255,8 +319,9 @@ export function createBody(textures: VehicleTextures): MeshPhysicalNodeMaterial 
 }
 
 /** Glass adds what it reflects to what is behind it, and takes a little of that away. */
-export function createGlass(textures: VehicleTextures): MeshPhysicalNodeMaterial {
+export function createGlass(textures: VehicleTextures, mesh: BatchedMesh, crush: CrushTexture): MeshPhysicalNodeMaterial {
   const car = readCar(textures);
+  const shape = bendCar(mesh, crush, car);
   const data = attribute<'vec4'>('data', 'vec4');
   const slot = varying(data.x).mul(255);
   const isLens = slotIs(slot, 'lens');
@@ -269,7 +334,9 @@ export function createGlass(textures: VehicleTextures): MeshPhysicalNodeMaterial
   const film = car.signals.w.mul(blotch.r.mul(0.07).add(blotch.b.mul(0.05)).add(smoothstep(0.35, 0, positionGeometry.y.sub(0.55)).mul(0.12))).mul(rainState.wetness.mul(0.7).oneMinus());
   const water = drops.water.mul(outside);
 
-  const material = new MeshPhysicalNodeMaterial({ name: 'vehicle-glass', transparent: true });
+  const material = new VehicleMaterial({ name: 'vehicle-glass', transparent: true });
+  material.positionNode = shape.position;
+  material.movedNode = shape.moved;
   // It writes its depth, as few see-through things do. The picture's ambient occlusion compares depth with normals, and
   // would otherwise put this normal on the seats behind it, which covers them in specks.
   material.blending = CustomBlending;
@@ -285,10 +352,24 @@ export function createGlass(textures: VehicleTextures): MeshPhysicalNodeMaterial
   const fresnel = facing.oneMinus().pow(5).mul(0.9).add(0.06);
   const tint = mix(float(0.34), float(0.05), isLens);
   // Added as it is, so it is already multiplied by how much it covers.
-  const surface = bent(normalViewGeometry, place, drops.slope.mul(outside).mul(1.2));
-  material.colorNode = vec4(vec3(0.2, 0.19, 0.17).mul(film).add(vec3(0.0015, 0.003, 0.0025).mul(wiped)).mul(isShade.oneMinus()), 1);
-  material.opacityNode = mix(max(tint.add(film), fresnel).add(water.mul(0.12)).clamp(0, 1), shade, isShade);
-  material.specularIntensityNode = openness(surface).mul(isShade.oneMinus());
+  const surface = bent(shape.normal, place, drops.slope.mul(outside).mul(1.2));
+  // --- Damage -----------------------------------------------------------------------------------------------------
+  // `uv` is the place in the window, from -1 to 1. Each window is whole, cracked or gone: a digit from 0 to 2.
+  const pane = floor(data.w.mul(255).add(0.5));
+  const state = varying(floor(mod(car.wear.x.div(pow(float(3), pane)).add(0.001), 3))).mul(slotIs(slot, 'glass')).toVar();
+  const turned = at.mul(vec2(0.5, 0.42)).add(vec2(car.rest.y.sub(0.5).mul(0.3), 0.08)).add(0.5);
+  const crack = texture(textures.cracks, turned);
+  const cracked = step(0.5, state).mul(crack.r).mul(0.85);
+  // Of a broken window only the splinters in the frame are left.
+  const splinters = smoothstep(0.8, 0.83, max(abs(at.x), abs(at.y)).add(crack.g.sub(0.5).mul(0.34)));
+  const broken = working(car).oneMinus().mul(isLens);
+  const left = mix(float(1), splinters, step(1.5, state)).mul(broken.mul(step(0.35, crack.g)).oneMinus());
+  const smoked = car.wear.w.mul(isShade.oneMinus());
+  material.maskNode = left.greaterThan(0.5);
+  const milk = cracked.add(broken.mul(crack.r).mul(0.8));
+  material.colorNode = vec4(vec3(0.2, 0.19, 0.17).mul(film).add(vec3(0.0015, 0.003, 0.0025).mul(wiped)).add(vec3(0.3, 0.33, 0.33).mul(milk)).mul(isShade.oneMinus()).mul(smoked.oneMinus()), 1);
+  material.opacityNode = mix(max(max(tint.add(film), fresnel).add(water.mul(0.12)).add(milk.mul(0.7)), smoked.mul(0.9)).clamp(0, 1), shade, isShade);
+  material.specularIntensityNode = openness(surface).mul(isShade.oneMinus()).mul(smoked.mul(0.7).oneMinus());
   material.roughnessNode = float(0.035).add(film.mul(1.2));
   material.metalnessNode = float(0);
   material.ior = 1.7;
