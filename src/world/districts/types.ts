@@ -160,8 +160,8 @@ export interface Plan {
     clear: { x: number; z: number; radius: number; props?: string[] }[];
     add: { prop: string; x: number; z: number; turn: number; scale?: number }[];
   };
-  /** Rows of parking bays on open ground. */
-  parking: { from: [number, number]; to: [number, number]; faces: number }[];
+  /** Rows of parking bays on open ground. `share` of them have a car: a sixth if left out. Each car is a real one, so keep it low. */
+  parking: { from: [number, number]; to: [number, number]; faces: number; share?: number }[];
   /** `on` puts one on the open top of the car park. */
   spawns: { id: string; x: number; z: number; faces: number; on?: 'car-park' }[];
   /**

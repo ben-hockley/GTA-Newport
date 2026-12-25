@@ -180,7 +180,7 @@ function markSpots(plan: Plan, ground: Ground, layout: Layout, props: readonly P
       const at = deck?.world(x, height, z) ?? [x, height, z];
       return { x: round(at[0]), y: round(at[1]), z: round(at[2]), heading: looking(...(deck?.heading(0, nose) ?? [0, nose])), where: 'car-park', deck: level };
     }),
-    ...plan.parking.flatMap((row) => baysOf(row).map(([x, z]): Spots['parking'][number] => ({ ...place(x, z, round(heading(row.faces))), where: 'yard' }))),
+    ...plan.parking.flatMap((row) => baysOf(row).map(([x, z]): Spots['parking'][number] => ({ ...place(x, z, round(heading(row.faces))), where: 'yard', ...(row.share === undefined ? {} : { share: row.share }) }))),
   ];
 
   const cover: Spots['cover'] = [];
