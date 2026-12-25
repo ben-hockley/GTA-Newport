@@ -71,6 +71,8 @@ const ahead = { x: 0, y: 0, z: 0 };
 
 /** Metres a second at which a driver edges forward through people who stand in the road. Too slow to hurt anyone. */
 const EDGE = 0.8;
+/** Seconds after which a driver does so between people who keep crossing. */
+const STREAM = 18;
 /** Metres. In lanes less wide than this, cars that meet have to take care. */
 const NARROW = 2.8;
 /** Seconds. */
@@ -771,7 +773,7 @@ export class Simulation {
       const side = car.wantedSide + (v < 3 && Math.abs(sharp) < Math.abs(settled) ? sharp : settled);
       if (Math.abs(aside - side) > wide + own + (standing ? (car.squeeze > 0 ? -0.45 : car.stuck > 4 ? 0.02 : 0.12) : elbow * 0.8)) continue;
       // They wait for the car and the car waits for them. Someone has to go first, and the player gets longer.
-      if (thing.long < 0.5 && gap < 4 && thing.still > (thing.kind === 'player' ? 25 : 4) && car.stuck > 4 + car.temper.nerve * 5) {
+      if (thing.long < 0.5 && gap < 4 && (thing.kind === 'player' ? thing.still > 25 : thing.still > 4 || car.stuck > STREAM) && car.stuck > 4 + car.temper.nerve * 5) {
         if (car.edging <= 0) this.#honk(car, 0.5 + car.temper.nerve);
         car.edging = 5;
       }
@@ -967,7 +969,7 @@ export class Simulation {
       }
       accel = Math.min(accel, halt(v, Math.max(0, along - half - 0.9)));
       if (accel < 0) car.reason = 'thing';
-      if (thing.still > 4 && car.stuck > 4 + car.temper.nerve * 5) {
+      if ((thing.still > 4 || car.stuck > STREAM) && car.stuck > 4 + car.temper.nerve * 5) {
         if (car.edging <= 0) this.#honk(car, 0.5 + car.temper.nerve);
         car.edging = 5;
       }
