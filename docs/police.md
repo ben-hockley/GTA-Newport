@@ -59,5 +59,5 @@ A car that gets no further for 6 seconds, more than 60 m from the player and out
 
 ## Known limits
 
-- Drivers do not make way for a siren, so patrol cars can wait behind a queue at a red light.
-- The helicopter has no sound of its own yet.
+- Drivers do not make way for a siren, so patrol cars can wait behind a queue at a red light (#155).
+- The helicopter has no sound of its own yet (#154).

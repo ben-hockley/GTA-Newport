@@ -48,7 +48,7 @@ A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of tr
 | Find the driver | `occupants[0]` is always an entity. Only those within 38 m of the camera have a person |
 | Wreck a car | A `death` event for it. It stands there until nobody looks |
 
-Police cars are not part of the traffic: `src/ai/police/` drives them, see [police.md](police.md). They go round queues where there is room. Drivers do not make way for a siren yet.
+Police cars are not part of the traffic: `src/ai/police/` drives them, see [police.md](police.md). They go round queues where there is room. Drivers do not make way for a siren yet (#155).
 
 ## Tests
 
