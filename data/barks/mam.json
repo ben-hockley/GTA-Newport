@@ -1,0 +1,120 @@
+{
+  "speaker": "Passer-by",
+  "woman": true,
+  "roles": ["civilian", "dockWorker", "shopWorker", "security", "police", "armedPolice", "paramedic"],
+  "lines": {
+    "greet": [
+      "Alright, love?",
+      "Hiya, darling. You look tired. Are you eating?",
+      "Hello, lovely. Do your coat up.",
+      {"text": "Morning, love! Nice and early, there's lovely.", "hours": [5, 10]},
+      {"text": "Evening, darling. Straight home, mind.", "hours": [18, 24]}
+    ],
+    "chat": [
+      "I've told him once, I've told him twice, I've told his mother.",
+      "There's tidy she looks. Shame about the hat.",
+      "I've got three kids and four coats. Work that one out.",
+      "Whose turn is it to cook? Mine. It's always mine.",
+      "I went in for bread and came out with a paddling pool.",
+      "I'm not cross. This is just my face since September."
+    ],
+    "phone": [
+      "Put your brother down. Put him down! Where did you put him?",
+      "It's in the drawer. The other drawer. The drawer drawer!",
+      "I'll be home now in a minute. Don't touch the oven."
+    ],
+    "rain": [
+      {"text": "Hood up! Hood up! What did I say?", "rain": true},
+      {"text": "Typical. I've just had the windows done.", "rain": true},
+      {"text": "There's lovely, I'm wet through to my vest.", "rain": true},
+      {"text": "Dewch ymlaen, mae'n bwrw glaw!", "rain": true, "english": "Come on, it's raining!"}
+    ],
+    "gulls": [
+      "Put that sausage roll away, there's one watching!",
+      "That gull's got no home training.",
+      "He had the whole bag off me! Salt, vinegar and all!"
+    ],
+    "rugby": [
+      "I washes fifteen kits a week. I knows more about rugby than the coach.",
+      "He's a lovely boy, but he tackles like a cardigan."
+    ],
+    "place": [
+      {"text": "There's a wind off these docks would shave a sheep.", "near": "docks"},
+      {"text": "I've done tea for a whole ship by here. Never again.", "near": "docks"},
+      {"text": "I'm only here for the pasties. Is it half time yet?", "near": "rodney"},
+      {"text": "Platform two, they said. Then they said it to platform three.", "near": "station"},
+      {"text": "Hold my hand by the pond! We're not doing that again.", "near": "belle"},
+      {"text": "I came to the market for elastic. That was two hours ago.", "near": "market"}
+    ],
+    "bump": [
+      "Oi! Were you raised in a bus station?",
+      "Say sorry! Go on. I'm waiting!",
+      "Watch it! I've got eggs in here!"
+    ],
+    "near": [
+      "There's children about, you lunatic!",
+      "I'll be telling your mother about this!",
+      "Do that again and I'll have your keys off you!"
+    ],
+    "hurt": [
+      "Ow! How dare you!",
+      "You wait till I gets my breath back!"
+    ],
+    "crash": [
+      "Get out of that car and look what you've done!",
+      "I've got a week's shopping in the back of that!"
+    ],
+    "horn": [
+      "Don't you beep at me! I've got two of you at home!"
+    ],
+    "blocked": [
+      "Excuse me, love, are you planning on moving this year?",
+      "I've got to be at the school gates five minutes ago!"
+    ],
+    "theft": [
+      "Get out of my car this minute!",
+      "You can have the car! Give me the shopping!"
+    ],
+    "panic": [
+      "Get behind me! Get behind me!",
+      "Run, love! Never mind the bags!",
+      "What is the matter with people?",
+      "Inside! Everybody inside!"
+    ],
+    "gunpoint": [
+      "You put that away right now, do you hear me?"
+    ],
+    "fight": [
+      "I've had two teenagers! You don't frighten me!"
+    ],
+    "gawp": [
+      "Don't look. Well, look a bit.",
+      "Somebody's son, that is. Somebody's having a phone call."
+    ],
+    "body": [
+      "Is anyone a nurse? Give them some air!"
+    ],
+    "police": [
+      "Hello, police, please. And bring somebody sensible."
+    ],
+    "warn": [
+      "Excuse me! You can't be in here. Out, please.",
+      "Oi, love! Staff only. Turn yourself round.",
+      "This is a work site, not a short cut! Out!"
+    ],
+    "insist": [
+      "I've asked you nicely. Out now, or it's the police.",
+      "Last warning, my darling. I've got them on speed dial."
+    ],
+    "report": [
+      "Police, please. I've got one on site who won't be told.",
+      "Right. Don't say I didn't warn you. Police, please."
+    ],
+    "arrest": [
+      "Police! Stay where you are! Hands up!",
+      "Don't you move, love! Hands in the air!",
+      "That's far enough! You're under arrest!",
+      "Hands up! And don't you give me that face!"
+    ]
+  }
+}

@@ -53,6 +53,7 @@ export interface PersonAnimator extends ActorAnimator {
 export interface Person extends Transform {
   readonly entity: EntityId;
   readonly role: PersonRole;
+  readonly woman: boolean;
   readonly actor: Actor;
   readonly animator: PersonAnimator;
   /** Radians to the left of north. */

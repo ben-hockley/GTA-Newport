@@ -2,6 +2,7 @@ import { Frustum, Matrix4, Sphere, Vector3 } from 'three/webgpu';
 import type { MapData } from '../../../tools/map/types.ts';
 import type { LaneFile, PlaceFile } from '../../../tools/roads/types.ts';
 import { actors } from '../../engine/actors.ts';
+import { barks } from '../../engine/barks.ts';
 import type { Drivable, EntityId, System, Transform, World } from '../../engine/contracts.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
@@ -126,7 +127,8 @@ class Traffic implements System, Surroundings {
     const drivers = new Drivers(world, random);
     const reactions = new Reactions(simulation, drivers, {
       hears: (car) => Math.hypot(car.vehicle.position.x - (this.#sight?.x ?? 0), car.vehicle.position.z - (this.#sight?.z ?? 0)) < 28,
-      say: (text) => { world.events.emit('subtitle', { speaker: 'Driver', text, seconds: 3 }); },
+      // Those who are not drawn have no place of their own.
+      say: (car, about) => { barks.say(drivers.personIn(car)?.entity ?? car.vehicle.entity, about); },
     }, random);
     this.#simulation = simulation;
     this.#parking = parking;

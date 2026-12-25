@@ -3,6 +3,7 @@ import path from 'node:path';
 import { buildAnimation } from '../animation/build.ts';
 import { buildSound } from '../audio/build.ts';
 import { SOUNDS } from '../audio/sounds.ts';
+import { buildVoices, takeNames } from '../voices/build.ts';
 import { runBlender } from './blender.ts';
 import { fetchSource } from './fetch.ts';
 import { inside, rawFolder, ROOT, sha256 } from './manifest.ts';
@@ -40,6 +41,8 @@ export function keyOf(asset: AssetEntry): string {
     // Only its own recipe, so that a change to one sound leaves the others alone.
     parts.push(SOUNDS[asset.sound], ...['build.ts', 'signal.ts'].map((name) => text(path.join(ROOT, 'tools/audio', name))));
   }
+  // When a line may be said does not change how it sounds.
+  if (asset.kind === 'voices') parts.push(takeNames());
   return sha256(JSON.stringify(parts));
 }
 
@@ -56,6 +59,7 @@ async function produce(asset: AssetEntry): Promise<Map<string, Uint8Array>> {
   if (asset.kind === 'material') return buildMaterial(asset);
   if (asset.kind === 'animation') return buildAnimation(asset);
   if (asset.kind === 'sound') return buildSound(asset);
+  if (asset.kind === 'voices') return buildVoices(asset);
   const source =
     asset.source.type === 'blender'
       ? await runBlender(asset.id, asset.source.script, asset.source.params ?? {})
@@ -76,7 +80,7 @@ export async function build(asset: AssetEntry): Promise<Built> {
   const problems = await checkFiles(asset, files);
   if (problems.length > 0) throw new Error(problems.join('\n'));
 
-  const folder = asset.kind === 'material' ? asset.output : path.posix.dirname(asset.output);
+  const folder = asset.kind === 'material' || asset.kind === 'voices' ? asset.output : path.posix.dirname(asset.output);
   const written = [...files].map(([name, data]) => {
     const file = `${folder}/${name}`;
     const full = inside(ROOT, file);

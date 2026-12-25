@@ -47,6 +47,11 @@ export class Drivers {
     return undefined;
   }
 
+  /** Who is drawn at the wheel. */
+  personIn(car: Car): Person | undefined {
+    return this.#all.get(car)?.person;
+  }
+
   /** Once per fixed step, with everyone who is on the road. */
   step(cars: readonly Car[], x: number, z: number): void {
     this.#pause--;

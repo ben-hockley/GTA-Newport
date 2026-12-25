@@ -12,6 +12,7 @@ import { GameWorld } from '../../../src/engine/world.ts';
 import { seeded } from '../../../src/ai/crowd/random.ts';
 import { Navigation } from '../../../src/ai/crowd/navigation.ts';
 import { BEAT, Pedestrian } from '../../../src/ai/crowd/pedestrian.ts';
+import { SmallTalk } from '../../../src/ai/crowd/small-talk.ts';
 import type { Streets } from '../../../src/ai/crowd/streets.ts';
 import { Town } from '../../../src/ai/crowd/town.ts';
 import { Vitals } from '../../../src/gameplay/health/vitals.ts';
@@ -28,7 +29,7 @@ function nobody(world: GameWorld, role: PersonRole, played: PersonClip[]): Perso
     person.heading = heading;
   };
   const person = {
-    entity, role, position, heading: 0, held: false, solid: false, ready: false, visible: true, led: undefined, onRelease: undefined as Person['onRelease'],
+    entity, role, woman: entity % 2 === 0, position, heading: 0, held: false, solid: false, ready: false, visible: true, led: undefined, onRelease: undefined as Person['onRelease'],
     animator: { stance: 'none', crouched: false, lookAt: undefined, play: (name: PersonClip) => { played.push(name); }, stop: vi.fn(), isPlaying: () => false },
     move: set,
     place: set,
@@ -47,6 +48,8 @@ export interface Street {
   readonly played: PersonClip[];
   /** Adds someone to a pavement near the middle. */
   add(role?: PersonRole, from?: Readonly<Vec3>): Pedestrian;
+  /** How the crowd lets people talk. */
+  readonly talk: SmallTalk;
   /** `each` is called after every thought, 30 times a second. */
   run(seconds: number, each?: () => void): void;
   dispose(): void;
@@ -77,7 +80,7 @@ export async function openStreet(x: number, z: number): Promise<Street> {
     return crossing === undefined && a && b && Math.hypot(a[0] - x, a[2] - z) < 55 ? [{ path: i, a, b }] : [];
   });
   return {
-    world, town, people, played,
+    world, town, people, played, talk: new SmallTalk(town),
     add(role = 'civilian', from) {
       const each = new Pedestrian(town, nobody(world, role, played), people.length + 1);
       for (let i = 0; i < 40; i++) {

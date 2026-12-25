@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { Guards, PREMISES, within } from '../../../src/ai/crowd/guards.ts';
 import type { Pedestrian } from '../../../src/ai/crowd/pedestrian.ts';
 import { type Answer, GRACE, Trespass } from '../../../src/ai/crowd/trespass.ts';
+import { barks } from '../../../src/engine/barks.ts';
 import type { EntityId } from '../../../src/engine/contracts.ts';
 import { police, type PoliceSource } from '../../../src/engine/police.ts';
 import { gameState } from '../../../src/engine/state.ts';
@@ -61,6 +62,7 @@ describe('in the docks', () => {
     police.provide(undefined);
     reports.length = 0;
     vi.restoreAllMocks();
+    barks.provide(undefined);
   });
 
   async function patrol(x: number, z: number): Promise<{ guards: Guards; all: Pedestrian[]; said: string[] }> {
@@ -69,7 +71,7 @@ describe('in the docks', () => {
     police.provide({ report: (offence) => { reports.push(offence); } } as Partial<PoliceSource> as PoliceSource);
     const guards = new Guards(street.world, street.town);
     const said: string[] = [];
-    street.world.events.on('subtitle', ({ text }) => { said.push(text); });
+    barks.provide({ say: (_who, about) => { said.push(about); return true; } });
     for (let place = guards.vacancy({ x, y: 0, z }, 150, () => true); place; place = guards.vacancy({ x, y: 0, z }, 150, () => true)) {
       const each = street.add('security');
       each.beat = place.beat;
@@ -110,7 +112,7 @@ describe('in the docks', () => {
     expect(guard.mode).toBe('challenge');
     expect(apart(guard.position, town.player)).toBeLessThan(started - 5);
     expect(reports).toEqual([]);
-    expect(said).toHaveLength(2);
+    expect(said.filter((about) => about !== 'chat')).toEqual(['warn', 'insist']);
     street.run(6, () => { guards.step(1 / 30, all); });
     expect(reports).toEqual(['trespass']);
     // Off the premises they are left alone, and the guard goes back to work.

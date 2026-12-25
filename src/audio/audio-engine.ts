@@ -1,10 +1,10 @@
 /** All sound of the game, on any audio context: the speakers, or a recording made faster than real time. */
 import type { Vec3, World } from '../engine/contracts.ts';
 import { rainState } from '../engine/rain.ts';
-import type { SoundHandle, SoundName, SoundOptions, SoundSource, StepSurface } from '../engine/sounds.ts';
+import type { SoundHandle, SoundName, SoundOptions, SoundSource, SpeechOptions, StepSurface } from '../engine/sounds.ts';
 import { Ambience } from './ambience.ts';
 import type { Bank } from './bank.ts';
-import { LOOKS, STEP_LOOK } from './catalogue.ts';
+import { LOOKS, SHOUT_LOOK, SPEECH_LOOK, STEP_LOOK } from './catalogue.ts';
 import { clamp } from './hearing.ts';
 import { Listener } from './listener.ts';
 import { Mixer } from './mixer.ts';
@@ -67,6 +67,12 @@ export class AudioEngine implements SoundSource {
   step(at: Readonly<Vec3>, speed: number, surface: StepSurface): void {
     const [sound, volume, rate] = STEPS[surface];
     this.voices.play(this.#bank[sound], STEP_LOOK, { at, rate, volume: volume * clamp(0.35 + speed * 0.13, 0.35, 1.3) });
+  }
+
+  async speak(data: ArrayBuffer, options?: Readonly<SpeechOptions>): Promise<SoundHandle> {
+    const buffer = await this.mixer.context.decodeAudioData(data);
+    const clip = { buffer, loop: false, start: 0, seconds: buffer.duration, takes: 1 };
+    return this.voices.play(clip, options?.loud === true ? SHOUT_LOOK : SPEECH_LOOK, options);
   }
 
   /** For the ambience, which only hears of changes. */

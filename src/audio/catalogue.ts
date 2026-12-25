@@ -45,4 +45,8 @@ export const LOOKS = {
   'siren': { bus: 'vehicles', volume: 0.8, near: 9, reach: 450, priority: 4 },
 } as const satisfies Readonly<Record<SoundName, SoundLook>>;
 
+/** People who talk, and people who shout. */
+export const SPEECH_LOOK: SoundLook = { bus: 'voices', volume: 1.1, near: 3, reach: 28, priority: 4 };
+export const SHOUT_LOOK: SoundLook = { bus: 'voices', volume: 1.5, near: 5, reach: 75, priority: 5 };
+
 export const STEP_LOOK: SoundLook = { bus: 'world', volume: 0.5, near: 2, reach: 30, priority: 0.4, vary: 0.08 };

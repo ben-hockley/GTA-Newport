@@ -1,0 +1,104 @@
+{
+  "speaker": "Pensioner",
+  "woman": true,
+  "roles": ["pensioner"],
+  "lines": {
+    "greet": [
+      "Hello, my lovely. Alright?",
+      "There you are, love. Keeping well?",
+      {"text": "Morning, love. Up before the gulls, are you?", "hours": [5, 11]},
+      {"text": "Evening, love. Mind how you go in the dark.", "hours": [18, 24]},
+      {"text": "Nos da, cariad. Cer adre!", "hours": [20, 24], "english": "Good night, love. Go home!"},
+      "Oh, you've got a kind face. Thin, mind.",
+      {"text": "Bore da, cariad!", "hours": [5, 12], "english": "Good morning, love!"}
+    ],
+    "chat": [
+      "I only came out for a stamp. That was Tuesday.",
+      "She's had her kitchen done again. It's the same kitchen!",
+      "I said to her, I'm not one to gossip. Then I told her.",
+      "My knee says rain, and my knee's never wrong.",
+      "He's ever so tidy, her grandson. Not bright, but tidy.",
+      "Come here and have a cwtch, you daft thing.",
+      "Three buses at once, there were, and not one of them mine."
+    ],
+    "phone": [
+      "Hello? Hello? No, love, I'm holding it the right way up.",
+      "I'm in town, I am. Town! Where to are you?",
+      "I'll have to go, love, this is costing somebody."
+    ],
+    "rain": [
+      {"text": "Ooh, it's only spitting. Spitting buckets.", "rain": true},
+      {"text": "I've got washing out on that line, I have!", "rain": true},
+      {"text": "This rain's wetter than it used to be.", "rain": true}
+    ],
+    "gulls": [
+      "That gull had my Welsh cake clean out of my hand!",
+      "Don't you look at me like that, you feathered hooligan.",
+      "I knows that gull. He was here last week, in the same coat."
+    ],
+    "rugby": [
+      "I don't follow the rugby, love. I just shouts at it.",
+      "My Ron played on the wing. Never saw the ball, bless him."
+    ],
+    "place": [
+      {"text": "You can hear the rugby from my kitchen. You can hear the language, too.", "near": "rodney"},
+      {"text": "I met my husband at this station. He was late then and all.", "near": "station"},
+      {"text": "I used to roll down this park in my best coat. Lovely view of the docks.", "near": "belle"},
+      {"text": "All this golf, and not one bench. Shocking.", "near": "celtic"},
+      {"text": "I had my wedding tea in this market. Two pies and a slow dance.", "near": "market"},
+      {"text": "Seventeen stone of stairs, this hill. That's why my legs are so good.", "near": "cathedral"}
+    ],
+    "bump": [
+      "Oi! I've got a new hip in there!",
+      "Steady on, love, I'm not a turnstile!",
+      "Well! There's manners for you!",
+      "You want to look where you're going, my lad!"
+    ],
+    "near": [
+      "You nearly had me then, you maniac!",
+      "I've survived worse than you, sunshine!",
+      "Slow down! There's people here with shopping!"
+    ],
+    "hurt": [
+      "Ooh! You horrible article!",
+      "I'll have your mother's address off you!"
+    ],
+    "crash": [
+      "Look at that! I only had it washed at Easter!",
+      "Thirty years I've been driving, and never once been hit by you!"
+    ],
+    "horn": [
+      "I'm looking for second gear, love, be patient!"
+    ],
+    "blocked": [
+      "Can you move, my darling? I've got a chiropodist waiting.",
+      "I could have walked it by now, and I can't walk!"
+    ],
+    "theft": [
+      "That's my car! There's a trifle in there!",
+      "Bring that back! It's got my good umbrella in it!"
+    ],
+    "panic": [
+      "Oh my giddy aunt! Run!",
+      "Not today, thank you! Not today!",
+      "Mind out! Pensioner coming through!",
+      "Somebody ring somebody!"
+    ],
+    "gunpoint": [
+      "Put that down, love, before you hurts yourself."
+    ],
+    "fight": [
+      "Right, hold my handbag!"
+    ],
+    "gawp": [
+      {"text": "Well I never. And in broad daylight, too.", "hours": [6, 20]},
+      "I'm not nosy. I'm just stood here, looking."
+    ],
+    "body": [
+      "Oh, the poor dab. Somebody fetch a blanket."
+    ],
+    "police": [
+      "Police? It's me again, love. You'll never guess what."
+    ]
+  }
+}

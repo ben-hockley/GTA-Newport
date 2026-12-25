@@ -59,6 +59,11 @@ export interface SoundOptions {
   readonly rate?: number;
 }
 
+export interface SpeechOptions extends SoundOptions {
+  /** Shouted: heard from further away. */
+  readonly loud?: boolean;
+}
+
 export interface SoundHandle {
   /** False once it has ended or has been stopped. A long sound that is too far away to hear is still playing. */
   readonly playing: boolean;
@@ -75,6 +80,8 @@ export interface SoundSource {
   play(name: SoundName, options?: Readonly<SoundOptions>): SoundHandle;
   /** A foot lands. `speed` is that of the walker, in m/s. */
   step(at: Readonly<Vec3>, speed: number, surface: StepSurface): void;
+  /** Plays a clip of someone's voice that is still compressed. Uses up `data`. Starts a few milliseconds later. */
+  speak(data: ArrayBuffer, options?: Readonly<SpeechOptions>): Promise<SoundHandle>;
 }
 
 const SILENT: SoundHandle = {
@@ -100,6 +107,11 @@ class Sounds implements SoundSource {
 
   step(at: Readonly<Vec3>, speed: number, surface: StepSurface): void {
     this.#source?.step(at, speed, surface);
+  }
+
+  /** For `src/ai/barks/`. Others let people talk through `barks` in `barks.ts`. */
+  speak(data: ArrayBuffer, options?: Readonly<SpeechOptions>): Promise<SoundHandle> {
+    return this.#source?.speak(data, options) ?? Promise.resolve(SILENT);
   }
 }
 
