@@ -5,10 +5,10 @@ import { SystemOrder, systems } from '../../engine/registry.ts';
 import type { ClipLibrary } from '../animation/clips.ts';
 import type { PeopleFactory } from '../appearance/person.ts';
 import type { PersonBody } from './body.ts';
+import type { CrowdMesh } from './crowd-mesh.ts';
 
 /** People whose level of detail is looked at in each frame. No more than one changes, because building it takes a millisecond. */
-const LEVELS_A_FRAME = 4;
-
+const LEVELS_A_FRAME = 6;
 
 /** Makes the people that other folders ask for, and draws them where those folders say. */
 class PeopleSystem implements System, PeopleSource {
@@ -16,24 +16,27 @@ class PeopleSystem implements System, PeopleSource {
   #factory: PeopleFactory | undefined;
   #clips: ClipLibrary | undefined;
   #parts: { PersonBody: typeof PersonBody; createAppearance: typeof import('../appearance/outfits.ts').createAppearance } | undefined;
+  #mesh: CrowdMesh | undefined;
   readonly #all: PersonBody[] = [];
   #next = 0;
 
   async init(world: World): Promise<void> {
     this.#world = world;
     // Loaded here so that importing this file stays quick: they bring in most of three.js.
-    const [{ PeopleFactory }, { loadClips }, { createAppearance }, { PersonBody }] = await Promise.all([
-      import('../appearance/person.ts'), import('../animation/clips.ts'), import('../appearance/outfits.ts'), import('./body.ts'),
+    const [{ PeopleFactory }, { loadClips }, { createAppearance }, { PersonBody }, { CrowdMesh }] = await Promise.all([
+      import('../appearance/person.ts'), import('../animation/clips.ts'), import('../appearance/outfits.ts'), import('./body.ts'), import('./crowd-mesh.ts'),
     ]);
     [this.#factory, this.#clips] = await Promise.all([PeopleFactory.shared(graphics.renderer), loadClips()]);
     this.#parts = { PersonBody, createAppearance };
+    this.#mesh = new CrowdMesh(this.#factory.createCrowdMaterial);
+    world.scene.add(this.#mesh.mesh);
     people.provide(this);
   }
 
   create({ seed, role = 'civilian', level = 2 }: Readonly<PersonOptions>): Person {
     const [world, factory, clips, parts] = [this.#world, this.#factory, this.#clips, this.#parts];
     if (!world || !factory || !clips || !parts) throw new Error('People are not ready');
-    const body = new parts.PersonBody(world, factory.create(parts.createAppearance(seed, role), level), clips, seed, role);
+    const body = new parts.PersonBody(world, factory.create(parts.createAppearance(seed, role), level, this.#mesh), clips, seed, role);
     this.#all.push(body);
     body.onDispose = () => {
       const at = this.#all.indexOf(body);
@@ -56,11 +59,36 @@ class PeopleSystem implements System, PeopleSource {
     }
   }
 
+  /** Called after everyone has been animated. */
+  show(): void {
+    const camera = this.#world?.camera.camera;
+    if (camera) this.#mesh?.update(camera);
+  }
+
   dispose(): void {
     people.provide(undefined);
     for (const body of [...this.#all]) body.dispose();
+    this.#mesh?.dispose();
+  }
+}
+
+let running: PeopleSystem | undefined;
+
+/** Draws them, once the camera has moved. */
+class PeopleView implements System {
+  init(): void {
+    if (!running) throw new Error('characters/people must start first');
+  }
+
+  update(): void {
+    running?.show();
+  }
+
+  dispose(): void {
+    running = undefined;
   }
 }
 
 // Before vehicles, which put the people that they hold into their seats.
-systems.register({ id: 'characters/people', order: SystemOrder.characters + 10, create: () => new PeopleSystem() });
+systems.register({ id: 'characters/people', order: SystemOrder.characters + 10, create: () => (running = new PeopleSystem()) });
+systems.register({ id: 'characters/people-view', order: SystemOrder.render + 6, create: () => new PeopleView() });
