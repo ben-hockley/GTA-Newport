@@ -75,6 +75,16 @@ The table is a `spec` for `Shape` in `body.py`, with a `style` that says what li
 | `seat`, `bench`, `wheel_at` | Seats and steering wheel. `cabins.ts` and `LOOKS` must say the same |
 | `extras` | A function that adds what no other car has |
 
+## Buses and lorries
+
+`large.py` draws these. All are boxes with curved ends, cut into panels like the cars.
+
+- `coachwork` draws both buses from `BUS` and `DOUBLE_DECKER`: windows between the `stops` along the side, an upper deck if there is an `upper`, and the green paint job of Newport's buses with its black band and gold waves. The livery is made of shapes in `livery`, so it follows the body. Passengers' doors stay shut, and only the driver's opens.
+- `cab`, `chassis`, `side_guard` and `container` are the parts of a lorry. The box lorry and the flatbed share the cab from `LORRY`.
+- Destinations and route numbers are signs that differ from bus to bus: four of each in `plates.ts`, in Welsh and English.
+- The buses say "Casnewydd / Newport" where a real one has its operator's name, because brands in the game are invented.
+- Wide, flat sheets have vertices only at their edges. `occlusion` in `vehicle.py` therefore measures their shade 25 cm further in.
+
 ## Words and blue lamps
 
 `lettering` in `fittings.py` puts words on a surface. `SIGNS` in `parts.py` names them, `SIGNS` in `src/vehicles/visual/plates.ts` draws them, and both have the same order. The slot of a sign gives the colour of the sheet and of its letters. Signs in Welsh and English come in pairs: Welsh first or in front.

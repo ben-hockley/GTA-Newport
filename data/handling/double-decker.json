@@ -1,0 +1,33 @@
+{
+  "name": "Usk Skylark",
+  "seats": 1,
+  "mass": 12400,
+  "size": { "length": 10.4, "width": 2.5, "height": 4.3 },
+  "clearance": 0.27,
+  "cabin": { "front": -4.95, "rear": 5.1, "base": 1.1 },
+  "wheelbase": 5.4,
+  "track": { "front": 2.14, "rear": 2.14 },
+  "wheelRadius": 0.48,
+  "centreOfMass": { "height": 1.15, "frontShare": 0.42 },
+  "suspension": {
+    "frequency": { "front": 1.25, "rear": 1.35 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.13,
+    "antiRoll": { "front": 0.2, "rear": 0.2 },
+    "rollCentre": 0.35
+  },
+  "tyres": {
+    "grip": { "front": 0.72, "rear": 0.8 },
+    "peakSlip": 9,
+    "slide": 0.82,
+    "loadSensitivity": 0.1
+  },
+  "engine": { "torque": [[600, 670], [1000, 1080], [1600, 1134], [2000, 972], [2300, 670], [2500, 324]], "idle": 600, "redline": 2400, "inertia": 1.4, "braking": 260 },
+  "gearbox": { "gears": [7.0, 3.7, 2.35, 1.6, 1.12, 0.8], "reverse": 6.0, "final": 4.6, "shiftSeconds": 0.5 },
+  "frontDrive": 0,
+  "brakes": { "torque": 45500, "frontShare": 0.6, "handbrake": 20400, "antiLock": true },
+  "steering": { "lock": 52, "speed": 80, "slip": 1.0, "assist": 0.5 },
+  "dragArea": 6.5,
+  "airControl": 0.3
+}

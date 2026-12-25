@@ -82,7 +82,9 @@ class Shape:
 
     def _reach(self, start, way):
         """Where a ray from inside leaves the body for the last time."""
-        steps = np.linspace(0, 3.2, 1601)
+        # Far enough for a car whatever the way, and for the ends and the roof of a bus.
+        far = max(3.2, self.spec["length"] / 2 + 0.6)
+        steps = np.linspace(0, far, round(far * 500) + 1)
         values = self(start + steps[:, None] * way)
         last = np.flatnonzero(values < 0)[-1]
         point = settle(self, (start + steps[last] * way)[None])

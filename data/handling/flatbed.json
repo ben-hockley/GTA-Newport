@@ -1,0 +1,33 @@
+{
+  "name": "Brecon Drover",
+  "seats": 2,
+  "mass": 7800,
+  "size": { "length": 7.8, "width": 2.4, "height": 2.65 },
+  "clearance": 0.42,
+  "cabin": { "front": -3.6, "rear": -1.85, "base": 1.2 },
+  "wheelbase": 4.7,
+  "track": { "front": 1.96, "rear": 1.96 },
+  "wheelRadius": 0.46,
+  "centreOfMass": { "height": 0.92, "frontShare": 0.48 },
+  "suspension": {
+    "frequency": { "front": 1.25, "rear": 1.35 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.13,
+    "antiRoll": { "front": 0.2, "rear": 0.2 },
+    "rollCentre": 0.35
+  },
+  "tyres": {
+    "grip": { "front": 0.72, "rear": 0.8 },
+    "peakSlip": 9,
+    "slide": 0.82,
+    "loadSensitivity": 0.1
+  },
+  "engine": { "torque": [[600, 527], [1000, 850], [1600, 892], [2000, 765], [2300, 527], [2500, 255]], "idle": 600, "redline": 2400, "inertia": 1.4, "braking": 260 },
+  "gearbox": { "gears": [7.0, 3.7, 2.35, 1.6, 1.12, 0.8], "reverse": 6.0, "final": 4.6, "shiftSeconds": 0.5 },
+  "frontDrive": 0,
+  "brakes": { "torque": 27500, "frontShare": 0.6, "handbrake": 12300, "antiLock": true },
+  "steering": { "lock": 44, "speed": 80, "slip": 1.0, "assist": 0.5 },
+  "dragArea": 4.2,
+  "airControl": 0.3
+}

@@ -6,7 +6,7 @@ import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import type { VehicleSource } from '../../engine/vehicles.ts';
 import { Car, type Temper } from './car.ts';
 import { follow, free, halt, latest, timeFor } from './following.ts';
-import { SIZES } from './models.ts';
+import { isLong, MAIN_ROAD, SIZES } from './models.ts';
 import { type Coming, type Conflict, createSpot, lineAt, type Network, type Spot, type Stop, type Track } from './network.ts';
 import type { Bay, Parking } from './parking.ts';
 import { Steering } from './steering.ts';
@@ -16,6 +16,11 @@ import { type Thing, Things } from './things.ts';
 export const LOOK_EVERY = 3;
 /** How far ahead a route is known, in metres. */
 const PLAN = 130;
+/** Long vehicles keep out of bends slower than this, in m/s. */
+const SHARP = 3.7;
+/** The radius in which they turn, with some to spare, in metres. */
+const TURNS_IN = 9;
+const turned = createSpot();
 /** Metres that drivers look ahead for other things. */
 const SIGHT = 55;
 /** m/s that a car's speed changes in one step only if it touches something, and altogether for the driver to mind. */
@@ -324,7 +329,26 @@ export class Simulation {
       if (road.next.length === 0) appeal *= 0.15;
       if (road.narrow > this.#step) appeal *= 0.2;
     }
+    // Buses and lorries keep to roads with room for them, and out of corners that would take them over the kerb.
+    if (isLong(car.size)) {
+      if (road && road.limit < MAIN_ROAD) appeal *= 0.02;
+      if (next.slowest < SHARP || this.#isSharp(car, next)) appeal *= 0.01;
+    }
     return appeal;
+  }
+
+  /** Whether this way through a junction turns more than a long vehicle can over its length, from one road to the next. */
+  #isSharp(car: Car, next: Track): boolean {
+    if (!next.isJunction || next.next[0]?.isJunction !== false) return false;
+    let length = next.length;
+    let i = car.route.length - 1;
+    for (; i > 0 && car.route[i]?.isJunction; i--) length += car.route[i]?.length ?? 0;
+    const from = car.route[i];
+    if (!from || from.isJunction) return false;
+    from.at(from.length, turned);
+    const { tx, tz } = turned;
+    next.at(next.length, turned);
+    return Math.acos(clamp(tx * turned.tx + tz * turned.tz, -1, 1)) > length / TURNS_IN;
   }
 
   // --- Looking around ----------------------------------------------------------------------------
@@ -373,6 +397,7 @@ export class Simulation {
     else if (car.nudged > 0 && car.wantedSide === 0 && !car.from && !track.isJunction) car.wantedSide = -0.5;
     if (!car.vehicle.kinematic && !car.passing && car.stuck < 5 && Math.abs(car.offset - car.side) > 0.8) accel = Math.min(accel, this.#swing(car));
     accel = Math.min(accel, this.#squeezeBy(car), this.#mindPeople(car));
+    if (isLong(car.size)) accel = Math.min(accel, this.#fallBehind(car));
     if (car.dodge > 0) car.wantedSide = car.dodgeSide * Math.min(1.3, (track.width - car.size.width) / 2 + 0.5);
     if (car.wary > 0 && v < 1.5) accel = Math.min(accel, -2);
     car.accel = accel;
@@ -525,6 +550,7 @@ export class Simulation {
       if (car.waited > 4) this.#detour(car, track, index);
       return false;
     }
+    if (track.turn === 'enter' && car.waited < 30 && isLong(car.size) && this.#hasLongOne(car)) return false;
     const top = Math.max(track.speedAt(0), 3);
     for (const conflict of track.conflicts) {
       const { other } = conflict;
@@ -546,6 +572,16 @@ export class Simulation {
       }
     }
     return true;
+  }
+
+  /** Whether another long vehicle is on the roundabout: two would take up most of it, and touch in its bends. */
+  #hasLongOne(car: Car): boolean {
+    const { x, z } = car.vehicle.position;
+    for (const other of this.cars) {
+      const at = other.vehicle.position;
+      if (other !== car && other.track.isJunction && isLong(other.size) && Math.hypot(at.x - x, at.z - z) < 45) return true;
+    }
+    return false;
   }
 
   /** Whether a car with leave to go is out of the way before or after another needs the place. */
@@ -943,6 +979,27 @@ export class Simulation {
       if (Math.abs(dz * fx - dx * fz) > car.size.width / 2 + sin * other.half + cos * wide - 0.1) continue;
       const gap = along - half - cos * other.half - sin * wide;
       if (gap > -0.5 && gap < 0.5 + v * 0.4 + (v * v) / 6) accel = Math.min(accel, halt(v, Math.max(0, gap - 0.2)));
+    }
+    return accel;
+  }
+
+  /** The ends of a long vehicle swing out in a bend, so two of them never go into a junction side by side. */
+  #fallBehind(car: Car): number {
+    const { v, half, number, track, vehicle: { position: { x, y, z }, rotation } } = car;
+    if (track.isJunction || track.length - car.s > half + 6 || car.stuck > 8) return Infinity;
+    const [fx, fz] = [-2 * (rotation.x * rotation.z + rotation.w * rotation.y), -(1 - 2 * (rotation.x ** 2 + rotation.y ** 2))];
+    let accel = Infinity;
+    for (const other of this.cars) {
+      if (other === car || !isLong(other.size)) continue;
+      const at = other.vehicle.position;
+      const [dx, dz] = [at.x - x, at.z - z];
+      const along = dx * fx + dz * fz;
+      if (along > half + other.half + 6 || Math.abs(dz * fx - dx * fz) > 5 || Math.abs(at.y - y) > 2) continue;
+      if (along < -0.5 || (along < 0.5 && other.number > number)) continue;
+      // Not those who come towards it.
+      const turn = other.vehicle.rotation;
+      if (-2 * (turn.x * turn.z + turn.w * turn.y) * fx - (1 - 2 * (turn.x ** 2 + turn.y ** 2)) * fz < 0.3) continue;
+      accel = Math.min(accel, halt(v, Math.max(0, along - half - other.half - 1)));
     }
     return accel;
   }

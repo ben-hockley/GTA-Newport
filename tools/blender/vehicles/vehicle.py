@@ -18,6 +18,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 
 import cars  # noqa: E402
+import large  # noqa: E402
 import road_cars  # noqa: E402
 from parts import LAMPS, SLOTS, Mesh  # noqa: E402
 from surface import unit  # noqa: E402
@@ -25,7 +26,7 @@ from surface import unit  # noqa: E402
 RAYS = 40
 AO_REACH = 0.9
 # What reflects the street. A direction that is a little wrong shows at once, so these keep more triangles.
-OUTSIDE = [SLOTS.index(name) for name in ("paint", "white", "cream", "black", "strip-blue", "strip-yellow", "strip-green", "strip-red", "glass")]
+OUTSIDE = [SLOTS.index(name) for name in ("paint", "white", "cream", "black", "gold", "strip-blue", "strip-yellow", "strip-green", "strip-red", "glass")]
 # What is stuck on to panels.
 FITTED = [SLOTS.index(name) for name in ("trim", "chrome", "badge", "plate-front", "plate-rear")]
 # Sheets with words, millimetres above a panel. They get the shade of that panel, and give it none.
@@ -89,11 +90,14 @@ def occlusion(trees, materials, points, normals, faces, slots):
     result = np.empty(len(points))
     panels = np.isin(slots, OUTSIDE + WORDS)
     # A little way into its own triangles, or a vertex on the edge of a hole would count as lying in the wall of it.
-    inwards = np.zeros_like(points)
+    inwards, count = np.zeros_like(points), np.zeros(len(points))
     for corner in range(3):
         np.add.at(inwards, faces[:, corner], points[faces].mean(axis=1) - points[faces[:, corner]])
+        np.add.at(count, faces[:, corner], 1)
     inwards -= normals * np.einsum("ij,ij->i", inwards, normals)[:, None]
-    inwards *= 0.006 / np.maximum(np.linalg.norm(inwards, axis=1), 0.006)[:, None]
+    # Much further on the wide, flat sides of lorries, where the shade in a corner would spread over metres.
+    size = np.linalg.norm(inwards, axis=1)
+    inwards *= (np.where(size / np.maximum(count, 1) > 0.5, 0.25, 0.006) / np.maximum(size, 0.006))[:, None]
     for k, (point, normal) in enumerate(zip(points, normals)):
         side = np.cross(normal, (0.0, 1.0, 0.0) if abs(normal[1]) < 0.9 else (1.0, 0.0, 0.0))
         side /= max(np.linalg.norm(side), 1e-9)
@@ -184,7 +188,7 @@ class Glb:
 
 def drawer(model):
     """The function that draws a model."""
-    return next(getattr(module, model) for module in (cars, road_cars) if hasattr(module, model))
+    return next(getattr(module, model) for module in (cars, road_cars, large) if hasattr(module, model))
 
 
 def make(model, budgets):

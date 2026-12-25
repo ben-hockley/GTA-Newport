@@ -140,7 +140,7 @@ describe.each(MODELS)('in the %s', (model) => {
     const car = doors.fleet.spawn(model, { x: 0, y: 0, z: 0 }, 0);
     const inside = new Inside(model);
     const body = new Object3D();
-    expect(fronts.length).toBeGreaterThanOrEqual(2);
+    expect(fronts.length).toBeGreaterThanOrEqual(Math.min(2, CABINS[model].seats.length));
     for (const kit of KIT_NAMES) {
       for (const [build, name] of KITS[kit].bodies.entries()) {
         const head = headsOf(kit, build);

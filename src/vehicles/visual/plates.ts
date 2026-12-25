@@ -19,7 +19,7 @@ const sign = (name: string, shape: number, ...lines: string[]): Sign => ({ name,
 export const SIGNS: readonly Sign[] = [
   sign('heddlu', 4.6, 'HEDDLU'), sign('police', 4.9, 'POLICE'), sign('taxi', 4.6, 'TAXI'), sign('tacsi', 4.6, 'TACSI'),
   sign('taxi-door', 3.1, 'CEIR WYSG CARS', 'CASNEWYDD · NEWPORT', '01632 960 037'),
-  sign('ambulance', 5, 'AMBULANCE'), sign('ambiwlans', 5, 'AMBIWLANS'), sign('usk-line', 5, 'Lein Wysg', 'USK LINE'),
+  sign('ambulance', 5, 'AMBULANCE'), sign('ambiwlans', 5, 'AMBIWLANS'), sign('newport', 5, 'CASNEWYDD', 'NEWPORT'),
   // The first four go with the next four.
   sign('route-0', 7, 'Caerllion · Caerleon'), sign('route-1', 7, 'Pilgwenlli · Pill'), sign('route-2', 7, 'Maendy · Maindee'), sign('route-3', 7, 'Yr Orsaf · Station'),
   sign('number-0', 2, '27'), sign('number-1', 2, '41'), sign('number-2', 2, '8A'), sign('number-3', 2, 'X9'),

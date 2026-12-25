@@ -74,6 +74,8 @@ const LOOK: Readonly<Record<Slot, SlotLook>> = {
   'white': { colour: [0.72, 0.72, 0.7], roughness: 0.45, dust: 1, coat: 1 },
   'cream': { colour: [0.66, 0.56, 0.36], roughness: 0.45, dust: 1, coat: 1 },
   'black': { colour: [0.008, 0.008, 0.009], roughness: 0.4, dust: 1, coat: 1 },
+  'gold': { colour: [0.68, 0.4, 0.035], roughness: 0.4, dust: 1, coat: 1 },
+  'wood': { colour: [0.36, 0.22, 0.1], roughness: 0.85, dust: 0.8 },
   'strip-blue': { colour: [0.006, 0.045, 0.36], roughness: 0.4, dust: 0.8, coat: 1 },
   'strip-yellow': { colour: [0.66, 0.72, 0.02], roughness: 0.4, dust: 0.8, coat: 1 },
   'strip-green': { colour: [0.004, 0.19, 0.06], roughness: 0.4, dust: 0.8, coat: 1 },

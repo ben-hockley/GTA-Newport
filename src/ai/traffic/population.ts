@@ -1,7 +1,7 @@
 /** Decides how many cars there are and where, and which of them have full physics. Nobody should see them come or go. */
 import type { Car } from './car.ts';
 import { type Demand, rush, type Start } from './demand.ts';
-import { modelFor, parkedModel } from './models.ts';
+import { isLong, MAIN_ROAD, modelFor, parkedModel, SIZES } from './models.ts';
 import type { Bay, Parking } from './parking.ts';
 import type { Simulation } from './simulation.ts';
 
@@ -42,6 +42,7 @@ const JAMMED = 12;
 const WARM = 22;
 /** When there are more cars than the limit allows, the circle in which they drive shrinks, but not below this. */
 const SMALLEST = 170;
+const MOST_LATE = 2;
 
 export class Population {
   /** How many vehicles drive about, at most. */
@@ -67,6 +68,8 @@ export class Population {
   #bay = 0;
   #driving = 0;
   #real = 0;
+  /** Long vehicles that wait for a main road to start on. */
+  readonly #late: string[] = [];
   /** Metres around the view in which cars drive. */
   #around = AROUND;
   /** Shrinks when too many cars are close. */
@@ -209,10 +212,24 @@ export class Population {
       if (framed ? away < FAR && !view.hides(start.x, start.y, start.z) : away > Math.min(UNSEEN, this.#around)) return false;
     }
     const { track, s, district } = start;
-    this.#simulation.add(modelFor(this.#demand.kindAt(district, this.#random()), this.models, this.#random()), track, s, speed);
+    this.#simulation.add(this.#pick(district, track.limit >= MAIN_ROAD), track, s, speed);
     this.#driving++;
     this.#maybePark(track, s, away);
     return true;
+  }
+
+  /** A model that the district has. Buses and lorries that come up for a side street wait for the next main road. */
+  #pick(district: string, main: boolean): string {
+    if (main) {
+      const late = this.#late.pop();
+      if (late !== undefined) return late;
+    }
+    for (let i = 0; i < 6; i++) {
+      const model = modelFor(this.#demand.kindAt(district, this.#random()), this.models, this.#random());
+      if (main || !isLong(SIZES.get(model))) return model;
+      if (this.#late.length < MOST_LATE) this.#late.push(model);
+    }
+    return 'hatchback';
   }
 
   /** Slow enough for the end of the lane, where it may have to stop. */
@@ -238,7 +255,7 @@ export class Population {
   /** Some drivers look for a bay on the road that they are on. */
   #maybePark(track: Bay['track'], s: number, away: number): void {
     const car = this.#simulation.cars.at(-1);
-    if (!car || away > 330 || this.#random() > 0.25) return;
+    if (!car || isLong(car.size) || away > 330 || this.#random() > 0.25) return;
     for (const lane of car.route) {
       const bay = this.#parking.find(lane, lane === track ? s + 45 : 14);
       if (!bay) continue;
