@@ -21,6 +21,8 @@ export interface Parking extends Place {
   where: 'car-park' | 'yard';
   /** For the car park: 0 is the ground floor and 4 the open top. */
   deck?: number;
+  /** The chance of a car in it, where the plan gives one. */
+  share?: number;
 }
 
 export interface Cover extends Place {

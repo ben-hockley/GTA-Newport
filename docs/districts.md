@@ -20,7 +20,7 @@ A district is a folder of data, `data/districts/<id>/`. The game, the builder an
 | `cameras.json` | You | Views for `npm run shot` |
 | `buildings.json` | The builder | A plot for each building |
 | `props.json` | The builder | Changes to the rules' props, as in [props.md](props.md) |
-| `spots.json` | The builder | Marked places for other systems, as in [centre.md](centre.md#marked-places). Cars are parked in some of its bays |
+| `spots.json` | The builder | Marked places for other systems, as in [centre.md](centre.md#marked-places). Cars are parked in a sixth of its bays, or in the `share` that a row of `parking` asks for |
 | `near.bin` | The builder | Ground, structures and steps at doors, for when one is there |
 | `far.bin`, `landmarks.bin` | The builder | What is drawn from far away |
 
