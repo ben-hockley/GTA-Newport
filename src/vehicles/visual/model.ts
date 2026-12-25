@@ -90,7 +90,7 @@ function takeBumpers(body: Arrays, { bumpers }: Look): Map<string, Arrays> {
       z += (body.position[corner * 3 + 2] ?? 0) / 3;
     }
     const slot = body.data[(corners[0] ?? 0) * 4];
-    const which = slot === UNDER || slot === LINING ? -1 : BUMPERS.findIndex((name) => within(bumpers[name], z, y));
+    const which = slot === UNDER || slot === LINING ? -1 : BUMPERS.findIndex((name) => within(bumpers[name] ?? [], z, y));
     (own[which] ?? kept).push(...corners);
   }
   BUMPERS.forEach((name, i) => {
@@ -126,6 +126,7 @@ function beams({ bumpers }: Look): Arrays {
   };
   for (const name of BUMPERS) {
     const outline = bumpers[name];
+    if (!outline) continue;
     const top = Math.max(...outline.map(([, y]) => y));
     const end = name === 'bumper-front' ? -1 : 1;
     // The outlines go past the car, by about as much as this.

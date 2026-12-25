@@ -184,3 +184,31 @@ describe('an explosion', () => {
     expect(yard.crimes).toEqual(expect.arrayContaining(['explosion', 'murder']));
   });
 });
+
+describe('a golf buggy', () => {
+  it('has no doors, bumpers or side windows to lose', () => {
+    yard.box([0.5, 1, 0.5], [-0.3, 1, -6]);
+    const { vehicle, car } = yard.spawn('golf-buggy');
+    const bodies = yard.physics.bodies.len();
+    yard.hurt(vehicle.entity, { amount: 30, point: { x: 0.6, y: 1.35, z: 0.1 }, impulse: { x: -7, y: 0, z: 0 } });
+    expect(car.panes).toEqual({});
+    yard.launch(vehicle, 11);
+    yard.run(0.8);
+    expect(dent(car, -0.3, 0.5, -vehicle.handling.size.length / 2)).toBeGreaterThan(0.15);
+    yard.hurt(vehicle.entity, { amount: 5000, type: 'fire' });
+    yard.run(5);
+    expect(vehicle.wrecked).toBe(true);
+    expect(car.panes).toEqual({ windscreen: 2 });
+    expect(yard.physics.bodies.len()).toBe(bodies);
+    vehicles.repair(vehicle);
+    expect([car.health, vehicle.wrecked]).toEqual([FULL, false]);
+  });
+
+  it('protects its driver from no bullet', () => {
+    const { vehicle } = yard.spawn('golf-buggy');
+    const driver = yard.person(50, 50);
+    vehicle.occupants[0] = driver.entity;
+    yard.hurt(vehicle.entity, { amount: 30, point: { x: 0.6, y: 1.3, z: 0.22 }, impulse: { x: -7, y: 0, z: 0 } });
+    expect(driver.hits).toHaveLength(1);
+  });
+});

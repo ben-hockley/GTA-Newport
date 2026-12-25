@@ -35,8 +35,10 @@ export interface Look {
    */
   readonly steering: { readonly at: Vec3; readonly tilt: number; readonly ratio: number };
   readonly plates: PlateStyle;
-  /** Their outlines from the side, as (z, y): the same as in `tools/blender/vehicles/cars.py`. */
-  readonly bumpers: Readonly<Record<(typeof BUMPERS)[number], readonly (readonly [z: number, y: number])[]>>;
+  /** Their outlines from the side, as (z, y): the same as in `tools/blender/vehicles/cars.py`. Only those that can come off. */
+  readonly bumpers: Readonly<Partial<Record<(typeof BUMPERS)[number], readonly (readonly [z: number, y: number])[]>>>;
+  /** The windows it has, if not all. */
+  readonly panes?: readonly Pane[];
   readonly colours: readonly Paint[];
 }
 
@@ -124,9 +126,11 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
       paint('post red', '#96150f', 0, 2), paint('depot blue', '#1c4f86', 0, 3), paint('works yellow', '#c79210', 0, 1), paint('council green', '#1d4b34', 0, 1),
     ],
   },
-  // It has no doors and no lids.
+  // It has no doors and no lids, its bumpers are one with the wings, and there is glass only at the front.
   'golf-buggy': {
     joints: {},
+    bumpers: {},
+    panes: ['windscreen'],
     beam: { x: 0.32, y: 0.6, z: -1.1 },
     steering: { at: { x: 0.27, y: 1.06, z: -0.09 }, tilt: 40, ratio: 2.8 },
     // Never on a public road, so it has none to show.
