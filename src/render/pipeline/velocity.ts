@@ -3,7 +3,8 @@
  *
  * three's own node takes the previous position from the mesh as it was modelled. That is wrong for materials
  * that place their vertices themselves, as the props, the ground and the far crowd do: those would smear
- * whenever the camera moves. This one takes them to have stood still in the world.
+ * whenever the camera moves. This one takes them to have stood still in the world, unless the material has a
+ * `movedNode`: how far a vertex has moved since the last frame.
  */
 import { cameraViewMatrix, modelWorldMatrix, positionLocal, positionPrevious, velocity, vec4 } from 'three/tsl';
 import { type Node, type NodeBuilder, type NodeFrame, VelocityNode } from 'three/webgpu';
@@ -20,8 +21,8 @@ class SceneVelocity extends VelocityNode {
   }
 
   override setup(builder: NodeBuilder): Node {
-    const placed = (builder.material as { positionNode?: Node | null } | null)?.positionNode;
-    const before = placed ? positionLocal : positionPrevious;
+    const { positionNode, movedNode } = (builder.material ?? {}) as { positionNode?: Node | null; movedNode?: Node<'vec3'> };
+    const before = movedNode ? positionLocal.sub(movedNode) : positionNode ? positionLocal : positionPrevious;
     // The same steps in the same order as below. With a ready-made product of the two matrices, things that stand
     // still would seem to creep by a hundredth of a pixel per frame, which blurs them after a while.
     const now = this.currentProjectionMatrix.mul(cameraViewMatrix).mul(modelWorldMatrix).mul(vec4(positionLocal, 1));

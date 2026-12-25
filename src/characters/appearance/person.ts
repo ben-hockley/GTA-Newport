@@ -5,6 +5,7 @@ import {
   type Camera,
   Group,
   type MeshPhysicalNodeMaterial,
+  type Node,
   PerspectiveCamera,
   type Skeleton,
   SkinnedMesh,
@@ -16,7 +17,7 @@ import { type Appearance, assemble, type PersonGeometry } from './assemble.ts';
 import { type Kits, LEVELS, loadKits } from './kit.ts';
 import { createPersonMaterial, personSurface, type Surface } from './material.ts';
 import { applyPose, createSkeleton, HIPS, type Pose } from './skeleton.ts';
-import { loadCharacterTextures } from './textures.ts';
+import { type CharacterTextures, loadCharacterTextures } from './textures.ts';
 
 /** Metres from the camera, at a 50° view, beyond which the next level takes over. */
 export const LEVEL_DISTANCE = [9, 26] as const;
@@ -37,6 +38,13 @@ function toGeometry(from: PersonGeometry): BufferGeometry {
   return geometry;
 }
 
+/** Draws many people at once: `src/characters/people/crowd-mesh.ts`. */
+export interface SharedMesh {
+  /** Shows someone at a level of detail. Returns false if they have to be drawn by themselves. */
+  show(person: Person, level: number, build: (level: number) => PersonGeometry): boolean;
+  forget(person: Person): void;
+}
+
 export class Person {
   /** Put this where the person stands, turned so that -z is forward. */
   readonly object = new Group();
@@ -48,10 +56,17 @@ export class Person {
   readonly #hips = new Vector3();
   #lift = 0;
   #level = -1;
+  readonly #shared: SharedMesh | undefined;
 
-  constructor(appearance: Appearance, build: (level: number) => PersonGeometry, material: MeshPhysicalNodeMaterial, level = 0) {
+  constructor(appearance: Appearance, build: (level: number) => PersonGeometry, material: MeshPhysicalNodeMaterial, level = 0, shared?: SharedMesh) {
     this.appearance = appearance;
-    this.#build = build;
+    this.#shared = shared;
+    this.#build = (wanted) => {
+      const data = build(wanted);
+      // Soles have a thickness, so shoes lift their wearer.
+      if (this.#level < 0) this.#lift = -data.floor;
+      return data;
+    };
     this.#material = material;
     this.skeleton = createSkeleton(appearance.kit, appearance.body);
     const root = this.skeleton.bones[HIPS];
@@ -71,18 +86,21 @@ export class Person {
   setLevel(level: number): void {
     if (level === this.#level) return;
     let mesh = this.#meshes[level];
+    const shown = this.#meshes[this.#level];
+    if (this.#shared?.show(this, level, this.#build)) {
+      if (shown) this.object.remove(shown);
+      this.#level = level;
+      return;
+    }
     if (!mesh) {
       const data = this.#build(level);
       mesh = new SkinnedMesh(toGeometry(data), this.#material);
       mesh.castShadow = mesh.receiveShadow = true;
-      // Soles have a thickness, so shoes lift their wearer.
-      if (this.#level < 0) this.#lift = -data.floor;
       mesh.bind(this.skeleton, mesh.matrixWorld);
       // Working the bounds out from the pose would cost more than drawing someone just off screen.
       mesh.boundingSphere = new Sphere(new Vector3(0, 0.95, 0), 1.35);
       this.#meshes[level] = mesh;
     }
-    const shown = this.#meshes[this.#level];
     if (shown) this.object.remove(shown);
     this.object.add(mesh);
     this.#level = level;
@@ -107,6 +125,7 @@ export class Person {
   }
 
   dispose(): void {
+    this.#shared?.forget(this);
     for (const mesh of this.#meshes) mesh?.geometry.dispose();
     this.skeleton.dispose();
     this.object.removeFromParent();
@@ -120,11 +139,14 @@ export class PeopleFactory {
   readonly kits: Kits;
   /** What the crowd's texture layers say about each point. */
   readonly crowdSurface: Surface;
+  /** Makes the material for a mesh of many people. */
+  readonly createCrowdMaterial: (position: Node<'vec3'>, moved: Node<'vec3'>) => MeshPhysicalNodeMaterial;
   readonly #materials: Record<'crowd' | 'player', MeshPhysicalNodeMaterial>;
 
-  constructor(kits: Kits, materials: Record<'crowd' | 'player', MeshPhysicalNodeMaterial>, crowdSurface: Surface) {
+  constructor(kits: Kits, materials: Record<'crowd' | 'player', MeshPhysicalNodeMaterial>, crowd: CharacterTextures) {
     this.kits = kits;
-    this.crowdSurface = crowdSurface;
+    this.crowdSurface = personSurface(crowd);
+    this.createCrowdMaterial = (position, moved) => createPersonMaterial(crowd, { position, moved });
     this.#materials = materials;
   }
 
@@ -134,7 +156,7 @@ export class PeopleFactory {
       loadCharacterTextures(renderer, 'crowd'),
       loadCharacterTextures(renderer, 'player'),
     ]);
-    return new PeopleFactory(kits, { crowd: createPersonMaterial(crowd), player: createPersonMaterial(player) }, personSurface(crowd));
+    return new PeopleFactory(kits, { crowd: createPersonMaterial(crowd), player: createPersonMaterial(player) }, crowd);
   }
 
   /** The one that the game uses, whoever asks first. */
@@ -143,14 +165,14 @@ export class PeopleFactory {
     return common;
   }
 
-  /** `level` is the first level of detail to build. */
-  create(appearance: Appearance, level = 0): Person {
+  /** `level` is the first level of detail to build. With `shared`, all but the finest are drawn there. */
+  create(appearance: Appearance, level = 0, shared?: SharedMesh): Person {
     const levels = this.kits[appearance.kit];
     const build = (level: number): PersonGeometry => {
       const pieces = levels[level];
       if (!pieces) throw new Error(`no level ${String(level)}`);
       return assemble(pieces, appearance);
     };
-    return new Person(appearance, build, this.#materials[appearance.kit === 'player' ? 'player' : 'crowd'], level);
+    return new Person(appearance, build, this.#materials[appearance.kit === 'player' ? 'player' : 'crowd'], level, shared);
   }
 }
