@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, take one of the parked cars for a drive, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no other people or moving traffic. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, take one of the parked cars for a drive, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. The rest of the city has hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. There is no moving traffic yet. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -165,6 +165,7 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 | `npm run map:render` | Draws the map data as `data/map/map.svg` |
 | `npm run terrain:build` | Rebuilds the ground after a change to the map or to `data/terrain/terrain.json`. See [`data/terrain/README.md`](data/terrain/README.md) |
 | `npm run roads:build` | Rebuilds the lanes and paths that traffic and people follow. Run it after `npm run terrain:build`. See [docs/roads.md](docs/roads.md) |
+| `npm run crowd:build` | Rebuilds where pedestrians can walk. Run it after changing roads, terrain, buildings, props or places to go. See [docs/pedestrians.md](docs/pedestrians.md) |
 | `npm run shot` | Takes pictures of the game without a graphics card. Needs `npx playwright-core install chromium` once |
 | `npm run bench` | Measures the game's speed in Chrome or Edge |
 
@@ -197,6 +198,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 
 [docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
+
+[docs/pedestrians.md](docs/pedestrians.md) explains how people on foot behave, and what other parts of the game can ask them.
 
 [docs/weapons.md](docs/weapons.md) explains the weapons and cover, how other people shoot and get hurt, and how to add a weapon. <http://localhost:5173/dev/range> is the shooting range.
 
