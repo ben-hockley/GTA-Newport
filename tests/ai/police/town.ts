@@ -68,6 +68,7 @@ async function build(physics: RAPIER.World): Promise<void> {
 class Dummy implements Person {
   readonly entity: EntityId;
   readonly role;
+  readonly woman = false;
   readonly position = new Vector3();
   readonly rotation = { x: 0, y: 0, z: 0, w: 1 };
   readonly velocity = new Vector3();
