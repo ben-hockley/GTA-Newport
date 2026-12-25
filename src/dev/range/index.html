@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Range – GTA Newport</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/dev/viewer/style.css" />
+    <style>
+      #panel { z-index: 2000; width: 270px; box-sizing: border-box; }
+      #panel[hidden] { display: none; }
+      #panel .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #status { left: 50%; transform: translateX(-50%); z-index: 2000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="panel">
+      <p>Click the picture first. The left mouse button shoots or hits, and the right one aims. R reloads. Hold Tab and move the mouse to choose a weapon; a tap takes out the last one. Q takes cover. The rounds never run out here.</p>
+      <p>Ahead are people and boards at 5, 25 and 80 m. To the right are things to hide behind, and to the left two cars: get in with F, then aim out of a side window.</p>
+      <div class="buttons"><button id="reset" type="button">Back to the start</button></div>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <script type="module" src="/src/dev/range/main.ts"></script>
+  </body>
+</html>

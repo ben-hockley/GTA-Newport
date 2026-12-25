@@ -310,11 +310,12 @@ class Traffic implements System, Surroundings {
   // --- Lights and horns --------------------------------------------------------------------------
 
   #switchLights({ cars }: Simulation): void {
-    const car = cars[this.#steps % Math.max(1, cars.length)];
-    if (!car || car.mood === 'parked' || car.mood === 'left') return;
-    // Not everybody at the same minute.
-    const own = ((car.number * 7) % 10) / 14;
-    car.vehicle.lights.head = this.#hours < DAWN - own || this.#hours > DUSK + own || this.#visibility < MURK * (0.6 + own);
+    for (const car of cars) {
+      if (car.mood === 'parked' || car.mood === 'left') continue;
+      // Not everybody at the same minute.
+      const own = ((car.number * 7) % 10) / 14;
+      car.vehicle.lights.head = this.#hours < DAWN - own || this.#hours > DUSK + own || this.#visibility < MURK * (0.6 + own);
+    }
   }
 
   #sound(car: Car): void {

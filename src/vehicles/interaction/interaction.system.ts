@@ -4,7 +4,11 @@ import type { Drivable, EntityId, System, World } from '../../engine/contracts.t
 import { SystemOrder, systems } from '../../engine/registry.ts';
 import { vehicles } from '../../engine/vehicles.ts';
 import { DrivingView } from '../camera/driving-view.ts';
+import { sounds } from '../../engine/sounds.ts';
 import { Boarding } from './boarding.ts';
+import { isModel } from '../visual/catalogue.ts';
+import { visuals } from '../visual/visuals.ts';
+import { CABINS, doorOn } from './cabins.ts';
 import { Posture } from './posture.ts';
 
 /** Lets the player get in and out, and shows everyone who has an actor in their seat. */
@@ -52,7 +56,24 @@ class VehicleInteraction implements System {
     };
     this.#boarding = boarding;
     this.#view = view;
+    vehicles.breakWindow = (vehicle, side, out) => {
+      if (!isModel(vehicle.model)) return false;
+      const { x, y, z } = CABINS[vehicle.model].door.window;
+      out.x = x * side;
+      out.y = y;
+      out.z = z;
+      const look = visuals.of(vehicle);
+      const door = doorOn(side);
+      if (look && look.smashed[door] !== true) {
+        look.smashed[door] = true;
+        sounds.play('glass-break', { at: vehicle.position });
+      }
+      return true;
+    };
     this.#stop = [
+      () => {
+        vehicles.breakWindow = () => false;
+      },
       world.events.on('timeChanged', ({ hours }) => {
         boarding.dark = hours < 7 || hours > 17.5;
       }),

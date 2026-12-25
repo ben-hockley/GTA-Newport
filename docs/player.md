@@ -35,6 +35,7 @@ Jump does whatever fits: it vaults, climbs, or jumps when there is neither. Movi
 - **A place to stand:** any collider in the `static` layer. Nothing else is needed. Footsteps sound like `userData.surface` of its body, see `StepSurface` in `src/engine/sounds.ts`.
 - **Moving the player:** `teleportPlayer` in `src/engine/teleport.ts`. They come down on the ground below that place.
 - **Taking hold of the player:** `actors.of(world.player)` in `src/engine/actors.ts` can lead them somewhere, hold them, and put them down again. Vehicles do this: see [vehicles.md](vehicles.md).
+- **Aiming and cover:** `actor.guard` makes the player face one way, crouch, or put their back to something, and `actor.view` moves the camera in to aim, to the other shoulder, or higher. Weapons do this: see [weapons.md](weapons.md).
 - **Cars:** from `vehicleEntered` to `vehicleExited` the player has no body, and their `transform` is the vehicle's.
 - **Health:** falls go to the player's `damageable` as damage of the type `fall`. Without one they do nothing.
 - **Who was hit:** the player's body has the entity in `userData.entity`, like everything else.
@@ -45,7 +46,7 @@ Vehicles do not push the player and are not pushed: what happens when one hits a
 
 A ball rolls from the player's head to where the camera wants to be, and the camera stops where the ball does. So it cannot be in a wall, nor can the corners of the picture. Shake moves it less than the ball's radius. Lamp posts and railings do not push it in.
 
-V changes the distance. C looks back. After a while without the mouse, the camera swings behind whoever walks. The field of view comes from `Settings`.
+V changes the distance. C looks back. After a while without the mouse, the camera swings behind whoever walks, but not behind someone who aims. The field of view comes from `Settings`.
 
 ## Tests
 
@@ -60,4 +61,4 @@ The motor puts the player back at the last good place if they ever get inside so
 
 - On a ladder the hands go up and down with the clip and do not close on each rung.
 - The clip of a jump from standing throws the arms out wide.
-- There is no cover, aiming or fighting yet, and no splashes to hear.
+- There are no splashes to hear.

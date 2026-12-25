@@ -8,7 +8,9 @@ import type { Car } from './car.ts';
 const [SHOWN, HIDDEN] = [38, 50];
 const MOST = 10;
 /** Frames between two new people, because each takes a millisecond. */
-const PAUSE = 8;
+const PAUSE = 4;
+/** Metres by which a car has to be closer than another to get its person. */
+const CLOSER = 8;
 const ROLES: readonly PersonRole[] = ['civilian', 'civilian', 'civilian', 'civilian', 'pensioner', 'student', 'shopWorker', 'dockWorker'];
 
 interface Driver {
@@ -45,11 +47,14 @@ export class Drivers {
   /** Once per fixed step, with everyone who is on the road. */
   step(cars: readonly Car[], x: number, z: number): void {
     this.#pause--;
-    for (let i = 0; i < 4 && cars.length > 0; i++) {
+    // All of them at the start, and then a few in each step.
+    const count = this.#all.size === 0 ? cars.length : 4;
+    for (let i = 0; i < count && cars.length > 0; i++) {
       this.#next = (this.#next + 1) % cars.length;
       const car = cars[this.#next];
       if (car) this.#check(car, x, z);
     }
+    if (this.#pause <= 0 && people.ready) this.#show(x, z);
   }
 
   #check(car: Car, x: number, z: number): void {
@@ -71,14 +76,32 @@ export class Drivers {
         driver.dark.add(part);
       }
       if (away > HIDDEN && vehicle.occupants[0] === driver.person.entity) this.#hide(car, driver);
-    } else if (away < SHOWN && this.#pause <= 0 && this.#shown < MOST && people.ready && vehicle.occupants[0] === driver.entity) {
-      this.#pause = PAUSE;
-      const person = people.create({ seed: Math.floor(this.#random() * 2 ** 31), role: ROLES[Math.floor(this.#random() * ROLES.length)] ?? 'civilian' });
-      person.place(vehicle.position, 0);
-      vehicle.occupants[0] = person.entity;
-      driver.person = person;
-      this.#shown++;
     }
+  }
+
+  /** Someone for the closest car that seems to be empty. If there are enough people, the car furthest away loses its own. */
+  #show(x: number, z: number): void {
+    let [car, last]: [Car | undefined, Car | undefined] = [undefined, undefined];
+    let [least, most] = [SHOWN, 0];
+    for (const [each, { entity, person }] of this.#all) {
+      const { position, occupants } = each.vehicle;
+      const away = Math.hypot(position.x - x, position.z - z);
+      if (!person && away < least && occupants[0] === entity) [car, least] = [each, away];
+      if (person && away > most && occupants[0] === person.entity) [last, most] = [each, away];
+    }
+    const driver = car && this.#all.get(car);
+    if (!car || !driver) return;
+    if (this.#shown >= MOST) {
+      const other = last && this.#all.get(last);
+      if (!last || !other || most < least + CLOSER) return;
+      this.#hide(last, other);
+    }
+    this.#pause = PAUSE;
+    const person = people.create({ seed: Math.floor(this.#random() * 2 ** 31), role: ROLES[Math.floor(this.#random() * ROLES.length)] ?? 'civilian' });
+    person.place(car.vehicle.position, 0);
+    car.vehicle.occupants[0] = person.entity;
+    driver.person = person;
+    this.#shown++;
   }
 
   #hide(car: Car, driver: Driver): void {

@@ -25,6 +25,10 @@ export interface Intent {
   crouch: boolean;
   /** The jump key is still down. */
   reach: boolean;
+  /** See `ActorGuard` in `src/engine/actors.ts`. */
+  face?: number | undefined;
+  low?: boolean | undefined;
+  braced?: boolean | undefined;
 }
 
 export interface MotorEvents {
@@ -36,7 +40,7 @@ export interface MotorEvents {
 }
 
 /** Metres a second. */
-export const SPEEDS = { walk: 1.9, run: 4.6, sprint: 6.4, crouch: 1.45, swim: 1.2, swimFast: 2, ladder: 1.1, ladderFast: 1.7 } as const;
+export const SPEEDS = { walk: 1.9, run: 4.6, sprint: 6.4, crouch: 1.45, aim: 2.2, swim: 1.2, swimFast: 2, ladder: 1.1, ladderFast: 1.7 } as const;
 /** Falls that end faster than this hurt. The animation has the same limit. */
 export const HARD_LANDING = 8.5;
 /** Water this deep, above the feet, is swum in. Someone who swims stands up when it gets less than the second one. */
@@ -79,6 +83,8 @@ export class Motor {
   /** The speed that the controls ask for. */
   wanted = 0;
   crouched = false;
+  /** Back against a wall. */
+  braced = false;
   /** 0 to 1. */
   sprinting = 0;
   readonly script = new Script();
@@ -90,6 +96,8 @@ export class Motor {
   /** What the player means to do, before walls have their say. */
   readonly #plan = new Vector3();
   #speed = 0;
+  /** Which way the player goes, in radians to the left of north. Only someone who aims does not face that way. */
+  #course = 0;
   #sprintTime = 0;
   #jumpWish = 0;
   #sinceGround = 0;
@@ -131,7 +139,7 @@ export class Motor {
     const { body } = this;
     body.position.copy(feet);
     this.#stop();
-    this.heading = heading;
+    this.heading = this.#course = heading;
     this.mode = 'air';
     this.crouched = false;
     if (!body.setLow(false)) body.low = false;
@@ -157,6 +165,7 @@ export class Motor {
     this.#plan.set(0, 0, 0);
     this.#speed = this.#stunned = this.#jumpWish = this.#sinceGround = this.#sprintTime = this.sprinting = this.wanted = 0;
     this.ladder = this.ladderBelow = undefined;
+    this.braced = false;
   }
 
   step(dt: number, intent: Readonly<Intent>): void {
@@ -188,18 +197,33 @@ export class Motor {
   /** Turns, speeds up and slows down. Leaves the speed in `#speed` and the direction in `heading`. */
   #steer(dt: number, intent: Readonly<Intent>): void {
     const push = this.#stunned > 0 ? 0 : Math.min(1, Math.hypot(intent.x, intent.z));
-    const running = intent.sprint && push > 0.3 && !this.crouched;
+    const { face } = intent;
+    const running = intent.sprint && push > 0.3 && !this.crouched && face === undefined;
     this.#sprintTime = running && this.#speed > 1 ? this.#sprintTime + dt : 0;
-    const top = this.crouched ? SPEEDS.crouch : running ? MathUtils.lerp(SPEEDS.run, SPEEDS.sprint, MathUtils.clamp((this.#sprintTime - 0.3) / WIND_UP, 0, 1)) : SPEEDS.walk;
+    const top = this.crouched ? SPEEDS.crouch : face !== undefined ? SPEEDS.aim : running ? MathUtils.lerp(SPEEDS.run, SPEEDS.sprint, MathUtils.clamp((this.#sprintTime - 0.3) / WIND_UP, 0, 1)) : SPEEDS.walk;
     let target = top * push;
     // Uphill, and through water.
     const { normal } = this.body;
-    const rise = (normal.x * Math.sin(this.heading) + normal.z * Math.cos(this.heading)) / Math.max(0.3, normal.y);
+    const rise = (normal.x * Math.sin(this.#course) + normal.z * Math.cos(this.#course)) / Math.max(0.3, normal.y);
     if (rise > 0) target *= 1 - Math.min(0.45, rise * 0.5);
     target *= 1 - 0.55 * MathUtils.clamp((this.depth - 0.25) / (DEEP - 0.25), 0, 1);
     this.wanted = target;
 
-    if (push > 0.02) {
+    if (face !== undefined) {
+      this.heading += MathUtils.clamp(turnBetween(this.heading, face), -14 * dt, 14 * dt);
+      if (push > 0.02) {
+        const off = turnBetween(this.#course, Math.atan2(-intent.x, -intent.z));
+        // Whoever changes sides stops first.
+        if (this.#speed < 0.6) this.#course += off;
+        else if (Math.abs(off) > 1.9) target = 0;
+        else this.#course += MathUtils.clamp(off, -12 * dt, 12 * dt);
+      }
+    } else if (Math.abs(turnBetween(this.heading, this.#course)) > 1e-3) {
+      // No longer aims, and goes on in the direction they face.
+      this.#speed *= Math.max(0, Math.cos(turnBetween(this.heading, this.#course)));
+      this.#course = this.heading;
+    }
+    if (face === undefined && push > 0.02) {
       const off = turnBetween(this.heading, Math.atan2(-intent.x, -intent.z));
       const about = Math.abs(off) > 2 && this.#speed > 3;
       // The faster, the wider the turn. To turn back, a runner has to stop first.
@@ -211,19 +235,22 @@ export class Motor {
     if (this.#stunned > 0 && this.#rolling) target = 3.4;
     const change = this.#speed < target ? (this.#speed < 2 ? 16 : 6.5) : this.#speed > 3 ? 10 : 13;
     this.#speed = towards(this.#speed, target, change * dt);
+    if (face === undefined) this.#course = this.heading;
     this.sprinting = MathUtils.clamp((this.#speed - SPEEDS.run) / (SPEEDS.sprint - SPEEDS.run), 0, 1);
   }
 
   #walk(dt: number, intent: Readonly<Intent>): void {
     const { body } = this;
-    if (intent.crouch) this.crouched = !this.crouched;
+    this.braced = intent.braced === true;
+    if (intent.low !== undefined) this.crouched = intent.low;
+    else if (intent.crouch) this.crouched = !this.crouched;
     else if (this.crouched && intent.sprint && Math.hypot(intent.x, intent.z) > 0.3) this.crouched = false;
     if (!body.setLow(this.crouched)) this.crouched = true;
     this.#steer(dt, intent);
     if (this.#jumpWish > 0 && this.#stunned === 0 && this.#leave(intent)) return;
 
     this.#ride();
-    const plan = this.#plan.set(-Math.sin(this.heading) * this.#speed, 0, -Math.cos(this.heading) * this.#speed);
+    const plan = this.#plan.set(-Math.sin(this.#course) * this.#speed, 0, -Math.cos(this.#course) * this.#speed);
     const { position } = body;
     const [x, y, z] = [position.x, position.y, position.z];
     body.slide((plan.x + this.#platform.x) * dt, 0, (plan.z + this.#platform.z) * dt, true);
@@ -253,7 +280,7 @@ export class Motor {
 
   /** Speed that a wall has taken does not come back by itself. */
   #lose(x: number, z: number): void {
-    const ahead = -(x * Math.sin(this.heading) + z * Math.cos(this.heading));
+    const ahead = -(x * Math.sin(this.#course) + z * Math.cos(this.#course));
     if (ahead < this.#speed - 0.05) this.#speed = Math.max(0, Math.min(this.#speed, ahead + 0.25));
   }
 
@@ -267,6 +294,7 @@ export class Motor {
   }
 
   #lift(): void {
+    this.braced = false;
     this.mode = 'air';
     this.#wedged = 0;
     this.#sinceGround = 0;
@@ -281,7 +309,7 @@ export class Motor {
       this.crouched = false;
     }
     this.#ride();
-    this.#plan.set(-Math.sin(this.heading) * this.#speed + this.#platform.x, JUMP + this.sprinting * 0.35, -Math.cos(this.heading) * this.#speed + this.#platform.z);
+    this.#plan.set(-Math.sin(this.#course) * this.#speed + this.#platform.x, JUMP + this.sprinting * 0.35, -Math.cos(this.#course) * this.#speed + this.#platform.z);
     this.#lift();
     this.#sinceGround = COYOTE;
     this.events.jumped?.();
@@ -310,6 +338,7 @@ export class Motor {
 
   #beginScript(): void {
     this.mode = 'script';
+    this.braced = false;
     this.crouched = false;
     this.ladderBelow = undefined;
     this.events.began?.(this.script.kind, this.script);
@@ -324,6 +353,7 @@ export class Motor {
     const { kind } = script;
     body.position.copy(script.to);
     this.crouched = script.low;
+    this.#course = this.heading;
     body.low = false;
     if (!body.setLow(this.crouched) || !body.separate()) {
       // Something has moved there in the meantime.
@@ -424,6 +454,7 @@ export class Motor {
   #land(speed: number): void {
     const plan = this.#plan;
     this.mode = 'ground';
+    this.#course = this.heading;
     this.#speed = Math.max(0, -(plan.x * Math.sin(this.heading) + plan.z * Math.cos(this.heading)));
     plan.y = 0;
     this.#sinceGround = 0;
@@ -443,6 +474,8 @@ export class Motor {
 
   #enterWater(): void {
     this.mode = 'swim';
+    this.#course = this.heading;
+    this.braced = false;
     if (this.crouched) {
       this.crouched = false;
       this.body.low = !this.body.setLow(false);
@@ -470,6 +503,7 @@ export class Motor {
       this.heading += MathUtils.clamp(off, -3.2 * dt, 3.2 * dt);
       if (Math.abs(off) > 0.7) this.wanted *= 0.4;
     }
+    this.#course = this.heading;
     this.#speed = towards(this.#speed, this.wanted, 2.6 * dt);
     this.sprinting = 0;
     const plan = this.#plan;

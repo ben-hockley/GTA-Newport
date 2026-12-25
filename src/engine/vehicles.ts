@@ -98,8 +98,16 @@ export interface VehicleSource {
   of(entity: EntityId): Vehicle | undefined;
 }
 
+/**
+ * Breaks the glass of a front door, if it is still there, and writes the middle of the window in the vehicle's space.
+ * `side` is 1 for the driver's door, on the right, and -1 for the other. Returns false if there is no such window.
+ */
+export type WindowBreaker = (vehicle: Vehicle, side: 1 | -1, out: Vec3) => boolean;
+
 class Vehicles implements VehicleSource {
   #source: VehicleSource | undefined;
+  /** Set by `src/vehicles/interaction/`. */
+  breakWindow: WindowBreaker = () => false;
 
   /** Called by `src/vehicles/physics/`. */
   provide(source: VehicleSource | undefined): void {

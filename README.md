@@ -2,7 +2,7 @@
 
 A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, and take a car for a drive, parked or not. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no other people on foot. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, and shoot, throw petrol bombs and take cover. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge, the Steel Wave and the station stand around it, and two underpasses cross below Old Green. The rest of the city has hills, streets and the River Usk, with no buildings yet, and there are no other people on foot. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -52,6 +52,8 @@ To try out every movement, open <http://localhost:5173/dev/gym>. It is a hall wi
 
 To try out getting in and out, open <http://localhost:5173/dev/doors>. It has a row of vehicles: open ones, a locked one, one with a driver to pull out, and one beside a wall.
 
+To try out the weapons and taking cover, open <http://localhost:5173/dev/range>. It is a shooting range with people and boards at 5, 25 and 80 m, walls to hide behind and two cars. Rounds never run out there.
+
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
@@ -86,7 +88,8 @@ These work now:
 | Esc or P | Opens the pause screen, with the map, settings, controls and statistics, and closes it again. If the mouse stays free, click the game. |
 | M | Opens the pause screen at the map, and closes it again. Does nothing while the free camera is on. |
 | Mouse, on the map | Click to set a waypoint, or click the waypoint to remove it. Drag to move and scroll to zoom. The arrow keys, `+`, `-` and Enter work too. |
-| Tab, held | Shows the street, money and time |
+| Tab, held | Opens the weapon wheel. Move the mouse towards a weapon and let go. Also shows the street, money and time |
+| Tab, tapped | Takes out the last weapon again |
 | F3 | Shows performance figures |
 | F4 | Starts and stops the free camera. The keys are shown on screen. |
 
@@ -100,13 +103,17 @@ On foot:
 | Space | Jump. In front of a wall up to 2 m high, vault it or climb on to it. On a ladder, let go |
 | Z | Crouch, and stand up again |
 | E | Use what the screen offers |
+| Right mouse button, held | Aim. The view turns to someone near the crosshair |
+| Left mouse button | Shoot, hit or throw |
+| R | Reload |
+| Q | Take cover behind the nearest wall, car or bin. There, aim to come out, shoot without aiming to fire blindly, and press Q towards the next cover to run to it. Space, or walking away, leaves it |
 | C, held | Look back |
 | V | Change how far away the camera is |
 | F | Get into the nearest vehicle. Move away to change your mind |
 
 Walk up to a ladder to climb it. Up and down are W and S.
 
-At the Transporter Bridge, at the end of Brunel Street in Pill, walk or drive on to the gondola and wait for the gates to close. Press E at the bell on either bank to call it, or at the desk on board to send it off or stop it. The stairs lead to the walkway across the top. For now cars slide on it, as far as the gates, while it moves.
+At the Transporter Bridge, at the end of Brunel Street in Pill, walk or drive on to the gondola and wait for the gates to close. Press E at the bell on either bank to call it, or at the desk on board to send it off or stop it. The stairs lead to the walkway across the top.
 
 In a vehicle:
 
@@ -117,21 +124,18 @@ In a vehicle:
 | Space | Handbrake |
 | F | Stop and get out. At speed, jump out |
 | V | Change the camera: behind, close behind, on the bonnet, or from the roadside |
+| Right mouse button, held | Aim a pistol or submachine gun out of a side window. Look to the side first |
+| Left mouse button | Shoot out of a side window |
+| R | Reload |
 | C, held | Look back |
 | E | Horn |
 | H | Headlights |
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-These are set up, but do nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. There is nobody to use them on in the city yet, and cars take no damage from bullets.
 
-| Key | On foot | In a vehicle |
-| --- | --- | --- |
-| Q | Take cover | Radio |
-| Left mouse button | Fire | Fire |
-| Right mouse button | Aim | Aim |
-| R | Reload | Reload |
-| Tab | Choose a weapon | Choose a weapon |
+Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
 ### Common problems
 
@@ -195,6 +199,8 @@ These are set up, but do nothing yet. A gamepad with the Xbox layout works too, 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 
 [docs/player.md](docs/player.md) explains how the player and the camera move, and how to make things that the player can use or climb. <http://localhost:5173/dev/gym> is the place to try it.
+
+[docs/weapons.md](docs/weapons.md) explains the weapons and cover, how other people shoot and get hurt, and how to add a weapon. <http://localhost:5173/dev/range> is the shooting range.
 
 [docs/animation.md](docs/animation.md) explains how to animate people. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
 
