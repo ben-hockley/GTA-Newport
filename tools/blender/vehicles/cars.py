@@ -405,12 +405,12 @@ def golf_buggy(mesh, detail):
             return smooth_max(smooth_max(ring, np.maximum(inner - p[:, 0], p[:, 0] - outer), 0.018), ends, 0.015)
         return field
 
-    for at, from_, to in ((-axle, -4, 158), (axle, 4, 184)):
+    for at, from_, to in ((-axle, -4, 150), (axle, 4, 184)):
         pair(blob(flare(at, from_, to, 0.36, 0.605), (0.3, 0.1, at - 0.42), (0.68, 0.65, at + 0.42), fine), "trim")
     sill = profile([(-0.52, 0.225), (-0.52, 0.32), (0.52, 0.32), (0.52, 0.225)], 0.02, lambda p: 0.6 * np.ones(len(p)), 0.025)
     add(blob(sill, (-0.7, 0.15, -0.6), (0.7, 0.4, 0.6), (0.02, 0.035, 0.07)[detail]), "trim")
-    bow = lambda p: p + np.column_stack([np.zeros(len(p)), np.zeros(len(p)), -0.36 * p[:, 0] ** 2])
-    front = lambda p: smooth_min(soft_box(bow(p), (0, 0.405, -1.12), (0.575, 0.06, 0.055), 0.045), soft_box(bow(p), (0, 0.29, -1.1), (0.23, 0.09, 0.05), 0.035), 0.03)
+    bow = lambda p: p + np.column_stack([np.zeros(len(p)), np.zeros(len(p)), -0.12 * p[:, 0] ** 2])
+    front = lambda p: smooth_min(soft_box(bow(p), (0, 0.405, -1.12), (0.59, 0.06, 0.055), 0.045), soft_box(bow(p), (0, 0.29, -1.1), (0.23, 0.09, 0.05), 0.035), 0.03)
     add(blob(front, (-0.62, 0.15, -1.24), (0.62, 0.5, -0.85), size), "trim")
     rear = lambda p: soft_box(p, (0, 0.36, 1.125), (0.5, 0.06, 0.055), 0.04)
     add(blob(rear, (-0.6, 0.25, 1.0), (0.6, 0.48, 1.24), size), "trim")
@@ -507,13 +507,9 @@ def golf_buggy(mesh, detail):
         for x, w, slot, lamp in ((0.44, 0.05, "red", "brake"), (0.365, 0.02, "amber", own)):
             patch = lambda p: soft_box(p, (x * sign, 0.6, 1.14), (w, 0.04, 0.1), 0.02)
             add(blob(on(tail, patch, 0.006), (x * sign - 0.09, 0.5, 1.0), (x * sign + 0.09, 0.7, 1.25), fine), slot, lamp)
-    # The maker's mark is a bar in a square frame. The gap round the bonnet runs along the raised middle.
+    # The maker's mark is a bar in a square frame.
     if detail < 2:
         from surface import settle
-        path = np.array([(0.2, 0.95, -0.47), (0.27, 0.94, -0.55), (0.27, 0.86, -0.72), (0.235, 0.78, -0.92), (0.17, 0.7, -1.06), (0.12, 0.655, -1.12), (0.0, 0.65, -1.13)])
-        t = np.linspace(0, len(path) - 1, (34, 12)[detail])
-        path = np.column_stack([np.interp(t, np.arange(len(path)), path[:, i]) for i in range(3)])
-        pair(tube(settle(cowl, path, 8), 0.0045, 5), "rubber")
         at = settle(cowl, np.array([(0.0, 0.59, -1.13)]))[0]
         badge(mesh, "body", at + (0, 0, -0.002), (0, 0.12, -1), 0.034, "frame")
         for sign in (-1, 1):
