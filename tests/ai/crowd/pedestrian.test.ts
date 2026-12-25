@@ -1,9 +1,10 @@
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { Car } from '../../../src/ai/crowd/cars.ts';
 import type { Pedestrian } from '../../../src/ai/crowd/pedestrian.ts';
 import type { EntityId } from '../../../src/engine/contracts.ts';
 import { redLeft, type SignalPhase, signals } from '../../../src/engine/signals.ts';
 import { type PoliceCall, witnesses } from '../../../src/engine/witnesses.ts';
+import { perception } from '../../../src/ai/perception/perception.ts';
 import { apart, newport, openStreet, type Street } from './street.ts';
 
 let street: Street;
@@ -169,6 +170,22 @@ test('witnesses of a crime call the police once they are safe', async () => {
   stop();
   expect(calls.length).toBeGreaterThan(0);
   expect(calls[0]).toMatchObject({ crime: 'shooting', offender: PLAYER });
+});
+
+test('nobody calls the police about a shot that they only heard', async () => {
+  street = await openStreet(SHOPS.x, SHOPS.z);
+  for (let i = 0; i < 60; i++) street.add();
+  street.run(1);
+  const calls: PoliceCall[] = [];
+  const stop = witnesses.onCall((call) => { calls.push(call); });
+  const sees = vi.spyOn(perception, 'sees').mockReturnValue(false);
+  shoot();
+  street.run(1);
+  expect(street.people.some(({ mode }) => mode === 'flee')).toBe(true);
+  street.run(49);
+  stop();
+  sees.mockRestore();
+  expect(calls).toHaveLength(0);
 });
 
 test('people hurry on or shelter in the rain, and leave the benches', async () => {

@@ -56,6 +56,8 @@ To try out the weapons and taking cover, open <http://localhost:5173/dev/range>.
 
 To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
 
+To see how an arrest works, open <http://localhost:5173/?police-demo>. Two police officers stand beside you. Hit someone in front of them, then stand still: your hands go up. Run instead, and they run after you. Add `&wanted=3` to begin with three stars.
+
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with a hatchback, a saloon and a van, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>.
@@ -135,7 +137,11 @@ In a vehicle:
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet. If you die, you wake up outside Newport station four seconds later and £50 poorer.
+For now you start with every weapon: fists, a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars take no damage from bullets yet.
+
+People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. There are no police in the streets yet, so nobody comes. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square. Reload the page to get the weapons back.
+
+If you die, you wake up outside Newport station four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
@@ -198,6 +204,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/lighting.md](docs/lighting.md) explains shadows, lamps, bounced light and post-processing, and how to add a lamp.
 
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
+
+[docs/crime.md](docs/crime.md) has the rules of the wanted level: who notices a crime, how to get away and how an arrest works.
 
 [docs/characters.md](docs/characters.md) explains how to make and dress people. With the game running, <http://localhost:5173/dev/characters> shows them; add `?view=roles` or `?view=player` to its address for other views.
 
