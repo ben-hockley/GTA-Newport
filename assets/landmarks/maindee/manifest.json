@@ -31,7 +31,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/allotment.glb",
       "built": {
-        "key": "0b6a4ca0b7bfd0633085f5f190198ad84c6a0ef86201051afff935adff30f31f",
+        "key": "3a32964c7b2438f2258c6d04c3baffa477065f409fc0c3d40d3edf7d742eac6e",
         "triangles": [10986, 3655, 317],
         "files": [
           {
@@ -494,7 +494,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/playground.glb",
       "built": {
-        "key": "bf27195bb76b6a2d89afe8fcfbdfd65b3c5614acc5f97a5540dc2935f5b59d9c",
+        "key": "b4f8780b7e764c16b40fa4491aea94437d15b9802c03a6909d4d21a7726990bd",
         "triangles": [572, 480, 216],
         "files": [
           {
