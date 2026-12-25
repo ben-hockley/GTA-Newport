@@ -64,7 +64,7 @@ To hear every sound by itself, and an engine with a throttle, open <http://local
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
-To crash, shoot and blow up cars at the press of a button, open <http://localhost:5173/dev/crash>.
+To crash, shoot and blow up cars at the press of a button, open <http://localhost:5173/dev/crash>. To see eight cars explode in the street, and how fast the game runs meanwhile, open <http://localhost:5173/?blast-demo>.
 
 Leave the Command Prompt window open while you play. To stop the game, press `Ctrl+C` in it.
 
