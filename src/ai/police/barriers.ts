@@ -1,18 +1,19 @@
 /** What the police put on the road: strips of spikes, and heavy barriers that close a bridge. Each kind is one draw call. */
 import RAPIER, { type RigidBody, type World as PhysicsWorld } from '@dimforge/rapier3d-compat';
-import { BoxGeometry, type BufferGeometry, Color, ConeGeometry, DynamicDrawUsage, Group, InstancedMesh, Matrix4, MeshStandardNodeMaterial, Quaternion, Shape, ExtrudeGeometry, Vector3 } from 'three/webgpu';
+import { BoxGeometry, BufferAttribute, type BufferGeometry, Color, ConeGeometry, CylinderGeometry, DynamicDrawUsage, Group, InstancedMesh, Matrix4, MeshStandardNodeMaterial, PlaneGeometry, Quaternion, Shape, ExtrudeGeometry, Vector3 } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { EntityId, Vec3 } from '../../engine/contracts.ts';
 import { collisionGroups } from '../../engine/layers.ts';
 import { sounds } from '../../engine/sounds.ts';
 import { vehicles } from '../../engine/vehicles.ts';
 import type { Car } from '../crowd/cars.ts';
+import { letter } from './lettering.ts';
 import type { Span } from './span.ts';
 
 /** Metres: one piece of a strip of spikes, and one barrier with its height and depth. */
 export const PIECE = 1;
 export const BLOCK = { long: 2, high: 0.95, deep: 0.55 } as const;
-const [PIECES, BLOCKS] = [72, 96];
+const [PIECES, BLOCKS, SIGNS] = [72, 96, 16];
 /** Metres to each side of a strip within which a wheel is on it. */
 const STRIP = 0.24;
 /** Red and white in turns, as on every building site. */
@@ -24,16 +25,39 @@ function spikes(): BufferGeometry {
   return mergeGeometries(parts.map((part) => part.toNonIndexed()));
 }
 
-/** A barrier filled with water: wide at the foot, narrow at the top, with two holes for a forklift. */
+/** Paints a shape in one shade, darker towards the road, where the dirt is. */
+function shade(shape: BufferGeometry, light: number): BufferGeometry {
+  const { position } = shape.attributes;
+  const colours = new Float32Array((position?.count ?? 0) * 3);
+  for (let i = 0; i < colours.length / 3; i++) {
+    const dirt = 0.55 + 0.45 * Math.min(1, (position?.getY(i) ?? 0) / 0.5);
+    colours.fill(light * dirt, i * 3, i * 3 + 3);
+  }
+  return shape.setAttribute('color', new BufferAttribute(colours, 3));
+}
+
+/** A barrier filled with water: wide at the foot, narrow at the top, with two holes for a forklift and a lid. */
 function block(): BufferGeometry {
   const { long, high, deep } = BLOCK;
-  const side = new Shape();
   const half = deep / 2;
-  side.moveTo(-half, 0.06).lineTo(-half, 0.24).lineTo(-half * 0.56, 0.42).lineTo(-half * 0.42, high).lineTo(half * 0.42, high).lineTo(half * 0.56, 0.42).lineTo(half, 0.24).lineTo(half, 0.06);
+  const side = new Shape();
+  side.moveTo(-half, 0).lineTo(-half, 0.24).lineTo(-half * 0.56, 0.42).lineTo(-half * 0.42, high - 0.02).lineTo(half * 0.42, high - 0.02).lineTo(half * 0.56, 0.42).lineTo(half, 0.24).lineTo(half, 0);
   const body = new ExtrudeGeometry(side, { depth: long * 0.96, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.018, bevelSegments: 1 }).translate(0, 0, -long * 0.48).rotateY(Math.PI / 2);
-  const feet = [-0.62, 0.62].map((x) => new BoxGeometry(0.42, 0.08, deep * 0.92).translate(x, 0.04, 0).toNonIndexed());
+  const holes = [-0.5, 0.5].map((x) => new BoxGeometry(0.34, 0.11, deep + 0.044).translate(x, 0.1, 0).toNonIndexed());
+  const ribs = [-0.66, 0, 0.66].map((x) => new BoxGeometry(0.05, 0.42, half * 1.08).translate(x, 0.66, 0).toNonIndexed());
+  const lid = new CylinderGeometry(0.05, 0.05, 0.03, 10).translate(0.72, high + 0.012, 0).toNonIndexed();
   // Extruded shapes have no index.
-  return mergeGeometries([body, ...feet]);
+  return mergeGeometries([shade(body, 1), ...holes.map((hole) => shade(hole, 0.05)), ...ribs.map((rib) => shade(rib, 0.82)), shade(lid, 0.25)]);
+}
+
+/** Metres: the sign on a closed road, above the barriers. */
+const SIGN = { wide: 1.5, high: 0.76, foot: 0.94 } as const;
+
+/** The board stands on top of a barrier. */
+function board(): BufferGeometry {
+  // The words only on the two large sides.
+  const face = new PlaneGeometry(SIGN.wide, SIGN.high).translate(0, SIGN.foot + SIGN.high / 2, 0.016);
+  return mergeGeometries([face, face.clone().rotateY(Math.PI)]);
 }
 
 export interface Strip {
@@ -59,12 +83,14 @@ export class Barriers {
   readonly #strips = new Set<Strip>();
   readonly #rows = new Map<Span, RigidBody>();
   readonly #spikes = new InstancedMesh(spikes(), new MeshStandardNodeMaterial({ color: 0x17181a, roughness: 0.5, metalness: 0.4 }), PIECES);
-  readonly #blocks = new InstancedMesh(block(), new MeshStandardNodeMaterial({ roughness: 0.62 }), BLOCKS);
+  readonly #blocks = new InstancedMesh(block(), new MeshStandardNodeMaterial({ roughness: 0.62, vertexColors: true }), BLOCKS);
+  readonly #signs = new InstancedMesh(board(), new MeshStandardNodeMaterial({ roughness: 0.45, color: 0xc9c9c4 }), SIGNS);
 
   constructor(physics: PhysicsWorld, ground: (x: number, y: number, z: number) => number | undefined) {
     this.#physics = physics;
     this.#ground = ground;
-    for (const mesh of [this.#spikes, this.#blocks]) {
+    this.#signs.material.map = letter({ lines: ['FFORDD AR GAU', 'ROAD CLOSED'], wide: 512, high: 260, ink: '#f2f0ea', ground: '#a3140f', frame: 8 }) ?? null;
+    for (const mesh of [this.#spikes, this.#blocks, this.#signs]) {
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       mesh.frustumCulled = false;
       mesh.count = 0;
@@ -72,8 +98,9 @@ export class Barriers {
       mesh.receiveShadow = true;
       this.object.add(mesh);
     }
-    this.#blocks.castShadow = true;
-    for (let i = 0; i < BLOCKS; i++) this.#blocks.setColorAt(i, tint.setHex(COLOURS[i % 2] ?? 0));
+    this.#blocks.castShadow = this.#signs.castShadow = true;
+    // Some have stood in the sun for longer than others.
+    for (let i = 0; i < BLOCKS; i++) this.#blocks.setColorAt(i, tint.setHex(COLOURS[i % 2] ?? 0).multiplyScalar(0.78 + ((i * 7) % 5) * 0.055));
   }
 
   addStrip(span: Span): Strip {
@@ -124,14 +151,20 @@ export class Barriers {
   }
 
   #draw(): void {
-    let [spikes, blocks] = [0, 0];
+    let [spikes, blocks, signs] = [0, 0, 0];
     for (const { span } of this.#strips) for (const at of this.#places(span, PIECE)) {
       if (spikes < PIECES) this.#spikes.setMatrixAt(spikes++, matrix.compose(place.copy(at), turn.setFromAxisAngle(UP, yawOf(span)), one));
     }
-    for (const span of this.#rows.keys()) for (const at of this.#places(span, BLOCK.long)) {
-      if (blocks < BLOCKS) this.#blocks.setMatrixAt(blocks++, matrix.compose(place.copy(at), turn.setFromAxisAngle(UP, yawOf(span)), one));
+    for (const span of this.#rows.keys()) {
+      const places = this.#places(span, BLOCK.long);
+      for (const at of places) if (blocks < BLOCKS) this.#blocks.setMatrixAt(blocks++, matrix.compose(place.copy(at), turn.setFromAxisAngle(UP, yawOf(span)), one));
+      // One for each way into town, a quarter of the width from either kerb.
+      for (const share of [0.27, 0.73]) {
+        const at = places[Math.floor(places.length * share)];
+        if (at && signs < SIGNS) this.#signs.setMatrixAt(signs++, matrix.compose(place.copy(at), turn.setFromAxisAngle(UP, yawOf(span)), one));
+      }
     }
-    for (const [mesh, count] of [[this.#spikes, spikes], [this.#blocks, blocks]] as const) {
+    for (const [mesh, count] of [[this.#spikes, spikes], [this.#blocks, blocks], [this.#signs, signs]] as const) {
       mesh.count = count;
       mesh.visible = count > 0;
       mesh.instanceMatrix.needsUpdate = true;
@@ -167,7 +200,8 @@ export class Barriers {
     this.#rows.clear();
     this.#strips.clear();
     this.object.removeFromParent();
-    for (const mesh of [this.#spikes, this.#blocks]) {
+    this.#signs.material.map?.dispose();
+    for (const mesh of [this.#spikes, this.#blocks, this.#signs]) {
       mesh.geometry.dispose();
       mesh.material.dispose();
       mesh.dispose();

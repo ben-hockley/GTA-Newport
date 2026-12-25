@@ -325,6 +325,7 @@ export class Officer implements Duty {
     const there = this.walk(beat, at, true, 0.5);
     if (!there) return;
     this.#go(beat, undefined, 0);
+    this.#draw(this.armed ? 'rifle' : undefined);
     this.#look(watch);
   }
 

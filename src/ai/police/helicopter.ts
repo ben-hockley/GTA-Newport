@@ -1,8 +1,9 @@
 /** The police helicopter: it circles over the player, keeps them in its searchlight and tells everyone where they are. */
 import RAPIER, { type RigidBody, type World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import {
-  AdditiveBlending, BoxGeometry, BufferGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, Quaternion, Shape, SphereGeometry, TorusGeometry, Vector2, Vector3,
+  AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, Quaternion, Shape, SphereGeometry, TorusGeometry, Vector2, Vector3,
 } from 'three/webgpu';
+import { abs, cameraPosition, distance, dot, normalView, positionGeometry, positionViewDirection, positionWorld, smoothstep } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Damageable, DamageHit, EntityId, Vec3, World } from '../../engine/contracts.ts';
 import { effects, type Plume } from '../../engine/effects.ts';
@@ -12,6 +13,7 @@ import { CastHit, castRay } from '../../engine/physics.ts';
 import { type Officer as Duty, police } from '../../engine/police.ts';
 import { perception } from '../perception/perception.ts';
 import type { Intel } from './intel.ts';
+import { letter } from './lettering.ts';
 
 /** Metres above the ground, metres round the player, and m/s. */
 const [HIGH, ROUND, TOP] = [44, 38, 34];
@@ -24,7 +26,6 @@ const WALLS = queryGroups('static');
 const BEAM = { candela: 2600, angle: 0.085, range: 120 } as const;
 const DOWN = { x: 0, y: -1, z: 0 };
 const UP = new Vector3(0, 1, 0);
-const AHEAD = new Vector3(0, 0, -1);
 
 const [goal, wish, way] = [new Vector3(), new Vector3(), new Vector3()];
 const [lean, face] = [new Quaternion(), new Quaternion()];
@@ -47,6 +48,26 @@ function fin(points: readonly (readonly [z: number, y: number])[], thick: number
   return plain(new ExtrudeGeometry(shape, { depth: thick, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 1 }).translate(0, 0, -thick / 2).rotateY(Math.PI / 2));
 }
 
+/** A piece of the cabin's side, a finger's width outside of it, with a picture on it. */
+function patch(outline: readonly (readonly [radius: number, along: number])[], side: number): BufferGeometry {
+  const [front, back, low, high] = [-1.05, 1.35, -0.06, 0.3];
+  const shape = new PlaneGeometry(1, 1, 16, 4).toNonIndexed();
+  const { position, uv } = shape.attributes;
+  if (!position || !uv) return shape;
+  for (let i = 0; i < position.count; i++) {
+    const [u, v] = [uv.getX(i), uv.getY(i)];
+    // Read from the front to the back on its left, and the other way round on its right.
+    const along = side < 0 ? front + (back - front) * u : back + (front - back) * u;
+    const after = Math.max(1, outline.findIndex(([, z]) => z >= along));
+    const [[r0, z0], [r1, z1]] = [outline[after - 1] ?? [1, 0], outline[after] ?? [1, 1]];
+    const radius = r0 + ((r1 - r0) * (along - z0)) / (z1 - z0) + 0.012;
+    const angle = low + (high - low) * v;
+    position.setXYZ(i, side * Math.cos(angle) * radius * 0.86, 1.55 + Math.sin(angle) * radius * 0.94, along);
+  }
+  shape.computeVertexNormals();
+  return shape;
+}
+
 /** About 10 m long, and it faces -z. An invented type, a little like the ones that the police fly. */
 function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon: Mesh } {
   const object = new Group();
@@ -57,7 +78,7 @@ function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon
   const letters = new MeshStandardNodeMaterial({ color: 0xe9edf2, roughness: 0.45 });
 
   // The cabin: a drop, wider than it is high, that runs out into the boom.
-  const outline = [[0, -2.72], [0.4, -2.62], [0.72, -2.3], [0.93, -1.75], [1.02, -1.05], [1.03, -0.2], [0.97, 0.7], [0.76, 1.5], [0.46, 2.15], [0.27, 2.7]] as const;
+  const outline: readonly (readonly [radius: number, along: number])[] = [[0, -2.72], [0.4, -2.62], [0.72, -2.3], [0.93, -1.75], [1.02, -1.05], [1.03, -0.2], [0.97, 0.7], [0.76, 1.5], [0.46, 2.15], [0.27, 2.7]];
   const drop = (from: number, to: number, grow: number): BufferGeometry =>
     plain(new LatheGeometry(outline.slice(from, to).map(([radius, along]) => new Vector2(radius * grow, along)), 28).rotateX(Math.PI / 2).scale(0.86, 0.94, 1).translate(0, 1.55, 0));
   const hull = mergeGeometries([
@@ -87,6 +108,19 @@ function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon
     object.add(mesh);
   }
 
+  // Along the cabin, and round it with its skin.
+  const words = letter({ lines: ['HEDDLU  POLICE'], wide: 1024, high: 160, ink: '#eef0f2' });
+  if (words) {
+    const skin = new MeshStandardNodeMaterial({ map: words, transparent: true, roughness: 0.4, depthWrite: false });
+    object.add(new Mesh(mergeGeometries([1, -1].map((side) => patch(outline, side))), skin));
+  }
+  // Red on the left, green on the right and white at the tail, as on every aircraft.
+  const small = ([[[6, 0.2, 0.1], -1.08, 1.86, 5.65], [[0.1, 5, 0.6], 1.08, 1.86, 5.65], [[5, 5, 5], 0, 3.12, 7.62]] as const).map(([colour, x, y, z]) => {
+    const shape = plain(new SphereGeometry(0.045, 8, 6).translate(x, y, z));
+    return shape.setAttribute('color', new BufferAttribute(Float32Array.from({ length: (shape.attributes.position?.count ?? 0) * 3 }, (_, k) => colour[k % 3] ?? 0), 3));
+  });
+  object.add(new Mesh(mergeGeometries(small), new MeshBasicNodeMaterial({ vertexColors: true })));
+
   const blur = new MeshBasicNodeMaterial({ color: 0x0b0c0e, transparent: true, opacity: 0.13, depthWrite: false, side: DoubleSide });
   const blade = new MeshStandardNodeMaterial({ color: 0x141619, roughness: 0.6 });
   const rotor = new Group();
@@ -103,6 +137,15 @@ function build(): { object: Group; rotor: Group; tail: Group; lens: Mesh; beacon
   const beacon = new Mesh(new SphereGeometry(0.07, 8, 6).translate(0, 0.68, 0.4), new MeshBasicNodeMaterial({ color: new Color(8, 0.3, 0.2) }));
   object.add(rotor, tail, lens, beacon);
   return { object, rotor, tail, lens, beacon };
+}
+
+/** The light in the haze: soft at the sides, gone before the ground, and never seen by whoever stands in it. */
+function haze(): MeshBasicNodeMaterial {
+  const material = new MeshBasicNodeMaterial({ color: new Color(0.55, 0.62, 0.75), transparent: true, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false });
+  const faces = abs(dot(normalView, positionViewDirection));
+  const near = smoothstep(9, 48, distance(cameraPosition, positionWorld));
+  material.opacityNode = faces.pow(1.6).mul(positionGeometry.y.add(1).pow(1.3)).mul(near).mul(0.17);
+  return material;
 }
 
 export class Helicopter implements Duty, Damageable {
@@ -150,9 +193,8 @@ export class Helicopter implements Duty, Damageable {
     physics.createCollider(RAPIER.ColliderDesc.capsule(1.6, 1).setRotation(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2)).setTranslation(0, 1.6, -0.2).setCollisionGroups(collisionGroups('vehicles')), this.#body);
     physics.createCollider(RAPIER.ColliderDesc.cuboid(0.22, 0.25, 2.3).setTranslation(0, 1.75, 4.8).setCollisionGroups(collisionGroups('vehicles')), this.#body);
     this.#lamp = lamps.add({ position: [0, 0, 0], colour: '#eef3ff', candela: BEAM.candela, range: BEAM.range, angle: BEAM.angle, penumbra: 0.25, shadows: true });
-    // The light in the haze.
-    const shape = new ConeGeometry(Math.tan(BEAM.angle), 1, 28, 1, true).translate(0, -0.5, 0);
-    this.#cone = new Mesh(shape, new MeshBasicNodeMaterial({ color: new Color(0.55, 0.62, 0.75), transparent: true, opacity: 0.045, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false }));
+    const shape = new ConeGeometry(Math.tan(BEAM.angle), 1, 40, 8, true).translate(0, -0.5, 0);
+    this.#cone = new Mesh(shape, haze());
     this.#cone.frustumCulled = false;
     stage.add(this.#parts.object);
     stage.add(this.#cone);
@@ -273,7 +315,7 @@ export class Helicopter implements Duty, Damageable {
     direction.copy(this.#lit).sub(way);
     const far = direction.length() || 1;
     direction.divideScalar(far);
-    lens.quaternion.copy(object.quaternion).invert().multiply(face.setFromUnitVectors(AHEAD.clone().negate(), direction));
+    lens.quaternion.copy(object.quaternion).invert().multiply(face.setFromUnitVectors(BACK, direction));
     lens.visible = lit;
     this.#cone.visible = lit && this.#dark > 0.25;
     this.#cone.position.copy(way);
@@ -294,4 +336,5 @@ export class Helicopter implements Duty, Damageable {
   }
 }
 
+const BACK = new Vector3(0, 0, 1);
 const DOWNWARDS = new Vector3(0, -1, 0);

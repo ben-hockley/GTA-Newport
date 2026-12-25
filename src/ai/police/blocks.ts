@@ -99,7 +99,8 @@ export class Blocks {
       if (intel.inside && intel.seen && intel.speed > 11 && this.#ahead(beat, armed, visible)) this.#next = blocks * between(this.#random, 0.8, 1.2);
     }
     if ((this.#look -= dt) <= 0) {
-      this.#look = 1;
+      // Often, because a busy bridge is empty only for moments.
+      this.#look = 0.25;
       if (closes) this.#close(beat, visible);
     }
     for (let i = this.all.length - 1; i >= 0; i--) {
