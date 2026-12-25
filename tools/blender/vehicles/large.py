@@ -400,9 +400,9 @@ def container(mesh, detail, half, low, high, front, rear, words):
     add = lambda shape, slot, lamp="none": mesh.add("body", *shape, slot, lamp)
     middle, length, y = (front + rear) / 2, rear - front, (low + high) / 2
     add(box((0, y, middle), (half * 2 - 0.05, high - low - 0.03, length - 0.03)), "white")
-    size = min(2.9 if length < 8 else 4.8, length * 0.62)
+    size, words_y = (min(2.9, length * 0.62), y + 0.2) if length < 8 else (6.3, y + 0.34)
     # The sides have vertices where the words begin and end, so that both are in the same shade.
-    rows = [low + 0.02, y + 0.2 - size / 7.2, y + 0.2 + size / 7.2, high - 0.02]
+    rows = [low + 0.02, words_y - size / 7.2, words_y + size / 7.2, high - 0.02]
     for sign in (-1, 1):
         points = np.array([(sign * (half - 0.015), row, z) for row in rows for z in (front + 0.02, rear - 0.02)])
         add(facing((points, np.tile((float(sign), 0.0, 0.0), (len(points), 1)), np.array(quads((len(rows), 2)))), (sign, 0, 0)), "white")
@@ -429,7 +429,7 @@ def container(mesh, detail, half, low, high, front, rear, words):
             twice(mesh, "body", box((half + 0.004, low + 0.045, z), (0.014, 0.035, 0.09), 0.004), "amber")
     # Further from the wall at a distance, where the two would flicker.
     for sign in (1, -1):
-        lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), y + 0.2, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), (0.005, 0.014, 0.03)[min(detail, 2)])
+        lettering(mesh, "body", words, "sign-paint", on_plane((sign * (half - 0.015), words_y, middle), (0, 0, -sign), (0, 1, 0)), (size, size / 3.6), (1, 1), (0.005, 0.014, 0.03)[min(detail, 2)])
 
 
 def box_lorry(mesh, detail):

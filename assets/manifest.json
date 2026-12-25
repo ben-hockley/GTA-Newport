@@ -5785,7 +5785,7 @@
         "params": {
           "model": "articulated_lorry",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -5802,7 +5802,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/articulated-lorry.glb",
       "built": {
-        "key": "682d724cad15dceda1caba0209414e9bec66535a76f87ee159636693abd857c1",
+        "key": "d8bb6940db065f3709072027d662c9962a64ff06c81157519dbbe84901d16a98",
         "triangles": [27575, 9303, 2375, 332],
         "files": [
           {
@@ -5822,7 +5822,7 @@
         "params": {
           "model": "box_lorry",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -5839,7 +5839,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/box-lorry.glb",
       "built": {
-        "key": "0b7afac39a010322ddda5fb7b5e473ddf478486c944378c7a0fcf55c238e68c7",
+        "key": "c3a3fa65e2f3d0cf49771f7d1fd367ab2fa2ab9b7107382df7a1955d5405d47e",
         "triangles": [27357, 9659, 2396, 323],
         "files": [
           {
@@ -5859,7 +5859,7 @@
         "params": {
           "model": "bus",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -5876,7 +5876,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/bus.glb",
       "built": {
-        "key": "140d89939d84a09027d96e762f960d55c69f19d2b2006d127d1ab7d2fe6dabb5",
+        "key": "97aaf854b1f416443de759be813d0d05e00df9117864b70082c09511ce03a537",
         "triangles": [29978, 9636, 2379, 396],
         "files": [
           {
@@ -5896,7 +5896,7 @@
         "params": {
           "model": "double_decker",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -5913,7 +5913,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/double-decker.glb",
       "built": {
-        "key": "79adaba72f87b7e0eba923196ce84db005da458b08a846498b44c52747f9ac94",
+        "key": "75547336970afa76f8216b5cf964e34d096ac51b4f230fac4b56de550149f9ce",
         "triangles": [30494, 9923, 2407, 444],
         "files": [
           {
@@ -5933,7 +5933,7 @@
         "params": {
           "model": "estate",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -5950,7 +5950,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/estate.glb",
       "built": {
-        "key": "9b7a5c8669ebdf5e436ef622be75f8902a05d9736a3b5de1b1462b24d7577caf",
+        "key": "fa0bdc57d10598f2cbd9f25826dd82d1e0170440d60827a2baaba633af70a173",
         "triangles": [30738, 10045, 2431, 338],
         "files": [
           {
@@ -5970,7 +5970,7 @@
         "params": {
           "model": "executive",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -5987,7 +5987,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/executive.glb",
       "built": {
-        "key": "aa64cb3b2595dd0e1b6ceae3cbbc1997b410e12e415b8cdc9d85139810edd659",
+        "key": "a5e0d46f798ab452cf90d8868be1a92df1b38d115ee4ab254a62d907eb60cd1a",
         "triangles": [29851, 9904, 2395, 326],
         "files": [
           {
@@ -6007,7 +6007,7 @@
         "params": {
           "model": "flatbed",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6024,7 +6024,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/flatbed.glb",
       "built": {
-        "key": "c525f070f4c7ffa89467ef0a9e17920d904858d9be19ba3ed4f4ea8eeb3cf9f5",
+        "key": "71845711e3115d8da9c6c7a6c57c8b64f83aa99806d041ca0037087d0a76ae5d",
         "triangles": [27654, 9524, 2359, 330],
         "files": [
           {
@@ -6044,7 +6044,7 @@
         "params": {
           "model": "golf_buggy",
           "triangles": [23000, 8000, 2000, 400],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6061,7 +6061,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/golf-buggy.glb",
       "built": {
-        "key": "07bd4c1b8397f9b6b285b44a09252a1cf64f2190c0ff063e73d5904b99b07d3a",
+        "key": "4ec564798c6f0bd696243c1ed8dfc1039e21b1d586f175ba1c6e55cd72f89244",
         "triangles": [16934, 6625, 1604, 319],
         "files": [
           {
@@ -6081,7 +6081,7 @@
         "params": {
           "model": "hatchback",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6098,7 +6098,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hatchback.glb",
       "built": {
-        "key": "784f04b0bafe7e622f94a774a1b15f7393c6d7b911acaddd251167c4fcaf0c12",
+        "key": "30e19456ed13c018a2582ad7d18c79fcc5e561402ee3a92b4c7216cd33a7e6e6",
         "triangles": [30423, 9660, 2424, 335],
         "files": [
           {
@@ -6118,7 +6118,7 @@
         "params": {
           "model": "hot_hatch",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6135,7 +6135,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/hot-hatch.glb",
       "built": {
-        "key": "f1f38bebbdebb6487f0c6bd0a4f55d328e34517557774a374fbe7cdbbcbf9948",
+        "key": "6d7f1678598094f822d070d53d973afaef60e2adbc023f08a52a1e057c36c138",
         "triangles": [30318, 9947, 2397, 330],
         "files": [
           {
@@ -6155,7 +6155,7 @@
         "params": {
           "model": "police_car",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6172,7 +6172,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/police-car.glb",
       "built": {
-        "key": "ba3f61578f0c5c4947485f01467a2b6ea6b835f834ce48c360b0c18a394c3467",
+        "key": "a2f440b23e9de1fb7207e225bf086c3e3655c7d289b4b6c265725077620d1639",
         "triangles": [30467, 9963, 2427, 407],
         "files": [
           {
@@ -6192,7 +6192,7 @@
         "params": {
           "model": "saloon",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6209,7 +6209,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/saloon.glb",
       "built": {
-        "key": "e6932d6d0c356aa5f420f1a199fc85795ff91d4c45c3ed6a793765381f8d8038",
+        "key": "662a7d977416d5a0afa88004947e0c3a99ac5cb6a7f69cc0c520e87452a05213",
         "triangles": [30230, 9653, 2391, 335],
         "files": [
           {
@@ -6229,7 +6229,7 @@
         "params": {
           "model": "sports",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6246,7 +6246,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/sports.glb",
       "built": {
-        "key": "16e9176d77ec80b39f2f00a680ae04b49d1552a2cab4a92be0794b97f13151cc",
+        "key": "9aed8070ff0decd47afa4d6c7138a833081590406c5ab1f4a60fd05e6cb97c8b",
         "triangles": [29609, 9858, 2392, 335],
         "files": [
           {
@@ -6266,7 +6266,7 @@
         "params": {
           "model": "supermini",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6283,7 +6283,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/supermini.glb",
       "built": {
-        "key": "c26c9c6eab6999c7c3d5cc142c13def4fe1ed3e9519e2a302033e5b16ca126be",
+        "key": "a71325d0be257a4f171a038e1901ce8af4c9a3d8558f4d463f9faff4aa210cd6",
         "triangles": [30704, 10004, 2434, 338],
         "files": [
           {
@@ -6303,7 +6303,7 @@
         "params": {
           "model": "suv",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6320,7 +6320,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/suv.glb",
       "built": {
-        "key": "c9642ae741c9066074339c30cff9e2835d158ba15ca2247907cfa003b5002246",
+        "key": "5761bff72bc4922b7f6d8012e47cd3733f94c4f9316754d526fbc7f5823d887b",
         "triangles": [30529, 10130, 2393, 331],
         "files": [
           {
@@ -6340,7 +6340,7 @@
         "params": {
           "model": "taxi",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6357,7 +6357,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/taxi.glb",
       "built": {
-        "key": "54d63705d4013d95c16a68a270126079d697f2e3034842bdcdb52dd54c0cd2eb",
+        "key": "31df508aae47aeebd62a0010fdc25bb832eb5ad95ea906b53e31f9e1d09ef364",
         "triangles": [30389, 9934, 2430, 369],
         "files": [
           {
@@ -6377,7 +6377,7 @@
         "params": {
           "model": "trailer",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6394,13 +6394,13 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/trailer.glb",
       "built": {
-        "key": "6887cb0367c29312760290d8bd79a796c0e323f7121998b19ad7ed06d6d7fbf6",
-        "triangles": [13455, 6091, 2072, 329],
+        "key": "4a3ebfcbbbeec738c5883b2e4bd800052525f654d5c7a6317ca272e285bf8a47",
+        "triangles": [13456, 6090, 2072, 329],
         "files": [
           {
             "path": "assets/vehicles/trailer.glb",
-            "bytes": 330656,
-            "sha256": "5d5373856577e476b4cb5775e1a7ee8b220d16a813a47c86672485d9521b4cf4"
+            "bytes": 330756,
+            "sha256": "4d5912a1464163c5d95a03029d1b801cdb3ff6cd8b9d359b82ed4ac4802e99ea"
           }
         ]
       }
@@ -6414,7 +6414,7 @@
         "params": {
           "model": "van",
           "triangles": [39500, 11800, 2950, 495],
-          "scripts": "c58224967e07fd77"
+          "scripts": "7b5f8696cf262518"
         }
       },
       "licence": "original",
@@ -6431,7 +6431,7 @@
       "textures": { "max": 1024 },
       "output": "assets/vehicles/van.glb",
       "built": {
-        "key": "4eb1c24139860f3f84780ad8f6f891173fff234ed776b57d5ab5918dbd8cb2e8",
+        "key": "5f5890622b3920dd81a566c6fc00556bf014a431469a3cea2c897652388866e6",
         "triangles": [29701, 9721, 2394, 338],
         "files": [
           {

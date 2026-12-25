@@ -26,6 +26,7 @@ export const SIGNS: readonly Sign[] = [
   sign('haulage', 3.4, 'WENTLOOG', 'CLUDIANT · HAULAGE'), sign('logistics', 4, 'GONDOLA', 'LOGISTEG · LOGISTICS'),
   sign('scaffolding', 4.5, 'PROSSER A’I FEIBION', 'SGAFFALDIAU · SCAFFOLDING'), sign('emergency', 5, 'ARGYFWNG', 'EMERGENCY'),
 ];
+const HEAVY: ReadonlySet<string> = new Set(['haulage', 'logistics']);
 const PLATE_ROWS = PLATES / COLUMNS;
 /** Rows of plates, and then of signs. */
 export const ROWS = PLATE_ROWS + Math.ceil(SIGNS.length / COLUMNS);
@@ -113,7 +114,7 @@ function drawPlate(context: OffscreenCanvasRenderingContext2D, text: string, x: 
 }
 
 /** Fills its place in the picture, squeezed so that it has its own shape on the vehicle. */
-function drawSign(context: OffscreenCanvasRenderingContext2D, { lines, shape }: Sign, x: number, y: number): void {
+function drawSign(context: OffscreenCanvasRenderingContext2D, { name, lines, shape }: Sign, x: number, y: number): void {
   const [margin, wide] = [0.07, HEIGHT * shape];
   context.save();
   context.beginPath();
@@ -129,12 +130,15 @@ function drawSign(context: OffscreenCanvasRenderingContext2D, { lines, shape }: 
   lines.forEach((line, i) => {
     const tall = i === 0 ? first : 0.36 / (lines.length - 1);
     const size = HEIGHT * tall * (line === line.toUpperCase() ? 1.12 : 1);
+    context.lineWidth = size * 0.055;
     context.font = `bold ${String(size)}px Arial, Helvetica, sans-serif`;
     const squeeze = Math.min(1.15, (wide * (1 - margin)) / context.measureText(line).width);
     context.save();
     context.translate(wide / 2, HEIGHT * (top + tall / 2) + size * 0.04);
     context.scale(squeeze, 1);
     context.fillText(line, 0, 0);
+    // Heavy enough to be read from across a roundabout.
+    if (HEAVY.has(name)) context.strokeText(line, 0, 0);
     context.restore();
     top += tall;
   });
