@@ -1,0 +1,10 @@
+[
+  {"model": "north/hotel", "at": [1022, 51.42, -596], "faces": 180, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 8, "range": 11}},
+  {"model": "north/clubhouse", "at": [1012, 51.46, -715], "faces": 90, "surface": "paving", "lamp": {"colour": "#ffd6a0", "candela": 8, "range": 11}},
+  {"model": "north/lookout", "at": [978, 51.38, -523], "faces": 232, "surface": "paving"},
+  {"model": "north/gate", "at": [1046.5, 43.3, -485], "faces": 188, "surface": "paving"},
+  {"model": "north/golf-home", "at": [1080, 48, -730], "faces": 180, "surface": "grass"},
+  {"model": "north/golf-short", "at": [1120, 41, -720], "faces": 180, "surface": "grass"},
+  {"model": "north/golf-long", "at": [1260, 34, -600], "faces": 180, "surface": "grass"},
+  {"model": "north/golf-lawn", "at": [1000, 51.4, -538], "faces": 180, "surface": "grass"}
+]
