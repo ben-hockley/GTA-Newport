@@ -12,8 +12,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import Model, Opening, build_levels, cornice, front, math, segment, side, spread  # noqa: E402
 
 BRICK = "red-brick #84513f"
+SOOT = "red-brick #3a2a25"
 STONE = "bath-stone #c2b28e"
-GRANITE = "concrete-cast #8d8c88"
+GRANITE = "concrete-cast #a9a7a0"
 SLATE = "slate-roof"
 COPPER = "painted-metal #78a893"
 PAINT = "painted-metal #dcdad0"
@@ -57,7 +58,10 @@ def hollow(m: Model) -> None:
             stone = [Opening(0, 6.5, 1.35, 2.6, "office", 5.4, bar=0.62, head="none")] if lit else []
             if k == count // 2:
                 stone.append(Opening(0, 0.35, 1.7, 3.3, "office", 0, bar=0.75, head="none"))
-            front(m, BRICK, STONE, PAINT, [(-h, FOOT), (h, FOOT), (h, 9.4), (-h, 9.4)], stone, 0.3, 0.26)
+            # Under the porch the wall is black with soot, and always in shade.
+            low, high = [o for o in stone if o.y < 5], [o for o in stone if o.y > 5]
+            front(m, SOOT, STONE, PAINT, [(-h, FOOT), (h, FOOT), (h, 5.2), (-h, 5.2)], low, 0.3, 0.26)
+            front(m, BRICK, STONE, PAINT, [(-h, 5.2), (h, 5.2), (h, 9.4), (-h, 9.4)], high, 0.3, 0.26)
             if not lit:
                 bands(m, -h + 0.1, h - 0.1, 5.6, 9.2)
             m.box(STONE, -h, h, 9.4, CORNICE - 0.7, -0.3, 0.08, skip="klr")
@@ -70,12 +74,12 @@ def hollow(m: Model) -> None:
             m.box(STONE, -h - 0.1, h + 0.1, 15.0, 15.35, -0.4, 0.25, skip="klr")
             if lit and not m.far:
                 # A round window in a carved square of garlands.
-                m.box(STONE, -0.95, 0.95, 12.4, 14.3, 0, 0.1, skip="k", chamfer=0.05)
+                m.box(STONE, -1.05, 1.05, 12.3, 14.4, 0, 0.16, skip="k", chamfer=0.05)
                 if m.near:
-                    m.rod(STONE, [(0.62 * math.cos(math.tau * i / 14), 13.35 + 0.62 * math.sin(math.tau * i / 14), 0.14) for i in range(14)], 0.13, 6, up=(0, 0, 1), closed=True)
+                    m.rod(STONE, [(0.62 * math.cos(math.tau * i / 14), 13.35 + 0.62 * math.sin(math.tau * i / 14), 0.2) for i in range(14)], 0.13, 6, up=(0, 0, 1), closed=True)
                     for x, y in ((-0.72, 12.6), (0.72, 12.6), (-0.72, 14.1), (0.72, 14.1), (0, 12.5), (0, 14.2)):
-                        m.box(STONE, x - 0.2, x + 0.2, y - 0.16, y + 0.16, 0.05, 0.28, skip="k", chamfer=0.08)
-                m.add("glass-office", [(0.5 * math.cos(math.tau * i / 12), 13.35 + 0.5 * math.sin(math.tau * i / 12), 0.12) for i in range(12)], [tuple(range(12))])
+                        m.box(STONE, x - 0.2, x + 0.2, y - 0.16, y + 0.16, 0.05, 0.36, skip="k", chamfer=0.08)
+                m.add("glass-office", [(0.5 * math.cos(math.tau * i / 12), 13.35 + 0.5 * math.sin(math.tau * i / 12), 0.18) for i in range(12)], [tuple(range(12))])
     # The porch bulges as far out as the wall falls back.
     steps = 14 if m.near else 7 if not m.far else 4
     big, back = 7.0, -3.0

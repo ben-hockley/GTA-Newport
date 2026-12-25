@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import DARK, Model, build_levels, math  # noqa: E402
 
 STEEL = "painted-metal #dcdedd"
-CABLE = "steel-floodlit #aeb6ba"
+CABLE = "etfe #737c81"
 MAST = "steel-floodlit"
 """White steel. Floodlights at the foot of the masts pick it out at night."""
 DECKING = "concrete-cast #a5a39c"

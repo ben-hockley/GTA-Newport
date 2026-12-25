@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from common import DARK, FELT, Model, build_levels, grid, math, rect, slab  # noqa: E402
 
-PANEL = "steel-cladding #cdd6d9"
+PANEL = "steel-cladding #d6e2e8"
 JOINT = "painted-metal #8f9a9f"
 PLINTH = "blue-brick #45474c"
 CANOPY = "painted-metal #dfe1df"

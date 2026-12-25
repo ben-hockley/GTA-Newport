@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from common import DARK, FELT, Model, build_levels, grid, light, math, pierced, rect, side  # noqa: E402
 
-BRICK = "red-brick #764d40"
+BRICK = "red-brick-old #6d4a3f"
 BROWN = "brown-brick #5a4238"
-BAND = "red-brick #6d3d31"
+BAND = "red-brick-old #5d3a31"
 TILE = "render #d6cdb6"
 JOINT = "render #a89f8b"
 BLACK = "painted-metal #1d1e20"

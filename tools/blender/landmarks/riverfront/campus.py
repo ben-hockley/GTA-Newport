@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import DARK, FELT, Model, build_levels, grid, math, slab  # noqa: E402
 
 BASE = "brown-brick #57524f"
-GREY = "steel-cladding #6a6c70"
+GREY = "steel-cladding #74797e"
 YELLOW = "painted-metal #dba21c"
 BRONZE = "painted-metal #7d5538"
 EDGE = "painted-metal #4b4744"
@@ -116,10 +116,11 @@ def roofs(m: Model) -> None:
                 x = x0 + (x1 - x0) * k / 16
                 y = ys[0] + (ys[1] - ys[0]) * k / 16
                 m.box(EDGE, x - 0.03, x + 0.03, y - 0.02, y + 0.02, 0.2, front - 1.4, skip="t")
-    # Leaning struts at both ends hold the overhang up.
-    for x, foot in ((-47.0, -43.6), (44.8, 41.6)):
+    # Leaning columns at both ends, from a block in the paving up to the overhang.
+    for x, foot in ((-47.0, -43.4), (44.8, 42.4)):
         for z in (3.0, -16.0):
-            m.rod(WHITE, [(foot, DECK - 1, z - 1.5), (x, roof_at(x), z)], 0.24, 10 if m.near else 5)
+            m.rod(WHITE, [(foot, -0.3, z - 1.5), (x, roof_at(x), z)], 0.24, 10 if m.near else 5)
+            m.box(EDGE, foot - 0.6, foot + 0.6, FOOT, 0.35, z - 2.1, z - 0.9, skip="b", chamfer=0.06)
 
 
 def shape(m: Model) -> None:
@@ -175,6 +176,9 @@ def shape(m: Model) -> None:
 
 
 def solid(m: Model) -> None:
+    for foot in (-43.4, 42.4):
+        for z in (1.5, -17.5):
+            m.box("solid", foot - 0.6, foot + 0.6, FOOT, 2.6, z - 0.6, z + 0.6, skip="b")
     m.box("solid", -42, 41, FOOT, DECK + 0.2, BACK, 0.1, skip="b")
     m.box("solid", -41, -3, DECK, 15.6, BACK + 0.4, 0.3, skip="b")
     m.box("solid", -3, 20, DECK, 14.6, BACK + 0.4, -0.7, skip="b")
