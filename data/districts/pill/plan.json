@@ -417,6 +417,7 @@
     {"id": "jeffery-right", "from": [152.5, 767.37], "to": [150.12, 749.53], "style": [["victorian-terrace", 1]], "seed": 355, "wear": 0.7}
   ],
   "singles": [
+    {"id": "mosque-house", "style": "victorian-terrace", "x": -37.12, "z": 629.92, "faces": 98.9, "width": 5, "depth": 8, "seed": 7, "wear": 0.3},
     {"id": "transporter-arms", "style": "high-street", "x": -54.1, "z": 885.73, "faces": 272.4, "width": 11, "depth": 11, "seed": 4, "storeys": 3, "wear": 0.35, "trade": "pub", "sign": "the-transporter-arms"},
     {"id": "ship-and-anchor", "style": "high-street", "x": -47.53, "z": 766.49, "faces": 278.9, "width": 11, "depth": 11, "seed": 9, "storeys": 3, "wear": 0.35, "trade": "pub", "sign": "y-llong-a-r-angor"},
     {"id": "pike", "style": "high-street", "x": -64.69, "z": 885.29, "faces": 92.4, "width": 10.5, "depth": 11, "seed": 12, "storeys": 3, "wear": 0.35, "trade": "pub", "sign": "the-pike-petition"},

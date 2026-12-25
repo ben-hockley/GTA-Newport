@@ -1,5 +1,5 @@
 /** Pill's back lanes, which issue #45 wants to be one network that a car can drive through. */
-import { expect, test } from 'vitest';
+import { beforeAll, expect, test } from 'vitest';
 import { footprints, overlap } from '../../../src/world/districts/layout.ts';
 import { complete, type PlanFile, type Point } from '../../../src/world/districts/types.ts';
 import type { Plot } from '../../../src/world/buildings/plot.ts';
@@ -20,11 +20,21 @@ const ends = (corners: readonly Point[]): [[number, number], [number, number]] =
 /** Half as wide as a van. */
 const HALF = 1.05;
 
-test('a van fits through every lane and back street', () => {
-  const solid = [
+interface Solid { shape: [number, number][]; x0: number; x1: number; z0: number; z1: number }
+/** What a van cannot drive through, apart from the yard walls. Working it out for 900 buildings takes seconds. */
+let solid: Solid[];
+beforeAll(() => {
+  solid = [
     ...(buildingsJson as unknown as Plot[]).flatMap((plot) => footprints(plot).map(({ corners }) => corners)),
     ...plan.reserved.map(({ corners }) => corners),
-  ];
+  ].map((corners) => {
+    const xs = corners.map(([x]) => x);
+    const zs = corners.map(([, z]) => z);
+    return { shape: corners.map(([x, z]) => [x, z]), x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+  });
+}, 60_000);
+
+test('a van fits through every lane and back street', () => {
   const stuck: string[] = [];
   for (const { id, corners } of ways) {
     const [from, to] = ends(corners);
@@ -34,7 +44,8 @@ test('a van fits through every lane and back street', () => {
     for (let s = 2.5; s < length - 2.5; s++) {
       const [x, z] = [from[0] + dx * s, from[1] + dz * s];
       const across = [-HALF, 0, HALF].map((side): [number, number] => [x - dz * side, z + dx * side]);
-      const hit = solid.some((shape) => across.some((point) => contains([...shape] as [number, number][], point)))
+      const hit = solid.some(({ shape, x0, x1, z0, z1 }) => x > x0 - HALF && x < x1 + HALF && z > z0 - HALF && z < z1 + HALF
+        && across.some((point) => contains(shape, point)))
         || plan.walls.some((wall) => distanceToLine([x, z], [wall.from, wall.to]) < HALF);
       if (hit) {
         stuck.push(`${id} at ${x.toFixed(0)}, ${z.toFixed(0)}`);

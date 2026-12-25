@@ -4,6 +4,7 @@
 {"id":"pill-lane","x":5,"y":-0.57,"z":803,"heading":-1.57}
 ],
 "doors": [
+{"x":-36.67,"y":-0.2,"z":631.56,"heading":-1.73,"row":"mosque-house","kind":"entrance"},
 {"x":-54.66,"y":-0.43,"z":882.36,"heading":1.53,"row":"transporter-arms","kind":"shop","sign":"the-transporter-arms"},
 {"x":-54.6,"y":-0.43,"z":880.88,"heading":1.53,"row":"transporter-arms","kind":"entrance"},
 {"x":-24,"y":-0.1,"z":600.69,"heading":1.5,"row":"lamplighter","kind":"shop","sign":"the-lamplighter"},
@@ -989,6 +990,8 @@
 {"x":-82.33,"y":-0.33,"z":762.57,"heading":-3.09,"height":"low"},
 {"x":-53.21,"y":-0.33,"z":911.38,"heading":-1.62,"height":"high"},
 {"x":-51.41,"y":-0.47,"z":911.48,"heading":1.52,"height":"high"},
+{"x":-38.06,"y":-0.12,"z":632.71,"heading":-0.16,"height":"high"},
+{"x":-37.17,"y":-0.15,"z":626.98,"heading":2.99,"height":"high"},
 {"x":-53.85,"y":-0.35,"z":891.65,"heading":-0.04,"height":"high"},
 {"x":-47.95,"y":-0.39,"z":772.4,"heading":-0.16,"height":"high"},
 {"x":-65.43,"y":-0.34,"z":890.91,"heading":-0.04,"height":"high"},

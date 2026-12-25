@@ -4713,6 +4713,7 @@
 {"kind":"chat","at":[-190,-0.06,1424],"heading":-1.57,"node":1262},
 {"kind":"chat","at":[-188.8,-0.07,1424],"heading":-4.71,"node":1262},
 {"kind":"phone","at":[-88,-0.58,1412],"heading":0,"node":1263},
+{"kind":"door","at":[-36.67,-0.2,631.56],"heading":-1.73,"node":484},
 {"kind":"door","at":[-54.66,-0.43,882.36],"heading":1.53,"node":1264,"shop":true},
 {"kind":"door","at":[-54.6,-0.43,880.88],"heading":1.53,"node":1264},
 {"kind":"door","at":[-24,-0.1,600.69],"heading":1.5,"node":1265,"shop":true},

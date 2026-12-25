@@ -143,7 +143,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/gentlemen.glb",
       "built": {
-        "key": "27fbfb4f0868751fc14346ec31ce3c4810159200796cbbb257b38789b5bb57f5",
+        "key": "abede10178f7f869544b0e819bd4afc1c9d0d9728601d0fcfdb1f0f9b610e27c",
         "triangles": [1632, 832, 282],
         "files": [
           {
@@ -183,7 +183,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/ghost-sign.glb",
       "built": {
-        "key": "9666404003a4c863703a359d52650ca2568388bbea3eacb234849f0c3c31bcce",
+        "key": "0738e3e2e4ae2dc690220fe6d4203ac750e42daf413fd399527a80417a71bb8e",
         "triangles": [2622, 340, 12],
         "files": [
           {
@@ -261,7 +261,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/library.glb",
       "built": {
-        "key": "d3d5730514fd6243e06bcbe8bf73b9c7b88a88f6307667a34643c38a81967ab5",
+        "key": "a12e4e08adf0da5fe9c7e3c0e475d4748b18fe1665f8f742d42d49f5315d313b",
         "triangles": [5161, 1865, 145],
         "files": [
           {
@@ -377,7 +377,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/masonic-hall.glb",
       "built": {
-        "key": "817eefd537b737c67b899d15967a8e5e348aaeabd0e2b5c50829bbd6a5cee3c9",
+        "key": "60e60173d199318f7505c90ef18af655fafe2ba81206158d18dd9e1fcf671a21",
         "triangles": [2491, 1563, 226],
         "files": [
           {
@@ -443,7 +443,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [19.4, 20.2, 18.68],
+      "size": [20.2, 19.69, 18.56],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -455,13 +455,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/mosque.glb",
       "built": {
-        "key": "1133bc59cb430f8ae2b1c0b70853c3b575936b83f39a92afe0b32b300bba37f2",
-        "triangles": [3579, 1764, 639],
+        "key": "7650b407592821b66b663ae2eb4703ac3993daf9a762ab5c9bf3bbe45bc27088",
+        "triangles": [6056, 3111, 620],
         "files": [
           {
             "path": "assets/landmarks/docks/mosque.glb",
-            "bytes": 135292,
-            "sha256": "ab93302a8785c0b322a36b64916da51b470f845effd17d5ab66b4ab72bc474ee"
+            "bytes": 222584,
+            "sha256": "3bbf8d6c23fe162cb999549fe13237d9f539af753b88df3c4ed970e8fbde9400"
           }
         ]
       }
@@ -495,7 +495,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/mural.glb",
       "built": {
-        "key": "a830c7a58e6f6ea131ae71763047c6516de1c8b3c70a603cd335002ed17fa650",
+        "key": "fb89f751a38cca5c1fc42a0c75b40e90edc6efb7843966b712eeeacd009d6671",
         "triangles": [551, 459, 260],
         "files": [
           {
@@ -535,7 +535,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/oil-works.glb",
       "built": {
-        "key": "795280ea0ebd7c98dd3238f8ee4766aba23362e34c7f971ec3c46f2b838518dd",
+        "key": "b7e1ffb443350d8a6086a33c81acd25b57448ee344fb486a4ff26a9dc1608e87",
         "triangles": [9822, 3578, 690],
         "files": [
           {

@@ -5,8 +5,8 @@
 - "masonic-hall", stucco in cream and sage with a rounded corner (Cadw 3028);
 - "oil-works", the Baltic Oil Works on Usk Way (Cadw 18173);
 - "gentlemen", the old conveniences at the foot of Commercial Road, now a tiny theatre (Cadw 18177);
-- "mosque", the Jamia Mosque on Commercial Road. Only its size is known from the map: no photograph was found, so its
-  look is a guess in the manner of its street;
+- "mosque", the Jamia Mosque on Commercial Road, from photographs. Its back and the side away from the dome are not
+  in them, so those are plain;
 - "mural", a painted end wall. The picture is invented.
 - "ghost-sign", an old advertisement for a firm that never was, fading on the side of a shop.
 """
@@ -221,41 +221,96 @@ def gentlemen(m: Model) -> None:
 
 
 def mosque(m: Model) -> None:
-    half, deep, f1, top = 9.6, 18.0, 4.2, 8.4
-    tile = "painted-metal #1f6b5a"
-    openings = [Opening(-7.3 + i * 2.92, f1 + 1.0, 1.3, 2.5, "office", f1, rise=0.65, head="none", bar=None) for i in range(6)]
-    openings += [Opening(-7.3 + i * 2.92, 1.0, 1.4, 2.3, "office", 0, head="none") for i in (0, 1, 4, 5)]
-    front(m, "red-brick", CREAM, WHITE, rect(-half, half, -0.8, top), openings)
-    # The entrance stands forward: a tall pointed arch in cream with a green door.
-    with m.at(0, 0, 0.6):
-        outline = arch(0, 0, 2.6, 4.6, 1.6, 6 if m.near else 3, pointed=True)
-        m.panel(CREAM, rect(-2.4, 2.4, -0.8, 6.4), [] if m.far else [outline], 0, -0.6, reveal=tile, inside="")
-        m.panel(tile, outline, [], 0.02 if m.far else -0.5)
+    """Orange brick behind a low wall, tall round-headed windows between cream strips, a green dome and one slim minaret."""
+    half, face, back, eaves = 9.6, -2.2, -18.0, 7.8
+    brick, dome_green, gold, dark, pane = "red-brick", "painted-metal #2f7d5e", "painted-metal #b98a45", "painted-metal #4a3026", "painted-metal #1b2226"
+    bays = [-7.9 + i * 3.16 for i in range(6)]
+    with m.at(0, 0, face):
+        m.panel(brick, rect(-half, half, -0.8, eaves))
+        for i, x in enumerate(bays):
+            short = i in (2, 3)
+            y = 4.7 if short else 1.6
+            window = arch(x, y, 1.0, 6.9 - y, 0.5, 8 if m.near else 4)
+            m.panel(pane, window, [], 0.03)
+            if m.far:
+                continue
+            m.frame(dark, window, 0.07, 0.03, 0.07, sill=False)
+            m.frame(CREAM, arch(x, 6.2, 1.0, 0.7, 0.5, 8 if m.near else 4), 0.18, 0, 0.09, sill=False)
+            for k in range(1, 2 if short else 4):
+                m.box(dark, x - 0.48, x + 0.48, y + k * 1.18, y + k * 1.18 + 0.07, 0.03, 0.09, skip="k")
+            if short:
+                m.panel(pane, rect(x - 0.95, x + 0.95, 0.9, 3.3), [], 0.03)
+                m.frame(dark, rect(x - 0.95, x + 0.95, 0.9, 3.3), 0.07, 0.03, 0.07, sill=False)
+                m.box(dark, x - 0.035, x + 0.035, 0.9, 3.3, 0.03, 0.08, skip="k")
+                m.frame(CREAM, rect(x - 0.95, x + 0.95, 0.9, 3.3), 0.16, 0, 0.09)
         if not m.far:
-            m.box(WHITE, -0.9, 0.9, 0, 2.5, -0.5, -0.42, skip="kb")
-            m.glass("office", -0.8, -0.05, 0.15, 2.4, -0.4, 0)
-            m.glass("office", 0.05, 0.8, 0.15, 2.4, -0.4, 0)
-            m.frame(tile, outline, 0.14, 0, 0.06, sill=False)
-        m.box(tile, -2.4, 2.4, 5.55, 6.1, 0, 0.05, skip="k")
-        m.text(WHITE, "JAMIA MOSQUE  ·  MOSG", 0.28, 0, 5.7, 0.05, 0.03)
-    m.box(CREAM, -half, half, f1, f1 + 0.25, 0, 0.12, skip="k")
-    m.box(CREAM, -half - 0.1, half + 0.1, top, top + 0.9, -0.35, 0.12, skip="b")
+            for x in [-half + 0.14, *((a + b) / 2 for a, b in zip(bays, bays[1:])), half - 0.14]:
+                m.box(CREAM, x - 0.13, x + 0.13, -0.6, eaves - 0.1, 0, 0.12, skip="kbt")
+        m.box(dark, -half - 0.45, half + 0.45, eaves - 0.1, eaves + 0.12, -0.4, 0.5, skip="k")
+    # Plain sides with three of the same windows, and the back.
+    for side in (-1, 1):
+        with m.at(side * half, 0, (face + back) / 2, 90 * side):
+            deep = (face - back) / 2
+            m.panel(brick, rect(-deep, deep, -0.8, eaves))
+            for x in (-5, 0, 5):
+                window = arch(x, 1.6, 1.0, 5.3, 0.5, 8 if m.near else 4)
+                m.panel(pane, window, [], 0.03)
+                if not m.far:
+                    m.frame(CREAM, window, 0.2, 0, 0.08)
+                    for k in range(1, 4):
+                        m.box(dark, x - 0.48, x + 0.48, 1.6 + k * 1.18, 1.67 + k * 1.18, 0.03, 0.09, skip="k")
+            m.box(dark, -deep - 0.45, deep + 0.45, eaves - 0.1, eaves + 0.12, -0.4, 0.5, skip="k")
+    with m.at(0, 0, back, 180):
+        m.panel(brick, rect(-half, half, -0.8, eaves))
+    # A low slate roof with hips, which the dome stands on.
+    middle = (face + back) / 2
+    m.prism(SLATE, [(-half - 0.45, face + 0.45), (half + 0.45, face + 0.45), (half + 0.45, back - 0.45), (-half - 0.45, back - 0.45)], eaves + 0.05, eaves + 2.3, taper=[(-5.2, middle + 3.6), (3.6, middle + 3.6), (3.6, middle - 3.6), (-5.2, middle - 3.6)])
+    sides = 12 if m.far else 32 if m.near else 18
+    with m.at(-1.2, 0, middle):
+        base, r = eaves + 2.2, 4.4
+        steps = 4 if m.far else 9
+        curve = [(r * math.cos(a), base + 1.0 + r * 0.92 * math.sin(a)) for a in (math.pi / 2 * i / steps for i in range(steps))]
+        m.turned(dome_green, [(r + 0.12, base - 0.8), (r + 0.12, base + 0.14), (r, base + 0.16), *curve, (0.42, base + 5.05), (0.34, base + 5.6)], sides)
+        top = base + 5.55
+        m.turned(gold, [(0.36, top), (0.4, top + 0.25), (0.1, top + 0.6), (0.09, top + 1.0), (0.3, top + 1.25), (0.3, top + 1.45), (0.07, top + 1.7), (0.17, top + 1.95), (0.06, top + 2.15), (0.05, top + 2.6), (0, top + 2.6)], 6 if m.far else 10)
+        if not m.far:
+            crescent(m, gold, top + 2.95, 0.34)
+    with m.at(half - 1.6, 0, face - 1.8):
+        m.turned(CREAM, [(0.46, eaves + 0.2), (0.42, eaves + 2.6), (0.55, eaves + 2.75), (0.55, eaves + 2.95), (0.36, eaves + 3.05), (0.33, eaves + 5.4), (0.44, eaves + 5.55), (0.4, eaves + 5.75), (0.12, eaves + 6.3)], 6 if m.far else 12)
+        m.turned(gold, [(0.12, eaves + 6.3), (0.2, eaves + 6.5), (0.06, eaves + 6.75), (0.05, eaves + 7.2), (0, eaves + 7.2)], 6)
+        if not m.far:
+            crescent(m, gold, eaves + 7.45, 0.24)
+    # The wall along the pavement, with piers, railings and a gate.
+    gate = -5.6
+    for x0, x1 in ((-half, gate - 1.0), (gate + 1.0, half)):
+        m.box(brick, x0, x1, -0.6, 0.75, -0.3, 0, skip="b")
+        if m.far:
+            continue
+        m.box(CREAM, x0, x1, 0.75, 0.84, -0.34, 0.04, skip="b")
+        count = max(1, round((x1 - x0) / 2.9))
+        for i in range(count + 1):
+            x = min(x1 - 0.22, max(x0 + 0.22, x0 + (x1 - x0) * i / count))
+            m.box(brick, x - 0.22, x + 0.22, -0.6, 1.75, -0.38, 0.06, skip="b")
+            m.box(CREAM, x - 0.27, x + 0.27, 1.75, 1.87, -0.43, 0.11)
+        m.box(BLACK, x0, x1, 1.45, 1.5, -0.18, -0.13)
+        if m.near:
+            for i in range(int((x1 - x0) / 0.16)):
+                x = x0 + 0.08 + i * 0.16
+                m.box(BLACK, x - 0.012, x + 0.012, 0.84, 1.62, -0.167, -0.143, skip="b")
     if not m.far:
-        for i in range(17):
-            x = -half + 0.6 + i * (2 * half - 1.2) / 16
-            m.prism(CREAM, [(x - 0.35, 0.05), (x + 0.35, 0.05), (x + 0.35, -0.2), (x - 0.35, -0.2)], top + 0.9, top + 1.35, taper=[(x - 0.02, 0.05), (x + 0.02, 0.05), (x + 0.02, -0.2), (x - 0.02, -0.2)])
-    body(m, "red-brick", half, deep, top + 0.5)
-    m.box("roofing-felt", -half + 0.2, half - 0.2, top - 0.1, top + 0.2, -deep + 0.2, -0.3, skip="blrfk")
-    # A small green dome, and a slender minaret at the corner by the street.
-    sides = 10 if m.far else 24 if m.near else 14
-    with m.at(0, 0, -7):
-        m.turned(CREAM, [(2.8, top), (2.8, top + 1.4), (3.0, top + 1.5), (2.7, top + 1.6)], sides)
-        dome = [(2.7 * math.cos(a) * (1.06 if 0.1 < a < 0.8 else 1), top + 1.6 + 3.1 * math.sin(a)) for a in (math.pi / 2 * i / 7 for i in range(8))]
-        m.turned(tile, [*dome[:-1], (0.1, dome[-1][1]), (0.05, dome[-1][1] + 1.3), (0, dome[-1][1] + 1.3)], sides)
-    with m.at(half - 1.2, 0, -1.2):
-        m.box("red-brick", -1.0, 1.0, top, top + 1.6, -1.0, 1.0, skip="b")
-        m.turned(CREAM, [(0.8, top + 1.6), (0.75, top + 6.0), (1.15, top + 6.4), (1.15, top + 6.7), (0.62, top + 6.7), (0.6, top + 8.4), (0.8, top + 8.5)], 8 if m.far else 12)
-        m.turned(tile, [(0.78, top + 8.5), (0.7, top + 9.1), (0.3, top + 9.8), (0.05, top + 10.2), (0.04, top + 11.0), (0, top + 11.0)], 8 if m.far else 12)
+        for i in range(12 if m.near else 4):
+            x = gate - 0.9 + 1.8 * (i + 0.5) / (12 if m.near else 4)
+            m.box(BLACK, x - 0.02, x + 0.02, 0.05, 2.0, -0.17, -0.13, skip="b")
+        m.box(BLACK, gate - 0.95, gate + 0.95, 1.9, 1.96, -0.18, -0.12)
+        m.box(WHITE, 7.0, 9.14, 0.9, 1.7, -0.12, 0.08)
+        m.text(GREEN, "JAMIA MOSQUE", 0.18, 8.07, 1.21, 0.08, 0.01)
+
+
+def crescent(m: Model, slot: str, y: float, r: float) -> None:
+    """A thin new moon, open at the top right."""
+    steps = 9 if m.near else 5
+    outer = [math.radians(70 + 290 * i / steps) for i in range(steps + 1)]
+    m.rod(slot, [(r * math.cos(a), y + r * math.sin(a), 0) for a in outer], r * 0.17, 5 if m.near else 3, up=(0, 0, 1))
 
 
 def mural(m: Model) -> None:
@@ -325,7 +380,7 @@ def ghost_sign(m: Model) -> None:
         m.text("painted-brick #4a4a44", "PILLGWENLLY", 0.42, 0, 3.12, 0.02, 0.006)
 
 
-SIZES = {"library": (5.2, 14, 12.6), "oil-works": (8.2, 10.6, 11.6), "gentlemen": (3.3, 7.6, 4.4), "mosque": (9.6, 18, 9.3), "mural": (4.5, 0.35, 7.5)}
+SIZES = {"library": (5.2, 14, 12.6), "oil-works": (8.2, 10.6, 11.6), "gentlemen": (3.3, 7.6, 4.4), "mosque": (9.6, 18, 7.9), "mural": (4.5, 0.35, 7.5)}
 
 
 def solid(m: Model, part: str) -> None:
@@ -336,11 +391,15 @@ def solid(m: Model, part: str) -> None:
         m.prism("solid", [(-17, 0.1), (-3.2, 0.1), (-0.9, -0.9), (0.1, -3.2), (0.1, -13), (-17, -13)], -0.8, 11.5)
         return
     half, deep, top = SIZES[part]
+    if part == "mosque":
+        m.box("solid", -half, half, -0.8, top, -deep, -2.2, skip="b")
+        for x0, x1 in ((-half, -6.6), (-4.6, half)):
+            m.box("solid", x0, x1, -0.6, 1.6, -0.3, 0, skip="b")
+        m.turned("solid", [(4.4, top + 1), (3.4, top + 4.5), (0.4, top + 6.2)], 10, -1.2, -10.1)
+        return
     m.box("solid", -half, half, -0.8, top, -deep, 0.1, skip="b")
     if part == "library":
         m.box("solid", -1.75, 1.75, -0.8, 12.6, 0, 0.3, skip="b")
-    if part == "mosque":
-        m.box("solid", -2.4, 2.4, -0.8, 6.4, 0, 0.6, skip="b")
 
 
 PARTS = {"library": library, "masonic-hall": masonic, "oil-works": oil_works, "gentlemen": gentlemen, "mosque": mosque, "mural": mural, "ghost-sign": ghost_sign}
