@@ -64,7 +64,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/gate.glb",
       "built": {
-        "key": "51050847d0aaf972774b5be76404a16158f6b78f3c09abc1a6aee252794a6e66",
+        "key": "3b899688982bc834257a307871a6f20b786cb513d0ae0d7e7318a51d8b5e0fe1",
         "triangles": [1798, 557, 237],
         "files": [
           {
