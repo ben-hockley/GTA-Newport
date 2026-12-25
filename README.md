@@ -187,6 +187,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/celtic.md](docs/celtic.md) describes Celtic Manor and its golf course, and how to lay grass on a slope.
 
+[docs/caerleon.md](docs/caerleon.md) describes Caerleon, its Roman remains and its High Street, and how to change a house there.
+
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 
 [docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.

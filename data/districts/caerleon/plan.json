@@ -1,0 +1,134 @@
+{
+  "views": [
+    {"id": "caerleon-arena", "position": [566.7, 7.2, -659.6], "target": [525.8, 3.0, -648.6], "fov": 62},
+    {"id": "caerleon-high-street", "position": [533.5, 3.6, -598.2], "target": [566, 4.6, -617.5], "fov": 64},
+    {"id": "caerleon-old-bridge", "position": [603, 2.2, -512], "target": [621, 2.4, -549], "fov": 50}
+  ],
+  "rows": [
+
+  ],
+  "zones": [
+    {"id": "north-front-1", "paving": "paving-slabs", "corners": [[530.5, -602.5], [546.2, -611.3], [547.0, -609.8], [531.3, -601.0]]},
+    {"id": "north-front-2", "paving": "paving-slabs", "corners": [[546.2, -611.3], [561.9, -620.2], [562.7, -618.7], [547.0, -609.8]]},
+    {"id": "north-front-3", "paving": "paving-slabs", "corners": [[561.9, -620.2], [577.5, -629.0], [578.4, -627.5], [562.7, -618.7]]},
+    {"id": "south-front-1", "paving": "paving-slabs", "corners": [[587.0, -622.2], [576.4, -616.2], [575.6, -617.7], [586.2, -623.7]]},
+    {"id": "south-front-2", "paving": "paving-slabs", "corners": [[576.4, -616.2], [565.8, -610.2], [565.0, -611.7], [575.6, -617.7]]},
+    {"id": "south-front-3", "paving": "paving-slabs", "corners": [[565.8, -610.2], [555.2, -604.2], [554.4, -605.7], [565.0, -611.7]]},
+    {"id": "west-front-1", "paving": "paving-slabs", "corners": [[459.2, -609.3], [471.8, -606.4], [471.5, -604.8], [458.8, -607.6]]},
+    {"id": "west-front-2", "paving": "paving-slabs", "corners": [[471.8, -606.4], [484.5, -603.6], [484.1, -601.9], [471.5, -604.8]]},
+    {"id": "west-front-3", "paving": "paving-slabs", "corners": [[484.5, -603.6], [497.2, -600.7], [496.8, -599.1], [484.1, -601.9]]},
+    {"id": "square", "paving": "paving-slabs", "corners": [[558.8, -598.0], [547.9, -591.8], [543.9, -598.9], [554.8, -605.0]]},
+    {"id": "square-end", "paving": "paving-slabs", "corners": [[548.3, -592.1], [548.1, -601.7], [535.2, -594.0], [539.2, -586.9]]},
+    {"id": "museum-court", "paving": "paving-slabs", "corners": [[498.6, -589.3], [521.3, -589.3], [521.3, -583.9], [498.6, -583.9]]},
+    {"id": "church-path", "paving": "gravel", "corners": [[486.4, -596], [488.9, -596], [488.9, -567], [486.4, -567]]},
+    {"id": "church-walk", "paving": "gravel", "corners": [[462, -570], [488.9, -570], [488.9, -567.8], [462, -567.8]]},
+    {"id": "church-porch", "paving": "gravel", "corners": [[464.6, -571.8], [468.2, -571.8], [468.2, -567.9], [464.6, -567.9]]},
+    {"id": "quay-way", "paving": "paving-slabs", "corners": [[594.4, -617.6], [604.0, -607.4], [600.6, -604.2], [591.0, -614.4]]},
+    {"id": "fort-way-1", "paving": "gravel", "corners": [[508.2, -601.1], [507.2, -610.2], [504.8, -609.8], [505.8, -600.9]]},
+    {"id": "fort-way-2", "paving": "gravel", "corners": [[507.2, -610.2], [505.2, -622.3], [502.8, -621.7], [504.8, -609.8]]},
+    {"id": "fort-way-3", "paving": "gravel", "corners": [[505.2, -622.3], [500.1, -634.5], [497.9, -633.5], [502.8, -621.7]]},
+    {"id": "fort-way-4", "paving": "gravel", "corners": [[500.1, -634.5], [495.0, -642.6], [493.0, -641.4], [497.9, -633.5]]},
+    {"id": "arena-way-1", "paving": "gravel", "corners": [[505.0, -621.4], [508.1, -626.5], [505.9, -627.5], [503.0, -622.6]]},
+    {"id": "arena-way-2", "paving": "gravel", "corners": [[508.1, -626.5], [511.1, -634.6], [508.9, -635.4], [505.9, -627.5]]}
+  ],
+  "reserved": [
+    {"id": "amphitheatre", "corners": [[571.3, -669.7], [574.9, -656.2], [571.5, -641.9], [561.8, -629.6], [547.9, -621.7], [532.4, -619.9], [518.4, -624.3], [508.7, -634.3], [505.1, -647.8], [508.5, -662.1], [518.2, -674.4], [532.1, -682.3], [547.6, -684.1], [561.6, -679.7]]},
+    {"id": "barracks", "corners": [[443, -678.5], [489.5, -678.5], [489.5, -636.5], [443, -636.5]]},
+    {"id": "museum", "corners": [[496.5, -583.8], [521.8, -583.8], [521.8, -555], [496.5, -555]]},
+    {"id": "church", "corners": [[449, -591], [486.2, -591], [486.2, -569], [449, -569]]},
+    {"id": "north", "corners": [[526.1, -609.7], [576.2, -638.0], [581.0, -629.6], [530.8, -601.3]]},
+    {"id": "west", "corners": [[460.8, -617.7], [499.4, -609.0], [497.2, -599.3], [458.6, -608.0]]},
+    {"id": "south", "corners": [[591.1, -615.6], [558.8, -597.4], [554.7, -604.7], [586.9, -622.9]]},
+    {"id": "call-box", "corners": [[555.7, -602.6], [553.3, -601.3], [552.4, -603.0], [554.7, -604.3]]},
+    {"id": "quay-inn", "corners": [[568.0, -588.3], [593.3, -612.2], [606.4, -598.3], [581.1, -574.4]]}
+  ],
+  "spawns": [
+    {"id": "caerleon-square", "x": 550.2, "z": -604.0, "faces": 330},
+    {"id": "caerleon-arena", "x": 540, "z": -652, "faces": 100},
+    {"id": "caerleon-quay", "x": 598.3, "z": -610.3, "faces": 135}
+  ],
+  "activities": [
+    {"kind": "chat", "x": 549.0, "z": -599.9, "faces": 60},
+    {"kind": "chat", "x": 550.0, "z": -600.5, "faces": 240},
+    {"kind": "chat", "x": 532.8, "z": -644.5, "faces": 120},
+    {"kind": "chat", "x": 533.8, "z": -643.9, "faces": 300},
+    {"kind": "chat", "x": 505, "z": -587.4, "faces": 90},
+    {"kind": "chat", "x": 506.2, "z": -587.4, "faces": 270}
+  ],
+  "props": {
+    "clear": [
+      {"x": 545, "z": -607, "radius": 60, "props": ["aboard-phones", "cabinet-power", "works-sign", "phone-kiosk", "pay-machine"]},
+      {"x": 521, "z": -592, "radius": 9, "props": ["bin-wheelie", "bin-wheelie-full", "bin-bag", "bin-bag-blue"]}
+    ],
+    "add": [
+      {"prop": "tree-conifer-slim", "x": 447, "z": -592, "turn": 249, "scale": 1.3},
+      {"prop": "tree-conifer-slim", "x": 457, "z": -594, "turn": 319, "scale": 1.2},
+      {"prop": "tree-conifer-slim", "x": 466, "z": -595.3, "turn": 22, "scale": 1.35},
+      {"prop": "tree-conifer-slim", "x": 476, "z": -593.5, "turn": 92, "scale": 1.2},
+      {"prop": "tree-conifer-slim", "x": 452, "z": -566, "turn": 284, "scale": 1.2},
+      {"prop": "tree-conifer-slim", "x": 483, "z": -565.5, "turn": 141, "scale": 1.1},
+      {"prop": "tree-conifer-slim", "x": 474, "z": -565, "turn": 78, "scale": 1.0},
+      {"prop": "tree-lime", "x": 443, "z": -575, "turn": 249, "scale": 1.15},
+      {"prop": "tree-lime", "x": 445, "z": -562, "turn": 255, "scale": 1.15},
+      {"prop": "tree-lime", "x": 492, "z": -562, "turn": 36, "scale": 1.15},
+      {"prop": "shrub", "x": 449.0, "z": -596.2, "turn": 0},
+      {"prop": "shrub", "x": 451.2, "z": -596.07, "turn": 50},
+      {"prop": "shrub", "x": 453.4, "z": -595.94, "turn": 100},
+      {"prop": "shrub", "x": 455.6, "z": -595.81, "turn": 150},
+      {"prop": "shrub", "x": 457.8, "z": -595.68, "turn": 200},
+      {"prop": "shrub", "x": 460.0, "z": -595.55, "turn": 250},
+      {"prop": "shrub", "x": 462.2, "z": -595.42, "turn": 300},
+      {"prop": "shrub", "x": 464.4, "z": -595.29, "turn": 350},
+      {"prop": "shrub", "x": 466.6, "z": -595.16, "turn": 40},
+      {"prop": "shrub", "x": 468.8, "z": -595.03, "turn": 90},
+      {"prop": "shrub", "x": 471.0, "z": -594.9, "turn": 140},
+      {"prop": "shrub", "x": 473.2, "z": -594.77, "turn": 190},
+      {"prop": "shrub", "x": 475.4, "z": -594.64, "turn": 240},
+      {"prop": "bench-timber", "x": 476, "z": -566.6, "turn": 180},
+      {"prop": "tree-lime", "x": 551.1, "z": -598.3, "turn": 30, "scale": 1.05},
+      {"prop": "bench-timber", "x": 553.3, "z": -597.3, "turn": 331},
+      {"prop": "bench-timber", "x": 550.3, "z": -595.6, "turn": 331},
+      {"prop": "finger-post", "x": 546.3, "z": -597.7, "turn": 331},
+      {"prop": "bin-post", "x": 552.4, "z": -601.4, "turn": 331},
+      {"prop": "info-board", "x": 508, "z": -620, "turn": 200},
+      {"prop": "info-board", "x": 508.4, "z": -629.6, "turn": 241},
+      {"prop": "tree-lime", "x": 499.7, "z": -670.6, "turn": 0, "scale": 1.1},
+      {"prop": "tree-plane", "x": 513.4, "z": -682.9, "turn": 77, "scale": 1.1500000000000001},
+      {"prop": "tree-lime", "x": 531.8, "z": -691.0, "turn": 154, "scale": 1.2000000000000002},
+      {"prop": "tree-plane", "x": 548.2, "z": -694.5, "turn": 231, "scale": 1.1},
+      {"prop": "tree-lime", "x": 580.4, "z": -649.6, "turn": 308, "scale": 1.1500000000000001},
+      {"prop": "bench-timber", "x": 503.3, "z": -634.7, "turn": 241},
+      {"prop": "bench-timber", "x": 513.8, "z": -618.8, "turn": 241}
+    ]
+  },
+  "planting": {
+    "hedges": [
+      {"id": "ponthir-right", "plant": "hedge-tall", "road": {"id": "ponthir", "out": 5.2}, "trees": {"prop": "tree-lime", "every": 26}},
+      {"id": "ponthir-left", "plant": "hedge-tall", "road": {"id": "ponthir", "out": -5.2}, "trees": {"prop": "tree-birch", "every": 26}},
+      {"id": "pillmawr-right", "plant": "hedge-tall", "road": {"id": "pillmawr", "out": 5.2, "to": 300}, "trees": {"prop": "tree-lime", "every": 26}},
+      {"id": "pillmawr-left", "plant": "hedge-tall", "road": {"id": "pillmawr", "out": -5.2, "to": 300}, "trees": {"prop": "tree-birch", "every": 26}},
+      {"id": "caerleon-mill-street-right", "plant": "hedge-tall", "road": {"id": "caerleon-mill-street", "out": 5.4, "from": 20}, "trees": {"prop": "tree-lime", "every": 26}},
+      {"id": "caerleon-mill-street-left", "plant": "hedge-low", "road": {"id": "caerleon-mill-street", "out": -5.4}},
+      {"id": "field-west", "plant": "hedge-tall", "line": [[425, -625], [405, -590], [395, -560], [398, -520]], "trees": {"prop": "tree-lime", "every": 20}},
+      {"id": "field-west-2", "plant": "hedge-tall", "line": [[395, -560], [345, -548], [300, -556]], "trees": {"prop": "tree-birch", "every": 20}},
+      {"id": "meadow", "plant": "hedge-tall", "line": [[437, -555], [470, -548], [505, -545], [530, -538]], "trees": {"prop": "tree-lime", "every": 20}},
+      {"id": "field-north", "plant": "hedge-tall", "line": [[330, -690], [350, -712], [383, -722]], "trees": {"prop": "tree-lime", "every": 20}},
+      {"id": "barracks-west", "plant": "hedge-low", "line": [[438, -684], [437, -640], [446, -632]]},
+      {"id": "barracks-north", "plant": "hedge-low", "line": [[440, -684], [462, -690], [490, -692], [505, -686]]},
+      {"id": "yard-north", "plant": "hedge-low", "line": [[524.6, -614.9], [540.9, -624.7], [556.9, -633.1], [573.0, -641.0]]},
+      {"id": "yard-west", "plant": "hedge-low", "line": [[463.3, -622.9], [481.8, -618.7], [498.4, -615.0]]}
+    ],
+    "woods": [
+      {"id": "lodge-hill", "corners": [[405, -800], [610, -800], [602, -762], [560, -745], [500, -752], [440, -745], [408, -752]], "spacing": 9, "plants": [["tree-lime", 4], ["tree-plane", 3], ["tree-birch", 2], ["shrub", 3]]},
+      {"id": "lodge-hem", "corners": [[408, -752], [440, -745], [500, -752], [560, -745], [602, -762], [602, -756], [560, -739], [500, -746], [440, -739], [408, -746]], "spacing": 4.5, "plants": [["shrub", 5], ["tree-birch", 1]]},
+      {"id": "amph-screen", "corners": [[571, -633], [580, -640], [573, -672], [566, -692], [559, -688], [573, -662]], "spacing": 6.5, "plants": [["tree-lime", 3], ["tree-conifer", 2], ["shrub", 4]]},
+      {"id": "north-bank", "corners": [[610, -625], [625, -612], [645, -640], [668, -690], [690, -760], [672, -770], [650, -700], [625, -660]], "spacing": 9, "plants": [["tree-lime", 4], ["tree-plane", 3], ["tree-birch", 2], ["shrub", 3]]},
+      {"id": "west-hill", "corners": [[335, -800], [376, -800], [372, -745], [352, -730], [330, -745]], "spacing": 9, "plants": [["tree-lime", 4], ["tree-plane", 3], ["tree-birch", 2], ["shrub", 3]]},
+      {"id": "quay-trees", "corners": [[566, -586], [574, -580], [556, -560], [540, -548], [536, -556], [552, -570]], "spacing": 7.5, "plants": [["tree-lime", 3], ["shrub", 4], ["tree-birch", 2]]},
+      {"id": "church-west", "corners": [[432, -590], [442, -598], [441, -575], [430, -570]], "spacing": 6, "plants": [["tree-conifer", 2], ["tree-lime", 2], ["shrub", 3]]}
+    ],
+    "open": [
+      [[510.1, -631.7], [507.2, -636.9], [504, -636], [500, -628]]
+    ]
+  }
+}

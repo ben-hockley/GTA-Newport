@@ -1,0 +1,11 @@
+{
+  "cameras": {
+    "caerleon-arena": {"position": [566.7, 7.2, -659.6], "target": [525.8, 3.0, -648.6], "fov": 62},
+    "caerleon-high-street": {"position": [533.5, 3.6, -598.2], "target": [566, 4.6, -617.5], "fov": 64},
+    "caerleon-old-bridge": {"position": [603, 2.2, -512], "target": [621, 2.4, -549], "fov": 50},
+    "caerleon-quay": {"position": [630, 1.2, -556], "target": [603, 2.2, -592], "fov": 60},
+    "caerleon-museum": {"position": [526, 2.9, -597.5], "target": [511, 3.8, -584], "fov": 66},
+    "caerleon-barracks": {"position": [492, 5.6, -630], "target": [462, 2.6, -662], "fov": 60},
+    "caerleon-church": {"position": [490.5, 2.0, -566], "target": [472, 5.2, -581], "fov": 68}
+  }
+}
