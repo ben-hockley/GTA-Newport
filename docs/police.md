@@ -41,6 +41,7 @@ At most 18 officers exist at once.
 - **Unarmed officers** use a stun gun within 6 m, one at a time, and a baton within 1.5 m. **Armed officers** shoot only when the player has hurt or shot at somebody in the last 18 seconds, or from four stars. They take cover behind cars, and every third goes round the side.
 - **A stuck car:** an officer at the door arrests whoever has given up. Whoever keeps accelerating is pulled out after 4.5 seconds.
 - **Road blocks** stand 150 to 290 m ahead, with a gap or spikes. Spikes flatten the tyres of everyone but the police.
+- **Fair at first:** the police car is much faster than most others. Up to three stars, drivers use only a part of its power (`power` in `rules.ts`) and close in more slowly (`closing`).
 
 ## Nobody appears in view
 
@@ -52,7 +53,7 @@ A car that gets no further for 6 seconds, more than 60 m from the player and out
 
 `tests/ai/police/town.ts` runs the real ground, roads, traffic, wanted level and police without a page, and `Fugitive` drives like a decent driver: at most 97 km/h, and with a little left to spare in bends.
 
-- **Two stars**, 18 drives that begin beside a patrol car: 14 got away, 3 were caught and 1 was still going after 4 minutes. The median escape took about 137 seconds, the quickest 22 and the slowest 190.
+- **Two stars**, 18 drives in a saloon that begin beside a patrol car: 12 got away, 5 were caught and 1 was still going after 4 minutes. The median escape took about 107 seconds, the quickest 27 and the slowest 220.
 - **Six stars:** the police take about 0.4 ms of a fixed step on average and 4 ms at the 99th percentile.
 
 `npx vitest run tests/ai/police` runs a selection of this. When you change a number in `rules.ts`, measure more drives than the tests do.

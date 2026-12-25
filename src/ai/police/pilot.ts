@@ -65,6 +65,8 @@ export class Pilot {
   tries = 0;
   /** Someone is allowed to be touched: the player's car. */
   prey: EntityId | undefined;
+  /** The share of the engine's power that it uses once it rolls. */
+  power = 1;
   #side = 0;
   /** What the obstacles allow, in m/s. */
   #limit = Infinity;
@@ -198,7 +200,7 @@ export class Pilot {
     const bearable = Math.sqrt((8 * size.wheelbase) / Math.max(Math.tan(Math.abs(bend)), 0.01));
     const over = Math.min(wanted, Math.max(5, bearable)) - v;
     // Full power in a bend would throw the tail out.
-    if (over > 0) controls.throttle = clamp(0.12 + over * 0.4, 0, v < 3.5 ? 1 : clamp(1.1 - Math.abs(controls.steer) * 0.65 - Math.abs(slide) * 2.5, 0.1, 1));
+    if (over > 0) controls.throttle = clamp(0.12 + over * 0.4, 0, v < 3.5 ? 1 : clamp(1.1 - Math.abs(controls.steer) * 0.65 - Math.abs(slide) * 2.5, 0.1, this.power));
     else if (over < -0.8) controls.brake = clamp(-over * 0.22, 0.05, 1);
     if (wanted < 0.5 && v < 1) controls.brake = 0.7;
     vehicle.setControls(controls);

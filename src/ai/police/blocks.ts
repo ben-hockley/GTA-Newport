@@ -160,7 +160,7 @@ export class Blocks {
   #car(block: Block, x: number, y: number, z: number, heading: number): void {
     const car = this.#staff.spawn({ x, y, z }, heading);
     car.setControls({ throttle: 0, brake: 1, steer: 0, handbrake: true });
-    if ('beacons' in car.lights) (car.lights as { beacons: boolean }).beacons = true;
+    car.lights.beacons = true;
     block.cars.push(car);
     this.#spared.add(car.entity);
     block.lamps.push(lamps.add({ position: [x, y + 1.75, z], direction: [0, -1, 0], colour: '#2b52ff', candela: 46, range: 19, angle: 1.5, penumbra: 0.4, shadows: false }));

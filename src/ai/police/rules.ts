@@ -10,6 +10,10 @@ export interface Response {
   readonly top: number;
   /** m/s² to the side that drivers dare in bends. The tyres hold about 9 on a dry road. */
   readonly nerve: number;
+  /** The share of the engine's power that they use. A patrol car pulls away from most others. */
+  readonly power: number;
+  /** Metres a second by which they close in, at the most. */
+  readonly closing: number;
   /** Seconds between two cars that are sent. */
   readonly every: number;
   /** Whether they drive into the player's car on purpose. */
@@ -21,17 +25,17 @@ export interface Response {
   readonly bridges: boolean;
 }
 
-const response = (cars: number, armed: number, top: number, nerve: number, every: number, more: Partial<Response> = {}): Response =>
-  ({ cars, armed, top, nerve, every, rams: false, blocks: undefined, helicopter: false, bridges: false, ...more });
+const response = (cars: number, armed: number, top: number, nerve: number, power: number, closing: number, every: number, more: Partial<Response> = {}): Response =>
+  ({ cars, armed, top, nerve, power, closing, every, rams: false, blocks: undefined, helicopter: false, bridges: false, ...more });
 
 export const RESPONSES: Readonly<Record<WantedLevel, Response>> = {
-  0: response(0, 0, 14, 3, 9),
-  1: response(1, 0, 21, 3.8, 9),
-  2: response(2, 0, 28, 4.8, 8),
-  3: response(3, 1, 30, 5.2, 7, { rams: true, blocks: 32 }),
-  4: response(4, 2, 34, 5.8, 6, { rams: true, blocks: 26, helicopter: true }),
-  5: response(5, 3, 37, 6.4, 5, { rams: true, blocks: 22, helicopter: true, bridges: true }),
-  6: response(6, 5, 40, 7, 4, { rams: true, blocks: 18, helicopter: true, bridges: true }),
+  0: response(0, 0, 14, 3, 0.5, 5, 9),
+  1: response(1, 0, 21, 3.8, 0.5, 5, 9),
+  2: response(2, 0, 25, 4.3, 0.5, 4.5, 8),
+  3: response(3, 1, 30, 5.2, 0.75, 9, 7, { rams: true, blocks: 32 }),
+  4: response(4, 2, 34, 5.8, 0.9, 11, 6, { rams: true, blocks: 26, helicopter: true }),
+  5: response(5, 3, 37, 6.4, 1, 11, 5, { rams: true, blocks: 22, helicopter: true, bridges: true }),
+  6: response(6, 5, 40, 7, 1, 11, 4, { rams: true, blocks: 18, helicopter: true, bridges: true }),
 };
 
 /** Metres from the player at which cars come into the world, and beyond which those nobody needs are taken away. */

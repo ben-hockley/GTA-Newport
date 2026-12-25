@@ -66,6 +66,7 @@ export class Pursuit {
   chase(dt: number, intel: Intel, around: Around, response: Response): Progress {
     const { pilot } = this;
     pilot.feel();
+    pilot.power = response.power;
     const { x, y, z } = this.#position;
     const { here } = intel;
     this.away = Math.hypot(here.x - x, here.z - z);
@@ -140,7 +141,7 @@ export class Pursuit {
   }
 
   /** Close enough to see the driver: takes its place round their car. */
-  #close(dt: number, intel: Intel, around: Around, { top, rams }: Response): void {
+  #close(dt: number, intel: Intel, around: Around, { top, rams, closing }: Response): void {
     const { pilot, role } = this;
     const { here, fx, fz, speed } = intel;
     const { x, z } = this.#position;
@@ -162,7 +163,7 @@ export class Pursuit {
     pilot.prey = rams || role !== 'spare' ? intel.vehicle?.entity : undefined;
     const gap = along - mine;
     // Behind and level, they match its speed. The one in front goes slower and slower, to stop it.
-    const pace = role === 'front' && gap < 1 && Math.abs(beside) < 1.8 ? speed * 0.72 - 0.8 : speed + Math.min(gap * 0.75, rams ? 11 : 7);
+    const pace = role === 'front' && gap < 1 && Math.abs(beside) < 1.8 ? speed * 0.72 - 0.8 : speed + Math.min(gap * 0.75, closing);
     // The aim is a little ahead of the place, or the car would circle round it.
     const lead = 3.5 + speed * 0.42;
     const ahead = Math.max(along, mine) + lead;

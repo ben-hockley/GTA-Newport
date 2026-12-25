@@ -36,10 +36,12 @@ const [LOOK, PEOPLE] = [330, 160];
 const BURIED = 25;
 /** Metres beyond which an officer is not drawn. */
 const DRAWN = 150;
+/** The same for those who sit in a car. */
+const SEATED = 55;
 /** Metres from the player beyond which nobody misses a car that is stuck in traffic, and seconds before another comes for it. */
 const [STUCK, QUEUE] = [60, 6];
-/** The latest and the oldest first. */
-const MODELS = ['police-car', 'saloon'] as const;
+/** What patrols drive. */
+const MODEL = 'police-car';
 const GROUND = queryGroups('static');
 const DOWN = { x: 0, y: -1, z: 0 };
 
@@ -151,7 +153,7 @@ class Police implements System {
   };
 
   #spawn(road: Readonly<Vec3>, heading: number): Vehicle {
-    const vehicle = vehicles.spawn(MODELS.find((model) => vehicles.models.includes(model)) ?? 'saloon', road, heading);
+    const vehicle = vehicles.spawn(MODEL, road, heading);
     this.#fleet.add(vehicle.entity);
     this.#world?.attach(vehicle.entity, 'mapMarker', { kind: 'police', label: 'Police', position: vehicle.position });
     return vehicle;
@@ -336,7 +338,10 @@ class Police implements System {
     for (const officer of this.#officers) {
       officer.update(dt);
       const { x, z } = officer.position;
-      officer.person.visible = Math.hypot(x - truth.x, z - truth.z) < DRAWN;
+      const { person, onFoot } = officer;
+      person.visible = Math.hypot(x - truth.x, z - truth.z) < (onFoot ? DRAWN : SEATED);
+      // The roof's shadow hides that of whoever sits below, and each costs up to three draw calls. Every level of detail is another object.
+      for (const part of person.actor.object.children) if ('isSkinnedMesh' in part) part.castShadow = onFoot;
     }
     this.#helicopter?.update(dt, alpha);
   }

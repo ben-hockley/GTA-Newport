@@ -261,8 +261,7 @@ export class Unit {
     // Two quick ones, and a pause.
     this.#lamp.on = this.urgent && (this.#flash < 0.16 || (this.#flash > 0.28 && this.#flash < 0.44));
     this.#lamp.position.set(x, y + 1.75, z);
-    // Newer models have lamps of their own on the roof.
-    if ('beacons' in vehicle.lights) (vehicle.lights as { beacons: boolean }).beacons = this.urgent;
+    vehicle.lights.beacons = this.urgent;
     if (this.urgent && (this.mode === 'drive' || this.mode === 'halt')) {
       this.#siren ??= sounds.play('siren', { at: vehicle.position, volume: 0.8 });
       this.#siren.move(vehicle.position);
