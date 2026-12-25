@@ -1,7 +1,10 @@
 /** What the models do not say themselves: how their parts open, where their beams start, and what colours they come in. */
 import type { Vec3 } from '../../engine/contracts.ts';
 
-export const MODELS = ['hatchback', 'saloon', 'van', 'golf-buggy'] as const;
+export const MODELS = [
+  'hatchback', 'saloon', 'van', 'golf-buggy',
+  'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car',
+] as const;
 export type ModelName = (typeof MODELS)[number];
 
 /** Parts that open. Not every model has them all. The order is that of their instances in the batch. */
@@ -35,7 +38,7 @@ export interface Look {
    */
   readonly steering: { readonly at: Vec3; readonly tilt: number; readonly ratio: number };
   readonly plates: PlateStyle;
-  /** Their outlines from the side, as (z, y): the same as in `tools/blender/vehicles/cars.py`. Only those that can come off. */
+  /** Their outlines from the side, as (z, y): the same as in `tools/blender/vehicles/`. Only those that can come off. */
   readonly bumpers: Readonly<Partial<Record<(typeof BUMPERS)[number], readonly (readonly [z: number, y: number])[]>>>;
   /** The windows it has, if not all. */
   readonly panes?: readonly Pane[];
@@ -136,6 +139,168 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     // Never on a public road, so it has none to show.
     plates: 'current',
     colours: [paint('fairway green', '#0c2f2a', 1, 8), paint('ivory', '#cfcab8', 0, 2), paint('claret', '#4a0d16', 1, 1)],
+  },
+  'supermini': {
+    joints: {
+      'bonnet': lid(0.96, -1.02, 0.95),
+      'boot': lid(1.41, 1.36, -1.35),
+      'door-front-left': door(-0.75, -0.79),
+      'door-front-right': door(0.75, -0.79),
+      'door-rear-left': door(-0.75, 0.23),
+      'door-rear-right': door(0.75, 0.23),
+    },
+    beam: { x: 0.55, y: 0.72, z: -1.7 },
+    steering: { at: { x: 0.34, y: 0.94, z: -0.33 }, tilt: 24, ratio: 2.6 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.4, 0], [-1.15, 0], [-1.15, 0.4], [-1.4, 0.58], [-2.4, 0.585]],
+      'bumper-rear': [[2.4, 0], [1.15, 0], [1.15, 0.42], [1.42, 0.5], [2.4, 0.5]],
+    },
+    colours: [
+      SILVER, BLACK, WHITE,
+      paint('mint', '#7fb8a4', 0, 3), paint('sherbet yellow', '#d9b63a', 0, 2), paint('cherry', '#a01722', 1, 4), paint('powder blue', '#86a9c4', 0, 3), paint('plum', '#3f1c3b', 1, 1),
+    ],
+  },
+  'estate': {
+    joints: {
+      'bonnet': lid(0.965, -0.96, 0.95),
+      'boot': lid(1.385, 1.9, -1.3),
+      'door-front-left': door(-0.86, -0.75),
+      'door-front-right': door(0.86, -0.75),
+      'door-rear-left': door(-0.86, 0.34),
+      'door-rear-right': door(0.86, 0.34),
+    },
+    beam: { x: 0.62, y: 0.69, z: -2.3 },
+    steering: { at: { x: 0.38, y: 0.93, z: -0.23 }, tilt: 24, ratio: 2.7 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.8, 0], [-1.4, 0], [-1.4, 0.42], [-1.76, 0.58], [-2.8, 0.59]],
+      'bumper-rear': [[2.8, 0], [1.4, 0], [1.4, 0.42], [1.8, 0.595], [2.8, 0.595]],
+    },
+    colours: [
+      SILVER, GRAPHITE, BLACK, WHITE, NAVY,
+      paint('forest', '#1c3327', 1, 2), paint('dark red', '#5a0f14', 1, 2), paint('sand', '#9a8e78', 1, 2),
+    ],
+  },
+  'suv': {
+    joints: {
+      'bonnet': lid(1.125, -0.96, 0.95),
+      'boot': lid(1.67, 1.95, -1.3),
+      'door-front-left': door(-0.89, -0.77),
+      'door-front-right': door(0.89, -0.77),
+      'door-rear-left': door(-0.89, 0.32),
+      'door-rear-right': door(0.89, 0.32),
+    },
+    beam: { x: 0.68, y: 0.89, z: -2.25 },
+    steering: { at: { x: 0.4, y: 1.12, z: -0.25 }, tilt: 27, ratio: 2.75 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.8, 0], [-1.4, 0], [-1.4, 0.5], [-1.78, 0.7], [-2.8, 0.71]],
+      'bumper-rear': [[2.8, 0], [1.4, 0], [1.4, 0.5], [1.78, 0.7], [2.8, 0.7]],
+    },
+    colours: [
+      { ...BLACK, share: 4 }, { ...GRAPHITE, share: 5 }, SILVER, WHITE,
+      paint('moss', '#3a4030', 1, 3), paint('copper', '#7a3a1c', 1, 2), paint('lake blue', '#1d3f58', 1, 3),
+    ],
+  },
+  'executive': {
+    joints: {
+      'bonnet': lid(0.955, -0.88, 0.95),
+      'boot': lid(1.0, 1.93, -1.15),
+      'door-front-left': door(-0.89, -0.71),
+      'door-front-right': door(0.89, -0.71),
+      'door-rear-left': door(-0.89, 0.43),
+      'door-rear-right': door(0.89, 0.43),
+    },
+    beam: { x: 0.62, y: 0.67, z: -2.42 },
+    steering: { at: { x: 0.39, y: 0.9, z: -0.15 }, tilt: 24, ratio: 2.6 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.9, 0], [-1.5, 0], [-1.5, 0.42], [-1.86, 0.575], [-2.9, 0.59]],
+      'bumper-rear': [[2.9, 0], [1.5, 0], [1.5, 0.42], [1.9, 0.63], [2.9, 0.645]],
+    },
+    colours: [
+      { ...BLACK, metallic: 1, share: 7 }, { ...GRAPHITE, share: 5 }, SILVER, NAVY,
+      paint('pearl', '#c9c6bc', 1, 2), paint('mulberry', '#33101c', 1, 1),
+    ],
+  },
+  'sports': {
+    joints: {
+      'bonnet': lid(0.855, -0.68, 0.95),
+      'boot': lid(0.925, 1.66, -1.1),
+      'door-front-left': door(-0.85, -0.61),
+      'door-front-right': door(0.85, -0.61),
+    },
+    beam: { x: 0.67, y: 0.58, z: -1.95 },
+    steering: { at: { x: 0.37, y: 0.78, z: 0.04 }, tilt: 20, ratio: 2.75 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.6, 0], [-1.28, 0], [-1.28, 0.36], [-1.58, 0.48], [-2.6, 0.45]],
+      'bumper-rear': [[2.6, 0], [1.28, 0], [1.28, 0.4], [1.64, 0.6], [2.6, 0.62]],
+    },
+    colours: [
+      SILVER, BLACK,
+      paint('signal red', '#b0120e', 0, 5), paint('acid yellow', '#c9b70c', 0, 2), paint('petrol', '#0d4550', 1, 3), paint('burnt orange', '#b8480e', 1, 3),
+    ],
+  },
+  'hot-hatch': {
+    joints: {
+      'bonnet': lid(0.935, -0.88, 0.95),
+      'boot': lid(1.33, 1.53, -1.35),
+      'door-front-left': door(-0.825, -0.69),
+      'door-front-right': door(0.825, -0.69),
+    },
+    beam: { x: 0.62, y: 0.67, z: -1.95 },
+    steering: { at: { x: 0.36, y: 0.89, z: -0.21 }, tilt: 24, ratio: 2.75 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.5, 0], [-1.3, 0], [-1.3, 0.4], [-1.56, 0.56], [-2.5, 0.56]],
+      'bumper-rear': [[2.5, 0], [1.3, 0], [1.3, 0.42], [1.6, 0.59], [2.5, 0.595]],
+    },
+    colours: [
+      WHITE, BLACK,
+      paint('dragon red', '#b5120d', 0, 5), paint('electric blue', '#1140a8', 1, 4), paint('lime', '#7fae1c', 1, 2),
+    ],
+  },
+  'taxi': {
+    joints: {
+      'bonnet': lid(1.06, -0.96, 0.95),
+      'boot': lid(1.7, 1.88, -1.3),
+      'door-front-left': door(-0.84, -0.79),
+      'door-front-right': door(0.84, -0.79),
+      'door-rear-left': door(-0.84, 0.25),
+      'door-rear-right': door(0.84, 0.25),
+    },
+    beam: { x: 0.595, y: 0.78, z: -2.2 },
+    steering: { at: { x: 0.37, y: 1.02, z: -0.4 }, tilt: 24, ratio: 2.1 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.8, 0], [-1.45, 0], [-1.45, 0.42], [-1.8, 0.56], [-2.8, 0.56]],
+      'bumper-rear': [[2.8, 0], [1.45, 0], [1.45, 0.42], [1.85, 0.59], [2.8, 0.59]],
+    },
+    colours: [
+      { ...BLACK, share: 14 }, paint('bottle green', '#0d2a1e', 0, 1), paint('burgundy', '#3d0a12', 0, 1),
+    ],
+  },
+  'police-car': {
+    joints: {
+      'bonnet': lid(0.965, -0.96, 0.95),
+      'boot': lid(1.385, 1.9, -1.3),
+      'door-front-left': door(-0.86, -0.75),
+      'door-front-right': door(0.86, -0.75),
+      'door-rear-left': door(-0.86, 0.34),
+      'door-rear-right': door(0.86, 0.34),
+    },
+    beam: { x: 0.62, y: 0.69, z: -2.3 },
+    steering: { at: { x: 0.38, y: 0.93, z: -0.23 }, tilt: 24, ratio: 2.7 },
+    plates: 'current',
+    bumpers: {
+      'bumper-front': [[-2.8, 0], [-1.4, 0], [-1.4, 0.42], [-1.76, 0.58], [-2.8, 0.59]],
+      'bumper-rear': [[2.8, 0], [1.4, 0], [1.4, 0.42], [1.8, 0.595], [2.8, 0.595]],
+    },
+    colours: [
+      paint('police white', '#e2e2de', 0, 1),
+    ],
   },
 };
 

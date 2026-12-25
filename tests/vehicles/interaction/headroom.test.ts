@@ -48,7 +48,7 @@ class Inside {
 
   constructor(model: ModelName, doors: 'shut' | 'open' = 'shut') {
     this.#geometry = bodies[model][doors];
-    this.#from = (CABINS[model].seats[0]?.y ?? 0) + 0.55;
+    this.#from = (CABINS[model].seats[0]?.y ?? 0) + 0.58;
   }
 
   #slot(vertex: number): number {

@@ -1,17 +1,16 @@
+/// <reference types="vite/client" />
 /** Reads the files that `tools/blender/vehicles/` makes. */
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Box3, BufferAttribute, BufferGeometry, Mesh, type Object3D, Vector3 } from 'three/webgpu';
-import buggyUrl from '../../../assets/vehicles/golf-buggy.glb?url';
-import hatchbackUrl from '../../../assets/vehicles/hatchback.glb?url';
-import saloonUrl from '../../../assets/vehicles/saloon.glb?url';
-import vanUrl from '../../../assets/vehicles/van.glb?url';
-import { BUMPERS, LOOKS, LOOSE, type Look, type ModelName, type Pane, PANES } from './catalogue.ts';
+import { BUMPERS, LOOKS, LOOSE, type Look, type ModelName, MODELS, type Pane, PANES } from './catalogue.ts';
 
 /** What a triangle is made of. The same order as `SLOTS` in `tools/blender/vehicles/parts.py`. */
 export const SLOTS = [
   'paint', 'trim', 'rubber', 'chrome', 'alloy', 'steel', 'tyre', 'under', 'cloth', 'dash', 'lining', 'reflector',
   'red', 'amber', 'clear', 'plate-front', 'plate-rear', 'badge', 'disc', 'window', 'gauge', 'cap', 'vinyl',
+  'white', 'cream', 'black', 'strip-blue', 'strip-yellow', 'strip-green', 'strip-red', 'beacon',
+  'sign-white', 'sign-blue', 'sign-yellow', 'sign-paint', 'sign-band', 'sign-lit', 'led',
   'glass', 'lens',
   // Not in the files: the shade on the road below, from `shadeOf`.
   'shade',
@@ -255,10 +254,13 @@ export function shadeOf(whole: BufferGeometry): BufferGeometry {
   return geometry;
 }
 
-const URLS: Readonly<Record<ModelName, string>> = { 'hatchback': hatchbackUrl, 'saloon': saloonUrl, 'van': vanUrl, 'golf-buggy': buggyUrl };
+const URLS = import.meta.glob<string>('../../../assets/vehicles/*.glb', { eager: true, query: '?url', import: 'default' });
 
 export async function loadModels(): Promise<ReadonlyMap<ModelName, readonly Level[]>> {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const entries = Object.entries(URLS) as [ModelName, string][];
-  return new Map(await Promise.all(entries.map(async ([name, url]) => [name, readModel((await loader.loadAsync(url)).scene, name)] as const)));
+  return new Map(await Promise.all(MODELS.map(async (name) => {
+    const url = URLS[`../../../assets/vehicles/${name}.glb`];
+    if (url === undefined) throw new Error(`There is no assets/vehicles/${name}.glb`);
+    return [name, readModel((await loader.loadAsync(url)).scene, name)] as const;
+  })));
 }

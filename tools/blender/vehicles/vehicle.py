@@ -18,12 +18,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 
 import cars  # noqa: E402
+import road_cars  # noqa: E402
 from parts import LAMPS, SLOTS, Mesh  # noqa: E402
 
 RAYS = 40
 AO_REACH = 0.9
 # What reflects the street. A direction that is a little wrong shows at once, so these keep more triangles.
-OUTSIDE = [SLOTS.index(name) for name in ("paint", "glass")]
+OUTSIDE = [SLOTS.index(name) for name in ("paint", "white", "cream", "black", "strip-blue", "strip-yellow", "strip-green", "strip-red", "glass")]
 # What is stuck on to panels.
 FITTED = [SLOTS.index(name) for name in ("trim", "chrome", "badge", "plate-front", "plate-rear")]
 # On panels, metres below which a strip or a handle does not count: its shade would spread over the whole panel.
@@ -153,10 +154,15 @@ class Glb:
             file.write(struct.pack("<II", len(self.data), 0x004E4942) + self.data)
 
 
+def drawer(model):
+    """The function that draws a model."""
+    return next(getattr(module, model) for module in (cars, road_cars) if hasattr(module, model))
+
+
 def make(model, budgets):
     from concurrent.futures import ThreadPoolExecutor
 
-    draw = getattr(cars, model)
+    draw = drawer(model)
     meshes = [Mesh() for _ in range(3)]
     spec = [draw(mesh, detail) for detail, mesh in enumerate(meshes)][0]
     with ThreadPoolExecutor() as pool:

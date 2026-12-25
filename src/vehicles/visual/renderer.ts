@@ -371,7 +371,10 @@ export class VehicleRenderer {
     const [left, right] = [indicators === 'left' || indicators === 'hazard', indicators === 'right' || indicators === 'hazard'];
     this.#write(slot, ROW.paint, paint.r, paint.g, paint.b, metallic);
     this.#write(slot, ROW.lamps, head ? 14 : 0, head ? 0.16 : 0, brake ? 0.62 : 0, reverse ? 1.6 : 0);
-    this.#write(slot, ROW.signals, left ? flash : 0, right ? flash : 0, head ? 0.5 : 0, dirt);
+    // Two quick flashes on one side, then two on the other.
+    const flicker = (time * 2.1 + seed) % 1;
+    const lit = vehicle.lights.beacons && (flicker * 4) % 1 < 0.6;
+    this.#write(slot, ROW.signals, left ? flash : 0, right ? flash : 0, (head ? 0.5 : 0) + (lit ? (flicker < 0.5 ? 2 : 4) : 0), dirt);
     let [glass, digit] = [0, 1];
     for (const pane of PANES) {
       // Someone may have broken the window of a front door to shoot out of it, or to get in.

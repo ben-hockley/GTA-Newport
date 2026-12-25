@@ -1,0 +1,39 @@
+{
+  "name": "Brecon Ridgeway",
+  "seats": 5,
+  "mass": 1890,
+  "size": { "length": 4.62, "width": 1.9, "height": 1.76 },
+  "clearance": 0.22,
+  "cabin": { "front": -0.85, "rear": 2.05, "base": 1.16 },
+  "wheelbase": 2.68,
+  "track": { "front": 1.61, "rear": 1.61 },
+  "wheelRadius": 0.37,
+  "centreOfMass": { "height": 0.68, "frontShare": 0.55 },
+  "suspension": {
+    "frequency": { "front": 1.2, "rear": 1.25 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.15,
+    "antiRoll": { "front": 0.35, "rear": 0.4 },
+    "rollCentre": 0.2
+  },
+  "tyres": {
+    "grip": { "front": 0.9, "rear": 0.95 },
+    "peakSlip": 9,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[750, 170], [1600, 360], [2500, 395], [3400, 360], [4200, 260], [4700, 130]],
+    "idle": 780,
+    "redline": 4400,
+    "inertia": 0.26,
+    "braking": 65
+  },
+  "gearbox": { "gears": [3.9, 2.2, 1.42, 1.02, 0.78], "reverse": 3.4, "final": 3.9, "shiftSeconds": 0.32 },
+  "frontDrive": 0.5,
+  "brakes": { "torque": 8300, "frontShare": 0.7, "handbrake": 5400, "antiLock": true },
+  "steering": { "lock": 36, "speed": 105, "slip": 1.15, "assist": 0.55 },
+  "dragArea": 0.98,
+  "airControl": 0.7
+}

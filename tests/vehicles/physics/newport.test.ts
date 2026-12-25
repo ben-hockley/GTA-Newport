@@ -7,7 +7,7 @@ import { collisionGroups } from '../../../src/engine/layers.ts';
 import type { MeshBuilder } from '../../../src/world/roads/mesh.ts';
 import { controls, lean, ProvingGround } from './proving-ground.ts';
 
-const MODELS = ['hatchback', 'saloon', 'van'] as const;
+const MODELS = ['hatchback', 'saloon', 'van', 'supermini', 'estate', 'suv', 'executive', 'sports', 'hot-hatch', 'taxi', 'police-car'] as const;
 const lanes = new Map(nav.lanes.map((lane) => [lane.id, lane]));
 
 function addRoads(physics: RAPIER.World, mesh: MeshBuilder): void {

@@ -1,0 +1,39 @@
+{
+  "name": "Taff Minnow",
+  "seats": 5,
+  "mass": 860,
+  "size": { "length": 3.55, "width": 1.6, "height": 1.49 },
+  "clearance": 0.17,
+  "cabin": { "front": -1.0, "rear": 1.6, "base": 0.96 },
+  "wheelbase": 2.36,
+  "track": { "front": 1.37, "rear": 1.37 },
+  "wheelRadius": 0.285,
+  "centreOfMass": { "height": 0.53, "frontShare": 0.62 },
+  "suspension": {
+    "frequency": { "front": 1.35, "rear": 1.5 },
+    "bump": 0.3,
+    "rebound": 0.42,
+    "travel": 0.1,
+    "antiRoll": { "front": 0.15, "rear": 0.35 },
+    "rollCentre": 0.12
+  },
+  "tyres": {
+    "grip": { "front": 0.94, "rear": 0.99 },
+    "peakSlip": 8.5,
+    "slide": 0.8,
+    "loadSensitivity": 0.12
+  },
+  "engine": {
+    "torque": [[800, 55], [2000, 78], [3600, 90], [4800, 86], [6000, 68], [6600, 45]],
+    "idle": 850,
+    "redline": 6200,
+    "inertia": 0.1,
+    "braking": 26
+  },
+  "gearbox": { "gears": [3.7, 2.1, 1.4, 1.03, 0.84], "reverse": 3.4, "final": 4.0, "shiftSeconds": 0.28 },
+  "frontDrive": 1,
+  "brakes": { "torque": 3250, "frontShare": 0.78, "handbrake": 2000, "antiLock": true },
+  "steering": { "lock": 39, "speed": 140, "slip": 1.15, "assist": 0.5 },
+  "dragArea": 0.62,
+  "airControl": 0.9
+}
