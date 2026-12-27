@@ -13,8 +13,6 @@ export const SLOTS = [
   'white', 'cream', 'black', 'gold', 'wood', 'strip-blue', 'strip-yellow', 'strip-green', 'strip-red', 'beacon',
   'sign-white', 'sign-blue', 'sign-yellow', 'sign-paint', 'sign-band', 'sign-lit', 'led',
   'glass', 'lens',
-  // Not in the files: the shade on the road below, from `shadeOf`.
-  'shade',
 ] as const;
 export type Slot = (typeof SLOTS)[number];
 
@@ -240,7 +238,6 @@ export function readModel(scene: Object3D, model: ModelName): Level[] {
     const pieces = new Map<string, Piece>();
     const closed = [...parts].filter(([name]) => name !== 'wheel' && name !== 'steer');
     const whole = piece(closed.map(([, arrays]) => arrays));
-    if (whole.solid) pieces.set('shade', { solid: undefined, glass: shadeOf(whole.solid) });
     // From far away nobody sees wheels turn. As parts of the body they take no draw calls of their own.
     const wheel = parts.get('wheel');
     const far = level >= OPENING_LEVELS && wheel;
@@ -273,7 +270,6 @@ export function shadeOf(whole: BufferGeometry): BufferGeometry {
   geometry.setAttribute('position', new BufferAttribute(new Float32Array(position), 3));
   geometry.setAttribute('normal', new BufferAttribute(Int16Array.from({ length: count * 4 }, (_, i) => (i % 4 === 1 ? 32767 : 0)), 4, true));
   geometry.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
-  geometry.setAttribute('data', new BufferAttribute(Uint8Array.from({ length: count * 4 }, (_, i) => (i % 4 === 0 ? SLOTS.indexOf('shade') : i % 4 === 2 ? 255 : 0)), 4, true));
   geometry.setIndex(new BufferAttribute(new Uint32Array(index), 1));
   return geometry;
 }
