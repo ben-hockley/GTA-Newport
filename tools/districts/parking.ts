@@ -50,6 +50,8 @@ const SHUFFLE = { reach: 3.5, step: 0.3 };
 const RADIUS = 4.2;
 const [HEADINGS, CELL] = [48, 0.5];
 const [FINE_HEADINGS, FINE_CELL] = [90, 0.2];
+/** Room that a car needs on both sides together, once it is this far out of its bay. */
+const ROOM = { aside: 0.25, from: 4 };
 /** Close enough to the middle of a lane to be on the road. */
 const ARRIVED = 1.8;
 /** Reversing is allowed, but costs more. */
@@ -300,10 +302,11 @@ export class ParkingCheck {
       const y = (a + b + c + d) / 4;
       const [rise, tilt] = [(a + b - c - d) / (4 * ahead), (b + d - a - c) / (2 * width - 0.4)];
       if (before && Math.hypot(rise, tilt) > (y > before.pose.y ? CLIMBED : ROLLED)) return undefined;
-      if (this.#touches({ ...middle, y }, length, width, rise, tilt)) return undefined;
+      const room = Math.hypot(pose.x - start.x, pose.z - start.z) > ROOM.from ? ROOM.aside : 0;
+      if (this.#touches({ ...middle, y }, length, width + room, rise, tilt)) return undefined;
       return { pose: { ...pose, y }, heights, cost, before };
     };
-    const ball = Math.ceil(width * 5 - 1e-6) / 5;
+    const ball = Math.ceil((width + ROOM.aside) * 5 - 1e-6) / 5;
     // Cars of about the same size share what is known.
     const size = `${String(Math.ceil(length))} ${String(ball)}`;
     const far = this.#far.get(ball) ?? new Map<string, number>();
