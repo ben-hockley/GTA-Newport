@@ -6,8 +6,8 @@
  * `positionGeometry` is the place on the car, in metres, because the batch moves the vertices afterwards.
  */
 import {
-  abs, atan, attribute, batchIndirectIndex, cameraViewMatrix, cross, dFdx, dFdy, dot, float, floor, Fn, fract, fwidth, If, int, ivec2, max, min, mix, mod, mrt, normalGeometry, normalize, normalView,
-  positionGeometry, positionView, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
+  abs, atan, attribute, batchIndirectIndex, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cross, dFdx, dFdy, dot, float, floor, Fn, fract, fwidth, If, int, ivec2, max, min, mix, mod, mrt, normalGeometry, normalize, normalView,
+  positionGeometry, positionLocal, positionView, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
 } from 'three/tsl';
 import { AddEquation, type BatchedMesh, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, MeshStandardNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector3, Vector4 } from 'three/webgpu';
 import { rainState, roofAt, trickles } from '../../engine/rain.ts';
@@ -192,6 +192,8 @@ class VehicleShade extends MeshStandardNodeMaterial {
   movedNode: Vec3 | undefined;
 }
 
+/** Metres by which the ground may stick out of the shade. */
+const ABOVE = 0.08;
 /** How much light a usual road gives back. */
 const ROAD = 0.08;
 
@@ -427,7 +429,14 @@ export function createShade(): MeshStandardNodeMaterial {
   const material = new VehicleShade({ name: 'vehicle-shade', transparent: true, depthWrite: false });
   material.movedNode = vec3(0);
   const at = attribute<'vec2'>('uv', 'vec2');
-  const shade = smoothstep(-0.32, 0.3, at.x).mul(smoothstep(-0.32, 0.3, at.y)).mul(0.86);
+  // Softer at both ends: the road that a fast car leaves behind brightens over a few frames, and not at once.
+  const shade = smoothstep(-0.32, 0.3, at.x).mul(smoothstep(-0.32, 0.75, at.y)).mul(0.86);
+  // It is flat and the ground is not, so on kerbs and crests some of it is below. It counts as `ABOVE` higher than it is,
+  // at the same place on the screen, or it would end there in a hard line.
+  const share = float(ABOVE).div(max(cameraPosition.y.sub(positionLocal.y), 0.01)).min(0.1);
+  const flat = cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(positionLocal, 1)).toVar();
+  const raised = cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(mix(positionLocal, cameraPosition, share), 1)).toVar();
+  material.vertexNode = vec4(flat.xy, raised.z.div(raised.w).mul(flat.w), flat.w);
   material.maskNode = shade.greaterThan(0.004);
   // Lit like a road, because the picture asks how much of the light here comes straight from the sun. Only black is drawn.
   material.colorNode = vec3(ROAD);

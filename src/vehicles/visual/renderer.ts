@@ -16,8 +16,6 @@ import { createPlates, plateOf } from './plates.ts';
 
 export const MAX_CARS = 128;
 const [BODY, FIRST_PART] = [0, 1];
-/** Metres that the shade floats above the road, so that they do not fight over the same pixels. */
-const LIFT = 0.022;
 /** After the lines on the road, which it darkens too, and before all glass. */
 const SHADE_ORDER = -1;
 /** Metres at which the next level of detail starts, for a field of view of 60 degrees. */
@@ -383,7 +381,7 @@ export class VehicleRenderer {
     else right.addVectors(frontRight, rearRight).sub(frontLeft).sub(rearLeft).normalize();
     back.addVectors(rearLeft, rearRight).sub(frontLeft).sub(frontRight).normalize();
     up.crossVectors(back, right).normalize();
-    vector.addVectors(frontLeft, frontRight).add(rearLeft).add(rearRight).multiplyScalar(0.25).addScaledVector(up, LIFT);
+    vector.addVectors(frontLeft, frontRight).add(rearLeft).add(rearRight).multiplyScalar(0.25);
     // There is none in the air.
     let grounded = 0;
     for (const wheel of vehicle.wheels) if (wheel.grounded) grounded++;
