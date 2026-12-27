@@ -347,6 +347,19 @@ export class ParkingCheck {
   }
 }
 
+/** Pairs of places where two cars would stand in each other, in words. Vans would touch at a few bays on the inside of a bend, so this is for cars. */
+export function clashes(stands: readonly Stand[]): string[] {
+  const sorted = stands.map((stand) => ({ ...stand, length: 4.8, width: 1.9 })).sort((a, b) => a.x - b.x);
+  return sorted.flatMap((a, i) => {
+    const found: string[] = [];
+    for (let k = i + 1; (sorted[k]?.x ?? Infinity) < a.x + a.length + 3; k++) {
+      const b = sorted[k];
+      if (b && Math.abs(a.y - b.y) < 1.5 && meet(a, b)) found.push(`${a.what} at ${a.x.toFixed(1)}, ${a.z.toFixed(1)} is in ${b.what} at ${b.x.toFixed(1)}, ${b.z.toFixed(1)}`);
+    }
+    return found;
+  });
+}
+
 type Outline = Omit<Pose, 'y'> & { length: number; width: number };
 
 /** Whether two cars are in each other, seen from above. */

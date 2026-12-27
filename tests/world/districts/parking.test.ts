@@ -7,7 +7,7 @@ import { BAYS } from '../../../src/vehicles/interaction/bays.ts';
 import { HANDLING } from '../../../src/vehicles/physics/handling.ts';
 import { baysOf } from '../../../src/world/districts/structures.ts';
 import { LARGEST } from '../../../tools/districts/files.ts';
-import { allBays, type Exit, laneMiddles, ParkingCheck, type Stand } from '../../../tools/districts/parking.ts';
+import { allBays, clashes, type Exit, laneMiddles, ParkingCheck, type Stand } from '../../../tools/districts/parking.ts';
 import { solidNewport } from '../../../tools/districts/solids.ts';
 
 const problems = (check: ParkingCheck, stands: readonly Stand[]): string[] => stands.flatMap((stand) => check.problem(stand) ?? []);
@@ -36,6 +36,10 @@ describe('in Newport', () => {
     expect(old).toHaveLength(7);
     expect(problems(new ParkingCheck(physics, lanes), old)).toHaveLength(7);
   });
+});
+
+test('no bay lies across another', () => {
+  expect(clashes(allBays())).toEqual([]);
 });
 
 describe('on a flat yard with a road along its south side', () => {
