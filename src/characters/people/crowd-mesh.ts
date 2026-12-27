@@ -4,7 +4,7 @@
  * of triangles names the parts of those who are drawn.
  */
 import { attribute, cross, Fn, normalLocal, positionGeometry, storage, vec3, vec4 } from 'three/tsl';
-import { BufferAttribute, BufferGeometry, type Camera, DynamicDrawUsage, Frustum, Matrix4, Mesh, type MeshPhysicalNodeMaterial, type Node, Sphere, StorageBufferAttribute, Vector3 } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, type Camera, Frustum, Matrix4, Mesh, type MeshPhysicalNodeMaterial, type Node, Sphere, StorageBufferAttribute, Vector3 } from 'three/webgpu';
 import type { PersonGeometry } from '../appearance/assemble.ts';
 import { BONES } from '../appearance/kit.ts';
 import type { Person, SharedMesh } from '../appearance/person.ts';
@@ -64,7 +64,8 @@ export class CrowdMesh implements SharedMesh {
   readonly #geometry = new BufferGeometry();
   readonly #attributes: Readonly<Record<Name, BufferAttribute>>;
   readonly #who = new BufferAttribute(new Uint32Array(TOTAL), 1);
-  readonly #index = new BufferAttribute(new Uint32Array(INDICES), 1).setUsage(DynamicDrawUsage);
+  /** Not marked as dynamic: three.js would then send all of it again for every pass, changed or not. */
+  readonly #index = new BufferAttribute(new Uint32Array(INDICES), 1);
   readonly #bones = new StorageBufferAttribute(new Float32Array(PEOPLE * BONE_FLOATS), 4);
   readonly #at = new StorageBufferAttribute(new Float32Array(PEOPLE * PLACE_FLOATS), 4);
   #changed = true;

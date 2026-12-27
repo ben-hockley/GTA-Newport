@@ -1,7 +1,6 @@
 import {
   BufferAttribute,
   DataTexture,
-  DynamicDrawUsage,
   FloatType,
   Group,
   InstancedBufferAttribute,
@@ -115,8 +114,8 @@ export class GroundMesh {
       const geometry = new InstancedBufferGeometry();
       geometry.setAttribute('position', new BufferAttribute(patch.positions, 3));
       geometry.setIndex(new BufferAttribute(patch.index, 1));
+      // Not marked as dynamic: three.js would then send all of it again for every pass, changed or not.
       const chunks = new InstancedBufferAttribute(data, STRIDE);
-      chunks.setUsage(DynamicDrawUsage);
       geometry.setAttribute('chunk', chunks);
       geometry.instanceCount = 0;
       const mesh = new Mesh(geometry, material);
