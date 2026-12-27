@@ -140,8 +140,8 @@ describe('population', () => {
     watcher.playerX = watcher.playerZ = 1e6;
     const population = town?.fill(watcher, 12, 9);
     town?.run(2);
-    expect(population?.driving).toBeGreaterThan(40);
-    expect(population?.driving).toBeLessThanOrEqual(60);
+    expect(population?.driving).toBeGreaterThan(20);
+    expect(population?.driving).toBeLessThanOrEqual(30);
     const near = (): Set<Car> => new Set(simulation.cars.filter(({ vehicle: { position: { x, z } } }) => Math.hypot(x, z - 30) < 60));
     let before = near();
     const all = new Set(simulation.cars);
@@ -178,9 +178,9 @@ describe('population', () => {
     const watcher = new Watcher(0, 30);
     watcher.playerX = watcher.playerZ = 1e6;
     const population = town?.fill(watcher, 17.5, 9);
-    if (population) population.room = 45;
-    town?.run(20, () => { expect(simulation.cars.length).toBeLessThanOrEqual(45); });
-    expect(population?.driving).toBeGreaterThan(35);
+    if (population) population.room = 22;
+    town?.run(20, () => { expect(simulation.cars.length).toBeLessThanOrEqual(22); });
+    expect(population?.driving).toBeGreaterThan(17);
   });
 
   it('is quiet at night', async () => {
@@ -189,7 +189,27 @@ describe('population', () => {
     watcher.playerX = watcher.playerZ = 1e6;
     const population = town?.fill(watcher, 3, 9);
     town?.run(2);
-    expect(population?.driving).toBeLessThan(20);
+    expect(population?.driving).toBeLessThan(10);
+  });
+
+  it('does not ask for more cars because many wait', async () => {
+    const { simulation } = await open(3);
+    const watcher = new Watcher(0, 30);
+    watcher.playerX = watcher.playerZ = 1e6;
+    const population = town?.fill(watcher, 12, 9);
+    if (!population) throw new Error('There is no traffic');
+    const wait = (): void => {
+      for (const car of simulation.cars) car.stuck = 20;
+      for (let i = 0; i < 40; i++) population.step(watcher);
+    };
+    population.step(watcher);
+    const free = population.target;
+    wait();
+    expect(population.target).toBeLessThan(free);
+    // At night fewer belong there than come in a jam at noon.
+    population.hours = 3;
+    wait();
+    expect(population.target).toBeLessThan(10);
   });
 });
 

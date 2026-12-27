@@ -17,7 +17,9 @@ import type { Town } from './town.ts';
 import districts from '../../../data/map/districts.json';
 
 /** Most pedestrians, by the graphics setting. */
-const MOST = { low: 100, medium: 260, high: 300 } as const;
+const MOST = { low: 50, medium: 130, high: 150 } as const;
+/** How many more than wanted may stay, so that people do not come and go all the time. */
+const SURPLUS = 6;
 /** Metres from the middle within which there are people, and beyond which they go. */
 const REACH = 105;
 const GONE = 125;
@@ -251,7 +253,7 @@ class PedestrianCrowd implements System, CrowdControl {
         const seconds = (this.#dead.get(each) ?? 0) + dt;
         this.#dead.set(each, seconds);
         gone ||= seconds > BURIED && far > 30 && !this.#seen(each.position);
-      } else if (!gone && far > 45 && ((many > 12 && !each.beat) || (!each.calm && far > 85)) && each.mode !== 'held') gone = !this.#seen(each.position);
+      } else if (!gone && far > 45 && ((many > SURPLUS && !each.beat) || (!each.calm && far > 85)) && each.mode !== 'held') gone = !this.#seen(each.position);
       if (!gone) continue;
       many--;
       this.#dead.delete(each);
