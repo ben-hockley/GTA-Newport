@@ -34,10 +34,12 @@ const [REAL, REAL_PER_SPEED, STICKY] = [55, 1.1, 14];
 const MOST_REAL = 24;
 /** Parked cars, how far away they are put, and one bay in how many has one. */
 const [PARKED, PARKED_NEAR, PARKED_FAR] = [22, 130, 190];
+/** They get the places that are left when this many are kept for each car that may drive. */
+const KEPT = 2;
 /** Metres that the view may move in one step before it counts as a jump. */
 const JUMP = 60;
-/** Cars that wait for long, and not at a red light, before fewer new ones come. */
-const JAMMED = 12;
+/** Cars that wait for long, and not at a red light, before fewer new ones come, and how many come in any case. */
+const [JAMMED, AT_LEAST] = [6, 10];
 /** Seconds of traffic before the player sees it for the first time. */
 const WARM = 22;
 /** When there are more cars than the limit allows, the circle in which they drive shrinks, but not below this. */
@@ -46,7 +48,7 @@ const MOST_LATE = 2;
 
 export class Population {
   /** How many vehicles drive about, at most. */
-  limit = 60;
+  limit = 30;
   hours = 12;
   /** How many cars there may be in all, with those in bays: the rest would not be drawn. */
   room = Infinity;
@@ -152,7 +154,7 @@ export class Population {
       if (car.stuck > 15) waiting++;
     }
     // Nobody drives into a part of town where nothing moves.
-    if (waiting > JAMMED) this.target = Math.max(20, this.target - (waiting - JAMMED) * 3);
+    if (waiting > JAMMED) this.target = Math.min(this.target, Math.max(AT_LEAST, this.target - (waiting - JAMMED) * 3));
     this.#squeeze = Math.min(1, Math.max(0.4, this.#squeeze * (this.#real > MOST_REAL ? 0.93 : 1.03)));
   }
 
@@ -281,7 +283,7 @@ export class Population {
     if (away > PARKED_NEAR + 20 || (!filling && away < 45)) return;
     // The same bays every day, so that a row does not change behind the player's back.
     const n = Math.imul(this.#bay + 1, 0x9e3779b1) >>> 0;
-    if (n % 100 >= 38 || this.#countParked() >= Math.min(PARKED, this.room - Math.min(this.limit, this.room))) return;
+    if (n % 100 >= 38 || this.#countParked() >= Math.min(PARKED, this.room - Math.min(this.limit * KEPT, this.room))) return;
     // Someone is about to drive over it into the next one.
     if (bay.ahead.some(({ car }) => car !== undefined && car.mood !== 'parked')) return;
     if (!filling && view.frames(bay.x, bay.y + 0.7, bay.z) && !view.hides(bay.x, bay.y, bay.z)) return;

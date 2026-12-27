@@ -21,7 +21,7 @@ crowd.stats; // How many people there are, how many are near, and milliseconds i
 
 `streets.json` is a graph of pavements, crossings and 464 places: doors, benches, bus stops, shop windows, corners to chat, smoke or shelter on. Someone picks a place by the hour, the weather and how close it is to the player, walks there with A* (`router.ts`), does something, and picks the next. They cross roads at crossings only, when the lights or the traffic allow. At the kerb each keeps 0.8 m from the others who wait, and a car that has stopped is only in the way where its body is. They walk round the player, and never push them.
 
-`demand.ts` holds how many people each district has at each hour and in each weather. The graphics setting caps them at 100, 260 or 300.
+`demand.ts` holds how many people each district has at each hour and in each weather. The graphics setting caps them at 50 on Low, 130 on Medium and 150 on High. In the centre at midday the cap decides, so change both together.
 
 `pedestrian.ts` is one person: a state with one method for each thing they can be doing.
 
@@ -65,7 +65,7 @@ Everything under `src/ai/` can use `perception` directly: `notice` for what happ
 
 ## Cost
 
-Processor time for each frame in Commercial Street at midday on Medium, over 1,200 frames:
+Processor time for each frame in Commercial Street at midday on Medium, over 1,200 frames. This was measured before the crowd was halved (#162), so there are now about half as many people and it should cost less:
 
 | | Milliseconds |
 | --- | --- |
