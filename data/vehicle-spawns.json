@@ -23,13 +23,13 @@
     { "model": "saloon", "at": [-8.2, 1.1, 47.2], "faces": 192.9, "locked": true },
     { "model": "van", "at": [-10.1, 1.06, 56], "faces": 192.9, "locked": false },
     { "model": "motorbike", "at": [-11.2, 1.04, 60.8], "faces": 192.9, "locked": false },
-    { "model": "golf-buggy", "at": [1033.26, 50.8, -726.5], "faces": 283, "locked": false },
-    { "model": "golf-buggy", "at": [1033.72, 50.8, -724.5], "faces": 283, "locked": false },
-    { "model": "golf-buggy", "at": [1034.17, 50.8, -722.5], "faces": 283, "locked": false },
-    { "model": "golf-buggy", "at": [1034.62, 50.8, -720.5], "faces": 283, "locked": false },
-    { "model": "golf-buggy", "at": [1035.08, 50.8, -718.5], "faces": 283, "locked": false },
+    { "model": "golf-buggy", "at": [1032.81, 50.9, -726.6], "faces": 283, "locked": false },
+    { "model": "golf-buggy", "at": [1033.27, 50.9, -724.6], "faces": 283, "locked": false },
+    { "model": "golf-buggy", "at": [1033.72, 50.9, -722.6], "faces": 283, "locked": false },
+    { "model": "golf-buggy", "at": [1034.17, 50.9, -720.6], "faces": 283, "locked": false },
+    { "model": "golf-buggy", "at": [1034.63, 50.9, -718.6], "faces": 283, "locked": false },
     { "model": "golf-buggy", "at": [1090.6, 43.6, -775.8], "faces": 195, "locked": false },
     { "model": "golf-buggy", "at": [1111.2, 46.7, -666.6], "faces": 4, "locked": false },
-    { "model": "golf-buggy", "at": [1217.6, 44.8, -552.4], "faces": 130, "locked": false }
+    { "model": "golf-buggy", "at": [1218.05, 44.8, -552.95], "faces": 130, "locked": false }
   ]
 }
