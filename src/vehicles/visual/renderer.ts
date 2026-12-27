@@ -1,22 +1,23 @@
 /**
- * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 18 places in both, one for
+ * Draws all vehicles with two batches: what is solid, and glass. Every car owns the same 17 places in both, one for
  * each part that moves by itself. A closed car is drawn as its whole body, a steering wheel and four wheels.
+ * A third batch holds the shade on the road, one for each car.
  */
-import { BatchedMesh, Box3, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
+import { BatchedMesh, Box3, type BufferGeometry, Color, DataTexture, FloatType, Group, type Material, Matrix4, MeshBasicNodeMaterial, NearestFilter, Object3D, type PerspectiveCamera, Quaternion, RGBAFormat, Vector3 } from 'three/webgpu';
 import type { Vehicle } from '../../engine/vehicles.ts';
 import { CrushTexture } from './bent.ts';
 import { chance, choosePaint, isModel, type Look, LOOKS, LOOSE, type LoosePart, type ModelName, OPENING, type OpeningPart, type Pane, PANES } from './catalogue.ts';
 import type { Crush } from './crush.ts';
-import { BLOCK, CAR_ROWS, createBody, createGlass, FIRST_WHEEL, ROW, SHADE, STEER, type VehicleTextures } from './material.ts';
+import { BLOCK, CAR_ROWS, createBody, createGlass, createShade, FIRST_WHEEL, ROW, STEER, type VehicleTextures } from './material.ts';
 import { jointMatrix } from './joints.ts';
-import { type Level, LEVELS, OPENING_LEVELS, type Piece } from './model.ts';
+import { type Level, LEVELS, OPENING_LEVELS, type Piece, shadeOf } from './model.ts';
 import { createCracks, createDirt, createFlakes } from './patterns.ts';
 import { createPlates, plateOf } from './plates.ts';
 
 export const MAX_CARS = 128;
 const [BODY, FIRST_PART] = [0, 1];
-/** Metres that the shade floats above the road, so that they do not fight over the same pixels. */
-const LIFT = 0.022;
+/** After the lines on the road, which it darkens too, and before all glass. */
+const SHADE_ORDER = -1;
 /** Metres at which the next level of detail starts, for a field of view of 60 degrees. */
 export const DISTANCES: readonly number[] = [12, 34, 95];
 /** Nothing changes level until it is this much past the border, so that it cannot flicker between two. */
@@ -29,15 +30,7 @@ interface DrawItem {
 }
 /** Equal shapes next to each other become one draw call. */
 const byShape = (list: DrawItem[]): void => { list.sort((a, b) => a.start - b.start || a.z - b.z); };
-/** The shades lie on the road below all glass, so they can go first, equal ones together. `shades` has their places in the batch. */
-const farFirst = (shades: ReadonlySet<number>) => {
-  const compare = (a: DrawItem, b: DrawItem): number => {
-    const first = shades.has(a.start);
-    if (first !== shades.has(b.start)) return first ? -1 : 1;
-    return first ? a.start - b.start : b.z - a.z;
-  };
-  return (list: DrawItem[]): void => { list.sort(compare); };
-};
+const farFirst = (list: DrawItem[]): void => { list.sort((a, b) => b.z - a.z); };
 
 /** Numbers of the geometries of a part in the two batches, or -1. */
 type Ids = readonly [solid: number, glass: number];
@@ -165,8 +158,10 @@ export class VehicleRenderer {
   readonly object = new Group();
   readonly #textures: VehicleTextures;
   readonly #solid: BatchedMesh;
-  /** The shade on the road is in here too, because it lets the road show through. */
   readonly #glass: BatchedMesh;
+  /** One for each car, by its slot. */
+  readonly #shades: BatchedMesh;
+  readonly #shadeIds = new Map<ModelName, number>();
   readonly #shapes = new Map<ModelName, readonly LevelIds[]>();
   readonly #radii = new Map<ModelName, number>();
   readonly #boxes = new Map<ModelName, Map<string, Box3>>();
@@ -181,22 +176,34 @@ export class VehicleRenderer {
     this.#textures = { cars: createCarTexture(), plates: createPlates(), flakes: createFlakes(), dirt: createDirt(), cracks: createCracks() };
     this.#values = this.#textures.cars.image.data as Float32Array;
     const pieces = [...models.values()].flatMap((levels) => levels.flatMap((level) => [...level.values()]));
-    const batch = (kind: keyof Piece): BatchedMesh => {
-      const all = pieces.flatMap((piece) => piece[kind] ?? []);
+    const batch = (kind: string, all: readonly BufferGeometry[], instances: number): BatchedMesh => {
       const vertices = all.reduce((sum, geometry) => sum + geometry.getAttribute('position').count, 0);
       const corners = all.reduce((sum, geometry) => sum + (geometry.getIndex()?.count ?? 0), 0);
-      const mesh = new BatchedMesh(MAX_CARS * BLOCK, vertices, corners, new MeshBasicNodeMaterial());
+      const mesh = new BatchedMesh(instances, vertices, corners, new MeshBasicNodeMaterial());
       mesh.name = `vehicles-${kind}`;
       mesh.frustumCulled = false;
       mesh.receiveShadow = true;
       this.object.add(mesh);
       return mesh;
     };
-    [this.#solid, this.#glass] = [batch('solid'), batch('glass')];
+    const all = (kind: keyof Piece): BufferGeometry[] => pieces.flatMap((piece) => piece[kind] ?? []);
+    [this.#solid, this.#glass] = [batch('solid', all('solid'), MAX_CARS * BLOCK), batch('glass', all('glass'), MAX_CARS * BLOCK)];
+    // One shade does for all levels of detail.
+    const outlines = new Map<ModelName, BufferGeometry>();
+    for (const [model, [closest]] of models) {
+      const whole = closest?.get('whole')?.solid;
+      if (whole) outlines.set(model, shadeOf(whole));
+    }
+    this.#shades = batch('shade', [...outlines.values()], MAX_CARS);
+    this.#shades.renderOrder = SHADE_ORDER;
+    this.#shades.setCustomSort(byShape);
+    for (const [model, outline] of outlines) {
+      this.#shadeIds.set(model, this.#shades.addGeometry(outline));
+      outline.dispose();
+    }
     this.#solid.castShadow = true;
     this.#solid.setCustomSort(byShape);
-    const shades = new Set<number>();
-    this.#glass.setCustomSort(farFirst(shades));
+    this.#glass.setCustomSort(farFirst);
 
     for (const [model, levels] of models) {
       const wheel = levels[0]?.get('wheel')?.solid;
@@ -214,12 +221,8 @@ export class VehicleRenderer {
         box?.intersect(new Box3(new Vector3(-Infinity, Math.min(...up), Math.min(...along)), new Vector3(Infinity, Math.max(...up), Math.max(...along))));
       }
       this.#boxes.set(model, boxes);
-      // One shade does for all levels of detail.
-      const outline = levels[0]?.get('shade')?.glass;
-      const shade = outline ? this.#glass.addGeometry(outline) : -1;
-      if (shade >= 0) shades.add(this.#glass.getGeometryRangeAt(shade).indexStart);
       this.#shapes.set(model, levels.map((level) => new Map([...level].map(([name, { solid, glass }]): [string, Ids] =>
-        [name, name === 'shade' ? [-1, shade] : [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
+        [name, [solid ? this.#solid.addGeometry(solid) : -1, glass ? this.#glass.addGeometry(glass) : -1]]))));
     }
     for (const level of pieces) for (const geometry of [level.solid, level.glass]) geometry?.dispose();
     this.#solid.material = createBody(this.#textures, this.#solid, this.#crush);
@@ -227,6 +230,8 @@ export class VehicleRenderer {
     for (const mesh of [this.#solid, this.#glass]) {
       for (let i = 0; i < MAX_CARS * BLOCK; i++) mesh.setVisibleAt(mesh.addInstance(0), false);
     }
+    this.#shades.material = createShade();
+    for (let i = 0; i < MAX_CARS; i++) this.#shades.setVisibleAt(this.#shades.addInstance(0), false);
     for (let i = MAX_CARS - 1; i >= 0; i--) this.#free.push(i);
   }
 
@@ -242,6 +247,7 @@ export class VehicleRenderer {
       drawn.plate = lorry.plate;
       drawn.paint.copy(lorry.paint);
     }
+    this.#shades.setGeometryIdAt(slot, this.#shadeIds.get(vehicle.model) ?? 0);
     this.#drawn.set(vehicle, drawn);
     return drawn;
   }
@@ -252,6 +258,7 @@ export class VehicleRenderer {
     this.#drawn.delete(vehicle);
     this.#free.push(drawn.slot);
     for (let i = 0; i < BLOCK; i++) this.#hide(drawn.slot * BLOCK + i);
+    this.#shades.setVisibleAt(drawn.slot, false);
   }
 
   of(vehicle: Vehicle): VehicleLook | undefined {
@@ -277,7 +284,7 @@ export class VehicleRenderer {
 
   dispose(): void {
     this.object.removeFromParent();
-    for (const mesh of [this.#solid, this.#glass]) {
+    for (const mesh of [this.#solid, this.#glass, this.#shades]) {
       materialOf(mesh).dispose();
       mesh.dispose();
     }
@@ -340,7 +347,7 @@ export class VehicleRenderer {
       // Where the tyre stands, on the car.
       feet[i]?.copy(object.position).setY(object.position.y - drawn.radius);
     }
-    this.#shade(drawn, shapes.get('shade'), changed);
+    this.#shade(drawn);
     this.#describe(drawn, time);
   }
 
@@ -366,7 +373,7 @@ export class VehicleRenderer {
   }
 
   /** Lays the shade on the road, which is wherever the wheels stand. */
-  #shade({ vehicle, slot, matrix, look }: Drawn, shape: Ids | undefined, changed: boolean): void {
+  #shade({ vehicle, slot, matrix, look }: Drawn): void {
     const [frontLeft, frontRight, rearLeft, rearRight] = feet;
     if (!frontLeft || !frontRight || !rearLeft || !rearRight) return;
     // A motorbike leans, and the road does not.
@@ -374,13 +381,13 @@ export class VehicleRenderer {
     else right.addVectors(frontRight, rearRight).sub(frontLeft).sub(rearLeft).normalize();
     back.addVectors(rearLeft, rearRight).sub(frontLeft).sub(frontRight).normalize();
     up.crossVectors(back, right).normalize();
-    vector.addVectors(frontLeft, frontRight).add(rearLeft).add(rearRight).multiplyScalar(0.25).addScaledVector(up, LIFT);
-    // In the air it shrinks to nothing.
+    vector.addVectors(frontLeft, frontRight).add(rearLeft).add(rearRight).multiplyScalar(0.25);
+    // There is none in the air.
     let grounded = 0;
     for (const wheel of vehicle.wheels) if (wheel.grounded) grounded++;
     local.makeBasis(right, up, back).setPosition(vector);
-    if (grounded < 2) local.scale(vector.setScalar(1e-4));
-    this.#show(slot * BLOCK + SHADE, shape, world.multiplyMatrices(matrix, local), changed);
+    this.#shades.setVisibleAt(slot, grounded >= 2);
+    if (grounded >= 2) this.#shades.setMatrixAt(slot, world.multiplyMatrices(matrix, local));
   }
 
   /** Writes what the shader has to know about the car. */
