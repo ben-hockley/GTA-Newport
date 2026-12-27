@@ -1,4 +1,4 @@
-import { BufferAttribute, type BufferGeometry, DynamicDrawUsage, type Material, type Mesh } from 'three/webgpu';
+import { BufferAttribute, type BufferGeometry, type Material, type Mesh } from 'three/webgpu';
 
 /** Some of the triangles of a mesh. */
 export interface Range {
@@ -16,12 +16,15 @@ export class Chosen {
   readonly #index: BufferAttribute;
   /** By name. */
   readonly #ranges: ReadonlyMap<string, Range>;
+  /** What it draws now. */
+  #chosen: readonly string[] = [];
 
   constructor(mesh: Mesh<BufferGeometry, Material>, index: Uint32Array, ranges: ReadonlyMap<string, Range>) {
     this.mesh = mesh;
     this.#all = index;
     this.#ranges = ranges;
-    this.#index = new BufferAttribute(new Uint32Array(index.length), 1).setUsage(DynamicDrawUsage);
+    // Not marked as dynamic: three.js would then send all of it again for every pass, changed or not.
+    this.#index = new BufferAttribute(new Uint32Array(index.length), 1);
     mesh.geometry.setIndex(this.#index);
     // The choice is made here, not by the renderer.
     mesh.frustumCulled = false;
@@ -32,8 +35,11 @@ export class Chosen {
 
   /** `keys` names the pieces, as `ranges` does. */
   choose(keys: readonly string[]): void {
+    const known = keys.filter((key) => this.#ranges.has(key));
+    if (known.length === this.#chosen.length && known.every((key, i) => key === this.#chosen[i])) return;
+    this.#chosen = known;
     let count = 0;
-    for (const key of keys) {
+    for (const key of known) {
       const range = this.#ranges.get(key);
       if (!range) continue;
       (this.#index.array as Uint32Array).set(this.#all.subarray(range.start, range.start + range.count), count);
