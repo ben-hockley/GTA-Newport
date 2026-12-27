@@ -196,6 +196,8 @@ class VehicleShade extends MeshStandardNodeMaterial {
 const ABOVE = 0.08;
 /** How much light a usual road gives back. */
 const ROAD = 0.08;
+/** How rough it is in the rain. Any rougher and wet roads would stop mirroring things there, which shows as an edge. */
+const WET_ROAD = 0.25;
 
 export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: CrushTexture): MeshPhysicalNodeMaterial {
   const car = readCar(textures);
@@ -430,7 +432,7 @@ export function createShade(): MeshStandardNodeMaterial {
   material.movedNode = vec3(0);
   const at = attribute<'vec2'>('uv', 'vec2');
   // Softer at both ends: the road that a fast car leaves behind brightens over a few frames, and not at once.
-  const shade = smoothstep(-0.32, 0.3, at.x).mul(smoothstep(-0.32, 0.75, at.y)).mul(0.86);
+  const shade = smoothstep(-0.32, 0.3, at.x).mul(smoothstep(-0.32, 0.5, at.y)).mul(0.86);
   // It is flat and the ground is not, so on kerbs and crests some of it is below. It counts as `ABOVE` higher than it is,
   // at the same place on the screen, or it would end there in a hard line.
   const share = float(ABOVE).div(max(cameraPosition.y.sub(positionLocal.y), 0.01)).min(0.1);
@@ -440,7 +442,7 @@ export function createShade(): MeshStandardNodeMaterial {
   material.maskNode = shade.greaterThan(0.004);
   // Lit like a road, because the picture asks how much of the light here comes straight from the sun. Only black is drawn.
   material.colorNode = vec3(ROAD);
-  material.roughnessNode = mix(float(0.9), float(0.45), rainState.wetness);
+  material.roughnessNode = mix(float(0.9), float(WET_ROAD), rainState.wetness);
   material.outputNode = vec4(0, 0, 0, shade);
   material.mrtNode = mrt({ normal: vec4(0) });
   return material;
