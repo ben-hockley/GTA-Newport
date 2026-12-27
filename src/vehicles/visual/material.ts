@@ -193,7 +193,7 @@ class VehicleShade extends MeshStandardNodeMaterial {
 }
 
 /** Metres by which the ground may stick out of the shade. */
-const ABOVE = 0.08;
+const ABOVE = 0.16;
 /** How much light a usual road gives back. */
 const ROAD = 0.08;
 /** How rough it is in the rain. Any rougher and wet roads would stop mirroring things there, which shows as an edge. */

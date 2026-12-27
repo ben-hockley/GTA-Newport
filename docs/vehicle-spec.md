@@ -135,7 +135,7 @@ Lamps follow `vehicle.lights`.
 ## Things to know
 
 - **Reflections** are of the sky, with a made-up skyline that keeps the sides dark. Cars do not reflect the real street or each other.
-- **The shade under a car** is a flat sheet on the road. On kerbs and crests it can float or sink. Up to 8 cm of that does not show. It only darkens: it writes no depth, and counts as standing still. Otherwise the upscaler drags the road along with the car, which shows as a faint box around it (#166).
+- **The shade under a car** is a flat sheet on the road. On kerbs and crests it can float or sink. Up to 16 cm of that, a little more than a kerb, does not show. It only darkens: it writes no depth, and counts as standing still. Otherwise the upscaler drags the road along with the car, which shows as a faint box around it (#166).
 - **Glass writes its depth**, unlike most see-through things here. Otherwise the picture's ambient occlusion would speckle the seats behind it.
 - **Seats lean back**, so their tops are further to the rear than their cushions. People sit in them as `cabins.ts` says, so change both together.
 - **Seats and dashboards** are for looking in from outside. They are not detailed enough for a camera at the driver's eyes.
