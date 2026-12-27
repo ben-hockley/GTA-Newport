@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { compare } from '../../tools/bench/costs.ts';
 import { summarisePlay } from '../../tools/bench/play-report.ts';
 import { readProfile } from '../../tools/bench/profile.ts';
 import { readScenes } from '../../tools/bench/scenes.ts';
@@ -57,5 +58,18 @@ describe('readScenes', () => {
         expect(Math.hypot(x - (before?.x ?? Infinity), z - (before?.z ?? 0))).toBeLessThan(8);
       });
     }
+  });
+});
+
+describe('compare', () => {
+  const short = (frameMs: number, gpuMs: number | null = 10) => ({ frameMs, cpuMs: 5, gpuMs, gpuProcessMs: 1 });
+
+  it('says what is saved, and how steady the frame time was', () => {
+    const cost = compare('no-bloom', [short(40), short(42), short(44)], [short(36), short(38)]);
+    expect(cost).toMatchObject({ frameMs: 5, usualMs: 42, spreadMs: 4, cpuMs: 0, gpuMs: 0 });
+  });
+
+  it('leaves out the graphics card where it cannot be measured', () => {
+    expect(compare('no-bloom', [short(40, null)], [short(36)]).gpuMs).toBeNull();
   });
 });

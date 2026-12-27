@@ -51,6 +51,7 @@ The benchmark follows the route `streets`: over Newport Bridge, down High Street
 - `slowest` says what the slowest frames did: shaders that were compiled, parts of the city that arrived, and garbage that was collected.
 - `processorMs` is the time of a fixed piece of work before, between and after the scenes. If it changes, the laptop slowed down, not the game.
 - `--scene old-green-stand,old-green-drive --seconds 20` measures less. `--profile` adds the functions that take the most time.
+- `--costs all --scene old-green-stand` stands still and switches parts of the picture off and on again, one by one, to say what each costs. It takes about eight minutes per scene and time of day.
 
 ## Making a page work with both
 

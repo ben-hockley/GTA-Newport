@@ -9,6 +9,7 @@ import { message, parseTime, parseWeather } from '../shot/options.ts';
 import { serve } from '../shot/server.ts';
 import { git } from '../shot/worktree.ts';
 import { describeComputer } from './measure.ts';
+import { compare, type Cost, COSTS, setCost, shorten, type Short } from './costs.ts';
 import { goTo, installPad, play } from './play.ts';
 import { describePlay, type PlayResults, type ProcessSeconds, summarisePlay } from './play-report.ts';
 import { type FunctionTime, readProfile } from './profile.ts';
@@ -24,6 +25,8 @@ export interface PlayOptions {
   time: string | undefined;
   weather: string | undefined;
   profile: boolean;
+  /** Names of `COSTS` with commas, or `all`. */
+  costs: string | undefined;
 }
 
 /** By day and on a wet night, which is the hardest. */
@@ -64,6 +67,35 @@ async function measureScene(page: Page, session: CDPSession, scene: ReturnType<t
   return { results: summarisePlay(recording, processes), rescues, functions };
 }
 
+/** Seconds for one measurement of a cost, and for the picture to settle before it. */
+const [COST_SECONDS, SETTLE, SETTLE_SLOW] = [4, 0.7, 6];
+
+async function measureCosts(page: Page, session: CDPSession, wanted: string, dark: boolean): Promise<Cost[]> {
+  const names = wanted === 'all' ? Object.keys(COSTS).filter((name) => dark || COSTS[name]?.wet !== true) : wanted.split(',');
+  const measure = async (name: string, on: boolean): Promise<Short> => {
+    await page.evaluate(setCost, { name, on });
+    await page.waitForTimeout((pick(COSTS, 'cost', name).slow === true ? SETTLE_SLOW : SETTLE) * 1000);
+    const before = await processSeconds(session);
+    await page.evaluate(() => window.__watch?.start());
+    await page.waitForTimeout(COST_SECONDS * 1000);
+    const recording = await page.evaluate(() => window.__watch?.stop());
+    if (!recording) throw new Error('Nothing was recorded');
+    return shorten(recording, (await processSeconds(session)).gpu - before.gpu);
+  };
+  const costs: Cost[] = [];
+  for (const name of names) {
+    const usual = [await measure(name, false)];
+    const without = [await measure(name, true)];
+    usual.push(await measure(name, false));
+    without.push(await measure(name, true));
+    usual.push(await measure(name, false));
+    const cost = compare(name, usual, without);
+    costs.push(cost);
+    console.log(`  ${name.padEnd(22)} saves ${cost.frameMs.toFixed(1).padStart(5)} ms of ${cost.usualMs.toFixed(1)} (±${(cost.spreadMs / 2).toFixed(1)}): main thread ${cost.cpuMs.toFixed(1)}, graphics card ${cost.gpuMs?.toFixed(1) ?? '-'}, graphics process ${cost.gpuProcessMs.toFixed(1)}`);
+  }
+  return costs;
+}
+
 export async function playScenes(repo: string, launch: () => Promise<Browser>, options: PlayOptions): Promise<void> {
   const all = readScenes(repo);
   const names = options.names ?? Object.keys(all);
@@ -96,6 +128,13 @@ export async function playScenes(repo: string, launch: () => Promise<Browser>, o
         for (const [name, scene] of chosen) {
           const label = `${name} ${time} ${weather}`;
           try {
+            if (options.costs !== undefined) {
+              await page.evaluate(goTo, { ...scene, action: 'stand' as const });
+              await page.waitForTimeout(options.warmup * 1000);
+              console.log(label);
+              scenes.push({ scene: name, time, weather, costs: await measureCosts(page, session, options.costs, weather !== 'clear') });
+              continue;
+            }
             const measured = await measureScene(page, session, scene, options);
             scenes.push({ scene: name, time, weather, ...measured });
             console.log(describePlay(label, measured.results) + (measured.rescues > 0 ? `  (car put back ${String(measured.rescues)}x)` : ''));

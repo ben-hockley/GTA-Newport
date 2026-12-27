@@ -34,6 +34,8 @@ const HELP = `Measures the game's speed along a fixed camera route and saves JSO
 
   --scene <names>   Scenes from tools/bench/scenes.ts, with commas. Default: all of them
   --seconds <n>     Length of each scene. Default: 30
+  --costs <names>   Instead stands still and switches parts of the picture off one by one, to say what each
+                    costs. Names from tools/bench/costs.ts, with commas, or "all"
   --profile         Also records where the main thread spends its time, which slows it down a little
   --time, --weather Default: first 12:30 and clear, then 21:00 and heavyRain`;
 
@@ -65,6 +67,7 @@ async function main(): Promise<void> {
       size: { type: 'string', default: '1920x1080' },
       play: { type: 'boolean', default: false },
       scene: { type: 'string' },
+      costs: { type: 'string' },
       profile: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
@@ -84,6 +87,7 @@ async function main(): Promise<void> {
       time: values.time,
       weather: values.weather,
       profile: values.profile,
+      costs: values.costs,
     });
     return;
   }
