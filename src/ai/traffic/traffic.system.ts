@@ -22,7 +22,7 @@ import { Simulation, type Surroundings } from './simulation.ts';
 import type { Things } from './things.ts';
 
 /** Vehicles that drive about, by the graphics setting. */
-const LIMITS = { low: 36, medium: 60, high: 76 } as const;
+const LIMITS = { low: 18, medium: 30, high: 38 } as const;
 const SOLID = queryGroups('static');
 /** Metres from the camera within which drivers mind people. */
 const PEOPLE_REACH = 110;

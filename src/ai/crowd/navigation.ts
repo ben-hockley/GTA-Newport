@@ -195,6 +195,8 @@ export class Navigation {
   }
 
   dispose(): void {
+    // Parts of the map that are still on their way must not be added to a mesh that is gone.
+    this.#chunks.clear();
     this.crowd.destroy();
     this.#mesh.destroy();
   }

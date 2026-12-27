@@ -5,10 +5,10 @@ import type { Random } from './random.ts';
 
 /** People for each metre of pavement at the busiest time. */
 const BUSY: Readonly<Partial<Record<string, number>>> = {
-  centre: 0.11, riverfront: 0.06, stowhill: 0.028, pill: 0.03, docks: 0.008, maindee: 0.038,
-  ring: 0.003, spytty: 0.022, steelworks: 0.006, caerleon: 0.016, celtic: 0.012, tredegar: 0.012,
+  centre: 0.055, riverfront: 0.03, stowhill: 0.014, pill: 0.015, docks: 0.004, maindee: 0.019,
+  ring: 0.0015, spytty: 0.011, steelworks: 0.003, caerleon: 0.008, celtic: 0.006, tredegar: 0.006,
 };
-const ELSEWHERE = 0.012;
+const ELSEWHERE = 0.006;
 
 /** Share of the busiest time, by the hour. */
 const DAY: readonly (readonly [hour: number, share: number])[] = [

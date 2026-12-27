@@ -8,7 +8,7 @@ const EVERY = 18;
 
 /** Cars on 100 m of one lane in the middle of the day. */
 const BUSY: Readonly<Record<Road['class'], number>> = {
-  motorway: 1.7, trunk: 1.8, primary: 1.7, secondary: 1.3, residential: 0.45, service: 0.25, pedestrian: 0,
+  motorway: 0.85, trunk: 0.9, primary: 0.85, secondary: 0.65, residential: 0.225, service: 0.125, pedestrian: 0,
 };
 
 /** Multiplies it. */

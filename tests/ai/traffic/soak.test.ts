@@ -60,7 +60,7 @@ describe('half an hour of traffic', () => {
           `${String(freed.size)} pulled out of jams, longest wait ${longest.toFixed(0)} s, ${((100 * moving) / samples).toFixed(0)}% moving, ${(took / step).toFixed(3)} ms a step`,
       );
       town.dispose();
-      expect(population.driving).toBeGreaterThan(FULL ? 20 : 50);
+      expect(population.driving).toBeGreaterThan(FULL ? 10 : 25);
       // Less than one crash in five minutes, but the short run may have one: at that rate every third has. A pulled-out car does not count.
       expect(Math.max(met.size - freed.size, crashes)).toBeLessThanOrEqual(Math.max(1, MINUTES / 5));
       // Nobody waits for ever, and most cars are on the move.
