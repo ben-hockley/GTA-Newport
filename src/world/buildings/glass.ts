@@ -98,7 +98,9 @@ export function createGlass(): MeshPhysicalNodeMaterial {
   const tx = step(0, ray.x).mul(size.x).sub(start.x).div(ray.x);
   const ty = step(0, ray.y).mul(size.y).sub(start.y).div(ray.y);
   const tz = size.z.div(ray.z);
-  const reach = min(tx, min(ty, tz));
+  // Never in front of the glass. Some panes start a little below the floor of the room behind them. From eye level with that
+  // strip the sight line would meet the floor far in front of the window, where the daylight below grows without end.
+  const reach = min(tx, min(ty, tz)).max(0);
   const hit = vec3(start, 0).add(ray.mul(reach));
   const onBack = step(tz, min(tx, ty));
   const onFloor = step(ty, min(tx, tz)).mul(step(ray.y, 0));

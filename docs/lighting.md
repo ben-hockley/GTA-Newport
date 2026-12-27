@@ -53,10 +53,18 @@ lamps.remove(lamp);
 `glare` in `bounce.ts` holds how much to do about it. `Picture` sets it every frame.
 
 - **Sunlight on anything** mirrors at most 3 times white by day, and 0.9 times white on level ground and water. Lamps at night are left alone.
+- **The lacquer on vehicles** has the same limit of 3 times white. three keeps the light in a clear coat in `clearcoatSpecularDirect`, apart from the rest, so it needs its own line.
 - **Wet, level ground below a clear sky** mirrors 19 to 42% of the sky (`WET_SKY`), and less where buildings hide it. Below a grey sky, and at night, it mirrors all of it.
 - **Lit signs and windows** in wet ground are held to 1.7 times white and smeared upright (`smearReflections` in `reflections.ts`), or the single ray per pixel would leave ragged white patches.
 
-`BounceNode` changes `totalScatteringDielectric` of three's `PhysicalLightingModel`, which three does not document. Check it after updating three.
+A single pixel that is thousands of times brighter than white is enough to hide a building, because the upscaler enlarges it and bloom spreads it. Two things guard against that:
+
+- `Pipeline` counts nothing in the scene as brighter than 64 (`BRIGHTEST` in `pipeline.ts`). This is a safety net. It does not repair the material, which still shows as a bright patch.
+- A shader must not divide by, or raise to a power, something that can run away. The white disc over the Riverfront Theatre (#164) came from `glass.ts`: from eye level with the sill of a window, the room behind it was worked out as lying far in front of the glass, where its daylight grew without end.
+
+The software browser that takes shots draws such a pixel dark, so look for this on a real graphics card.
+
+`BounceNode` changes `totalScatteringDielectric` and `clearcoatSpecularDirect` of three's `PhysicalLightingModel`, which three does not document. Check them after updating three.
 
 ## Rules for materials
 
