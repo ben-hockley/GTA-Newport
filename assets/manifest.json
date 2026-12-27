@@ -6539,7 +6539,7 @@
       "author": "Voices from Google's recordings of English dialects (OpenSLR 83). Spoken by Chatterbox (Resemble AI, MIT); Welsh by Piper's bu_tts (Bangor University, CC-BY)",
       "output": "assets/audio/voices",
       "built": {
-        "key": "261624e785ff7ea2b85c177013f15287b44024b92693261cf75d49c83d942694",
+        "key": "31b6d1e5ac55bb09f6d80440e79d545b701819587bbd44d6c9890c6b5379d222",
         "files": [
           {
             "path": "assets/audio/voices/nan.bin",
@@ -6563,18 +6563,18 @@
           },
           {
             "path": "assets/audio/voices/grafter.bin",
-            "bytes": 558442,
-            "sha256": "35d9cfbe8f63dfdd2763b66bfaeddc270af4bf8f318b2025eed37b05031d0417"
+            "bytes": 548244,
+            "sha256": "3a418d5a79eb4c77039865da260932e0232f0b35ed7a539380857726f2abd78c"
           },
           {
             "path": "assets/audio/voices/mam.bin",
-            "bytes": 738512,
-            "sha256": "b7159de2d2bff2006b3abc22ecd6530348a9ca50e8e4341961a7cd3c1eab1f23"
+            "bytes": 724935,
+            "sha256": "a9a03edce3b63ede6cefa75f2afdbce062f25cf068cb400f6bd94f94f61b010d"
           },
           {
             "path": "assets/audio/voices/moaner.bin",
-            "bytes": 767936,
-            "sha256": "82b5d6f311aad3891eb9d83e91feded87750d4df2776b0131099396269fec9c5"
+            "bytes": 752983,
+            "sha256": "72dbacaa275216ced5f5b8171a095696e2f04384ca9f535b25eccaad7368b3bd"
           },
           {
             "path": "assets/audio/voices/gossip.bin",
@@ -6583,8 +6583,8 @@
           },
           {
             "path": "assets/audio/voices/index.json",
-            "bytes": 40540,
-            "sha256": "aa79d24007ab593b9925253263d6a34d7aa966dc1da508df3ea714d7cf1deaa9"
+            "bytes": 40238,
+            "sha256": "35405365b5381db705b8b9fce3aab8ad1c5e404188172555ea40862bf7208102"
           }
         ]
       }

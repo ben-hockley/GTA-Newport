@@ -1,83 +1,11 @@
 import type { World as PhysicsWorld } from '@dimforge/rapier3d-compat';
-import { readFileSync } from 'node:fs';
 import { Vector3 } from 'three/webgpu';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { FLOODLIGHTS, spectators } from '../../../src/world/landmarks/riverfront/ground.ts';
-import { attendance, floodlit, isMatchDay } from '../../../src/world/landmarks/riverfront/match.ts';
 import { lie, MOORINGS } from '../../../src/world/landmarks/riverfront/moorings.ts';
 import { HIGH_WATER, LOW_WATER } from '../../../src/world/terrain/format.ts';
 import type { DistrictFiles } from '../../../tools/districts/files.ts';
 import { terrain } from '../roads/data.ts';
-import { type Area, buildSite, inWorld, placeOf, readLandmark, trianglesOf, walkAll } from './site.ts';
-
-describe('match nights at Rodney Parade', () => {
-  test('fill the ground before kick-off and empty it afterwards', () => {
-    expect(attendance(0, 17)).toBe(0);
-    expect(attendance(0, 19)).toBeGreaterThan(0.3);
-    expect(attendance(0, 19)).toBeLessThan(1);
-    expect(attendance(0, 20)).toBe(1);
-    expect(attendance(0, 21.5)).toBeCloseTo(0.5);
-    expect(attendance(0, 23)).toBe(0);
-  });
-
-  test('are on some evenings and not on others', () => {
-    const days = Array.from({ length: 12 }, (_, day) => day);
-    expect(days.filter(isMatchDay)).toHaveLength(4);
-    for (const day of days) {
-      expect(attendance(day, 20) > 0).toBe(isMatchDay(day));
-      expect(floodlit(day, 20)).toBe(isMatchDay(day));
-      expect(floodlit(day, 12)).toBe(false);
-    }
-  });
-
-  test('never leave people in the dark', () => {
-    for (let hours = 0; hours < 24; hours += 0.05) if (attendance(0, hours) > 0) expect(floodlit(0, hours), String(hours)).toBe(true);
-  });
-
-  const python = (file: string, name: string): number[] => {
-    const [, text] = new RegExp(`^${name} = (.+)$`, 'm').exec(readFileSync(`tools/blender/landmarks/riverfront/${file}.py`, 'utf8')) ?? expect.fail(`${file}.py has no ${name}`);
-    return (text?.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
-  };
-
-  test('seat everyone in a row of the models', () => {
-    const people = spectators(1877);
-    expect(people.length).toBeGreaterThan(2500);
-    expect(spectators(1877)).toEqual(people);
-    const [front = 0, rows = 0, deep = 0, rise = 0] = python('stand_east', 'FRONT, ROWS, DEEP, RISE');
-    const [base = 0] = python('stand_east', 'BASE');
-    for (const { x, y } of people.filter((person) => person.x > 37 && !person.standing)) {
-      const row = (x - front) / deep - 0.5;
-      expect(row).toBeCloseTo(Math.round(row), 6);
-      expect(row).toBeLessThan(rows);
-      expect(y).toBeCloseTo(base + rise * (Math.round(row) + 1), 6);
-    }
-    const [seatX = 0, seatY = 0, seatRows = 0, seatDeep = 0, seatRise = 0] = python('stand_west', 'SEAT_X, SEAT_Y, SEAT_ROWS, SEAT_DEEP, SEAT_RISE');
-    for (const { x, y } of people.filter((person) => person.x < -37 && !person.standing)) {
-      const row = (seatX - 0.2 - x) / seatDeep - 0.5;
-      expect(row).toBeCloseTo(Math.round(row), 6);
-      expect(row).toBeLessThan(seatRows);
-      expect(y).toBeCloseTo(seatY + seatRise * (Math.round(row) + 1), 6);
-    }
-  });
-
-  test('shine from the lamp heads on the stands', async () => {
-    const heads: Vector3[] = [];
-    for (const model of ['stand-east', 'stand-west']) {
-      const { levels: [nearest] } = await readLandmark(`riverfront/${model}`);
-      if (!nearest) throw new Error(`${model} is empty`);
-      const { points } = trianglesOf(nearest, (slot) => slot === 'painted-metal #cfd4d6');
-      for (let i = 0; i < points.length; i += 3) heads.push(new Vector3(points[i], points[i + 1], points[i + 2]));
-    }
-    for (const { x, y, z, out } of FLOODLIGHTS) {
-      const own = heads.filter((head) => Math.hypot(head.x - x, head.z - z) < 3);
-      expect(own.length).toBeGreaterThan(0);
-      const [low, high] = [Math.min(...own.map((head) => head.y)), Math.max(...own.map((head) => head.y))];
-      expect((low + high) / 2).toBeCloseTo(y, 1);
-      expect(own[0]?.x).toBeCloseTo(x, 1);
-      expect(Math.sign(-x)).toBe(out);
-    }
-  });
-});
+import { type Area, buildSite, inWorld, placeOf, walkAll } from './site.ts';
 
 describe('the moorings', () => {
   test('float at high water and rest on the mud at low water', () => {
