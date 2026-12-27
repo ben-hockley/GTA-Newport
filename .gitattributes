@@ -3,4 +3,5 @@
 *.bin binary
 *.ktx2 binary
 *.ogg binary
+*.webp binary
 *.wasm binary

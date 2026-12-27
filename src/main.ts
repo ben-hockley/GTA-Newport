@@ -8,9 +8,10 @@ import { Game } from './engine/game.ts';
 import { graphics } from './engine/graphics.ts';
 import { loadSystems, systems } from './engine/registry.ts';
 import { settings } from './engine/settings.ts';
-import { gameState } from './engine/state.ts';
+import { gameState, type GameState } from './engine/state.ts';
 import { clock } from './render/sky/clock.ts';
 import { holdWeather } from './render/weather/weather.system.ts';
+import { loadingScreen } from './ui/title/loading-screen.ts';
 import { streaming } from './world/streaming/index.ts';
 
 function find<T extends Element>(selector: string, type: new () => T): T {
@@ -61,6 +62,10 @@ function holdCamera({ camera: rig }: Game): (pose: CameraPose) => void {
   };
 }
 
+function nextFrame(): Promise<unknown> {
+  return new Promise(requestAnimationFrame);
+}
+
 async function start(canvas: HTMLCanvasElement): Promise<void> {
   graphics.renderer = await createRenderer(canvas);
   readGraphics();
@@ -85,12 +90,21 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
     },
     setWeather: holdWeather,
   });
+  // Drawing the first frame can take a while, and it is on the screen only when the next one begins.
+  await nextFrame();
+  await nextFrame();
+  loadingScreen.hide();
+  describe(gameState.current);
 }
 
 const status = find('#status', HTMLParagraphElement);
+/** An error message stays. */
+let failed = false;
 
 function showError(error: unknown): void {
   console.error(error);
+  failed = true;
+  loadingScreen.fail();
   status.textContent = error instanceof Error ? error.message : String(error);
   status.hidden = false;
 }
@@ -100,13 +114,16 @@ document.addEventListener('pointerlockchange', () => {
   status.hidden = document.pointerLockElement !== null;
 });
 
-gameState.onChange((state) => {
+/** Says in the corner what to do next. */
+function describe(state: GameState): void {
+  if (failed || loadingScreen.isUp) return;
   if (state === 'playing') {
     status.textContent = 'Click to play. W A S D to walk, Shift to run, Space to jump and climb.';
   } else if (state === 'paused') {
     status.textContent = 'Paused. Click the game or press Esc to carry on.';
   }
-});
+}
+gameState.onChange(describe);
 
 try {
   await start(find('#game', HTMLCanvasElement));
