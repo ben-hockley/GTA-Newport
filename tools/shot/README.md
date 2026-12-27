@@ -62,6 +62,7 @@ Call `exposeGame` from `tools/shot/expose.ts` once, after creating the renderer.
 | `ready` | Promise that resolves when the page has loaded and can be drawn |
 | `setTime(hours)`, `setWeather(weather)` | Resolve to `false` if the page has none |
 | `teleport({ position, target, fov })` | Holds the camera there until the next call |
+| `look({ position, target, fov })` | Moves the camera a little, for a flight of one call per frame. Nothing loads or starts afresh around it |
 | `step(n)` | Draws `n` frames |
 | `stats()` | Draw calls, triangles and memory of the latest frame |
 

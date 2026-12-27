@@ -79,6 +79,7 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
       const [x, , z] = pose.position;
       await Promise.all([streaming.arrive(x, z), crowd.arrive(x, z)]);
     },
+    look: hold,
     setTime: (hours) => {
       clock.set(hours);
     },
