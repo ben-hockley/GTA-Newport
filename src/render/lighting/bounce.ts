@@ -106,8 +106,7 @@ class BounceNode extends AnalyticLightNode<Bounce> {
       glint.divAssign(max(max(glint.r, glint.g), glint.b).div(glare.white.mul(most)).mul(glare.day).add(1));
     };
     limit(reflectedLight.directSpecular, mix(float(GLINT), float(GROUND_GLINT), level));
-    // The lacquer on a car is smoother than anything else, so one pixel of its mirrored sun would hold enough light for bloom
-    // to cover a bus with it.
+    // The lacquer on a car is smoother than anything else, so its mirrored sun can be thousands of times brighter than white.
     if (lightingModel.clearcoatSpecularDirect) limit(lightingModel.clearcoatSpecularDirect, float(GLINT));
 
     // Lights are handled in the order they were made, so by now the sun is counted.
