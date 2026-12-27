@@ -38,8 +38,13 @@ export async function measure({ poses, seconds, warmup }: Run): Promise<Samples>
       pose.position[axis] = from.position[axis] + (to.position[axis] - from.position[axis]) * t;
       pose.target[axis] = from.target[axis] + (to.target[axis] - from.target[axis]) * t;
     }
-    void game.teleport(pose);
+    game.look(pose);
   };
+
+  // Loads the start of the route. After that the camera flies, as moving there again in every frame would replace
+  // the whole crowd each time.
+  follow(0);
+  await game.teleport(pose);
 
   const pending: Promise<void>[] = [];
   await new Promise<void>((resolve) => {
