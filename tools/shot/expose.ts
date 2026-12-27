@@ -28,6 +28,11 @@ export interface GameHandle {
   setWeather(weather: Weather): Promise<boolean>;
   /** Holds the camera at the pose until the next call. Resolves to false if the camera is fixed. */
   teleport(pose: CameraPose): Promise<boolean>;
+  /**
+   * Moves the camera a little, for a flight of one call per frame. Unlike `teleport`, nothing loads or starts afresh
+   * around it. Pages without it teleport instead.
+   */
+  look(pose: CameraPose): void;
   /** Draws `count` frames. In a shot each is exactly 1/60 s; otherwise they take real time. */
   step(count: number): Promise<void>;
   stats(): FrameStats;
@@ -42,6 +47,7 @@ export interface GameHooks {
   setTime?: (hours: number) => unknown;
   setWeather?: (weather: Weather) => unknown;
   teleport?: (pose: CameraPose) => unknown;
+  look?: (pose: CameraPose) => void;
 }
 
 declare global {
@@ -65,6 +71,7 @@ export function exposeGame(hooks: GameHooks): void {
     setTime: (hours) => call(hooks.setTime, hours),
     setWeather: (weather) => call(hooks.setWeather, weather),
     teleport: (pose) => call(hooks.teleport, pose),
+    look: (pose) => void (hooks.look ?? hooks.teleport)?.(pose),
     async step(count) {
       if (window.__frames?.held) return window.__frames.step(count);
       for (let i = 0; i < count; i++) await new Promise(requestAnimationFrame);

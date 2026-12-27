@@ -28,6 +28,8 @@ describe('summarisePlay', () => {
 
   it('describes the slowest frame first', () => {
     expect(results.slowest[0]).toMatchObject({ ms: 200, compiled: ['brick'] });
+    expect(results.freezes).toBe(1);
+    expect(results.built).toEqual([{ atSeconds: 4.2, name: 'brick' }]);
   });
 });
 

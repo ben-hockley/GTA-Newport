@@ -26,6 +26,7 @@ import { mistTowards } from './height-fog.ts';
 import type { Quality } from './quality.ts';
 import { reflectionNoise, smearReflections, wetReflections } from './reflections.ts';
 import { ScreenPass } from './screen-pass.ts';
+import { Unseen } from './unseen.ts';
 import { Upscaler } from './upscaler.ts';
 import { sceneVelocity } from './velocity.ts';
 import { createView, updateView, type View } from './view.ts';
@@ -62,6 +63,7 @@ export class Pipeline {
   readonly #upscaler: Upscaler | undefined;
   readonly #setScale: (scale: number) => void;
   readonly #compile: () => Promise<void>;
+  readonly #unseen = new Unseen();
   readonly #used: { dispose(): void }[] = [];
   readonly #lastPosition = new Vector3(Infinity);
   #lastExposure = 0;
@@ -158,8 +160,8 @@ export class Pipeline {
   }
 
   /**
-   * Compiles the shaders of everything in the scene in the background, in view or not. Without it the game stops
-   * for a moment when something new comes into view.
+   * Compiles the shaders of everything in the scene in the background, in view or not, and of what is still hidden.
+   * Without it the game stops for a moment when something new comes into view.
    */
   async prepare(): Promise<void> {
     const culled: Object3D[] = [];
@@ -169,7 +171,7 @@ export class Pipeline {
       culled.push(object);
     });
     // three lists what to compile before it first waits, so culling is back on before the next frame.
-    const compiled = this.#compile();
+    const compiled = this.#unseen.show(this.#parts.scene, this.#compile);
     for (const object of culled) object.frustumCulled = true;
     await compiled;
   }

@@ -3,6 +3,7 @@ import type { Recording } from './watch.ts';
 
 /** The owner's limit: nearly every frame must be faster than 20 fps. */
 const SLOW_MS = 50;
+const FREEZE_MS = 100;
 const SLOWEST_SHOWN = 12;
 const PARTS_SHOWN = 14;
 
@@ -38,6 +39,10 @@ export interface PlayResults {
   uploads: Record<string, number>;
   systems: Record<string, number>;
   passes: Record<string, number>;
+  /** Frames that took over a tenth of a second. */
+  freezes: number;
+  /** Every shader that had to be built during play. Each can stop the game a little later. */
+  built: { atSeconds: number; name: string }[];
   slowest: { atSeconds: number; ms: number; cpu: number; draw: number; compiled: string[]; chunks: number; collected: boolean }[];
 }
 
@@ -81,6 +86,8 @@ export function summarisePlay(recording: Recording, processes: ProcessSeconds): 
     uploads: largest(uploads, frames.length),
     systems: largest(systems, frames.length),
     passes: timed > 0 ? largest(passes, timed) : {},
+    freezes: times.filter((ms) => ms > FREEZE_MS).length,
+    built: placed.flatMap(({ atSeconds, compiled }) => compiled.map((name) => ({ atSeconds, name }))),
     slowest: placed.toSorted((a, b) => b.ms - a.ms).slice(0, SLOWEST_SHOWN).map(({ atSeconds, ms, cpu, draw, compiled, chunks, collected }) =>
       ({ atSeconds, ms: round(ms, 1), cpu: round(cpu, 1), draw: round(draw, 1), compiled, chunks, collected })),
   };
@@ -89,5 +96,5 @@ export function summarisePlay(recording: Recording, processes: ProcessSeconds): 
 /** One line per scene, for the console. */
 export function describePlay(name: string, results: PlayResults): string {
   const gpu = results.gpuBusyMs === null ? '-' : results.gpuBusyMs.toFixed(1);
-  return `${name.padEnd(34)} ${results.averageFps.toFixed(1).padStart(5)} fps  ${results.above20Fps.toFixed(0).padStart(3)}% above 20 fps  main thread ${results.cpuMs.toFixed(1)} ms  graphics card ${gpu} ms  graphics process ${results.gpuProcessMs.toFixed(1)} ms  ${String(results.drawCalls.average)} draw calls`;
+  return `${name.padEnd(34)} ${results.averageFps.toFixed(1).padStart(5)} fps  ${results.above20Fps.toFixed(0).padStart(3)}% above 20 fps  main thread ${results.cpuMs.toFixed(1)} ms  graphics card ${gpu} ms  graphics process ${results.gpuProcessMs.toFixed(1)} ms  ${String(results.drawCalls.average)} draw calls  ${String(results.freezes)} freezes  ${String(results.built.length)} shaders built`;
 }

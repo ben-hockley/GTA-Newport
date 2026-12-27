@@ -91,4 +91,4 @@ Measured on the reference laptop on 23 December 2026, on battery, at 1920x1080. 
 
 On `/dev/lighting` in heavy rain, the first trip along the street has 1% lows of 7 to 9 fps because of those pauses. The second has 48 to 57 fps. On High the second trip averages 54 fps with 1% lows of 33 to 37.
 
-`Picture.prepare()` compiles the shaders of everything in the scene in the background, in view or not. The game calls it after every `chunkLoaded`. Something whose shaders are not ready yet is left out of the picture until they are.
+`Picture.prepare()` compiles the shaders of everything in the scene in the background, in view or not, and of one hidden thing of each kind (`unseen.ts`). The game calls it after every `chunkLoaded`. Something whose shaders are not ready yet is left out of the picture until they are.
