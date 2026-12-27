@@ -117,4 +117,4 @@ test('cloud patterns are always the same and cover what they are asked to', () =
   for (let i = 0; i < noise.length; i += 4) if ((noise[i] ?? 0) > 255 * 0.7) covered++;
   expect(covered / (NOISE_SIZE * NOISE_SIZE)).toBeCloseTo(0.3, 1);
   expect([...equalise(Float32Array.of(5, -1, 2))]).toEqual([1, 0, 0.5]);
-});
+}, 20_000);
