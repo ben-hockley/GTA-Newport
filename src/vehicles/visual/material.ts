@@ -1,7 +1,7 @@
 /**
- * The materials that draw every vehicle: one for what is solid and one for glass. A third lays shade on the road below. What a surface is made of, and
- * which lamp it belongs to, is stored in each vertex. What differs from car to car is in a small texture with a
- * column per car.
+ * The materials that draw every vehicle: one for what is solid, one for glass and one for the shade on the road below.
+ * What a surface is made of, and which lamp it belongs to, is stored in each vertex. What differs from car to car is in
+ * a small texture with a column per car.
  *
  * `positionGeometry` is the place on the car, in metres, because the batch moves the vertices afterwards.
  */
