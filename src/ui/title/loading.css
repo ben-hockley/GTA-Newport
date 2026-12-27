@@ -1,0 +1,75 @@
+/* Linked from index.html, so that the page is dark before any script runs. */
+body.loading { background: #000; cursor: progress; }
+
+.loading-screen {
+  /* The pictures are 16:9. They lose up to 4% of their height or 13% of their width to fill the
+     window; beyond that, blurred edges fill the rest, so that no head or logo is cut off. */
+  --height: min(max(100vh, 100vw * 9 / 16), 104vh, 115vw * 9 / 16);
+  --width: calc(var(--height) * 16 / 9);
+  --left: max(0px, (100vw - var(--width)) / 2);
+  --over: calc(100vh - var(--height));
+  /* Most of what is lost comes off the top: the logo is close to the bottom. */
+  --bottom: max(var(--over) / 2, var(--over) * 0.28);
+  position: fixed;
+  inset: 0;
+  /* Above everything that the game adds to the page. */
+  z-index: 3000;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+.loading-screen.loading-done { opacity: 0; transition: opacity 0.7s; }
+.loading-screen img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Isolated, or the piled pictures of one would mix with those of the other. */
+.loading-frame, .loading-edges { position: absolute; isolation: isolate; opacity: 0; transition: opacity 0.5s; }
+.loading-shown :is(.loading-frame, .loading-edges) { opacity: 1; }
+.loading-edges { inset: 0; }
+.loading-frame {
+  --soft-x: min(var(--left), 5vw);
+  --soft-y: clamp(0px, var(--bottom), 5vh);
+  left: var(--left);
+  bottom: var(--bottom);
+  width: var(--width);
+  height: var(--height);
+  overflow: hidden;
+  mask:
+    linear-gradient(to right, transparent, #000 var(--soft-x), #000 calc(100% - var(--soft-x)), transparent),
+    linear-gradient(transparent, #000 var(--soft-y), #000 calc(100% - var(--soft-y)), transparent);
+  mask-composite: intersect;
+}
+/* Something dark behind the word in the corner. */
+.loading-screen::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44vh;
+  height: 26vh;
+  background: radial-gradient(farthest-side at 100% 100%, rgb(0 0 0 / 80%), rgb(0 0 0 / 55%) 45%, transparent);
+  content: '';
+}
+/* Zooms about the logo, which therefore stays where it is. */
+.loading-frame img { transform-origin: 2.4% 96%; will-change: opacity, transform; }
+
+/* The message in the corner. What went wrong is said on top of the picture too. */
+body:has(.loading-screen) #status { z-index: 3001; }
+.loading #status {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0;
+  background: none;
+  font: 600 clamp(18px, 2.4vh, 40px) / 1.2 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+  text-shadow: 0 0 4px #000, 0 1px 12px #000;
+}
+.loading #status::after {
+  width: 1em;
+  height: 1em;
+  border: 0.16em solid rgb(255 255 255 / 30%);
+  border-top-color: #f0a30a;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 3px #000);
+  animation: loading-turn 0.9s linear infinite;
+  content: '';
+}
+@keyframes loading-turn { to { transform: rotate(1turn); } }
