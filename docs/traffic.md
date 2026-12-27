@@ -18,9 +18,11 @@
 
 ## How many, and where
 
-`target` is the number that the roads within 280 m should have at that hour, up to the limit of the graphics preset: 36 on Low, 60 on Medium and 76 on High. Main roads have their rush at 8 and at 17:30, and streets are busiest in the afternoon. At 3 at night there are few. The mix of vehicles comes from `vehicles` in `data/map/districts.json`. `data/vehicle-spawns.json` says which models stand for each kind and for the cars at the kerb, and how often: numbers are shares of their list. A model that is in no list, like the police car, never appears by itself. there is, see `models.ts`.
+`target` is the number that the roads within 280 m should have at that hour, up to the limit of the graphics preset: 18 on Low, 30 on Medium and 38 on High. Main roads have their rush at 8 and at 17:30, and streets are busiest in the afternoon. At 3 at night there are few. The mix of vehicles comes from `vehicles` in `data/map/districts.json`. `data/vehicle-spawns.json` says which models stand for each kind and for the cars at the kerb, and how often: numbers are shares of their list. A model that is in no list, like the police car, never appears by itself. there is, see `models.ts`.
 
-The vehicle renderer draws 128 vehicles, and about 60 of them are parked in the city centre. So there the traffic has 62 places for everything it adds, also on High, and fills few bays of its own.
+The vehicle renderer draws 128 vehicles, and about 60 of them are parked in the city centre. So there the traffic has 62 places for everything it adds, also on High, and fills few bays of its own: it keeps two places for each car that may drive (`KEPT` in `population.ts`).
+
+`BUSY` in `demand.ts` says how many cars belong on 100 m of a lane. To change how full the streets look, change that and the limits (`LIMITS` in `traffic.system.ts`) together: a lower limit alone only makes the circle smaller.
 
 When there would be more cars than the limit, the circle gets smaller instead of the streets emptier. When many wait for long, fewer new ones come.
 
@@ -39,7 +41,7 @@ Within about 55 m of the player, more when they drive fast, cars have full physi
 - Motorbikes ride like cars, in the middle of their lane. Their riders wear a helmet and can be seen from about 100 m, because nothing hides that a bike is empty (`IN_THE_OPEN` in `drivers.ts`). A paramedic drives the ambulance, which is out as an ordinary vehicle: it does not hurry or answer calls.
 - A lorry with a trailer counts as one long vehicle that is longer behind its middle than in front (`back` in `models.ts`). A trailer that comes to stand across the road, such as after a jackknife, counts by itself as soon as its lorry is off its line.
 
-A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of trying to get round the same thing, it follows its line without physics for a few seconds, past whatever holds it up. It does so at walking pace, because people may stand there. This is the last resort: in a quarter of an hour of rush hour at Old Green it happens to about ten cars, and to more when the roundabout locks up.
+A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of trying to get round the same thing, it follows its line without physics for a few seconds, past whatever holds it up. It does so at walking pace, because people may stand there. This is the last resort: in half an hour of rush hour at Old Green it happened to one car.
 
 ## What others can use
 

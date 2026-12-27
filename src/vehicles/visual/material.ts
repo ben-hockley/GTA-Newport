@@ -1,15 +1,15 @@
 /**
- * The two materials that draw every vehicle: one for what is solid and one for glass. What a surface is made of, and
- * which lamp it belongs to, is stored in each vertex. What differs from car to car is in a small texture with a
- * column per car.
+ * The materials that draw every vehicle: one for what is solid, one for glass and one for the shade on the road below.
+ * What a surface is made of, and which lamp it belongs to, is stored in each vertex. What differs from car to car is in
+ * a small texture with a column per car.
  *
  * `positionGeometry` is the place on the car, in metres, because the batch moves the vertices afterwards.
  */
 import {
-  abs, atan, attribute, batchIndirectIndex, cameraViewMatrix, cross, dFdx, dFdy, dot, float, floor, Fn, fract, fwidth, If, int, ivec2, max, min, mix, mod, normalGeometry, normalize, normalView,
-  positionGeometry, positionView, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
+  abs, atan, attribute, batchIndirectIndex, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cross, dFdx, dFdy, dot, float, floor, Fn, fract, fwidth, If, int, ivec2, max, min, mix, mod, mrt, normalGeometry, normalize, normalView,
+  positionGeometry, positionLocal, positionView, positionViewDirection, positionWorld, pow, select, sin, smoothstep, step, texture, textureLoad, uint, uniformArray, varying, vec2, vec3, vec4,
 } from 'three/tsl';
-import { AddEquation, type BatchedMesh, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector3, Vector4 } from 'three/webgpu';
+import { AddEquation, type BatchedMesh, CustomBlending, type DataTexture, MeshPhysicalNodeMaterial, MeshStandardNodeMaterial, type Node, OneFactor, OneMinusSrcAlphaFactor, type Texture, Vector3, Vector4 } from 'three/webgpu';
 import { rainState, roofAt, trickles } from '../../engine/rain.ts';
 import { type Bent, bend, type CrushTexture } from './bent.ts';
 import { LOOSE } from './catalogue.ts';
@@ -21,9 +21,9 @@ type Vec2 = Node<'vec2'>;
 type Vec3 = Node<'vec3'>;
 type Vec4 = Node<'vec4'>;
 
-/** Instances that each car has in a batch. The wheels are the last four before the padding. */
-export const BLOCK = 18;
-export const [STEER, FIRST_WHEEL, SHADE] = [1 + LOOSE.length, 2 + LOOSE.length, 6 + LOOSE.length];
+export const [STEER, FIRST_WHEEL] = [1 + LOOSE.length, 2 + LOOSE.length];
+/** Instances that each car has in a batch. The wheels are the last four. */
+export const BLOCK = FIRST_WHEEL + 4;
 /** Rows of the texture with what each car looks like. */
 export const ROW = { paint: 0, lamps: 1, signals: 2, rest: 3, wear: 4, box: 5 } as const;
 export const CAR_ROWS = 6;
@@ -90,7 +90,6 @@ const LOOK: Readonly<Record<Slot, SlotLook>> = {
   'led': { colour: [0.006, 0.006, 0.006], roughness: 0.15, coat: 1 },
   'glass': { colour: [0, 0, 0], roughness: 0.04 },
   'lens': { colour: [0, 0, 0], roughness: 0.08 },
-  'shade': { colour: [0, 0, 0], roughness: 1 },
 };
 const surfaces = uniformArray<'vec4'>(SLOTS.map((name) => new Vector4(...LOOK[name].colour, LOOK[name].dust ?? 0)));
 const finishes = uniformArray<'vec4'>(SLOTS.map((name) => new Vector4(LOOK[name].roughness, LOOK[name].metalness ?? 0, LOOK[name].coat ?? 0, 0)));
@@ -187,6 +186,18 @@ class VehicleMaterial extends MeshPhysicalNodeMaterial {
   /** For `src/render/pipeline/velocity.ts`. */
   movedNode: Vec3 | undefined;
 }
+
+class VehicleShade extends MeshStandardNodeMaterial {
+  /** As above. */
+  movedNode: Vec3 | undefined;
+}
+
+/** Metres by which the ground may stick out of the shade. */
+const ABOVE = 0.16;
+/** How much light a usual road gives back. */
+const ROAD = 0.08;
+/** How rough it is in the rain. Any rougher and wet roads would stop mirroring things there, which shows as an edge. */
+const WET_ROAD = 0.25;
 
 export function createBody(textures: VehicleTextures, mesh: BatchedMesh, crush: CrushTexture): MeshPhysicalNodeMaterial {
   const car = readCar(textures);
@@ -380,10 +391,7 @@ export function createGlass(textures: VehicleTextures, mesh: BatchedMesh, crush:
   material.blendSrc = OneFactor;
   material.blendDst = OneMinusSrcAlphaFactor;
   const facing = max(dot(normalView, positionViewDirection), 0.02);
-  const isShade = slotIs(slot, 'shade');
-  // The road under a car sees little of the sky. `uv` is metres from the edge of the car, inwards.
   const at = attribute<'vec2'>('uv', 'vec2');
-  const shade = smoothstep(-0.32, 0.3, at.x).mul(smoothstep(-0.32, 0.3, at.y)).mul(0.86);
   // Two surfaces reflect, and tinted glass swallows about a third.
   const fresnel = facing.oneMinus().pow(5).mul(0.9).add(0.06);
   const tint = mix(float(0.34), float(0.05), isLens);
@@ -400,15 +408,42 @@ export function createGlass(textures: VehicleTextures, mesh: BatchedMesh, crush:
   const splinters = smoothstep(0.8, 0.83, max(abs(at.x), abs(at.y)).add(crack.g.sub(0.5).mul(0.34)));
   const broken = working(car).oneMinus().mul(isLens);
   const left = mix(float(1), splinters, step(1.5, state)).mul(broken.mul(step(0.35, crack.g)).oneMinus());
-  const smoked = car.wear.w.mul(isShade.oneMinus());
+  const smoked = car.wear.w;
   material.maskNode = left.greaterThan(0.5);
   const milk = cracked.add(broken.mul(crack.r).mul(0.8));
-  material.colorNode = vec4(vec3(0.2, 0.19, 0.17).mul(film).add(vec3(0.0015, 0.003, 0.0025).mul(wiped)).add(vec3(0.3, 0.33, 0.33).mul(milk)).mul(isShade.oneMinus()).mul(smoked.oneMinus()), 1);
-  material.opacityNode = mix(max(max(tint.add(film), fresnel).add(water.mul(0.12)).add(milk.mul(0.7)), smoked.mul(0.9)).clamp(0, 1), shade, isShade);
-  material.specularIntensityNode = openness(surface).mul(isShade.oneMinus()).mul(smoked.mul(0.7).oneMinus());
+  material.colorNode = vec4(vec3(0.2, 0.19, 0.17).mul(film).add(vec3(0.0015, 0.003, 0.0025).mul(wiped)).add(vec3(0.3, 0.33, 0.33).mul(milk)).mul(smoked.oneMinus()), 1);
+  material.opacityNode = max(max(tint.add(film), fresnel).add(water.mul(0.12)).add(milk.mul(0.7)), smoked.mul(0.9)).clamp(0, 1);
+  material.specularIntensityNode = openness(surface).mul(smoked.mul(0.7).oneMinus());
   material.roughnessNode = float(0.035).add(film.mul(1.2));
   material.metalnessNode = float(0);
   material.ior = 1.7;
   material.normalNode = surface;
+  return material;
+}
+
+/**
+ * Darkens the road under a car, which sees little of the sky. `uv` is metres from the edge of the car, inwards.
+ *
+ * The road has to stay the road for the steps after this one. If the sheet wrote its own depth and moved with the car,
+ * the upscaler would drag the road along with it: a rough patch that follows the car, with a dark line around it.
+ */
+export function createShade(): MeshStandardNodeMaterial {
+  const material = new VehicleShade({ name: 'vehicle-shade', transparent: true, depthWrite: false });
+  material.movedNode = vec3(0);
+  const at = attribute<'vec2'>('uv', 'vec2');
+  // Softer at both ends: the road that a fast car leaves behind brightens over a few frames, and not at once.
+  const shade = smoothstep(-0.32, 0.3, at.x).mul(smoothstep(-0.32, 0.5, at.y)).mul(0.86);
+  // It is flat and the ground is not, so on kerbs and crests some of it is below. It counts as `ABOVE` higher than it is,
+  // at the same place on the screen, or it would end there in a hard line.
+  const share = float(ABOVE).div(max(cameraPosition.y.sub(positionLocal.y), 0.01)).min(0.1);
+  const flat = cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(positionLocal, 1)).toVar();
+  const raised = cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(mix(positionLocal, cameraPosition, share), 1)).toVar();
+  material.vertexNode = vec4(flat.xy, raised.z.div(raised.w).mul(flat.w), flat.w);
+  material.maskNode = shade.greaterThan(0.004);
+  // Lit like a road, because the picture asks how much of the light here comes straight from the sun. Only black is drawn.
+  material.colorNode = vec3(ROAD);
+  material.roughnessNode = mix(float(0.9), float(WET_ROAD), rainState.wetness);
+  material.outputNode = vec4(0, 0, 0, shade);
+  material.mrtNode = mrt({ normal: vec4(0) });
   return material;
 }
