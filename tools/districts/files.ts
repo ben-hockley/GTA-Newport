@@ -9,6 +9,7 @@ import { alleys, siteOf } from '../../src/world/districts/site.ts';
 import type { Spots } from '../../src/world/districts/spots.ts';
 import { baysOf, buildStructures, type Built, carParkOutline, doorstepsOf } from '../../src/world/districts/structures.ts';
 import { bays as carParkBays, CAR_PARK } from '../../src/world/districts/car-park.ts';
+import type { Block } from '../../src/world/districts/works.ts';
 import { complete, type Doorstep, type Plan, type PlanFile, type Point } from '../../src/world/districts/types.ts';
 import { type LandmarkPlace, problemsOf } from '../../src/world/landmarks/places.ts';
 import type { Model } from '../../src/world/landmarks/read.ts';
@@ -65,6 +66,8 @@ const lines = (list: readonly object[]): string => list.length === 0 ? '[]\n' : 
 
 /** Kept free in front of a door: this far out, and this much on each side of it. */
 const DOORWAY = { out: 1.3, aside: 0.15 };
+/** The van, which is the largest vehicle that parks in a bay. */
+export const LARGEST = { length: 5.2, width: 1.96 };
 /** Nobody bumps into what is higher than this, or steps over what is lower. */
 const REACH = { low: 0.25, high: 2 };
 
@@ -82,6 +85,23 @@ const box = (x: number, z: number, [ax, az]: Point, along: number, out: number):
   [x - az * along + ax * out, z + ax * along + az * out],
 ];
 
+/** A block seen from above, and the heights of its foot and top. */
+function outlineOf({ x, y, z, hx, hy, hz, turn: [qx, qy, qz, qw] }: Block): { corners: Point[]; low: number; high: number } {
+  // The three half axes of the block, turned.
+  const axis = (ax: number, ay: number, az: number): [number, number, number] => {
+    const [tx, ty, tz] = [2 * (qy * az - qz * ay), 2 * (qz * ax - qx * az), 2 * (qx * ay - qy * ax)];
+    return [ax + qw * tx + qy * tz - qz * ty, ay + qw * ty + qz * tx - qx * tz, az + qw * tz + qx * ty - qy * tx];
+  };
+  const [a, b, c] = [axis(hx, 0, 0), axis(0, hy, 0), axis(0, 0, hz)];
+  const rise = Math.abs(a[1]) + Math.abs(b[1]) + Math.abs(c[1]);
+  const corners = ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([i, j]): Point => {
+    // Upright pieces that lean are wider than their foot.
+    const lean = Math.hypot(b[0], b[2]) > 0.05 ? 1 : 0;
+    return [x + a[0] * i + c[0] * j + b[0] * lean * i, z + a[2] * i + c[2] * j + b[2] * lean * j];
+  });
+  return { corners, low: y - rise, high: y + rise };
+}
+
 /** Everything at street level that a prop must keep out of. */
 function obstacles(plan: Plan, layout: Layout, { works }: Built, ground: Ground): Obstacle[] {
   const found: Obstacle[] = plan.reserved.map(({ id, corners }) => ({ what: id, corners }));
@@ -89,21 +109,10 @@ function obstacles(plan: Plan, layout: Layout, { works }: Built, ground: Ground)
     for (const { corners } of footprints(plot)) found.push({ what: id, corners });
     for (const { x, z, outX, outZ, width } of doors) found.push({ what: `a door of ${id}`, corners: box(x, z, [outX, outZ], width / 2 + DOORWAY.aside, DOORWAY.out) });
   }
-  for (const { x, y, z, hx, hy, hz, turn: [qx, qy, qz, qw] } of works.blocks) {
-    // The three half axes of the block, turned.
-    const axis = (ax: number, ay: number, az: number): [number, number, number] => {
-      const [tx, ty, tz] = [2 * (qy * az - qz * ay), 2 * (qz * ax - qx * az), 2 * (qx * ay - qy * ax)];
-      return [ax + qw * tx + qy * tz - qz * ty, ay + qw * ty + qz * tx - qx * tz, az + qw * tz + qx * ty - qy * tx];
-    };
-    const [a, b, c] = [axis(hx, 0, 0), axis(0, hy, 0), axis(0, 0, hz)];
-    const rise = Math.abs(a[1]) + Math.abs(b[1]) + Math.abs(c[1]);
-    const floor = ground.heightAt(x, z);
-    if (y + rise < floor + REACH.low || y - rise > floor + REACH.high) continue;
-    const corners = ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([i, j]): Point => {
-      // Upright pieces that lean are wider than their foot.
-      const lean = Math.hypot(b[0], b[2]) > 0.05 ? 1 : 0;
-      return [x + a[0] * i + c[0] * j + b[0] * lean * i, z + a[2] * i + c[2] * j + b[2] * lean * j];
-    });
+  for (const block of works.blocks) {
+    const { corners, low, high } = outlineOf(block);
+    const floor = ground.heightAt(block.x, block.z);
+    if (high < floor + REACH.low || low > floor + REACH.high) continue;
     found.push({ what: 'the structures', corners });
   }
   return found;
@@ -175,8 +184,16 @@ function markSpots(plan: Plan, ground: Ground, layout: Layout, props: readonly P
 
   const { carPark } = plan;
   const deck = carPark && built.works.at([carPark.x, carPark.y, carPark.z], carPark.heading);
+  // Some of the car park's columns stand in a bay. Nobody parks there.
+  const blocks = deck ? built.works.blocks.map(outlineOf) : [];
+  const isClear = ({ x, y: height, z, nose }: ReturnType<typeof carParkBays>[number]): boolean => {
+    const at = deck?.world(x, height, z) ?? [x, height, z] as const;
+    const along: Point = deck?.heading(0, nose) ?? [0, nose];
+    const bay = box(at[0] - along[0] * (LARGEST.length / 2), at[2] - along[1] * (LARGEST.length / 2), along, LARGEST.width / 2, LARGEST.length);
+    return !blocks.some(({ corners, low, high }) => high > at[1] + REACH.low && low < at[1] + REACH.high && overlap(bay, corners) > 0);
+  };
   const parking: Spots['parking'] = [
-    ...(deck ? carParkBays() : []).map(({ x, y: height, z, nose, deck: level }): Spots['parking'][number] => {
+    ...(deck ? carParkBays().filter(isClear) : []).map(({ x, y: height, z, nose, deck: level }): Spots['parking'][number] => {
       const at = deck?.world(x, height, z) ?? [x, height, z];
       return { x: round(at[0]), y: round(at[1]), z: round(at[2]), heading: looking(...(deck?.heading(0, nose) ?? [0, nose])), where: 'car-park', deck: level };
     }),
