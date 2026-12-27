@@ -87,6 +87,16 @@ Leave an opening in the `gaps` of the row that the street comes out of. The game
 
 The builder leaves out what would stand on a road, in a building or in a reserved place, without a word. `open` keeps views and gates clear. All districts together have room for 40,000 props.
 
+### Parking
+
+A row of `parking` runs `from` one point `to` another through the middle of its bays, which are 2.5 m wide and 4.8 m long. Every bay must be a place where a van can stand level and leave:
+
+- Keep the row 2.8 m or more from walls, hedges and kerbs, at both ends of the cars. Cars park either way round.
+- Leave about 6 m in front of the row to turn in, and a way of at least 2.5 m wide to a road that traffic uses.
+- Keep it on one kind of ground. The edge of an `asphalt` zone can be a step.
+
+`npx vitest run tests/world/districts/parking.test.ts` looks at every bay of every district, those at the kerb and the vehicles in `data/vehicle-spawns.json`. It names each bad one and says what is wrong: something solid, a step, a slope over 9 degrees, a drop, or no way out. If you move a row, add it to `leaving.test.ts`, where a van drives out of it. The bays of the car park with a column in them are left out by the builder.
+
 ### Landmarks
 
 A model's name is its folder and file in `assets/landmarks/`: `centre/morgan` is `assets/landmarks/centre/morgan.glb`. A district can use another's models, and one model can stand in many places. `LandmarkPlace` in `src/world/landmarks/places.ts` explains the fields.
