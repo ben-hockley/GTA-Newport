@@ -43,6 +43,16 @@ The benchmark follows the route `streets`: over Newport Bridge, down High Street
 - `gpuMs` is `null` if the browser cannot measure it.
 - `--browser software` runs without a graphics card. It tests the tool only.
 
+`npm run bench -- --play` plays the game instead of flying past it: it stands and drives at Old Green, in Upper Dock Street and in Commercial Street, by day and at 21:00 in heavy rain, with sound, people, traffic and a car of its own. It takes about ten minutes, and the results go to `.shots/play-….json`.
+
+- `above20Fps` is the share of frames that took no more than 50 ms, in percent.
+- `systems` and `passes` say what each system on the main thread and each pass on the graphics card costs per frame, in milliseconds. `gpuProcessMs` is the processor time of Chrome's own graphics process, which can be the limit when neither of the others is.
+- `uploads` says which buffers send the most to the graphics card, in megabytes per frame.
+- `slowest` says what the slowest frames did: shaders that were compiled, parts of the city that arrived, and garbage that was collected.
+- `processorMs` is the time of a fixed piece of work before, between and after the scenes. If it changes, the laptop slowed down, not the game.
+- `--scene old-green-stand,old-green-drive --seconds 20` measures less. `--profile` adds the functions that take the most time.
+- `--costs all --scene old-green-stand` stands still and switches parts of the picture off and on again, one by one, to say what each costs. It takes about eight minutes per scene and time of day.
+
 ## Making a page work with both
 
 Call `exposeGame` from `tools/shot/expose.ts` once, after creating the renderer. It sets `window.__game`:
