@@ -41,7 +41,7 @@ Within about 55 m of the player, more when they drive fast, cars have full physi
 - Motorbikes ride like cars, in the middle of their lane. Their riders wear a helmet and can be seen from about 100 m, because nothing hides that a bike is empty (`IN_THE_OPEN` in `drivers.ts`). A paramedic drives the ambulance, which is out as an ordinary vehicle: it does not hurry or answer calls.
 - A lorry with a trailer counts as one long vehicle that is longer behind its middle than in front (`back` in `models.ts`). A trailer that comes to stand across the road, such as after a jackknife, counts by itself as soon as its lorry is off its line.
 
-A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of trying to get round the same thing, it follows its line without physics for a few seconds, past whatever holds it up. It does so at walking pace, because people may stand there. This is the last resort: in a quarter of an hour of rush hour at Old Green it happens to about ten cars, and to more when the roundabout locks up.
+A car that gets nowhere backs out and tries again. After 60 seconds, or 20 of trying to get round the same thing, it follows its line without physics for a few seconds, past whatever holds it up. It does so at walking pace, because people may stand there. This is the last resort: in half an hour of rush hour at Old Green it happened to one car.
 
 ## What others can use
 
