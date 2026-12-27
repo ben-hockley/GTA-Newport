@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { type BufferGeometry, Matrix4, Vector3 } from 'three/webgpu';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { BUMPERS, choosePaint, LOOKS, LOOSE, type ModelName, MODELS, OPENING } from '../../../src/vehicles/visual/catalogue.ts';
-import { BLOCK, FIRST_WHEEL } from '../../../src/vehicles/visual/material.ts';
+import { BLOCK, createShade, FIRST_WHEEL } from '../../../src/vehicles/visual/material.ts';
 import { type Level, LEVELS, readModel, SLOTS } from '../../../src/vehicles/visual/model.ts';
 import { canDraw, plateOf, PLATES, registration, SIGNS } from '../../../src/vehicles/visual/plates.ts';
 import { jointMatrix } from '../../../src/vehicles/visual/joints.ts';
@@ -42,7 +42,7 @@ describe.each(MODELS)('%s', (model) => {
   });
 
   it('has a joint for each part that opens, and the other way round', () => {
-    const parts = [...(models[model][0]?.keys() ?? [])].filter((name) => !['body', 'whole', 'steer', 'wheel', 'shade', ...BUMPERS].includes(name));
+    const parts = [...(models[model][0]?.keys() ?? [])].filter((name) => !['body', 'whole', 'steer', 'wheel', ...BUMPERS].includes(name));
     expect(parts.toSorted()).toEqual(Object.keys(LOOKS[model].joints).toSorted());
   });
 
@@ -92,8 +92,16 @@ describe('levels of detail', () => {
 
   it('leave room for every part of a car', () => {
     expect(1 + LOOSE.length).toBeLessThan(FIRST_WHEEL);
-    expect(FIRST_WHEEL + 4).toBeLessThan(BLOCK);
+    expect(FIRST_WHEEL + 4).toBe(BLOCK);
   });
+});
+
+it('the shade under a car leaves the road as it is for the upscaler, which would drag it along otherwise', () => {
+  const material = createShade() as ReturnType<typeof createShade> & { movedNode?: unknown };
+  expect(material.depthWrite).toBe(false);
+  // Without it, `sceneVelocity` takes the sheet to move with the car.
+  expect(material.movedNode).toBeDefined();
+  expect(material.mrtNode?.has('normal')).toBe(true);
 });
 
 describe('number plates', () => {

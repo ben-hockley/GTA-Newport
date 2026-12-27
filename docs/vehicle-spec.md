@@ -114,7 +114,7 @@ There are no textures in the file. `material.ts` gives each material its colour,
 
 ## How they are drawn
 
-All vehicles share two batches: solid parts and glass. Closed cars of one model at the same level of detail share a draw call, and so do their wheels. A car's parts are only drawn one by one while something on it is open. Up to 128 vehicles are drawn. Any beyond that are not.
+All vehicles share two batches: solid parts and glass. A third holds the shade on the road. Closed cars of one model at the same level of detail share a draw call, and so do their wheels. A car's parts are only drawn one by one while something on it is open. Up to 128 vehicles are drawn. Any beyond that are not.
 
 The game draws whatever `vehicles.spawn` makes, picks a colour, a plate and an amount of dirt for it, and gives it headlights that light the road. Code in `src/vehicles/` can change them:
 
@@ -135,7 +135,7 @@ Lamps follow `vehicle.lights`.
 ## Things to know
 
 - **Reflections** are of the sky, with a made-up skyline that keeps the sides dark. Cars do not reflect the real street or each other.
-- **The shade under a car** is a flat sheet on the road. On a sharp crest it can float or sink by a few centimetres.
+- **The shade under a car** is a flat sheet on the road. On kerbs and crests it can float or sink. Up to 16 cm of that, a little more than a kerb, does not show. It only darkens: it writes no depth, and counts as standing still. Otherwise the upscaler drags the road along with the car, which shows as a faint box around it (#166).
 - **Glass writes its depth**, unlike most see-through things here. Otherwise the picture's ambient occlusion would speckle the seats behind it.
 - **Seats lean back**, so their tops are further to the rear than their cushions. People sit in them as `cabins.ts` says, so change both together.
 - **Seats and dashboards** are for looking in from outside. They are not detailed enough for a camera at the driver's eyes.
