@@ -41,7 +41,6 @@
     "place": [
       {"text": "There's a wind off these docks would shave a sheep.", "near": "docks"},
       {"text": "I've done tea for a whole ship by here. Never again.", "near": "docks"},
-      {"text": "I'm only here for the pasties. Is it half time yet?", "near": "rodney"},
       {"text": "Platform two, they said. Then they said it to platform three.", "near": "station"},
       {"text": "Hold my hand by the pond! We're not doing that again.", "near": "belle"},
       {"text": "I came to the market for elastic. That was two hours ago.", "near": "market"}
