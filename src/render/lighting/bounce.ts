@@ -41,7 +41,11 @@ interface LightingContext {
   irradiance: Node<'vec3'>;
   reflectedLight: { directDiffuse: Node<'vec3'>; directSpecular: Node<'vec3'> };
   /** `PhysicalLightingModel` works out the share of the sky that a surface mirrors before it comes to the lights. */
-  lightingModel: { totalScatteringDielectric?: Node<'vec3'> | null };
+  lightingModel: {
+    totalScatteringDielectric?: Node<'vec3'> | null;
+    /** Lamps and the sun in a coat of lacquer, which three keeps apart from `directSpecular`. Only with `clearcoat`. */
+    clearcoatSpecularDirect?: Node<'vec3'> | null;
+  };
 }
 
 export class Bounce extends Light {
@@ -98,9 +102,13 @@ class BounceNode extends AnalyticLightNode<Bounce> {
     const { ambientOcclusion, irradiance, reflectedLight, lightingModel } = builder.context as LightingContext;
     // A low sun on wet ground, paving or the river would otherwise be hundreds of times brighter than white.
     const level = smoothstep(0.85, 0.97, normalWorld.y).toVar();
-    const glint = reflectedLight.directSpecular;
-    const most = glare.white.mul(mix(float(GLINT), float(GROUND_GLINT), level));
-    glint.divAssign(max(max(glint.r, glint.g), glint.b).div(most).mul(glare.day).add(1));
+    const limit = (glint: Node<'vec3'>, most: Node<'float'>): void => {
+      glint.divAssign(max(max(glint.r, glint.g), glint.b).div(glare.white.mul(most)).mul(glare.day).add(1));
+    };
+    limit(reflectedLight.directSpecular, mix(float(GLINT), float(GROUND_GLINT), level));
+    // The lacquer on a car is smoother than anything else, so one pixel of its mirrored sun would hold enough light for bloom
+    // to cover a bus with it.
+    if (lightingModel.clearcoatSpecularDirect) limit(lightingModel.clearcoatSpecularDirect, float(GLINT));
 
     // Lights are handled in the order they were made, so by now the sun is counted.
     directLight.assign(luminance(reflectedLight.directDiffuse.add(reflectedLight.directSpecular)));

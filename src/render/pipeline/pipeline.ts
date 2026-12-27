@@ -43,6 +43,11 @@ export interface PipelineParts {
 
 /** Bloom starts where the picture would be this much brighter than white. */
 const BLOOM_FROM = 1.15;
+/**
+ * Nothing in the scene counts as brighter than this. The sun's disc and beacons stay below it. One pixel that is
+ * thousands of times brighter than white would come out of the upscaler larger, and bloom would cover the view with it.
+ */
+const BRIGHTEST = 64;
 /** Further than this between two frames is a cut and not a movement, in metres. */
 const CUT = 12;
 
@@ -210,7 +215,7 @@ export class Pipeline {
     const inView = getViewPosition(at, raw, view.projectionInverse).toVar();
     const away = distance(inView, vec3(0)).toVar();
     const direct = extras.sample(at).w;
-    let colour: Node<'vec3'> = beauty.sample(at).rgb.toVar();
+    let colour: Node<'vec3'> = beauty.sample(at).rgb.min(BRIGHTEST).toVar();
     const glow = colour.r.max(colour.g).max(colour.b);
     // How much of the colour is the thing itself and not the haze in front of it.
     const clear = exp(away.mul(skyUniforms.haze).pow(2).negate());
