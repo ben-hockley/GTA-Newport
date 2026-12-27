@@ -1,7 +1,7 @@
 /** Starts browsers, and opens pages that have `window.__game`. */
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type Page } from 'playwright-core';
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
 import type { Weather } from '../../src/engine/events.ts';
 import './expose.ts';
 import { installFrames } from './frames.ts';
@@ -41,6 +41,8 @@ export interface PageOptions {
   /** Stops the clock and seeds `Math.random`. */
   frozen: boolean;
   seed: number;
+  /** Runs before the page opens, to add scripts of its own. They run after `installFrames`. */
+  prepare?: (context: BrowserContext) => Promise<void>;
 }
 
 export interface OpenPage {
@@ -63,7 +65,8 @@ export async function openGame(browser: Browser, options: PageOptions): Promise<
   });
 
   try {
-    await page.addInitScript(installFrames, { frozen: options.frozen, seed: options.seed });
+    await context.addInitScript(installFrames, { frozen: options.frozen, seed: options.seed });
+    await options.prepare?.(context);
     await page.goto(options.url);
     const start = Date.now();
     let failing: number | undefined;

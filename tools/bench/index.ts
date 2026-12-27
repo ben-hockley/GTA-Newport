@@ -10,6 +10,7 @@ import { message, parseCount, parseSize, parseTime, parseWeather } from '../shot
 import { serve } from '../shot/server.ts';
 import { git } from '../shot/worktree.ts';
 import { describeComputer, measure } from './measure.ts';
+import { playScenes } from './play-run.ts';
 import { summarise } from './report.ts';
 
 const HELP = `Measures the game's speed along a fixed camera route and saves JSON in .shots/
@@ -24,7 +25,17 @@ const HELP = `Measures the game's speed along a fixed camera route and saves JSO
   --page <path>     Page to open. Default: the game
   --time <hh:mm>    Time of day
   --weather <name>  See npm run shot -- --help
-  --size <w>x<h>    Default: 1920x1080`;
+  --size <w>x<h>    Default: 1920x1080
+
+  npm run bench -- --play
+
+  Plays the game in busy places instead of flying past them, with people, traffic and the player.
+  Says what each system and each pass on the graphics card costs, and what the slowest frames did.
+
+  --scene <names>   Scenes from tools/bench/scenes.ts, with commas. Default: all of them
+  --seconds <n>     Length of each scene. Default: 30
+  --profile         Also records where the main thread spends its time, which slows it down a little
+  --time, --weather Default: first 12:30 and clear, then 21:00 and heavyRain`;
 
 async function launch(name: string | undefined): Promise<Browser> {
   if (name === 'software') return launchSoftware();
@@ -52,6 +63,9 @@ async function main(): Promise<void> {
       time: { type: 'string' },
       weather: { type: 'string' },
       size: { type: 'string', default: '1920x1080' },
+      play: { type: 'boolean', default: false },
+      scene: { type: 'string' },
+      profile: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -60,6 +74,19 @@ async function main(): Promise<void> {
     return;
   }
   const repo = process.cwd();
+  if (values.play) {
+    await playScenes(repo, () => launch(values.browser), {
+      names: values.scene?.split(','),
+      seconds: values.seconds === undefined ? 30 : parseCount(values.seconds, 'seconds'),
+      warmup: parseCount(values.warmup, 'warmup'),
+      page: values.page,
+      size: parseSize(values.size),
+      time: values.time,
+      weather: values.weather,
+      profile: values.profile,
+    });
+    return;
+  }
   const route = pick(readCameras(repo).routes, 'route', values.route);
   const seconds = values.seconds === undefined ? route.seconds : parseCount(values.seconds, 'seconds');
   const warmup = parseCount(values.warmup, 'warmup');
