@@ -3,7 +3,7 @@ body.loading { background: #000; cursor: progress; }
 
 .loading-screen {
   /* The pictures are 16:9. They lose up to 4% of their height or 13% of their width to fill the
-     window; beyond that, blurred edges fill the rest, so that no head or logo is cut off. */
+     window; beyond that, blurred edges fill the rest, so that no face or logo is cut off. */
   --height: min(max(100vh, 100vw * 9 / 16), 104vh, 115vw * 9 / 16);
   --width: calc(var(--height) * 16 / 9);
   --left: max(0px, (100vw - var(--width)) / 2);
