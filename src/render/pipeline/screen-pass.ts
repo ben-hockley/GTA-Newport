@@ -36,6 +36,7 @@ export class ScreenPass extends Node<'vec4'> {
   readonly #output: TextureNode;
   #state: State | undefined;
   #blank = false;
+  #built = false;
 
   constructor(name: string, picture: Node, options: Options) {
     super('vec4');
@@ -58,12 +59,15 @@ export class ScreenPass extends Node<'vec4'> {
     this.#material.contextNode = context(sharedContext(builder));
     this.#material.fragmentNode = this.#picture;
     this.#material.needsUpdate = true;
+    this.#built = false;
     return this.#output;
   }
 
   override updateBefore({ renderer }: NodeFrame): undefined {
     if (!renderer) return;
-    const active = this.#options.active?.() ?? true;
+    // Drawn once even with nothing to do, so that its shader is there before it is needed.
+    const active = !this.#built || (this.#options.active?.() ?? true);
+    this.#built = true;
     renderer.getDrawingBufferSize(size);
     const scale = this.#options.scale();
     const [width, height] = [pixels(size.x, scale), pixels(size.y, scale)];

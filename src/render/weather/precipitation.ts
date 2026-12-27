@@ -11,6 +11,8 @@ import { Shelter } from './shelter.ts';
 
 /** Less rain than this is not worth drawing. */
 const TRACE = 0.02;
+/** By this frame the first people and cars have been drawn. */
+const PEOPLED = 10;
 /** Wind that carries the rain, in metres per second, east and south. The clouds go the same way. */
 const WINDS: Readonly<Record<Weather, readonly [number, number]>> = {
   clear: [0.8, -0.3], brokenCloud: [1.2, -0.5], overcast: [1.2, -0.5], drizzle: [1.1, -0.45],
@@ -32,6 +34,7 @@ export class Precipitation {
   readonly #wind = new Vector2(1.2, -0.5);
   readonly #remove: () => void;
   #seconds = 0;
+  #frames = 0;
   #storm = 0;
 
   /** Make it before the picture, which asks for the rain when it is built. */
@@ -71,7 +74,11 @@ export class Precipitation {
 
     camera.updateMatrixWorld();
     this.#drops.update(camera, lamps, darkness, this.#wind, dt);
-    if (rain > TRACE) this.#shelter.update(this.#renderer, this.#scene, this.#drops.focus, dt);
+    // In dry weather too at the start, and again when people and cars are there, as its many shaders would stop the
+    // game when the rain starts.
+    this.#frames++;
+    if (this.#frames === PEOPLED) this.#shelter.refresh();
+    if (rain > TRACE || this.#frames === 1 || this.#frames === PEOPLED) this.#shelter.update(this.#renderer, this.#scene, this.#drops.focus, dt);
     this.#lightning.update(camera.position, this.#storm, dt);
   }
 
