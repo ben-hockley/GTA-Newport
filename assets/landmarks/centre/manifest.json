@@ -282,13 +282,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/le-puke.glb",
       "built": {
-        "key": "3125efca97a69849ea87fdf87e74f7068cc0f61020f7481efe7b539a90a75d1f",
+        "key": "b9df6615df770bc578a82226c6cbdbd06773f2d62680fa4158445b5cc42d7401",
         "triangles": [4326, 2242, 286],
         "files": [
           {
             "path": "assets/landmarks/centre/le-puke.glb",
-            "bytes": 178392,
-            "sha256": "d7eca5af4f7c48a95433430acb1d4eb86b92c0bc28483fda36541835db22f4c1"
+            "bytes": 178388,
+            "sha256": "5fbcd461de5c50234f31a4a7f52efb055db64c630c0e82ee410065dcdbe093bf"
           }
         ]
       }
