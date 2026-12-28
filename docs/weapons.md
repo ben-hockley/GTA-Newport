@@ -38,7 +38,7 @@ Whoever shoots counts their own rounds and keeps to the pace of the gun. `body` 
 
 **Marks** depend on `userData.surface` of the body: `metal` sparks, `grass` and `ground` throw up earth, and other names are roads. Without a name, walls are masonry and what lies flat is earth. Anything with an entity is metal.
 
-Until there are shops (#40), the player starts with every weapon, in `weapons.system.ts`.
+The player starts with fists only, and buys the rest: see [economy.md](economy.md). The `/dev/` pages hand out one of each, with `src/dev/weapons.ts`.
 
 ## Where bullets go
 

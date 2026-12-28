@@ -4,6 +4,7 @@ import type { Damageable, DamageHit, EntityId, Vec3, World } from '../../engine/
 import { effects, type Plume } from '../../engine/effects.ts';
 import { sounds, type SoundHandle } from '../../engine/sounds.ts';
 import { CABINS } from '../interaction/cabins.ts';
+import type { VehicleWear } from '../../engine/vehicles.ts';
 import type { RoadVehicle } from '../physics/vehicle.ts';
 import { isModel, LOOKS, type Pane, PANES } from '../visual/catalogue.ts';
 import { Crush } from '../visual/crush.ts';
@@ -175,7 +176,7 @@ export class DamagedCar implements Damageable {
   /** What the dents have done to everything that is mounted on the metal. */
   #follow(change: number): void {
     const { crush, vehicle } = this;
-    const { size, cabin, wheelbase, track } = vehicle.handling;
+    const { size, wheelbase, track } = vehicle.handling;
     const bent = (x: number, y: number, z: number): number => crush.at(about.set(x, y, z), moved).length();
     const side = size.width / 2;
     const [front, rear] = endsOf(vehicle.handling);
@@ -201,9 +202,16 @@ export class DamagedCar implements Damageable {
       return moved.z;
     };
     vehicle.bend = clamp((back(track.front / 2) - back(-track.front / 2)) * 0.32, -0.075, 0.075);
-    vehicle.crumple(this.#pushedIn(front, cabin.base), this.#pushedIn(rear, cabin.base));
+    this.#shorten();
     this.fittings.strain(crush, vehicle, this.#random);
     this.version++;
+  }
+
+  /** What others bump into ends where the metal does. */
+  #shorten(): void {
+    const { handling } = this.vehicle;
+    const [front, rear] = endsOf(handling);
+    this.vehicle.crumple(this.#pushedIn(front, handling.cabin.base), this.#pushedIn(rear, handling.cabin.base));
   }
 
   /** How much shorter it is at one end, in metres. */
@@ -470,6 +478,41 @@ export class DamagedCar implements Damageable {
     vehicle.power = 1;
     vehicle.wrecked = false;
     vehicle.crumple(0, 0);
+    this.version++;
+  }
+
+  /** All that `wear` needs to put it back into this state. */
+  describe(): VehicleWear {
+    const { health, soot, crush, panes, lamps, fittings, vehicle } = this;
+    return {
+      health,
+      soot,
+      // Adding nothing turns -0 into 0, as JSON does.
+      dents: crush.whole ? [] : Array.from(crush.values, (metres) => Math.round(metres * 1000) + 0),
+      panes: Object.fromEntries(PANES.filter((pane) => panes[pane]).map((pane) => [pane, panes[pane] ?? 0])),
+      lamps: [...lamps],
+      flat: [...vehicle.flat],
+      bend: vehicle.bend,
+      ...fittings.describe(),
+    };
+  }
+
+  /** Puts it into a state that `describe` has returned. It never burns, because nobody would be there to see it. */
+  wear({ health, soot, dents, panes, lamps, flat, bend, lost, loose }: VehicleWear): void {
+    this.repair();
+    const { vehicle } = this;
+    this.health = clamp(health, STAGES.burns + 1, FULL);
+    this.soot = clamp(soot, 0, 1);
+    this.crush.load(dents);
+    for (const pane of PANES) this.panes[pane] = panes[pane] === 1 ? 1 : panes[pane] === 2 ? 2 : 0;
+    for (let i = 0; i < 4; i++) {
+      this.lamps[i] = lamps[i] === true;
+      vehicle.flat[i] = flat[i] === true;
+    }
+    vehicle.bend = clamp(bend, -0.075, 0.075);
+    vehicle.power = powerAt(this.health);
+    this.fittings.wear(lost, loose);
+    this.#shorten();
     this.version++;
   }
 
