@@ -25,7 +25,7 @@ import { homePage, hoursUntil } from './home.ts';
 import type { Marks } from './marks.ts';
 import type { Mirror } from './mirror.ts';
 import { type Outcome, type Page, refuse, type Screen } from './page.ts';
-import { type Garage, type Home, MARKERS, type Place, PLACES, type Shop, wayOf } from './places.ts';
+import { type Garage, type Home, markerOf, type Place, PLACES, type Shop, wayOf } from './places.ts';
 import { boxIsFree } from './room.ts';
 import type { Hint } from './screen/hint.ts';
 import type { Panel } from './screen/panel.ts';
@@ -166,7 +166,7 @@ class Places implements System {
     const position = { x: place.x + out.x * step, y: place.y + 0.9, z: place.z + out.z * step };
     const entity = world.createEntity();
     this.#entities.push(entity);
-    world.attach(entity, 'mapMarker', { kind: MARKERS[place.kind], label: place.name, position });
+    world.attach(entity, 'mapMarker', { kind: markerOf(place), label: place.name, position });
     const prompt = { shop: `Shop at ${place.name}`, home: 'Go inside', garage: 'Look into the lock-up', respray: 'Ask about a respray' }[place.kind];
     const thing: Interactable = {
       position,

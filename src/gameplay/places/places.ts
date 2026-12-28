@@ -62,7 +62,10 @@ export const PLACES: readonly Place[] = [
   { kind: 'home', id: 'suite', name: 'Celtic Manor suite', where: 'Celtic Manor', district: 'celtic', x: 1035.3, y: 51.5, z: -597.9, heading: -1.4, paint: 0xf0ead9, board: 0x27405a },
 ];
 
-export const MARKERS: Readonly<Record<Place['kind'], MapMarkerKind>> = { shop: 'shop', respray: 'garage', garage: 'garage', home: 'safehouse' };
+const MARKERS: Readonly<Record<Exclude<Place['kind'], 'shop'>, MapMarkerKind>> = { respray: 'garage', garage: 'garage', home: 'safehouse' };
+
+/** How the maps show it. A shop has a marker for what it sells. */
+export const markerOf = (place: Place): MapMarkerKind => (place.kind === 'shop' ? place.sells : MARKERS[place.kind]);
 
 /** A unit vector along the ground, for a heading in radians to the left of north. */
 export const wayOf = (heading: number): { readonly x: number; readonly z: number } => ({ x: -Math.sin(heading), z: -Math.cos(heading) });

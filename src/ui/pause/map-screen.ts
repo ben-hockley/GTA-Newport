@@ -5,7 +5,7 @@ import { distance } from '../format.ts';
 import { context2d } from '../hud/minimap.ts';
 import { readings } from '../hud/readings.ts';
 import { city, type Name, type Point, type Street } from '../map/city.ts';
-import { markerLabel, paintMarker, type MarkerKind } from '../map/markers.ts';
+import { markerLabel, markerScale, paintMarker, type MarkerKind } from '../map/markers.ts';
 import { COLOURS, paintCity, paintRoute, paintSearch, trace } from '../map/paint.ts';
 import type { Guide } from '../nav/guide.ts';
 
@@ -368,9 +368,9 @@ export class MapScreen {
     context.lineJoin = 'round';
     this.#taken = [];
     // Nothing may cover the markers.
-    const markers = readings.markers.map(({ position }) => position);
-    for (const { x, z } of [...city.landmarks, ...markers]) {
-      this.#taken.push([[this.#screenX(x), this.#screenY(z), 9]]);
+    for (const { x, z } of city.landmarks) this.#taken.push([[this.#screenX(x), this.#screenY(z), 9]]);
+    for (const { kind, position } of readings.markers) {
+      this.#taken.push([[this.#screenX(position.x), this.#screenY(position.z), 9 * markerScale(kind)]]);
     }
     const size = this.#text * 0.95;
     for (const place of city.landmarks) {
@@ -384,9 +384,9 @@ export class MapScreen {
     if (this.#scale >= 0.5) this.#paintStreetNames(size);
     // Last, because a shop matters less than the street it is in.
     if (this.#scale >= 0.8) {
-      for (const { label, position } of readings.markers) {
+      for (const { kind, label, position } of readings.markers) {
         const name: Name = { english: label, welsh: undefined };
-        this.#paintPlace(name, this.#screenX(position.x), this.#screenY(position.z), size, true);
+        this.#paintPlace(name, this.#screenX(position.x), this.#screenY(position.z), size, true, markerScale(kind));
       }
     }
   }
@@ -398,13 +398,16 @@ export class MapScreen {
     y: number,
     size: number,
     besideFirst = false,
+    markerSize = 1,
   ): void {
     const both = welsh !== undefined && this.#scale >= 0.8;
     this.#context.font = `600 ${String(size)}px ${FONT}`;
-    const beside = this.#context.measureText(english).width / 2 + size * 0.95;
+    const beside = this.#context.measureText(english).width / 2 + size * 0.95 * markerSize;
+    // Further out from a larger marker.
+    const out = size * 0.6 * (markerSize - 1);
     const spots: [x: number, y: number][] = [
-      [x, y + size * 1.15],
-      [x, y - size * (both ? 2.15 : 1.15)],
+      [x, y + size * 1.15 + out],
+      [x, y - size * (both ? 2.15 : 1.15) - out],
       [x + beside, y],
       [x - beside, y],
     ];
@@ -507,7 +510,7 @@ export class MapScreen {
     };
     for (const kind of kinds) {
       line(markerLabel(kind), (context) => {
-        paintMarker(context, kind, 28, 28, 40);
+        paintMarker(context, kind, 28, 28, 40 / Math.sqrt(markerScale(kind)));
       });
     }
     const stroke = (colour: string, width: number, dash: number[] = []) =>
