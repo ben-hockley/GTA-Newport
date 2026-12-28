@@ -140,7 +140,7 @@ class Places implements System {
   update(dt: number): void {
     const [world, stage, visit] = [this.#world, this.#stage, this.#visit];
     if (!world || !stage) return;
-    stage.marks.update(world.camera.camera.position);
+    stage.marks.update(world.camera.camera.position, this.#facing === undefined);
     stage.hint.update(dt, this.#offer);
     if (visit?.input && gameState.current === 'playing') stage.panel.update(visit.input, dt);
   }
@@ -353,10 +353,10 @@ class Places implements System {
     return (): Page => ({
       title: place.name,
       under: place.where,
-      choices: this.#cars.bays.map((car, bay) =>
+      choices: this.#cars.bays.map((car, bay, bays) =>
         car
           ? { label: car.name, note: conditionOf(car.state), mark: 'Take it out', ...(car.state.paint ? { swatch: car.state.paint.colour } : {}), choose: () => this.#takeOut(world, place, bay) }
-          : { label: 'Empty', choose: () => refuse('Drive a car up to the door to leave it here.') },
+          : { label: 'Empty', ...(bays.indexOf(undefined) === bay ? { note: 'Drive a car up to the door to leave it here' } : {}), choose: () => refuse('Drive a car up to the door to leave it here.') },
       ),
     });
   }

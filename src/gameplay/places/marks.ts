@@ -113,7 +113,9 @@ export class Marks {
     this.object.add(this.#lights, ...this.#boards);
   }
 
-  update({ x, z }: Readonly<{ x: number; z: number }>): void {
+  /** `lit` puts the lights out while someone looks at clothes, or their legs would be hidden. */
+  update({ x, z }: Readonly<{ x: number; z: number }>, lit = true): void {
+    this.#lights.visible = lit && this.#lights.count > 0;
     if (Math.hypot(x - this.#from.x, z - this.#from.z) < 5) return;
     this.#from.x = x;
     this.#from.z = z;
@@ -127,7 +129,7 @@ export class Marks {
       this.#lights.setMatrixAt(i++, this.#matrix);
     }
     this.#lights.count = i;
-    this.#lights.visible = i > 0;
+    this.#lights.visible = lit && i > 0;
     this.#lights.instanceMatrix.needsUpdate = true;
     for (const board of this.#boards) board.visible = Math.hypot(board.position.x - x, board.position.z - z) < SIGN;
   }

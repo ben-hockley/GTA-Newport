@@ -64,7 +64,7 @@ export const PLACES: readonly Place[] = [
   // Homes
   { kind: 'home', id: 'flat', name: 'City-centre flat', where: 'Old Green', district: 'centre', x: -24.7, y: 1.83, z: 29.64, heading: -1.03, paint: 0xf0ead9, board: 0x27405a },
   { kind: 'home', id: 'terrace', name: 'Terraced house', where: 'Cardiff Road, by Belle Vue Park', district: 'stowhill', x: -298.94, y: 2.38, z: 827.97, heading: -2.55, paint: 0xf0ead9, board: 0x27405a },
-  { kind: 'home', id: 'suite', name: 'Celtic Manor suite', where: 'Celtic Manor', district: 'celtic', x: 1045, y: 51.5, z: -599.3, heading: -1.745, paint: 0xf0ead9, board: 0x27405a },
+  { kind: 'home', id: 'suite', name: 'Celtic Manor suite', where: 'Celtic Manor', district: 'celtic', x: 1035.3, y: 51.5, z: -597.9, heading: -1.4, paint: 0xf0ead9, board: 0x27405a },
 ];
 
 export const MARKERS: Readonly<Record<Place['kind'], MapMarkerKind>> = { shop: 'shop', respray: 'garage', garage: 'garage', home: 'safehouse' };
