@@ -166,6 +166,8 @@ const PLANE: TreeShape = { seed: 3, height: 13, trunk: 0.3, clear: 3.4, spread: 
 const LIME: TreeShape = { seed: 8, height: 11, trunk: 0.22, clear: 2.6, spread: 3.5, crown: egg, branches: 18, rise: 30, droop: 0.12, cards: 700, cardSize: 1.15, cells: ['lime-1', 'lime-2'], leaf: '#ccd0b2', bark: '#6e675a', barkKind: 0 };
 const BIRCH: TreeShape = { seed: 21, height: 9.5, trunk: 0.13, clear: 2, spread: 2.5, crown: egg, branches: 17, rise: 42, droop: 0.42, cards: 560, cardSize: 0.95, cells: ['birch-1', 'birch-2'], leaf: '#d3d4b0', bark: '#dcd8cc', barkKind: 1 };
 const CONIFER: TreeShape = { seed: 5, height: 12, trunk: 0.2, clear: 0.6, spread: 2.5, crown: spire, branches: 34, rise: -4, droop: 0.22, cards: 900, cardSize: 1.0, cells: ['conifer-1', 'conifer-2'], leaf: '#a9b59c', bark: '#5d4c3e', barkKind: 0 };
+/** A cedar of Lebanon: level shelves of leaves under a flat top. */
+const CEDAR: TreeShape = { seed: 17, height: 14, trunk: 0.62, clear: 2.6, spread: 7.6, crown: (t) => (t > 0.9 ? 0.55 : 0.8 + 0.2 * Math.cos(t * 19)), branches: 26, rise: -9, droop: 0.02, cards: 1150, cardSize: 1.45, cells: ['conifer-1', 'conifer-2'], leaf: '#a7b8a6', bark: '#5f564b', barkKind: 0 };
 const bare = (shape: TreeShape, leaf: string): TreeShape => ({ ...shape, cells: ['twigs-1', 'twigs-2'], cards: Math.round(shape.cards * 0.62), leaf, bare: true });
 
 /** In the order of the rows in the picture of far trees. */
@@ -179,6 +181,7 @@ export const TREES = {
   'tree-birch-bare': bare({ ...BIRCH, droop: 0.3 }, '#a48c80'),
   'tree-conifer': CONIFER,
   'tree-conifer-slim': { ...CONIFER, seed: 31, height: 7.5, trunk: 0.13, clear: 0.25, spread: 1.15, branches: 26, rise: 38, cards: 520, cardSize: 0.75, leaf: '#b9bf9c' },
+  'tree-cedar': CEDAR,
 } as const satisfies Record<string, TreeShape>;
 export type TreeName = keyof typeof TREES;
 

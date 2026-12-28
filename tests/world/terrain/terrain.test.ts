@@ -72,8 +72,9 @@ test('a dock has a level quayside, upright walls all round and deep water', asyn
     expect(castRay(world, { x, y: 200, z }, { x: 0, y: -1, z: 0 }, 400, queryGroups('static'), hit)).toBe(true);
     return hit.point.y;
   };
-  expect(basins.map(({ id }) => id)).toEqual(['alexandra-docks']);
-  for (const { id, level, outline } of basins) {
+  const docks = basins.filter(({ id }) => quays.some((quay) => quay.id === id));
+  expect(docks.map(({ id }) => id)).toEqual(['alexandra-docks']);
+  for (const { id, level, outline } of docks) {
     const top = quays.find((quay) => quay.id === id)?.top ?? 0;
     expect(level).toBeLessThan(top - 1);
     outline.forEach(([ax = 0, az = 0], i) => {
@@ -92,6 +93,21 @@ test('a dock has a level quayside, upright walls all round and deep water', asyn
     });
   }
   world.free();
+});
+
+test('a lake is shallow, and its bank stands above the water all round', () => {
+  const lakes = basins.filter(({ id }) => !quays.some((quay) => quay.id === id));
+  expect(lakes.map(({ id }) => id)).toEqual(['tredegar-lake']);
+  for (const { level, outline } of lakes) {
+    const middle = [0, 1].map((axis) => outline.reduce((sum, point) => sum + (point[axis] ?? 0), 0) / outline.length);
+    const depth = level - ground.heightAt(middle[0] ?? 0, middle[1] ?? 0);
+    expect(depth).toBeGreaterThan(1.5);
+    expect(depth).toBeLessThan(2.5);
+    outline.forEach(([ax = 0, az = 0], i) => {
+      const [bx = 0, bz = 0] = outline[(i + 1) % outline.length] ?? [];
+      for (const t of [0, 0.25, 0.5, 0.75]) expect(ground.heightAt(ax + (bx - ax) * t, az + (bz - az) * t)).toBeGreaterThan(level);
+    });
+  }
 });
 
 test('skirts are deeper than any gap between neighbouring chunks', () => {

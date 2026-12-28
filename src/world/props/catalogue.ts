@@ -121,6 +121,8 @@ export const PROPS = {
   'railing-iron': fence(road.ironRailing, 1.35, { ...FENCE, speed: 10, mass: 90 }, ['#ffffff', '#6fa58c']),
   'fence-timber': fence(road.timberFence, 1.8, { ...FENCE, speed: 4, mass: 45 }, PAINTS),
   'fence-palisade': fence(road.palisade, 2.2, { ...FENCE, speed: 9, mass: 70 }, ['#ffffff', '#5f8f78']),
+  /** One leaf of a park gate. Two close an opening of 3.6 m. */
+  'gate-iron': { ...fence(road.ironGate, 2.3, { speed: 5, mass: 95, health: 400, crime: true }), solid: [box(1.76, 2.3, 0.1)] },
   'knee-rail': fence(road.kneeRail, 0.55, { ...FENCE, speed: 4, mass: 30 }),
   // Pavement
   'bin-litter': { build: street.litterBin, solid: [post(0.26, 1.1)], breaks: { speed: 4, mass: 45, health: 120, crime: true }, tints: ['#ffffff', '#6fa58c'] },
@@ -177,6 +179,9 @@ export const PROPS = {
   ...trees,
   'hedge-low': { build: (b) => { hedge(b, 0.95); }, solid: [box(2, 0.9, 0.5)], range: 260, footprint: 0.35 },
   'hedge-tall': { build: (b) => { hedge(b, 1.75); }, solid: [box(2, 1.65, 0.5)], range: 320, footprint: 0.35 },
+  /** The hedges of a formal garden, which a car goes through. */
+  'hedge-box': { build: (b) => { hedge(b, 0.72); }, solid: [box(2, 0.68, 0.5)], breaks: { speed: 3, mass: 55, health: 300, crime: true }, range: 220, footprint: 0.35 },
+  'hedge-yew': { build: (b) => { hedge(b, 1.9); }, solid: [box(2, 1.8, 0.5)], breaks: { speed: 5, mass: 130, health: 600, crime: true }, range: 300, footprint: 0.35 },
   shrub: plant((b) => { shrub(b, 0.8, ['hedge-1', 'hedge-2', 'lime-1'], '#bcc2a4', 77); }, 200, 0.6),
   ivy: plant((b) => { shrub(b, 0.55, ['ivy'], '#b4b99c', 91); }, 120, 0.4),
   grass: plant((b) => { tufts(b, ['grass'], 11, [1.1, 0, 1.1], 0.34, '#c3c6a2', 5); }, 60, 0.1),

@@ -81,7 +81,7 @@ const riverside = settings.quays.map((quay) => ({
   top: quay.top,
   points: quayEdge(map, quay).map(([x, z]) => [round(x, 2), round(z, 2)]),
 }));
-const docks = settings.basins.map((basin) => ({ id: basin.id, bank: 'west', top: basin.top, points: basinWall(basin) }));
+const docks = settings.basins.filter(({ wall }) => wall).map((basin) => ({ id: basin.id, bank: 'west', top: basin.top, points: basinWall(basin) }));
 const basins = settings.basins.map(({ id, level, water }) => ({ id, level, outline: water }));
 await writeFile(new URL('quays.json', DATA), `${JSON.stringify({ quays: [...riverside, ...docks], basins })}\n`);
 
