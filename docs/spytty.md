@@ -54,4 +54,16 @@ A basin without a `wall` is a ditch: its sides slope, its bed is mud and it has 
 | `steelworks-skyline` | 131 | 115 | 794,000 | 717,000 |
 
 Shadows, people and traffic are included. `spytty-track` and `spytty-stunts` look across the whole city, and most of what they draw was there before: the walls of the Velodrome do not hide it from the renderer.
+
+Without people, cars and traffic, which the budget of a district leaves out:
+
+| View | Draw calls | Triangles |
+| --- | --- | --- |
+| `spytty-stunts` | 208 | 1,341,000 |
+| `spytty-track` | 243 | 1,426,000 |
+| `steelworks-line` | 205 | 1,257,000 |
+| `steelworks-levels` | 210 | 1,323,000 |
+
+These four show more than 1.2 million triangles, because they look across the rest of the city as well. The two districts themselves add at most 421,000 to a view.
+
 The districts add about 65 MB to the memory of the graphics card.
