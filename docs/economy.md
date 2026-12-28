@@ -30,14 +30,13 @@ wallet.charge(50); // Takes what there is, up to £50.
 | --- | --- |
 | Cash Dragon, for weapons, rounds and vests | Commercial Street, Chepstow Road, Cardiff Road |
 | Northwharf and Velvet Attic, for clothes | Bridge Street, Chepstow Road, Commercial Road |
-| Four food shops | High Street, Skinner Street, Commercial Street, Chepstow Road |
 | Dragon Resprays | The yard east of Commercial Street, and Wharf Road |
 | Lock-up garage | Behind Wharf Road |
 | Safehouses | Old Green, Cardiff Road by Belle Vue Park, Celtic Manor |
 
 **Add a shop:** add a line to `PLACES` with the `x`, `y`, `z`, `heading` and `sign` of a door. For new goods, add a shelf to `goods.ts`. Prices are there too.
 
-**Shops** (`counter.ts`) sell nothing that the player has no use for: no food to the healthy, no rounds beyond what they can carry, no second bat. The last box of rounds costs only what fits. Nobody serves a wanted player. A menu closes when the player is hurt, or when the police start to look for them.
+**Shops** (`counter.ts`) sell nothing that the player has no use for: no rounds beyond what they can carry, no second bat. The last box of rounds costs only what fits. Nobody serves a wanted player. A menu closes when the player is hurt, or when the police start to look for them.
 
 **Clothes** (`closet.ts`) are paid for once. They hang in the wardrobe of every safehouse. Looking at one tries it on, and leaving takes it off again.
 

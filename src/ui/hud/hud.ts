@@ -7,6 +7,8 @@ import type { Guide } from '../nav/guide.ts';
 import { Minimap, type MinimapPose } from './minimap.ts';
 import { readings, type Weapon } from './readings.ts';
 
+const HEART =
+  '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 9.5-8.6.8A5.2 5.2 0 0 1 0-5.6 5.2 5.2 0 0 1 8.6.8Z"/></svg>';
 const STARS = 6;
 const STAR =
   '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10.5 3.1-3.6 10.5-3 4.9 2 6.6 9.5 0 5.5-6.6 9.5-4.9 2-10.5-3-3.1-3.6Z"/></svg>';
@@ -14,6 +16,8 @@ const STAR =
 const LINGER = 6;
 /** Seconds between looks at which street the player is in. */
 const STREET_INTERVAL = 0.25;
+/** The share of health up to which the reading is orange, as on the minimap. */
+const LOW = 0.25;
 /** How far from the edge of a street the player still counts as being in it, in metres. */
 const KERB = 10;
 
@@ -30,6 +34,9 @@ export class Hud {
   readonly #distance: Text;
   readonly #clock: Text;
   readonly #money: Text;
+  readonly #health: HTMLElement;
+  readonly #healthBar: HTMLElement;
+  readonly #points: Text;
   readonly #weapon: Text;
   readonly #loaded: Text;
   readonly #spare: Text;
@@ -40,7 +47,7 @@ export class Hud {
 
   readonly #placeFader: Fader;
   readonly #vehicleFader: Fader;
-  readonly #moneyFader: Fader;
+  readonly #clockFader: Fader;
   readonly #weaponFader: Fader;
   readonly #wantedFader: Fader;
 
@@ -52,6 +59,8 @@ export class Hud {
   /** The route's length as shown, in steps too small to matter. */
   #shownDistance = -1;
   #subtitleSeconds = 0;
+  /** Out of 100. */
+  #shownHealth = -1;
   #wanted: WantedLevel = 0;
   #escaping = false;
 
@@ -77,17 +86,22 @@ export class Hud {
     this.#area = new Text(add(names, 'p', 'ui-area'));
 
     const corner = add(this.root, 'div', 'ui-corner');
+    this.#money = new Text(add(corner, 'p', 'ui-money'));
+    this.#health = add(corner, 'div', 'ui-health');
+    this.#health.innerHTML = HEART;
+    this.#health.hidden = true;
+    this.#healthBar = add(add(this.#health, 'span', 'ui-health-bar'), 'span');
+    this.#points = new Text(add(this.#health, 'span', 'ui-points'));
     this.#stars = add(corner, 'div', 'ui-stars');
     this.#stars.setAttribute('role', 'img');
     this.#stars.innerHTML = STAR.repeat(STARS);
-    const purse = add(corner, 'div', 'ui-purse');
-    this.#money = new Text(add(purse, 'p', 'ui-money'));
-    this.#clock = new Text(add(purse, 'p', 'ui-clock'));
     const weapon = add(corner, 'div', 'ui-weapon');
     this.#weapon = new Text(add(weapon, 'p', 'ui-weapon-name'));
     const ammunition = add(weapon, 'p', 'ui-ammunition');
     this.#loaded = new Text(add(ammunition, 'span', 'ui-loaded'));
     this.#spare = new Text(add(ammunition, 'span', 'ui-spare'));
+    const time = add(corner, 'p', 'ui-clock');
+    this.#clock = new Text(time);
 
     this.#subtitle = add(this.root, 'p', 'ui-subtitle');
     this.#speaker = new Text(add(this.#subtitle, 'span', 'ui-speaker'));
@@ -96,17 +110,17 @@ export class Hud {
 
     this.#placeFader = new Fader(names);
     this.#vehicleFader = new Fader(vehicle);
-    this.#moneyFader = new Fader(purse);
+    this.#clockFader = new Fader(time);
     this.#weaponFader = new Fader(weapon);
     this.#wantedFader = new Fader(this.#stars);
   }
 
   setMoney(balance: number, previous: number): void {
     this.#money.set(money(balance));
-    if (balance !== previous) this.#moneyFader.show(LINGER);
+    if (balance !== previous) this.#clockFader.show(LINGER);
   }
 
-  /** The clock only shows together with the money. */
+  /** The clock shows for a while when the money changes. */
   setTime(hours: number): void {
     this.#clock.set(clock(hours));
   }
@@ -137,6 +151,7 @@ export class Hud {
     reveal: boolean,
     subtitles: boolean,
   ): void {
+    this.#showHealth(pose.health);
     this.#sinceStreet += dt;
     if (this.#sinceStreet >= STREET_INTERVAL) {
       this.#sinceStreet = 0;
@@ -163,7 +178,7 @@ export class Hud {
 
     this.#placeFader.update(dt, reveal);
     this.#vehicleFader.update(dt, reveal && readings.vehicleName !== undefined);
-    this.#moneyFader.update(dt, reveal);
+    this.#clockFader.update(dt, reveal);
     this.#weaponFader.update(dt, reveal && readings.weapon !== undefined);
     this.#wantedFader.update(dt, this.#wanted > 0);
     if (police.escaping !== this.#escaping) {
@@ -171,6 +186,19 @@ export class Hud {
       this.#stars.classList.toggle('ui-escaping', this.#escaping);
     }
     this.minimap.update(pose, guide, dt);
+  }
+
+  /** `share` is 0 to 1, or below 0 before there is a player. */
+  #showHealth(share: number): void {
+    // Rounded up, so that only the dead have none.
+    const points = share < 0 ? -1 : Math.ceil(share * 100);
+    if (points === this.#shownHealth) return;
+    this.#shownHealth = points;
+    this.#health.hidden = points < 0;
+    if (points < 0) return;
+    this.#points.set(String(points));
+    this.#healthBar.style.width = `${String(points)}%`;
+    this.#health.classList.toggle('ui-low', share <= LOW);
   }
 
   #showWeapon(weapon: Weapon | undefined): void {

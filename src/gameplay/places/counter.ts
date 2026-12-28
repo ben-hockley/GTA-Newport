@@ -5,7 +5,7 @@ import { wallet } from '../../engine/wallet.ts';
 import { armoury } from '../../engine/weapons.ts';
 import { weaponOf } from '../weapons/catalogue.ts';
 import { closet, type Fitting } from './closet.ts';
-import { type Arm, ARMS, type Clothing, CLOTHES, FOOD, type Food, VEST } from './goods.ts';
+import { type Arm, ARMS, type Clothing, CLOTHES, VEST } from './goods.ts';
 import { type Body, type Choice, type Outcome, type Page, refuse, type Screen } from './page.ts';
 import type { Shop } from './places.ts';
 
@@ -31,23 +31,7 @@ export function shopPage(shop: Shop, customer: Customer, fitting: Fitting | unde
 
 function stock({ sells }: Shop, customer: Customer, fitting: Fitting | undefined): Choice[] {
   if (sells === 'weapons') return [...ARMS.map(arm), vest(customer)];
-  if (sells === 'clothes') return CLOTHES.filter(({ price }) => price > 0).map((clothing) => clothes(clothing, fitting));
-  return FOOD[sells].map((food) => meal(food, customer));
-}
-
-function meal({ name, note, price, heals }: Food, { entity, body }: Customer): Choice {
-  return {
-    label: name,
-    note,
-    price,
-    choose: () => {
-      const { health: now = 0, maxHealth: most = 0 } = body() ?? {};
-      if (now >= most) return refuse('You could not eat another thing.');
-      return buy(price, () => {
-        health.heal(entity, heals);
-      }, now + heals >= most ? `${name}. You are as fit as ever.` : `${name}. That is better.`);
-    },
-  };
+  return CLOTHES.filter(({ price }) => price > 0).map((clothing) => clothes(clothing, fitting));
 }
 
 function vest({ entity, body }: Customer): Choice {

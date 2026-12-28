@@ -6,7 +6,7 @@ import { type Garment, wardrobe } from '../../../src/engine/wardrobe.ts';
 import { armoury } from '../../../src/engine/weapons.ts';
 import { closet, Fitting } from '../../../src/gameplay/places/closet.ts';
 import { shopPage } from '../../../src/gameplay/places/counter.ts';
-import { ARMS, CLOTHES, FOOD } from '../../../src/gameplay/places/goods.ts';
+import { ARMS, CLOTHES } from '../../../src/gameplay/places/goods.ts';
 import { homePage, hoursUntil } from '../../../src/gameplay/places/home.ts';
 import type { Choice, Outcome, Page } from '../../../src/gameplay/places/page.ts';
 import { PLACES, type Shop } from '../../../src/gameplay/places/places.ts';
@@ -64,7 +64,7 @@ afterEach(() => {
 
 describe('at any counter', () => {
   test('nothing changes hands without enough money', () => {
-    for (const sells of ['weapons', 'clothes', 'bakery', 'chicken', 'kebabs', 'chips'] as const) {
+    for (const sells of ['weapons', 'clothes'] as const) {
       wallet.restore(0);
       body.health = 10;
       for (const choice of page(sells, new Fitting()).choices) {
@@ -79,7 +79,7 @@ describe('at any counter', () => {
   });
 
   test('the price shown is the price paid', () => {
-    for (const sells of ['weapons', 'clothes', 'bakery'] as const) {
+    for (const sells of ['weapons', 'clothes'] as const) {
       for (const { label } of page(sells, new Fitting()).choices) {
         body.health = 1;
         wallet.restore(5000);
@@ -93,23 +93,9 @@ describe('at any counter', () => {
   });
 
   test('the till can be robbed with a weapon in the pocket', () => {
-    expect(page('bakery').choices.some(({ label }) => label === 'Rob the till')).toBe(false);
+    expect(page('clothes').choices.some(({ label }) => label === 'Rob the till')).toBe(false);
     arsenal.give('knife');
-    expect(find(page('bakery'), 'Rob the till').choose()).toEqual({ leave: true });
-  });
-});
-
-describe('food', () => {
-  test('heals, and is not sold to someone who is full', () => {
-    const [snack] = FOOD.bakery;
-    if (!snack) return expect.fail();
-    body.health = 100;
-    find(page('bakery'), snack.name).choose();
-    expect(body.health).toBe(100 + snack.heals);
-    body.health = 200;
-    const before = wallet.balance;
-    expect(find(page('bakery'), snack.name).choose().refused).toBe(true);
-    expect(wallet.balance).toBe(before);
+    expect(find(page('clothes'), 'Rob the till').choose()).toEqual({ leave: true });
   });
 });
 

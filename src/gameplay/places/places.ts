@@ -52,11 +52,6 @@ export const PLACES: readonly Place[] = [
   { kind: 'shop', id: 'clothes-centre', name: 'Northwharf', where: 'Bridge Street', district: 'centre', sign: 'northwharf', sells: 'clothes', x: -142.07, y: 9.65, z: 171.15, heading: 2.71, paint: 0xe6ddc8, board: 0x4a1620 },
   { kind: 'shop', id: 'clothes-maindee', name: 'Velvet Attic', where: 'Chepstow Road', district: 'maindee', sign: 'velvet-attic', sells: 'clothes', x: 669.83, y: 14.49, z: 60.38, heading: -2.88, paint: 0x1f2f2a, board: 0xb98a2a },
   { kind: 'shop', id: 'clothes-pill', name: 'Velvet Attic', where: 'Commercial Road', district: 'pill', sign: 'velvet-attic', sells: 'clothes', x: -53.24, y: -0.48, z: 851.1, heading: 1.53, paint: 0x1f2f2a, board: 0xb98a2a },
-  // Food
-  { kind: 'shop', id: 'food-high-street', name: 'Becws Bara Da', where: 'High Street', district: 'centre', sign: 'becws-bara-da', sells: 'bakery', x: -99.56, y: 5.49, z: 156.27, heading: 1.91, paint: 0xefe3cd, board: 0x541421 },
-  { kind: 'shop', id: 'food-skinner', name: "Chick-a-Dee's", where: 'Skinner Street', district: 'centre', sign: 'chick-a-dee-s', sells: 'chicken', x: -60.98, y: 4.36, z: 180.21, heading: -2.68, paint: 0xf2ead8, board: 0x8f1c1c },
-  { kind: 'shop', id: 'food-maindee', name: 'Usk Kebab House', where: 'Chepstow Road', district: 'maindee', sign: 'usk-kebab-house', sells: 'kebabs', x: 415.26, y: -0.02, z: 37.57, heading: 2.93, paint: 0xf0d28a, board: 0x20402f },
-  { kind: 'shop', id: 'food-pill', name: 'The Golden Haddock', where: 'Commercial Street', district: 'pill', sign: 'the-golden-haddock', sells: 'chips', x: -22.09, y: 0.08, z: 575.54, heading: 1.5, paint: 0xe9b83a, board: 0x17324a },
   // For vehicles
   { kind: 'respray', id: 'respray-centre', name: 'Dragon Resprays', where: 'Behind Commercial Street', x: 13.9, y: 1.44, z: 418.8, heading: -0.349, wall: 4.92, up: 3.55, paint: 0xe8e3d6, board: 0x9c1f1c },
   { kind: 'respray', id: 'respray-maindee', name: 'Dragon Resprays', where: 'Wharf Road', x: 544.9, y: -0.95, z: 248.6, heading: 1.238, wall: 4.15, up: 4.98, paint: 0xe8e3d6, board: 0x9c1f1c },
