@@ -18,7 +18,7 @@ def _flat(words: str, font: str, smooth: int) -> tuple[list[tuple[float, float]]
     curve.font = bpy.data.fonts.load(str(Path(__file__).parent / "fonts" / f"{font}.woff2"), check_existing=True)
     curve.body, curve.resolution_u = words, smooth
     # The thin strokes of blackletter would vanish across a street.
-    curve.offset = 0.012 if font == BLACKLETTER else 0
+    curve.offset = 0.02 if font == BLACKLETTER else 0
     holder = bpy.data.objects.new("letters", curve)
     bpy.context.scene.collection.objects.link(holder)
     shape = holder.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()

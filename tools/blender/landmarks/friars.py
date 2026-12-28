@@ -272,7 +272,7 @@ def store(m: Model) -> None:
             if not m.far:
                 m.frame(FRAME, rect(x - 0.7, x + 0.7, TOP + 4.6, TOP + 6.2), 0.08, 0, 0.12)
     if not m.far:
-        write(m, CYAN, "PRIMARKUP", 0.95, (split - WAY) / 2 - 0.9, TOP + 5.3, 0, 0.12)
+        write(m, CYAN, "PRIMARKUP", 0.9, (split - WAY) / 2 - 0.7, TOP + 5.3, 0, 0.12)
     # Along the street.
     with m.at(-WAY, 0, 0, 90):
         depth = -CORNER
@@ -478,7 +478,7 @@ def signs(m: Model) -> None:
             m.rod(TUBE, [(x, y1, z - 0.06), (x, y1 + 1.0, z - 0.06)], 0.035, 5)
     if not m.far:
         logo(m, middle, y0 + 0.36, z, 0.92)
-    for x in (-20.6, -9.75, 7.6):
+    for x in (-29.9, -9.75, 7.6):
         base, at = TOP, EDGE - 0.35
         m.rod(FRAME, [(x, base, at), (x, base + 5.9, at)], 0.07, 6 if m.near else 4)
         a, b, low, high = x + 0.12, x + 1.62, base + 2.5, base + 5.6

@@ -198,13 +198,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/friars-walk.glb",
       "built": {
-        "key": "20162e3003c912e7d0a229dd72736e2fa90832ef58c557eaa6b65e93433056c4",
+        "key": "dd24400a00cd47ccc9b49ee8df3149285a06aeb020d2712a3be68eeedd5b994f",
         "triangles": [26942, 12860, 1898],
         "files": [
           {
             "path": "assets/landmarks/centre/friars-walk.glb",
-            "bytes": 934604,
-            "sha256": "22fee7496f3146a7b8667c4ffdb91cf88cd943fafe84e8d46a77ea1fbf404a96"
+            "bytes": 935668,
+            "sha256": "488eba99cced1b350c0e827cfb8545c503a5e1a9ea5bcc3d513119152c40dad3"
           }
         ]
       }
@@ -270,7 +270,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [10.8, 15.9, 13],
+      "size": [10.8, 15.9, 13.4],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -282,13 +282,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/le-puke.glb",
       "built": {
-        "key": "65095ee63c107b0a89730a2834aeb646a87a8907db9e7215e5462c40837e7282",
+        "key": "3125efca97a69849ea87fdf87e74f7068cc0f61020f7481efe7b539a90a75d1f",
         "triangles": [4326, 2242, 286],
         "files": [
           {
             "path": "assets/landmarks/centre/le-puke.glb",
-            "bytes": 178280,
-            "sha256": "11ad2160f99ef837f04e5065a38a60f8697ab4ecd4a8660e19c2d08b8a63c575"
+            "bytes": 178392,
+            "sha256": "d7eca5af4f7c48a95433430acb1d4eb86b92c0bc28483fda36541835db22f4c1"
           }
         ]
       }
@@ -507,13 +507,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/murenger.glb",
       "built": {
-        "key": "cdf288e2f48e18f5975f21ea6ba142a248003b86dde29858beb2d4a06c9bcd9e",
-        "triangles": [4775, 2041, 362],
+        "key": "db00358d2eedbba6871f6126a4d7de8ccfe8e4b4c27bf0ea168b4abf624f9f6f",
+        "triangles": [4840, 2087, 362],
         "files": [
           {
             "path": "assets/landmarks/centre/murenger.glb",
-            "bytes": 200536,
-            "sha256": "c0744f989931959e4d4fa889d108d7cb156804ec645e7dc76d8eef00575e191e"
+            "bytes": 201324,
+            "sha256": "e1175ce987904dbfaec83ba007a90edfb3e9163ff0eff44ad5a72ee61908d111"
           }
         ]
       }

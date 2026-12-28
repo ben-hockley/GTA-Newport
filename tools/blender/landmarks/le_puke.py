@@ -27,7 +27,7 @@ YELLOW = "light-sign #c98a12"
 SHADE = "painted-metal #c98a14"
 WHITE = "painted-metal #f2efe6"
 INK = "render #0c0d10"
-PLATE = "light-sign #bdbab0"
+PLATE = "painted-metal #cfcabd"
 PURPLE = "light-sign #b048ff"
 WASH = "light-lantern #b048ff"
 BULB = "light-tube #ffcf80"
@@ -86,7 +86,7 @@ def shop(m: Model) -> None:
 
 def sign(m: Model) -> None:
     """The white board that hangs over the pavement, with its three words on both sides."""
-    x, y0, y1, z0, z1 = HALF - 0.35, 5.0, 6.35, 0.32, 1.72
+    x, y0, y1, z0, z1 = HALF - 0.35, 4.85, 6.5, 0.32, 2.12
     m.box(IRON, x - 0.05, x + 0.05, y0 - 0.05, y1 + 0.05, z0 - 0.05, z1 + 0.05)
     for side in (-1, 1):
         with m.at(x + side * 0.05, 0, (z0 + z1) / 2, 90 * side):
@@ -94,7 +94,7 @@ def sign(m: Model) -> None:
             m.box(PLATE, -half, half, y0, y1, -0.01, 0.012, skip="k")
             if not m.far:
                 for i, word in enumerate(("Le", "Public", "Disgrace")):
-                    write(m, INK, word, 0.232, -half + 0.09, y1 - 0.4 - i * 0.4, 0.012, 0.03, BOLD, "left", 2 * half - 0.16)
+                    write(m, INK, word, 0.33, -half + 0.1, y1 - 0.47 - i * 0.49, 0.012, 0.03, BOLD, "left", 2 * half - 0.18)
     if m.far:
         return
     m.bar(IRON, (x, y1 + 0.24, -0.02), (x, y1 + 0.24, z1 + 0.12), 0.05)
