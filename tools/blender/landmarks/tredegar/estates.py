@@ -21,6 +21,7 @@ WHITE = "painted-metal #d6d5cd"
 DARK = "painted-metal #2b2d2f"
 TIMBER = "painted-metal #4b392b"
 TILE = "concrete-tile-roof #5b4032"
+SLABS = "concrete-cast #aaa79d"
 FELT = "roofing-felt #55565a"
 
 # --- Duffryn ------------------------------------------------------------------------------------------
@@ -85,6 +86,9 @@ def duffryn(m: Model) -> None:
                     m.box(DARK, o.x - 0.2, o.x + 0.2, 1.35, 1.9, 0, 0.06, skip="k")
             if long > 5 and not m.far:
                 trellis(m, h, count)
+        # Slabs along the fronts lead to every door.
+        strip(m, SLABS, k, (-1.35, 0.05), (0, 0.05))
+        strip(m, SLABS, k, (-1.35, FOOT), (-1.35, 0.05))
         # Tiles hang down the back, over brick.
         strip(m, shade, k, (DEEP, 2.4), (DEEP, FOOT))
         strip(m, TILE, k, (DEEP + 0.05, 5.0), (DEEP + 0.05, 2.4))
