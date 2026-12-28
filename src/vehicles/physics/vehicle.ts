@@ -23,6 +23,15 @@ const LEG = 0.05;
 /** Bump stops: how much stiffer than the spring, and over which part of the travel. */
 const STOP_STIFFNESS = 5;
 const STOP_START = 0.55;
+/**
+ * Ground that leans further than this from the vehicle's own up, as a cosine, is the face of a step such as a kerb. A tyre
+ * rolls over its edge, but a ray can end on it, and would then take all of the forward speed for a blow from below.
+ */
+const FACE = Math.cos(40 * DEGREES);
+/** Dampers take no more than this, in m/s. It is a fall from nearly 2 m. */
+const BLOW = 6;
+/** What bumps into things starts this high up at least, in metres, or a kerb would catch the nose of a low car. */
+const UNDERSIDE = 0.18;
 /** Density, in kg/m³. */
 const AIR = 1.2;
 /** kg m² of one wheel. */
@@ -90,6 +99,9 @@ class Wheel implements WheelState {
   x = 0;
   z = 0;
   spring = 0;
+  /** Damping on the way up and down, in N per m/s. */
+  bump = 0;
+  rebound = 0;
   /** Force at rest. */
   restLoad = 1;
   /** Length when fully drooped, and at rest. */
@@ -178,9 +190,9 @@ function readFloor(wheel: Wheel, dt: number): boolean {
 }
 
 /**
- * A car on four springs. Rapier's ray-cast vehicle does the springs and the rays; the tyres, the
- * engine and everything that leans on them are worked out here, because its own friction has no
- * slip angle and lets go all at once.
+ * A car on four springs. Rapier's ray-cast vehicle does the rays; the rest is worked out here. Its
+ * own springs throw a car that meets the face of a kerb, and its friction has no slip angle and
+ * lets go all at once.
  *
  * Each step: rays and springs, anti-roll bars, engine and brakes, then one force per tyre. All of
  * it reaches the body as a single impulse.
@@ -190,6 +202,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   readonly model: string;
   readonly body: RigidBody;
   readonly velocity = new Vector3();
+  /** As Rapier has it, before the correction for gravity. */
+  readonly #motion = new Vector3();
   /** The same, measured against what it stands on. */
   readonly #travel = new Vector3();
   /** While it is carried along: by what, its place on that, and the speed that takes it back there. */
@@ -316,7 +330,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   /** Two boxes: the body, with rounded edges that ride up kerbs, and the cabin. Trailers have one more. */
   #addColliders(): void {
-    const { size, clearance, cabin, shift = 0, skirt } = this.#handling;
+    const { size, cabin, shift = 0, skirt } = this.#handling;
+    const clearance = Math.max(UNDERSIDE, this.#handling.clearance);
     const round = 0.08;
     const lower = (cabin.base - clearance) / 2;
     const shapes = [
@@ -347,7 +362,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
 
   #shape(): void {
     const { front, rear } = this.#crumpled;
-    const { size, clearance, cabin, shift = 0 } = this.#handling;
+    const { size, cabin, shift = 0 } = this.#handling;
+    const clearance = Math.max(UNDERSIDE, this.#handling.clearance);
     const [round, lower, height] = [0.08, (cabin.base - clearance) / 2, clearance + (cabin.base - clearance) / 2];
     this.#lower?.setHalfExtents({ x: size.width / 2 - round, y: lower - round, z: (size.length - front - rear) / 2 - round });
     this.#lower?.setTranslationWrtParent({ x: 0, y: height, z: shift + (front - rear) / 2 });
@@ -402,12 +418,12 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       controller.setWheelRadius(i, wheelRadius);
       controller.setWheelSuspensionRestLength(i, wheel.droop);
       controller.setWheelMaxSuspensionTravel(i, sag + suspension.travel);
-      // Rapier multiplies all three by the mass of the whole body.
-      controller.setWheelSuspensionStiffness(i, share * omega * omega);
-      controller.setWheelSuspensionCompression(i, 2 * suspension.bump * omega * share);
-      controller.setWheelSuspensionRelaxation(i, 2 * suspension.rebound * omega * share);
-      controller.setWheelMaxSuspensionForce(i, mass * 100);
-      // Its own friction is off.
+      wheel.bump = 2 * suspension.bump * omega * share * mass;
+      wheel.rebound = 2 * suspension.rebound * omega * share * mass;
+      // Its own springs and friction are off. It only casts the rays.
+      controller.setWheelSuspensionStiffness(i, 0);
+      controller.setWheelSuspensionCompression(i, 0);
+      controller.setWheelSuspensionRelaxation(i, 0);
       controller.setWheelFrictionSlip(i, 0);
       controller.setWheelSideFrictionStiffness(i, 0);
     });
@@ -453,6 +469,7 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     body.translation(position);
     body.rotation(rotation);
     body.linvel(this.velocity);
+    this.#motion.copy(this.velocity);
     body.angvel(spinning);
     // Rapier adds gravity in parts during its step and impulses at the start. A body at rest is therefore left with
     // a little speed downwards, which would make it creep on slopes.
@@ -631,7 +648,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
         wheel.floor = under;
         readFloor(wheel, dt);
       }
-      wheel.load = controller.wheelSuspensionForce(i) ?? 0;
+      if (wheel.normal.dot(up) < FACE) wheel.normal.copy(up);
+      this.#spring(wheel);
       const into = wheel.restLength - suspension.travel * STOP_START - wheel.length;
       if (into > 0) {
         const extra = wheel.spring * STOP_STIFFNESS * into;
@@ -654,6 +672,17 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       total += a.load + b.load;
     }
     return total;
+  }
+
+  /** The spring and the damper of a wheel on the ground. */
+  #spring(wheel: Wheel): void {
+    const { normal } = wheel;
+    // The leg points down from the body and not along the normal, so it is pushed in further and faster than that.
+    const longer = 1 / normal.dot(up);
+    arm.copy(wheel.contact).sub(middle);
+    const closing = Math.max(-BLOW, cross.crossVectors(spinning, arm).add(this.#motion).dot(normal) * longer);
+    wheel.load = Math.max(0, wheel.spring * (wheel.droop - wheel.length) * longer - (closing < 0 ? wheel.bump : wheel.rebound) * closing);
+    this.#pushAt(wheel, push.copy(normal).multiplyScalar(wheel.load), 0);
   }
 
   /** Adds a force where a wheel touches the ground, raised by `lift` metres. */
