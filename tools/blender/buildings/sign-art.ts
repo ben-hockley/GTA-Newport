@@ -31,7 +31,8 @@ const FONTS = {
 } as const;
 
 type Font = keyof typeof FONTS;
-type Kind = 'fascia' | 'civic';
+/** `large` fills the whole board. */
+type Kind = 'fascia' | 'civic' | 'large';
 
 /** Name, second line, trades separated by spaces, and font. */
 const SIGNS: readonly (readonly [name: string, below: string, trades: string, font: Font, kind?: Kind])[] = [
@@ -97,6 +98,8 @@ const SIGNS: readonly (readonly [name: string, below: string, trades: string, fo
   ['COUNCIL OFFICES · SWYDDFEYDD', '', 'civic', 'roman', 'civic'],
   ['WORKMEN’S INSTITUTE · 1906', '', 'civic', 'roman', 'civic'],
   ['SAVINGS BANK · BANC CYNILO', '', 'civic', 'roman', 'civic'],
+  // The gun shops. Nobody else trades in `arms`, so no other building picks it.
+  ['BANG TO RIGHTS', '', 'arms', 'heavy', 'large'],
 ];
 
 const ROWS: readonly (readonly [text: string, size: number])[][] = [
@@ -153,7 +156,7 @@ let html = '';
 SIGNS.forEach(([name, below, , font, kind], i) => {
   const [left, top] = [(i % COLUMNS) * WIDTH, Math.floor(i / COLUMNS) * HEIGHT];
   const family = `font-family:'${FONTS[font][2]}';font-weight:${FONTS[font][1]}`;
-  const size = below === '' || kind === 'civic' ? 50 : font === 'script' ? 34 : font === 'lobster' ? 40 : 42;
+  const size = kind === 'large' ? 68 : below === '' || kind === 'civic' ? 50 : font === 'script' ? 34 : font === 'lobster' ? 40 : 42;
   html += at(left, top, WIDTH, HEIGHT, `<span class="fit" data-id="${id(name)}" style="${family};font-size:${String(size)}px">${name}</span>${below ? `<span class="fit small">${below}</span>` : ''}`);
 });
 const top = Math.ceil(SIGNS.length / COLUMNS) * HEIGHT + 8;

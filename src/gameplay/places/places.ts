@@ -26,6 +26,8 @@ export interface Shop extends Spot {
   /** The sign above the door, an id in `src/world/buildings/signs.json`. */
   readonly sign: string;
   readonly sells: ShelfId;
+  /** Where its goods hang: metres to the right of the door, as seen from the street. See `fronts.ts`. */
+  readonly window?: readonly [from: number, to: number];
 }
 
 export interface Home extends Spot {
@@ -44,10 +46,10 @@ export interface Garage extends Spot {
 export type Place = Shop | Home | Garage;
 
 export const PLACES: readonly Place[] = [
-  // Pawnbrokers, who ask no questions
-  { kind: 'shop', id: 'pawn-centre', name: 'Cash Dragon', where: 'Commercial Street', district: 'centre', sign: 'cash-dragon', sells: 'weapons', x: -29.08, y: 1.92, z: 462.24, heading: -1.37, paint: 0xb3262c, board: 0xd8d3c6 },
-  { kind: 'shop', id: 'pawn-maindee', name: 'Cash Dragon', where: 'Chepstow Road', district: 'maindee', sign: 'cash-dragon', sells: 'weapons', x: 440.63, y: 0.05, z: 43.01, heading: 2.93, paint: 0xb3262c, board: 0xd8d3c6 },
-  { kind: 'shop', id: 'pawn-stowhill', name: 'Cash Dragon', where: 'Cardiff Road', district: 'stowhill', sign: 'cash-dragon', sells: 'weapons', x: -228.41, y: 5.63, z: 678.86, heading: -1.91, paint: 0xb3262c, board: 0xd8d3c6 },
+  // Gun shops, one chain. `singles` in the plans of their districts give them the same paint
+  { kind: 'shop', id: 'guns-centre', name: 'Bang to Rights', where: 'Commercial Street', district: 'centre', sign: 'bang-to-rights', sells: 'weapons', x: -29.75, y: 1.96, z: 458.89, heading: -1.3734, paint: 0xe8ab2a, board: 0x1e2022, window: [-7.36, -0.52] },
+  { kind: 'shop', id: 'guns-maindee', name: 'Bang to Rights', where: 'Chepstow Road', district: 'maindee', sign: 'bang-to-rights', sells: 'weapons', x: 440.63, y: 0.05, z: 43.01, heading: 2.9268, paint: 0xe8ab2a, board: 0x1e2022, window: [0.52, 5.2] },
+  { kind: 'shop', id: 'guns-stowhill', name: 'Bang to Rights', where: 'Cardiff Road', district: 'stowhill', sign: 'bang-to-rights', sells: 'weapons', x: -228.41, y: 5.63, z: 678.86, heading: -1.9075, paint: 0xe8ab2a, board: 0x1e2022, window: [-5.61, -0.52] },
   // Clothes
   { kind: 'shop', id: 'clothes-centre', name: 'Northwharf', where: 'Bridge Street', district: 'centre', sign: 'northwharf', sells: 'clothes', x: -142.07, y: 9.65, z: 171.15, heading: 2.71, paint: 0xe6ddc8, board: 0x4a1620 },
   { kind: 'shop', id: 'clothes-maindee', name: 'Velvet Attic', where: 'Chepstow Road', district: 'maindee', sign: 'velvet-attic', sells: 'clothes', x: 669.83, y: 14.49, z: 60.38, heading: -2.88, paint: 0x1f2f2a, board: 0xb98a2a },

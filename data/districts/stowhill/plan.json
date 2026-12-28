@@ -349,6 +349,9 @@
     {"id": "belle-vue-park", "x": -333.54, "z": 681.69, "faces": 160},
     {"id": "belle-vue-gate", "x": -350.71, "z": 855.24, "faces": 276}
   ],
+  "singles": [
+    { "id": "gun-shop-stowhill", "style": "high-street", "x": -229.9101, "z": 681.0288, "faces": 109.2917, "width": 6.6898, "depth": 11, "seed": 9781, "wear": 0.4, "trade": "service", "sign": "bang-to-rights" }
+  ],
   "footpaths": [
     {"id": "civic-walk", "points": [[-478.92, -75.54], [-471.74, -55.81], [-465.58, -38.89]], "width": 2.4},
     {"id": "civic-front", "points": [[-519.93, -59.55], [-478.58, -74.6], [-437.23, -89.65]], "width": 2.2},
@@ -370,6 +373,7 @@
     {"id": "mews", "points": [[-239.6, 277.35], [-238.0, 262.0], [-237.0, 230.0], [-235.0, 190.0], [-233.0, 150.0], [-238.96, 120.73]], "width": 2.4}
   ],
   "activities": [
+    {"kind": "smoke", "x": -230.03, "z": 684.54, "faces": 109},
     {"kind": "sit", "x": -479.65, "z": -58.25, "faces": 70},
     {"kind": "sit", "x": -467.25, "z": -62.77, "faces": 250},
     {"kind": "chat", "x": -480.12, "z": -72.98, "faces": 120},
