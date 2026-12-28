@@ -127,7 +127,7 @@ class Demo implements System {
 }
 
 const MARKERS: readonly MapMarker[] = [
-  { kind: 'shop', label: 'Gun shop', position: { x: 60, y: 0, z: -20 } },
+  { kind: 'weapons', label: 'Gun shop', position: { x: 60, y: 0, z: -20 } },
   { kind: 'garage', label: 'Garage', position: { x: 330, y: 0, z: -10 } },
   { kind: 'safehouse', label: 'Flat', position: { x: -60, y: 0, z: 60 } },
   { kind: 'police', label: 'Police', position: { x: 560, y: 0, z: 90 } },

@@ -34,7 +34,7 @@ wallet.charge(50); // Takes what there is, up to £50.
 | Lock-up garage | Behind Wharf Road |
 | Safehouses | Old Green, Cardiff Road by Belle Vue Park, Celtic Manor |
 
-**Add a shop:** add a line to `PLACES` with the `x`, `y`, `z`, `heading` and `sign` of a door. For new goods, add a shelf to `goods.ts`. Prices are there too.
+**Add a shop:** add a line to `PLACES` with the `x`, `y`, `z`, `heading` and `sign` of a door. For new goods, add a shelf to `goods.ts`. Prices are there too. A shop's marker on the maps has the name of its shelf, so a new shelf needs a `MapMarkerKind` and a shape in `src/ui/map/markers.ts`.
 
 **Shops** (`counter.ts`) sell nothing that the player has no use for: no rounds beyond what they can carry, no second bat. The last box of rounds costs only what fits. Nobody serves a wanted player. A menu closes when the player is hurt, or when the police start to look for them.
 

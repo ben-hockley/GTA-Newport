@@ -145,7 +145,7 @@ A motorbike throws you off in a crash. Press F beside it to pick it up and get b
 
 If the driver's door is blocked, you use the other one. You break the window of a locked car.
 
-You start with £250 and your fists. Your money and your health, out of 100, are always at the top right. Lights on the pavement show the doors that you can use, and the map shows them too: shops, garages and safehouses. Stand in one and press E. In the list, use the arrow keys and Enter, the mouse, or the left stick and A, and leave with Esc or B.
+You start with £250 and your fists. Your money and your health, out of 100, are always at the top right. Lights on the pavement show the doors that you can use, and the map shows them too: a gun for weapon shops, a t-shirt for clothes shops, garages and safehouses. Stand in one and press E. In the list, use the arrow keys and Enter, the mouse, or the left stick and A, and leave with Esc or B.
 
 - **Money** lies where people have died, and here and there in quiet corners, new every day. With a weapon in your pocket you can also rob the till of a shop. The police hear of it, and the shop stays shut for a day.
 - **Cash Dragon** pawnbrokers sell weapons, rounds and stab vests, on Commercial Street, Chepstow Road and Cardiff Road.

@@ -8,6 +8,8 @@ interface Style {
   readonly colour: string;
   /** SVG path data in a box from -10 to 10. */
   readonly shape: string;
+  /** Times the usual size, for shapes with small parts. */
+  readonly scale?: number;
 }
 
 const STYLES: Readonly<Record<MarkerKind, Style>> = {
@@ -31,6 +33,8 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
     shape: 'M0-9 7.5-6 7.5 1C7.5 5 4 8 0 10-4 8-7.5 5-7.5 1L-7.5-6Z',
   },
   shop: { label: 'Shop', colour: '#3fc79a', shape: 'M-7-7 7-7 7 7-7 7Z' },
+  clothes: { label: 'Clothes shop', colour: '#3fc79a', shape: 'M-4-8.5-10-4.5-7.5 1-5-.5-5 8.5 5 8.5 5-.5 7.5 1 10-4.5 4-8.5C2.5-5.5-2.5-5.5-4-8.5Z', scale: 1.4 },
+  weapons: { label: 'Weapon shop', colour: '#3fc79a', shape: 'M-10.5-6.5 8.5-6.5 9.5-3 8-1.5 10.5 8 4.5 8 3 2.5-1.5 2.5-2.5-1-10.5-1Z', scale: 1.4 },
   garage: { label: 'Garage', colour: '#cc9fd0', shape: 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z' },
   safehouse: { label: 'Safehouse', colour: '#3fc79a', shape: 'M0-9 9 0 6 0 6 8-6 8-6 0-9 0Z' },
   activity: {
@@ -46,7 +50,12 @@ export function markerLabel(kind: MarkerKind): string {
   return STYLES[kind].label;
 }
 
-/** Draws a marker at a place in pixels. `size` is about its width; `angle` turns it clockwise. */
+/** How large it is drawn, times the size asked for. */
+export function markerScale(kind: MarkerKind): number {
+  return STYLES[kind].scale ?? 1;
+}
+
+/** Draws a marker at a place in pixels. `size` is about its width, before its scale; `angle` turns it clockwise. */
 export function paintMarker(
   context: CanvasRenderingContext2D,
   kind: MarkerKind,
@@ -55,18 +64,18 @@ export function paintMarker(
   size: number,
   angle = 0,
 ): void {
-  const { colour, shape } = STYLES[kind];
+  const { colour, shape, scale: times = 1 } = STYLES[kind];
   let path = paths.get(kind);
   if (!path) {
     path = new Path2D(shape);
     paths.set(kind, path);
   }
-  const scale = size / 20;
+  const scale = (size * times) / 20;
   const cos = Math.cos(angle) * scale;
   const sin = Math.sin(angle) * scale;
   context.setTransform(cos, sin, -sin, cos, x, y);
   context.lineJoin = 'round';
-  context.lineWidth = 5;
+  context.lineWidth = 5 / times;
   context.strokeStyle = '#11161a';
   context.stroke(path);
   context.fillStyle = colour;

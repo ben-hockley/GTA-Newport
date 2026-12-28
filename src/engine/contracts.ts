@@ -229,6 +229,8 @@ export type MapMarkerKind =
   | 'enemy'
   | 'police'
   | 'shop'
+  | 'clothes'
+  | 'weapons'
   | 'garage'
   | 'safehouse'
   | 'activity';

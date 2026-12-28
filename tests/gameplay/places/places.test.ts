@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import signs from '../../../src/world/buildings/signs.json' with { type: 'json' };
 import kit from '../../../assets/characters/kit.json' with { type: 'json' };
 import { CLOTHES } from '../../../src/gameplay/places/goods.ts';
-import { MARKERS, PLACES } from '../../../src/gameplay/places/places.ts';
+import { markerOf, PLACES } from '../../../src/gameplay/places/places.ts';
 
 interface Door {
   readonly x: number;
@@ -27,7 +27,8 @@ describe('the places', () => {
     const shops = PLACES.filter((place) => place.kind === 'shop');
     for (const goods of ['weapons', 'clothes']) expect(new Set(shops.filter(({ sells }) => sells === goods).map(({ district }) => district)).size).toBeGreaterThan(1);
     expect(new Set(PLACES.map(({ id }) => id)).size).toBe(PLACES.length);
-    for (const { kind } of PLACES) expect(MARKERS[kind]).toBeDefined();
+    expect(PLACES.filter((place) => markerOf(place) === 'clothes')).toHaveLength(3);
+    expect(PLACES.filter((place) => markerOf(place) === 'weapons')).toHaveLength(3);
   });
 
   test.each(PLACES.filter((place) => place.kind === 'shop'))('$id is a door under its own sign', ({ district, sign, x, y, z, heading }) => {
