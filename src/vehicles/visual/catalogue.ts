@@ -65,8 +65,8 @@ const BLACK = paint('black', '#0a0a0b', 0, 3);
 const WHITE = paint('white', '#dcdcd6', 0, 3);
 const NAVY = paint('navy', '#14233f', 1, 3);
 
-/** The green of Newport's buses, from a photograph of one. */
-const NEWPORT = paint('Newport green', '#58b947', 0, 1);
+/** The green of the city's buses, from a photograph of one. */
+const BUS = paint('bus green', '#58b947', 0, 1);
 const LORRY_BUMPER = [[-4.3, 0], [-3.02, 0], [-3.02, 0.7], [-3.54, 0.92], [-4.3, 0.92]] as const;
 
 const door = (x: number, z: number, angle = 1.15): Joint => ({ kind: 'hinge', at: { x, y: 0, z }, axis: 'y', angle: x > 0 ? angle : -angle });
@@ -316,7 +316,7 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     steering: { at: { x: 0.62, y: 1.54, z: -4.48 }, tilt: 40, ratio: 2.1 },
     plates: 'current',
     bumpers: { 'bumper-front': [[-6, 0], [-4.65, 0], [-4.65, 0.5], [-6, 0.5]], 'bumper-rear': [[6, 0], [4.8, 0], [4.8, 0.5], [6, 0.5]] },
-    colours: [NEWPORT],
+    colours: [BUS],
   },
   'double-decker': {
     joints: { 'door-front-right': door(1.22, -4.68) },
@@ -324,7 +324,7 @@ export const LOOKS: Readonly<Record<ModelName, Look>> = {
     steering: { at: { x: 0.62, y: 1.54, z: -4.28 }, tilt: 40, ratio: 2.1 },
     plates: 'current',
     bumpers: { 'bumper-front': [[-6, 0], [-4.45, 0], [-4.45, 0.5], [-6, 0.5]], 'bumper-rear': [[6, 0], [4.6, 0], [4.6, 0.5], [6, 0.5]] },
-    colours: [NEWPORT],
+    colours: [BUS],
   },
   'box-lorry': {
     joints: { 'door-front-left': door(-1.13, -3.55), 'door-front-right': door(1.13, -3.55) },

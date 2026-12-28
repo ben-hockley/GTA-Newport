@@ -25,8 +25,7 @@
     ],
     "rain": [
       {"text": "My daps are ruined! These were white!", "rain": true},
-      {"text": "I haven't got a coat. I've got a personality.", "rain": true},
-      {"text": "Is it raining, or is Newport just leaking?", "rain": true}
+      {"text": "I haven't got a coat. I've got a personality.", "rain": true}
     ],
     "gulls": [
       "That gull just mugged me. Did you see that? I got mugged!",

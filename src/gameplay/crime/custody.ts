@@ -1,5 +1,6 @@
 /** From the arrest to standing outside the police station. The same steps as `../health/respawn.ts` takes after death. */
 import { Vector3 } from 'three/webgpu';
+import { placeName } from '../../../tools/map/names.ts';
 import type { World } from '../../engine/contracts.ts';
 import type { WantedLevel } from '../../engine/events.ts';
 import { health } from '../../engine/health.ts';
@@ -104,5 +105,5 @@ export class Custody {
 }
 
 export function sentence(fine: number, armed: boolean): string {
-  return `Newport Central police station ${fine > 0 ? `fines you £${String(fine)}` : 'lets you off with a caution'}${armed ? ' and keeps your weapons' : ''}.`;
+  return `${placeName('Newport')} Central police station ${fine > 0 ? `fines you £${String(fine)}` : 'lets you off with a caution'}${armed ? ' and keeps your weapons' : ''}.`;
 }

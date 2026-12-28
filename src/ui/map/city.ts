@@ -15,6 +15,7 @@ import {
   water,
 } from '../../../tools/map/geometry.ts';
 import type { MapData, Point, Road } from '../../../tools/map/types.ts';
+import { newName } from '../../../tools/map/names.ts';
 import { welshName } from './welsh.ts';
 
 export type { Point } from '../../../tools/map/types.ts';
@@ -85,6 +86,12 @@ export function splitName(full: string): { number: string | undefined; english: 
   return { number: match?.[1], english: match ? (match[2] ?? '') : full };
 }
 
+/** What the player reads for a name in `data/map/`. */
+function nameOf(real: string): Name {
+  const name = newName(real) ?? { english: real, welsh: welshName(real) };
+  return { english: name.english, welsh: name.welsh };
+}
+
 function toStreet(road: Road, map: MapData): Street {
   const points = roadPoints(road, map.roads);
   if (!points) throw new Error(`The road ${road.id} has no nodes`);
@@ -94,8 +101,7 @@ function toStreet(road: Road, map: MapData): Street {
   return {
     id: road.id,
     number,
-    english,
-    welsh: welshName(english),
+    ...nameOf(english),
     class: road.class,
     points,
     length: length(points),
@@ -134,10 +140,10 @@ function build(map: MapData): City {
       .sort((a, b) => (a.tunnel ? -1 : a.level) - (b.tunnel ? -1 : b.level)),
     roundabouts: roundabouts(map.roads),
     landmarks: map.landmarks.map(({ id, name, x, z }) => {
-      return { id, english: name, welsh: welshName(name), x, z };
+      return { id, ...nameOf(name), x, z };
     }),
     areas: map.districts.districts.map(({ name, border }) => {
-      return { english: name, welsh: welshName(name), border: borderPoints(border, map) };
+      return { ...nameOf(name), border: borderPoints(border, map) };
     }),
     water: water(map.river),
     docks: dockJson.basins.map(({ outline }) => outline.map(([x = 0, z = 0]): Point => [x, z])),
