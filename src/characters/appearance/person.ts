@@ -48,9 +48,9 @@ export interface SharedMesh {
 export class Person {
   /** Put this where the person stands, turned so that -z is forward. */
   readonly object = new Group();
-  readonly appearance: Appearance;
+  appearance: Appearance;
   readonly skeleton: Skeleton;
-  readonly #build: (level: number) => PersonGeometry;
+  #build!: (level: number) => PersonGeometry;
   readonly #material: MeshPhysicalNodeMaterial;
   readonly #meshes: (SkinnedMesh | undefined)[] = [];
   readonly #hips = new Vector3();
@@ -61,12 +61,7 @@ export class Person {
   constructor(appearance: Appearance, build: (level: number) => PersonGeometry, material: MeshPhysicalNodeMaterial, level = 0, shared?: SharedMesh) {
     this.appearance = appearance;
     this.#shared = shared;
-    this.#build = (wanted) => {
-      const data = build(wanted);
-      // Soles have a thickness, so shoes lift their wearer.
-      if (this.#level < 0) this.#lift = -data.floor;
-      return data;
-    };
+    this.#use(build);
     this.#material = material;
     this.skeleton = createSkeleton(appearance.kit, appearance.body);
     const root = this.skeleton.bones[HIPS];
@@ -76,6 +71,31 @@ export class Person {
     this.setLevel(level);
     this.#hips.y += this.#lift;
     root.position.copy(this.#hips);
+  }
+
+  #use(build: (level: number) => PersonGeometry): void {
+    this.#build = (wanted) => {
+      const data = build(wanted);
+      // Soles have a thickness, so shoes lift their wearer.
+      if (this.#level < 0) this.#lift = -data.floor;
+      return data;
+    };
+  }
+
+  /** Other clothes on the same body. `PeopleFactory.dress` calls it. */
+  change(appearance: Appearance, build: (level: number) => PersonGeometry): void {
+    const [level, lift] = [this.#level, this.#lift];
+    this.#shared?.forget(this);
+    for (const mesh of this.#meshes) {
+      mesh?.geometry.dispose();
+      mesh?.removeFromParent();
+    }
+    this.#meshes.length = 0;
+    this.appearance = appearance;
+    this.#use(build);
+    this.#level = -1;
+    this.setLevel(level);
+    this.#hips.y += this.#lift - lift;
   }
 
   get level(): number {
@@ -165,14 +185,23 @@ export class PeopleFactory {
     return common;
   }
 
-  /** `level` is the first level of detail to build. With `shared`, all but the finest are drawn there. */
-  create(appearance: Appearance, level = 0, shared?: SharedMesh): Person {
+  #builder(appearance: Appearance): (level: number) => PersonGeometry {
     const levels = this.kits[appearance.kit];
-    const build = (level: number): PersonGeometry => {
+    return (level) => {
       const pieces = levels[level];
       if (!pieces) throw new Error(`no level ${String(level)}`);
       return assemble(pieces, appearance);
     };
-    return new Person(appearance, build, this.#materials[appearance.kit === 'player' ? 'player' : 'crowd'], level, shared);
+  }
+
+  /** Changes what someone wears. Their kit and body stay as they are. */
+  dress(person: Person, worn: Appearance['worn']): void {
+    const appearance = { ...person.appearance, worn };
+    person.change(appearance, this.#builder(appearance));
+  }
+
+  /** `level` is the first level of detail to build. With `shared`, all but the finest are drawn there. */
+  create(appearance: Appearance, level = 0, shared?: SharedMesh): Person {
+    return new Person(appearance, this.#builder(appearance), this.#materials[appearance.kit === 'player' ? 'player' : 'crowd'], level, shared);
   }
 }

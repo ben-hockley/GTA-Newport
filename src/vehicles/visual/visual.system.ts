@@ -1,10 +1,11 @@
 import type { Drivable, EntityId, System, World } from '../../engine/contracts.ts';
 import { type Lamp, lamps } from '../../engine/lamps.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
-import { type Vehicle, vehicles } from '../../engine/vehicles.ts';
-import { isModel, LOOKS } from './catalogue.ts';
+import { type Vehicle, type VehiclePaint, vehicles } from '../../engine/vehicles.ts';
+import { isModel, LOOKS, OPENING } from './catalogue.ts';
 import { loadModels } from './model.ts';
-import { VehicleRenderer } from './renderer.ts';
+import { PLATES } from './plates.ts';
+import { type VehicleLook, VehicleRenderer } from './renderer.ts';
 import { visuals } from './visuals.ts';
 
 /** Two headlights, a little nose-down as the law wants them. */
@@ -15,11 +16,25 @@ interface Beams {
 }
 const DIP = -0.13;
 
+function readPaint({ paint, metallic, dirt, plate, smashed }: VehicleLook): VehiclePaint {
+  return { colour: paint.getHex(), metallic, dirt, plate, smashed: OPENING.filter((part) => smashed[part]) };
+}
+
+function writePaint(look: VehicleLook, { colour, metallic, dirt, plate, smashed }: VehiclePaint): void {
+  look.paint.setHex(colour);
+  look.metallic = metallic;
+  look.dirt = dirt;
+  if (Number.isInteger(plate) && plate >= 0 && plate < PLATES) look.plate = plate;
+  for (const part of OPENING) look.smashed[part] = smashed.includes(part);
+}
+
 /** Draws every vehicle that exists, however it was made. */
 class VehicleVisuals implements System {
   #world: World | undefined;
   #renderer: VehicleRenderer | undefined;
   readonly #known = new Map<EntityId, Beams>();
+  /** For vehicles that have not been drawn yet. */
+  readonly #waiting = new WeakMap<Vehicle, VehiclePaint>();
   #frame = 0;
   #time = 0;
 
@@ -28,6 +43,17 @@ class VehicleVisuals implements System {
     this.#renderer = new VehicleRenderer(await loadModels());
     world.scene.add(this.#renderer.object);
     visuals.provide(this.#renderer);
+    vehicles.painter = {
+      read: (vehicle) => {
+        const look = visuals.of(vehicle);
+        return look ? readPaint(look) : this.#waiting.get(vehicle);
+      },
+      write: (vehicle, paint) => {
+        const look = visuals.of(vehicle);
+        if (look) writePaint(look, paint);
+        else this.#waiting.set(vehicle, paint);
+      },
+    };
   }
 
   update(dt: number, alpha: number): void {
@@ -44,6 +70,7 @@ class VehicleVisuals implements System {
   dispose(): void {
     for (const [entity, beams] of this.#known) this.#forget(entity, beams);
     visuals.provide(undefined);
+    vehicles.painter = undefined;
     this.#renderer?.dispose();
     this.#renderer = undefined;
   }
@@ -56,7 +83,11 @@ class VehicleVisuals implements System {
       return;
     }
     const vehicle = vehicles.of(entity);
-    if (!vehicle || !this.#renderer?.add(vehicle)) return;
+    const look = vehicle && this.#renderer?.add(vehicle);
+    if (!look) return;
+    const paint = this.#waiting.get(vehicle);
+    if (paint) writePaint(look, paint);
+    this.#waiting.delete(vehicle);
     const pair = vehicle.pulledBy ? [] : [-1, 1].map(() => lamps.add({ position: [0, 0, 0], colour: '#ffedd2', candela: 110, range: 45, angle: 0.46, penumbra: 0.95 }));
     this.#known.set(entity, { vehicle, lamps: pair, seen: this.#frame });
   };
