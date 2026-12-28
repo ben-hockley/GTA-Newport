@@ -38,7 +38,15 @@ Mill Street, Devon Place and Station Approach are not on the road map. One can d
 
 ## What it costs
 
-COSTS
+Draw calls and triangles with shadows, without people and vehicles, in the three busiest views from the street:
+
+| View | Whole frame | Without the districts' buildings, models and paving | Share of the districts |
+| --- | --- | --- | --- |
+| Forecourt, towards the terminals | 207 / 1.77M | 75 / 0.71M | 132 / 1.06M |
+| Queensway from the west | 224 / 1.69M | 116 / 1.36M | 108 / 0.32M |
+| The approach from Queensway | 182 / 1.39M | 87 / 1.03M | 95 / 0.36M |
+
+The budget for a district is 250 draw calls and 1.2M triangles. The models of the forecourt and the platforms cast shadows with their second level of detail, so a triangle saved there counts about three times.
 
 ## Change it
 

@@ -8,5 +8,7 @@
   { "model": "station/taxi", "at": [-125.5, 5.5, -58], "faces": 90, "surface": "concrete" },
   { "model": "station/cycles", "at": [-162.2, 6.45, -59.6], "faces": 180, "surface": "concrete" },
   { "model": "station/bus", "at": [-160, 5.98, -52.1], "faces": 188.5, "surface": "concrete" },
-  { "model": "station/bus", "at": [-147, 5.5, -50.2], "faces": 188.5, "surface": "concrete" }
+  { "model": "station/bus", "at": [-147, 5.5, -50.2], "faces": 188.5, "surface": "concrete" },
+  { "model": "station/pendants", "at": [-178, 7.58, -65], "faces": 180, "surface": "concrete", "lamp": { "colour": "#fff0d8", "candela": 26, "range": 14 } },
+  { "model": "station/pendants", "at": [-178, 16.4, -119], "faces": 180, "surface": "concrete", "lamp": { "colour": "#fff0d8", "candela": 26, "range": 14 } }
 ]

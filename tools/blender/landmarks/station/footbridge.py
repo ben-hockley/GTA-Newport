@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from line import CONCRETE, DARK, NAVY, ORANGE, ORIGIN, SIGN, STEEL, WHITE, Line, Model, build_levels, flight, math  # noqa: E402
+from line import CONCRETE, DARK, NAVY, ORANGE, ORIGIN, SIGN, STEEL, TUBE, WHITE, Line, Model, build_levels, flight, math, words  # noqa: E402
 
 GIRDER = "painted-metal #38414b"
 HALF = 1.65
@@ -95,8 +95,8 @@ def parapet(m: Model, path, side: int, solid: bool, gap=None) -> None:
         for a, b in zip(run, run[1:]):
             long = math.dist(a, b)
             turn = math.degrees(math.atan2(-(b[2] - a[2]), b[0] - a[0]))
-            count = max(1, round(long / (0.17 if m.near else 0.5)))
-            wide = 0.02 if m.near else 0.09
+            count = max(1, round(long / (0.17 if m.near else 0.8)))
+            wide = 0.02 if m.near else 0.13
             for i in range(count):
                 t = (i + 0.5) / count
                 with m.at(*(a[j] + (b[j] - a[j]) * t for j in range(3)), turn):
@@ -175,6 +175,12 @@ def footbridge(m: Model, p: dict, solid: bool = False) -> None:
     else:
         m.sweep(ORANGE, middle, [(-HALF, -0.05), (HALF, -0.05), (HALF, 0), (-HALF, 0)])
         m.sweep(GIRDER, middle, [(-HALF, -0.6), (HALF, -0.6), (HALF, -0.06), (-HALF, -0.06)])
+        if not m.far:
+            # A handrail with lights below it on both sides.
+            for side in (-1, 1):
+                rail = [line.at(p["at"] + side * (HALF - 0.09), n)[::2] for n in (NORTH + 0.3, SOUTH - 0.3)]
+                m.bar(STEEL, *((x, deck + 1.0, z) for x, z in rail), 0.05)
+                m.bar(TUBE, *((x, deck + 0.93, z) for x, z in rail), 0.03)
     for side in (-1, 1):
         girder(m, line, p, NORTH, JOINT, 2.5, side, solid)
         girder(m, line, p, JOINT, SOUTH, 1.35, side, solid)
@@ -284,14 +290,14 @@ def stairs(m: Model, p: dict, x: float, z: float, solid: bool) -> None:
 
 def sign(m: Model, south, north) -> None:
     """Where the bridge goes, at both ends."""
-    for (x, y, z), turn, words in ((south, 0, "Devon Place ↑"), (north, 180, "Queensway ↑")):
+    for (x, y, z), turn, text in ((south, 0, "Devon Place ↑"), (north, 180, "Queensway ↑")):
         with m.at(x + (2.2 if turn == 0 else -2.6), y - 0.1, z - (0.4 if turn == 0 else 1.9), turn):
             m.box(DARK, -0.05, 0.05, 0, 2.2, -0.05, 0.05, skip="b")
             m.box(NAVY, -0.95, 0.95, 2.2, 2.75, -0.03, 0.03)
             for side in (0, 180):
                 with m.at(0, 0, 0, side):
-                    m.text(SIGN, words.replace(" ↑", ""), 0.17, 0, 2.5, 0.03, 0.008)
-                    m.text(SIGN, "Pont droed · Footbridge", 0.095, 0, 2.29, 0.03, 0.008)
+                    words(m, SIGN, text.replace(" ↑", ""), 0.17, 0, 2.5, 0.03)
+                    words(m, SIGN, "Pont droed · Footbridge", 0.095, 0, 2.29, 0.03)
 
 
 def build(params: dict) -> None:

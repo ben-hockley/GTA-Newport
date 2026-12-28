@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from line import BALLAST, BRICK, COPING, CONCRETE, CREAM, DARK, EAST, FACE, GREEN, ISLAND, LIME, NAVY, P1, P4, RUBBLE, SIGN, SLATE, STEEL, STONE, SURFACE, TACTILE, TOP, TUBE, WEST, WHITE, YELLOW, Line, Model, barrier, build_levels, cornice, fence, flight, light, math, pierced, rect, rounded  # noqa: E402
+from line import BALLAST, BRICK, COPING, CONCRETE, CREAM, DARK, EAST, FACE, GREEN, ISLAND, LIME, NAVY, P1, P4, RUBBLE, SIGN, SLATE, STEEL, STONE, SURFACE, TACTILE, TOP, TUBE, WEST, WHITE, YELLOW, Line, Model, barrier, build_levels, cornice, fence, flight, light, math, pierced, rect, rounded, words  # noqa: E402
 
 CANOPY = (118.0, 172.0)
 """The old canopy over the island."""
@@ -32,7 +32,7 @@ def clip(a: float, b: float, part) -> tuple[float, float] | None:
 
 def paved(m: Model, line: Line, a: float, b: float, n0: float, n1: float, edges: str, solid: bool) -> None:
     """A platform between two offsets. `edges` says on which sides trains stop: n, s."""
-    step = 12 if m.far else 4
+    step = 12 if m.far else 4 if m.near or solid else 8
     path = line.path(a, b, 0, TOP, step)
     if solid:
         m.sweep("solid", path, [(n0, -1.6), (n1, -1.6), (n1, 0), (n0, 0)])
@@ -62,7 +62,7 @@ def ends(m: Model, line: Line, part, solid: bool) -> None:
         if not part[0] <= s <= part[1]:
             continue
         for n0, n1 in (P4, ISLAND, P1):
-            a, b = line.at(s, 0, TOP), line.at(s + out * 7.5, 0, -0.03)
+            a, b = line.at(s, 0, TOP), line.at(s + out * 7.5, 0, 0.1)
             path = [a, b] if out > 0 else [b, a]
             section = [(n0, -0.5), (n1, -0.5), (n1, 0), (n0, 0)]
             m.sweep("solid" if solid else SURFACE, path, section)
@@ -82,7 +82,7 @@ def bed(m: Model, line: Line, part, solid: bool) -> None:
     wall = "solid" if solid else FACE
     points = []
     for s, out in rows:
-        points += [line.at(s, 9.0, -0.03), line.at(s, out, -0.03), line.at(s, out + 0.25, -6.5)]
+        points += [line.at(s, 9.0, 0.1), line.at(s, out, 0.1), line.at(s, out + 0.25, -6.5)]
     m.add(top, points, [(3 * i, 3 * i + 1, 3 * i + 4, 3 * i + 3) for i in range(count)])
     m.add(wall, points, [(3 * i + 1, 3 * i + 2, 3 * i + 5, 3 * i + 4) for i in range(count)])
     if solid or m.far:
@@ -98,7 +98,7 @@ def ballast(m: Model, line: Line, part, solid: bool) -> None:
     a = part[0] if part[0] > WEST else WEST - 30
     b = part[1] if part[1] < EAST else EAST + 22
     if not solid:
-        m.sweep(CONCRETE if m.far else BALLAST, line.path(a, b, 0, 0, 12 if m.far else 4), [(-8.6, -0.4), (9.2, -0.4), (9.2, 0.04), (-8.6, 0.04)])
+        m.sweep(CONCRETE if m.far else BALLAST, line.path(a, b, 0, 0, 12 if m.far else 4), [(-8.6, -0.4), (9.2, -0.4), (9.2, 0.12), (-8.6, 0.12)])
 
 
 def wall(m: Model, line: Line, part, solid: bool) -> None:
@@ -148,7 +148,7 @@ def behind(m: Model, line: Line, part, solid: bool) -> None:
         own = clip(a, b, part)
         if not own:
             continue
-        step = 12 if m.far else 4
+        step = 12 if m.far else 4 if m.near or solid else 8
         m.sweep("solid" if solid else BRICK, line.path(*own, n, TOP, step), [(-0.4, -8), (0, -8), (0, 1.0), (-0.4, 1.0)])
         if solid:
             barrier(m, line.path(*own, n - 0.2, TOP + 1.0), 1.4)
@@ -356,8 +356,8 @@ def name_board(m: Model, x: float, z: float, turn: float) -> None:
             with m.at(0, 0, 0, side):
                 m.box(SIGN, -1.2, 1.2, 1.7, 2.55, 0.03, 0.07, skip="k")
                 if not m.far:
-                    m.text(NAVY, "Casnewydd", 0.24, 0, 2.17, 0.07, 0.012)
-                    m.text(NAVY, "Newport", 0.24, 0, 1.82, 0.07, 0.012)
+                    words(m, NAVY, "Casnewydd", 0.24, 0, 2.17, 0.07)
+                    words(m, NAVY, "Newport", 0.24, 0, 1.82, 0.07)
 
 
 def bench(m: Model, x: float, z: float, turn: float, solid: bool) -> None:
@@ -386,8 +386,8 @@ def board(m: Model, x: float, z: float, lines_: tuple[str, ...]) -> None:
     m.box(DARK, x - 0.09, x + 0.09, 2.35, 2.95, z - 1.0, z + 1.0)
     for turn in (90, -90):
         with m.at(x, 0, z, turn):
-            for i, words in enumerate(lines_):
-                m.text("light-lantern #ff9a2a", words, 0.105, 0, 2.77 - i * 0.18, 0.09, 0.006)
+            for i, text in enumerate(lines_):
+                words(m, "light-lantern #ff9a2a", text, 0.105, 0, 2.77 - i * 0.18, 0.09)
 
 
 def shelter(m: Model, solid: bool) -> None:
@@ -408,7 +408,7 @@ def shelter(m: Model, solid: bool) -> None:
         for turn in (0, 180):
             with m.at(0, 0, 0, turn):
                 m.box(SIGN, -1.6, 1.6, 2.0, 2.32, 1.24, 1.3, skip="k")
-                m.text(NAVY, "Gwybodaeth · Information", 0.15, 0, 2.09, 1.3, 0.01)
+                words(m, NAVY, "Gwybodaeth · Information", 0.15, 0, 2.09, 1.3)
 
 
 def furniture(m: Model, line: Line, part, solid: bool) -> None:
@@ -443,10 +443,10 @@ def furniture(m: Model, line: Line, part, solid: bool) -> None:
                 shelter(m, solid)
     if solid or m.far:
         return
-    for s, n, words in ((126.0, island, ("14:09  Paddington", "14:21  Caerdydd · Cardiff", "Ar amser · On time")), (150.0, island, ("14:21  Caerdydd · Cardiff", "14:36  Manceinion", "Ar amser · On time")), (140.0, 15.2, ("14:09  Paddington", "14:40  Bryste · Bristol", "Ar amser · On time"))):
+    for s, n, rows in ((126.0, island, ("14:09  Paddington", "14:21  Caerdydd · Cardiff", "Ar amser · On time")), (150.0, island, ("14:21  Caerdydd · Cardiff", "14:36  Manceinion", "Ar amser · On time")), (140.0, 15.2, ("14:09  Paddington", "14:40  Bryste · Bristol", "Ar amser · On time"))):
         if here(s):
             with line.frame(m, s, n, TOP):
-                board(m, 0, 0, words)
+                board(m, 0, 0, rows)
     # Which platform it is.
     for s, n, a, b in ((130.0, island, "3", "2"), (160.0, island, "3", "2")):
         if here(s):
@@ -455,7 +455,7 @@ def furniture(m: Model, line: Line, part, solid: bool) -> None:
                     m.box(NAVY, -0.05, 0.05, 2.4, 2.95, z - 0.27, z + 0.27)
                     for turn in (90, -90):
                         with m.at(0, 0, z, turn):
-                            m.text(SIGN, digit, 0.34, 0, 2.51, 0.05, 0.01)
+                            words(m, SIGN, digit, 0.34, 0, 2.51, 0.05)
 
 
 def way_down(m: Model, line: Line, part, foot: float, solid: bool) -> None:
@@ -493,7 +493,7 @@ def way_down(m: Model, line: Line, part, foot: float, solid: bool) -> None:
             m.box(SIGN, -1.25, 1.25, 2.4, 2.85, -0.05, 0.05)
             for turn in (0, 180):
                 with m.at(0, 0, 0, turn):
-                    m.text(NAVY, "Allan · Way out", 0.18, 0, 2.55, 0.05, 0.01)
+                    words(m, NAVY, "Allan · Way out", 0.18, 0, 2.55, 0.05)
 
 
 def platforms(m: Model, params: dict, solid: bool = False) -> None:

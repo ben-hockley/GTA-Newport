@@ -42,7 +42,7 @@ TUBE = "light-tube"
 SIGN = "light-sign"
 
 TOP = 1.1
-"""The platforms' height above the ballast. The rails' heads are at 0.2."""
+"""The platforms' height above the ballast. The rails' heads are at 0.28."""
 P4 = (-12.0, -7.4)
 ISLAND = (-1.0, 6.0)
 P1 = (12.4, 17.4)
@@ -81,6 +81,13 @@ class Line:
         tx, tz = self.ahead(s)
         with m.at(x, y, z, math.degrees(math.atan2(-tz, tx)) + turn):
             yield
+
+
+def words(m: Model, slot: str, text: str, height: float, x: float, y: float, z: float) -> None:
+    """Flat letters with few corners, for signs that one reads from some metres away."""
+    level, m.level = m.level, 1
+    m.text(slot, text, height, x, y, z, 0.012)
+    m.level = level
 
 
 def fence(m: Model, slot: str, path, high: float = 1.25, every: float = 0.16, posts: float = 2.5, post: str | None = None) -> None:

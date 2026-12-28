@@ -38,6 +38,7 @@ TUBE_END = 0.956
 """Where the bridge opens into the north hall, as a share of its length."""
 WHITE = "painted-metal #c9ccca"
 PALE = "concrete-cast #a5a39c"
+WALL = "rubble-stone #74675a"
 BAYS = 32
 RAILWAY = 17.5
 """How far the railway is turned from the x axis, in degrees."""
@@ -193,7 +194,7 @@ def in_gap(x: float, y: float, z: float) -> bool:
 
 def tube(m: Model, solid: bool) -> None:
     """The covered bridge: ribbed metal on both sides, windows between, and cushions on top."""
-    steps = 10 if m.far else 114 if solid or m.near else 38
+    steps = 10 if m.far else 114 if solid else 76 if m.near else 30
     path = [way(TUBE_END * i / steps) for i in range(steps + 1)]
     shell = [(-2.55, -0.55), (2.55, -0.55), (2.85, 0.6), (2.7, 2.4), (1.75, 3.7), (0, 4.05), (-1.75, 3.7), (-2.7, 2.4), (-2.85, 0.6)]
     if m.far:
@@ -220,7 +221,7 @@ def tube(m: Model, solid: bool) -> None:
             m.sweep("glass-clear", path, [(side * 2.72 - 0.01, 1.25), (side * 2.72 + 0.01, 1.25), (side * 2.7 + 0.01, 2.1), (side * 2.7 - 0.01, 2.1)], caps=False)
             for up in (1.22, 2.12):
                 m.sweep(FIN, path, [(side * 2.75 - 0.12, up - 0.05), (side * 2.75 + 0.12, up - 0.05), (side * 2.75 + 0.12, up + 0.05), (side * 2.75 - 0.12, up + 0.05)], caps=False)
-    ribs = 90 if m.near else 14
+    ribs = 72 if m.near else 14
     for i in range(1, ribs):
         t = TUBE_END * i / ribs
         # Both sides alone, so that the way through stays free.
@@ -322,7 +323,7 @@ def hall(m: Model, solid: bool) -> None:
         m.sweep(NAVY, rim, [(-0.05, -0.34), (0.05, -0.34), (0.05, 0.06), (-0.05, 0.06)])
     if solid:
         # Nobody gets into the corner between the drum and the wall of platform 1.
-        curve(m, slot, 100, 145, floor + 2, floor + 2, RADIUS - 0.2, RADIUS + 1.1, 3, 6)
+        curve(m, slot, 118, 145, PLATFORM_1 + 1.2, PLATFORM_1 + 1.2, RADIUS - 0.2, RADIUS + 1.1, 7, 5)
     # The open end of the bridge, beside the gallery.
     m.box(CLAD, 3.4, 5.95, DECK - 0.5, DECK + 3.6, 1.42, 1.5)
     # Out to platform 1.
@@ -368,7 +369,8 @@ def terrace(m: Model, solid: bool) -> None:
     y = NORTH_FLOOR + 0.06
     slot = CLAD if solid else PALE
     x0, x1, z0, z1 = -13.5, 8.0, NORTH - 15.2, NORTH - 6.0
-    m.box(slot, x0, x1, y - 5, y, z0, z1, skip="b")
+    m.box(CLAD if solid else WALL, x0, x1, y - 5, y - 0.35, z0, z1, skip="bt")
+    m.box(slot, x0, x1, y - 0.35, y, z0 - (0 if solid else 0.08), z1, skip="b")
     drop, run = 1.75, 3.2
     if solid:
         m.add(CLAD, [(-9.0, y - drop, z0 - run), (-2.0, y - drop, z0 - run), (-2.0, y, z0), (-9.0, y, z0)], [(3, 2, 1, 0), (0, 1, 2, 3)])

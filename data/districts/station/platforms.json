@@ -1,6 +1,6 @@
 {
   "about": "Where trains stop at Newport station, for whoever lays the rails. docs/station.md explains it.",
-  "rail": 0.2,
+  "rail": 0.28,
   "platform": 1.1,
   "step": 4,
   "platforms": [

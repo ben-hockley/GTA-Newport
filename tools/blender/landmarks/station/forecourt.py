@@ -1,4 +1,4 @@
-"""Small things in front of the station: its sign, shelters for taxis and buses, and one for bicycles. `params["kind"]` says which.
+"""Small things in front of the station: its sign, shelters for taxis and buses, one for bicycles, and the lamps of the terminals. `params["kind"]` says which.
 
 Each stands at the origin, on ground that may slope a little, and faces +z.
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from line import CONCRETE, DARK, LIME, NAVY, SIGN, STEEL, YELLOW, Model, build_levels, math  # noqa: E402
+from line import CONCRETE, DARK, LANTERN, LIME, NAVY, SIGN, STEEL, YELLOW, Model, build_levels, math, words  # noqa: E402
 
 GLASS = "glass-roof"
 
@@ -39,14 +39,14 @@ def totem(m: Model, solid: bool) -> None:
     for turn in (0, 180):
         with m.at(0, 0, 0, turn):
             badge(m, 0.05, 4.62, 0.16, 0.42)
-            m.text(SIGN, "Casnewydd", 0.17, 0.05, 3.78, 0.16, 0.01)
-            m.text(SIGN, "Newport", 0.17, 0.05, 3.5, 0.16, 0.01)
+            words(m, SIGN, "Casnewydd", 0.17, 0.05, 3.78, 0.16)
+            words(m, SIGN, "Newport", 0.17, 0.05, 3.5, 0.16)
             m.box(SIGN, -0.5, 0.6, 3.34, 3.36, 0.16, 0.17, skip="k")
-            for i, words in enumerate(("Trenau · Trains", "Tacsis · Taxis", "Bysiau · Buses", "Beiciau · Cycles", "Canol y ddinas", "City centre")):
-                m.text(SIGN, words, 0.092, 0.05, 3.08 - i * 0.24, 0.16, 0.008)
+            for i, text in enumerate(("Trenau · Trains", "Tacsis · Taxis", "Bysiau · Buses", "Beiciau · Cycles", "Canol y ddinas", "City centre")):
+                words(m, SIGN, text, 0.092, 0.05, 3.08 - i * 0.24, 0.16)
 
 
-def shelter(m: Model, solid: bool, words: str) -> None:
+def shelter(m: Model, solid: bool, name: str) -> None:
     """A glass roof on two posts, a seat, and a sign on both sides."""
     posts = (-2.6, 2.6)
     if solid:
@@ -60,7 +60,7 @@ def shelter(m: Model, solid: bool, words: str) -> None:
         m.bar(DARK, (x, 2.5, -0.6), (x, 2.72, 1.0), 0.1)
     m.add(GLASS, [(-3.2, 2.6, -0.95), (-3.2, 2.86, 1.15), (3.2, 2.86, 1.15), (3.2, 2.6, -0.95)], [(0, 1, 2, 3), (3, 2, 1, 0)])
     m.box(DARK, -3.2, 3.2, 2.52, 2.62, -0.98, -0.9)
-    m.box(YELLOW, -1.5, 1.5, 2.84, 3.36, 1.06, 1.18)
+    m.box(YELLOW, -1.5, 1.5, 2.84, 3.36, 1.06, 1.18, chamfer=0.02)
     m.box("glass-clear", -2.6, 2.6, 0.25, 2.1, -0.73, -0.71, skip="lrtb")
     m.box("glass-clear", -2.6, 2.6, 0.25, 2.1, -0.71, -0.73, skip="lrtbf")
     m.box(LIME, -2.0, 2.0, 0.42, 0.48, -0.62, -0.25)
@@ -71,7 +71,7 @@ def shelter(m: Model, solid: bool, words: str) -> None:
         m.box(DARK, x - 0.04, x + 0.04, -0.3, 0.42, -0.5, -0.36, skip="tb")
     for turn, z in ((0, 1.18), (180, -1.06)):
         with m.at(0, 0, 0, turn):
-            m.text(NAVY, words, 0.24, 0, 2.99, z, 0.01)
+            words(m, NAVY, name, 0.24, 0, 2.99, z)
 
 
 def bicycle(m: Model, x: float, z: float, colour: str) -> None:
@@ -110,7 +110,7 @@ def cycles(m: Model, solid: bool) -> None:
     m.box(NAVY, -1.6, 1.6, 2.44, 2.78, 1.14, 1.2)
     if m.far:
         return
-    m.text(SIGN, "Beiciau · Cycles", 0.17, 0, 2.53, 1.2, 0.01)
+    words(m, SIGN, "Beiciau · Cycles", 0.17, 0, 2.53, 1.2)
     for i in range(10):
         x = -half + 0.5 + i * 0.95
         m.rod(STEEL, [(x, -0.3, -0.38), (x, 0.7, -0.38), (x, 0.8, -0.28), (x, 0.8, 0.28), (x, 0.7, 0.38), (x, -0.3, 0.38)], 0.025, 5 if m.near else 3, up=(1, 0, 0))
@@ -118,11 +118,29 @@ def cycles(m: Model, solid: bool) -> None:
         bicycle(m, -half + 0.66 + i * 0.95, 0.03 * i - 0.1, colour)
 
 
+def pendants(m: Model, solid: bool) -> None:
+    """Lamps that hang in a terminal, on a ring below its dome. The origin is on the hall's floor."""
+    high = 7.2
+    if solid:
+        m.box("solid", -0.1, 0.1, high, high + 0.2, -0.1, 0.1)
+        return
+    for i in range(6):
+        a = math.tau * i / 6
+        x, z = 3.6 * math.cos(a), 3.6 * math.sin(a)
+        m.turned(LANTERN, [(0, high), (0.26, high + 0.08), (0.3, high + 0.26), (0.12, high + 0.42)], 10 if m.near else 6, x, z)
+        if not m.far:
+            m.box(DARK, x - 0.012, x + 0.012, high + 0.4, high + 1.8, z - 0.012, z + 0.012, skip="tb")
+    if not m.far:
+        path = [(3.6 * math.cos(math.tau * i / 24), high + 1.8, 3.6 * math.sin(math.tau * i / 24)) for i in range(24)]
+        m.rod(STEEL, path, 0.05, 5, closed=True)
+
+
 KINDS = {
     "totem": totem,
     "taxi": lambda m, solid: shelter(m, solid, "TACSIS · TAXIS"),
     "bus": lambda m, solid: shelter(m, solid, "BYSIAU · BUSES"),
     "cycles": cycles,
+    "pendants": pendants,
 }
 
 
