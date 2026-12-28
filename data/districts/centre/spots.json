@@ -8,7 +8,6 @@
 {"id":"kingsway","x":18,"y":0.07,"z":99,"heading":-3.32}
 ],
 "doors": [
-{"x":-29.75,"y":1.96,"z":458.89,"heading":-1.37,"row":"gun-shop-centre","kind":"shop","sign":"bang-to-rights"},
 {"x":-77.9,"y":2.13,"z":41.39,"heading":-2.35,"row":"high-street-bend","kind":"entrance"},
 {"x":-24.7,"y":1.83,"z":29.64,"heading":-1.03,"row":"old-green-corner","kind":"entrance"},
 {"x":-37.9,"y":2.54,"z":7.84,"heading":-1.03,"row":"old-green-west","kind":"entrance"},
@@ -20,6 +19,7 @@
 {"x":-110.93,"y":10.61,"z":205.8,"heading":-1.87,"row":"stow-prow","kind":"entrance"},
 {"x":-77.95,"y":8.23,"z":204.64,"heading":1.19,"row":"westgate-corner","kind":"entrance"},
 {"x":-195.38,"y":3.93,"z":47.67,"heading":-1.08,"row":"west-flats","kind":"entrance"},
+{"x":-29.75,"y":1.96,"z":458.89,"heading":-1.37,"row":"gun-shop-centre","kind":"shop","sign":"bang-to-rights"},
 {"x":-45.76,"y":2.33,"z":33.78,"heading":0.54,"row":"high-east","kind":"shop","sign":"fferyllfa-r-bont"},
 {"x":-40.67,"y":2.31,"z":30.72,"heading":0.54,"row":"high-east","kind":"entrance"},
 {"x":-49.46,"y":2.33,"z":36,"heading":0.54,"row":"high-east","kind":"shop","sign":"nimbus-travel"},
@@ -811,7 +811,6 @@
 {"x":-47.26,"y":4.3,"z":236.34,"heading":-1.31,"height":"low"},
 {"x":-28.88,"y":2.41,"z":430.11,"heading":2.79,"height":"low"},
 {"x":-29.52,"y":2.38,"z":431.89,"heading":-0.35,"height":"low"},
-{"x":-29.35,"y":1.9,"z":467.01,"heading":0.2,"height":"high"},
 {"x":18.66,"y":0.06,"z":95.25,"heading":0.28,"height":"high"},
 {"x":11.28,"y":0.27,"z":69.49,"heading":-2.86,"height":"high"},
 {"x":-81.84,"y":2.13,"z":43.69,"heading":-0.78,"height":"high"},
@@ -842,6 +841,7 @@
 {"x":2.06,"y":1.68,"z":420.91,"heading":-1.92,"height":"high"},
 {"x":-2.95,"y":2.25,"z":394.19,"heading":-0.17,"height":"high"},
 {"x":-0.03,"y":2.56,"z":377.64,"heading":2.97,"height":"high"},
+{"x":-29.35,"y":1.9,"z":467.01,"heading":0.2,"height":"high"},
 {"x":-63.82,"y":2.29,"z":46.01,"heading":-1.03,"height":"high"},
 {"x":-71.27,"y":2.11,"z":51.85,"heading":2.62,"height":"high"},
 {"x":-109.33,"y":3.22,"z":124.41,"heading":-2.81,"height":"high"},

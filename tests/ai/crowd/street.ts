@@ -55,7 +55,7 @@ export interface Street {
   dispose(): void;
 }
 
-export async function openStreet(x: number, z: number): Promise<Street> {
+export async function openStreet(x: number, z: number, seed = 7): Promise<Street> {
   const repo = path.resolve(import.meta.dirname, '../../..');
   vi.stubGlobal('fetch', async (url: string) => new Response(await readFile(path.join(repo, url))));
   const world = new GameWorld({ input: {} as InputState, camera: {} as CameraRig, settings: {} as Settings, scene: new Scene(), physics: await createPhysicsWorld() });
@@ -74,7 +74,7 @@ export async function openStreet(x: number, z: number): Promise<Street> {
   // As the crowd does.
   const hurt = world.events.on('damage', ({ target, hit }) => people.find(({ entity }) => entity === target)?.hurt(hit));
   const died = world.events.on('death', ({ entity: who }) => people.find(({ entity }) => entity === who)?.die());
-  const random = seeded(7);
+  const random = seeded(seed);
   const near = newport.paths.flatMap(({ points, crossing }, i) => {
     const [a, b] = points;
     return crossing === undefined && a && b && Math.hypot(a[0] - x, a[2] - z) < 55 ? [{ path: i, a, b }] : [];

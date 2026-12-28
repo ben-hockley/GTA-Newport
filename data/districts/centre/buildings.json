@@ -1,5 +1,4 @@
 [
-{"x":-29.7648,"y":1.9817,"z":462.3821,"turn":-1.3734,"width":8.4435,"depth":11,"seed":7856,"style":"high-street","wear":0.4,"trade":"service","sign":"bang-to-rights","drop":0.7092},
 {"x":15.45,"y":0.1795,"z":82.23,"turn":-1.2915,"width":26,"depth":12,"seed":8,"style":"concrete-block","storeys":4,"wear":0.5,"drop":0.7143},
 {"x":-78.4,"y":2.1461,"z":40.9,"turn":-2.3475,"width":8,"depth":8,"seed":43,"style":"civic-stone","storeys":3,"wear":0.35,"drop":0.645},
 {"x":-25.2,"y":0.172,"z":143.7,"turn":-1.5708,"width":22,"depth":15,"seed":21,"style":"concrete-block","storeys":10,"wear":0.45,"drop":0.6687},
@@ -16,6 +15,7 @@
 {"x":-196,"y":3.9533,"z":48,"turn":-1.0821,"width":26,"depth":12,"seed":33,"style":"concrete-block","storeys":6,"shopfront":false,"wear":0.55,"drop":0.6},
 {"x":12,"y":1.44,"z":424,"turn":-0.3491,"width":20,"depth":17,"seed":34,"style":"warehouse","wear":0.8,"drop":0.8065},
 {"x":-1,"y":2.38,"z":386,"turn":-1.7453,"width":16,"depth":12,"seed":35,"style":"warehouse","wear":0.8,"drop":0.7425},
+{"x":-29.7648,"y":1.9817,"z":462.3821,"turn":-1.3734,"width":8.4435,"depth":11,"seed":7856,"style":"high-street","wear":0.4,"trade":"service","sign":"bang-to-rights","drop":0.7092},
 {"style":"high-street","x":-42.8493,"y":2.3519,"z":32.8469,"turn":0.5404,"width":7.2883,"depth":11,"seed":397705028,"street":-208244010,"wear":0.2842,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":1.2334,"trade":"service","sign":"fferyllfa-r-bont"},
 {"style":"high-street","x":-49.1001,"y":2.3494,"z":36.5974,"turn":0.5404,"width":7.297,"depth":11,"seed":-346519037,"street":-208244010,"wear":0.5426,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":1.1308,"trade":"service","sign":"nimbus-travel"},
 {"style":"high-street","x":-55.0369,"y":2.321,"z":40.1595,"turn":0.5404,"width":6.5559,"depth":11,"seed":150693552,"street":-208244010,"wear":0.4063,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":1.119,"trade":"shop","sign":"needle-thimble"},

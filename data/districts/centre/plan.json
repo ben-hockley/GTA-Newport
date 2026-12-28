@@ -11,6 +11,7 @@
   "canopy": {"road": "friars-1", "from": 84, "to": 152},
   "props": {
     "clear": [
+      { "x": -29, "z": 463.76, "radius": 0.6, "props": ["aboard-barber", "aboard-phones", "aboard-breakfast"] },
       {"x": -87, "z": 217, "radius": 8, "props": ["bin-bag", "bin-bag-blue", "bin-litter", "aboard-breakfast", "aboard-phones", "aboard-barber", "sign-no-waiting", "plate-commercial-street", "bench-stone", "weeds", "cardboard"]},
       {"x": -27, "z": 117, "radius": 13, "props": ["bin-shop", "bin-wheelie", "bin-wheelie-full", "aboard-phones", "aboard-barber", "weeds", "weeds-tall", "bin-bag"]},
       {"x": -102, "z": 203, "radius": 8, "props": ["aboard-barber", "aboard-phones", "aboard-breakfast", "weeds", "bin-bag"]},
@@ -438,7 +439,6 @@
     {"id": "queens-hill-north", "road": "queens-hill", "side": "right", "from": 60, "to": 190, "style": [["bay-terrace", 1]], "wear": [0.4, 0.4], "seed": 41, "setback": 2.3, "quiet": true}
   ],
   "singles": [
-    { "id": "gun-shop-centre", "style": "high-street", "x": -29.7648, "z": 462.3821, "faces": 78.69, "width": 8.4435, "depth": 11, "seed": 7856, "wear": 0.4, "trade": "service", "sign": "bang-to-rights" },
     {"id": "kingsway-house", "style": "concrete-block", "x": 15.45, "z": 82.23, "faces": 74, "width": 26, "depth": 12, "seed": 8, "storeys": 4, "wear": 0.5},
     {"id": "high-street-bend", "style": "civic-stone", "x": -78.4, "z": 40.9, "faces": 134.5, "width": 8, "depth": 8, "seed": 43, "storeys": 3, "wear": 0.35},
     {"id": "dock-tower", "style": "concrete-block", "x": -25.2, "z": 143.7, "faces": 90, "width": 22, "depth": 15, "seed": 21, "storeys": 10, "wear": 0.45},
@@ -454,10 +454,10 @@
     {"id": "west-warehouse", "style": "warehouse", "x": -150, "z": 72, "faces": 20, "width": 17, "depth": 22, "seed": 31, "wear": 0.6},
     {"id": "west-flats", "style": "concrete-block", "x": -196, "z": 48, "faces": 62, "width": 26, "depth": 12, "seed": 33, "storeys": 6, "shopfront": false, "wear": 0.55},
     {"id": "south-warehouse", "style": "warehouse", "x": 12, "z": 424, "faces": 20, "width": 20, "depth": 17, "seed": 34, "wear": 0.8},
-    {"id": "south-store", "style": "warehouse", "x": -1, "z": 386, "faces": 100, "width": 16, "depth": 12, "seed": 35, "wear": 0.8}
+    {"id": "south-store", "style": "warehouse", "x": -1, "z": 386, "faces": 100, "width": 16, "depth": 12, "seed": 35, "wear": 0.8},
+    { "id": "gun-shop-centre", "style": "high-street", "x": -29.7648, "z": 462.3821, "faces": 78.69, "width": 8.4435, "depth": 11, "seed": 7856, "wear": 0.4, "trade": "service", "sign": "bang-to-rights" }
   ],
   "reserved": [
-    { "id": "gun-shop-window", "corners": [[-29.1, 464.29], [-29.29, 463.31], [-28.71, 463.19], [-28.51, 464.17]] },
     {"id": "underpass-bridge-north", "corners": [[33.4, -38], [42.6, -38], [42.6, -11], [33.4, -11]]},
     {"id": "underpass-bridge-south", "corners": [[33.4, 9], [42.6, 9], [42.6, 28], [33.4, 28]]},
     {"id": "underpass-station-west", "corners": [[-71, -102.6], [-59, -102.6], [-59, -93.4], [-71, -93.4]]},

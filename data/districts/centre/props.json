@@ -1,5 +1,6 @@
 {
 "clear": [
+{"x":-29,"z":463.76,"radius":0.6,"props":["aboard-barber","aboard-phones","aboard-breakfast"]},
 {"x":-87,"z":217,"radius":8,"props":["bin-bag","bin-bag-blue","bin-litter","aboard-breakfast","aboard-phones","aboard-barber","sign-no-waiting","plate-commercial-street","bench-stone","weeds","cardboard"]},
 {"x":-27,"z":117,"radius":13,"props":["bin-shop","bin-wheelie","bin-wheelie-full","aboard-phones","aboard-barber","weeds","weeds-tall","bin-bag"]},
 {"x":-102,"z":203,"radius":8,"props":["aboard-barber","aboard-phones","aboard-breakfast","weeds","bin-bag"]},
@@ -83,7 +84,6 @@
 {"x":-21.73,"z":442.65,"radius":0.05,"props":["bin-bag"]},
 {"x":-38.4,"z":358.09,"radius":0.05,"props":["weeds-tall"]},
 {"x":-29.88,"z":459.38,"radius":0.05,"props":["aboard-phones"]},
-{"x":-29,"z":463.76,"radius":0.05,"props":["aboard-barber"]},
 {"x":-52.33,"z":348.13,"radius":0.05,"props":["weeds-tall"]},
 {"x":-41.89,"z":400.45,"radius":0.05,"props":["weeds-tall"]},
 {"x":-12.25,"z":201.06,"radius":0.05,"props":["aboard-phones"]},
