@@ -180,8 +180,8 @@ export const PROPS = {
   'hedge-low': { build: (b) => { hedge(b, 0.95); }, solid: [box(2, 0.9, 0.5)], range: 260, footprint: 0.35 },
   'hedge-tall': { build: (b) => { hedge(b, 1.75); }, solid: [box(2, 1.65, 0.5)], range: 320, footprint: 0.35 },
   /** The hedges of a formal garden, which a car goes through. */
-  'hedge-box': { build: (b) => { hedge(b, 0.72); }, solid: [box(2, 0.68, 0.5)], breaks: { speed: 3, mass: 55, health: 300, crime: true }, range: 220, footprint: 0.35 },
-  'hedge-yew': { build: (b) => { hedge(b, 1.9); }, solid: [box(2, 1.8, 0.5)], breaks: { speed: 5, mass: 130, health: 600, crime: true }, range: 300, footprint: 0.35 },
+  'hedge-box': { build: (b) => { hedge(b, 0.72); }, solid: [box(2, 0.68, 0.5)], breaks: { speed: 2, mass: 16, health: 300, crime: true }, range: 220, footprint: 0.35 },
+  'hedge-yew': { build: (b) => { hedge(b, 1.9); }, solid: [box(2, 1.8, 0.5)], breaks: { speed: 3, mass: 38, health: 600, crime: true }, range: 300, footprint: 0.35 },
   shrub: plant((b) => { shrub(b, 0.8, ['hedge-1', 'hedge-2', 'lime-1'], '#bcc2a4', 77); }, 200, 0.6),
   ivy: plant((b) => { shrub(b, 0.55, ['ivy'], '#b4b99c', 91); }, 120, 0.4),
   grass: plant((b) => { tufts(b, ['grass'], 11, [1.1, 0, 1.1], 0.34, '#c3c6a2', 5); }, 60, 0.1),
