@@ -43,6 +43,7 @@ import '../../vehicles/interaction/interaction.system.ts';
 import '../../vehicles/physics/vehicles.system.ts';
 import '../../vehicles/visual/visual.system.ts';
 import { installOverlay } from '../overlay.ts';
+import { giveEveryWeapon } from '../weapons.ts';
 import { DEMOS, PARK, POST, type Stage } from './demos.ts';
 
 /** Middle and half size. The ground is flat, at 0. */
@@ -163,6 +164,7 @@ async function start(): Promise<void> {
   await game.start();
   installOverlay(game);
   teleportPlayer(START);
+  giveEveryWeapon();
   armoury.hold(query.get('weapon') ?? 'pistol');
 
   const name = query.get('demo') ?? '';

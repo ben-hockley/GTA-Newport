@@ -42,6 +42,7 @@ import '../../vehicles/interaction/interaction.system.ts';
 import '../../vehicles/physics/vehicles.system.ts';
 import '../../vehicles/visual/visual.system.ts';
 import { installOverlay } from '../overlay.ts';
+import { giveEveryWeapon } from '../weapons.ts';
 import { type Demo, DEMOS } from './demos.ts';
 import { Target } from './target.ts';
 
@@ -188,6 +189,7 @@ async function start(): Promise<void> {
   const demo = DEMOS[query.get('demo') ?? ''];
   if (demo) teleportPlayer({ x: demo.at[0], y: 0, z: demo.at[1] });
   else teleportPlayer(START);
+  giveEveryWeapon();
   armoury.hold(demo?.weapon ?? query.get('weapon') ?? 'pistol');
 
   let time = 0;

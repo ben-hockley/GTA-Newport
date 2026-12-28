@@ -2,7 +2,7 @@ import type { Box3 } from 'three/webgpu';
 import { Object3D } from 'three/webgpu';
 import type { Drivable, EntityId, System, World } from '../../engine/contracts.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
-import { type Vehicle, vehicles } from '../../engine/vehicles.ts';
+import { type Vehicle, vehicles, type VehicleWear } from '../../engine/vehicles.ts';
 import { RoadVehicle } from '../physics/vehicle.ts';
 import { isModel, type LoosePart } from '../visual/catalogue.ts';
 import { visuals } from '../visual/visuals.ts';
@@ -21,6 +21,8 @@ class VehicleDamage implements System {
   readonly #random = chanceFrom(34);
   readonly #body = new Object3D();
   #step = 0;
+  /** For vehicles that are so new that they have no damage yet. */
+  readonly #waiting = new WeakMap<Vehicle, VehicleWear>();
   #stop: (() => void)[] = [];
 
   init(world: World): void {
@@ -31,6 +33,7 @@ class VehicleDamage implements System {
       world.events.on('explosion', new Blast(world).go),
       () => {
         vehicles.repair = () => undefined;
+        vehicles.recorder = undefined;
       },
     ];
     const repair = ({ entity, trailer }: Vehicle): void => {
@@ -43,6 +46,14 @@ class VehicleDamage implements System {
       if (trailer) repair(trailer);
     };
     vehicles.repair = repair;
+    vehicles.recorder = {
+      read: (vehicle) => this.#cars.get(vehicle.entity)?.car.describe() ?? this.#waiting.get(vehicle),
+      write: (vehicle, wear) => {
+        const known = this.#cars.get(vehicle.entity);
+        if (known) known.car.wear(wear);
+        else this.#waiting.set(vehicle, wear);
+      },
+    };
   }
 
   fixedUpdate(dt: number): void {
@@ -74,6 +85,9 @@ class VehicleDamage implements System {
     if (!world || !scrap || !(vehicle instanceof RoadVehicle) || !isModel(vehicle.model)) return;
     const boxOf = (part: LoosePart, out: Box3): boolean => visuals.boxOf(vehicle, part, out);
     const car = new DamagedCar(world, vehicle, new Fittings(vehicle.model, vehicle, scrap, boxOf), this.#random);
+    const wear = this.#waiting.get(vehicle);
+    if (wear) car.wear(wear);
+    this.#waiting.delete(vehicle);
     this.#cars.set(entity, { car, seen: this.#step, shown: 0 });
     world.attach(entity, 'damageable', car);
   };

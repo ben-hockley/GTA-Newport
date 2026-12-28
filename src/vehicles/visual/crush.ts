@@ -122,6 +122,15 @@ export class Crush {
     this.version++;
   }
 
+  /** Puts back what was in `values`, given in millimetres. Anything else than the right amount of numbers is no dents. */
+  load(millimetres: readonly number[]): void {
+    this.clear();
+    if (millimetres.length !== this.values.length || !millimetres.every(Number.isFinite)) return;
+    this.values.set(millimetres.map((value) => clamp(value / 1000, -1, 1)));
+    this.whole = this.values.every((value) => value === 0);
+    this.version++;
+  }
+
   /** As it was built. */
   clear(): void {
     if (this.whole) return;

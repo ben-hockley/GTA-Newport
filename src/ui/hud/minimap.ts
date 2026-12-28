@@ -16,7 +16,7 @@ const REACH = FAR + SLACK + 10;
 const RIM = 0.075;
 
 /** Changes too small to see, in the order that `#changed` lists the values. */
-const TOLERANCE = [0.02, 0.02, 0.002, 0.01, 0.001, 0.05, 0, 0.001, 0, 0.1, 0.1, 0];
+const TOLERANCE = [0.02, 0.02, 0.002, 0.01, 0.001, 0.05, 0, 0.001, 0, 0.1, 0.1, 0, 0.1];
 
 export interface MinimapPose {
   x: number;
@@ -132,8 +132,11 @@ export class Minimap {
     now[9] = search?.x ?? 0;
     now[10] = search?.z ?? 0;
     now[11] = markers.length;
-    // Markers can move by themselves.
-    let changed = markers.length > 0;
+    // Markers can move by themselves, but shops do not.
+    let where = 0;
+    for (const { position } of markers) where += Math.abs(position.x) + Math.abs(position.z) * 1.7;
+    now[12] = where;
+    let changed = false;
     for (let i = 0; i < now.length && !changed; i++) {
       // Written so that NaN, the state after a resize, counts as a change.
       changed = !(Math.abs((now[i] ?? 0) - (this.#drawn[i] ?? 0)) <= (TOLERANCE[i] ?? 0));

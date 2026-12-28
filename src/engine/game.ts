@@ -5,6 +5,7 @@ import { graphics, type Graphics } from './graphics.ts';
 import { DEFAULT_BINDINGS } from './input/bindings.ts';
 import { Input } from './input/input.ts';
 import { clampFrame, FIXED_STEP, FixedLoop } from './loop.ts';
+import { menus } from './menus.ts';
 import { createPhysicsWorld } from './physics.ts';
 import { SystemOrder, type SystemDefinition } from './registry.ts';
 import { scratch } from './scratch.ts';
@@ -85,6 +86,7 @@ export class Game {
       physics: await createPhysicsWorld(),
     });
     this.#world = world;
+    menus.provide({ input: this.input, block: () => this.input.block() });
     this.#unsubscribe = this.state.onChange(() => {
       this.#updateBlock();
     });
@@ -134,6 +136,7 @@ export class Game {
     this.#unsubscribe?.();
     this.#unblock?.();
     this.#unblock = undefined;
+    menus.provide(undefined);
     this.#world?.physics.free();
     this.#world = undefined;
   }

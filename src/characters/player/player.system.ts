@@ -12,6 +12,7 @@ import { type StepSurface, sounds } from '../../engine/sounds.ts';
 import { gameState } from '../../engine/state.ts';
 import { onTeleport } from '../../engine/teleport.ts';
 import { vehicles } from '../../engine/vehicles.ts';
+import { wardrobe } from '../../engine/wardrobe.ts';
 import { CharacterAnimator } from '../animation/animator.ts';
 import { loadClips } from '../animation/clips.ts';
 import { animators } from '../animation/crowd.ts';
@@ -19,6 +20,7 @@ import type { Ground } from '../animation/feet.ts';
 import { PLAYER } from '../appearance/outfits.ts';
 import type { Person } from '../appearance/person.ts';
 import { PlayerActor } from './actor.ts';
+import { garmentsOf, putOn, takeOff } from './clothes.ts';
 import { fallDamage } from './fall.ts';
 import { HARD_LANDING, type Intent, Motor } from './motor.ts';
 import { PlayerPose } from './pose.ts';
@@ -107,6 +109,20 @@ class Player implements System {
     person.object.visible = false;
     world.scene.add(person.object);
     this.#person = person;
+    const dress = (worn: ReturnType<typeof putOn>): void => {
+      factory.dress(person, worn);
+    };
+    wardrobe.provide({
+      get worn() {
+        return garmentsOf(person.appearance.worn);
+      },
+      wear: (garments) => {
+        dress(putOn(person.appearance.worn, garments));
+      },
+      remove: (piece) => {
+        dress(takeOff(person.appearance.worn, piece));
+      },
+    });
     const animator = new CharacterAnimator(person, clips);
     animator.ground = this.#floor;
     animator.onStep = (_, x, y, z, speed) => {
@@ -201,6 +217,7 @@ class Player implements System {
 
   dispose(): void {
     for (const stop of this.#stop) stop();
+    wardrobe.provide(undefined);
     if (this.#animator) animators.remove(this.#animator);
     this.#person?.dispose();
     this.#prompt?.dispose();
