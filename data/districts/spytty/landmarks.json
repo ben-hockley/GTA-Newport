@@ -1,0 +1,3 @@
+[
+  {"model": "east/velodrome", "at": [800, -1.2, 850], "faces": 180, "surface": "concrete", "lamp": {"colour": "#fff1dc", "candela": 70, "range": 24, "always": true}}
+]

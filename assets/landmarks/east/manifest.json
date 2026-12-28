@@ -1,0 +1,1584 @@
+{
+  "assets": [
+    {
+      "id": "east-athletics-fence",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/athletics.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "fence"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.16, 2.65, 0.16],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1500 },
+        { "triangles": 500 },
+        { "triangles": 100 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/athletics-fence.glb",
+      "built": {
+        "key": "76559b544ede9e8e16c5002595114b35dc610317c541a78cbd428be8850fe1cc",
+        "triangles": [562, 202, 10],
+        "files": [
+          {
+            "path": "assets/landmarks/east/athletics-fence.glb",
+            "bytes": 29536,
+            "sha256": "d7ce74f279e4bba945d44bad0d747aadb58b029cbcc04a9c5ac0e3b6f31cc948"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-athletics-grandstand",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/athletics.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "grandstand"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [17.28, 13.4, 88],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 37500 },
+        { "triangles": 5000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/athletics-grandstand.glb",
+      "built": {
+        "key": "18ffda572c65e6858319e9112e41b5b477db8b6fc7f3a7f37290b67c716d698f",
+        "triangles": [16239, 1856, 182],
+        "files": [
+          {
+            "path": "assets/landmarks/east/athletics-grandstand.glb",
+            "bytes": 445424,
+            "sha256": "b11436f9c884c628328a4a29df8fd8e62c58b7c4eafe3ef428bd211314d55fdd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-athletics-ground",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/athletics.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "ground"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [93.94, 5.22, 177.08],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 2500 },
+        { "triangles": 100 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/athletics-ground.glb",
+      "built": {
+        "key": "8a3b63c90c6b0692a94111634822dd9da3259006c2843a273ca52bb62c583386",
+        "triangles": [1974, 1038, 36],
+        "files": [
+          {
+            "path": "assets/landmarks/east/athletics-ground.glb",
+            "bytes": 72048,
+            "sha256": "5e3c288d5dfc114b48baf46d7bd4644f5887f888a44f9e28afe142f7eab9126b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-athletics-mast",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/athletics.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "mast"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.92, 26.4, 3.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 1750 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/athletics-mast.glb",
+      "built": {
+        "key": "db613b330a8d23fdd410f491fea741fe3af8ccf1dc3995f499117a1284d35224",
+        "triangles": [1330, 754, 222],
+        "files": [
+          {
+            "path": "assets/landmarks/east/athletics-mast.glb",
+            "bytes": 65184,
+            "sha256": "0b4504fbd16bbf6dadb70321819088b06d12b53e7da925610ce0e57b595fb5e0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-athletics-terrace",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/athletics.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "terrace"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.25, 6.42, 70.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 15000 },
+        { "triangles": 1750 },
+        { "triangles": 100 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/athletics-terrace.glb",
+      "built": {
+        "key": "1ede44d390882f8c6dede961908d3a183edb0ca1c2a56fcbd0bd44d24d2f7f85",
+        "triangles": [5220, 710, 36],
+        "files": [
+          {
+            "path": "assets/landmarks/east/athletics-terrace.glb",
+            "bytes": 122352,
+            "sha256": "dafa7c7f9beb185ebc20f29030bbf6551bf6daa5f822c53544bd2811bed00675"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-chimney",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/furnace.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "chimney"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.14, 84.8, 8.57],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 7500 },
+        { "triangles": 2500 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/chimney.glb",
+      "built": {
+        "key": "e60945ef6c20105684c21fa0f74b466bdbeaba2c5cffde64336c534ff64d39cb",
+        "triangles": [3104, 1090, 232],
+        "files": [
+          {
+            "path": "assets/landmarks/east/chimney.glb",
+            "bytes": 96932,
+            "sha256": "be7af7d6e8a8394e8277e07faa40ccf57200ce878fea772e9a904337e2724f72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-coils",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "coils"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [44.67, 4.2, 28.92],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 64500 },
+        { "triangles": 12250 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/coils.glb",
+      "built": {
+        "key": "08015b1a64c77e2bbb78d8f0ee7eb2c2b6b6c0941adba660f64d1a9c0e5ab244",
+        "triangles": [28528, 5360, 1340],
+        "files": [
+          {
+            "path": "assets/landmarks/east/coils.glb",
+            "bytes": 681868,
+            "sha256": "ba6c3c6f9ed16c4144c21bbc9f24ff301bcafe0aa97417e31bbfed39d9276d1a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-culvert",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "culvert"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [11.4, 4.72, 3.22],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1000 },
+        { "triangles": 500 },
+        { "triangles": 100 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/culvert.glb",
+      "built": {
+        "key": "3c91fe614ecba87d6eb1bc93e180bf67f2012764de72191b10f2d04fa27539e9",
+        "triangles": [294, 230, 38],
+        "files": [
+          {
+            "path": "assets/landmarks/east/culvert.glb",
+            "bytes": 22816,
+            "sha256": "8fd8e9d3336e23411b94f8e2883308b7b945f19bc214a41090d36c1cdbebfc71"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-furnace",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/furnace.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "furnace"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [98.28, 75.28, 72.92],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 29500 },
+        { "triangles": 12750 },
+        { "triangles": 3300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/furnace.glb",
+      "built": {
+        "key": "211d9219c68ed5b95b058368a288adfdc0bf882ee63058eec0fa560cf951ed7e",
+        "triangles": [12928, 5674, 1450],
+        "files": [
+          {
+            "path": "assets/landmarks/east/furnace.glb",
+            "bytes": 446884,
+            "sha256": "1c37f234d0806e5bfe960d1b8c76fcf41cecc483b603bceba6d0e55a7338f285"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-goliath",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "goliath"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [80, 18.25, 58.05],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 1750 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/goliath.glb",
+      "built": {
+        "key": "edf8cc1ef7f3d2a3bfc479218e9ba9250c1c74d9aa62e5c1b899dc7ab65524e1",
+        "triangles": [1664, 496, 164],
+        "files": [
+          {
+            "path": "assets/landmarks/east/goliath.glb",
+            "bytes": 61400,
+            "sha256": "7962f172ed06176a679ad624868c793d9e0c53dc5cd83d3e218cc42a578ee3d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-jump",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/furnace.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "jump"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.8, 13.32, 82.07],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 3500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/jump.glb",
+      "built": {
+        "key": "18dde165672c9d0c7d0721febc46df3ce8d255c5cc19fdba5dcdecebfc945cf8",
+        "triangles": [1968, 1528, 184],
+        "files": [
+          {
+            "path": "assets/landmarks/east/jump.glb",
+            "bytes": 103688,
+            "sha256": "02d9cb43145ed142119c620ea21d36ac01e57500525becd8636f7d9073420491"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-loco",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "loco"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [11.9, 3.73, 2.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 2500 },
+        { "triangles": 1750 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/loco.glb",
+      "built": {
+        "key": "c6d9ac81d389779de35902a6a52304c1f3f20fc6897d116eb95f148593e77242",
+        "triangles": [1058, 693, 232],
+        "files": [
+          {
+            "path": "assets/landmarks/east/loco.glb",
+            "bytes": 61704,
+            "sha256": "7f538709d8f7117927c9dd290a5e466511eb859fe8844d2c38f997c2d2f1d8ac"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-mast",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "mast"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6.2, 64.16, 5.72],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5500 },
+        { "triangles": 2750 },
+        { "triangles": 700 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/mast.glb",
+      "built": {
+        "key": "02dc335d1018a1d418cac156da369d0f661e2a9e63b4728e9f9d2561ac9dab86",
+        "triangles": [2494, 1342, 294],
+        "files": [
+          {
+            "path": "assets/landmarks/east/mast.glb",
+            "bytes": 95496,
+            "sha256": "93d6f858b33bd393fe457c12cb6cea8eb03837a2e8d3ecf6b8b5f8dfa9e3cd60"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-mill",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/mill.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [301, 48.2, 70.23],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 79000 },
+        { "triangles": 31250 },
+        { "triangles": 6200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/mill.glb",
+      "built": {
+        "key": "3c3e1a61ee178395d89c9fcfcaaa19a5ec6694beb81330f1bc407e53551c5788",
+        "triangles": [42772, 12837, 2746],
+        "files": [
+          {
+            "path": "assets/landmarks/east/mill.glb",
+            "bytes": 1129304,
+            "sha256": "a8792017e6c85a1f7b107a3aceefa43f5e81088ac4b328a8103eab2c819d6e5c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-office",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "office"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [37.94, 15, 21.75],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9500 },
+        { "triangles": 3500 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/office.glb",
+      "built": {
+        "key": "1493a7b243c73aed518d13280dc5f76675cd7650f8b55b484a5e4928145b3297",
+        "triangles": [3650, 1190, 406],
+        "files": [
+          {
+            "path": "assets/landmarks/east/office.glb",
+            "bytes": 157088,
+            "sha256": "eda09c5e0cd6ced274f8ff231a133533da326c0afe7ba02557d42ef8e32b5222"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-piles",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/furnace.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "piles"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [51.4, 6.8, 16.63],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1500 },
+        { "triangles": 1000 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/piles.glb",
+      "built": {
+        "key": "586b7102e1f12feb8c4886e23ed6b38e7c86fefb9bdf25d346057d03ec5f52b8",
+        "triangles": [502, 334, 208],
+        "files": [
+          {
+            "path": "assets/landmarks/east/piles.glb",
+            "bytes": 54568,
+            "sha256": "daae9837cbab07b52e1c637fc3ec3258789df497dcae94f4f1d159ff90ed7035"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-pipes",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "pipes"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [120, 12.43, 5.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 8500 },
+        { "triangles": 3750 },
+        { "triangles": 1600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/pipes.glb",
+      "built": {
+        "key": "d69233a695c39af57a0a037093d8de86c06779674ed5ff4c54c20de356b2634b",
+        "triangles": [4196, 1458, 708],
+        "files": [
+          {
+            "path": "assets/landmarks/east/pipes.glb",
+            "bytes": 125552,
+            "sha256": "87ec22a9b5d4cca4275920cbe141d6de2e44b6cbe26c5536d6f5eb78767d3423"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-pylon",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "pylon",
+          "span": 160
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [164.13, 47.93, 16.69],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5500 },
+        { "triangles": 3250 },
+        { "triangles": 1300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/pylon.glb",
+      "built": {
+        "key": "961e39b1aeb707783bd66f4f1a5b538c537fe7d2c129ddb33a7f4219194b53dd",
+        "triangles": [2416, 1366, 542],
+        "files": [
+          {
+            "path": "assets/landmarks/east/pylon.glb",
+            "bytes": 116012,
+            "sha256": "382bcc987e26d736904bbf8ca4fd5a91594040360e15cf2d5b366bb80679e8de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-pylon-end",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "pylon",
+          "span": 0
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [8.26, 47.9, 16.69],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 2500 },
+        { "triangles": 1000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/pylon-end.glb",
+      "built": {
+        "key": "98ffa3cf6acf503c35402ff485f4a32488ce59743e4721f3322e6ddb32937663",
+        "triangles": [1828, 1072, 416],
+        "files": [
+          {
+            "path": "assets/landmarks/east/pylon-end.glb",
+            "bytes": 91124,
+            "sha256": "d597e28cdc811066374e3600eb44d94ebdb1f3769e9ff70b86f8de6ffe1e6b89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-bowl",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "bowl"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [54.1, 10.3, 37.78],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 2000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-bowl.glb",
+      "built": {
+        "key": "3061e50618d74c2bac9956aee7a044430cb9b8e3e7769017c8857cf7980b3dd8",
+        "triangles": [1448, 716, 56],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-bowl.glb",
+            "bytes": 71728,
+            "sha256": "7a93f49cf3ca046e0f9f33b9f71f367c959a37ef2618c706f01e232d512c4aaa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "bridge"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.05, 9.22, 12.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 10000 },
+        { "triangles": 6000 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-bridge.glb",
+      "built": {
+        "key": "a54adc772c0704c4d7d64c74a343fd45dc9432f425e019bfcbaa8da9d2b14ffd",
+        "triangles": [4348, 2556, 340],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-bridge.glb",
+            "bytes": 153136,
+            "sha256": "76b42eff25396e5267b3b285f0977488e561b84df7947ffd93a245f47f45fb94"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-homes",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "homes"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [46.8, 10.1, 38.66],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5500 },
+        { "triangles": 1750 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-homes.glb",
+      "built": {
+        "key": "d2a465c66abdd934490db62e3de72dfd3625f4142ef068f952e890a4bef61b75",
+        "triangles": [2017, 485, 72],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-homes.glb",
+            "bytes": 87956,
+            "sha256": "83ac59aaa41e68807048cbeed598e753a3fe5eb18883841a424aa15b830bdb0e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-loader",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "loader"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.9, 2.55, 16.44],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1000 },
+        { "triangles": 950 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-loader.glb",
+      "built": {
+        "key": "bf7f625af9601865782aacd376763dc9b3563a7159a54f8fbb33d1519c693a58",
+        "triangles": [518, 518, 46],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-loader.glb",
+            "bytes": 27384,
+            "sha256": "b16e575af18674f1a1a3e1eb47734c65c1a143ab08c3f65b48a50b5eebece422"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-store",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "store"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [81.1, 10.5, 47.12],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2750 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-store.glb",
+      "built": {
+        "key": "469423825b6a1822f25f9e43dbb9d94239b81c2aa56debf9cd7efb9e197397ba",
+        "triangles": [3513, 839, 114],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-store.glb",
+            "bytes": 130208,
+            "sha256": "5c17814b663822e08ec3476d00284fac9a975fd4254ca0712267ff953af5bf02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-terrace",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "terrace"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [102.1, 11.3, 38.18],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 4750 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-terrace.glb",
+      "built": {
+        "key": "8b619df155a8f010879344ae347d623de6270fd55dadcb752114647eabeb0a82",
+        "triangles": [3450, 1721, 180],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-terrace.glb",
+            "bytes": 139168,
+            "sha256": "bba12c60fc52dfd4c138b77ce0ca5b0126f33f193500f0b6af87f75578886338"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-totem",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "totem"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [7, 15.9, 1.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 27500 },
+        { "triangles": 10000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-totem.glb",
+      "built": {
+        "key": "fdf56ee48b85596ec55aa246990e4708dd1f7f5a386eff5c293c82ffa0234226",
+        "triangles": [9330, 2210, 82],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-totem.glb",
+            "bytes": 226204,
+            "sha256": "77d6e6f31e29d28f03ffcf787bd8948771b198bf39673f4baca2d87e4847a66b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-retail-trolleys",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/retail.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "trolleys"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.47, 2.44, 4.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 2750 },
+        { "triangles": 800 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/retail-trolleys.glb",
+      "built": {
+        "key": "980c0c0e18fdafa29a2cfe1c192361ccee51f24a580810a89d00a128b5a3a57e",
+        "triangles": [1174, 1174, 334],
+        "files": [
+          {
+            "path": "assets/landmarks/east/retail-trolleys.glb",
+            "bytes": 36224,
+            "sha256": "833056d1461e5e2bd408b4c40411cea6435a4832fee23134cfbb3ad50ad11b7d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-shed-blue",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "shed",
+          "long": 74,
+          "wide": 46,
+          "high": 15,
+          "colour": "#2f7fa8",
+          "bays": 0
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [75.1, 16.6, 47.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 1000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/shed-blue.glb",
+      "built": {
+        "key": "e42bdeef16b0a904d125b60031639c430f3b1f1d9cbbe7d5287a49dc5ff43bb2",
+        "triangles": [1634, 434, 58],
+        "files": [
+          {
+            "path": "assets/landmarks/east/shed-blue.glb",
+            "bytes": 63540,
+            "sha256": "db68a1eafd3df297ea62458721388d68f1d80b0971f72bf42402680a80124edb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-shed-buff",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "shed",
+          "long": 48,
+          "wide": 28,
+          "high": 9,
+          "colour": "#b7a98a",
+          "bays": 2
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [49.1, 12.72, 29.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 2500 },
+        { "triangles": 1000 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/shed-buff.glb",
+      "built": {
+        "key": "672924cbec104b6347e7e2dbf4f86cea4d1008ab7ab92537760b35be79073ad5",
+        "triangles": [1096, 340, 92],
+        "files": [
+          {
+            "path": "assets/landmarks/east/shed-buff.glb",
+            "bytes": 49700,
+            "sha256": "59c1566139362519038c5f004a89087361dc170d7d870d3c6a2a4e1ef2282b36"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-shed-grey",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "shed",
+          "long": 120,
+          "wide": 54,
+          "high": 17,
+          "colour": "#8b9290",
+          "bays": 3
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [121.1, 21.4, 55.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 2000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/shed-grey.glb",
+      "built": {
+        "key": "c25801cc872d7452776f552cc3f4fb951640b498090dd45f3034e015b8229e5e",
+        "triangles": [2522, 782, 130],
+        "files": [
+          {
+            "path": "assets/landmarks/east/shed-grey.glb",
+            "bytes": 85632,
+            "sha256": "60e2f8230f76e632324fdf5d5872f74b727e0783887a58c50ad73b8293f98f42"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-shed-teal",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "shed",
+          "long": 84,
+          "wide": 30,
+          "high": 8,
+          "colour": "#3a7c80",
+          "bays": 2
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [85.1, 11.89, 31.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 1250 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/shed-teal.glb",
+      "built": {
+        "key": "107af93004c2c76141446b97f7ca17c876040064de3cb7c249a82f98cbaceceb",
+        "triangles": [1636, 496, 92],
+        "files": [
+          {
+            "path": "assets/landmarks/east/shed-teal.glb",
+            "bytes": 62732,
+            "sha256": "e1b254f41fc9c0580ef149d9fcdc42de2a91e1b7af4de8071c6839d445460fe3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-siding",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "siding"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [40, 0.35, 4.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 1500 },
+        { "triangles": 250 },
+        { "triangles": 100 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/siding.glb",
+      "built": {
+        "key": "cfcafdd521459ac896b049340de8678d53fae0b114e9581003470b32167391ce",
+        "triangles": [646, 26, 26],
+        "files": [
+          {
+            "path": "assets/landmarks/east/siding.glb",
+            "bytes": 22876,
+            "sha256": "ad2a5334055c42d6c6cc4bb5118ab8c8eee6448990a46b472b9b1a220d3c5a22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-slabs",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "slabs"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [46, 2.11, 2.6],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3500 },
+        { "triangles": 3000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/slabs.glb",
+      "built": {
+        "key": "393734877b70b1e5f78219d9328394ebd0c1a51a0f63c727f57104167666b0db",
+        "triangles": [2028, 1452, 756],
+        "files": [
+          {
+            "path": "assets/landmarks/east/slabs.glb",
+            "bytes": 97944,
+            "sha256": "9e331c92c9dad3e45b36d220ce0c47693a1022211e212c891c34a5832f009f44"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-slag",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "slag"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [56, 6.69, 96],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 7500 },
+        { "triangles": 2250 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/slag.glb",
+      "built": {
+        "key": "bba90319ad62149fc3d7f7b3b4aaff821031139d0531017b4950dfe9121e3646",
+        "triangles": [2984, 868, 200],
+        "files": [
+          {
+            "path": "assets/landmarks/east/slag.glb",
+            "bytes": 78132,
+            "sha256": "165e6373ad1391b011df2ffba020b885c7aa540ca2825c75bf725c6161e451db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-stoves",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/furnace.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "stoves"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [50.11, 38.28, 13.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 11000 },
+        { "triangles": 6000 },
+        { "triangles": 1000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/stoves.glb",
+      "built": {
+        "key": "59eb42b327c01877676b357c28147fee884565199025a7a882b0c1ca81f10d92",
+        "triangles": [4662, 2490, 384],
+        "files": [
+          {
+            "path": "assets/landmarks/east/stoves.glb",
+            "bytes": 148728,
+            "sha256": "37f520de4c377b56644dd167ce22cdf5b451f34c86cceffe43def2117a1f43ca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "east-velodrome",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/velodrome.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [120.85, 17, 117.34],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 79000 },
+        { "triangles": 25000 },
+        { "triangles": 4000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/velodrome.glb",
+      "built": {
+        "key": "6973b1b910165be0d015a6c658ed25988c08b87ff88ea773abcb39f7588db548",
+        "triangles": [35204, 8882, 1305],
+        "files": [
+          {
+            "path": "assets/landmarks/east/velodrome.glb",
+            "bytes": 1098060,
+            "sha256": "dd7cc77b296dce60faa9aaf7d38a62a4b4f8395e30c7cc33616f5efc4689a0d5"
+          }
+        ]
+      }
+    }
+  ]
+}
