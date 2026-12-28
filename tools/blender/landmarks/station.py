@@ -21,6 +21,8 @@ CLAD = "steel-cladding #aab1b4"
 FIN = "painted-metal #c3c8c9"
 FRAME = "painted-metal #4b5256"
 CUSHION = "etfe"
+OUTSIDE = ("steel-floodlit #b5ada0", "steel-floodlit #a5a29b", "steel-floodlit #979b9b", "steel-floodlit #8b9396")
+"""The cushions from outside, from the eaves up. They glow far less than those one sees from inside: a dome is large."""
 NAVY = "painted-metal #27314f"
 DARK = "painted-metal #2a2f33"
 ROOF = "roofing-felt"
@@ -147,7 +149,7 @@ def drum(m: Model, floor: float, eaves: float, crown: float, z: float, glass: fl
         # Cushions swell between the ribs.
         ribs = 16
         if m.far:
-            m.turned(CUSHION, dome, segments)
+            m.turned(OUTSIDE[1], dome, segments)
         else:
             across = 4 if m.near else 2
             fine = refined(dome, 3 if m.near else 1)
@@ -162,7 +164,9 @@ def drum(m: Model, floor: float, eaves: float, crown: float, z: float, glass: fl
                 for i in range(count):
                     j = (i + 1) % count
                     faces.append((row * count + i, row * count + j, (row + 1) * count + j, (row + 1) * count + i))
-            m.add(CUSHION, points, faces)
+            part = len(faces) // len(OUTSIDE)
+            for k, slot in enumerate(OUTSIDE):
+                m.add(slot, points, faces[k * part:(k + 1) * part])
             for i in range(ribs):
                 a = math.tau * i / ribs
                 c, s = math.cos(a), math.sin(a)
@@ -170,7 +174,7 @@ def drum(m: Model, floor: float, eaves: float, crown: float, z: float, glass: fl
         inner_ring = RADIUS - 5.4
         m.turned(FIN, [(inner_ring + 0.35, crown - 0.15), (inner_ring + 0.42, crown + 0.12), (inner_ring + 0.1, crown + 0.22)], segments // 2)
         m.turned(DARK, [(inner_ring + 0.05, crown + 0.1), (inner_ring + 0.05, crown + 0.5)], segments // 2)
-        m.turned(CUSHION, [(inner_ring + 0.5, crown + 0.5), (inner_ring + 0.45, crown + 0.62), (inner_ring * 0.6, crown + 0.95), (0, crown + 1.05)], segments // 2)
+        m.turned(OUTSIDE[3], [(inner_ring + 0.5, crown + 0.5), (inner_ring + 0.45, crown + 0.62), (inner_ring * 0.6, crown + 0.95), (0, crown + 1.05)], segments // 2)
 
 
 def refined(profile, by: int):
@@ -199,7 +203,7 @@ def tube(m: Model, solid: bool) -> None:
     shell = [(-2.55, -0.55), (2.55, -0.55), (2.85, 0.6), (2.7, 2.4), (1.75, 3.7), (0, 4.05), (-1.75, 3.7), (-2.7, 2.4), (-2.85, 0.6)]
     if m.far:
         m.sweep(CLAD, path, shell)
-        m.sweep(CUSHION, path, [(-1.6, 3.72), (1.6, 3.72), (0.9, 4.22), (-0.9, 4.22)])
+        m.sweep(OUTSIDE[1], path, [(-1.6, 3.72), (1.6, 3.72), (0.9, 4.22), (-0.9, 4.22)])
         return
     floor = [(-2.5, -0.55), (2.5, -0.55), (2.5, 0), (-2.5, 0)]
     if solid:
@@ -214,7 +218,7 @@ def tube(m: Model, solid: bool) -> None:
     roof = [(2.76, 2.1), (2.7, 2.4), (1.75, 3.7), (0, 4.05), (-1.75, 3.7), (-2.7, 2.4), (-2.76, 2.1), (-2.64, 2.1), (-2.58, 2.36), (-1.68, 3.58), (0, 3.92), (1.68, 3.58), (2.58, 2.36), (2.64, 2.1)]
     with cut(m, in_gap):
         m.sweep(CLAD, path, roof)
-        m.sweep(CUSHION, path, [(-1.6, 3.72), (1.6, 3.72), (0.9, 4.22), (-0.9, 4.22)])
+        m.sweep(OUTSIDE[1], path, [(-1.6, 3.72), (1.6, 3.72), (0.9, 4.22), (-0.9, 4.22)])
         for side in (-1, 1):
             wall = [(2.5, -0.55), (2.55, -0.55), (2.85, 0.6), (2.8, 1.25), (2.68, 1.25), (2.72, 0.6), (2.5, 0.05)]
             m.sweep(CLAD, path, wall if side > 0 else [(-x, y) for x, y in reversed(wall)], caps=False)
@@ -347,6 +351,7 @@ def lining(m: Model, floor: float, eaves: float, crown: float, z: float, glass: 
         for i in range(16):
             a = math.tau * i / 16
             m.rod(FRAME, [((r - 0.08) * math.cos(a), y - 0.06, z - (r - 0.08) * math.sin(a)) for r, y in dome[:5]], 0.07, 4, up=(-math.sin(a), 0, -math.cos(a)))
+        m.turned(FRAME, [(RADIUS - 5.3, crown - 0.14), (RADIUS - 5.3, crown - 0.3), (RADIUS - 5.5, crown - 0.3), (RADIUS - 5.5, crown - 0.1)][::-1], 32, 0, z)
 
 
 def desk(m: Model, x: float, y: float, z: float, turn: float, words: str, solid: bool) -> None:
@@ -376,7 +381,7 @@ def terrace(m: Model, solid: bool) -> None:
         m.add(CLAD, [(-9.0, y - drop, z0 - run), (-2.0, y - drop, z0 - run), (-2.0, y, z0), (-9.0, y, z0)], [(3, 2, 1, 0), (0, 1, 2, 3)])
     else:
         for i in range(10):
-            m.box(PALE, -9.0, -2.0, y - drop * (i + 1) / 10 - 0.3, y - drop * i / 10 - 0.175, z0 - run * (i + 1) / 10, z0 - run * i / 10, skip="b")
+            m.box(PALE, -9.0, -2.0, y - drop - 1.6, y - drop * i / 10 - 0.175, z0 - run * (i + 1) / 10, z0 - run * i / 10, skip="b")
     for a, b in (((x0 + 3.0, z0), (-9.0, z0)), ((-2.0, z0), (x1, z0)), ((x1, z0), (x1, z1 + 1.0))):
         path = [(a[0], y, a[1]), (b[0], y, b[1])]
         if solid:

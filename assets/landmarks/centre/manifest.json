@@ -578,13 +578,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/station.glb",
       "built": {
-        "key": "883f38f519c4e194ae3265b671755bbc4aaba96eab3a9e83fcc68b6312efbb5a",
-        "triangles": [52812, 16484, 2236],
+        "key": "836a19e469030eb3563623ae809aafb1cf2d42a4030e3919afab0d44570c2a60",
+        "triangles": [53196, 16484, 2236],
         "files": [
           {
             "path": "assets/landmarks/centre/station.glb",
-            "bytes": 1337532,
-            "sha256": "af52c89b90dd6d8f714d6d06a30f24a4a4d669375361bafa71409839f2b23fa1"
+            "bytes": 1356164,
+            "sha256": "82208900027cbe600337702272792b2dc4766b556407877adca423f75c9088c4"
           }
         ]
       }

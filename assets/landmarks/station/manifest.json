@@ -182,13 +182,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/footbridge.glb",
       "built": {
-        "key": "f6ca2c96caf291c8624c5d9ef6093757aadf32750c72e37c974b561da77af4d0",
-        "triangles": [31540, 15080, 6200],
+        "key": "75f27d461a75a6b4e1b7f85c9b1c867885f6b4a2eacdb1658b343b06082aeba9",
+        "triangles": [31560, 15100, 6220],
         "files": [
           {
             "path": "assets/landmarks/station/footbridge.glb",
-            "bytes": 890764,
-            "sha256": "7a887f82856dde9d514472ea2cbb9b6b773ee7243c91a1313139e2e6767b961d"
+            "bytes": 890484,
+            "sha256": "1e99c7baf879914bab3dcb675ed8f7b35172fa57f155f9380062f3682d9872a3"
           }
         ]
       }

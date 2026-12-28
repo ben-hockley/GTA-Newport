@@ -196,7 +196,10 @@ def footbridge(m: Model, p: dict, solid: bool = False) -> None:
     ex, ey, ez = p["street"]
     around = [start, (p["turn"], z0), (x1, z0), (x1, z1), (x0, z1), (x0, z0), (x1, z0), (x1, z1 - 1), (ex, ez)]
     ring = sloped(rounded_path(local(around), 3.4), deck, ey, 7.5, 1.0 if not m.far else 3.0)
-    way(m, ring, solid)
+    # Its end runs on into the ground, so that no edge is left to step over.
+    (ax, _, az), (bx, by, bz) = ring[-2:]
+    long = math.hypot(bx - ax, bz - az)
+    way(m, [*ring, (bx + (bx - ax) / long * 1.8, by - 0.3, bz + (bz - az) / long * 1.8)], solid)
     # The stairs leave the ring's first stretch, on its inside.
     tx, tz = local([(p["turn"], z0)])[0]
     stair_x = tx - 1.0
