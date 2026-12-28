@@ -77,12 +77,49 @@
       }
     },
     {
+      "id": "docks-fence-sign",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/docks_fence.py",
+        "modules": [
+          "letters.py",
+          "parts.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [7.27, 2.58, 0.11],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 2500 },
+        { "triangles": 900 },
+        { "triangles": 150 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/docks/fence-sign.glb",
+      "built": {
+        "key": "d299505787be6b5348f859a624c2e1266e6e3242f9b4478c13fc43f33de6bb43",
+        "triangles": [1204, 708, 88],
+        "files": [
+          {
+            "path": "assets/landmarks/docks/fence-sign.glb",
+            "bytes": 58980,
+            "sha256": "8e755a4f03f4e8ca6b80bea17d502328c8c57d30c2cbf666c86ab290666c8747"
+          }
+        ]
+      }
+    },
+    {
       "id": "docks-gatehouse",
       "kind": "model",
       "source": {
         "type": "blender",
         "script": "tools/blender/landmarks/docks_buildings.py",
         "modules": [
+          "letters.py",
           "parts.py"
         ],
         "params": {
@@ -103,13 +140,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/gatehouse.glb",
       "built": {
-        "key": "209c38dde60acbd8a3c8a9f99457d10790e09359b3571391f6c83db7e04a1df8",
-        "triangles": [2374, 804, 700],
+        "key": "578a37d7d514f5fcbdb9deafe44675f41508bfb54886eaf40d096e2a2c7cdb08",
+        "triangles": [2040, 648, 544],
         "files": [
           {
             "path": "assets/landmarks/docks/gatehouse.glb",
-            "bytes": 87524,
-            "sha256": "a38cbf0b5e4f36cd2d8702dcb9ce02334accf7e8f6dacb88cf81e1b2d86b57a8"
+            "bytes": 76404,
+            "sha256": "b8bb183bbf0a44c0d9957ec424f025bd30bae4e9c6e0ff14539db5f987805a5b"
           }
         ]
       }
@@ -553,6 +590,7 @@
         "type": "blender",
         "script": "tools/blender/landmarks/docks_buildings.py",
         "modules": [
+          "letters.py",
           "parts.py"
         ],
         "params": {
@@ -573,7 +611,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/pump-house.glb",
       "built": {
-        "key": "73bc753a3f51657e449047ca064fa8468851568a0f386ab796a299041a1af699",
+        "key": "90065f493b18084a54ee56a9f950be4d56ed6ffa43eab96cc7c4515127618dbd",
         "triangles": [3206, 1026, 276],
         "files": [
           {
@@ -667,6 +705,7 @@
         "type": "blender",
         "script": "tools/blender/landmarks/docks_buildings.py",
         "modules": [
+          "letters.py",
           "parts.py"
         ],
         "params": {
@@ -687,13 +726,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/shed-3.glb",
       "built": {
-        "key": "cc05c83a755dadb1e6ad2596b5ab5143521f679a5960d7cbe2e427493b4e2253",
-        "triangles": [3464, 970, 372],
+        "key": "92bc68bbd62a5a8abcb56411e5e7af3dff38035bcfb29b507210820fb5f1f345",
+        "triangles": [4274, 1566, 676],
         "files": [
           {
             "path": "assets/landmarks/docks/shed-3.glb",
-            "bytes": 121020,
-            "sha256": "9943dd45f0515d7949efe0d0aae7d6e46920b48e3487e52439b03d55e5cb2fdc"
+            "bytes": 147552,
+            "sha256": "0a3de365a226291c3d8b611ea31ce5b4404cc993850c053eb6f22ae242e50554"
           }
         ]
       }
@@ -705,6 +744,7 @@
         "type": "blender",
         "script": "tools/blender/landmarks/docks_buildings.py",
         "modules": [
+          "letters.py",
           "parts.py"
         ],
         "params": {
@@ -725,7 +765,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/shed-5.glb",
       "built": {
-        "key": "538b8c747e707b247ecde03e44aa937f5d076a3ebafe8d0541e772808b42e297",
+        "key": "006d5de61f4fc67f9480079fa01736a4f3289e15680679f34652aaa2826a9bef",
         "triangles": [2397, 914, 266],
         "files": [
           {
@@ -767,13 +807,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/ship-blue.glb",
       "built": {
-        "key": "eeb42b7789c35d957ec0ba1221874195505aa920c46e07ebe25da07a2a2232a1",
-        "triangles": [6255, 3807, 1155],
+        "key": "b2ef3364e1ec2b8be074658342edd0d3cb4d05c204bc84a42dd6e6e7a6880d33",
+        "triangles": [6197, 3788, 1136],
         "files": [
           {
             "path": "assets/landmarks/docks/ship-blue.glb",
-            "bytes": 258560,
-            "sha256": "9b97dbded05f82b8cf1c3d3256a604e93ca10fe05648ba641a740a03b6c82c4d"
+            "bytes": 257392,
+            "sha256": "ebc48800f0479bcea2f7fc37a0bb7dbff2125c3d534ab7ca2609750d6ee66ddc"
           }
         ]
       }
@@ -808,13 +848,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/ship-red.glb",
       "built": {
-        "key": "394135f5bc1d99b91587cfa7335596a36a7542c80a043f51ea7fb78edcf74ec0",
-        "triangles": [4755, 2793, 921],
+        "key": "1779fb8f0c5198362e583433b079cb16a37bf40a43733d75ac81b19d77df711c",
+        "triangles": [4697, 2774, 902],
         "files": [
           {
             "path": "assets/landmarks/docks/ship-red.glb",
-            "bytes": 205036,
-            "sha256": "2c8a4ad53315130dff1cebb102a46e4f1240985a457732d7967af35237985519"
+            "bytes": 203892,
+            "sha256": "91739cbba704e3343678060932ed66ebc59cb6eff16a176b1ad432010c9a87f0"
           }
         ]
       }
@@ -998,7 +1038,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/docks/tug.glb",
       "built": {
-        "key": "faaf7c4c70434dacec110f37f7f8fae5d23fc7d4129dfc93a0b39c4eb11dd258",
+        "key": "637d1e793284acf18496cf60321dee071988b0e9a29d690687ca33e6d04892bc",
         "triangles": [3362, 2024, 364],
         "files": [
           {

@@ -69,6 +69,24 @@ test('the page, menus, messages and speech have no old names', () => {
 });
 
 test('road signs, posters and vehicles have no old names', () => {
-  const drawn = ['tools/props/signs.ts', 'tools/materials/decal-art.ts'];
+  const drawn = ['tools/props/signs.ts', 'tools/materials/decal-art.ts', 'tools/landmarks/mural.ts'];
   expect(old(drawn.flatMap(literals))).toEqual([]);
+});
+
+test('models have no old names on them', () => {
+  const scripts = files('tools/blender/**/*.py').flatMap((file) => {
+    // Notes and comments go, but their line breaks stay. The game's own name may stand in the credits of its files.
+    const code = read(file).replaceAll(/"""[\s\S]*?"""/g, (note) => note.replaceAll(/[^\n]/g, '')).replaceAll(/(^|\s)# .*$/gm, '$1');
+    return [...code.matchAll(/"([^"\n]*)"|'([^'\n]*)'/g)].map(({ 0: whole, 1: double, 2: single, index }) => {
+      const text = double ?? single ?? '';
+      // What is written on a model shows in small letters too.
+      const written = /(?:\.text|write)\([^\n]*$/.test(code.slice(0, index)) && !whole.includes('#');
+      return { where: `${file}:${String(lineOf(code, index))}`, text: (written ? text.toUpperCase() : text).replace('GTA Newport', '') };
+    });
+  });
+  const parameters = [...files('assets/landmarks/*/manifest.json'), 'assets/manifest.json'].flatMap((file) => {
+    const { assets } = JSON.parse(read(file)) as { assets: { id: string; source: { params?: unknown } }[] };
+    return assets.flatMap(({ id, source }) => values(source.params, `${file} ${id}`));
+  });
+  expect(old([...scripts, ...parameters])).toEqual([]);
 });

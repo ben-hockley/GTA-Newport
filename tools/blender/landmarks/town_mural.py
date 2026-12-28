@@ -64,8 +64,8 @@ def picture(m: Model) -> None:
     band(m, MUD, 0.045, flat(2.6), lambda x: 2.98 + 0.05 * x * math.copysign(1, x) + 0.05 * math.sin(3 * x), steps)
     for k, (slot, y) in enumerate(((WATER, 2.95), (FOAM, 2.62), (WAVE, 2.55), (FOAM, 2.16), (WATER, 2.09), (FOAM, 1.72), (NIGHT, 1.65))):
         band(m, slot, 0.047 + 0.004 * k, flat(FOOT), lambda x, y=y, k=k: y + 0.1 * math.sin(1.7 * x + 1.4 * (k // 2)), steps)
-    m.text(LETTER, "CASNEWYDD", 0.78, 0, 1.78, 0.078, 0.004)
-    m.text(LETTER, "NEWPORT", 0.4, 0, 1.33, 0.078, 0.004)
+    m.text(LETTER, "PORT CITY", 0.78, 0, 1.78, 0.078, 0.004)
+    m.text(LETTER, "DINAS BORTHLADD", 0.32, 0, 1.33, 0.078, 0.004)
 
 
 def solid(m: Model) -> None:

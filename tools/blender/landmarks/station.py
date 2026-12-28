@@ -140,7 +140,7 @@ def drum(m: Model, floor: float, eaves: float, crown: float, z: float, glass: fl
             m.box(FRAME, -3.2, 3.2, roof - 0.32, roof - 0.1, inner - 0.6, RADIUS + 2.4, chamfer=0.03)
             for x in (-2.9, 2.9):
                 m.rod(FRAME, [(x, floor, RADIUS + 2.1), (x, roof - 0.3, RADIUS + 2.1)], 0.07, 8, up=(0, 0, 1))
-            m.text("painted-metal #1f2f63", "NEWPORT · CASNEWYDD", 0.42, 0, roof + 0.02, RADIUS + 2.0, 0.07)
+            m.text("painted-metal #1f2f63", "PORT CITY STATION", 0.42, 0, roof + 0.02, RADIUS + 2.0, 0.07)
         if m.near:
             for i in range(120):
                 a = math.tau * i / 120

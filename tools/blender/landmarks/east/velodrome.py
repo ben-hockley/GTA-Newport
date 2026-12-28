@@ -184,7 +184,7 @@ def infield(m: Model) -> None:
     from mathutils import Matrix  # noqa: PLC0415
 
     with m.at(-2, 0.014, ZC + RADIUS - 1.0), m.tilted(Matrix.Rotation(math.radians(-90), 4, "X")):
-        m.text(LINE, "CASNEWYDD  NEWPORT", 1.5, 0, 0, 0, 0.0)
+        m.text(LINE, "PORT CITY", 1.5, 0, 0, 0, 0.0)
     if m.near:
         # Bikes on their stands, and the starting gate.
         for i in range(9):
@@ -343,13 +343,13 @@ def front(m: Model, solid: bool = False) -> None:
     # The name in both languages, on a board that is lit at night.
     m.box(DARK, SIGN[0] - 0.15, SIGN[1] + 0.15, 2.95, 7.35, FRONT, FRONT + 0.14, skip="k")
     facing(m, "painted-metal #17575c", [(SIGN[0], 3.1, FRONT + 0.15), (SIGN[1], 3.1, FRONT + 0.15), (SIGN[1], 7.2, FRONT + 0.15), (SIGN[0], 7.2, FRONT + 0.15)], (0, 0, 1))
-    lettering(m, "light-sign #f2efe2", "FELODROM CASNEWYDD", 1.35, 16.8, 9.5, 5.55, FRONT + 0.16, 0.03)
-    lettering(m, "light-sign #f2efe2", "NEWPORT VELODROME", 1.35, 16.8, 9.5, 3.6, FRONT + 0.16, 0.03)
+    lettering(m, "light-sign #f2efe2", "FELODROM DINAS BORTHLADD", 1.35, 16.8, 9.5, 5.55, FRONT + 0.16, 0.03)
+    lettering(m, "light-sign #f2efe2", "PORT CITY VELODROME", 1.35, 16.8, 9.5, 3.6, FRONT + 0.16, 0.03)
     # A picture of the city's champion is on the real one. Here it is an invented race.
     m.box("painted-metal #18191b", -54.5, -47.5, 3.4, 7.8, FRONT, FRONT + 0.12, skip="k")
     if not m.far:
         lettering(m, "painted-metal #d99a1f", "GRAND PRIX", 0.95, 6.0, -51, 6.2, FRONT + 0.12, 0.02)
-        lettering(m, WHITE, "CASNEWYDD", 0.8, 6.0, -51, 5.0, FRONT + 0.12, 0.02)
+        lettering(m, WHITE, "PORT CITY", 0.8, 6.0, -51, 5.0, FRONT + 0.12, 0.02)
         lettering(m, WHITE, "250 M  ·  42°", 0.6, 6.0, -51, 3.9, FRONT + 0.12, 0.02)
     windows(m, -46, 23)
     rotunda(m)

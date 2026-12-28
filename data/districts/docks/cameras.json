@@ -1,5 +1,7 @@
 {
   "cameras": {
+    "port-city-docks": { "position": [-150, 2, 1306], "target": [-170, 5, 1290], "fov": 66 },
+    "port-city-docks-fence": { "position": [5, 1, 1336.5], "target": [14, 3.2, 1331.5], "fov": 72 },
     "docks-lock": { "position": [-6, 3.4, 1374], "target": [12, 0, 1358], "fov": 65 },
     "docks-lock-bridge": { "position": [-58, 2.4, 1376], "target": [-36, 0, 1359], "fov": 60 },
     "docks-lock-river": { "position": [58, 5, 1347], "target": [22, 0, 1358], "fov": 60 },

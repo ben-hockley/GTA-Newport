@@ -5,6 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from badges import badge, crest  # noqa: E402
+from letters import write  # noqa: E402
 from stadium import *  # noqa: E402, F403
 
 FRONT, ROWS, DEEP, RISE = 37.4, 12, 0.74, 0.36
@@ -45,8 +47,9 @@ def shape(m: Model) -> None:
         m.box(GREY, -h, h, TOP + 2.75, roof(SHELF) - 0.1, -0.3, 0.35, skip="k")
         if not m.far:
             grid(m, STEEL, -h, h, TOP + 2.75, roof(SHELF) - 0.2, 4.0, 1.1, 0.35, 0.03, 0.015)
-            m.text(BLACK, "RODNEY PARADE", 1.25, 21, TOP + 3.35, 0.36, 0.05)
-            m.text(BLACK, "CASNEWYDD  -  NEWPORT", 0.8, -24, TOP + 3.5, 0.36, 0.05)
+            write(m, BLACK, "PORT CITY WYVERNS", 0.95, -24, TOP + 3.45, 0.36, 0.05)
+            write(m, BLACK, "PORT CITY TOWN", 0.95, 24, TOP + 3.45, 0.36, 0.05)
+            crest(m, 0, TOP + 3.95, 0.4, 2.0)
     # The roof, on beams that reach out from the rear wall.
     plan = [(36.0, -h - 1.2), (BACK + 0.4, -h - 1.2), (BACK + 0.4, h + 1.2), (36.0, h + 1.2)]
     slab(m, GREY, plan, [roof(x) for x, _ in plan], 0.22)
@@ -89,7 +92,10 @@ def shape(m: Model) -> None:
                 m.box(AMBER, x - 1.3, x + 1.3, FOOT, 2.35, 0.08, 0.16, skip="kb")
                 m.box(DARK, x - 1.05, x + 1.05, FOOT, 2.1, 0.14, 0.19, skip="kb")
                 m.glass("office", x - 2.4, x + 2.4, 4.6, 6.0, 0.08, 4)
-            m.text(BLACK, "RODNEY PARADE", 1.7, 0, 7.2, 0.05, 0.08)
+            m.box("painted-metal #17181b", -13.5, 13.5, 6.3, 9.7, 0.02, 0.12, skip="k")
+            write(m, "painted-metal #f1efe8", "ROWDY PARADE", 1.7, 0, 7.15, 0.12, 0.08)
+            crest(m, -17.4, 8.0, 0.12, 3.6)
+            badge(m, 17.4, 8.0, 0.12, 3.5)
     for z in (-39, -13, 13, 39):
         floodlight(m, 44.5, roof(44.5) + 0.2, z, 5.4, -1)
 

@@ -323,7 +323,9 @@
         "modules": [
           "../parts.py",
           "../fronts.py",
+          "../letters.py",
           "../street.py",
+          "badges.py",
           "common.py"
         ]
       },
@@ -341,13 +343,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/gates.glb",
       "built": {
-        "key": "a560c95515cedc8646cdcbe77b2cb5e99a0320bc333d01e9f1f143ed3f9478a4",
-        "triangles": [4988, 1530, 290],
+        "key": "f75ed47d468d6216e4f55a13ab40bfe805355e2a6f14df4cf6410cd316fe7287",
+        "triangles": [5079, 1603, 330],
         "files": [
           {
             "path": "assets/landmarks/riverfront/gates.glb",
-            "bytes": 165564,
-            "sha256": "64d0bad8dbbf0cf1d25812af7bf2ca37acf90364ef3acc9e98be227c58edd94f"
+            "bytes": 180280,
+            "sha256": "87168cf3f86e66d0531ffaccc8265f0873ef709ab7c43eab72f640101d3c2b8f"
           }
         ]
       }
@@ -379,13 +381,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/institute.glb",
       "built": {
-        "key": "6db926becdb9a0b2b211e4c3f804c13815d959d47be7bd52adf2b912ef68a070",
-        "triangles": [12296, 4401, 819],
+        "key": "99cdc3f594687ba5bd6a9040ea328652554f7f9f2b7f5c212590facb1d1e7382",
+        "triangles": [12306, 4395, 819],
         "files": [
           {
             "path": "assets/landmarks/riverfront/institute.glb",
-            "bytes": 476880,
-            "sha256": "1cbd769054720f7fe0caa0a527b89341eb26a5ccda132c325a84866caa6cddbe"
+            "bytes": 476704,
+            "sha256": "ac50a9ff57b33f67a9605783666ae2315cd13010e6eeafd5da99254ca074964d"
           }
         ]
       }
@@ -437,7 +439,9 @@
         "modules": [
           "../parts.py",
           "../fronts.py",
+          "../letters.py",
           "../street.py",
+          "badges.py",
           "common.py",
           "stadium.py"
         ]
@@ -456,13 +460,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/pitch.glb",
       "built": {
-        "key": "1ae4b0e211372639bb309511b987933e77fd4f6eff12391a657c32a81677fcfc",
-        "triangles": [31471, 2962, 1040],
+        "key": "9b94d49fd3f661df3933853307e822f84a2231f2be20a9fea2406a69a571fb03",
+        "triangles": [31727, 3226, 1168],
         "files": [
           {
             "path": "assets/landmarks/riverfront/pitch.glb",
-            "bytes": 648984,
-            "sha256": "df21bbb7d3192ac4885e38b77623d2eff83bcad3ee03184409b29fccf7f304a6"
+            "bytes": 673352,
+            "sha256": "037deed69b07e8cc60fda4699beb02daaf318fa63c9cf61f292d7fb8cde5b148"
           }
         ]
       }
@@ -558,7 +562,9 @@
         "modules": [
           "../parts.py",
           "../fronts.py",
+          "../letters.py",
           "../street.py",
+          "badges.py",
           "common.py",
           "stadium.py"
         ]
@@ -577,13 +583,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/stand-east.glb",
       "built": {
-        "key": "aa534587f4e8ade3cd94410b053f3f966093f29dbb41bc18215f7cdb84d89962",
-        "triangles": [17252, 3909, 558],
+        "key": "3ed65af3d1664bb5518ed7e558a94c48ee649d7ce0d074ff9da205de1fe14aae",
+        "triangles": [19067, 4233, 558],
         "files": [
           {
             "path": "assets/landmarks/riverfront/stand-east.glb",
-            "bytes": 491708,
-            "sha256": "5d632b8ed9dbbbde2f432d6017ef8cef06bb70a802949fcff005b294c0065ccf"
+            "bytes": 530296,
+            "sha256": "76675a81206630df5a2d54e3707e86e02234cba516e43cd154041263906e6b83"
           }
         ]
       }
@@ -597,7 +603,9 @@
         "modules": [
           "../parts.py",
           "../fronts.py",
+          "../letters.py",
           "../street.py",
+          "badges.py",
           "common.py",
           "stadium.py"
         ]
@@ -616,13 +624,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/stand-west.glb",
       "built": {
-        "key": "19eeeae5d9d223f7c4d59b06148e9ba72387778cd94fc9e950be33ca3f10a8f9",
-        "triangles": [17034, 3092, 676],
+        "key": "610a348691f55f68294a463e1af0ff7e0bde2b6bc85f993a1ae23238f987e1fa",
+        "triangles": [18614, 3470, 732],
         "files": [
           {
             "path": "assets/landmarks/riverfront/stand-west.glb",
-            "bytes": 446872,
-            "sha256": "4940d9fcf8753e8f609246fb2a229e6114801870322726526d4e9916730824db"
+            "bytes": 487056,
+            "sha256": "bde1f28846e0eb187abc30c19ab6c3760524da6cbf04cf88ddd2b7dca02d79a0"
           }
         ]
       }
@@ -654,13 +662,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/theatre.glb",
       "built": {
-        "key": "4fa2b23e3442b452f15d832697247200453fe5c3799afbc844257a6d955ac4fa",
-        "triangles": [2547, 1540, 412],
+        "key": "2399769d58e3a44405868be3a492b8f30289cc163e9389b2642b6d288da64959",
+        "triangles": [2510, 1524, 412],
         "files": [
           {
             "path": "assets/landmarks/riverfront/theatre.glb",
-            "bytes": 145068,
-            "sha256": "75fc35bc1b76f1647fe3a5fb62fd465fc5decd8caa7531348ae810ab47e4c1b4"
+            "bytes": 143524,
+            "sha256": "80b5338c48ac6eb725e4d80641e1aba0cd85e417edf1e4c2268fd25de6104be7"
           }
         ]
       }

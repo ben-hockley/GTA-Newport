@@ -11,7 +11,7 @@ Both banks of the Usk between Newport Bridge and George Street Bridge, Clarence 
 | The university | 146, 419 | A timber roof on props, and a yellow box over the river |
 | Clarence Place | 262, 19 | The war memorial between the old cinema and the green dome of the Technical Institute |
 | Memorial gates | 312, 215 | Stone piers with names, and a yellow sign |
-| Rodney Parade | 386, 290 | Amber and black seats, and CASNEWYDD on the roof of the west stand |
+| Rodney Parade | 386, 290 | Rowdy Parade in the game: amber and black seats, its name on a dark board along the west stand, and the crest and badge of its two clubs, which `node tools/landmarks/badges.ts <folder>` draws |
 
 - **West walk:** white curved rails, slabs and heritage lamps, all the way from one bridge to the other.
 - **East walk:** older red rails and block paving along the wharf as far as z 190, then a path over the grass.

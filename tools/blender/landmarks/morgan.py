@@ -33,7 +33,7 @@ def pedestal(m: Model) -> None:
     m.box(BRONZE, -0.85, 0.85, 3.25, FOOT, -0.98, 0.98, skip="b")
     if not m.near:
         return
-    for i, (words, size) in enumerate((("SIR CHARLES MORGAN", 0.098), ("OF TREDEGAR", 0.1), ("BARONET", 0.085), ("1760 TO 1846", 0.085))):
+    for i, (words, size) in enumerate((("SIR CHARLES MORGAN", 0.098), ("OF TREADAGAIN", 0.1), ("BARONET", 0.085), ("1760 TO 1846", 0.085))):
         m.text(CUT, words, size * 1.15, 0, 2.62 - i * 0.23, 0.9, 0.02)
 
 

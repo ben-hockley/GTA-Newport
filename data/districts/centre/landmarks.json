@@ -8,6 +8,7 @@
 {"model": "centre/underpass-bridge", "at": [38, 0, -36], "faces": 180, "surface": "concrete", "lamp": {"colour": "#fff0d8", "candela": 5, "range": 7, "always": true}},
 {"model": "centre/underpass-station", "at": [-68, 0, -98], "faces": 90, "surface": "concrete", "lamp": {"colour": "#fff0d8", "candela": 5, "range": 7, "always": true}},
 {"model": "centre/murenger", "at": [-85.06, 1.95, 50.49], "faces": 119.8, "surface": "concrete"},
+{"model": "centre/le-puke", "at": [-89.99, 1.88, 58.84], "faces": 119.8, "surface": "concrete", "lamp": {"colour": "#e070ff", "candela": 22, "range": 6}},
 {"model": "centre/post-office", "at": [-59.7, 2.32, 28.8], "faces": 149, "surface": "concrete"},
 {"model": "centre/newport-arcade", "at": [-102.97, 1.7, 81.7], "faces": 119.8, "surface": "paving", "lamp": {"colour": "#ffe2b4", "candela": 9, "range": 11, "always": true}},
 {"model": "centre/market-front", "at": [-102.5, 2.15, 105.04], "faces": 299.8, "surface": "paving", "lamp": {"colour": "#ffe2b4", "candela": 9, "range": 11, "always": true}},

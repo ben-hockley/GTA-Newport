@@ -93,7 +93,7 @@ def make(params: dict):
         if m.far:
             return
         # The name stands on the canopy.
-        m.text(BLUE, "MARCHNAD CASNEWYDD   NEWPORT MARKET", 0.55, 0, 4.4, 1.5, 0.08)
+        m.text(BLUE, "Y FARCHNAD   PORT CITY MARKET", 0.55, 0, 4.4, 1.5, 0.08)
         m.box(BLUE, -8.2, 8.2, 4.36, 4.41, 1.5, 1.58)
 
     def passage(m: Model) -> None:

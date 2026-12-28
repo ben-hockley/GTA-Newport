@@ -140,7 +140,7 @@ def make(params: dict):
         m.box(BLUE, -WAY - 0.1, WAY + 0.1, FIRST + 0.12, FIRST + 0.82, 0, 0.16, skip="k")
         m.box(GOLD, -WAY - 0.14, WAY + 0.14, FIRST + 0.8, FIRST + 0.88, 0, 0.22, skip="k")
         m.box(GOLD, -WAY - 0.14, WAY + 0.14, FIRST + 0.06, FIRST + 0.13, 0, 0.2, skip="k")
-        m.text(SIGN, "NEWPORT ARCADE", 0.31, 0, FIRST + 0.31, 0.16, 0.04)
+        m.text(SIGN, "PORT CITY ARCADE", 0.31, 0, FIRST + 0.31, 0.16, 0.04)
         for x in (-MID, MID):
             m.box(PALE, x - 0.2, x + 0.2, -0.6, EAVES - 0.2, -0.05, 0.16, skip="kbt")
         dormer(m, 0, 3.2, True, 2)
@@ -308,7 +308,7 @@ def make(params: dict):
                     m.box(STONE, *sorted((side * (WAY + 0.35), side * (WAY + 0.95))), 6.6, 8.6, -0.5, 0.2, skip="b")
                     m.panel(STONE, [(side * (WAY + 0.95), 6.6), (side * (WAY + 1.75), 6.95), (side * (WAY + 1.2), 7.5), (side * (WAY + 0.95), 8.4)][:: side], [], 0.1, -0.4)
                 m.panel(STONE, [(-0.2, 8.3), (0.2, 8.3), (0.3, 8.95), (-0.3, 8.95)], [], 0.36, 0)
-                m.text("painted-metal #7d6c49", "NEWPORT", 0.42, -1.6, 9.02, 0.2, 0.04)
+                m.text("painted-metal #7d6c49", "PORT CITY", 0.42, -1.6, 9.02, 0.2, 0.04)
                 m.text("painted-metal #7d6c49", "ARCADE", 0.42, 1.6, 9.02, 0.2, 0.04)
                 finial(m, STONE, 0, 9.95, -0.1, 1.1)
                 for x in (-half, half):
@@ -320,7 +320,7 @@ def make(params: dict):
             shopfront(m, WAY + 0.1, half - 0.1, 3.9, BLUE, CREAM, "DRAGON PRINTS", fascia=0.7, door=0.2)
             m.box(BLUE, -WAY - 0.1, WAY + 0.1, 3.05, 3.75, -0.3, 0.1)
             if not m.far:
-                m.text(SIGN, "NEWPORT ARCADE", 0.29, 0, 3.25, 0.1, 0.03)
+                m.text(SIGN, "PORT CITY ARCADE", 0.29, 0, 3.25, 0.1, 0.03)
                 m.box(CREAM, -WAY - 0.1, WAY + 0.1, 3.75, 3.87, -0.3, 0.3)
             chimney(m, BUFF, STONE, 5.6, -3.0, top - 0.6, top + 2.0, 1.4, 0.8, 4)
 

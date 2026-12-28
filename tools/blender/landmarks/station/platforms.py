@@ -356,8 +356,8 @@ def name_board(m: Model, x: float, z: float, turn: float) -> None:
             with m.at(0, 0, 0, side):
                 m.box(SIGN, -1.2, 1.2, 1.7, 2.55, 0.03, 0.07, skip="k")
                 if not m.far:
-                    words(m, NAVY, "Casnewydd", 0.24, 0, 2.17, 0.07)
-                    words(m, NAVY, "Newport", 0.24, 0, 1.82, 0.07)
+                    words(m, NAVY, "Dinas Borthladd", 0.24, 0, 2.17, 0.07)
+                    words(m, NAVY, "Port City", 0.24, 0, 1.82, 0.07)
 
 
 def bench(m: Model, x: float, z: float, turn: float, solid: bool) -> None:

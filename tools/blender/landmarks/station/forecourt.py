@@ -39,8 +39,8 @@ def totem(m: Model, solid: bool) -> None:
     for turn in (0, 180):
         with m.at(0, 0, 0, turn):
             badge(m, 0.05, 4.62, 0.16, 0.42)
-            words(m, SIGN, "Casnewydd", 0.17, 0.05, 3.78, 0.16)
-            words(m, SIGN, "Newport", 0.17, 0.05, 3.5, 0.16)
+            words(m, SIGN, "Dinas Borthladd", 0.12, 0.05, 3.78, 0.16)
+            words(m, SIGN, "Port City", 0.17, 0.05, 3.5, 0.16)
             m.box(SIGN, -0.5, 0.6, 3.34, 3.36, 0.16, 0.17, skip="k")
             for i, text in enumerate(("Trenau · Trains", "Tacsis · Taxis", "Bysiau · Buses", "Beiciau · Cycles", "Canol y ddinas", "City centre")):
                 words(m, SIGN, text, 0.092, 0.05, 3.08 - i * 0.24, 0.16)

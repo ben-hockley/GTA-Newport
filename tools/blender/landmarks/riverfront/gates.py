@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from badges import badge, crest, flag  # noqa: E402
 from common import Model, Opening, build_levels, front, math, spread  # noqa: E402
 
 BRICK = "red-brick #7f4f40"
@@ -59,9 +60,13 @@ def shape(m: Model) -> None:
     if not m.far:
         for x in (-2.0, 2.0):
             m.box(IRON, x - 0.03, x + 0.03, 3.4, 3.72, -0.18, -0.12)
-        m.text(BLACK, "RODNEY PARADE", 0.36, 0, 3.9, -0.1, 0.02)
+        m.text(BLACK, "ROWDY PARADE", 0.36, 0, 3.9, -0.1, 0.02)
         with m.at(0, 0, -0.3, 180):
             m.text(BLACK, "DIOLCH", 0.36, 0, 3.9, -0.1, 0.02)
+    # The clubs on the wall beside the way in, and a flag.
+    for x, draw in ((6.2, crest), (8.4, badge)):
+        draw(m, x, 1.2, 0.03, 1.7)
+    flag(m, 3.7, -0.9, FOOT, 8.0)
     # The ticket office.
     x0, x1, z0, z1 = -16.2, -4.6, -11.0, -1.6
     walls = (((x0, z1), (x1, z1)), ((x1, z1), (x1, z0)), ((x1, z0), (x0, z0)), ((x0, z0), (x0, z1)))

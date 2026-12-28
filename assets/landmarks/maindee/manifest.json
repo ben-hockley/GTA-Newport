@@ -412,13 +412,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/mural.glb",
       "built": {
-        "key": "9b164caa06ac8cf931b38e20f7c90428dbcfd9adea822c611693c38597386a46",
-        "triangles": [481, 271, 134],
+        "key": "3900fde6d139aeb2a48b39f31e8b619884654967af116cd3e1314b13a8d81843",
+        "triangles": [458, 266, 129],
         "files": [
           {
             "path": "assets/landmarks/maindee/mural.glb",
-            "bytes": 53500,
-            "sha256": "4d4ae62409521ecf5c954b3eeaa3e01e4f0098f45328a9eb1bd6f7a09092fdb3"
+            "bytes": 52932,
+            "sha256": "10098f46f89d1f86cdb61e0ec021fa3a5288a4d70eb1aa2907c27e00dde97abc"
           }
         ]
       }
@@ -534,13 +534,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/maindee/pools.glb",
       "built": {
-        "key": "3e45a5d6c8d1d8e46092ff695ffcdd63bca45e0247c6cb85a435b1776ef928da",
-        "triangles": [6875, 2520, 685],
+        "key": "f68282ea526344cafe71082f26445aa9a477e553b5ecb329640dd0b990115f3e",
+        "triangles": [6852, 2515, 685],
         "files": [
           {
             "path": "assets/landmarks/maindee/pools.glb",
-            "bytes": 239872,
-            "sha256": "7123e6cda4b665039e9cab68bd4432538c49089e29499136667174a2ce3da758"
+            "bytes": 239372,
+            "sha256": "6fe547951f72f9261ab4af00dd0f04941e2b6d06d79a7b6f3dc8e74902837896"
           }
         ]
       }

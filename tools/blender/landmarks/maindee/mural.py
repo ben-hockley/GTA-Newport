@@ -67,7 +67,7 @@ def shape(m: Model) -> None:
                 flat(m, NAVY, [(x + w * dx, y + 0.12), (x + w * dx + 0.16, y + 0.12), (x + w * dx + 0.16, y + 0.42), (x + w * dx, y + 0.42)], 0.15)
     # Its name.
     flat(m, HILL[0], [(-half, 0), (half, 0), (half, 1.3), (-half, 1.3)], 0.13)
-    m.text(CREAM, "MAINDEE", 1.05, 0, 0.27, 0.13, 0.03)
+    m.text(CREAM, "MAYDAY", 1.05, 0, 0.27, 0.13, 0.03)
 
 
 def solid(m: Model) -> None:

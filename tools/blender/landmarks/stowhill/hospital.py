@@ -141,8 +141,8 @@ def doors(m: Model) -> None:
         for x in [a + 1.6 * i for i in range(11)]:
             m.box(FRAME, x - 0.05, x + 0.05, 0.05, 3.2, z - 0.05, z + 0.06, skip="kb")
         m.box(FRAME, a, b, 2.3, 2.4, z - 0.05, z + 0.06, skip="k")
-        m.text("light-sign", "ROYAL GWENT HOSPITAL", 0.52, (a + b) / 2, 4.28, z, 0.06)
-        m.text("light-sign", "YSBYTY BRENHINOL GWENT", 0.42, (a + b) / 2, 3.52, z, 0.06)
+        m.text("light-sign", "PORT CITY HOSPITAL", 0.52, (a + b) / 2, 4.28, z, 0.06)
+        m.text("light-sign", "YSBYTY DINAS BORTHLADD", 0.42, (a + b) / 2, 3.52, z, 0.06)
     n = 8 if m.near else 5 if not m.far else 3
     for x in (32.0, 40.0):
         ring = [(x + 3.3 * math.cos(math.pi * i / n), 2.95 + 1.35 * math.sin(math.pi * i / n)) for i in range(n + 1)]

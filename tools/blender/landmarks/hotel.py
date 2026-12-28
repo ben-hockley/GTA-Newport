@@ -364,7 +364,7 @@ def porch(m: Model) -> None:
         half = math.acos((base - centre) / inner)
         m.rod(IRON, [(inner * math.sin(half * (1 - 2 * i / n)), centre + inner * math.cos(half * (1 - 2 * i / n)), face) for i in range(n + 1)], 0.022, 4 if m.near else 3, up=(0, 0, 1))
         low = radius - 0.43
-        m.text(SIGN, "WESTGATE", 0.32, 0, centre + low, face, 0.035, bend=low)
+        m.text(SIGN, "WASTEGATE", 0.32, 0, centre + low, face, 0.035, bend=low)
         m.text(SIGN, "HOTEL", 0.29, 0, base + 0.13, face, 0.035)
         if not m.near:
             m.rod(SCROLL, [(*arc(radius + 0.28 + 0.35 * (1 - abs(1 - 2 * i / n)), 1 - 2 * i / n), face) for i in range(n + 1)], 0.03, 3, up=(0, 0, 1))

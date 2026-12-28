@@ -50,7 +50,7 @@ def lookout(m: Model) -> None:
     if m.near:
         # Each name lies along the line to its place, to be read from behind the table.
         flat = Matrix.Rotation(-math.pi / 2, 4, "X")
-        for angle, words in ((52, "MÔR HAFREN"), (27, "Y BONT GLUDO"), (-9, "CASNEWYDD"), (-31, "TWMBARLWM"), (-53, "CAERLLION")):
+        for angle, words in ((52, "MÔR HAFREN"), (27, "Y BONT GLUDO"), (-9, "PORT CITY"), (-31, "TWMBARLWM"), (-53, "CAERLLENG")):
             a = math.radians(angle)
             m.bar(BRASS, (0.12 * math.sin(a), 0.975, 2.85 + 0.12 * math.cos(a)), (0.88 * math.sin(a), 0.975, 2.85 + 0.88 * math.cos(a)), 0.014, 0.01)
             with m.at(0, 0.972, 2.85, 180 + angle), m.tilted(flat):
@@ -86,7 +86,7 @@ def gate(m: Model) -> None:
         m.box(CAP, x - 0.6, x + 0.6, 2.15, 2.32, z - 0.6, z + 0.6)
         m.turned(CAP, [(0.2, 2.32), (0.34, 2.55), (0.24, 2.85), (0, 2.98)], 10 if m.near else 5, x, z)
     m.panel(SLATE, rect(-3.0, 3.0, 0.28, 1.36), [], 0.06, -0.6, rim=True)
-    m.text(LETTER, "CELTIC MANOR", 0.44, 0, 0.72, 0.06, 0.03)
+    m.text(LETTER, "GAELIC MANOR", 0.44, 0, 0.72, 0.06, 0.03)
     if not m.far:
         m.text(LETTER, "CROESO I GYMRU · WELCOME TO WALES", 0.15, 0, 0.42, 0.06, 0.02)
 

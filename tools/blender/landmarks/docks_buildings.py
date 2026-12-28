@@ -1,4 +1,4 @@
-"""The red brick buildings of Alexandra Docks: transit sheds, the pump house and the gatehouse.
+"""The red brick buildings of Port City Docks, which are Alexandra Docks in the real city: transit sheds, the pump house and the gatehouse.
 
 The sheds and the pump house follow the survey of the docks for the M4 relief road (Wessex Archaeology, 2015), a little
 smaller than the real ones. `part` is "shed-3", "shed-5", "pump-house" or "gatehouse". Fronts look towards +z and y 0 is
@@ -10,11 +10,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from letters import write  # noqa: E402
 from parts import Model, arch, build_levels, rect  # noqa: E402
 
 BRICK = "red-brick"
 DARK = "red-brick #6a4a3e"
 WHITE = "render #dcd7c9"
+WORN = "render #c3bdac"
 PALE = "render #b8b2a2"
 SHEET = "corrugated-steel #8f9490"
 LIGHT = "corrugated-steel #c4c7bf"
@@ -90,6 +92,19 @@ def side_bays(m: Model, half: float, z0: float, z1: float, eaves: float, doors: 
                 m.box(DARK, -length / 2, length / 2, eaves - 0.35, eaves - 0.1, 0, 0.14, skip="klr")
 
 
+def worn(m: Model, words: str, height: float, x: float, y: float) -> None:
+    """Large white capitals that have flaked off the bricks in places."""
+    write(m, WORN, words, height, x, y, 0.0, 0.02)
+    if m.far:
+        return
+    half = height * len(words) * 0.42
+    for _ in range(round(half * height * (24 if m.near else 9))):
+        # Most of it has gone from the feet of the letters.
+        px, py = x + m.random.uniform(-half, half), y + height * m.random.random() ** 1.7
+        w, h = m.random.uniform(0.05, 0.24), m.random.uniform(0.025, 0.09)
+        m.panel(BRICK, [(px - w, py), (px - w * 0.2, py - h), (px + w, py + h * 0.2), (px + w * 0.3, py + h)], [], 0.045)
+
+
 def shed_3(m: Model) -> None:
     half, eaves, ridge, z0 = 10.0, 6.6, 11.4, -58.0
     for z, turn in ((0, 0), (z0, 180)):
@@ -107,8 +122,9 @@ def shed_3(m: Model) -> None:
                 for side in (-1, 1):
                     m.bar(CONCRETE, (side * (half + 0.1), eaves + 0.12, 0), (0, ridge + 0.28, 0), 0.5, 0.16)
             # Painted on the wall itself, and worn.
-            m.text(WHITE, "No 3", 1.15, 0, 7.9, 0.0, 0.03)
-            m.text(WHITE, "TRANSIT SHED", 0.86, 0, 6.55, 0.0, 0.03)
+            m.text(WORN, "No 3", 0.62, 0, 9.35, 0.0, 0.03)
+            worn(m, "PORT CITY", 1.18, 0, 7.6)
+            worn(m, "DOCKS", 1.18, 0, 5.95)
     side_bays(m, half, z0, 0, eaves, True)
     pitched(m, SHEET, half, eaves, ridge, z0, 0, 0.25)
     if not m.far:
@@ -237,7 +253,7 @@ def gatehouse(m: Model) -> None:
             m.box(FRAME, x - 0.11, x + 0.11, -0.4, 5.3, z - 0.11, z + 0.11, skip="bt")
     for z, turn in ((3.72, 0), (-3.72, 180)):
         with m.at(0, 0, z, turn):
-            m.text(WHITE, "ALEXANDRA DOCK  ·  DOC ALEXANDRA", 0.46, 0, 5.52, 0, 0.03)
+            m.text(WHITE, "PORT CITY DOCKS  ·  Y DOCIAU", 0.46, 0, 5.52, 0, 0.03)
     for x in (-4.9, 4.9):
         m.box("light-tube", x - 1.4, x + 1.4, 5.25, 5.3, -0.12, 0.12, skip="t")
     # Barriers, both up.

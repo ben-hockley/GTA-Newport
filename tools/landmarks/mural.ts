@@ -119,7 +119,7 @@ for (let row = 0; row < 3; row++) for (let i = 0; i < 6; i++) {
 draw(`<rect x="${String(hx + 146)}" y="266" width="128" height="132" fill="#33221f"/>`);
 for (const x of [hx + 138, hx + 178, hx + 226, hx + 266]) draw(`<rect x="${String(x)}" y="262" width="16" height="136" fill="#efe3c4"/>`);
 draw(`<rect x="${String(hx + 126)}" y="244" width="168" height="20" fill="#efe3c4"/>`);
-write('WESTGATE', hx + 210, hy + 4, 34, '#f3e7c6');
+write('WASTEGATE', hx + 210, hy + 4, 34, '#f3e7c6');
 // Smoke from the shots.
 for (let i = 0; i < 26; i++) draw(`<circle cx="${n(between(hx + 80, hx + 420))}" cy="${n(between(210, 330))}" r="${n(between(12, 34))}" fill="${i % 2 ? '#e9e3da' : '#b9b3bd'}" opacity=".6"/>`);
 for (let x = 2400; x < 3080; x += between(38, 52)) marcher(x, 408, between(128, 146), pick(COATS), pick(['pike', 'nothing', 'pike']));

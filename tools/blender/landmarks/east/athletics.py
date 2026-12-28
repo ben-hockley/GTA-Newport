@@ -117,7 +117,7 @@ def grandstand(m: Model) -> None:
     if m.far:
         return
     with m.at(3.05, 0, 0, 90):
-        m.text(WHITE, "STADIWM CASNEWYDD   NEWPORT STADIUM", 0.75, 0, 11.35, 0, 0.03)
+        m.text(WHITE, "STADIWM   PORT CITY STADIUM", 0.75, 0, 11.35, 0, 0.03)
     with m.at(-13.5, 0, 0, -90):
         # Doors and small windows towards the road.
         for i in range(12):

@@ -390,7 +390,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/graves.glb",
       "built": {
-        "key": "321208cfd427ff007c4172c14a0740d091357c586289b21db4d74f59da37202b",
+        "key": "9ba0b6782af66b1993116938a4f65e7910501fb36abbef34f3753f9d768ce290",
         "triangles": [322, 286, 214],
         "files": [
           {
@@ -433,7 +433,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/graves-2.glb",
       "built": {
-        "key": "24c1f997f2501d76d4353577d9368d1c34c8e4c30b2bbd3ea75895e501cf1b18",
+        "key": "42a57e78e3b6abc288f01d2f812120f6b795fa282b8322ce83defb1e0574c724",
         "triangles": [338, 302, 226],
         "files": [
           {
@@ -473,13 +473,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/hospital.glb",
       "built": {
-        "key": "0aebd30376219cd82dd6353c639f4fdca4612a3f6b9447d4c286c6de3ff8d6a5",
-        "triangles": [20420, 7448, 2312],
+        "key": "eef4e4eee3a2a12de9f596db4e1d4ac66762cdb60930abc5e25bd0356e3405ab",
+        "triangles": [20371, 7423, 2312],
         "files": [
           {
             "path": "assets/landmarks/stowhill/hospital.glb",
-            "bytes": 634208,
-            "sha256": "c625fad6dc9ec317f5bd8190365779224ce2ee7e059e0eac2c106576fefa7fde"
+            "bytes": 632536,
+            "sha256": "350b7718e385aff760cc2abd956349d0760e8f6fd0d2114a57cde5e228dc1da2"
           }
         ]
       }
@@ -515,7 +515,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/jump.glb",
       "built": {
-        "key": "fabfe618581d35764e49465e998b89e36354add3294835707be6e17171e176db",
+        "key": "48f7d545b60ce50273ff2aeba073666017ac833028ecb5c0bd5542f26959df3b",
         "triangles": [98, 50, 38],
         "files": [
           {
@@ -600,7 +600,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/lookout.glb",
       "built": {
-        "key": "14eedf3d7c5f9bed1d665aa1465e56d04de09442986661ba63ffb5e7befda344",
+        "key": "32816d5b14cadba43b2b0e8643b569a0b13659d27f480d6035fc9a5c26a0694a",
         "triangles": [589, 345, 209],
         "files": [
           {
@@ -642,7 +642,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/lychgate.glb",
       "built": {
-        "key": "41d27fb06c6d165ce9348e1037e470a6bc76517f0788c5f10a736d0c28cacf2e",
+        "key": "d687b150dfe6940ec845e84a6a490f79a5421caf8e9d4fc3350caa69fb07486b",
         "triangles": [436, 360, 224],
         "files": [
           {
@@ -676,7 +676,7 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 3764 },
+        { "triangles": 3850 },
         { "triangles": 128 },
         { "triangles": 106 }
       ],
@@ -684,13 +684,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/mound.glb",
       "built": {
-        "key": "fb9e6dc9f7d0fb4c390514702c79c2e05b0befdb0f28bd799926f62d76c31293",
-        "triangles": [3764, 128, 106],
+        "key": "0fd77191c14a38becc7654f8ad288d16ea6c3049a03a5366f15cb2c5ac1e295b",
+        "triangles": [3797, 128, 106],
         "files": [
           {
             "path": "assets/landmarks/stowhill/mound.glb",
-            "bytes": 119152,
-            "sha256": "d12df6e9781f8a0014d39e02fe2fb02a3d436901fccfc0860c1630615c2c6d4d"
+            "bytes": 120104,
+            "sha256": "cdd6bc9ec01e7821dd25210ed18242a94a0a52b4b31a1ccbee9a73e493eaf59c"
           }
         ]
       }
@@ -774,7 +774,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/steps.glb",
       "built": {
-        "key": "4c1d2b94d7266520e802371f662ed18d27ab453e3985f9420c8ecbf4aba27572",
+        "key": "b18cd424c6a93e7e455164d0dcf9bfb6a70f1ed916a7cb36e33f1dfcabe2b787",
         "triangles": [1484, 1188, 420],
         "files": [
           {

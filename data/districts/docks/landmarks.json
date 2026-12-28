@@ -2,6 +2,8 @@
   {"model": "docks/lock-gates", "at": [12.5, -0.56, 1360], "faces": 90, "surface": "metal", "lamp": {"colour": "#ffb9a0", "candela": 3, "range": 6}},
   {"model": "docks/lock-bridge", "at": [-36, -0.4, 1360], "faces": 171.5, "surface": "metal"},
   {"model": "docks/gatehouse", "at": [-67.9, -0.5, 1106], "faces": 9.1, "surface": "concrete", "lamp": {"colour": "#fff0d8", "candela": 9, "range": 14}},
+  {"model": "docks/fence-sign", "at": [-53.0, -0.5, 1112.4], "faces": 328, "surface": "metal"},
+  {"model": "docks/fence-sign", "at": [12, -0.7, 1335], "faces": 255, "surface": "metal"},
   {"model": "docks/shed-3", "at": [-170, 0.02, 1288], "faces": 90, "surface": "concrete"},
   {"model": "docks/shed-5", "at": [-133, 0.05, 1296], "faces": 180, "surface": "concrete"},
   {"model": "docks/pump-house", "at": [-70, -0.5, 1342], "faces": 180, "surface": "concrete"},
