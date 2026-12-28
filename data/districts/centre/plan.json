@@ -457,7 +457,7 @@
     {"id": "south-store", "style": "warehouse", "x": -1, "z": 386, "faces": 100, "width": 16, "depth": 12, "seed": 35, "wear": 0.8}
   ],
   "reserved": [
-    { "id": "gun-shop-window", "corners": [[-28.68, 466.02], [-29.92, 459.84], [-28.99, 459.65], [-27.75, 465.83]] },
+    { "id": "gun-shop-window", "corners": [[-29.1, 464.29], [-29.29, 463.31], [-28.71, 463.19], [-28.51, 464.17]] },
     {"id": "underpass-bridge-north", "corners": [[33.4, -38], [42.6, -38], [42.6, -11], [33.4, -11]]},
     {"id": "underpass-bridge-south", "corners": [[33.4, 9], [42.6, 9], [42.6, 28], [33.4, 28]]},
     {"id": "underpass-station-west", "corners": [[-71, -102.6], [-59, -102.6], [-59, -93.4], [-71, -93.4]]},

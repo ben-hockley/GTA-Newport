@@ -7744,6 +7744,7 @@
 {"kind":"sit","at":[-14.2,1.29,28.6],"heading":-0.52,"node":112},
 {"kind":"sit","at":[-97,9.3,223.6],"heading":-1.27,"node":1363},
 {"kind":"sit","at":[-17.8,1.74,20.6],"heading":-0.52,"node":1364},
+{"kind":"window-shop","at":[-29.04,1.93,460.38],"heading":1.77,"node":1095},
 {"kind":"window-shop","at":[-44.59,2.32,32.61],"heading":-2.6,"node":1103},
 {"kind":"window-shop","at":[-48.29,2.33,34.83],"heading":-2.6,"node":1103},
 {"kind":"window-shop","at":[-54.23,2.3,38.39],"heading":-2.6,"node":1106},
