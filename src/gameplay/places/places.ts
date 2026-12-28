@@ -58,8 +58,8 @@ export const PLACES: readonly Place[] = [
   { kind: 'shop', id: 'food-maindee', name: 'Usk Kebab House', where: 'Chepstow Road', district: 'maindee', sign: 'usk-kebab-house', sells: 'kebabs', x: 415.26, y: -0.02, z: 37.57, heading: 2.93, paint: 0xf0d28a, board: 0x20402f },
   { kind: 'shop', id: 'food-pill', name: 'The Golden Haddock', where: 'Commercial Street', district: 'pill', sign: 'the-golden-haddock', sells: 'chips', x: -22.09, y: 0.08, z: 575.54, heading: 1.5, paint: 0xe9b83a, board: 0x17324a },
   // For vehicles
-  { kind: 'respray', id: 'respray-centre', name: 'Dragon Resprays', where: 'Behind Commercial Street', x: 13.9, y: 1.44, z: 418.8, heading: -0.349, wall: 5.5, up: 3.55, paint: 0xe8e3d6, board: 0x9c1f1c },
-  { kind: 'respray', id: 'respray-maindee', name: 'Dragon Resprays', where: 'Wharf Road', x: 544.9, y: -0.95, z: 248.6, heading: 1.238, wall: 4.3, up: 4.7, paint: 0xe8e3d6, board: 0x9c1f1c },
+  { kind: 'respray', id: 'respray-centre', name: 'Dragon Resprays', where: 'Behind Commercial Street', x: 13.9, y: 1.44, z: 418.8, heading: -0.349, wall: 4.92, up: 3.55, paint: 0xe8e3d6, board: 0x9c1f1c },
+  { kind: 'respray', id: 'respray-maindee', name: 'Dragon Resprays', where: 'Wharf Road', x: 544.9, y: -0.95, z: 248.6, heading: 1.238, wall: 4.15, up: 4.98, paint: 0xe8e3d6, board: 0x9c1f1c },
   { kind: 'garage', id: 'garage', name: 'Lock-up garage', where: 'Behind Wharf Road', x: 487, y: -1, z: 160.8, heading: 0, wall: 4.75, up: 2.72, paint: 0xe8e3d6, board: 0x24473a },
   // Homes
   { kind: 'home', id: 'flat', name: 'City-centre flat', where: 'Old Green', district: 'centre', x: -24.7, y: 1.83, z: 29.64, heading: -1.03, paint: 0xf0ead9, board: 0x27405a },

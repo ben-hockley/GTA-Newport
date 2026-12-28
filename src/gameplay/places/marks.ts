@@ -7,6 +7,7 @@ const [LIGHT, SIGN] = [70, 260];
 const AMBER = 0xf0a30a;
 /** Metres: of the light in front of a door, and of the one that a vehicle stops in. */
 const [DOOR, BAY] = [0.6, 2.3];
+const RISE = 0.45;
 const [LONG, TALL, DEEP] = [3.8, 0.78, 0.09];
 const [WIDTH, HEIGHT] = [1024, 210];
 const DESIGNS = { respray: ['DRAGON RESPRAYS', 'Paint · Dents · No questions'], garage: ['LLISWERRY LOCK-UPS', 'Four cars · Ask nobody'] } as const;
@@ -34,7 +35,7 @@ function textureOf(context: CanvasRenderingContext2D): CanvasTexture {
 function glow(): CanvasTexture {
   const context = canvas(4, 128);
   const fade = context.createLinearGradient(0, 0, 0, 128);
-  for (const [at, alpha] of [[0, 0], [0.5, 0.1], [0.9, 0.42], [0.94, 0.95], [1, 0.95]] as const) fade.addColorStop(at, `rgb(255 255 255 / ${String(alpha)})`);
+  for (const [at, alpha] of [[0, 0], [0.5, 0.06], [0.88, 0.24], [0.95, 0.75], [1, 0.75]] as const) fade.addColorStop(at, `rgb(255 255 255 / ${String(alpha)})`);
   context.fillStyle = fade;
   context.fillRect(0, 0, 4, 128);
   return textureOf(context);
@@ -125,7 +126,7 @@ export class Marks {
       const isDoor = place.kind === 'shop' || place.kind === 'home';
       const [out, radius] = [wayOf(place.heading), isDoor ? DOOR : BAY];
       const step = isDoor ? 1 : 0;
-      this.#matrix.makeScale(radius, isDoor ? 0.7 : 0.55, radius).setPosition(place.x + out.x * step, place.y - 0.03, place.z + out.z * step);
+      this.#matrix.makeScale(radius, RISE, radius).setPosition(place.x + out.x * step, place.y - 0.03, place.z + out.z * step);
       this.#lights.setMatrixAt(i++, this.#matrix);
     }
     this.#lights.count = i;
