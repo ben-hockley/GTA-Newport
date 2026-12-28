@@ -22,7 +22,7 @@ const WALL = 0.7;
 /** How far back things are, from the wall. The glass is at -0.15. */
 const [BOARD_AT, GOODS_AT, BARS_AT] = [-0.12, -0.07, -0.025];
 
-const COLOURS = { board: 0x9a8f74, groove: 0x7d7359, bars: 0x24272a, amber: 0xe0a01e, black: 0x141516, vest: 0x20242b, strip: 0xc9cdc8, red: 0x8e1f1c, green: 0x3e4b2c, card: 0xd8d0b8 } as const;
+const COLOURS = { board: 0xa89d82, bars: 0x24272a, amber: 0xe0a01e, black: 0x141516, vest: 0x20242b, strip: 0xc9cdc8, red: 0x8e1f1c, green: 0x3e4b2c, card: 0xd8d0b8 } as const;
 type Ink = keyof typeof COLOURS;
 
 interface Look {
@@ -208,13 +208,11 @@ function display([from, to]: Armed['window']): BufferGeometry {
   const { panes, pitch } = divided(wide);
   const beside = from > 0 ? 1 : -1;
   const parts = [box('board', [middle, (SILL + BAR) / 2, BOARD_AT], [wide, BAR - SILL, 0.004], { rough: 0.95 })];
-  // A slatted board, as shops have.
-  for (let y = SILL + 0.13; y < BAR; y += 0.14) parts.push(box('groove', [middle, y, BOARD_AT + 0.003], [wide, 0.012, 0.002], { rough: 1, glow: 0 }));
   for (let i = 0; i < panes; i++) {
     const x = (beside > 0 ? from : to) + beside * (0.03 + pitch * (i + 0.5));
     parts.push(...(PANES[i % PANES.length]?.(x, pitch - 0.12) ?? []));
     // Bars, let into the frame.
-    const count = Math.round(pitch / 0.2);
+    const count = Math.round(pitch / 0.3);
     for (let k = 1; k < count; k++) parts.push(finished(new CylinderGeometry(0.007, 0.007, BAR - SILL, 6, 1, true).translate(x - pitch / 2 + (pitch * k) / count, (SILL + BAR) / 2, BARS_AT), 'bars', { rough: 0.5, metal: 0.6, glow: 0 }));
   }
   for (const y of [SILL + 0.25, BAR - 0.2]) parts.push(box('bars', [middle, y, BARS_AT], [wide, 0.03, 0.008], { rough: 0.5, metal: 0.6, glow: 0 }));
