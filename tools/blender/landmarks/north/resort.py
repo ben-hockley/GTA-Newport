@@ -26,8 +26,9 @@ SOFFIT = "render #c9c1ab"
 DARK = "painted-metal #2b2623"
 TUBE = "light-tube"
 LANTERN = "light-lantern"
-GREEN = "painted-metal #2f7a45"
-RED = "painted-metal #b3272d"
+CLOTH = "painted-metal #ffffff"
+GREEN = "painted-metal #00b140"
+RED = "painted-metal #c8102e"
 PAVING = "paving-slabs"
 
 HALF = 8.5
@@ -372,37 +373,46 @@ def roof(m: Model) -> None:
     m.turned(WHITE, [(0.12, RIDGE + 4.5), (0.05, RIDGE + 7.0), (0, RIDGE + 7.1)], 6)
 
 
-DRAGON = [(-0.98, 0.3), (-0.86, 0.44), (-0.72, 0.6), (-0.6, 0.5), (-0.5, 0.56), (-0.46, 0.4), (-0.4, 0.24), (-0.28, 0.16), (-0.3, 0.4), (-0.42, 0.62), (-0.18, 0.72), (0.1, 0.7), (0.34, 0.52), (0.2, 0.5), (0.24, 0.36), (0.1, 0.38), (0.1, 0.18), (0.34, 0.16), (0.52, 0.04), (0.62, -0.12), (0.74, -0.06), (0.78, 0.14), (0.66, 0.28), (0.68, 0.46), (0.8, 0.42), (0.92, 0.62), (0.96, 0.4), (0.84, 0.32), (0.94, 0.12), (0.92, -0.12), (0.78, -0.26), (0.64, -0.3), (0.62, -0.5), (0.72, -0.58), (0.7, -0.66), (0.44, -0.66), (0.46, -0.42), (0.32, -0.28), (0.24, -0.44), (0.3, -0.6), (0.24, -0.68), (0.02, -0.68), (0.06, -0.46), (0.04, -0.22), (-0.14, -0.2), (-0.24, -0.32), (-0.2, -0.58), (-0.3, -0.68), (-0.5, -0.66), (-0.4, -0.54), (-0.44, -0.28), (-0.5, -0.1), (-0.66, -0.14), (-0.74, -0.3), (-0.92, -0.3), (-0.86, -0.16), (-0.8, 0.02), (-0.6, 0.08), (-0.62, 0.26), (-0.78, 0.28), (-0.88, 0.2)]
-"""The outline of the dragon on the flag of Wales, roughly."""
+DRAGON = [
+    [(0.28, 0.32), (0.6, 0.32), (0.8, 0.38), (0.72, 0.52), (0.3, 0.52)],
+    [(0.26, 0.46), (0.38, 0.5), (0.38, 0.86), (0.28, 0.86), (0.17, 0.78)],
+    [(0.42, 0.5), (0.66, 0.44), (0.78, 0.86), (0.66, 0.89), (0.47, 0.68)],
+    [(0.72, 0.42), (0.86, 0.52), (0.885, 0.82), (0.81, 0.66)],
+    [(0.16, 0.12), (0.32, 0.12), (0.38, 0.36), (0.29, 0.4)],
+    [(0.41, 0.12), (0.57, 0.12), (0.62, 0.34), (0.5, 0.36)],
+    [(0.66, 0.12), (0.82, 0.12), (0.8, 0.38), (0.7, 0.38)],
+    [(0.15, 0.47), (0.26, 0.42), (0.2, 0.68), (0.12, 0.66)],
+]
+"""The dragon without its details: body, head, wing, tail, legs and raised claw. For flags too far away to show more. Shares of the cloth's length and height."""
 
 
 def flagpole(m: Model, x: float, z: float, high: float, turn: float) -> None:
+    """A flag of Wales on its pole. The cloth is 3 by 5, as the real one is, and its picture is made by tools/landmarks/flag.ts."""
     with m.at(x, 0, z, turn):
         m.turned(WHITE, [(0.11, -0.5), (0.09, high * 0.6), (0.05, high), (0.1, high + 0.08), (0, high + 0.22)], 4 if m.far else 8)
-        w, h, top = 3.0, 1.9, high - 0.2
-        steps = 1 if m.far else 6
+        w, h, top = 3.0, 1.8, high - 0.2
 
-        def wave(t: float) -> float:
-            return 0.28 * math.sin(t * 5.2) * t
+        def cloth(u: float, v: float, off: float = 0) -> tuple[float, float, float]:
+            """A point of the cloth: u runs away from the pole and v up. The free end swings the most, and hangs a little."""
+            if m.far:
+                return (0.08 + w * u, top - h * (1 - v) - 0.14 * u, off)
+            return (0.08 + w * u, top - h * (1 - v) - 0.14 * u * u, 0.32 * u**0.8 * math.sin(u * 7.5 + 1.3 * v))
 
-        for slot, y0, y1 in ((WHITE, top - h / 2, top), (GREEN, top - h, top - h / 2)):
-            points = [(0.08 + w * i / steps, y, wave(i / steps)) for i in range(steps + 1) for y in (y0, y1)]
-            faces = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(steps)]
-            m.add(slot, points, faces + [face[::-1] for face in faces])
-        if not m.far:
-            from mathutils import Vector
-            from mathutils.geometry import tessellate_polygon
-
-            outline = [(0.08 + w / 2 + px * 1.25, top - h / 2 + py * 1.3) for px, py in DRAGON]
-            triangles = tessellate_polygon([[Vector((px, py, 0)) for px, py in outline]])
-            for s in (-1, 1):
-                points = [(px, py, wave((px - 0.08) / w) + s * 0.06) for px, py in outline]
-                faces = []
-                for a, b, c in triangles:
-                    (ax, ay), (bx, by), (cx, cy) = outline[a], outline[b], outline[c]
-                    up = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay) > 0
-                    faces.append((a, b, c) if up == (s > 0) else (a, c, b))
-                m.add(RED, points, faces)
+        if m.far:
+            for slot, v0, v1 in ((CLOTH, 0.5, 1), (GREEN, 0, 0.5)):
+                points = [cloth(0, v0), cloth(1, v0), cloth(1, v1), cloth(0, v1)]
+                m.add(slot, points, [(0, 1, 2, 3), (3, 2, 1, 0)])
+            for side in (-1, 1):
+                for shape in DRAGON:
+                    order = tuple(range(len(shape)))
+                    m.add(RED, [cloth(u, v, side * 0.05) for u, v in shape], [order if side > 0 else order[::-1]])
+            return
+        across, up = (13, 3) if m.near else (8, 2)
+        grid = [(i / across, j / up) for i in range(across + 1) for j in range(up + 1)]
+        faces = [(i * (up + 1) + j, (i + 1) * (up + 1) + j, (i + 1) * (up + 1) + j + 1, i * (up + 1) + j + 1) for i in range(across) for j in range(up)]
+        # The same picture shows through on the back, so the dragon looks at the pole from both sides.
+        for side in (faces, [face[::-1] for face in faces]):
+            m.add("mural", [cloth(u, v) for u, v in grid], side, [[(grid[i][0], 1 - grid[i][1]) for i in face] for face in side])
 
 
 TERRACE = (13.5, 31.0, 17.0, 0.0)
