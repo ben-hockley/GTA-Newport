@@ -3,6 +3,7 @@ import type { SignName } from '../atlas.ts';
 import type { Builder, P3 } from '../builder.ts';
 
 const GALVANISED = '#8f9596';
+const GILT = '#b08a35';
 const BLACK = '#1c1f21';
 
 /** How far posts go into the ground, so that none floats on a slope. */
@@ -194,6 +195,30 @@ export function guardRail(b: Builder): void {
   for (const y of [0.15, 1.02]) b.box([0, y, 0], [1.94, 0.045, 0.04]);
   const bars = b.detail === 2 ? 7 : 15;
   for (let i = 1; i <= bars; i++) b.box([-0.98 + (i * 1.96) / (bars + 1), 0.585, 0], [b.detail === 2 ? 0.022 : 0.014, 0.85, 0.014]);
+}
+
+/** A leaf of a black wrought-iron gate with gilded heads and rings. It is highest on the side of its partner, at +x. */
+export function ironGate(b: Builder): void {
+  const [half, low, high] = [0.88, 1.95, 2.45];
+  const top = (x: number): number => low + (high - low) * ((x + half) / (2 * half)) ** 1.6;
+  b.look(BLACK, 'paint');
+  for (const x of [-half, half]) b.box([x, top(x) / 2 + 0.03, 0], [0.05, top(x), 0.05]);
+  for (const y of [0.1, 0.62, 1.55]) b.box([0, y, 0], [2 * half, 0.04, 0.03]);
+  const steps = [8, 5, 3][b.detail] ?? 3;
+  b.bar(Array.from({ length: steps + 1 }, (_, i): P3 => { const x = -half + (2 * half * i) / steps; return [x, top(x), 0]; }), 0.022, 4);
+  const bars = [11, 9, 6][b.detail] ?? 6;
+  for (let i = 1; i < bars; i++) {
+    const x = -half + (2 * half * i) / bars;
+    b.look(BLACK, 'paint').box([x, top(x) / 2 + 0.05, 0], [0.018, top(x) - 0.05, 0.018]);
+    b.medium(() => b.look(GILT, 'paint').lathe([[0.012, top(x)], [0.028, top(x) + 0.05], [0, top(x) + 0.16]], 5));
+  }
+  b.medium(() => {
+    b.look(GILT, 'paint');
+    for (const x of [-0.44, 0, 0.44]) {
+      b.bar(Array.from({ length: 9 }, (_, i): P3 => [x + Math.cos((i * Math.PI) / 4) * 0.17, 1.8 + Math.sin((i * Math.PI) / 4) * 0.17, 0]), 0.012, 4);
+      b.bar(Array.from({ length: 9 }, (_, i): P3 => [x + Math.cos((i * Math.PI) / 4) * 0.2, 0.36 + Math.sin((i * Math.PI) / 4) * 0.2, 0]), 0.01, 4);
+    }
+  });
 }
 
 /** Two metres of iron railings with spear points, on a low stone kerb. */

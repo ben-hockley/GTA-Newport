@@ -28,8 +28,8 @@ const MAX_LOOSE = 48;
 const MAX_KICK = 24;
 /** Steps ahead that vehicles are looked for. */
 const LOOK_AHEAD = 2.5;
-/** Room that a loose thing takes up in front of a vehicle, in metres. */
-const PUSHED_DEPTH = 1.5;
+/** Room that a loose thing takes up in front of a vehicle, in metres. A piece of hedge is 2 m long and can stand on its end. */
+const PUSHED_DEPTH = 2.8;
 const SHARDS = 48;
 const SHARDS_PER_PANE = 16;
 const SHARD_SECONDS = 6;

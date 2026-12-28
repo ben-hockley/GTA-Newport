@@ -24,7 +24,7 @@ async function drive(placements: Placement[], speed: number, seconds = 2) {
   return { ...run, field, slots, moved, crimes, deaths: () => deaths };
 }
 
-test.each(['bin-litter', 'cone', 'sign-give-way', 'lamp-street', 'fence-timber'] as const)('a fast car knocks a %s over and drives on', async (prop) => {
+test.each(['bin-litter', 'cone', 'sign-give-way', 'lamp-street', 'fence-timber', 'hedge-box', 'hedge-yew', 'gate-iron'] as const)('a fast car knocks a %s over and drives on', async (prop) => {
   const { moved, car, deaths, field, slots } = await drive([{ prop, x: 0, z: 0, turn: 0 }], 14);
   expect(deaths()).toBe(1);
   expect(moved[0]).toBeGreaterThan(0.5);

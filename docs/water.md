@@ -25,11 +25,13 @@ Folders outside `src/world/` find the river through physics. Its types are `Wate
 
 **Ragdolls and loose things.** A body with a collider in `ragdolls` just floats. Everything else floats or sinks by its density, so give props a true mass.
 
-## Docks
+## Docks and lakes
 
 Alexandra Docks are not tidal. Their gates hold the water at y -2.1 while the river outside goes up and down, so moored ships can be plain landmarks. `basins` in `data/terrain/terrain.json` says what is dug (`outline`), where the water stops at the gates (`water`), where the quay wall stands (`wall`), and what is dredged between the gates and the river (`approach`). Then `npm run terrain:build`. The level must be above high tide, or the river's sheet would show.
 
-`src/world/water/basins.ts` gives each dock a sheet and a buoyancy of its own. Rays, ladders, splashes and floating cars work as in the river, without a stream. A box around the dock tells the two apart, so the rest of that box must be dry land.
+A lake, such as the one at Tredegar House, is a basin without a `wall` or an `approach`. Its bank slopes under the water at 0.45 m a metre, so its `water` reaches 2 m beyond its `outline`, and the two meet on the bank.
+
+`src/world/water/basins.ts` gives each dock and lake a sheet and a buoyancy of its own. Rays, ladders, splashes and floating cars work as in the river, without a stream. A box around the dock tells the two apart, so the rest of that box must be dry land.
 
 A road may cross a lock: the ground is dug under it, as under the city centre's subways. A landmark has to hold the road up.
 

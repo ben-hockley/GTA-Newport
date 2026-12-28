@@ -17,6 +17,7 @@ After changing `terrain.json` or anything in `data/map/`, run `npm run terrain:b
 - `summits` raise or lower a hilltop to a height.
 - `pads` are level ground for a landmark. Their height follows from the hill and the nearest road.
 - `quays` replace the mud bank with a wall.
+- `basins` are docks, with a quay wall and a dredged way in, and lakes, which have neither. See [docs/water.md](../../docs/water.md).
 - `underpasses` cut a trench for a subway, also under roads. A model in `assets/landmarks/centre/` lines and covers each one, so change its `floor` in the `manifest.json` there as well.
 
 ## Using the heights

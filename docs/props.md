@@ -1,6 +1,6 @@
 # Street furniture and planting
 
-`src/world/props/` holds about 100 props: lamps, bins, benches, shelters, road signs, works, trees, hedges and weeds. They are built by code from `catalogue.ts`, placed by rule along the roads in `data/map/roads.json`, and drawn together in at most six draw calls, plus two for each shadow map: 12 with the three cascades of [decision 001](decisions/001-renderer.md). On the worst street of the map, at High, they take about 204,000 triangles including shadows. A district may have 250 draw calls and 1.2 million triangles.
+`src/world/props/` holds about 100 props: lamps, bins, benches, shelters, road signs, works, trees, hedges, garden gates and weeds. They are built by code from `catalogue.ts`, placed by rule along the roads in `data/map/roads.json`, and drawn together in at most six draw calls, plus two for each shadow map: 12 with the three cascades of [decision 001](decisions/001-renderer.md). On the worst street of the map, at High, they take about 204,000 triangles including shadows. A district may have 250 draw calls and 1.2 million triangles.
 
 With `npm run dev` running, <http://localhost:5173/dev/props> shows them on test streets. Its `sheet` view shows every prop, `thousand` counts draw calls with 1,100 in view and `crash` drives a box through some.
 
