@@ -1,5 +1,6 @@
 import type { InputState } from '../../engine/contracts.ts';
 import { bounds } from '../../../tools/map/geometry.ts';
+import { placeName } from '../../../tools/map/names.ts';
 import { add, Text } from '../dom.ts';
 import { distance } from '../format.ts';
 import { context2d } from '../hud/minimap.ts';
@@ -76,7 +77,7 @@ export class MapScreen {
     this.#canvas.setAttribute('role', 'application');
     this.#canvas.setAttribute(
       'aria-label',
-      'Map of Newport. Arrow keys move it, plus and minus zoom, Enter sets a waypoint in the middle.',
+      `Map of ${placeName('Newport')}. Arrow keys move it, plus and minus zoom, Enter sets a waypoint in the middle.`,
     );
     this.#context = context2d(this.#canvas);
     add(frame, 'p', 'ui-credit', 'Streets adapted from OpenStreetMap, © OpenStreetMap contributors');

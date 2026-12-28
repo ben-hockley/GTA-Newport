@@ -2302,7 +2302,7 @@
           "at": [1208, 1792, 184, 256],
           "art": {
             "path": "assets/materials/decals/art/poster-2.png",
-            "sha256": "4360761380ae04d440867736ad265e0e2355af911f6be810af6a954b774f34a5"
+            "sha256": "3615ae4aceca86c17d7b1c3d4514a1b8abb3a57887ccd3a39e6800e2560b0fd3"
           }
         },
         {
@@ -2334,12 +2334,12 @@
       },
       "output": "assets/materials/decals",
       "built": {
-        "key": "36d693abb352d9d88a40478d719e846d20997aad060e9b2dcbbd7e62e23a3bb6",
+        "key": "fd466ca4cc12c1798aaead59bf63944addf683999a72cb9af86f31ef66d49ea8",
         "files": [
           {
             "path": "assets/materials/decals/color.ktx2",
-            "bytes": 764598,
-            "sha256": "0dcdb3d96be7993582aff925ba5fb92a8ccdaa54c25c00940c74deb565150467"
+            "bytes": 764965,
+            "sha256": "6a375148536c6dc3142192fb6132ea835a7b2af188ede291949d4fa6de493689"
           },
           {
             "path": "assets/materials/decals/normal.ktx2",
@@ -6539,7 +6539,7 @@
       "author": "Voices from Google's recordings of English dialects (OpenSLR 83). Spoken by Chatterbox (Resemble AI, MIT); Welsh by Piper's bu_tts (Bangor University, CC-BY)",
       "output": "assets/audio/voices",
       "built": {
-        "key": "31b6d1e5ac55bb09f6d80440e79d545b701819587bbd44d6c9890c6b5379d222",
+        "key": "b3495c9f02633889955e9b641eca036c8348bbcd5c9481e290ae521b330451be",
         "files": [
           {
             "path": "assets/audio/voices/nan.bin",
@@ -6548,23 +6548,23 @@
           },
           {
             "path": "assets/audio/voices/bampy.bin",
-            "bytes": 569020,
-            "sha256": "c4272a423889132ba7eacc70a4b0603fe5f9b501e102269db04c26f5d1ac47d5"
+            "bytes": 559657,
+            "sha256": "8330507e942c4ac75152677c2cc6238efb2a0d3d489b9afb9f151edd289749c8"
           },
           {
             "path": "assets/audio/voices/lad.bin",
-            "bytes": 574793,
-            "sha256": "da29aa4d515b7f68430ed0d92a90a35d357bfd299172ccc8524bf63afaf1ad2a"
+            "bytes": 565135,
+            "sha256": "ebb10f8785826c467c0ef84a06f681a5f90a115fa6194dac126f3ea44461c645"
           },
           {
             "path": "assets/audio/voices/lass.bin",
-            "bytes": 600947,
-            "sha256": "9d61f2a24fd47dd6c4747be2b0ddc4c9d0b993f1cb6e0da55949a31c872c603b"
+            "bytes": 584832,
+            "sha256": "3c7e09c5b603702790051e9c02488919b5a14c8fef7e26ea5a0de908e43b55a2"
           },
           {
             "path": "assets/audio/voices/grafter.bin",
-            "bytes": 548244,
-            "sha256": "3a418d5a79eb4c77039865da260932e0232f0b35ed7a539380857726f2abd78c"
+            "bytes": 535714,
+            "sha256": "5fb8587fcc5c192a8fd2e0a01b8c38a07d86353af908ac95207fcdabf565bdfd"
           },
           {
             "path": "assets/audio/voices/mam.bin",
@@ -6573,8 +6573,8 @@
           },
           {
             "path": "assets/audio/voices/moaner.bin",
-            "bytes": 752983,
-            "sha256": "72dbacaa275216ced5f5b8171a095696e2f04384ca9f535b25eccaad7368b3bd"
+            "bytes": 736189,
+            "sha256": "c57e09578af0daa0e8620b9998bfcdeae382df5285e9c8d1798a1f910fcbc5ea"
           },
           {
             "path": "assets/audio/voices/gossip.bin",
@@ -6583,8 +6583,8 @@
           },
           {
             "path": "assets/audio/voices/index.json",
-            "bytes": 40238,
-            "sha256": "35405365b5381db705b8b9fce3aab8ad1c5e404188172555ea40862bf7208102"
+            "bytes": 39753,
+            "sha256": "9d31b0fb60bafd38fe97b64ec34874ed05d4a567321194435aa33c63c0e295c6"
           }
         ]
       }

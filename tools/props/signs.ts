@@ -1,4 +1,4 @@
-/** The pictures of the sign atlas, as SVG. Real place names; every shop and brand is invented. */
+/** The pictures of the sign atlas, as SVG. Place names are those of `data/map/names.json`, and every shop and brand is invented. */
 
 export interface Picture {
   width: number;
@@ -97,7 +97,7 @@ function timetable(): Picture {
 function map(): Picture {
   const river = draw('M210 40 C150 110 250 170 190 260 S250 360 210 420', '#7ea6b8', 34);
   const streets = ['M20 120 L268 150', 'M40 60 L90 400', 'M120 50 L150 410', 'M20 230 L268 240', 'M20 330 L268 310', 'M70 180 L260 90'].map((d) => draw(d, '#fff', 9)).join('');
-  return poster(river + streets + box(0, 0, 288, 56, BLUE) + text('Casnewydd  Newport', 144, 38, 27, 260) + `<circle cx="132" cy="236" r="9" fill="${RED}"/>`, '#cfcdb8');
+  return poster(river + streets + box(0, 0, 288, 56, BLUE) + text('Dinas Borthladd  Port City', 144, 38, 27, 260) + `<circle cx="132" cy="236" r="9" fill="${RED}"/>`, '#cfcdb8');
 }
 
 const stripes = (a: string, b: string, width: number, height: number, slant: number, pitch: number): Picture => {
@@ -131,21 +131,21 @@ export const SIGNS = {
   'one-way': { width: 384, height: 128, svg: box(0, 0, 384, 128, BLUE) + arrow(192, 64, 90, 300, WHITE) + text('Unffordd  One way', 186, 72, 24, 190, BLUE) },
   'zone-20': { width: 160, height: 224, svg: box(0, 0, 160, 224, WHITE) + `<g transform="translate(16 10) scale(0.57)">${ring(96, WHITE, `stroke="${RED}" stroke-width="24"`)}${text('20', 112, 156, 122, 150, INK)}</g>` + text('PARTH', 80, 176, 38, 140, INK) + text('ZONE', 80, 212, 38, 140, INK) },
   'direction-1': direction([['Canol y ddinas', 'City centre', '', 0], ['Caerdydd', 'Cardiff', 'A48', -90], ['Cas-gwent', 'Chepstow', 'A48', 90]]),
-  'direction-2': direction([['Caerllion', 'Caerleon', 'B4596', -90], ['Y Dociau', 'Docks', 'A4042', 90], ['Ysbyty', 'Hospital', '', 90]]),
+  'direction-2': direction([['Caerlleng', 'Caerlegion', 'B4596', -90], ['Y Dociau', 'Docks', 'A4042', 90], ['Ysbyty', 'Hospital', '', 90]]),
   'finger-1': finger('Yr Orsaf', 'Station', BLUE, true),
-  'finger-2': finger("Theatr Glan yr Afon", 'Riverfront Theatre', BROWN, false),
+  'finger-2': finger("Theatr Glan yr Afon", 'Riverside Theatre', BROWN, false),
   'finger-3': finger('Y Farchnad', 'Market', BLUE, false),
   'finger-4': finger('Y Castell', 'Castle', BROWN, true),
-  'plate-1': plate('Stryd Fawr', 'High Street', 'NP20'),
-  'plate-2': plate('Stryd Fasnachol', 'Commercial Street', 'NP20'),
-  'plate-3': plate('Heol Cas-gwent', 'Chepstow Road', 'NP19'),
-  'plate-4': plate('Heol Fasnachol', 'Commercial Road', 'NP20'),
+  'plate-1': plate('Stryd Fawr', 'High Street', 'PC20'),
+  'plate-2': plate('Stryd Fasnachol', 'Commercial Street', 'PC20'),
+  'plate-3': plate('Heol Cas-gwent', 'Chepstow Road', 'PC19'),
+  'plate-4': plate('Heol Fasnachol', 'Commercial Road', 'PC20'),
   'bus-flag': { width: 224, height: 288, svg: box(0, 0, 224, 288, WHITE) + box(0, 0, 224, 118, '#0c5c58') + `<g fill="${WHITE}"><path d="M62 28 h100 v62 h-100 Z M70 90 h16 v10 h-16 Z M138 90 h16 v10 h-16 Z"/><path d="M70 38 h84 v24 h-84 Z" fill="#0c5c58"/></g>` + text('Safle bws', 112, 158, 34, 200, INK) + text('Bus stop', 112, 194, 34, 200, INK) + box(18, 212, 188, 5, '#0c5c58') + text('8A  20  42  74', 112, 258, 34, 196, '#0c5c58') },
   timetable: timetable(),
   map: map(),
   'ad-1': poster(`<circle cx="144" cy="170" r="104" fill="#d98b2b"/><path d="M96 110 h96 l-14 156 h-68 Z" fill="#f3ead2"/><path d="M102 150 h84 l-10 106 h-64 Z" fill="#6b3b1d"/>` + text('MWG MAWR', 144, 336, 50, 260, '#f3ead2') + text('Coffi go iawn. Proper coffee.', 144, 376, 20, 250, '#f3ead2', 'middle', 400), '#3a2a24'),
   'ad-2': poster(`<path d="M0 270 L70 180 L130 240 L200 130 L288 250 V448 H0 Z" fill="#2f5d57"/><path d="M0 330 Q144 270 288 340 V448 H0 Z" fill="#1f3f3e"/><circle cx="216" cy="82" r="34" fill="#f0d9a0"/>` + text('DIHANGWCH', 144, 372, 40, 256, '#f2efe4') + text('Get out more. Wye Valley by bus', 144, 408, 19, 256, '#f2efe4', 'middle', 400), '#c9a67c'),
-  'ad-3': poster(box(24, 30, 240, 240, '#e6e2d6') + `<path d="M58 210 L86 130 H196 L230 210 Z" fill="#a3283a"/><circle cx="96" cy="214" r="24" fill="#222"/><circle cx="196" cy="214" r="24" fill="#222"/>` + text('USKSIDE MOTORS', 144, 330, 40, 252, '#f0ede2') + text('Dim ernes. No deposit.', 144, 372, 24, 240, '#e5b21c') + text('Spytty Road', 144, 410, 22, 200, '#f0ede2', 'middle', 400), '#27303a'),
+  'ad-3': poster(box(24, 30, 240, 240, '#e6e2d6') + `<path d="M58 210 L86 130 H196 L230 210 Z" fill="#a3283a"/><circle cx="96" cy="214" r="24" fill="#222"/><circle cx="196" cy="214" r="24" fill="#222"/>` + text('USKSIDE MOTORS', 144, 330, 40, 252, '#f0ede2') + text('Dim ernes. No deposit.', 144, 372, 24, 240, '#e5b21c') + text('Spitty Road', 144, 410, 22, 200, '#f0ede2', 'middle', 400), '#27303a'),
   'aboard-1': board(text('BRECWAST', 128, 92, 44, 210, '#ece7d8') + text('BREAKFAST', 128, 140, 40, 210, '#ece7d8') + draw('M40 164 H216', '#d8a13a', 5) + text('£4.95', 128, 246, 76, 200, '#e0b04a') + text('Drwy’r dydd', 128, 306, 30, 200, '#ece7d8', 'middle', 400) + text('All day', 128, 344, 30, 200, '#ece7d8', 'middle', 400), '#22282a'),
   'aboard-2': board(box(0, 0, 256, 110, '#a3283a') + text('FFONAU', 128, 54, 42, 220) + text('PHONES', 128, 96, 40, 220) + text('Sgriniau', 128, 180, 40, 220, INK) + text('Screens', 128, 222, 40, 220, INK) + text('£25', 128, 320, 92, 210, '#a3283a') + text('Tra byddwch yn aros', 128, 366, 20, 220, INK, 'middle', 400), WHITE),
   'aboard-3': board(text('TORRI GWALLT', 128, 80, 36, 226, '#1f3247') + text('BARBER', 128, 134, 54, 226, '#1f3247') + `<g transform="translate(98 164)"><rect width="60" height="150" rx="8" fill="#eee"/><path d="M0 30 L60 0 V30 L0 60 Z M0 120 L60 90 V120 L0 150 Z" fill="#a3283a"/><path d="M0 75 L60 45 V75 L0 105 Z" fill="${BLUE}"/></g>` + text('AR AGOR  OPEN', 128, 370, 30, 220, '#a3283a'), '#d9d3c0'),
