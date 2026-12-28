@@ -1,6 +1,6 @@
 /**
- * Docks beside the river. Their gates hold the water at one level while the tide moves outside, so the game gives them
- * a surface of their own.
+ * Docks beside the river, and the drainage ditches of the levels. Gates hold their water at one level while the tide
+ * moves outside, so the game gives them a surface of their own.
  */
 import { HIGH_WATER, type Cover, type GridShape } from '../../src/world/terrain/format.ts';
 import { WALL_OFFSET } from '../../src/world/terrain/quay-wall.ts';
@@ -13,16 +13,16 @@ export interface Basin {
   /** Height of the water in world metres. Above every tide, or the river would show on top. */
   level: number;
   /** Height of the quayside. */
-  top: number;
+  top?: number;
   bed: number;
   /** What is dug. Every side runs along a line of the grid, north to south or east to west. */
   outline: Point[];
-  /** Edge of the water. The same but at the gates, which it stops at. */
+  /** Edge of the water. The same but at the gates, which it stops at, and wider in a ditch, whose banks slope. */
   water: Point[];
-  /** Face of the quay wall, with the water on its left. It may run on along the river. */
-  wall: Point[];
+  /** Face of the quay wall, with the water on its left. It may run on along the river. A ditch has none, only banks of earth. */
+  wall?: Point[];
   /** Box dredged from the gates out into the river. Its sides slope. */
-  approach: { minX: number; maxX: number; minZ: number; maxZ: number; bed: number };
+  approach?: { minX: number; maxX: number; minZ: number; maxZ: number; bed: number };
 }
 
 /** Level quayside behind the wall, and the distance over which it then meets the land. */
@@ -45,8 +45,8 @@ function awayFrom(outline: readonly Point[], x: number, z: number): number {
 /** Changes `heights` and `cover`. Call it last: roads may cross a dock on a bridge. `roads` is not zero under one. */
 export function digBasin(heights: Float32Array, cover: Cover, roads: Uint8Array, shape: GridShape, basin: Basin): void {
   const { minX, minZ, step, columns, rows } = shape;
-  const { outline, approach, top, bed } = basin;
-  for (const [x, z] of [...outline, ...basin.wall]) {
+  const { outline, approach, top, bed, wall = [] } = basin;
+  for (const [x, z] of [...outline, ...wall]) {
     if ((x - minX) % step !== 0 || (z - minZ) % step !== 0) throw new Error(`${basin.id} has a corner off the grid, at ${String(x)}, ${String(z)}`);
   }
   for (let row = 0, i = 0; row < rows; row++) {
@@ -54,7 +54,7 @@ export function digBasin(heights: Float32Array, cover: Cover, roads: Uint8Array,
     for (let column = 0; column < columns; column++, i++) {
       const x = minX + column * step;
       const height = heights[i] ?? 0;
-      if (x >= approach.minX) {
+      if (approach && x >= approach.minX) {
         const [offX, offZ] = [Math.max(0, x - approach.maxX), Math.max(0, approach.minZ - z, z - approach.maxZ)];
         const dredged = approach.bed + SIDES * Math.hypot(offX, offZ);
         if (dredged >= height) continue;
@@ -63,14 +63,16 @@ export function digBasin(heights: Float32Array, cover: Cover, roads: Uint8Array,
         continue;
       }
       const away = awayFrom(outline, x, z);
-      if (away < 1e-6 || contains(outline, [x, z])) heights[i] = bed;
-      else if (away < APRON + RAMP && !roads[i]) heights[i] = mix(top, height, smoothstep(APRON, APRON + RAMP, away));
+      if (away < 1e-6 || contains(outline, [x, z])) {
+        heights[i] = bed;
+        if (wall.length === 0) cover.mud[i] = 255;
+      } else if (top !== undefined && away < APRON + RAMP && !roads[i]) heights[i] = mix(top, height, smoothstep(APRON, APRON + RAMP, away));
     }
   }
 }
 
 /** The wall as the game builds it: a line `WALL_OFFSET` behind its face, with the water on the same side as on a west bank. */
-export function basinWall({ wall }: Basin): Point[] {
+export function basinWall({ wall = [] }: Basin): Point[] {
   const directions = wall.slice(1).map(([x, z], i): Point => {
     const [ax, az] = wall[i] ?? [x, z];
     const length = Math.hypot(x - ax, z - az);
