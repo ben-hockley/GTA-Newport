@@ -566,25 +566,25 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [33.2, 28.95, 77.55],
+      "size": [37.2, 28.65, 84.18],
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 30000 },
-        { "triangles": 9000 },
-        { "triangles": 2000 }
+        { "triangles": 60000 },
+        { "triangles": 22000 },
+        { "triangles": 3000 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/station.glb",
       "built": {
-        "key": "74eb70066be97c5ac1344d36b2554d6736e0db57441bd09a423e5f091e888b5f",
-        "triangles": [20096, 6834, 1366],
+        "key": "afc81c8c02a4fadf11681592efe2d98679cd296255c0ff773aac7ae0ecd129e5",
+        "triangles": [58408, 17398, 2228],
         "files": [
           {
             "path": "assets/landmarks/centre/station.glb",
-            "bytes": 590124,
-            "sha256": "6c93117d367fcbdb8b876d0fc2f1a533b8ee9c112a234a0b8b692d64d7f0fb2f"
+            "bytes": 1416660,
+            "sha256": "95f0c5fb580ede18f7345166f30d747ec18bcd25675ae93842fcf1fc979e468e"
           }
         ]
       }

@@ -1,0 +1,12 @@
+[
+  { "model": "station/platforms-west", "at": [-150, 0, -100], "faces": 180, "surface": "concrete", "lamp": { "colour": "#ffe2b4", "candela": 7, "range": 9 } },
+  { "model": "station/platforms-east", "at": [-150, 0, -100], "faces": 180, "surface": "concrete", "lamp": { "colour": "#ffe2b4", "candela": 7, "range": 9 } },
+  { "model": "station/footbridge", "at": [-150, 0, -100], "faces": 180, "surface": "concrete" },
+  { "model": "station/offices", "at": [-103.07, 6.45, -83.36], "faces": 164, "surface": "concrete" },
+  { "model": "station/sorting", "at": [-98, 5, -144.7], "faces": 0, "surface": "concrete" },
+  { "model": "station/totem", "at": [-164, 6.35, -54], "faces": 188, "surface": "concrete" },
+  { "model": "station/taxi", "at": [-125.5, 5.5, -58], "faces": 90, "surface": "concrete" },
+  { "model": "station/cycles", "at": [-162.2, 6.45, -59.6], "faces": 180, "surface": "concrete" },
+  { "model": "station/bus", "at": [-160, 5.98, -52.1], "faces": 188.5, "surface": "concrete" },
+  { "model": "station/bus", "at": [-147, 5.5, -50.2], "faces": 188.5, "surface": "concrete" }
+]

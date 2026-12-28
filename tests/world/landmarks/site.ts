@@ -83,14 +83,17 @@ export async function buildSite(id: string, folder?: string): Promise<{ physics:
     allChunks().forEach((_, chunk) => { addSolids(physics, solid, chunk); });
   }
   addBuildings(physics, district.layout.placed.map(({ plot }) => plot));
-  for (const place of district.landmarks) {
-    const { solid: { points, index } } = await readLandmark(place.model);
-    const world: number[] = [];
-    for (let i = 0; i < points.length; i += 3) world.push(...inWorld(place, points[i] ?? 0, points[i + 1] ?? 0, points[i + 2] ?? 0));
-    addTriangles(physics, { points: world, index });
-  }
+  for (const place of district.landmarks) await addLandmark(physics, place);
   physics.step();
   return { physics, district };
+}
+
+/** Makes a landmark solid, such as one of a district next door. The physics has to `step` before anyone walks on it. */
+export async function addLandmark(physics: PhysicsWorld, place: LandmarkPlace): Promise<void> {
+  const { solid: { points, index } } = await readLandmark(place.model);
+  const world: number[] = [];
+  for (let i = 0; i < points.length; i += 3) world.push(...inWorld(place, points[i] ?? 0, points[i + 1] ?? 0, points[i + 2] ?? 0));
+  addTriangles(physics, { points: world, index });
 }
 
 export type Area = readonly [minX: number, minZ: number, maxX: number, maxZ: number];

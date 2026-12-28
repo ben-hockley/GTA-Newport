@@ -1,0 +1,555 @@
+{
+  "assets": [
+    {
+      "id": "station-bus",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/forecourt.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "kind": "bus"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6.4, 3.86, 2.17],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 1500 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/bus.glb",
+      "built": {
+        "key": "baa3489af048702f90c00f843d77c0a41909aecb43a290cbb5df122d89eebc2e",
+        "triangles": [1286, 370, 102],
+        "files": [
+          {
+            "path": "assets/landmarks/station/bus.glb",
+            "bytes": 48864,
+            "sha256": "88e60d3a2efbdc2d1e34a203a2bfe0c44edc53ef704cb24cffdd8f178afa91bd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-cycles",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/forecourt.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "kind": "cycles"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [9.519, 3.18, 2.436],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 4000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/cycles.glb",
+      "built": {
+        "key": "59b1b821368d6fbaf51708a955892a080852f639085cb94e38c202c191cac918",
+        "triangles": [3442, 1873, 252],
+        "files": [
+          {
+            "path": "assets/landmarks/station/cycles.glb",
+            "bytes": 120932,
+            "sha256": "d1e941abf26de6b2a7622cbd0001e51215fcdf88782faa4d9ada9b4cb768a44c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-footbridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/footbridge.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "at": 137.5,
+          "deck": 16.95,
+          "turn": -137.5,
+          "ring": [-147.5, -129.5, -80, -57],
+          "street": [-129.5, 5.75, -51.5],
+          "ground": 6.3,
+          "hill": {
+            "way": [
+              [-147.6, -126],
+              [-153, -135.5],
+              [-177, -140.5]
+            ],
+            "y": 14.95,
+            "bank": 8
+          },
+          "line": [
+            [-275, -56, 14.245],
+            [-271.29, -57.49, 14.137],
+            [-267.57, -58.97, 14.03],
+            [-263.86, -60.46, 13.922],
+            [-260.14, -61.94, 13.814],
+            [-256.43, -63.43, 13.706],
+            [-252.72, -64.91, 13.598],
+            [-249, -66.4, 13.49],
+            [-245.29, -67.88, 13.382],
+            [-241.57, -69.37, 13.275],
+            [-237.86, -70.86, 13.167],
+            [-234.15, -72.34, 13.059],
+            [-230.43, -73.83, 12.951],
+            [-226.72, -75.31, 12.843],
+            [-223, -76.79, 12.735],
+            [-219.28, -78.26, 12.628],
+            [-215.55, -79.7, 12.52],
+            [-211.81, -81.12, 12.412],
+            [-208.06, -82.52, 12.304],
+            [-204.31, -83.89, 12.196],
+            [-200.54, -85.25, 12.088],
+            [-196.77, -86.58, 11.981],
+            [-192.99, -87.9, 11.874],
+            [-189.21, -89.19, 11.763],
+            [-185.42, -90.46, 11.656],
+            [-181.62, -91.71, 11.548],
+            [-177.81, -92.94, 11.442],
+            [-174, -94.14, 11.335],
+            [-170.17, -95.33, 11.227],
+            [-166.35, -96.49, 11.119],
+            [-162.51, -97.63, 11.013],
+            [-158.67, -98.75, 10.905],
+            [-154.83, -99.85, 10.798],
+            [-150.98, -100.93, 10.691],
+            [-147.12, -102.01, 10.584],
+            [-143.27, -103.08, 10.477],
+            [-139.42, -104.16, 10.37],
+            [-135.57, -105.24, 10.263],
+            [-131.72, -106.32, 10.155],
+            [-127.86, -107.4, 10.048],
+            [-124.01, -108.48, 9.942],
+            [-120.16, -109.56, 9.835],
+            [-116.31, -110.63, 9.729],
+            [-112.46, -111.71, 9.622],
+            [-108.61, -112.79, 9.516],
+            [-104.75, -113.87, 9.409],
+            [-100.9, -114.93, 9.303],
+            [-97.02, -115.9, 9.197],
+            [-93.12, -116.78, 9.09],
+            [-89.19, -117.58, 8.982],
+            [-85.26, -118.28, 8.876],
+            [-81.3, -118.89, 8.77],
+            [-77.34, -119.4, 8.664],
+            [-73.36, -119.85, 8.558],
+            [-69.39, -120.29, 8.452],
+            [-65.41, -120.73, 8.346],
+            [-61.43, -121.17, 8.335]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [55.202, 18.677, 90.053],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 70000 },
+        { "triangles": 24000 },
+        { "triangles": 7000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/footbridge.glb",
+      "built": {
+        "key": "e4789491aaa6659400728b2394bcead6317d7fb5c2b1a423b2f81e666716edff",
+        "triangles": [36390, 16188, 6200],
+        "files": [
+          {
+            "path": "assets/landmarks/station/footbridge.glb",
+            "bytes": 1004952,
+            "sha256": "11e03e1dc0413c4b3494834382a9fa9a24f78f02cbe23ec332200bdaf8bcb8e2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-offices",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/offices.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": { "foot": -5 }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [46.04, 24.901, 13.243],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 50000 },
+        { "triangles": 16000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/offices.glb",
+      "built": {
+        "key": "bdb0ddef1c853bd53342e0b4f3fa177f9c604ea9a56d6f66cc6521a2e92cd1dd",
+        "triangles": [21266, 10335, 727],
+        "files": [
+          {
+            "path": "assets/landmarks/station/offices.glb",
+            "bytes": 671792,
+            "sha256": "90ea2a8b0bbf67087ff22e01f1586f489a0bbcbb83f6ef5ba12d941898252748"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-platforms-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/platforms.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "from": 108,
+          "to": 184,
+          "foot": 7.1,
+          "line": [
+            [-275, -56, 14.245],
+            [-271.29, -57.49, 14.137],
+            [-267.57, -58.97, 14.03],
+            [-263.86, -60.46, 13.922],
+            [-260.14, -61.94, 13.814],
+            [-256.43, -63.43, 13.706],
+            [-252.72, -64.91, 13.598],
+            [-249, -66.4, 13.49],
+            [-245.29, -67.88, 13.382],
+            [-241.57, -69.37, 13.275],
+            [-237.86, -70.86, 13.167],
+            [-234.15, -72.34, 13.059],
+            [-230.43, -73.83, 12.951],
+            [-226.72, -75.31, 12.843],
+            [-223, -76.79, 12.735],
+            [-219.28, -78.26, 12.628],
+            [-215.55, -79.7, 12.52],
+            [-211.81, -81.12, 12.412],
+            [-208.06, -82.52, 12.304],
+            [-204.31, -83.89, 12.196],
+            [-200.54, -85.25, 12.088],
+            [-196.77, -86.58, 11.981],
+            [-192.99, -87.9, 11.874],
+            [-189.21, -89.19, 11.763],
+            [-185.42, -90.46, 11.656],
+            [-181.62, -91.71, 11.548],
+            [-177.81, -92.94, 11.442],
+            [-174, -94.14, 11.335],
+            [-170.17, -95.33, 11.227],
+            [-166.35, -96.49, 11.119],
+            [-162.51, -97.63, 11.013],
+            [-158.67, -98.75, 10.905],
+            [-154.83, -99.85, 10.798],
+            [-150.98, -100.93, 10.691],
+            [-147.12, -102.01, 10.584],
+            [-143.27, -103.08, 10.477],
+            [-139.42, -104.16, 10.37],
+            [-135.57, -105.24, 10.263],
+            [-131.72, -106.32, 10.155],
+            [-127.86, -107.4, 10.048],
+            [-124.01, -108.48, 9.942],
+            [-120.16, -109.56, 9.835],
+            [-116.31, -110.63, 9.729],
+            [-112.46, -111.71, 9.622],
+            [-108.61, -112.79, 9.516],
+            [-104.75, -113.87, 9.409],
+            [-100.9, -114.93, 9.303],
+            [-97.02, -115.9, 9.197],
+            [-93.12, -116.78, 9.09],
+            [-89.19, -117.58, 8.982],
+            [-85.26, -118.28, 8.876],
+            [-81.3, -118.89, 8.77],
+            [-77.34, -119.4, 8.664],
+            [-73.36, -119.85, 8.558],
+            [-69.39, -120.29, 8.452],
+            [-65.41, -120.73, 8.346],
+            [-61.43, -121.17, 8.335]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [99.944, 21.534, 54.787],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 70000 },
+        { "triangles": 30000 },
+        { "triangles": 4000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/platforms-east.glb",
+      "built": {
+        "key": "6114da028b75249f6954f267be7dd0ca261fb6b5781e5a836bdded07bb6e7146",
+        "triangles": [65903, 22559, 2118],
+        "files": [
+          {
+            "path": "assets/landmarks/station/platforms-east.glb",
+            "bytes": 2071516,
+            "sha256": "b6db10be0f328bd95d7742f5e873a4c033ae470389e8910e3267dd91774aa023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-platforms-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/platforms.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "from": 44,
+          "to": 108,
+          "foot": 7.1,
+          "line": [
+            [-275, -56, 14.245],
+            [-271.29, -57.49, 14.137],
+            [-267.57, -58.97, 14.03],
+            [-263.86, -60.46, 13.922],
+            [-260.14, -61.94, 13.814],
+            [-256.43, -63.43, 13.706],
+            [-252.72, -64.91, 13.598],
+            [-249, -66.4, 13.49],
+            [-245.29, -67.88, 13.382],
+            [-241.57, -69.37, 13.275],
+            [-237.86, -70.86, 13.167],
+            [-234.15, -72.34, 13.059],
+            [-230.43, -73.83, 12.951],
+            [-226.72, -75.31, 12.843],
+            [-223, -76.79, 12.735],
+            [-219.28, -78.26, 12.628],
+            [-215.55, -79.7, 12.52],
+            [-211.81, -81.12, 12.412],
+            [-208.06, -82.52, 12.304],
+            [-204.31, -83.89, 12.196],
+            [-200.54, -85.25, 12.088],
+            [-196.77, -86.58, 11.981],
+            [-192.99, -87.9, 11.874],
+            [-189.21, -89.19, 11.763],
+            [-185.42, -90.46, 11.656],
+            [-181.62, -91.71, 11.548],
+            [-177.81, -92.94, 11.442],
+            [-174, -94.14, 11.335],
+            [-170.17, -95.33, 11.227],
+            [-166.35, -96.49, 11.119],
+            [-162.51, -97.63, 11.013],
+            [-158.67, -98.75, 10.905],
+            [-154.83, -99.85, 10.798],
+            [-150.98, -100.93, 10.691],
+            [-147.12, -102.01, 10.584],
+            [-143.27, -103.08, 10.477],
+            [-139.42, -104.16, 10.37],
+            [-135.57, -105.24, 10.263],
+            [-131.72, -106.32, 10.155],
+            [-127.86, -107.4, 10.048],
+            [-124.01, -108.48, 9.942],
+            [-120.16, -109.56, 9.835],
+            [-116.31, -110.63, 9.729],
+            [-112.46, -111.71, 9.622],
+            [-108.61, -112.79, 9.516],
+            [-104.75, -113.87, 9.409],
+            [-100.9, -114.93, 9.303],
+            [-97.02, -115.9, 9.197],
+            [-93.12, -116.78, 9.09],
+            [-89.19, -117.58, 8.982],
+            [-85.26, -118.28, 8.876],
+            [-81.3, -118.89, 8.77],
+            [-77.34, -119.4, 8.664],
+            [-73.36, -119.85, 8.558],
+            [-69.39, -120.29, 8.452],
+            [-65.41, -120.73, 8.346],
+            [-61.43, -121.17, 8.335]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [96.476, 15.346, 54.758],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 45000 },
+        { "triangles": 12000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/platforms-west.glb",
+      "built": {
+        "key": "73cc610814c7df83f4e826c72e30f24218846143b7ec8fa861ab569995183642",
+        "triangles": [19284, 8282, 1024],
+        "files": [
+          {
+            "path": "assets/landmarks/station/platforms-west.glb",
+            "bytes": 620704,
+            "sha256": "37ed5601d190f069a291d1cd2216b77c96cb5a85ca17e5333e758cf54009b739"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-sorting-office",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/sorting.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": { "foot": -3 }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.53, 27.002, 15.622],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 12000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/sorting.glb",
+      "built": {
+        "key": "1751ff76ea812b7b34de14e499156ae856d17327b71f5aec842c4ad3d0cb8d07",
+        "triangles": [10281, 3322, 646],
+        "files": [
+          {
+            "path": "assets/landmarks/station/sorting.glb",
+            "bytes": 270136,
+            "sha256": "b0da3c95175a5217b083dbbae9d9e1b519878e495fdde792fb77ab45c5b3b9b2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-taxi",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/forecourt.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "kind": "taxi"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6.4, 3.86, 2.17],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3000 },
+        { "triangles": 1500 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/taxi.glb",
+      "built": {
+        "key": "017341bbb837ae502fb177b574443831658f9af80422b4097d639912a07d4aeb",
+        "triangles": [986, 302, 102],
+        "files": [
+          {
+            "path": "assets/landmarks/station/taxi.glb",
+            "bytes": 42712,
+            "sha256": "c292b5bc47c286eb219b88550dcd0c31f6853a94100f25aa58e2284f4253ef3b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-totem",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/station/forecourt.py",
+        "modules": [
+          "../parts.py",
+          "../street.py",
+          "line.py"
+        ],
+        "params": {
+          "kind": "totem"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.9, 5.93, 0.7],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 10000 },
+        { "triangles": 4000 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/station/totem.glb",
+      "built": {
+        "key": "bf31d1cca0d1b7bbf287917c905a3ad6e92e00cbbcaf643812fd849148e79942",
+        "triangles": [9508, 2078, 30],
+        "files": [
+          {
+            "path": "assets/landmarks/station/totem.glb",
+            "bytes": 215344,
+            "sha256": "52dfa76a174be874c8cd5ea2d7080a07e4966355bdd56934c6d13656b9088c00"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "cameras": {
+    "station-forecourt": { "position": [-122.5, 7.4, -43.5], "target": [-163, 13, -72], "fov": 72 },
+    "station-platforms": { "position": [-124.4, 12.9, -103.9], "target": [-160, 14.6, -95], "fov": 62 },
+    "station-devon-place": { "position": [-187, 20.2, -148], "target": [-130, 11.5, -134], "fov": 64 },
+    "station-offices": { "position": [-92, 6.9, -41], "target": [-125, 11, -72], "fov": 70 },
+    "station-hall": { "position": [-181, 9.3, -57.5], "target": [-175, 14, -73], "fov": 85 },
+    "station-mill-street": { "position": [-83, 5.8, -151], "target": [-120, 11, -143], "fov": 68 },
+    "station-footbridge-deck": { "position": [-148.2, 18.7, -106], "target": [-141.5, 17, -84], "fov": 70 }
+  }
+}
