@@ -47,3 +47,5 @@ Everything in view, on Medium without a graphics card, before and after:
 | `tredegar-masefield` | 236 | 162 | 1,821,000 | 1,089,000 |
 
 Shadows, people and traffic are included.
+
+`tredegar-hero-gaer` was measured before its camera moved 3 m on to the grass. From there the whole frame takes 258 to 265 draw calls and 1,915,000 triangles.
