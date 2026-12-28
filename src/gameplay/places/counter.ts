@@ -24,7 +24,8 @@ export function buy(price: number, deliver: () => void, say: string): Outcome {
 export function shopPage(shop: Shop, customer: Customer, fitting: Fitting | undefined, rob: () => Outcome): Screen {
   return (): Page => {
     const choices = stock(shop, customer, fitting);
-    if (armoury.carried().some(({ weapon }) => weapon !== 'fists')) choices.push({ group: 'Or', label: 'Rob the till', note: 'They will call the police', choose: rob });
+    // Nobody points a gun at someone who sells them.
+    if (shop.sells !== 'weapons' && armoury.carried().some(({ weapon }) => weapon !== 'fists')) choices.push({ group: 'Or', label: 'Rob the till', note: 'They will call the police', choose: rob });
     return { title: shop.name, under: shop.where, choices };
   };
 }
@@ -39,6 +40,8 @@ function vest({ entity, body }: Customer): Choice {
   return {
     group: 'Protection',
     label: VEST.name,
+    type: 'Body armour',
+    picture: 'vest',
     note: 'Takes most of a hit until it is worn out',
     price: VEST.price,
     ...(isWorn() ? { mark: 'Worn' } : {}),
@@ -52,14 +55,14 @@ function vest({ entity, body }: Customer): Choice {
 }
 
 function arm({ weapon, price, box }: Arm): Choice {
-  const { name, gun, thrown, kind } = weaponOf(weapon);
-  const group = kind === 'gun' ? 'Guns' : 'Hand to hand';
+  const { name, type, gun, thrown, kind } = weaponOf(weapon);
+  const kept = { group: kind === 'gun' ? 'Guns' : 'Hand to hand', type, picture: weapon };
   const own = armoury.carried().find((carried) => carried.weapon === weapon);
   const most = gun?.carried ?? thrown?.carried ?? 0;
   if (!box) {
     const count = own?.spare ?? 0;
     return {
-      group,
+      ...kept,
       label: name,
       price,
       ...(thrown ? { note: count > 0 ? `You have ${String(count)}` : 'One rag, one bottle' } : own ? { mark: 'Yours' } : {}),
@@ -73,7 +76,7 @@ function arm({ weapon, price, box }: Arm): Choice {
   }
   if (!own) {
     return {
-      group,
+      ...kept,
       label: name,
       note: `With ${String(box.rounds)} rounds`,
       price,
@@ -88,7 +91,7 @@ function arm({ weapon, price, box }: Arm): Choice {
   const rounds = Math.min(box.rounds, Math.max(0, most - spare));
   const cost = Math.ceil((box.price * rounds) / box.rounds);
   return {
-    group,
+    ...kept,
     label: `${name}: ${String(rounds || box.rounds)} rounds`,
     note: `You have ${String((own.loaded ?? 0) + spare)}`,
     ...(rounds > 0 ? { price: cost } : { mark: 'Full' }),

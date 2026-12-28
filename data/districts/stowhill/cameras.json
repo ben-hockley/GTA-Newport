@@ -14,6 +14,7 @@
     "stowhill-trail": {"position": [-396, 39.7, 448], "target": [-372, 35, 510], "fov": 62},
     "stowhill-tower-from-m4": {"position": [-500.0, 11.6, -383.3], "target": [-482, 60, -90], "fov": 55},
     "stowhill-tower-from-station": {"position": [-189, 9.5, -47], "target": [-470, 50, -80], "fov": 52},
-    "stowhill-tower-from-old-green": {"position": [10, 2.9, -6], "target": [-482, 52, -90], "fov": 38}
+    "stowhill-tower-from-old-green": {"position": [10, 2.9, -6], "target": [-482, 52, -90], "fov": 38},
+    "gun-shop-stowhill": { "position": [-221.6, 7.33, 684.6], "target": [-229, 7.9, 680.5], "fov": 60 }
   }
 }

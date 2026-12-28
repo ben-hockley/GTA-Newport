@@ -19,6 +19,7 @@ import type { DeathOverlay } from '../health/screen.ts';
 import { CarsOut, objection, respray, SEEN, store } from './bay.ts';
 import { closet, Fitting } from './closet.ts';
 import { shopPage } from './counter.ts';
+import type { Fronts } from './fronts.ts';
 import { CarStore, conditionOf } from './garage.ts';
 import { COATS, type Coat } from './goods.ts';
 import { homePage, hoursUntil } from './home.ts';
@@ -43,6 +44,7 @@ interface Stage {
   readonly hint: Hint;
   readonly curtain: DeathOverlay;
   readonly marks: Marks;
+  readonly fronts: Fronts;
   readonly interlude: Interlude;
   mirror(world: World, feet: Readonly<Vec3>, heading: number): Mirror;
 }
@@ -98,14 +100,15 @@ class Places implements System {
       }),
     ];
     if (typeof document === 'undefined') return;
-    const [{ Panel }, { Hint }, { DeathOverlay }, { Marks }, { Mirror }] = await Promise.all([
-      import('./screen/panel.ts'), import('./screen/hint.ts'), import('../health/screen.ts'), import('./marks.ts'), import('./mirror.ts'),
+    const [{ Panel }, { pictureOf }, { Hint }, { DeathOverlay }, { Marks }, { Fronts }, { Mirror }] = await Promise.all([
+      import('./screen/panel.ts'), import('./screen/pictures.ts'), import('./screen/hint.ts'), import('../health/screen.ts'), import('./marks.ts'), import('./fronts.ts'), import('./mirror.ts'),
       // Letters on a canvas do not wait for their font.
       Promise.allSettled(['600', '500'].map((weight) => document.fonts.load(`${weight} 40px 'Barlow Semi Condensed'`))),
     ]);
     const curtain = new DeathOverlay();
     const marks = new Marks(PLACES);
-    world.scene.add(marks.object);
+    const fronts = new Fronts(PLACES);
+    world.scene.add(marks.object, fronts.object);
     const panel = new Panel({
       choose: (choice) => {
         this.#visit?.choose(choice);
@@ -113,8 +116,9 @@ class Places implements System {
       back: () => {
         this.#visit?.back();
       },
+      picture: pictureOf,
     });
-    this.#stage = { panel, hint: new Hint(), curtain, marks, interlude: new Interlude(curtain), mirror: (...from) => new Mirror(...from) };
+    this.#stage = { panel, hint: new Hint(), curtain, marks, fronts, interlude: new Interlude(curtain), mirror: (...from) => new Mirror(...from) };
   }
 
   fixedUpdate(dt: number): void {
@@ -141,6 +145,7 @@ class Places implements System {
     const [world, stage, visit] = [this.#world, this.#stage, this.#visit];
     if (!world || !stage) return;
     stage.marks.update(world.camera.camera.position, this.#facing === undefined);
+    stage.fronts.update(world.camera.camera.position);
     stage.hint.update(dt, this.#offer);
     if (visit?.input && gameState.current === 'playing') stage.panel.update(visit.input, dt);
   }
@@ -155,6 +160,7 @@ class Places implements System {
     stage?.hint.dispose();
     stage?.curtain.dispose();
     stage?.marks.dispose();
+    stage?.fronts.dispose();
   }
 
   // --- Doors ----------------------------------------------------------------------------------

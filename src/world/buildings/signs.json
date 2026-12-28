@@ -61,6 +61,7 @@
   {"id":"council-offices-swyddfeydd","trades":["civic"],"uv":[0.66504,0.82324,0.99609,0.78223],"aspect":8.071},
   {"id":"workmen-s-institute-1906","trades":["civic"],"uv":[0.00293,0.86426,0.33398,0.82324],"aspect":8.071},
   {"id":"savings-bank-banc-cynilo","trades":["civic"],"uv":[0.33398,0.86426,0.66504,0.82324],"aspect":8.071},
+  {"id":"bang-to-rights","trades":["arms"],"uv":[0.72949,0.86426,0.93164,0.82324],"aspect":4.929},
   {"id":"ghost-1","trades":["ghost"],"uv":[0.00293,0.98535,0.19824,0.86816],"aspect":1.667},
   {"id":"ghost-2","trades":["ghost"],"uv":[0.19824,0.98535,0.39355,0.86816],"aspect":1.667},
   {"id":"ghost-3","trades":["ghost"],"uv":[0.39355,0.98535,0.58887,0.86816],"aspect":1.667},

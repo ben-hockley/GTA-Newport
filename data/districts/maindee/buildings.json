@@ -1,5 +1,6 @@
 [
 {"x":459.84,"y":0.1485,"z":59.32,"turn":-0.2112,"width":13,"depth":12,"seed":4699,"style":"civic-stone","storeys":2,"wear":0.4,"sign":"LLYFRGELL MAINDEE LIBRARY","drop":1.0408},
+{"x":443.0655,"y":0.073,"z":42.8278,"turn":-3.3564,"width":6.2818,"depth":10,"seed":8260,"style":"high-street","wear":0.4,"trade":"service","sign":"bang-to-rights","drop":0.6128},
 {"style":"high-street","x":336.4915,"y":-0.3749,"z":19.9784,"turn":2.9305,"width":6.2897,"depth":10,"seed":-978006144,"street":408072351,"wear":0.6864,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":0.7211,"trade":"shop","sign":"hobday-vaughan"},
 {"style":"high-street","x":343.4809,"y":-0.2922,"z":21.4761,"turn":2.9305,"width":8.0125,"depth":10,"seed":-1123505911,"street":408072351,"wear":0.7059,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.7369,"trade":"shop","sign":"pound-harbour"},
 {"style":"high-street","x":351.0092,"y":-0.2281,"z":23.0894,"turn":2.9305,"width":7.3919,"depth":10,"seed":707556888,"street":408072351,"wear":0.449,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.7404,"trade":"food","sign":"happy-lantern"},
@@ -12,7 +13,6 @@
 {"style":"high-street","x":409.9225,"y":-0.0035,"z":35.7137,"turn":2.9305,"width":6.9127,"depth":10,"seed":1519804914,"street":-1920946772,"wear":0.5303,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.6299,"trade":"shop","sign":"blodau-beca"},
 {"style":"high-street","x":416.6904,"y":0.0021,"z":37.1639,"turn":2.9305,"width":6.9365,"depth":10,"seed":-518027592,"street":-1920946772,"wear":0.5544,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.6343,"trade":"food","sign":"usk-kebab-house"},
 {"style":"high-street","x":424.1725,"y":0.0319,"z":38.7672,"turn":2.9305,"width":8.3733,"depth":10,"seed":900134196,"street":-1920946772,"wear":0.6889,"joinedLeft":true,"joinedRight":false,"mirror":true,"drop":0.6641,"trade":"shop","sign":"siop-y-gornel"},
-{"style":"high-street","x":443.0655,"y":0.073,"z":42.8278,"turn":2.9268,"width":6.2818,"depth":10,"seed":1678608415,"street":1834638712,"wear":0.6268,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":0.6129,"trade":"service","sign":"cash-dragon"},
 {"style":"high-street","x":449.3111,"y":0.11,"z":44.1906,"turn":2.9268,"width":6.5094,"depth":10,"seed":162271044,"street":1834638712,"wear":0.7404,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.6497,"trade":"food","sign":"the-golden-haddock"},
 {"style":"high-street","x":456.2896,"y":0.1798,"z":45.7134,"turn":2.9268,"width":7.782,"depth":10,"seed":393529693,"street":1834638712,"wear":0.7762,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.6545,"trade":"shop","sign":"mogford-s-news"},
 {"style":"high-street","x":463.3364,"y":0.1798,"z":47.251,"turn":2.9268,"width":6.6492,"depth":10,"seed":-808990409,"street":1834638712,"wear":0.6189,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.6393,"trade":"shop","sign":"phone-fix-casnewydd"},

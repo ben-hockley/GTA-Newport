@@ -3,6 +3,9 @@ import { describe, expect, test } from 'vitest';
 import signs from '../../../src/world/buildings/signs.json' with { type: 'json' };
 import kit from '../../../assets/characters/kit.json' with { type: 'json' };
 import { CLOTHES } from '../../../src/gameplay/places/goods.ts';
+import { generateBuilding } from '../../../src/world/buildings/generate.ts';
+import { placementOf } from '../../../src/world/buildings/merge.ts';
+import type { Plot } from '../../../src/world/buildings/plot.ts';
 import { markerOf, PLACES } from '../../../src/gameplay/places/places.ts';
 
 interface Door {
@@ -37,6 +40,36 @@ describe('the places', () => {
     expect(door).toBeDefined();
     expect(Math.abs((door?.y ?? 0) - y)).toBeLessThan(0.3);
     expect(Math.cos((door?.heading ?? 0) - heading)).toBeGreaterThan(0.99);
+  });
+
+  test('the gun shops are one chain, and nobody else has its sign', () => {
+    const guns = PLACES.filter((place) => place.kind === 'shop').filter(({ sells }) => sells === 'weapons');
+    for (const { name, sign } of guns) expect([name, sign]).toEqual(['Bang to Rights', 'bang-to-rights']);
+    const hung = ['centre', 'maindee', 'stowhill', 'pill', 'riverfront'].flatMap(doorsOf).filter(({ sign }) => sign === 'bang-to-rights');
+    expect(hung).toHaveLength(guns.length);
+  });
+
+  // The displays of `fronts.ts` lie just in front of the glass, so they must follow the building.
+  test.each(PLACES.filter((place) => place.kind === 'shop').filter(({ sells }) => sells === 'weapons'))('the goods of $id hang in its window', ({ district, x, y, z, window }) => {
+    const plots = JSON.parse(readFileSync(new URL(`../../../data/districts/${district}/buildings.json`, import.meta.url), 'utf8')) as readonly Plot[];
+    const plot = plots.find(({ sign }) => sign === 'bang-to-rights') ?? expect.fail();
+    const parts = new Set<string>();
+    const nothing = { width: 0, height: 0, margin: 0, near: [] };
+    const kit = Object.assign(new Map<string, typeof nothing>(), { get: (name: string) => { parts.add(name); return nothing; } });
+    const { features, windows } = generateBuilding(plot, 0, kit);
+    expect(features.get('shop state')).toBe('open');
+    // An old front, with the paint of the others.
+    expect([...parts]).toContain('stallriser');
+    expect(features.get('shop')).toBe('bang-to-rights #1e2022');
+    const { right, out, origin } = placementOf(plot);
+    const door = (x - origin[0]) * right[0] + (z - origin[2]) * right[1];
+    const glass = windows.filter((pane) => pane.group === 'shop' && pane.z === -0.15);
+    expect(glass).toHaveLength(1);
+    const [{ x: middle, width } = { x: 0, width: 0 }] = glass;
+    expect(window?.[0]).toBeCloseTo(middle - width / 2 - door, 1);
+    expect(window?.[1]).toBeCloseTo(middle + width / 2 - door, 1);
+    expect((x - origin[0]) * out[0] + (z - origin[2]) * out[1]).toBeCloseTo(0.7, 1);
+    expect(Math.abs(plot.y - y)).toBeLessThan(0.04);
   });
 
   test.each(PLACES.filter((place) => place.kind === 'home' && place.id !== 'suite'))('$id is a door', (place) => {

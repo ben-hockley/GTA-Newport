@@ -99,22 +99,27 @@ function drive(at: Pedestrian, speed: number, seconds: number, look?: (car: Car)
 }
 
 test('people get out of the way of cars, some of them with a dive', async () => {
-  street = await openStreet(SHOPS.x, SHOPS.z);
-  const people = Array.from({ length: 30 }, () => street.add());
-  street.run(1);
-  let safe = 0;
-  for (const each of people) {
-    if (!street.people.includes(each) || !each.awake) continue;
-    const hits: number[] = [];
-    drive(each, 9, 3, (car) => {
-      // In front of it, and not on the way out of it already.
-      if (each.mode !== 'clip' && each.position.z > car.z && street.town.cars.touching(each.position, 0.28, { x: 0, z: 0 })) hits.push(car.z);
-    });
-    if (hits.length === 0) safe++;
+  // Several crowds: where thirty people happen to stand decides too much, and any new door in the street moves them.
+  let [safe, all] = [0, 0];
+  for (let seed = 1; seed <= 10; seed++) {
+    if (seed > 1) street.dispose();
+    street = await openStreet(SHOPS.x, SHOPS.z, seed);
+    const people = Array.from({ length: 30 }, () => street.add());
+    all += people.length;
+    street.run(1);
+    for (const each of people) {
+      if (!street.people.includes(each) || !each.awake) continue;
+      const hits: number[] = [];
+      drive(each, 9, 3, (car) => {
+        // In front of it, and not on the way out of it already.
+        if (each.mode !== 'clip' && each.position.z > car.z && street.town.cars.touching(each.position, 0.28, { x: 0, z: 0 })) hits.push(car.z);
+      });
+      if (hits.length === 0) safe++;
+    }
   }
-  expect(safe).toBeGreaterThan(people.length * 0.6);
+  expect(safe).toBeGreaterThan(all * 0.6);
   expect(street.played).toContain('car-dive');
-});
+}, 60_000);
 
 test('someone who is knocked down does something about it when they are up again', async () => {
   street = await openStreet(SHOPS.x, SHOPS.z);
