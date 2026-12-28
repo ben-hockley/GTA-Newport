@@ -2,13 +2,13 @@
 
 GTA Newport is a free-roam game that runs in the browser. Many agents build it at the same time, one GitHub issue each. Read this whole file before you start.
 
-The first part is a copy of [the shared rules](https://github.com/ben-hockley/GTA-Newport/issues/58): budgets, coordinates, the visual review loop, `main`, merging, asking the owner and the definition of done. The rest explains how the code fits together.
+The first part is a copy of [the shared rules](https://github.com/ben-hockley/GTA-Port-City/issues/58): budgets, coordinates, the visual review loop, `main`, merging, asking the owner and the definition of done. The rest explains how the code fits together.
 
 ## Shared rules for every issue
 
 **Target.** Newport free-roam sandbox, single player, desktop Chrome or Edge with WebGPU. Reference laptop: Intel Core Ultra 7 256V, Arc 140V, 16 GB RAM.
 
-**Frame budget (Medium, 1080p output, upscaled from 900p).** At least 30 fps; 1% lows above 25. GPU 28 ms. Main thread 24 ms: physics 4, AI and traffic 5, animation 3, drawing 8, everything else 4. At most 400 draw calls including shadows, 2.5 million triangles, 1.5 GB of GPU memory and 800 MB of JavaScript heap. Measured in [decision 001](https://github.com/ben-hockley/GTA-Newport/blob/main/docs/decisions/001-renderer.md): draw static objects with `BatchedMesh` or `InstancedMesh`, never one mesh each.
+**Frame budget (Medium, 1080p output, upscaled from 900p).** At least 30 fps; 1% lows above 25. GPU 28 ms. Main thread 24 ms: physics 4, AI and traffic 5, animation 3, drawing 8, everything else 4. At most 400 draw calls including shadows, 2.5 million triangles, 1.5 GB of GPU memory and 800 MB of JavaScript heap. Measured in [decision 001](https://github.com/ben-hockley/GTA-Port-City/blob/main/docs/decisions/001-renderer.md): draw static objects with `BatchedMesh` or `InstancedMesh`, never one mesh each.
 
 **District budget.** At most 250 draw calls including shadows, and 1.2 million triangles, from any street-level view, before characters and vehicles, and 250 MB of unique textures and meshes.
 

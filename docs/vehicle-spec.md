@@ -88,7 +88,7 @@ The table is a `spec` for `Shape` in `body.py`, with a `style` that says what li
 - `cab`, `chassis`, `side_guard` and `container` are the parts of a lorry. The box lorry and the flatbed share the cab from `LORRY`. The articulated lorry has a longer and higher one, from `TRACTOR`.
 - The trailer is a model and a vehicle of its own. Its origin lies between its axles, not in its middle: `shift` in its handling file says how far off that is.
 - Destinations and route numbers are signs that differ from bus to bus: four of each in `plates.ts`, in Welsh and English.
-- The buses say "Casnewydd / Newport" where a real one has its operator's name, because brands in the game are invented.
+- The buses say "Port City / Dinas Borthladd" where a real one has its operator's name, because brands in the game are invented.
 - Wide, flat sheets have vertices only at their edges. `occlusion` in `vehicle.py` therefore measures their shade 25 cm further in.
 
 ## Words and blue lamps

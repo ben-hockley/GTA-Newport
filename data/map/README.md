@@ -37,6 +37,6 @@ A road on a border is in both districts. `issue` says who builds the landmarks a
 
 ## Where it comes from
 
-Landmark, river and crossing coordinates are the design targets in [#58](https://github.com/ben-hockley/GTA-Newport/issues/58). `caerleon-bridge` is an addition, because #49 needs it.
+Landmark, river and crossing coordinates are the design targets in [#58](https://github.com/ben-hockley/GTA-Port-City/issues/58). `caerleon-bridge` is an addition, because #49 needs it.
 
 The street layout is hand-drawn after studying Newport in OpenStreetMap (Geofabrik's Wales extract of 22 December 2026). Order, bends, names, one-way streets and bus lanes follow the real streets, and speed limits mostly do. Distances shrink to about two thirds in the centre and a third at the edges, and most repeated streets are cut. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
