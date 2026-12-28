@@ -33,3 +33,17 @@ The south-west corner of the map: a mansion in its park, the estates on both sid
 - Models: `tools/blender/landmarks/tredegar/`, then `npm run assets -- tredegar-<name>` and build the district.
 - `npx vitest run tests/world/landmarks/tredegar.test.ts` walks through all the gardens, drives a van from the stable court to the car park, and sends a car through the hedges.
 - `npm run shot -- --cam tredegar-hero-court,tredegar-hero-lake,tredegar-hero-duffryn,tredegar-hero-gaer` shows the four main views. The others are in `data/districts/tredegar/cameras.json`.
+
+## Budgets
+
+Everything in view, on Medium without a graphics card, before and after:
+
+| View | Draw calls | Before | Triangles | Before |
+| --- | --- | --- | --- | --- |
+| `tredegar-hero-court` | 300 | 257 | 2,056,000 | 1,660,000 |
+| `tredegar-hero-lake` | 155 | 111 | 1,211,000 | 813,000 |
+| `tredegar-hero-duffryn` | 121 | 94 | 790,000 | 521,000 |
+| `tredegar-hero-gaer` | 219 | 176 | 1,400,000 | 1,136,000 |
+| `tredegar-masefield` | 236 | 162 | 1,821,000 | 1,089,000 |
+
+Shadows, people and traffic are included.
