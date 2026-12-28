@@ -126,7 +126,7 @@ describe('someone on foot', () => {
       'its far end': top(182, 14.5),
       'platforms 2 and 3': top(140, -0.2),
       'platform 4': top(140, -9),
-      'the ramps in front': [-147.5, 13.5, -66],
+      'the ramps in front': [-147.5, 11.7, -66],
       'the footbridge': along(137.5, 2, 0).setY(16.95).toArray(),
       'its end in Devon Place': [-176.5, 15, -141],
       'the offices': [-103, 6.4, -80.5],

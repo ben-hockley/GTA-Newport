@@ -8,6 +8,7 @@
         "script": "tools/blender/landmarks/station/forecourt.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -29,7 +30,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/bus.glb",
       "built": {
-        "key": "c704e74b1bbecd996eb0728ede6d764160bdc21c1099bd5cdb4d33fd6a0506c4",
+        "key": "b1b0cba74c8ab7e8ce53895c3ba1cd982d6149502b5caf2c790ec35888a1fa05",
         "triangles": [386, 370, 102],
         "files": [
           {
@@ -48,6 +49,7 @@
         "script": "tools/blender/landmarks/station/forecourt.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -69,7 +71,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/cycles.glb",
       "built": {
-        "key": "c0d0935322affa65c7565b31ecba5fba683e5bd9b2533124dd39942aab7de40e",
+        "key": "b211e04ad1161437ecbedc442292be0b3453456ed8ae783785ec018c8db243b5",
         "triangles": [2881, 1873, 252],
         "files": [
           {
@@ -88,6 +90,7 @@
         "script": "tools/blender/landmarks/station/footbridge.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -182,13 +185,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/footbridge.glb",
       "built": {
-        "key": "75f27d461a75a6b4e1b7f85c9b1c867885f6b4a2eacdb1658b343b06082aeba9",
+        "key": "f87105ee2d4c57ed54a8b2a1160359a0986b67701371ac09500a67666d241a39",
         "triangles": [31560, 15100, 6220],
         "files": [
           {
             "path": "assets/landmarks/station/footbridge.glb",
-            "bytes": 890484,
-            "sha256": "1e99c7baf879914bab3dcb675ed8f7b35172fa57f155f9380062f3682d9872a3"
+            "bytes": 894864,
+            "sha256": "213a006607bf0b4e5c60ae2e90ffbf32bbe0dee8f101e03d53c37ac18b987726"
           }
         ]
       }
@@ -201,6 +204,7 @@
         "script": "tools/blender/landmarks/station/offices.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -220,7 +224,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/offices.glb",
       "built": {
-        "key": "13d45cf715b5859bf8e16ab9162b0b0832f9157213f3cccc70008a33cb860f08",
+        "key": "97d925a9957930178072235b2feda98f2180576860bf4eecf705a88bf86c3a54",
         "triangles": [21266, 10335, 727],
         "files": [
           {
@@ -239,6 +243,7 @@
         "script": "tools/blender/landmarks/station/forecourt.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -260,7 +265,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/pendants.glb",
       "built": {
-        "key": "b020d50ad040c601a963712c0553d995f533b799fdd2968a93819656c559fb8c",
+        "key": "d8ab71a3aea9f57556b46d7d8152d49d0f0dfee978f5e46f724c0fca10c5e342",
         "triangles": [588, 468, 180],
         "files": [
           {
@@ -279,6 +284,7 @@
         "script": "tools/blender/landmarks/station/platforms.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -361,13 +367,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/platforms-east.glb",
       "built": {
-        "key": "0cda6842e067f872acf1aa63e27dda34a2aa888fea9d288e148a874089cfda56",
+        "key": "c12c4f4be8c57525df07102029dcbd3b39504126c95d421dcf04ad61e1075964",
         "triangles": [42335, 20879, 2118],
         "files": [
           {
             "path": "assets/landmarks/station/platforms-east.glb",
-            "bytes": 1451548,
-            "sha256": "3f9c897481a5468c0d8d5919d7060755ec9c760724929a06c0b66b594262f6d3"
+            "bytes": 1454540,
+            "sha256": "cae9b3775af498aa2a83e58f478a8f4bd490d626b1182f9d083a9a1b2c3e1f1d"
           }
         ]
       }
@@ -380,6 +386,7 @@
         "script": "tools/blender/landmarks/station/platforms.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -462,7 +469,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/platforms-west.glb",
       "built": {
-        "key": "9e989fdf2bd352d2ab3709557f74da5e43ad6cc8c586f23399769061af884f75",
+        "key": "f85b8c1514ae7c315a6d69bc0b7d4802c2e6fd6d194109eea829e013be2e10d7",
         "triangles": [15426, 6746, 1024],
         "files": [
           {
@@ -481,6 +488,7 @@
         "script": "tools/blender/landmarks/station/sorting.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -500,7 +508,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/sorting.glb",
       "built": {
-        "key": "52b57527a6369d4203223ef12ed541d811a94a0e735101a5b3af817d5d524cf7",
+        "key": "2b90ac670c0ef0b11e0c345df53b9ce8424ed3a3aef9c111a435f291a0437dd6",
         "triangles": [10281, 3322, 646],
         "files": [
           {
@@ -519,6 +527,7 @@
         "script": "tools/blender/landmarks/station/forecourt.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -540,7 +549,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/taxi.glb",
       "built": {
-        "key": "ea63fccb7b9b89d6c62ef011eec042067fde4ca7e1d796612dfbd5f37a826814",
+        "key": "fb68856625024e4ce9e85405d311bc7da357e4299699cb4ce043ad742c8e6860",
         "triangles": [318, 302, 102],
         "files": [
           {
@@ -559,6 +568,7 @@
         "script": "tools/blender/landmarks/station/forecourt.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../street.py",
           "line.py"
         ],
@@ -580,7 +590,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/totem.glb",
       "built": {
-        "key": "406d825405d609f35fa2bd5724d93e1b4743aa9f12e9f283dbc534c51369d504",
+        "key": "3f37465f26494f4d4dbfb9e8f8150c02c75229628070192196998c14730e012a",
         "triangles": [2096, 2078, 30],
         "files": [
           {

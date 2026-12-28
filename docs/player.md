@@ -53,6 +53,7 @@ V changes the distance. C looks back. After a while without the mouse, the camer
 - `random.test.ts` presses random keys for ten minutes, in the gym and along the real river. It fails if the player gets stuck, is ever inside something, or has to be rescued. `SEEDS=1,2,3 npx vitest run random` tries other keys.
 - `shoulder.test.ts` keeps the camera out of walls for ten minutes of random movement.
 - `response.test.ts` measures the time from a key to a picture that has moved, at 30 and 60 fps. The button in the gym measures it on a real computer, with the graphics card but without the screen's own delay.
+- `stairs.test.ts` keeps the legs out of steps, at every pace. `climber.ts` measures it.
 - `pose.test.ts` keeps the feet out of what is climbed.
 
 The motor puts the player back at the last good place if they ever get inside something or under the world. It counts these in `rescues`, and the tests want that to be 0.

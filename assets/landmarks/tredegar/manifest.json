@@ -291,13 +291,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/house.glb",
       "built": {
-        "key": "89035926d3dbc5affd853690508fb7ed15d8e9b8dc6008df4f5bcd4e0d192291",
+        "key": "dce78285133a490f98b15fee4536f896347a000bdddbedf346d003df1352d381",
         "triangles": [34685, 9935, 1652],
         "files": [
           {
             "path": "assets/landmarks/tredegar/house.glb",
-            "bytes": 1025792,
-            "sha256": "bdd62c8d2581a24f9087f5b220d822804d49ec1b5469fa150b5e6695e5a47454"
+            "bytes": 1028180,
+            "sha256": "2f97e2ae7586ffdf11625f28aca360f1470d636a559963702f415eee8429bd20"
           }
         ]
       }

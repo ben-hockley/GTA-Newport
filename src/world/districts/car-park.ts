@@ -187,18 +187,15 @@ function buildStairs(f: Frame, top: number): void {
   f.box(CONCRETE, [x0 - 0.3, x1 + 0.2], [top + storey, top + storey + 0.2], [z0 - 0.3, z1 + 0.3]);
 }
 
-/** Steps to look at, and a slope to walk on. */
+/** Steps that are solid as they look, so that feet stand on them. */
 export function flight(f: Frame, [ax, ay]: Range, [bx, by]: Range, [z0, z1]: Range, finish: 'concrete-cast' | typeof STEEL = CONCRETE): void {
   const steps = Math.max(2, Math.round(Math.abs(by - ay) / 0.18));
   const [dx, dy] = [(bx - ax) / steps, (by - ay) / steps];
   for (let i = 0; i < steps; i++) {
     const [xa, xb] = [ax + dx * i, ax + dx * (i + 1)];
     const y = ay + dy * (i + 1);
-    f.box(finish, [Math.min(xa, xb), Math.max(xa, xb)], [y - 0.2, y], [z0, z1], { ghost: true });
+    f.box(finish, [Math.min(xa, xb), Math.max(xa, xb)], [y - 0.2, y], [z0, z1]);
   }
-  // It starts a little lower, so that there is no edge to climb where the ground is uneven.
-  const lead = 0.4 / Math.abs(bx - ax);
-  f.beam(finish, [ax - (bx - ax) * lead, ay - (by - ay) * lead, (z0 + z1) / 2], [bx, by, (z0 + z1) / 2], z1 - z0, 0.15, { top: true, hidden: true });
 }
 
 /** A tall lit P over the way in. */

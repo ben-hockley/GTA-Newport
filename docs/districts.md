@@ -108,6 +108,10 @@ A model's name is its folder and file in `assets/landmarks/`: `centre/morgan` is
 
 Something that moves, or is drawn in a way of its own, needs a system: see `src/world/landmarks/transporter/`. It can load its models with `loadModel` from `src/world/landmarks/load.ts`.
 
+### Stairs
+
+People's feet stand on what is solid, so a flight of stairs has to be solid as it looks, step by step, and not a slope. In a Blender script, call `solid_steps` from `tools/blender/landmarks/stair_solid.py` in the part that makes the collider, and add the file to the `modules` of the asset. Steps higher than 35 cm have to be jumped, so give rows of seats a gangway with half steps, as `tier` in `riverfront/stadium.py` does. `tests/world/landmarks/stairs.test.ts` names every staircase whose collider is a slope.
+
 ### Cameras
 
 `data/districts/<id>/cameras.json` holds the district's own views, in the shape of `cameras` in `data/cameras.json`:

@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from parts import Model, build_levels, rect  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 WALL = "render #c9c3b0"
 BAND = "painted-metal #27508c"
@@ -63,7 +64,7 @@ def underpass(m: Model, p: dict, solid: bool = False) -> None:
     stairs = p.get("stairs")
 
     # The floor. Its ends reach a little way over the ground.
-    strip(m, FLOOR, -HALF - THICK, HALF + THICK, [(s, at(floor, s) - 0.3, at(floor, s)) for s in stations if not stairs or solid or s >= stairs[1]], skip="b")
+    strip(m, FLOOR, -HALF - THICK, HALF + THICK, [(s, at(floor, s) - 0.3, at(floor, s)) for s in stations if not stairs or s >= stairs[1]], skip="b")
     for s, away, land in ((start, -1, p["ends"][0]), (end, 1, p["ends"][1])):
         y, on = at(floor, s), s + away * 2
         xs = (-OUTER, -HALF - THICK, HALF + THICK, OUTER)
@@ -74,10 +75,12 @@ def underpass(m: Model, p: dict, solid: bool = False) -> None:
         points = [(x, h, z) for row in rows for x, (h, z) in zip(xs, row)]
         faces = [(r * 4 + i, r * 4 + i + 1, r * 4 + i + 5, r * 4 + i + 4) for r in range(2) for i in range(3)]
         m.add(FLOOR, points, [f[::-1] if away > 0 else f for f in faces])
-    if stairs and not solid:
+    if stairs:
         s0, s1 = stairs
         count = round((at(floor, s0) - at(floor, s1)) / 0.168)
-        for i in range(count if not m.far else 6):
+        if solid:
+            solid_steps(m, (0, at(floor, s1), s1), (0, at(floor, s0), s0), count, (HALF + THICK, 0), sunk=True)
+        for i in range(0 if solid else count if not m.far else 6):
             n = count if not m.far else 6
             z0, z1 = s0 + (s1 - s0) * i / n, s0 + (s1 - s0) * (i + 1) / n
             top = at(floor, s0) - (at(floor, s0) - at(floor, s1)) * (i + 1) / n

@@ -152,6 +152,7 @@
         "script": "tools/blender/landmarks/transporter/tower.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "frame.py"
         ]
       },
@@ -169,13 +170,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/transporter/tower.glb",
       "built": {
-        "key": "3b28855a7939afa4208118c386861db29df2d71b390b2e104fa220565801ec09",
+        "key": "5662ddb47ba87559b97cb29672a54cad40cdee773c5e3c5341e78365f0be69b3",
         "triangles": [19972, 8896, 644],
         "files": [
           {
             "path": "assets/landmarks/transporter/tower.glb",
-            "bytes": 685248,
-            "sha256": "410e991e58577fde9ff4e7393e05c4439f595a0af7a93bd8ac36bd1972b9b7fc"
+            "bytes": 708888,
+            "sha256": "6f8b9b14502d88e6094b83ff469a73cc20b9ff353d2347d99d25039c2c4ebb5b"
           }
         ]
       }
@@ -188,6 +189,7 @@
         "script": "tools/blender/landmarks/transporter/west.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "frame.py",
           "banks.py"
         ]
@@ -206,13 +208,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/transporter/west.glb",
       "built": {
-        "key": "114caeaa3c22a80a3a96967d0d1bc81fcc73ed147f6d74451ea7f0ec076d8c03",
+        "key": "968e39e13b9254b05a769f0ab2889d64a7b515cc9fd4cb76c0dd829abcdce577",
         "triangles": [21002, 4167, 434],
         "files": [
           {
             "path": "assets/landmarks/transporter/west.glb",
-            "bytes": 550552,
-            "sha256": "018b749ca6129e76cb4e8a4aa6062b45d0e0c734afa39fc7290f285f5664f187"
+            "bytes": 550944,
+            "sha256": "4e021695b2406255486c8b487f852de360d52b7e4a7bf64e014bec922f7dd3cc"
           }
         ]
       }

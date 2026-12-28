@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from hill import Model, Opening, arch, bench, build_levels, front, grid, hip_roof, math, rect, side, spread  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 STONE = "bath-stone #cbc5b3"
 SHADE = "bath-stone #b3ac99"
@@ -346,9 +347,7 @@ def solid(m: Model) -> None:
         x0, x1 = sorted((s * END, s * (END + 1.6)))
         m.box("solid", x0, x1, FOOT, 0.2, middle - 2.4, middle + 2.4)
         run = s * (END + 2.88)
-        wedge = [(s * (END + 1.6), 0.2), (run, -0.65), (run, FOOT), (s * (END + 1.6), FOOT)]
-        ring = wedge if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(wedge, wedge[1:] + wedge[:1])) > 0 else wedge[::-1]
-        m.loft("solid", [ring, ring], [middle - 2.4, middle + 2.4])
+        solid_steps(m, (run, -0.48, middle), (s * (END + 1.6), 0.2, middle), 4, (0, 2.4), sunk=True)
         x0, x1 = sorted((s * 3.4, s * 11))
         m.box("solid", x0, x1, 0, 1.0, FRONT + ADVANCE + 3.22, FRONT + ADVANCE + 3.38)
     m.box("solid", -6.4, 6.4, 16.8, 21.2, TOWER - 6.4, TOWER + 6.4)

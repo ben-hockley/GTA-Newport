@@ -179,11 +179,12 @@ def solid(m: Model) -> None:
         for x in (-2.8, 2.8):
             m.box("solid", x - 0.2, x + 0.2, 0, 13, s * HALF_Z - 0.2, s * HALF_Z + 0.2, skip="b")
         m.box("solid", -2.8, 2.8, 2.95, 3.05, s * HALF_Z - 0.05, s * HALF_Z + 0.05)
-    m.add("solid", [(-35, 0.05, NORTH), (34, 0.05, NORTH), (34, 2.4, NORTH - 7.2), (-35, 2.4, NORTH - 7.2)], [(0, 1, 2, 3)])
+    solid_steps(m, (-0.5, 0.06, NORTH), (-0.5, 2.22, NORTH - 7.2), 9, (34.5, 0))
     m.box("solid", -35, 34, FOOT, 3.7, NORTH - 7.6, NORTH - 7.2, skip="b")
     m.box("solid", -25, -3, FOOT, 8.8, 66, 73, skip="b")
     m.box("solid", 3, 12, FOOT, 9.0, 66, 66.7, skip="b")
-    m.add("solid", [(14.5, 0.5, 62.5), (35.5, 0.5, 62.5), (35.5, 2.7, 68), (14.5, 2.7, 68)], [(3, 2, 1, 0)])
+    with m.at(25, 0, 62.5, 90):
+        tier_solid(m, 0, 0.3, 1, 0, 21, 7, 0.78, 0.3, [(-0.6, 0.6)])
     m.box("solid", 14.5, 35.5, FOOT, 3.6, 68, 68.2, skip="b")
     m.box("solid", 14.5, 35.5, FOOT, 0.5, 62.4, 62.6, skip="b")
     for x in (-36.9, 36.9):

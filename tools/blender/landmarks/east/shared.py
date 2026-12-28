@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "riverfront"))
 
 from parts import Model, Point, Point3, build_levels, rect  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 CONCRETE = "concrete-cast #8d8a81"
 STEEL = "painted-metal #6b7072"
@@ -104,7 +105,7 @@ def stairs(m: Model, x: float, z: float, y0: float, y1: float, turn: float, soli
             a, b = (run, 0) if back else (0, run)
             deck = [(a, low, zz - wide / 2), (a, low, zz + wide / 2), (b, low + rise, zz + wide / 2), (b, low + rise, zz - wide / 2)]
             if solid:
-                facing(m, "solid", deck, (0, 1, 0))
+                solid_steps(m, (a, low, zz), (b, low + rise, zz), round(rise / 0.2), (0, wide / 2))
             elif m.far:
                 facing(m, GRATE, deck, (0, 1, 0))
                 facing(m, GRATE, deck, (0, -1, 0))
@@ -177,5 +178,5 @@ def ribs(m: Model, slot: str, x0: float, x1: float, y0: float, y1: float, z: flo
 
 
 __all__ = [name for name in globals() if name.isupper()] + [
-    "Model", "Point", "Point3", "build_levels", "catwalk", "ellipse", "facing", "flat", "handrail", "lattice", "lettering", "math", "rect", "ribs", "stairs",
+    "Model", "Point", "Point3", "build_levels", "catwalk", "ellipse", "facing", "flat", "handrail", "lattice", "lettering", "math", "rect", "ribs", "solid_steps", "stairs",
 ]
