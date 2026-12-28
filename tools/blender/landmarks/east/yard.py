@@ -4,7 +4,7 @@
 steel coils; "goliath", the crane that spans it; "siding", 40 m of track along x; "slabs", three wagons with steel slabs;
 "loco", a works shunter; "pipes", the pipe bridge over the road, along x; "mast"; "slag", the bank where the conveyor jump
 lands, which falls away towards +z; "office", the curved one by the gate; "pylon", with wires as long as `span` towards +x;
-or "culvert", where a ditch goes below a road.
+"melt", the tall steel plant; "flare"; or "culvert", where a ditch goes below a road.
 """
 
 import sys
@@ -144,8 +144,9 @@ def siding(m: Model, solid: bool = False) -> None:
         facing(m, slot, [(-20, ya, za), (20, ya, za), (20, yb, zb), (-20, yb, zb)], (0, 1, 0))
     if solid:
         return
-    for i in range(62 if m.near else 0):
-        x = -19.7 + i * 0.645
+    count = 62 if m.near else 0 if m.far else 21
+    for i in range(count):
+        x = -19.7 + i * 40 / count
         m.box("timber-weathered #4d4238", x - 0.13, x + 0.13, 0.1, 0.2, -1.25, 1.25, skip="b")
     for z in (-0.75, 0.75):
         m.box("painted-metal #7d6a5c", -20, 20, 0.16, 0.3 if not m.far else 0.28, z - 0.04, z + 0.04, skip="b")
@@ -300,9 +301,8 @@ def bank(x: float, z: float) -> float:
         t = max(0.0, min(1.0, t))
         return t * t * (3 - 2 * t)
 
-    along = 5.4 * ease(z / 9) * (1 - max(0.0, z - 14) / 82) if z < 96 else 0.0
-    if z > 84:
-        along = min(along, 5.4 * (1 - 70 / 82) * (1 - ease((z - 84) / 12)))
+    # Up behind a steep face, level for a moment, then down at one in eleven.
+    along = 3.5 * ease(z / 5) * max(0.0, min(1.0, 1 - (z - 12) / 40))
     side = ease((24 + 4 * math.sin(z * 0.09) - abs(x)) / 13)
     rough = 0.35 * (math.sin(x * 0.9 + z * 0.5) + math.sin(z * 1.1 - x * 0.6)) * ease((abs(x) - 8) / 5) * side
     return along * side + rough * min(1.0, along / 2)
@@ -398,6 +398,60 @@ def office(m: Model, solid: bool = False) -> None:
 ARMS = ((27.0, 6.4), (33.5, 8.2), (40.0, 5.6))
 
 
+def melt(m: Model, solid: bool = False) -> None:
+    """The steel plant, where iron from the furnace became steel: the tallest shed of the works, with a glow in its door."""
+    x, z, high = 16.0, 42.0, 41.0
+    grey, tan = "steel-cladding #5f6666", "steel-cladding #b39a6c"
+    if solid:
+        m.box("solid", -x, x, FOOT, high, -z, z, skip="b")
+        m.box("solid", x, x + 13, FOOT, 19, -z + 6, z - 14, skip="b")
+        return
+    for sx, sz, along, turn in ((0, 1, x, 0), (0, -1, x, 180), (1, 0, z, 90), (-1, 0, z, -90)):
+        with m.at(sx * x, 0, sz * z, turn):
+            facing(m, BASE, [(-along, FOOT, 0), (along, FOOT, 0), (along, 3, 0), (-along, 3, 0)], (0, 0, 1))
+            facing(m, grey, [(-along, 3, 0), (along, 3, 0), (along, 33, 0), (-along, 33, 0)], (0, 0, 1))
+            facing(m, tan, [(-along, 33, 0), (along, 33, 0), (along, high, 0), (-along, high, 0)], (0, 0, 1))
+            m.box(DARK, -along, along, 20.6, 23.0, 0, 0.1, skip="kb")
+            for i in range(round(along / 3)):
+                if (i * 5 + round(along)) % 7 in (0, 2, 3, 5):
+                    m.box("light-sign #ffb45c", -along + 2 + i * 6, -along + 4.6 + i * 6, 21.1, 22.5, 0.1, 0.14, skip="kb")
+            ribs(m, grey, -along, along, 3, 33, 0, 1.6)
+            if not m.far:
+                for i in range(round(along / 6) + 1):
+                    xx = -along + 2 * along * i / round(along / 6)
+                    m.box(DARK, xx - 0.2, xx + 0.2, 0, high, 0, 0.25, skip="kb")
+    flat(m, "roofing-felt #4b4e4f", [(-x, -z), (x, -z), (x, z), (-x, z)], high)
+    # The lean-to for scrap, a ventilator along the roof and three stacks through it.
+    x1, z0, z1 = x + 13, -z + 6, z - 14
+    for corners, out in (([(x, z0), (x1, z0)], (0, 0, -1)), ([(x, z1), (x1, z1)], (0, 0, 1)), ([(x1, z0), (x1, z1)], (1, 0, 0))):
+        (ax, az), (bx, bz) = corners
+        facing(m, grey, [(ax, FOOT, az), (bx, FOOT, bz), (bx, 15 if bx == x1 else 19, bz), (ax, 15 if ax == x1 else 19, az)], out)
+    facing(m, "steel-cladding #7f8584", [(x, 19, z0), (x1, 15, z0), (x1, 15, z1), (x, 19, z1)], (0.3, 1, 0))
+    m.box(DARK, -5, 5, high, high + 2.4, -z + 5, z - 5, skip="b")
+    m.box(tan, -6, 6, high + 2.4, high + 3.2, -z + 4, z - 4)
+    for zz in (-24, -4, 16):
+        m.turned("rust #4a3a33", [(1.7, high - 1), (1.7, 58), (1.95, 58.2), (1.95, 60), (1.5, 60), (1.5, 58.5)], 14 if m.near else 9 if not m.far else 6, -10.5, zz)
+    m.box("light-lantern #ff4030", -10.8, -10.2, 60.0, 60.5, -4.3, -3.7)
+    # The door that the ladles go through.
+    with m.at(0, 0, z):
+        m.box("painted-metal #2a1a12", -5, 5, 0, 9, 0, 0.12, skip="kb")
+        m.box("light-lantern #ff7a2a", -4.4, 4.4, 0.4, 2.4, 0.12, 0.16, skip="kb")
+        if not m.far:
+            for sx in (-5.4, 5.0):
+                m.box(YELLOW, sx, sx + 0.4, 0, 9.4, 0, 0.35, skip="kb")
+            m.text(WHITE, "SEREN 4", 2.2, 0, 26.4, 0.1, 0.05)
+
+
+def flare(m: Model, solid: bool = False) -> None:
+    """A flare: waste gas burns at its tip by day and night."""
+    if solid:
+        m.box("solid", -0.6, 0.6, -0.6, 48, -0.6, 0.6, skip="b")
+        return
+    lattice(m, "painted-metal #8a8f8d", 2.6, 0.8, -0.6, 45, 11, 0.2)
+    m.turned(RUST, [(0.45, -0.5), (0.45, 48), (0.7, 48.2), (0.7, 50), (0.4, 50)], 8 if not m.far else 5)
+    m.turned("light-lantern #ff8a32", [(0.0, 49.6), (1.2, 51.2), (1.5, 53.2), (0.8, 56.8), (0.0, 60.0)], 7 if not m.far else 5, 0.2, 0)
+
+
 def pylon(m: Model, params: dict, solid: bool = False) -> None:
     """The big ones that march over the levels to the power station at Uskmouth. Wires run along x."""
     span = params["span"]
@@ -454,7 +508,7 @@ def culvert(m: Model, solid: bool = False) -> None:
     m.rod(DARK, [(0, 0.5, 0.17), (0, 2.3, 0.17)], 0.035, 5, up=(0, 0, 1))
 
 
-PLAIN = {"coils": coils, "goliath": goliath, "siding": siding, "slabs": slabs, "loco": loco, "pipes": pipes, "mast": mast, "slag": slag, "office": office, "culvert": culvert}
+PLAIN = {"coils": coils, "goliath": goliath, "siding": siding, "slabs": slabs, "loco": loco, "pipes": pipes, "mast": mast, "slag": slag, "office": office, "culvert": culvert, "melt": melt, "flare": flare}
 WITH = {"shed": shed, "pylon": pylon}
 
 

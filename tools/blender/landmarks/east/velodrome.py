@@ -248,13 +248,16 @@ def gable(m: Model, s: int, solid: bool) -> None:
         m.bar(TEAL, (s * HALF, top * 0.72, z), (s * (HALF + 1.7), top * 0.9, z), 0.12)
 
 
+SIGN = (0.0, 19.0)
+
+
 def windows(m: Model, x0: float, x1: float) -> None:
     """The long front: big square windows above and small ones below."""
     z = FRONT + 0.02
     count = round((x1 - x0) / 5.2)
     for i in range(count):
         x = x0 + (x1 - x0) * (i + 0.5) / count
-        if GATE[0] - 3 < x < GATE[1] + 3:
+        if GATE[0] - 3 < x < GATE[1] + 3 or SIGN[0] - 1.6 < x < SIGN[1] + 1.6:
             continue
         m.glass("office", x - 1.35, x + 1.35, 5.0, 7.5, z, 4.2)
         if not m.far:
@@ -334,12 +337,15 @@ def front(m: Model, solid: bool = False) -> None:
         for x in (g0 + 0.3, g1 - 0.42):
             for (z0, y0), (z1, y1) in zip(steps, steps[1:]):
                 facing(m, "painted-metal #c79a1e", [(x, y0 + 0.01, z0), (x + 0.12, y0 + 0.01, z0), (x + 0.12, y1 + 0.01, z1), (x, y1 + 0.01, z1)], (0, 1, 0))
-        # Red cycle, and the names in both languages.
-        m.text("painted-metal #7a5a2a", "FELODROM CENEDLAETHOL CYMRU", 0.62, 9.5, 3.7, FRONT, 0.05)
-        m.text("painted-metal #7a5a2a", "NATIONAL VELODROME OF WALES", 0.62, 9.5, 2.75, FRONT, 0.05)
         for x in (40, 44.8, 49.6, 54.4):
             m.rod(TEAL, [(x, -0.3, FRONT + 1.0), (x, 4.5, FRONT + 1.05), (x, 7.2, FRONT + 1.6), (x, top + 0.1, FRONT + 2.3)], 0.13, 6, up=(1, 0, 0))
         ribs(m, PANEL, 36, HALF, 0.4, top, FRONT, 1.0)
+    # The name in both languages, on a board that is lit at night.
+    m.box(DARK, SIGN[0] - 0.15, SIGN[1] + 0.15, 2.95, 7.35, FRONT, FRONT + 0.14, skip="k")
+    facing(m, "light-sign #1d6a70", [(SIGN[0], 3.1, FRONT + 0.15), (SIGN[1], 3.1, FRONT + 0.15), (SIGN[1], 7.2, FRONT + 0.15), (SIGN[0], 7.2, FRONT + 0.15)], (0, 0, 1))
+    if not m.far:
+        m.text(WHITE, "FELODROM CASNEWYDD", 1.35, 9.5, 5.55, FRONT + 0.16, 0.03)
+        m.text(WHITE, "NEWPORT VELODROME", 1.35, 9.5, 3.6, FRONT + 0.16, 0.03)
     # A picture of the city's champion is on the real one. Here it is an invented race.
     m.box("painted-metal #18191b", -54.5, -47.5, 3.4, 7.8, FRONT, FRONT + 0.12, skip="k")
     if not m.far:
@@ -384,6 +390,11 @@ def hall(m: Model, solid: bool = False) -> None:
     # Floors behind the fence.
     for z0, z1 in ((ZC + RADIUS + across(FLAT)[-1][0] - 0.02, WING + 0.6), (BACK, ZC - RADIUS - across(FLAT)[-1][0] + 0.02)):
         flat(m, "solid" if solid else CONCRETE, [(-24, z0), (46 if z0 > 0 else 24, z0), (46 if z0 > 0 else 24, z1), (-24, z1)], top)
+    # They end in the corners at a board, because behind the bends is a drop.
+    near, far = ZC + RADIUS + across(FLAT)[-1][0], ZC - RADIUS - across(FLAT)[-1][0]
+    for x0, z0, x1, z1 in ((-24, near, -24, WING), (24, near, 46, near), (46, near, 46, WING + 0.6), (-24, BACK, -24, far), (24, BACK, 24, far)):
+        for s in (1, -1):
+            facing(m, "solid" if solid else WHITE, [(x0, top, z0), (x1, top, z1), (x1, top + 1.15, z1), (x0, top + 1.15, z0)], (s * (z1 - z0), 0, s * (x1 - x0)))
     gaps = ((-15.5, -14.3), (-0.6, 0.6), (14.3, 15.5))
     with m.at((s0 + s1) / 2, 0, WING + 0.6, 90):
         if solid:

@@ -79,6 +79,11 @@ def furnace(m: Model, solid: bool = False) -> None:
                 m.bar(FRAME, (bx * HALF, y0, bz * HALF), (ax * HALF, y1, az * HALF), 0.4, caps=False)
     for y, hole in zip(FLOORS, (8.0, 7.4, 6.4, 4.6)):
         platform(m, y, hole, solid)
+        if not solid:
+            for turn in (0, 90, 180, 270):
+                with m.at(0, y, 0, turn):
+                    for x in (-7.0, 0.0, 7.0):
+                        m.box("light-sign #ffc070", x - 0.45, x + 0.45, 2.2, 2.75, HALF + 0.35, HALF + 0.5)
     below = 0.0
     for y in FLOORS:
         stairs(m, HALF + 1.4, STAIRS_Z, below, y, 0, solid)
@@ -233,7 +238,7 @@ def chimney(m: Model, solid: bool = False) -> None:
         return 2.3 + 1.7 * (1 - y / high) ** 1.5
 
     ys = [-0.8, 10, 24, 40, 56, 68]
-    m.turned("concrete-cast #8f8a80", [(radius(max(0, y)), y) for y in ys], sides)
+    m.turned("concrete-cast #77716a", [(radius(max(0, y)), y) for y in ys], sides)
     for i in range(4):
         y0, y1 = 68 + 4 * i, 72 + 4 * i
         m.turned("painted-metal #a83a2c" if i % 2 == 0 else "painted-metal #cfcdc4", [(radius(y0), y0), (radius(y1), y1)], sides)
@@ -259,20 +264,21 @@ def chimney(m: Model, solid: bool = False) -> None:
             m.sweep(DARK, [(s, y, radius(max(0, y)) + 0.22) for y in (0, 10, 24, 40, 56, 68, 80)], rect(-0.03, 0.03, -0.03, 0.03), up=(0, 0, 1))
 
 
-JUMP, RISE = 82.0, 11.0
+JUMP, RISE, KICK = 82.0, 7.0, 8.0
 WIDTH = 6.4
 
 
 def belt(z: float) -> float:
     """Height of the old belt, from its foot at z = 0 to where it was cut off."""
     t = -z / JUMP
-    return RISE * (0.12 * t + 0.88 * t * t)
+    # The last few metres turn up, or a car would leave them with its nose going down.
+    return RISE * (0.1 * t + 0.9 * t * t) + 0.01 * max(0.0, KICK - z - JUMP) ** 2
 
 
 def jump(m: Model, solid: bool = False) -> None:
     """The belt is gone, so a car has the deck to itself. It is cut off over the road."""
     steps = 24 if m.near or solid else 14 if not m.far else 6
-    zs = [-JUMP * i / steps for i in range(steps + 1)]
+    zs = [-(JUMP - KICK) * i / steps for i in range(steps)] + [-JUMP + KICK * (1 - i / 4) for i in range(5)]
     w = WIDTH / 2
     for i, (z0, z1) in enumerate(zip(zs, zs[1:])):
         y0, y1 = belt(z0), belt(z1)

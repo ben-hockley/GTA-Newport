@@ -247,13 +247,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/chimney.glb",
       "built": {
-        "key": "e60945ef6c20105684c21fa0f74b466bdbeaba2c5cffde64336c534ff64d39cb",
+        "key": "3417ab38ace4edf6cd9e135c7b48a9c484562f5ebbd236b8eadafbb558aef5e5",
         "triangles": [3104, 1090, 232],
         "files": [
           {
             "path": "assets/landmarks/east/chimney.glb",
-            "bytes": 96932,
-            "sha256": "be7af7d6e8a8394e8277e07faa40ccf57200ce878fea772e9a904337e2724f72"
+            "bytes": 96936,
+            "sha256": "06f814ed6de9e0ad5d783a67aaeb745920e2d00e8e537f13e1d8c4684bc8fd4f"
           }
         ]
       }
@@ -347,6 +347,50 @@
       }
     },
     {
+      "id": "east-flare",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "flare"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 60.66, 5.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4000 },
+        { "triangles": 1500 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/flare.glb",
+      "built": {
+        "key": "f52d206ac25151dd87c982873a8eef91d0ca6555e25a8ce236f7aedf7f72f62d",
+        "triangles": [1194, 618, 198],
+        "files": [
+          {
+            "path": "assets/landmarks/east/flare.glb",
+            "bytes": 57956,
+            "sha256": "f8db0d49d245018d6ee9434ab11543db309cb87497ebfe5b7b25d55935b422ad"
+          }
+        ]
+      }
+    },
+    {
       "id": "east-furnace",
       "kind": "model",
       "source": {
@@ -378,13 +422,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/furnace.glb",
       "built": {
-        "key": "211d9219c68ed5b95b058368a288adfdc0bf882ee63058eec0fa560cf951ed7e",
-        "triangles": [12928, 5674, 1450],
+        "key": "41140675ca3b6d8f6db9c8c21463454762d2ad7a9c475f38a1d388973d498341",
+        "triangles": [13504, 6250, 2026],
         "files": [
           {
             "path": "assets/landmarks/east/furnace.glb",
-            "bytes": 446884,
-            "sha256": "1c37f234d0806e5bfe960d1b8c76fcf41cecc483b603bceba6d0e55a7338f285"
+            "bytes": 470104,
+            "sha256": "124d34ed080d4a06b45c0badae133b7a043e47a85a642c2a017d85ab8fcb7178"
           }
         ]
       }
@@ -453,7 +497,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [8.8, 13.32, 82.07],
+      "size": [8.79, 10.36, 82.07],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -465,13 +509,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/jump.glb",
       "built": {
-        "key": "18dde165672c9d0c7d0721febc46df3ce8d255c5cc19fdba5dcdecebfc945cf8",
-        "triangles": [1968, 1528, 184],
+        "key": "52850fc13d90c567930bb79607fd44d1fe4b3e8ec1143e9eb4a0a11806b63077",
+        "triangles": [2144, 1704, 232],
         "files": [
           {
             "path": "assets/landmarks/east/jump.glb",
-            "bytes": 103688,
-            "sha256": "02d9cb43145ed142119c620ea21d36ac01e57500525becd8636f7d9073420491"
+            "bytes": 110832,
+            "sha256": "5626a8881273d81616174c003ac74ac956c70e4ce32b25ae2896ba5a13dace8f"
           }
         ]
       }
@@ -565,6 +609,50 @@
       }
     },
     {
+      "id": "east-melt",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "melt"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [45.25, 61.7, 84.6],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 2000 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/melt.glb",
+      "built": {
+        "key": "ac14fbf85c94572839c090f0129ac140f1abe813f63ba48157041b796304533f",
+        "triangles": [2077, 856, 488],
+        "files": [
+          {
+            "path": "assets/landmarks/east/melt.glb",
+            "bytes": 90188,
+            "sha256": "95ddd4f49a754ead9082f2b51b2e9e6602fc973de976f56c97a614a189de1535"
+          }
+        ]
+      }
+    },
+    {
       "id": "east-mill",
       "kind": "model",
       "source": {
@@ -581,7 +669,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [301, 48.2, 70.23],
+      "size": [301, 57.2, 70.23],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -593,13 +681,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/mill.glb",
       "built": {
-        "key": "3c3e1a61ee178395d89c9fcfcaaa19a5ec6694beb81330f1bc407e53551c5788",
-        "triangles": [42772, 12837, 2746],
+        "key": "91a91be32ed2437686f4561cf71930b42ff677e964e436d72bffe5ed421d49a1",
+        "triangles": [43312, 13377, 1486],
         "files": [
           {
             "path": "assets/landmarks/east/mill.glb",
-            "bytes": 1129304,
-            "sha256": "a8792017e6c85a1f7b107a3aceefa43f5e81088ac4b328a8103eab2c819d6e5c"
+            "bytes": 1108316,
+            "sha256": "1e0127503817ad841ddf4ce8784676ad2ad39c76cc84be960f180d6e17955788"
           }
         ]
       }
@@ -986,13 +1074,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-loader.glb",
       "built": {
-        "key": "bf7f625af9601865782aacd376763dc9b3563a7159a54f8fbb33d1519c693a58",
-        "triangles": [518, 518, 46],
+        "key": "c88430769ed9108489325837164247c42f550db413fdecd0e9f23782b6deba3f",
+        "triangles": [518, 350, 46],
         "files": [
           {
             "path": "assets/landmarks/east/retail-loader.glb",
-            "bytes": 27384,
-            "sha256": "b16e575af18674f1a1a3e1eb47734c65c1a143ab08c3f65b48a50b5eebece422"
+            "bytes": 32336,
+            "sha256": "73b21fa003acb684fc6d8661f3cfb7259fa5fb7f41630237b1dc5a16d97631fa"
           }
         ]
       }
@@ -1158,13 +1246,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-trolleys.glb",
       "built": {
-        "key": "980c0c0e18fdafa29a2cfe1c192361ccee51f24a580810a89d00a128b5a3a57e",
-        "triangles": [1174, 1174, 334],
+        "key": "37ca97ce3f9d8aaea14ee57c1e9e04b9df317296ff4ac8fb16893261339c5f1a",
+        "triangles": [1174, 694, 334],
         "files": [
           {
             "path": "assets/landmarks/east/retail-trolleys.glb",
-            "bytes": 36224,
-            "sha256": "833056d1461e5e2bd408b4c40411cea6435a4832fee23134cfbb3ad50ad11b7d"
+            "bytes": 45956,
+            "sha256": "8561334aa457f0f8dfb65c06372f3bd8faa2de01e8afa3f019bf871c36d65719"
           }
         ]
       }
@@ -1366,6 +1454,56 @@
       }
     },
     {
+      "id": "east-shed-tennis",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/east/yard.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../riverfront/stadium.py",
+          "shared.py",
+          "mill.py"
+        ],
+        "params": {
+          "part": "shed",
+          "long": 64,
+          "wide": 36,
+          "high": 8,
+          "colour": "#e2e0d6",
+          "bays": 3,
+          "roof": "#2e6f9e"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [65.1, 11.38, 37.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 1500 },
+        { "triangles": 300 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/east/shed-tennis.glb",
+      "built": {
+        "key": "93eb2a496f97bbc525c8c0c9c64cab2fd27fab861073c2da8729bb74773da344",
+        "triangles": [1532, 536, 130],
+        "files": [
+          {
+            "path": "assets/landmarks/east/shed-tennis.glb",
+            "bytes": 60624,
+            "sha256": "f912340a9685c965e7d01e3e90fb75fd7955f62a0b3f67f004fc037f9c821bff"
+          }
+        ]
+      }
+    },
+    {
       "id": "east-siding",
       "kind": "model",
       "source": {
@@ -1398,13 +1536,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/siding.glb",
       "built": {
-        "key": "cfcafdd521459ac896b049340de8678d53fae0b114e9581003470b32167391ce",
-        "triangles": [646, 26, 26],
+        "key": "e4b1a50d82dbb605bf93142bc053c9d57f8d0970afa18384eae5a7edc32e7485",
+        "triangles": [646, 236, 26],
         "files": [
           {
             "path": "assets/landmarks/east/siding.glb",
-            "bytes": 22876,
-            "sha256": "ad2a5334055c42d6c6cc4bb5118ab8c8eee6448990a46b472b9b1a220d3c5a22"
+            "bytes": 29012,
+            "sha256": "20d9b6d20e47053763a5e4f3993770c4f901d78ad6c22925dd941a2937ef453a"
           }
         ]
       }
@@ -1474,7 +1612,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [56, 6.69, 96],
+      "size": [56, 4.63, 96],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1486,13 +1624,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/slag.glb",
       "built": {
-        "key": "bba90319ad62149fc3d7f7b3b4aaff821031139d0531017b4950dfe9121e3646",
-        "triangles": [2984, 868, 200],
+        "key": "3801f1b485964563291bac5078fc00aee8c92fc3bcd7df014a05a8cc6c228b29",
+        "triangles": [2852, 840, 200],
         "files": [
           {
             "path": "assets/landmarks/east/slag.glb",
-            "bytes": 78132,
-            "sha256": "165e6373ad1391b011df2ffba020b885c7aa540ca2825c75bf725c6161e451db"
+            "bytes": 66992,
+            "sha256": "828302ed513931d95d5e5608423f8f35de36331ebd07472ffcef34ff56622919"
           }
         ]
       }
@@ -1569,13 +1707,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/velodrome.glb",
       "built": {
-        "key": "6973b1b910165be0d015a6c658ed25988c08b87ff88ea773abcb39f7588db548",
-        "triangles": [35204, 8882, 1305],
+        "key": "be3968f3a3f2460b5423081c435465cd448f9077f688f2f0171e4da9076a85ea",
+        "triangles": [34485, 8515, 1325],
         "files": [
           {
             "path": "assets/landmarks/east/velodrome.glb",
-            "bytes": 1098060,
-            "sha256": "dd7cc77b296dce60faa9aaf7d38a62a4b4f8395e30c7cc33616f5efc4689a0d5"
+            "bytes": 1078240,
+            "sha256": "16bf83514240141a7c1cf2305b4e48af6168098775cfbe42ff122a5bf15dc488"
           }
         ]
       }

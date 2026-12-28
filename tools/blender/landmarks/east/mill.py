@@ -123,25 +123,28 @@ def stacks(m: Model, solid: bool = False) -> None:
         for dx in (-5.4, 0, 5.4):
             for dz in (-3.2, 3.2):
                 if solid:
-                    m.box("solid", x + dx - 1.1, x + dx + 1.1, LOW, 47, z + dz - 1.1, z + dz + 1.1, skip="b")
+                    m.box("solid", x + dx - 1.1, x + dx + 1.1, LOW, 56, z + dz - 1.1, z + dz + 1.1, skip="b")
                     continue
                 sides = 14 if m.near else 8 if not m.far else 5
-                m.turned(STACK, [(1.5, LOW - 1), (1.5, 21), (1.15, 24), (1.15, 44.5), (1.4, 44.7), (1.4, 47), (1.05, 47), (1.05, 45)], sides, x + dx, z + dz)
+                m.turned(STACK, [(1.7, LOW - 1), (1.7, 56)] if m.far else [(1.7, LOW - 1), (1.7, 21), (1.45, 24), (1.45, 53.5), (1.75, 53.7), (1.75, 56), (1.3, 56), (1.3, 54)], sides, x + dx, z + dz)
         if solid:
-            m.box("solid", x - 7.8, x + 7.8, 33.9, 34.1, z - 5.6, z + 5.6)
+            m.box("solid", x - 7.8, x + 7.8, 35.9, 36.1, z - 5.6, z + 5.6)
             continue
-        for y in (28.0, 34.0, 41.0):
+        for y in (28.0, 36.0, 46.0):
             m.box(DARK, x - 7.4, x + 7.4, y - 0.35, y, z - 5.2, z + 5.2)
+            # Floodlit platforms, which are what one sees from the city at night.
+            for dx in (-6.6, 0.0, 6.6):
+                m.box("light-sign #ffc070", x + dx - 0.6, x + dx + 0.6, y + 0.2, y + 0.75, z + 5.2, z + 5.35)
             if not m.far:
                 for a, b in (((-7.4, -5.2), (7.4, -5.2)), ((7.4, -5.2), (7.4, 5.2)), ((7.4, 5.2), (-7.4, 5.2)), ((-7.4, 5.2), (-7.4, -5.2))):
                     handrail(m, (x + a[0], y, z + a[1]), (x + b[0], y, z + b[1]))
         if not m.far:
             for dx in (-7.4, 7.4):
                 for dz in (-5.2, 5.2):
-                    m.box(DARK, x + dx - 0.2, x + dx + 0.2, LOW - 1, 41, z + dz - 0.2, z + dz + 0.2, skip="b")
+                    m.box(DARK, x + dx - 0.2, x + dx + 0.2, LOW - 1, 46, z + dz - 0.2, z + dz + 0.2, skip="b")
                 m.bar(DARK, (x + dx, LOW, z - 5.2), (x + dx, 28, z + 5.2), 0.2, caps=False)
-                m.bar(DARK, (x + dx, 28, z + 5.2), (x + dx, 41, z - 5.2), 0.2, caps=False)
-            m.box("light-lantern #ff4030", x - 0.25, x + 0.25, 41.1, 41.6, z - 0.25, z + 0.25)
+                m.bar(DARK, (x + dx, 28, z + 5.2), (x + dx, 46, z - 5.2), 0.2, caps=False)
+            m.box("light-lantern #ff4030", x - 0.25, x + 0.25, 46.1, 46.6, z - 0.25, z + 0.25)
     if not solid:
         # The flue that ties them together.
         m.rod(STACK, [(-122, LOW + 2.6, z + 8.2), (52, LOW + 2.6, z + 8.2)], 1.3, 10 if m.near else 6, up=(0, 1, 0))

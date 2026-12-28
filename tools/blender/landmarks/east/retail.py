@@ -274,6 +274,8 @@ def trolleys(m: Model) -> None:
             z = -2.0 + k * 0.34
             m.box(STEEL, row - 0.28, row + 0.28, 0.5, 0.52, z, z + 0.3)
             m.box(STEEL, row - 0.28, row + 0.28, 0.5, 0.95, z, z + 0.02)
+            if not m.near:
+                continue
             m.box("painted-metal #b3271f", row - 0.28, row + 0.28, 0.98, 1.03, z, z + 0.04)
             for s in (-0.27, 0.27):
                 m.box(STEEL, row + s - 0.015, row + s + 0.015, 0, 0.95, z, z + 0.03, skip="b")
@@ -297,10 +299,11 @@ def loader(m: Model, solid: bool = False) -> None:
         m.box(STEEL, x - 0.1, x + 0.1, -0.2, 1.7, -7.6, -7.4, skip="b")
     if m.far:
         return
+    sides = 14 if m.near else 7
     for z in (0.2, 1.4, 2.6):
         for x in (-1.25, 1.0):
             with m.at(x, 0.42, z, 90):
-                ring = [(0.42 * math.cos(math.tau * i / 14), 0.42 * math.sin(math.tau * i / 14)) for i in range(14)]
+                ring = [(0.42 * math.cos(math.tau * i / sides), 0.42 * math.sin(math.tau * i / sides)) for i in range(sides)]
                 m.loft(BLACK, [ring, ring], [0, 0.25])
     for i in range(10):
         # Bars across the ramps for grip.
