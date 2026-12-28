@@ -438,6 +438,7 @@
     {"id": "queens-hill-north", "road": "queens-hill", "side": "right", "from": 60, "to": 190, "style": [["bay-terrace", 1]], "wear": [0.4, 0.4], "seed": 41, "setback": 2.3, "quiet": true}
   ],
   "singles": [
+    { "id": "gun-shop-centre", "style": "high-street", "x": -29.7648, "z": 462.3821, "faces": 78.69, "width": 8.4435, "depth": 11, "seed": 7856, "wear": 0.4, "trade": "service", "sign": "bang-to-rights" },
     {"id": "kingsway-house", "style": "concrete-block", "x": 15.45, "z": 82.23, "faces": 74, "width": 26, "depth": 12, "seed": 8, "storeys": 4, "wear": 0.5},
     {"id": "high-street-bend", "style": "civic-stone", "x": -78.4, "z": 40.9, "faces": 134.5, "width": 8, "depth": 8, "seed": 43, "storeys": 3, "wear": 0.35},
     {"id": "dock-tower", "style": "concrete-block", "x": -25.2, "z": 143.7, "faces": 90, "width": 22, "depth": 15, "seed": 21, "storeys": 10, "wear": 0.45},

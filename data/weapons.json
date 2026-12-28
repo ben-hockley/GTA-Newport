@@ -1,6 +1,6 @@
 {
   "fists": {
-    "name": "Fists", "kind": "melee", "slot": "Fists",
+    "name": "Fists", "kind": "melee", "slot": "Fists", "type": "Melee",
     "melee": {
       "blows": [
         { "clip": "punch-right", "damage": 14, "push": 60, "rate": 1.35 },
@@ -11,15 +11,15 @@
     }
   },
   "bat": {
-    "name": "Rounders bat", "kind": "melee", "slot": "Bat",
+    "name": "Rounders bat", "kind": "melee", "slot": "Bat", "type": "Melee",
     "melee": { "blows": [{ "clip": "bat-swing", "damage": 46, "push": 260, "rate": 1.35 }], "reach": 1.45 }
   },
   "knife": {
-    "name": "Kitchen knife", "kind": "melee", "slot": "Knife",
+    "name": "Kitchen knife", "kind": "melee", "slot": "Knife", "type": "Melee",
     "melee": { "blows": [{ "clip": "knife-stab", "damage": 62, "push": 40, "rate": 1.7 }], "reach": 1.05 }
   },
   "pistol": {
-    "name": "Severn 9", "kind": "gun", "slot": "Pistol",
+    "name": "Severn 9", "kind": "gun", "slot": "Pistol", "type": "Pistol",
     "gun": {
       "hold": "pistol", "automatic": false, "perMinute": 380, "pellets": 1, "damage": 30, "push": 7,
       "full": 25, "none": 120, "least": 0.45,
@@ -31,7 +31,7 @@
     }
   },
   "smg": {
-    "name": "Ebbw SMG", "kind": "gun", "slot": "Submachine gun",
+    "name": "Ebbw SMG", "kind": "gun", "slot": "Submachine gun", "type": "Submachine gun",
     "gun": {
       "hold": "pistol", "automatic": true, "perMinute": 840, "pellets": 1, "damage": 19, "push": 5,
       "full": 18, "none": 90, "least": 0.35,
@@ -43,7 +43,7 @@
     }
   },
   "shotgun": {
-    "name": "Wentwood pump", "kind": "gun", "slot": "Shotgun",
+    "name": "Wentwood pump", "kind": "gun", "slot": "Shotgun", "type": "Pump shotgun",
     "gun": {
       "hold": "rifle", "automatic": false, "perMinute": 68, "pellets": 9, "damage": 15, "push": 16,
       "full": 9, "none": 45, "least": 0.12,
@@ -55,7 +55,7 @@
     }
   },
   "rifle": {
-    "name": "Skirrid rifle", "kind": "gun", "slot": "Rifle",
+    "name": "Skirrid rifle", "kind": "gun", "slot": "Rifle", "type": "Assault rifle",
     "gun": {
       "hold": "rifle", "automatic": true, "perMinute": 560, "pellets": 1, "damage": 41, "push": 12,
       "full": 60, "none": 280, "least": 0.6,
@@ -67,7 +67,7 @@
     }
   },
   "petrol-bomb": {
-    "name": "Petrol bomb", "kind": "thrown", "slot": "Petrol bomb",
+    "name": "Petrol bomb", "kind": "thrown", "slot": "Petrol bomb", "type": "Thrown",
     "thrown": { "speed": 15.5, "radius": 2.6, "seconds": 9, "damage": 26, "carried": 10, "heard": 60 }
   }
 }

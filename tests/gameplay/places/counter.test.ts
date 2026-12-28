@@ -20,6 +20,7 @@ let arsenal: Arsenal;
 let worn: Garment[];
 
 const shop = (sells: Shop['sells']): Shop => PLACES.find((place): place is Shop => place.kind === 'shop' && place.sells === sells) ?? expect.fail();
+
 const page = (sells: Shop['sells'], fitting?: Fitting): Page => shopPage(shop(sells), customer, fitting, rob)();
 const find = ({ choices }: Page, label: string): Choice => choices.find((choice) => choice.label.startsWith(label)) ?? expect.fail(`no ${label}`);
 
@@ -97,9 +98,37 @@ describe('at any counter', () => {
     arsenal.give('knife');
     expect(find(page('clothes'), 'Rob the till').choose()).toEqual({ leave: true });
   });
+
+  test('every clothes shop has a till to rob, and no gun shop does', () => {
+    for (const weapon of ['knife', 'pistol', 'rifle']) arsenal.give(weapon, 30);
+    arsenal.hold('rifle');
+    for (const place of PLACES) {
+      if (place.kind !== 'shop') continue;
+      const { choices } = shopPage(place, customer, undefined, rob)();
+      expect(choices.some(({ label }) => /rob|till/i.test(label)), place.id).toBe(place.sells === 'clothes');
+    }
+  });
 });
 
-describe('the pawnbroker', () => {
+describe('the gun shop', () => {
+  test('says what everything is, and shows it', () => {
+    const list = (): (string | undefined)[][] => page('weapons').choices.map(({ label, type, picture }) => [label.split(':')[0], type, picture]);
+    const all = [
+      ['Kitchen knife', 'Melee', 'knife'],
+      ['Rounders bat', 'Melee', 'bat'],
+      ['Petrol bomb', 'Thrown', 'petrol-bomb'],
+      ['Severn 9', 'Pistol', 'pistol'],
+      ['Wentwood pump', 'Pump shotgun', 'shotgun'],
+      ['Ebbw SMG', 'Submachine gun', 'smg'],
+      ['Skirrid rifle', 'Assault rifle', 'rifle'],
+      ['Stab vest', 'Body armour', 'vest'],
+    ];
+    expect(list()).toEqual(all);
+    // Also once they only sell the rounds for it.
+    for (const { weapon } of ARMS) arsenal.give(weapon, 10);
+    expect(list()).toEqual(all);
+  });
+
   test('sells a gun once, and then rounds for it up to what one can carry', () => {
     const { name, gun } = weaponOf('pistol');
     find(page('weapons'), name).choose();

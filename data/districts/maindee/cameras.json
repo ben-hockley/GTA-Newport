@@ -13,6 +13,7 @@
     "maindee-plots": { "position": [524, 3.4, 249], "target": [490, 0, 246], "fov": 62 },
     "maindee-park": { "position": [502, 1.2, 358], "target": [474, 1, 334], "fov": 66 },
     "maindee-lane": { "position": [603, 5.0, -39], "target": [552, 1.5, -46], "fov": 66 },
-    "maindee-over": { "position": [500, 60, 130], "target": [700, 20, -20], "fov": 62 }
+    "maindee-over": { "position": [500, 60, 130], "target": [700, 20, -20], "fov": 62 },
+    "gun-shop-maindee": { "position": [437.2, 1.75, 50.5], "target": [442.2, 2.4, 42.8], "fov": 60 }
   }
 }

@@ -1,4 +1,5 @@
 [
+{"x":-29.7648,"y":1.9817,"z":462.3821,"turn":-1.3734,"width":8.4435,"depth":11,"seed":7856,"style":"high-street","wear":0.4,"trade":"service","sign":"bang-to-rights","drop":0.7092},
 {"x":15.45,"y":0.1795,"z":82.23,"turn":-1.2915,"width":26,"depth":12,"seed":8,"style":"concrete-block","storeys":4,"wear":0.5,"drop":0.7143},
 {"x":-78.4,"y":2.1461,"z":40.9,"turn":-2.3475,"width":8,"depth":8,"seed":43,"style":"civic-stone","storeys":3,"wear":0.35,"drop":0.645},
 {"x":-25.2,"y":0.172,"z":143.7,"turn":-1.5708,"width":22,"depth":15,"seed":21,"style":"concrete-block","storeys":10,"wear":0.45,"drop":0.6687},
@@ -94,7 +95,6 @@
 {"style":"high-street","x":-48.3791,"y":4.1251,"z":369.3105,"turn":-1.3734,"width":6.7835,"depth":11,"seed":-1268246421,"street":-126497726,"wear":0.653,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.7598,"trade":"fashion","sign":"marlowe-usk"},
 {"style":"high-street","x":-49.5549,"y":4.2488,"z":363.4315,"turn":-1.3734,"width":5.2133,"depth":11,"seed":1485231971,"street":-126497726,"wear":0.7506,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.7238,"trade":"food","sign":"becws-bara-da"},
 {"style":"concrete-block","x":-52.0529,"y":4.5633,"z":350.9415,"turn":-1.3734,"width":20.2674,"depth":14,"seed":206562872,"street":-126497726,"wear":0.8592,"joinedLeft":true,"joinedRight":false,"mirror":true,"drop":0.9106},
-{"style":"high-street","x":-29.7648,"y":1.9349,"z":462.3821,"turn":-1.3734,"width":8.4435,"depth":11,"seed":642857081,"street":1349917325,"wear":0.8147,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":0.6625,"trade":"service","sign":"cash-dragon"},
 {"style":"high-street","x":-31.3944,"y":2.0989,"z":454.2342,"turn":-1.3734,"width":8.181,"depth":11,"seed":865120780,"street":1349917325,"wear":0.8294,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.7295,"trade":"shop","sign":"mogford-s-news"},
 {"style":"high-street","x":-33.05,"y":2.138,"z":445.9559,"turn":-1.3734,"width":8.7095,"depth":11,"seed":-1029855853,"street":1349917325,"wear":1,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.6675,"trade":"food","sign":"pizza-pronto-gwent"},
 {"style":"concrete-block","x":-35.8535,"y":2.4488,"z":431.9383,"turn":-1.3734,"width":19.8869,"depth":14,"seed":-262986954,"street":1349917325,"wear":0.9056,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.7929},

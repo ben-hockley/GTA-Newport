@@ -1,11 +1,13 @@
 /** The menu of a shop, garage or safehouse: a painted sign with a list below it. Knows nothing of what is for sale. */
 import type { InputState } from '../../../engine/contracts.ts';
-import type { Choice, Page } from '../page.ts';
+import type { Choice, Page, Picture } from '../page.ts';
 import './panel.css';
 
 export interface PanelEvents {
   choose(choice: Choice): void;
   back(): void;
+  /** The same element every time, so that nothing is drawn twice. */
+  picture(name: Picture): HTMLElement;
 }
 
 export interface SignColours {
@@ -146,8 +148,11 @@ export class Panel {
     const button = add(this.#list, 'button', '');
     button.type = 'button';
     if (choice.swatch !== undefined) add(button, 'i', 'counter-swatch').style.background = css(choice.swatch);
+    if (choice.picture !== undefined) add(button, 'span', 'counter-picture').append(this.#events.picture(choice.picture));
     const words = add(button, 'span', 'counter-words');
-    add(words, 'span', '', choice.label);
+    const name = add(words, 'span', 'counter-name');
+    add(name, 'span', '', choice.label);
+    if (choice.type !== undefined) add(name, 'span', 'counter-type', choice.type);
     if (choice.note !== undefined) add(words, 'small', '', choice.note);
     const { price } = choice;
     if (price !== undefined) add(button, 'span', price > balance ? 'counter-price counter-dear' : 'counter-price', pounds(price));

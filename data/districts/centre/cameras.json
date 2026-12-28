@@ -1,0 +1,5 @@
+{
+  "cameras": {
+    "gun-shop-centre": { "position": [-21.5, 3.62, 466], "target": [-29.8, 4.1, 461.5], "fov": 60 }
+  }
+}

@@ -349,6 +349,9 @@
     {"id": "belle-vue-park", "x": -333.54, "z": 681.69, "faces": 160},
     {"id": "belle-vue-gate", "x": -350.71, "z": 855.24, "faces": 276}
   ],
+  "singles": [
+    { "id": "gun-shop-stowhill", "style": "high-street", "x": -229.9101, "z": 681.0288, "faces": 109.2917, "width": 6.6898, "depth": 11, "seed": 9781, "wear": 0.4, "trade": "service", "sign": "bang-to-rights" }
+  ],
   "footpaths": [
     {"id": "civic-walk", "points": [[-478.92, -75.54], [-471.74, -55.81], [-465.58, -38.89]], "width": 2.4},
     {"id": "civic-front", "points": [[-519.93, -59.55], [-478.58, -74.6], [-437.23, -89.65]], "width": 2.2},

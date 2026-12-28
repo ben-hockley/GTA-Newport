@@ -147,8 +147,8 @@ If the driver's door is blocked, you use the other one. You break the window of 
 
 You start with £250 and your fists. Your money and your health, out of 100, are always at the top right. Lights on the pavement show the doors that you can use, and the map shows them too: a gun for weapon shops, a t-shirt for clothes shops, garages and safehouses. Stand in one and press E. In the list, use the arrow keys and Enter, the mouse, or the left stick and A, and leave with Esc or B.
 
-- **Money** lies where people have died, and here and there in quiet corners, new every day. With a weapon in your pocket you can also rob the till of a shop. The police hear of it, and the shop stays shut for a day.
-- **Cash Dragon** pawnbrokers sell weapons, rounds and stab vests, on Commercial Street, Chepstow Road and Cardiff Road.
+- **Money** lies where people have died, and here and there in quiet corners, new every day. With a weapon in your pocket you can also rob the till of a clothes shop. The police hear of it, and the shop stays shut for a day.
+- **Bang to Rights** sells weapons, rounds and stab vests, on Commercial Street, Chepstow Road and Cardiff Road. Look for the black front, the guns behind bars and the big yellow pistol over the pavement. The list shows what type each weapon is.
 - **Clothes** are at Northwharf on Bridge Street, and Velvet Attic on Commercial Road and Chepstow Road. You see them on you before you pay.
 - **Dragon Resprays** paints and repairs your car, and the police stop looking for you if none of them has just seen you. One is in the yard east of Commercial Street, and one on Wharf Road in Maindee. Drive into the light and press E.
 - **The lock-up garage** behind Wharf Road keeps four cars, with their colour and every dent.

@@ -1,4 +1,5 @@
 [
+{"x":-229.9101,"y":5.6447,"z":681.0288,"turn":-1.9075,"width":6.6898,"depth":11,"seed":9781,"style":"high-street","wear":0.4,"trade":"service","sign":"bang-to-rights","drop":0.613},
 {"style":"high-street","x":-229.9343,"y":29.1437,"z":273.7284,"turn":-2.9305,"width":6.4335,"depth":11,"seed":-906931541,"street":397576349,"wear":0.1143,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":1.005,"trade":"food","sign":"dewi-prosser"},
 {"style":"victorian-terrace","x":-224.5289,"y":28.2451,"z":272.57,"turn":-2.9305,"width":4.6287,"depth":7.6,"seed":-875473168,"street":397576349,"wear":0.2877,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.666},
 {"style":"victorian-terrace","x":-219.8504,"y":27.9975,"z":271.5675,"turn":-2.9305,"width":4.9468,"depth":7.6,"seed":1287429653,"street":397576349,"wear":0.2918,"joinedLeft":true,"joinedRight":false,"mirror":false,"drop":1.1105},
@@ -367,7 +368,6 @@
 {"style":"high-street","x":-239.6138,"y":6.7771,"z":708.7536,"turn":-1.9075,"width":7.6219,"depth":11,"seed":1852281541,"street":475973843,"wear":0.5071,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.8534,"trade":"food","sign":"happy-lantern"},
 {"style":"victorian-terrace","x":-233.4156,"y":6.0313,"z":691.0446,"turn":-1.9075,"width":5.0431,"depth":7.6,"seed":-343239947,"street":475973843,"wear":0.4626,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.727},
 {"style":"victorian-terrace","x":-231.7989,"y":5.8177,"z":686.4253,"turn":-1.9075,"width":4.7511,"depth":7.6,"seed":-510949396,"street":475973843,"wear":0.6485,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.6068},
-{"style":"high-street","x":-229.9101,"y":5.7765,"z":681.0288,"turn":-1.9075,"width":6.6898,"depth":11,"seed":-1410560800,"street":475973843,"wear":0.526,"joinedLeft":true,"joinedRight":true,"mirror":false,"drop":0.7448,"trade":"service","sign":"cash-dragon"},
 {"style":"high-street","x":-227.5547,"y":5.4694,"z":674.2991,"turn":-1.9075,"width":7.5763,"depth":11,"seed":1188604801,"street":475973843,"wear":0.6761,"joinedLeft":true,"joinedRight":true,"mirror":true,"drop":0.6,"trade":"food","sign":"chick-a-dee-s"},
 {"style":"victorian-terrace","x":-225.5495,"y":5.4332,"z":668.5699,"turn":-1.9075,"width":4.5697,"depth":7.6,"seed":35188376,"street":475973843,"wear":0.471,"joinedLeft":true,"joinedRight":false,"mirror":false,"drop":0.6729},
 {"style":"bay-terrace","x":-324.8085,"y":1.8041,"z":844.3763,"turn":-2.5536,"width":5.753,"depth":8.6,"seed":-503316076,"street":931710446,"wear":0.3693,"joinedLeft":false,"joinedRight":true,"mirror":false,"drop":0.7636},

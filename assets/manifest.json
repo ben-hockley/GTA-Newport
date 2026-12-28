@@ -4171,7 +4171,7 @@
           "at": [0, 0, 2048, 2048],
           "art": {
             "path": "assets/buildings/signs/art.png",
-            "sha256": "cfc70a2cf86eebfc60d55d09da519941c3324cac54477ebe6f3a9a732ad27509"
+            "sha256": "10bd9daf80b858897f7317782eb4b1eda5151ed9b3b52b14d402f12100cb0cf7"
           }
         }
       ],
@@ -4187,12 +4187,12 @@
       },
       "output": "assets/buildings/signs",
       "built": {
-        "key": "d3e37b825aefe33564f6ed6e7da5ef48520e0d1dad3dd3dbd678021401297ac6",
+        "key": "b39a0f284be12424979c4f744c7106482f1ae33926a27979759e37071de568da",
         "files": [
           {
             "path": "assets/buildings/signs/color.ktx2",
-            "bytes": 595961,
-            "sha256": "d139319f3886ca85538f9ba7f4c06ba42c7ff4802ae286e11970c07f49b9ab56"
+            "bytes": 602713,
+            "sha256": "72e0258b232c4702ceb664fbd7eea2c7035b130db99a3a02f52ee2504fa7ca89"
           },
           {
             "path": "assets/buildings/signs/normal.ktx2",
