@@ -716,7 +716,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/gate.glb",
       "built": {
-        "key": "3b899688982bc834257a307871a6f20b786cb513d0ae0d7e7318a51d8b5e0fe1",
+        "key": "81f06ab2fc45e97428e92b3f16639205b74f4a8441a79fba3627161b4c11b013",
         "triangles": [1798, 557, 237],
         "files": [
           {
@@ -1045,7 +1045,16 @@
         "modules": [
           "../parts.py"
         ],
-        "params": {}
+        "params": {
+          "flag": {
+            "output": "assets/landmarks/north/mural.ktx2",
+            "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Wales.svg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Flag_of_Wales.svg",
+            "sha256": "aa47032bdca0ff8aa9eee914f28cff130ecf19f8207ebea5125c76f77ada3643",
+            "licence": "Public domain",
+            "author": "Tobias Jakobs, Open Clipart Library"
+          }
+        }
       },
       "licence": "original",
       "author": "GTA Newport",
@@ -1055,19 +1064,19 @@
       "lods": [
         { "triangles": 79890 },
         { "triangles": 36764 },
-        { "triangles": 6190 }
+        { "triangles": 6342 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/hotel.glb",
       "built": {
-        "key": "93269d0eddf27c48bebb3b4bcbf1ad83ff15c97a402adecfdd2761f30dd5f009",
-        "triangles": [79890, 36764, 6190],
+        "key": "278cd6b2f5f0486e1c3e2af7662b34f0a400e107ef2b3aab1a962136d26c2cc7",
+        "triangles": [79850, 36356, 6342],
         "files": [
           {
             "path": "assets/landmarks/north/hotel.glb",
-            "bytes": 3052312,
-            "sha256": "7d7284e5a471a75e77decd6f049d173b9ee8ed10010d62e0723cd85747a82e32"
+            "bytes": 3040156,
+            "sha256": "b64b55d696f12918b7f0183dcf2f0fa98e4497962405df01f65e319c4e146cb4"
           }
         ]
       }
@@ -1100,7 +1109,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/lookout.glb",
       "built": {
-        "key": "94b36d08554b7e1013a2bdabee3fafc753f1e66bd2aa7f03533703c528bbd103",
+        "key": "efb86b66169f8dd782079b6721e50a89b6a3b684127888e853354d4317870471",
         "triangles": [5571, 934, 370],
         "files": [
           {
