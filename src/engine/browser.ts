@@ -1,6 +1,7 @@
 import type { Game } from './game.ts';
 import { graphics } from './graphics.ts';
 import { InputDevices } from './input/devices.ts';
+import { menus } from './menus.ts';
 
 /** Esc frees the mouse, which pauses. The same key press must not also end the pause. */
 const ESCAPE_GRACE_MS = 300;
@@ -24,6 +25,8 @@ export function runInBrowser(
       if (state.simulating) devices.lock();
     },
     lockLost: () => {
+      // A menu needs the mouse, and has let go of it by itself.
+      if (menus.isOpen) return;
       lockLostAt = performance.now();
       state.set('paused');
     },
@@ -53,7 +56,16 @@ export function runInBrowser(
     if (next === 'paused') devices.unlock();
   });
 
+  menus.watch((open) => {
+    if (open) devices.unlock();
+    else if (state.simulating) devices.lock();
+  });
+
   const togglePause = (): void => {
+    if (menus.isOpen) {
+      menus.back();
+      return;
+    }
     if (state.set('paused')) return;
     if (performance.now() - lockLostAt < ESCAPE_GRACE_MS) return;
     if (state.current === 'paused' && state.set('playing')) devices.lock();
@@ -63,6 +75,7 @@ export function runInBrowser(
     void renderer.setAnimationLoop(null);
     listeners.abort();
     unsubscribe();
+    menus.watch(undefined);
     devices.dispose();
   };
 

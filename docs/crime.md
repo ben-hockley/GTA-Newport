@@ -69,7 +69,7 @@ An officer on foot arrests the player who:
 - **lies on the ground** within 4 m of one, for 0.9 seconds.
 - **sits in a vehicle** that has stopped within 3.4 m of one, for 2.5 seconds, without accelerating.
 
-The game goes to `arrested`. The player pays the fine or what they have, keeps their weapons, and is let go 4.5 seconds later. `RELEASE` in `custody.ts` is the place: Westgate Square, until Newport Central police station on Cardiff Road exists.
+The game goes to `arrested`. The player pays the fine or what they have, loses every weapon, and is let go 4.5 seconds later. `RELEASE` in `custody.ts` is the place: Westgate Square, until Newport Central police station on Cardiff Road exists.
 
 ## From other folders
 
@@ -81,14 +81,10 @@ police.level; police.seen; police.area;       // What to send, and where to look
 police.surrendering;                          // Stop hitting and shooting, and walk up to them.
 police.vehicle;                               // The one to look for.
 police.report('trespass', position);          // The docks' guards do: see docs/pedestrians.md.
-if (police.respray()) wallet.spend(200);      // #40
+if (police.respray()) { /* Repaint it. */ }   // `src/gameplay/places/bay.ts` does.
 police.raise(2);                              // At least two stars, here and now.
 ```
 
 `Officer.sees` casts a ray, and is asked about four times a second for each officer while the player is wanted, and at once when there is a crime. Use `perception.sees`. `wantedChanged` and `searchAreaChanged` tell the interface.
 
 Emit `crime` for anything new that the player does wrong. The same offence against the same victim, or close by when there is none, counts once within the time in `rules.ts`.
-
-## Known limits
-
-- An arrest does not cost the weapons yet, because no shop sells new ones. When the gun shop (#40) is there, call `armoury.take()` in `custody.ts` again.

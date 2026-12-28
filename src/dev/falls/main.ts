@@ -41,6 +41,7 @@ import '../../vehicles/interaction/interaction.system.ts';
 import '../../vehicles/physics/vehicles.system.ts';
 import '../../vehicles/visual/visual.system.ts';
 import { installOverlay } from '../overlay.ts';
+import { giveEveryWeapon } from '../weapons.ts';
 
 /** Where the person stands, and the player. */
 const SPOT = new Vector3(0, 0, 0);
@@ -187,6 +188,7 @@ async function start(): Promise<void> {
   const demo = query.get('demo');
   const onPlayer = query.get('who') === 'player';
   teleportPlayer(onPlayer ? SPOT : START);
+  giveEveryWeapon();
   armoury.hold(query.get('weapon') ?? 'fists');
   if (demo) {
     // Skips into it without drawing, so everything has settled and the picture is always the same.

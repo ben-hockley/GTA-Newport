@@ -43,6 +43,8 @@ export interface VehicleLook {
   metallic: number;
   /** 0 is freshly washed, 0.35 is usual and 1 has not been washed for months. */
   dirt: number;
+  /** Its number plate, one of those in `plates.ts`. */
+  plate: number;
   /** 0 is shut and 1 wide open. Parts that the model does not have are left out of the picture. */
   readonly open: Record<OpeningPart, number>;
   /** Doors whose window is gone. From far away it does not show. */

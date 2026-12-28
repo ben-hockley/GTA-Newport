@@ -7,7 +7,6 @@ import { gameState } from '../../engine/state.ts';
 import { armoury } from '../../engine/weapons.ts';
 import { Arsenal } from './arsenal.ts';
 import { Ballistics } from './ballistics.ts';
-import { WEAPONS } from './catalogue.ts';
 import { Effects } from './effects/effects.ts';
 import { Fighter } from './fighter.ts';
 import { Fires } from './fires.ts';
@@ -84,8 +83,6 @@ class Weapons implements System {
     this.#stop = world.events.on('explosion', ({ position, radius }) => {
       if (castRay(world.physics, position, { x: 0, y: -1, z: 0 }, radius * 0.4, GROUND, this.#ground)) effects.marks.add('scorch', this.#ground.point, this.#ground.normal, radius * 0.95, random() * 6);
     });
-    // Until there are shops (#40), the player has one of each, with rounds for a while.
-    for (const { id, gun, thrown } of WEAPONS) arsenal.give(id, gun ? gun.magazine * 5 : (thrown?.carried ?? 0));
   }
 
   fixedUpdate(dt: number): void {
