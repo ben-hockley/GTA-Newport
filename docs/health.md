@@ -28,7 +28,7 @@ Everyone whom `people.create` makes has health at once. Listen to `damage` and `
 
 ## Numbers
 
-- **Health:** the player has 200, and everyone else 100. The player recovers up to half after 7 seconds without harm.
+- **Health:** the player has 200, and everyone else 100. After 7 seconds without harm the player recovers 4 points a second, up to full health, on foot or in a vehicle. The screen shows those 200 points out of 100. Nobody else recovers, and armour does not come back by itself.
 - **Body parts:** bullets and blows count 4 times in the head (2 for the player), 0.6 in the arms and 0.7 in the legs.
 - **Armour:** it takes bullets, blows and blasts before health does, except in the head. Police wear 50 and armed police 100. It does not help against falls, fire, water or vehicles.
 - **Pushes:** 150 kg m/s within a tenth of a second knock someone over, or 70 from bullets, which is a shotgun from close by. The player stands 1.5 times as firm.
