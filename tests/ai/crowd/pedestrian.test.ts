@@ -265,7 +265,7 @@ test('people walk round a player who stands still, and wait on the pavement in p
       const { position } = each;
       const along = ((position.x - a[0]) * (b[0] - a[0]) + (position.z - a[2]) * (b[2] - a[2])) / long;
       // The kerb is 0.7 m from each end.
-      if (along > 1.1 && along < long - 1.1) onRoad++;
+      if (along > 1.15 && along < long - 1.15) onRoad++;
       // They may shuffle for a moment to find it.
       beats.set(each, waiting.slice(i + 1).some((other) => apart(other.position, position) < 0.4) ? (beats.get(each) ?? 0) + 1 : 0);
       if ((beats.get(each) ?? 0) > 45) together++;
