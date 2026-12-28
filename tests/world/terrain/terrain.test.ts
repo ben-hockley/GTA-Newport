@@ -72,10 +72,10 @@ test('a dock has a level quayside, upright walls all round and deep water', asyn
     expect(castRay(world, { x, y: 200, z }, { x: 0, y: -1, z: 0 }, 400, queryGroups('static'), hit)).toBe(true);
     return hit.point.y;
   };
-  const docks = basins.filter(({ id }) => quays.some((quay) => quay.id === id));
-  expect(docks.map(({ id }) => id)).toEqual(['alexandra-docks']);
-  for (const { id, level, outline } of docks) {
-    const top = quays.find((quay) => quay.id === id)?.top ?? 0;
+  // The ditches have no quays.
+  const walled = basins.flatMap((basin) => quays.filter(({ id }) => id === basin.id).map(({ top }) => ({ ...basin, top })));
+  expect(walled.map(({ id }) => id)).toEqual(['alexandra-docks']);
+  for (const { level, outline, top } of walled) {
     expect(level).toBeLessThan(top - 1);
     outline.forEach(([ax = 0, az = 0], i) => {
       const [bx = 0, bz = 0] = outline[(i + 1) % outline.length] ?? [];
@@ -96,7 +96,7 @@ test('a dock has a level quayside, upright walls all round and deep water', asyn
 });
 
 test('a lake is shallow, and its bank stands above the water all round', () => {
-  const lakes = basins.filter(({ id }) => !quays.some((quay) => quay.id === id));
+  const lakes = basins.filter(({ id }) => !quays.some((quay) => quay.id === id) && id.endsWith('-lake'));
   expect(lakes.map(({ id }) => id)).toEqual(['tredegar-lake']);
   for (const { level, outline } of lakes) {
     const middle = [0, 1].map((axis) => outline.reduce((sum, point) => sum + (point[axis] ?? 0), 0) / outline.length);
@@ -106,6 +106,29 @@ test('a lake is shallow, and its bank stands above the water all round', () => {
     outline.forEach(([ax = 0, az = 0], i) => {
       const [bx = 0, bz = 0] = outline[(i + 1) % outline.length] ?? [];
       for (const t of [0, 0.25, 0.5, 0.75]) expect(ground.heightAt(ax + (bx - ax) * t, az + (bz - az) * t)).toBeGreaterThan(level);
+    });
+  }
+});
+
+test('the ditches of the levels hold water between banks that one can walk up', () => {
+  const ditches = basins.filter(({ id }) => !quays.some((quay) => quay.id === id) && !id.endsWith('-lake'));
+  expect(ditches.length).toBeGreaterThan(2);
+  for (const { id, level, outline } of ditches) {
+    outline.forEach(([ax = 0, az = 0], i) => {
+      const [bx = 0, bz = 0] = outline[(i + 1) % outline.length] ?? [];
+      const length = Math.hypot(bx - ax, bz - az);
+      const [outX, outZ] = [(bz - az) / length, (ax - bx) / length];
+      for (let along = 4; along < length - 4; along += 7) {
+        const [x, z] = [ax + ((bx - ax) * along) / length, az + ((bz - az) * along) / length];
+        const place = `${id} at ${String(x)}, ${String(z)}`;
+        // The sheet ends inside the bank, and there is water at its foot.
+        expect(ground.heightAt(x + outX * 0.5, z + outZ * 0.5), place).toBeGreaterThan(level + 0.3);
+        expect(ground.heightAt(x - outX * 2.5, z - outZ * 2.5), place).toBeLessThan(level - 0.5);
+        for (let out = -2.5; out < 2; out += 0.5) {
+          const rise = ground.heightAt(x + outX * (out + 0.5), z + outZ * (out + 0.5)) - ground.heightAt(x + outX * out, z + outZ * out);
+          expect(rise / 0.5, place).toBeLessThan(1.05);
+        }
+      }
     });
   }
 });

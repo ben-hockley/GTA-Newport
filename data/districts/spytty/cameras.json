@@ -1,0 +1,11 @@
+{
+  "cameras": {
+    "spytty-velodrome": {"position": [748, 1.4, 962], "target": [778, 5, 905], "fov": 68},
+    "spytty-track": {"position": [772, 2.4, 868], "target": [745, 1, 838], "fov": 75},
+    "spytty-retail": {"position": [932, 1.4, 1002], "target": [962, 3.5, 955], "fov": 72},
+    "spytty-stunts": {"position": [926, 0.6, 892], "target": [916, 2, 850], "fov": 65},
+    "spytty-stadium": {"position": [722, 3, 1030], "target": [700, 3, 1075], "fov": 75},
+    "spytty-road": {"position": [862, 2.2, 745], "target": [925, 7, 730], "fov": 60},
+    "spytty-levels": {"position": [890, 1.4, 1310], "target": [1000, 8, 1270], "fov": 62}
+  }
+}

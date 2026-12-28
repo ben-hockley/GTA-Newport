@@ -1,0 +1,11 @@
+{
+  "cameras": {
+    "steelworks-skyline": {"position": [430, 14.5, 803], "target": [1100, 25, 790], "fov": 50},
+    "steelworks-gate": {"position": [1108, 1.4, 668], "target": [1150, 20, 590], "fov": 70},
+    "steelworks-mill": {"position": [1012, 1, 1040], "target": [1060, 14, 900], "fov": 65},
+    "steelworks-line": {"position": [1116, 1, 1040], "target": [1112, 3, 950], "fov": 70},
+    "steelworks-coils": {"position": [1146, 1.2, 905], "target": [1172, 4, 855], "fov": 75},
+    "steelworks-jump": {"position": [1222, 4, 610], "target": [1247, 5, 700], "fov": 70},
+    "steelworks-levels": {"position": [1036, 1.4, 1290], "target": [1040, 12, 1100], "fov": 65}
+  }
+}
