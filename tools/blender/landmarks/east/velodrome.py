@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from shared import *  # noqa: E402, F403
-from stadium import seats, tier  # noqa: E402
+from stadium import seats, tier, tier_solid  # noqa: E402
 
 BLOCK = "concrete-block #c2b48d"
 PANEL = "steel-cladding #d9dcd9"
@@ -397,10 +397,9 @@ def hall(m: Model, solid: bool = False) -> None:
     gaps = ((-15.5, -14.3), (-0.6, 0.6), (14.3, 15.5))
     with m.at((s0 + s1) / 2, 0, WING + 0.6, 90):
         if solid:
-            # As a slope, which feet climb at the gangways and in between.
-            facing(m, "solid", [(0, top, -23), (0, top, 23), (-5.4, top + 2.9, 23), (-5.4, top + 2.9, -23)], (0, 1, 0))
+            tier_solid(m, 0, top - 0.02, 1, 0, 45.6, 7, 0.78, 0.4, gaps, lead=True)
         else:
-            tier(m, 0, top - 0.02, 1, 0, 45.6, 7, 0.78, 0.4, gaps, first=1)
+            tier(m, 0, top - 0.02, 1, 0, 45.6, 7, 0.78, 0.4, gaps, first=1, lead=True)
     if solid or m.far:
         return
     m.box(TEAL, -HALF + 0.4, HALF - 0.4, 8.5, 9.0, WING - 0.06, WING, skip="f")

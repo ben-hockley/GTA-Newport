@@ -8,6 +8,7 @@
         "script": "tools/blender/landmarks/east/athletics.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -32,7 +33,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-fence.glb",
       "built": {
-        "key": "b3cc36920b8300c1dd78d7b033882f294dd64f9b1a19137027db6c4bb20079e6",
+        "key": "43e91ca963eb3bd18372f2fdba185496b19776b2286d2eebcda1c75392dbc258",
         "triangles": [562, 202, 10],
         "files": [
           {
@@ -51,6 +52,7 @@
         "script": "tools/blender/landmarks/east/athletics.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -75,13 +77,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-grandstand.glb",
       "built": {
-        "key": "f2fb000172531d20172dcf136be18c73cc4fa7094d9403210e6f2dc8338e9664",
-        "triangles": [15892, 1765, 182],
+        "key": "8d92bf8445ba36004b0bf257f00209a902fe055cc3b40322dd96cca1872f3de4",
+        "triangles": [15852, 1765, 182],
         "files": [
           {
             "path": "assets/landmarks/east/athletics-grandstand.glb",
-            "bytes": 437780,
-            "sha256": "77a7a601839c4414f3d3927611e2c97355f7e391e322983237c5997eda89c760"
+            "bytes": 456556,
+            "sha256": "4bb4cfef1d84c89e64874d398a7eade20d590cec5d33c47df35b20d29c0e4aaa"
           }
         ]
       }
@@ -94,6 +96,7 @@
         "script": "tools/blender/landmarks/east/athletics.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -118,7 +121,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-ground.glb",
       "built": {
-        "key": "9bbd5a6300d851044fa1beaabef83dbef6322d18d6d1ea66148383eeb3aedd1f",
+        "key": "58422efb98b641de402f8061308492021865ce0d2d74f7c68f2af7a29d080b60",
         "triangles": [1974, 1038, 36],
         "files": [
           {
@@ -137,6 +140,7 @@
         "script": "tools/blender/landmarks/east/athletics.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -161,7 +165,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-mast.glb",
       "built": {
-        "key": "5b643fe4f8f3640f7f663e6b7df9d8e8f4f367b8b381d98d0243419ad83e4bcf",
+        "key": "e6fd3b6f186cdd65a3f209818f34558051590242ab6589973d61cd29678a236f",
         "triangles": [1330, 754, 222],
         "files": [
           {
@@ -180,6 +184,7 @@
         "script": "tools/blender/landmarks/east/athletics.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -204,13 +209,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-terrace.glb",
       "built": {
-        "key": "96247583b2e7525930e580d28b80a5db476461661917c293044a56c7232c0e6b",
+        "key": "87d19363e61bf51f8a8a86ff818ad22df2131b7d9adaced234055ba79f247ae5",
         "triangles": [5193, 710, 36],
         "files": [
           {
             "path": "assets/landmarks/east/athletics-terrace.glb",
-            "bytes": 121872,
-            "sha256": "8cb99bac81e0f69b0f1e7328c40a9b6e7324f69b9b09e8efbe355c66eb7910bc"
+            "bytes": 122628,
+            "sha256": "dae64673931fc9f32e4615a9a6f3f5d7bb3f68e58d4567821d7ec105ebaf9c61"
           }
         ]
       }
@@ -223,6 +228,7 @@
         "script": "tools/blender/landmarks/east/furnace.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -247,7 +253,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/chimney.glb",
       "built": {
-        "key": "790eeb56416bdd0bf5cdaff61bed26f99668d2222683aa034f78aa41b93c921c",
+        "key": "3a74da8172115dcf98f82c263d334d17481f5dc305843e86deb654e2095fa09b",
         "triangles": [3104, 1090, 232],
         "files": [
           {
@@ -266,6 +272,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -291,7 +298,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/coils.glb",
       "built": {
-        "key": "2fcbfa884a17c2034fdc6f574929896533809a358e563b32b9eb071f834a926a",
+        "key": "d221aabd42068a4d461ef6aa58528afc58a071995b7fc1f2a7f566505cf778d6",
         "triangles": [28528, 5360, 1340],
         "files": [
           {
@@ -310,6 +317,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -335,7 +343,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/culvert.glb",
       "built": {
-        "key": "235358522365b34c269e081f610aff5b88a1616615ff5b0e5bb39cc9a4b5aaa7",
+        "key": "46d2b7d9810b9cf9b34680fc99973dca14256287a067e794ae27f2db28f76c6e",
         "triangles": [294, 230, 38],
         "files": [
           {
@@ -354,6 +362,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -379,7 +388,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/flare.glb",
       "built": {
-        "key": "76bdf013732c3ec78efe1b9537f93ebc8c1905cf59989dc8bb5f76bbb637832d",
+        "key": "c67a7922d703cb0367a35a4cb67eee761d4b30fcf0d2f3c695d3785e693c6ad2",
         "triangles": [1194, 618, 198],
         "files": [
           {
@@ -398,6 +407,7 @@
         "script": "tools/blender/landmarks/east/furnace.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -422,13 +432,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/furnace.glb",
       "built": {
-        "key": "e5dc62aace445d90b05aae46782ebc6ce65aa0a41d6322c18eb4f3e8b88efd09",
+        "key": "d9383ff3935035c9a9a2411af92fdac038602fcd4d86581007f97e60ccffaa5a",
         "triangles": [13504, 6250, 2026],
         "files": [
           {
             "path": "assets/landmarks/east/furnace.glb",
-            "bytes": 470104,
-            "sha256": "124d34ed080d4a06b45c0badae133b7a043e47a85a642c2a017d85ab8fcb7178"
+            "bytes": 490432,
+            "sha256": "264116775df6306dab97f5aa1cd17a6c566fcb18f1141993fe801385c4796df7"
           }
         ]
       }
@@ -441,6 +451,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -466,7 +477,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/goliath.glb",
       "built": {
-        "key": "216e1bdeb6799524602e336476b5fced420b8108c38b06fe5df6c4a22f8cf51b",
+        "key": "16b1661b4ab0d95dca325f541bb43be5b616e9c17a097446206c06c076d30d9c",
         "triangles": [1664, 496, 164],
         "files": [
           {
@@ -485,6 +496,7 @@
         "script": "tools/blender/landmarks/east/furnace.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -509,7 +521,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/jump.glb",
       "built": {
-        "key": "0e801def483ca5287bbc41d8ebcccd8facdbfae058b148a56d050fbf8468bda8",
+        "key": "e6fb5fb818497a5a1bfaead1dfb42c767f48793f8d3ffa8aa326feb7676ffa31",
         "triangles": [2144, 1704, 232],
         "files": [
           {
@@ -528,6 +540,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -553,7 +566,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/loco.glb",
       "built": {
-        "key": "a6a7c4d991fe2a2c5146d535008cdb5435790b0e7d64847edf489583aaeb733b",
+        "key": "03bae8d24d4bf219556bd559017c273991b3b9bdedb9409df55c7fb6bc1e5a35",
         "triangles": [1058, 693, 232],
         "files": [
           {
@@ -572,6 +585,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -597,7 +611,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/mast.glb",
       "built": {
-        "key": "13fed7f0f42741d9e7002c2f213bc80fc2f0363e5064399cfe111abde9c09420",
+        "key": "fe5b8e0f85242a810b656336213fa23673c94048a69842a500c2dcc75cd6a213",
         "triangles": [2494, 1342, 294],
         "files": [
           {
@@ -616,6 +630,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -641,7 +656,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/melt.glb",
       "built": {
-        "key": "172b363519c25010096d10d2abdbaeee2ab7986c1a22188a7b40e9e38f40e59a",
+        "key": "c904140128e029a4b0eb16ac4b46371aad647ae23489a8d0076ebe917cc18ed0",
         "triangles": [2077, 856, 488],
         "files": [
           {
@@ -660,6 +675,7 @@
         "script": "tools/blender/landmarks/east/mill.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -681,13 +697,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/mill.glb",
       "built": {
-        "key": "ea1b15bcd42612a206dbbd00af76ea2a05b5599b3b7a694031a376ad3a22e1b6",
+        "key": "e4eaf8f26c3a66eed9830d300147cfb2fe0c0312af3ad43710be4c9dbfa02e20",
         "triangles": [43516, 13405, 1486],
         "files": [
           {
             "path": "assets/landmarks/east/mill.glb",
-            "bytes": 1111828,
-            "sha256": "28dd07e8c10b6e818a56e90f6464bf2c9cb86ef890f7ca692e64b9fc798058dc"
+            "bytes": 1120724,
+            "sha256": "d4904f05c9ce58b22284724eabd90ea8f76106398e3d56c904aba9af43581b54"
           }
         ]
       }
@@ -700,6 +716,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -725,7 +742,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/office.glb",
       "built": {
-        "key": "198770a69eeda32862d3e5b31b96c92c025ef0ea73a338b04ca4139ac4ee6fea",
+        "key": "01b76bef4abe964cb64c57998a9f0e58fe62deaff6e6848745938862f7c1c6aa",
         "triangles": [3752, 1204, 406],
         "files": [
           {
@@ -744,6 +761,7 @@
         "script": "tools/blender/landmarks/east/furnace.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -768,7 +786,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/piles.glb",
       "built": {
-        "key": "91fb6c949a1859ea709a5c0f8f89e0664507a4a093562b53c72720e92400b3d8",
+        "key": "5639e03c2ff18a01a5036b68d15d3d61ecb3f6fa0a78f6e51e14671d3c1c8b66",
         "triangles": [502, 334, 208],
         "files": [
           {
@@ -787,6 +805,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -812,7 +831,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/pipes.glb",
       "built": {
-        "key": "131c71936ea77aba3b898564863bd1744ee989492b0647e9c64c2a3e48c9cf1e",
+        "key": "118993fe249a6103c855e5ed931a444c712c70894be3bcef36f9ae87b2032309",
         "triangles": [4196, 1458, 708],
         "files": [
           {
@@ -831,6 +850,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -857,7 +877,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/pylon.glb",
       "built": {
-        "key": "b1c13403057d0a275af1d7b00053c1790e8bb18d5e2210deaaad7cc0c6b590b7",
+        "key": "1c2074bf42c70ec85aa88e35e9b61fa8f3be0bd42b12fb458fec497def331ea0",
         "triangles": [2416, 1366, 542],
         "files": [
           {
@@ -876,6 +896,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -902,7 +923,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/pylon-end.glb",
       "built": {
-        "key": "5e5b9d3d0622544a8b511ecb9b2aa4336d5339b90e11aa47f6e079dff009486a",
+        "key": "33258f7f42c412d7e95af7338f96ba434ec2ff672d32c7d01bc54df3b495cb36",
         "triangles": [1828, 1072, 416],
         "files": [
           {
@@ -921,6 +942,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -945,7 +967,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bowl.glb",
       "built": {
-        "key": "5adc6755567edda9d884cf1e49b19f08adca28573a8905206f559da524404278",
+        "key": "c38188d721169ae30ee338e98fd5c3dadef2890dc8a54771af00a2a850288162",
         "triangles": [1448, 716, 56],
         "files": [
           {
@@ -964,6 +986,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -988,13 +1011,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bridge.glb",
       "built": {
-        "key": "da53ab63b913fb043d3d793569ab753d5495acef91471ad1939586bfb38e70a3",
+        "key": "07ac657b6c97f11fd629c86d8edf8108ff58a333c24110c07c3e7c555c34007c",
         "triangles": [4348, 2556, 340],
         "files": [
           {
             "path": "assets/landmarks/east/retail-bridge.glb",
-            "bytes": 153136,
-            "sha256": "76b42eff25396e5267b3b285f0977488e561b84df7947ffd93a245f47f45fb94"
+            "bytes": 158080,
+            "sha256": "4425423e6b50a59403c61345ac7fdbceadd58644682b551664f002145468cc63"
           }
         ]
       }
@@ -1007,6 +1030,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1031,7 +1055,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-homes.glb",
       "built": {
-        "key": "ac663a68ec8cfbca952c9648665a57a23c0371bc16a8273aa9751c8f452a63c3",
+        "key": "3d196439ee64ea0e82393f78b0b5bf5294dde49b6eeda6e4646ebeea471487bd",
         "triangles": [2017, 485, 72],
         "files": [
           {
@@ -1050,6 +1074,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1074,7 +1099,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-loader.glb",
       "built": {
-        "key": "b5dac598063819c8af56dc93cfb917d351559166f9d13f079aceadc2c83030a3",
+        "key": "f05b0d015d30767536748cc0031f058dad05e24f4b205a2d97963c3c7b1ec0d1",
         "triangles": [518, 350, 46],
         "files": [
           {
@@ -1093,6 +1118,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1117,7 +1143,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-store.glb",
       "built": {
-        "key": "9b3e63a70f616d9a43beb70ca8476ecdd7d3d71b159e3a29c6fbc7cfe1d909b2",
+        "key": "73cb8305fc1e4ec2d73e7046379f36fc783c56231b824d048811d54475165696",
         "triangles": [3513, 839, 114],
         "files": [
           {
@@ -1136,6 +1162,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1160,7 +1187,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-terrace.glb",
       "built": {
-        "key": "521acecca75abdd3ec3a629067b0458656b00da4249baf35c967151f479fd8c6",
+        "key": "1ba53610d566a1fb213c4bd8b90563703959dabba07111de07b5327c77c5e1a1",
         "triangles": [3450, 1721, 180],
         "files": [
           {
@@ -1179,6 +1206,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1203,7 +1231,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-totem.glb",
       "built": {
-        "key": "a4daf6527a5a160be43e6d9e3fe95ef652b38e4d8c040db34a608491b9ad9af6",
+        "key": "63bac296f2dae17d28755755e5cd8f3c9dd43399c715d32a53b15d411a5d7d19",
         "triangles": [9970, 2330, 224],
         "files": [
           {
@@ -1222,6 +1250,7 @@
         "script": "tools/blender/landmarks/east/retail.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1246,7 +1275,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-trolleys.glb",
       "built": {
-        "key": "34ea0fc36a64da2d4e7146e3dcdeea762d22c7e73f7ed458a5757e45a358a0d3",
+        "key": "d72231bfa6ca308b00657834a615be75966bace8c0d6822ef5149d44b94ede36",
         "triangles": [1174, 694, 334],
         "files": [
           {
@@ -1265,6 +1294,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1295,7 +1325,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-blue.glb",
       "built": {
-        "key": "15d2a58e3b4eec591672132cb1d3ce6c7de332dd0c64a7057a37d5d108ab68ee",
+        "key": "3a456d2f6e810d1222a85ccc1fb9a494837d89d33bdc82fb9997c8434177ec9c",
         "triangles": [1634, 434, 58],
         "files": [
           {
@@ -1314,6 +1344,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1344,7 +1375,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-buff.glb",
       "built": {
-        "key": "a05c2110f7d0ff128859128476e39ebfc386f292635e5352517bf7514fb1a1b1",
+        "key": "704b11e3338abd33d49e1b6cea6ee75b35e074c3866aa90e8685a2c888cccd72",
         "triangles": [1096, 340, 92],
         "files": [
           {
@@ -1363,6 +1394,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1393,7 +1425,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-grey.glb",
       "built": {
-        "key": "aec193a0c7b3578335d634e2b0087c2de1283356d5d6c5ad71441630fb731e61",
+        "key": "8cc2cef3595cee3963b7cf631c72516f4909f1dea67f0db39bdac4834138a255",
         "triangles": [2522, 782, 130],
         "files": [
           {
@@ -1412,6 +1444,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1442,7 +1475,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-teal.glb",
       "built": {
-        "key": "c0fed014d2f55256744ed7678bb61d4df6d039cad0ae6482255906e519bae58a",
+        "key": "d6dc50e72ac84ef5b464cfcc9224eee496a975ead6d73ac7b16be197d75d6ac8",
         "triangles": [1636, 496, 92],
         "files": [
           {
@@ -1461,6 +1494,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1492,7 +1526,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-tennis.glb",
       "built": {
-        "key": "67f4cbc879588d6615803fc416c1f0a8abe2442a6962c8bdc2ddc87cd719e474",
+        "key": "9e2a2edc114c0a8ef5d147600ff9c1361ed76b21805e64f8aa8c4be5dfbc6f74",
         "triangles": [1532, 536, 130],
         "files": [
           {
@@ -1511,6 +1545,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1536,7 +1571,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/siding.glb",
       "built": {
-        "key": "51724857f81c6250537b73f8602ec2ae40318517c23e1c0125cf189334848ba6",
+        "key": "3d95fb82093f125151ed241f86f3941f0e55467dd3381c617dc4da310e7e14db",
         "triangles": [646, 236, 26],
         "files": [
           {
@@ -1555,6 +1590,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1580,7 +1616,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/slabs.glb",
       "built": {
-        "key": "718bb5bc51ded8449a3f97e6c1ebbbf2be3b3893450199c9ad43a6d2e890ba54",
+        "key": "07d052708e63a730fd45705a1860dbe3b360bf4040480fb90a160ef5da266920",
         "triangles": [2028, 1452, 756],
         "files": [
           {
@@ -1599,6 +1635,7 @@
         "script": "tools/blender/landmarks/east/yard.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1624,7 +1661,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/slag.glb",
       "built": {
-        "key": "72b416ec01eb4a4b98c347b787a72b9c31ac322dbf97be991b3b4eaa91f9021e",
+        "key": "c4b7547c56f79bb48603ef6b2cb6678d7862d555a57be1a1604d33be0782221a",
         "triangles": [2852, 840, 200],
         "files": [
           {
@@ -1643,6 +1680,7 @@
         "script": "tools/blender/landmarks/east/furnace.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1667,7 +1705,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/stoves.glb",
       "built": {
-        "key": "9db4fc7d1748d35dea10d0b94af1d7f024637d075bbd6b513481a2e8aff628ec",
+        "key": "6c138965e40c3879844add1e53e6eb0de62fcf27ad240b1e5f1b930263e7b8d0",
         "triangles": [4662, 2490, 384],
         "files": [
           {
@@ -1686,6 +1724,7 @@
         "script": "tools/blender/landmarks/east/velodrome.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py",
@@ -1707,13 +1746,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/velodrome.glb",
       "built": {
-        "key": "349e508a657730391c831eabf7f4653057e168e6d5511b238fa619c55d423867",
+        "key": "b3f8d79378ca7b122fd13859dd82aa0eda40d9fca0aba5a972a6866a37addf29",
         "triangles": [34299, 8451, 1691],
         "files": [
           {
             "path": "assets/landmarks/east/velodrome.glb",
-            "bytes": 1083064,
-            "sha256": "7e38257a4e66a3ecc66c01965c095d422102e149b9c8cc234052dca92be263db"
+            "bytes": 1090820,
+            "sha256": "f2bd27b02e9b039b14ca8399c9d430989c319154fedd7b87ca01b1d31ef0e344"
           }
         ]
       }

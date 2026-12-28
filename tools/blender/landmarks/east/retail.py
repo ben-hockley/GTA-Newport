@@ -222,7 +222,7 @@ def bridge(m: Model, solid: bool = False) -> None:
             steps, run = 30, 9.6
             foot = [(-1.1, DECK, 1.3), (1.1, DECK, 1.3), (1.1, -0.1, 1.3 + run), (-1.1, -0.1, 1.3 + run)]
             if solid:
-                facing(m, "solid", foot, (0, 1, 0))
+                solid_steps(m, (0, -0.1, 1.3 + run), (0, DECK, 1.3), steps, (1.1, 0), sunk=True)
                 for x in (-1.1, 1.1):
                     for way in (1, -1):
                         facing(m, "solid", [(x, DECK, 1.3), (x, DECK + 1.1, 1.3), (x, 1.0, 1.3 + run), (x, -0.1, 1.3 + run)], (way, 0, 0))
@@ -238,7 +238,7 @@ def bridge(m: Model, solid: bool = False) -> None:
                 for i in range(steps if m.near else 10):
                     n = steps if m.near else 10
                     y, z = DECK - (DECK + 0.1) * (i + 1) / n, 1.3 + run * i / n
-                    m.box(GRATE, -1.1, 1.1, y, y + 0.06, z, z + run / n + 0.03)
+                    m.box(GRATE, -1.1, 1.1, y - 0.06, y, z, z + run / n + 0.03)
                 for x in (-1.15, 1.15):
                     m.bar(STEEL, (x, DECK, 1.3), (x, -0.1, 1.3 + run), 0.08, 0.34)
                     handrail(m, (x, DECK, 1.3), (x, -0.1, 1.3 + run), STEEL)

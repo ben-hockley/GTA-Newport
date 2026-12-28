@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from mathutils import Vector  # noqa: E402
 from parts import Model, build_levels, rect  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 CLAD = "steel-cladding #aab1b4"
 FIN = "painted-metal #c3c8c9"
@@ -256,7 +257,7 @@ def down(m: Model, solid: bool) -> None:
             m.box(slot, 2.2, 4.05, -0.3, 0, -1.15, 1.15)
             foot = 4.0 + run
             if solid:
-                m.add(CLAD, [(4.0, 0, 1.1), (foot, -rise, 1.1), (foot, -rise, -1.1), (4.0, 0, -1.1)], [(0, 1, 2, 3)])
+                solid_steps(m, (foot, -rise, 0), (4.0, 0, 0), round(rise / 0.168), (0, 1.1), sunk=True, slot=CLAD)
                 for side in (-1.1, 1.1):
                     m.sweep(CLAD, [(2.6, 0, side), (4.0, 0, side), (foot, -rise, side)], [(-0.06, -0.3), (0.06, -0.3), (0.06, 1.15), (-0.06, 1.15)])
                 continue
@@ -306,14 +307,14 @@ def hall(m: Model, solid: bool) -> None:
     for a0, a1, y in levels:
         curve(m, slot, a0, a1, y, y, r0, r1, 0.3, round((a1 - a0) / 6))
     for a0, a1, y0, y1 in flights:
-        if solid:
-            curve(m, slot, a0, a1, y0, y1, r0, r1, 0.3, 14)
-        else:
-            count = round((y1 - y0) / (0.168 if m.near else 0.6))
-            for i in range(count):
-                step = (a1 - a0) / count
-                y = y0 + (y1 - y0) * (i + 1) / count
-                curve(m, PALE, a0 + step * i, a0 + step * (i + 1), y, y, r0, r1, 0.2, 1)
+        count = round((y1 - y0) / (0.168 if m.near or solid else 0.6))
+        for i in range(count):
+            step = (a1 - a0) / count
+            y = y0 + (y1 - y0) * (i + 1) / count
+            curve(m, slot, a0 + step * i, a0 + step * (i + 1), y, y, r0, r1, 0.2, 1)
+            if solid:
+                c, s = math.cos(math.radians(a0 + step * i)), math.sin(math.radians(a0 + step * i))
+                m.add(slot, [(r0 * c, y, -r0 * s), (r0 * c, y - 0.2, -r0 * s), (r1 * c, y - 0.2, -r1 * s), (r1 * c, y, -r1 * s)], [(0, 1, 2, 3)])
     # Glass along the open side, with a steel rail. Its foot follows the floor.
     edge = [(10 + 78 * i / 12, floor + (PLATFORM_1 - floor) * i / 12) for i in range(13)]
     edge += [(127 + 82 * i / 12, PLATFORM_1 + (DECK - PLATFORM_1) * i / 12) for i in range(13)]
@@ -378,7 +379,7 @@ def terrace(m: Model, solid: bool) -> None:
     m.box(slot, x0, x1, y - 0.35, y, z0 - (0 if solid else 0.08), z1, skip="b")
     drop, run = 1.75, 3.2
     if solid:
-        m.add(CLAD, [(-9.0, y - drop, z0 - run), (-2.0, y - drop, z0 - run), (-2.0, y, z0), (-9.0, y, z0)], [(3, 2, 1, 0), (0, 1, 2, 3)])
+        solid_steps(m, (-5.5, y - drop, z0 - run), (-5.5, y, z0), 10, (3.5, 0), sunk=True, slot=CLAD)
     else:
         for i in range(10):
             m.box(PALE, -9.0, -2.0, y - drop - 1.6, y - drop * i / 10 - 0.175, z0 - run * (i + 1) / 10, z0 - run * i / 10, skip="b")

@@ -21,9 +21,11 @@ export class Walker {
   readonly animator: CharacterAnimator;
   heading = 0;
 
-  constructor(kit: KitName = 'male', body = 0, seed = 0) {
+  /** `soles` is how thick those of the shoes are, which lift their wearer. */
+  constructor(kit: KitName = 'male', body = 0, seed = 0, soles = 0) {
     const skeleton = createSkeleton(kit, body);
     const [hips] = skeleton.bones;
+    if (hips) hips.position.y += soles;
     if (hips) this.object.add(hips);
     this.animator = new CharacterAnimator({ object: this.object, skeleton }, clips, seed);
   }

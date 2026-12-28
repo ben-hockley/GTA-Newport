@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from letters import width, write  # noqa: E402
 from parts import Model, build_levels, rect  # noqa: E402
+from stair_solid import ribbon  # noqa: E402
 
 SLATE = "rubble-stone #3b3d42"
 BLACK_BRICK = "brown-brick #3a3634"
@@ -510,8 +511,11 @@ def solid(m: Model) -> None:
     foot = treads()[-1][0] + TREAD
     x0, x1 = STEPS
     right = drum_x(EDGE) + 0.4
-    # The steps are a slope to feet and wheels.
-    m.add(s, [(x0, LOW - 0.3, foot + 0.8), (x1, LOW - 0.3, foot + 0.8), (x1, TOP, EDGE), (x0, TOP, EDGE)], [(0, 1, 2, 3)])
+    line = [((x0 + x1) / 2, TOP, EDGE)]
+    for front, y in treads():
+        line += [(line[-1][0], y, line[-1][2]), (line[-1][0], y, front)]
+    line.append((line[-1][0], LOW - 0.6, line[-1][2]))
+    ribbon(m, line[::-1], ((x1 - x0) / 2, 0))
     for a, b in ((x0 - 0.45, x0), (x1, x1 + 0.45)):
         m.prism(s, [(a, EDGE - 0.1), (b, EDGE - 0.1), (b, foot + 0.2), (a, foot + 0.2)], -0.6, [TOP + 1.1, TOP + 1.1, LOW + 0.9, LOW + 0.9])
     outline = [(-WAY, EDGE), (right, EDGE), (right, -14), (WAY + 0.5, END), (-WAY, END)]

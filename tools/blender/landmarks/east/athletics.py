@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from shared import *  # noqa: E402, F403
-from stadium import AMBER, GREY, STEP, floodlight, hoardings, tier  # noqa: E402
+from stadium import AMBER, GREY, STEP, floodlight, hoardings, tier, tier_solid  # noqa: E402
 
 RED = "concrete-ground #a04b38"
 GRASS = ("concrete-ground #4d6c32", "concrete-ground #58793a")
@@ -92,14 +92,16 @@ def ground(m: Model) -> None:
                 m.box(DARK, x + s - 0.02, x + s + 0.02, 0, 0.98, z - 0.02, z + 0.02, skip="b")
 
 
+GAPS = ((-29.2, -28), (-10.2, -9), (9, 10.2), (28, 29.2))
+
+
 def grandstand(m: Model) -> None:
     """Seats for 1,100 below a roof that leans out over them. The pitch is towards +x."""
     long = 86.0
     z0, z1 = -long / 2, long / 2
     m.box("concrete-block #a8a294", -13.5, -13.1, FOOT, 7.4, z0, z1, skip="b")
     m.box(CONCRETE, -0.2, 0.1, FOOT, 1.5, z0, z1, skip="b")
-    gaps = ((-29.2, -28), (-10.2, -9), (9, 10.2), (28, 29.2))
-    tier(m, 0, 1.4, 1, 0, long, 14, 0.8, 0.4, gaps)
+    tier(m, 0, 1.4, 1, 0, long, 14, 0.8, 0.4, GAPS)
     for z, s in ((z0, -1), (z1, 1)):
         facing(m, "concrete-block #a8a294", [(0, FOOT, z), (0, 1.5, z), (-11.2, 7.0, z), (-13.1, 7.0, z), (-13.1, FOOT, z)], (0, 0, s))
     # The roof.
@@ -197,16 +199,16 @@ def solid(m: Model, part: str) -> None:
         for z, s in ((z0, 1), (z1, 1)):
             for side in (s, -s):
                 facing(m, "solid", [(0, FOOT, z), (0, 1.5, z), (-11.2, 7.0, z), (-13.1, 7.0, z), (-13.1, FOOT, z)], (0, 0, side))
-        facing(m, "solid", [(0.1, 1.45, z0), (0.1, 1.45, z1), (-11.2, 7.1, z1), (-11.2, 7.1, z0)], (0, 1, 0))
-        flat(m, "solid", [(-11.2, z0), (-13.1, z0), (-13.1, z1), (-11.2, z1)], 7.1)
-        facing(m, "solid", [(0.1, FOOT, z0), (0.1, FOOT, z1), (0.1, 1.45, z1), (0.1, 1.45, z0)], (1, 0, 0))
-        facing(m, "solid", [(0.1, 1.45, -1.4), (0.1, 1.45, 1.4), (2.4, -0.1, 1.4), (2.4, -0.1, -1.4)], (0, 1, 0))
+        tier_solid(m, 0, 1.4, 1, 0, 86, 14, 0.8, 0.4, GAPS)
+        flat(m, "solid", [(-11.2, z0), (-13.1, z0), (-13.1, z1), (-11.2, z1)], 7.0)
+        m.box("solid", -0.2, 0.1, FOOT, 1.5, z0, z1, skip="b")
+        solid_steps(m, (2.2, 0, 0), (0.1, 1.4, 0), 7, (0, 1.4))
         for way in (1, -1):
             y = 0.4 if way > 0 else 0
             facing(m, "solid", [(3.0, 11.6 + y, z0 - 1), (-14.2, 8.6 + y, z0 - 1), (-14.2, 8.6 + y, z1 + 1), (3.0, 11.6 + y, z1 + 1)], (0, way, 0))
     elif part == "terrace":
         z0, z1 = -35, 35
-        facing(m, "solid", [(0.1, 0.05, z0), (0.1, 0.05, z1), (-6.45, 2.2, z1), (-6.45, 2.2, z0)], (0, 1, 0))
+        tier_solid(m, 0, 0.0, 1, 0, 70, 9, 0.7, 0.24)
         m.box("solid", -6.6, -6.45, FOOT, 5.0, z0, z1, skip="b")
         for z in (z0, z1):
             for side in (1, -1):

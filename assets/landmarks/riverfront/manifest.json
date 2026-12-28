@@ -323,9 +323,7 @@
         "modules": [
           "../parts.py",
           "../fronts.py",
-          "../letters.py",
           "../street.py",
-          "badges.py",
           "common.py"
         ]
       },
@@ -343,7 +341,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/gates.glb",
       "built": {
-        "key": "f75ed47d468d6216e4f55a13ab40bfe805355e2a6f14df4cf6410cd316fe7287",
+        "key": "8e320ced3afe0dd8f174078a8f18d226cb6ee19e32d4492a53ff603bd05f6706",
         "triangles": [5079, 1603, 330],
         "files": [
           {
@@ -438,10 +436,9 @@
         "script": "tools/blender/landmarks/riverfront/pitch.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
-          "../letters.py",
           "../street.py",
-          "badges.py",
           "common.py",
           "stadium.py"
         ]
@@ -460,13 +457,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/pitch.glb",
       "built": {
-        "key": "9b94d49fd3f661df3933853307e822f84a2231f2be20a9fea2406a69a571fb03",
-        "triangles": [31727, 3226, 1168],
+        "key": "c4f9501e2152ad42904b59d6edf7781edabc35f2e0d84937afda04306ed8a4c2",
+        "triangles": [31717, 3226, 1168],
         "files": [
           {
             "path": "assets/landmarks/riverfront/pitch.glb",
-            "bytes": 673352,
-            "sha256": "037deed69b07e8cc60fda4699beb02daaf318fa63c9cf61f292d7fb8cde5b148"
+            "bytes": 676492,
+            "sha256": "cc86a2f0400974702a8e3510245b20527303994762644400f02916ccecb531ae"
           }
         ]
       }
@@ -561,10 +558,9 @@
         "script": "tools/blender/landmarks/riverfront/stand_east.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
-          "../letters.py",
           "../street.py",
-          "badges.py",
           "common.py",
           "stadium.py"
         ]
@@ -583,13 +579,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/stand-east.glb",
       "built": {
-        "key": "3ed65af3d1664bb5518ed7e558a94c48ee649d7ce0d074ff9da205de1fe14aae",
+        "key": "7b949399d3c406cb2ebc6ddf4700f8c298258f1d59b5510bf038261f7b141776",
         "triangles": [19067, 4233, 558],
         "files": [
           {
             "path": "assets/landmarks/riverfront/stand-east.glb",
-            "bytes": 530296,
-            "sha256": "76675a81206630df5a2d54e3707e86e02234cba516e43cd154041263906e6b83"
+            "bytes": 557372,
+            "sha256": "9b5bf4b471329a038d2d055bd88cdc5df4d93e7bbe6827141cf7e0279a9b6504"
           }
         ]
       }
@@ -602,10 +598,9 @@
         "script": "tools/blender/landmarks/riverfront/stand_west.py",
         "modules": [
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
-          "../letters.py",
           "../street.py",
-          "badges.py",
           "common.py",
           "stadium.py"
         ]
@@ -624,13 +619,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/stand-west.glb",
       "built": {
-        "key": "610a348691f55f68294a463e1af0ff7e0bde2b6bc85f993a1ae23238f987e1fa",
-        "triangles": [18614, 3470, 732],
+        "key": "47d40841f9f418cf46e752a730076dcca1375eff6ff6b290bf7bf7f521e56a1b",
+        "triangles": [18564, 3470, 732],
         "files": [
           {
             "path": "assets/landmarks/riverfront/stand-west.glb",
-            "bytes": 487056,
-            "sha256": "bde1f28846e0eb187abc30c19ab6c3760524da6cbf04cf88ddd2b7dca02d79a0"
+            "bytes": 501016,
+            "sha256": "e16928a4dd5f9c68efcde1fe2dafbd7cd1440f7f9e95f76289dd8229e9ef30f0"
           }
         ]
       }

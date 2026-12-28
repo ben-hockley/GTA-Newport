@@ -241,6 +241,7 @@
         "modules": [
           "hill.py",
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py"
@@ -261,13 +262,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/civic.glb",
       "built": {
-        "key": "6bbc2635e38fe52bb46c7370fafbafc0d9f77d48e848b59e2b3a2722ad823246",
+        "key": "2055fd148641575ad74de55d71058e7d19bbfbb31126ca3c6d89595639180c98",
         "triangles": [23571, 5416, 1129],
         "files": [
           {
             "path": "assets/landmarks/stowhill/civic.glb",
-            "bytes": 686884,
-            "sha256": "702075ab6585d045c47a983cb46366c86fd82f300e867f46dd4526cf43383b36"
+            "bytes": 687112,
+            "sha256": "62129e043e5e1996cf7a13166bf2f137609a6a66cb701c1ec5b7c44aa0c5f207"
           }
         ]
       }
@@ -880,6 +881,7 @@
           "pavilion.py",
           "hill.py",
           "../parts.py",
+          "../stair_solid.py",
           "../fronts.py",
           "../street.py",
           "../riverfront/common.py"
@@ -900,13 +902,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/stowhill/terrace.glb",
       "built": {
-        "key": "49a0f90e9321b3cbd8a743c97b438b5e9884f9e1206147cf637246020ab4f0a5",
+        "key": "59f7633f6cd6f3d260efe20ce0b164a3b1cc7353d7994ad5dec1c79f7ac59a32",
         "triangles": [36229, 7615, 2508],
         "files": [
           {
             "path": "assets/landmarks/stowhill/terrace.glb",
-            "bytes": 999320,
-            "sha256": "de40cdf717a26c3ac85341acbe5d37b275324d42a09cbca2d23733768b8a2a0a"
+            "bytes": 1011784,
+            "sha256": "b43b2a8366ecc63d7fda335a9129a374760474dad75c68765017571c5573bb6d"
           }
         ]
       }
