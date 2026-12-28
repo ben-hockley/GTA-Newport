@@ -64,16 +64,16 @@ describe('tills', () => {
     expect(tills.isOpen('pawn', 10)).toBe(false);
     expect(tills.empty('pawn', 10)).toBe(0);
     expect(tills.empty('pawn', 10 + DAY - 0.1)).toBe(0);
-    expect(tills.empty('bakery', 10)).toBeGreaterThan(0);
+    expect(tills.empty('pawn-centre', 10)).toBeGreaterThan(0);
     expect(tills.empty('pawn', 10 + DAY)).toBeGreaterThan(0);
   });
 
   test('stay empty when a game is loaded', () => {
     const [tills, loaded] = [new Tills(), new Tills()];
     tills.empty('pawn', 10);
-    loaded.restore({ ...tills.shut, bakery: 'never', kebabs: NaN });
+    loaded.restore({ ...tills.shut, 'pawn-centre': 'never', 'clothes-pill': NaN });
     expect(loaded.isOpen('pawn', 12)).toBe(false);
-    expect(loaded.isOpen('bakery', 12)).toBe(true);
+    expect(loaded.isOpen('pawn-centre', 12)).toBe(true);
     expect(loaded.isOpen('kebabs', 12)).toBe(true);
   });
 });

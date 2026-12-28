@@ -64,7 +64,7 @@ describe('damage', () => {
     expect(street.health(entity).health).toBe(0);
   });
 
-  test('the player gets half of their health back in peace, and the rest from food', () => {
+  test('the player gets half of their health back in peace, and the rest from sleep', () => {
     const { player } = street.world;
     street.hurt(player, { amount: 150 });
     street.run(5);

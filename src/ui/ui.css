@@ -91,6 +91,13 @@
 .ui-stars.ui-escaping .ui-lit { animation: ui-escape 0.45s steps(2, jump-none) infinite alternate; }
 @keyframes ui-escape { from { fill: #ffd84a; } to { fill: #8b9698; } }
 .ui-money { font-size: 1.8em; font-weight: 600; line-height: 1.1; }
+.ui-health { display: flex; align-items: center; gap: 0.4em; }
+.ui-health svg { width: 1.5em; height: 1.5em; overflow: visible; fill: #3fc79a; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+.ui-health-bar { width: 7em; height: 0.6em; outline: 2px solid var(--ink); background: rgb(17 22 26 / 65%); }
+.ui-health-bar span { display: block; height: 100%; background: #3fc79a; }
+.ui-points { min-width: 1.6em; font-size: 1.35em; font-weight: 600; line-height: 1.1; }
+.ui-low svg { fill: #ff7a33; }
+.ui-low .ui-health-bar span { background: #ff7a33; }
 .ui-clock { color: var(--quiet); font-size: 1.25em; }
 .ui-weapon { font-size: 1.15em; }
 .ui-ammunition { display: flex; justify-content: flex-end; align-items: baseline; gap: 0.35em; }

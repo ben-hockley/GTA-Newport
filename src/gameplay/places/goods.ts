@@ -2,14 +2,6 @@
 import type { Garment } from '../../engine/wardrobe.ts';
 import type { WeaponId } from '../weapons/catalogue.ts';
 
-export interface Food {
-  readonly name: string;
-  readonly note: string;
-  readonly price: number;
-  /** Health points, of the player's 200. */
-  readonly heals: number;
-}
-
 export interface Clothing extends Garment {
   readonly id: string;
   readonly name: string;
@@ -24,31 +16,7 @@ export interface Arm {
   readonly box?: { readonly rounds: number; readonly price: number };
 }
 
-export type FoodShelf = 'bakery' | 'chicken' | 'kebabs' | 'chips';
-export type ShelfId = 'weapons' | 'clothes' | FoodShelf;
-
-export const FOOD: Readonly<Record<FoodShelf, readonly Food[]>> = {
-  bakery: [
-    { name: 'Welsh cake', note: 'Warm from the griddle', price: 1, heals: 15 },
-    { name: 'Corned beef pasty', note: 'Mind, it is hot inside', price: 3, heals: 60 },
-    { name: 'Bara brith and a tea', note: 'As good as a sleep', price: 5, heals: 110 },
-  ],
-  chicken: [
-    { name: 'Hot wings', note: 'Three of them', price: 2, heals: 35 },
-    { name: 'Chicken burger', note: 'With something green in it', price: 4, heals: 75 },
-    { name: 'Family bucket', note: 'No family needed', price: 11, heals: 200 },
-  ],
-  kebabs: [
-    { name: 'Garlic bread', note: 'Keeps people away', price: 3, heals: 50 },
-    { name: 'Chicken shish', note: 'Practically a salad', price: 7, heals: 120 },
-    { name: 'Large mixed kebab', note: 'Never seen by daylight', price: 10, heals: 200 },
-  ],
-  chips: [
-    { name: 'Half and half', note: 'Chips and rice', price: 3, heals: 55 },
-    { name: 'Chips, cheese and gravy', note: 'One fork', price: 5, heals: 90 },
-    { name: 'Cod and chips', note: 'Fresh, as far as anyone knows', price: 9, heals: 190 },
-  ],
-};
+export type ShelfId = 'weapons' | 'clothes';
 
 export const VEST = { name: 'Stab vest', price: 180, armour: 100 } as const;
 
