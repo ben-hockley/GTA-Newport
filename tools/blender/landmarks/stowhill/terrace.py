@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from hill import Model, bench, build_levels, math, rect, segment, side, spread  # noqa: E402
 from pavilion import DEEP, RED, STONE, TERRA, WHITE, ball, baluster  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 GRAVEL = "concrete-ground #b3a488"
 STEP = "concrete-cast #a39b8c"
@@ -28,6 +29,8 @@ SIDE = (8.0, 11.6)
 RISE, TREAD = 0.17, 0.298
 INNER, OUTER = 4.4, 7.4
 HALF = 2.6
+CURVED = 13
+"""Steps in each of the two curved stairs."""
 
 
 def rail(m: Model, a, b, piers: bool = True, wall: float = 0.0) -> None:
@@ -236,7 +239,7 @@ def bed(m: Model, x: float, z: float, a: float, b: float) -> None:
 
 def descent(m: Model) -> None:
     """Two curved stairs that meet, and the long flight down to the valley."""
-    count = 13
+    count = CURVED
     parts = 26 if m.near else 13 if not m.far else 6
     rise = (LOW - LANDING) / count
     deep = -15.0
@@ -303,7 +306,7 @@ def shape(m: Model) -> None:
 
 
 def ramp(m: Model, x0: float, x1: float, y0: float, z0: float, y1: float, z1: float, foot: float = 3.0) -> None:
-    """Stairs are smooth to feet and wheels."""
+    """A slope: lawns, and what runs beside the stairs."""
     m.add("solid", [(x, y, z) for x in (x0, x1) for y, z in ((y0, z0), (y1, z1), (y1 - foot, z1), (y0 - foot, z0))], [(0, 1, 2, 3), (7, 6, 5, 4), (4, 5, 1, 0), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
 
 
@@ -319,23 +322,21 @@ def solid(m: Model) -> None:
         block(s * 13.2, s * WIDE, 0, 1.04, WALL - 0.5, WALL - 0.1)
         block(s * WIDE - 0.2, s * WIDE + 0.2, -7, 1.04, SIDE[1], WALL)
         block(s * WIDE - 0.2, s * WIDE + 0.2, -7, 0, 6.7, SIDE[1])
-        with m.at(turn=90 * s):
-            # Turned, x runs along -z or z, and z along x.
-            ramp(m, *sorted((-s * SIDE[0], -s * SIDE[1])), 0, WIDE, -1.5, WIDE + 2.88)
+        solid_steps(m, (s * (WIDE + 2.88), -1.5, sum(SIDE) / 2), (s * WIDE, 0, sum(SIDE) / 2), 9, (0, (SIDE[1] - SIDE[0]) / 2), sunk=True)
         for z0, z1 in ((SIDE[0] - 0.35, SIDE[0]), (SIDE[1], SIDE[1] + 0.35)):
             block(s * (WIDE - 0.1), s * (WIDE + 1.5), -2.8, 0.62, z0, z1)
         block(s * 10.4, s * 13, -7, 0, WALL, WALL + 2.5)
         block(s * 10.3, s * 13, 0, 1.04, WALL + 2.3, WALL + 2.5)
         block(s * 10.3, s * 10.6, 0, 1.04, WALL - 0.3, WALL + 2.4)
         foot = 13 + 19 * 0.31
+        solid_steps(m, (s * foot, MID, WALL + 1.15), (s * 13, 0, WALL + 1.15), 19, (0, 1.15), sunk=True)
         with m.at(turn=90 * s):
             # Turned, x runs along -z or z, and z along x.
-            a, b = sorted((-s * WALL, -s * (WALL + 2.3)))
-            ramp(m, a, b, 0, 13, MID, foot)
             a, b = sorted((-s * (WALL + 2.3), -s * (WALL + 2.5)))
             ramp(m, a, b, 1.04, 13, MID + 1.04, foot, 1.3)
         block(s * WIDE - 0.12, s * WIDE + 0.12, -8, MID + 0.6, WALL, BANK)
-        ramp(m, s * 17 - 1.4, s * 17 + 1.4, MID, BANK, LOW, BANK + 3.1)
+        block(s * 17 - 1.4, s * 17 + 1.4, -9, MID, BANK, BANK + 0.1)
+        solid_steps(m, (s * 17, MID - 10 * RISE, BANK + 0.1 + 10 * TREAD), (s * 17, MID, BANK + 0.1), 10, (1.4, 0), sunk=True)
         block(s * LOWER - 0.3, s * LOWER + 0.1, -15, LOW + 0.72, top, EDGE)
         block(s * OUTER, s * LOWER, LOW - 1, LOW + 0.72, EDGE - 0.45, EDGE + 0.1)
         m.turned("solid", [(3.5, -15), (2.9, LOW), (2.9, LOW + 0.72), (0, LOW + 0.72)], 8, s * LOWER, EDGE)
@@ -353,17 +354,19 @@ def solid(m: Model) -> None:
         for i in range(n):
             a0, a1 = math.pi / 2 * i / n, math.pi / 2 * (i + 1) / n
             y0, y1 = LOW - (LOW - LANDING) * i / n, LOW - (LOW - LANDING) * (i + 1) / n
-            plan = [(s * r * math.cos(a), EDGE + r * math.sin(a)) for r, a in ((INNER, a0), (OUTER, a0), (OUTER, a1), (INNER, a1))]
-            m.prism("solid", plan, -15, [y0, y0, y1, y1])
             if OUTER * math.cos(a1) > HALF:
                 rim = [(s * r * math.cos(a), EDGE + r * math.sin(a)) for r, a in ((OUTER, a0), (OUTER + 0.4, a0), (OUTER + 0.4, a1), (OUTER, a1))]
                 m.prism("solid", rim, -15, [y0 + 0.95, y0 + 0.95, y1 + 0.95, y1 + 0.95])
+        for i in range(CURVED):
+            a0, a1 = math.pi / 2 * i / CURVED, math.pi / 2 * (i + 1) / CURVED
+            plan = [(s * r * math.cos(a), EDGE + r * math.sin(a)) for r, a in ((INNER, a0), (OUTER, a0), (OUTER, a1), (INNER, a1))]
+            m.prism("solid", plan, -15, LOW - (LOW - LANDING) * (i + 1) / CURVED)
     z = EDGE + INNER
     m.box("solid", -HALF, HALF, LANDING - 6, LANDING, z, z + 4.8)
     z += 4.8
     for y, risers, flat in ((LANDING, 37, 2.0), (LANDING - 37 * RISE, 36, 0)):
         low, last = y - risers * RISE, z + risers * TREAD
-        ramp(m, -HALF, HALF, y, z, low, last)
+        solid_steps(m, (0, low, last), (0, y, z), risers, (HALF, 0), sunk=True)
         for s in (-1, 1):
             a, b = sorted((s * HALF, s * (HALF + 0.5)))
             ramp(m, a, b, y + 1.04, z, low + 1.04, last, 6)

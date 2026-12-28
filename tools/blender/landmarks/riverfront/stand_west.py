@@ -107,12 +107,10 @@ def shape(m: Model) -> None:
 def solid(m: Model) -> None:
     for z0, z1, rows in ((Z0, Z1, LOW_ROWS), (-57, Z0, 6)):
         m.box("solid", FRONT, FRONT + 0.16, FOOT, 1.0, z0, z1, skip="b")
-        end = FRONT - rows * LOW_DEEP
-        m.add("solid", [(FRONT, 0.2, z0), (FRONT, 0.2, z1), (end, 0.1 + rows * LOW_RISE, z1), (end, 0.1 + rows * LOW_RISE, z0)], [(3, 2, 1, 0)])
+        tier_solid(m, FRONT, 0.1, 1, (z0 + z1) / 2, z1 - z0, rows, LOW_DEEP, LOW_RISE)
     m.box("solid", FRONT - 4.1, FRONT - 3.75, FOOT, 3.0, -57, Z0 - 0.2, skip="b")
     m.box("solid", BACK, -42.3, FOOT, SEAT_Y + 0.4, Z0, Z1, skip="b")
-    end = SEAT_X - 0.2 - SEAT_ROWS * SEAT_DEEP
-    m.add("solid", [(SEAT_X, SEAT_Y + 0.4, Z0), (SEAT_X, SEAT_Y + 0.4, Z1), (end, SEAT_Y + SEAT_ROWS * SEAT_RISE, Z1), (end, SEAT_Y + SEAT_ROWS * SEAT_RISE, Z0)], [(3, 2, 1, 0)])
+    tier_solid(m, SEAT_X - 0.2, SEAT_Y, 1, MIDDLE, LONG, SEAT_ROWS, SEAT_DEEP, SEAT_RISE, GAPS)
     m.box("solid", BACK - 0.1, BACK + 0.2, FOOT, EAVE, Z0, Z1, skip="b")
     for z in (Z0, Z1 - 0.18):
         m.box("solid", BACK, -46, FOOT, EAVE, z, z + 0.18, skip="b")

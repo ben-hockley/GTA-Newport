@@ -178,6 +178,7 @@
         "script": "tools/blender/landmarks/friars.py",
         "modules": [
           "parts.py",
+          "stair_solid.py",
           "fronts.py",
           "street.py"
         ]
@@ -196,13 +197,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/friars-walk.glb",
       "built": {
-        "key": "e2ee0af060d7dbb694ee995c38b426fe0a003a94ae9200245d2876bf97ba6488",
+        "key": "90ea3f315f97b069e2bd4a9dfda626c3272ad88ea05592566b722f82f22a1da1",
         "triangles": [25673, 9948, 1742],
         "files": [
           {
             "path": "assets/landmarks/centre/friars-walk.glb",
-            "bytes": 881356,
-            "sha256": "74425fb9c510829d512ec37de7afcccdebb53533c63ab9f92ee863cc7d4e9190"
+            "bytes": 882984,
+            "sha256": "60dbe5dc7a2df2556ee5c34e7a5b96c26bcd2b50da0551aa98ef9c58faffdca2"
           }
         ]
       }
@@ -298,6 +299,7 @@
         "script": "tools/blender/landmarks/market.py",
         "modules": [
           "parts.py",
+          "stair_solid.py",
           "fronts.py"
         ]
       },
@@ -315,13 +317,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/market.glb",
       "built": {
-        "key": "c245937f0141e6df7a3c9dabf261ac5f18cd0564c2a14760beea18f7c52f476f",
+        "key": "88cf787ee6ca177c1e604792775a60efa231fe1cecb96999fbc459a835f5b3c6",
         "triangles": [56629, 12147, 1266],
         "files": [
           {
             "path": "assets/landmarks/centre/market.glb",
-            "bytes": 1632860,
-            "sha256": "8e49698347d870f737c62993abf5510bdaa1731c5e5e43037e91f293dba715e9"
+            "bytes": 1636688,
+            "sha256": "3cac180c34400679e51bedcd066c4788a134f5ba2f5fdd190bd118bfd4c65a65"
           }
         ]
       }
@@ -561,7 +563,8 @@
         "type": "blender",
         "script": "tools/blender/landmarks/station.py",
         "modules": [
-          "parts.py"
+          "parts.py",
+          "stair_solid.py"
         ]
       },
       "licence": "original",
@@ -578,13 +581,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/station.glb",
       "built": {
-        "key": "836a19e469030eb3563623ae809aafb1cf2d42a4030e3919afab0d44570c2a60",
+        "key": "a64c7d382543b852a80eabc068e9bdd511157b34be7e7f2a36bb6693ba169a61",
         "triangles": [53196, 16484, 2236],
         "files": [
           {
             "path": "assets/landmarks/centre/station.glb",
-            "bytes": 1356164,
-            "sha256": "82208900027cbe600337702272792b2dc4766b556407877adca423f75c9088c4"
+            "bytes": 1376060,
+            "sha256": "e1b31ad75ee7168ccb037e02b121587e29ab5330707a67967988b7c992de37bd"
           }
         ]
       }
@@ -701,7 +704,8 @@
         "type": "blender",
         "script": "tools/blender/landmarks/underpass.py",
         "modules": [
-          "parts.py"
+          "parts.py",
+          "stair_solid.py"
         ],
         "params": {
           "floor": [
@@ -812,7 +816,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-bridge.glb",
       "built": {
-        "key": "e617b633614b7658a59a0d54abcc1de8169f6f47e5552a0a6ea2d808832b7279",
+        "key": "3fe1bd8b8f544d5032d0eab756e1bc6fbad351275637ba0393d9740d531214ad",
         "triangles": [5889, 1832, 1388],
         "files": [
           {
@@ -830,7 +834,8 @@
         "type": "blender",
         "script": "tools/blender/landmarks/underpass.py",
         "modules": [
-          "parts.py"
+          "parts.py",
+          "stair_solid.py"
         ],
         "params": {
           "floor": [
@@ -942,13 +947,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-station.glb",
       "built": {
-        "key": "ebfda0e2d38a8bca47e0f6bba1b740388dd8376b6348d26290206a0bb9311080",
+        "key": "48a6052e83e18c51e5e07b7c74868d0f20b9521f7c4caae18caf89eec6458e26",
         "triangles": [4868, 1928, 1416],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-station.glb",
-            "bytes": 131204,
-            "sha256": "8f11b7ac950116f2b8fda79075f0a41bcd2c239e07be80bcea9aba56e317f64c"
+            "bytes": 132196,
+            "sha256": "d6fcf70ba5414abc342127374e941b595275a6c7046dee16b4153a403cd1bc84"
           }
         ]
       }

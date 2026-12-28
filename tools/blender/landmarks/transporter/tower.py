@@ -14,6 +14,7 @@ from frame import (  # noqa: E402
     DECK, FLIGHTS, GONDOLA, MOSS, PIER_STONE, RISE, STEEL, STEEL_DARK, TOP, WALK,
     Model, along, card, build_levels, lattice, lerp, mix, rail_solid, railing, slab, strut,
 )
+from stair_solid import solid_steps  # noqa: E402
 
 FOOT = 6.3
 """From the middle of a leg to each of its pins."""
@@ -219,6 +220,10 @@ def level(k: int) -> float:
     return DECK + RISE * k
 
 
+TREADS = 25
+"""Steps in each flight."""
+
+
 def flight(i: int):
     """Its ends (x, y) and its width in z. Even ones run towards the river in the outer lane."""
     away = 1 if i % 2 == 0 else -1
@@ -234,7 +239,6 @@ def landing(k: int):
 
 
 def stair(m: Model) -> None:
-    steps = 25
     for i in range(FLIGHTS):
         (x0, y0), (x1, y1), z0, z1 = flight(i)
         for z in (z0, z1):
@@ -247,10 +251,10 @@ def stair(m: Model) -> None:
                     x, y = lerp(x0, x1, k / 5), lerp(y0, y1, k / 5)
                     strut(m, STEEL, (x, y - 0.1, z), (x, y + lift, z), 0.045)
         if m.near:
-            tread = (x1 - x0) / steps
-            for k in range(steps):
+            tread = (x1 - x0) / TREADS
+            for k in range(TREADS):
                 a, b = sorted((x0 + tread * k, x0 + tread * (k + 1)))
-                y = y0 + (y1 - y0) * (k + 1) / steps
+                y = y0 + (y1 - y0) * (k + 1) / TREADS
                 m.box(STEEL_DARK, a, b, y - 0.04, y, z0, z1, skip="lr")
         else:
             m.add(STEEL_DARK, [(x0, y0, z0), (x0, y0, z1), (x1, y1, z1), (x1, y1, z0)], [(0, 1, 2, 3) if x1 > x0 else (3, 2, 1, 0), (3, 2, 1, 0) if x1 > x0 else (0, 1, 2, 3)])
@@ -344,11 +348,13 @@ def solid(m: Model) -> None:
     m.box("solid", -4.7, 4.7, 47, 49.9, -5, 5)
     for i in range(FLIGHTS):
         (x0, y0), (x1, y1), z0, z1 = flight(i)
-        # One slope, so that feet do not stumble. Its lower side is deep enough to be safe from below.
+        solid_steps(m, (x0, y0, (z0 + z1) / 2), (x1, y1, (z0 + z1) / 2), TREADS, (0, (z1 - z0) / 2), skirt=0)
+        # Its lower side is deep enough to be safe from below.
         points = [(x, y + d, z) for x, y in ((x0, y0), (x1, y1)) for d in (-0.35, 0.0) for z in (z0, z1)]
-        faces = [(2, 3, 7, 6), (0, 4, 5, 1), (0, 2, 6, 4), (1, 5, 7, 3)]
+        faces = [(0, 4, 5, 1), (0, 2, 6, 4), (1, 5, 7, 3)]
         m.add("solid", points, faces if x1 > x0 else [f[::-1] for f in faces])
-        for z in (z0, z1):
+        # A lane is hardly wider than a person, so the rail away from the other one is a little further out than it looks.
+        for z in (z0, z1 + 0.05) if i % 2 == 0 else (z0 - 0.05, z1):
             rail_solid(m, [(x0, y0, z), (x1, y1, z)], 1.0)
     for k in range(FLIGHTS + 1):
         x0, x1, z0, z1 = landing(k)

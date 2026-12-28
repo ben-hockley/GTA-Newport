@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from parts import Model, build_levels, rect  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 from street import cornice, light, pierced, rounded  # noqa: E402, F401
 
 ORIGIN = (-150.0, -100.0)
@@ -117,12 +118,12 @@ def barrier(m: Model, path, high: float = 1.25) -> None:
 
 def flight(m: Model, slot: str, side: str, run: float, rise: float, width: float, solid: bool, rail: str | None = WHITE, under: float = 0.35) -> None:
     """Stairs that start at the origin and climb towards +x, `width` wide about z = 0."""
+    count = max(1, round(rise / 0.168))
     if solid:
-        m.add("solid", [(0, 0, -width / 2), (0, 0, width / 2), (run, rise, width / 2), (run, rise, -width / 2)], [(0, 1, 2, 3)])
+        solid_steps(m, (0, 0, 0), (run, rise, 0), count, (0, width / 2))
         for z in (-width / 2, width / 2):
             m.sweep("solid", [(0, 0, z), (run, rise, z)], [(-0.05, -0.4), (0.05, -0.4), (0.05, 1.1), (-0.05, 1.1)])
         return
-    count = max(1, round(rise / 0.168))
     if m.far:
         count = max(1, count // 6)
     for i in range(count):

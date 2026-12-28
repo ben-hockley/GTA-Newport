@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from common import DARK, Model, build_levels, grid, math, rect, slab, spread  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 HALF_X, HALF_Z = 32.0, 48.0
 """From the middle to the touchline and to the try line."""
@@ -58,8 +59,9 @@ def seats(m: Model, x0: float, z: float, y: float, out: float, length: float, ga
             m.add(pick, [(back + out * 0.3, y + 0.42, a), (back + out * 0.3, y + 0.42, b), (back - out * 0.08, y + 0.8, b), (back - out * 0.08, y + 0.8, a)], [(0, 1, 2, 3)[::-1] if out > 0 else (0, 1, 2, 3)])
 
 
-def tier(m: Model, x: float, y: float, out: float, z: float, length: float, rows: int, deep: float, rise: float, gaps=(), seated: bool = True, first: int = 0) -> None:
-    """Steps that climb away from the pitch. `x` is their front edge and `out` points to the pitch."""
+def tier(m: Model, x: float, y: float, out: float, z: float, length: float, rows: int, deep: float, rise: float, gaps=(), seated: bool = True, first: int = 0, lead: bool = False) -> None:
+    """Steps that climb away from the pitch. `x` is their front edge and `out` points to the pitch. In the `gaps` between seats are
+    steps half as high, with `lead` also in front of the first row."""
     z0, z1 = z - length / 2, z + length / 2
     if m.far:
         top = y + rise * rows
@@ -76,7 +78,21 @@ def tier(m: Model, x: float, y: float, out: float, z: float, length: float, rows
         if m.near:
             for g0, g1 in gaps:
                 m.box(YELLOW, *sorted((a - out * 0.02, a - out * 0.1)), h, h + 0.012, g0, g1, skip="b")
-                m.box(STEP, *sorted((a - out * 0.02, a - out * deep * 0.5)), h, h + rise / 2, g0, g1, skip="b")
+                if i or lead:
+                    m.box(STEP, *sorted((a, a + out * deep / 2)), h - rise, h - rise / 2, g0, g1, skip="b")
+
+
+def tier_solid(m: Model, x: float, y: float, out: float, z: float, length: float, rows: int, deep: float, rise: float, gaps=(), lead: bool = False) -> None:
+    """The collider of a `tier`."""
+    ends = [z - length / 2, *(g for gap in gaps for g in gap), z + length / 2]
+    back = x - out * deep * rows
+    for i, (z0, z1) in enumerate(zip(ends, ends[1:])):
+        middle, half = (z0 + z1) / 2, (0, (z1 - z0) / 2)
+        solid_steps(m, (x, y, middle), (back, y + rise * rows, middle), rows, half)
+        if i % 2 == 1:
+            for k in range(0 if lead else 1, rows):
+                a = x - out * deep * k
+                m.box("solid", *sorted((a, a + out * deep / 2)), y + rise * k, y + rise * (k + 0.5), z0, z1, skip="b")
 
 
 def rail(m: Model, a, b, high: float = 1.05, bars: int = 3, every: float = 1.8, slot: str = RAIL) -> None:
@@ -129,4 +145,4 @@ def floodlight(m: Model, x: float, y: float, z: float, high: float, out: float, 
 LAMP = "painted-metal #cfd4d6"
 """The glass of the floodlights. The game lights them on match nights."""
 
-__all__ = [name for name in globals() if name.isupper()] + ["Model", "build_levels", "floodlight", "grid", "hoardings", "math", "rail", "rect", "seats", "slab", "spread", "tier"]
+__all__ = [name for name in globals() if name.isupper()] + ["Model", "build_levels", "floodlight", "grid", "hoardings", "math", "rail", "rect", "seats", "slab", "spread", "solid_steps", "tier", "tier_solid"]

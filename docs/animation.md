@@ -37,6 +37,18 @@ In every frame, move and turn `person.object`, and tell the animator:
 
 Walking, running and sprinting are mixed by speed, and strafing and walking backwards follow from the way `velocity` points. Starts, stops, jumps and landings pick their own clips.
 
+### Steps
+
+With `ground`, `feet.ts` keeps shoes out of steps. It asks for the height below the corners of each shoe, so:
+
+- A foot that is about to land half in a step, or over its edge, lands up to 16 cm away from there, on the tread.
+- A foot in the air looks where it is going and is lifted over each edge before it gets there.
+- The hips come down only as far as the lower leg needs, or knees would hit the next step.
+
+It goes by what is solid. Stairs whose collider is a slope let the feet sink into the steps that one sees, so give them real steps: see [districts.md](districts.md#stairs).
+
+`tests/characters/player/stairs.test.ts` moves the player up and down stairs and measures how deep the shoes and shins get, with the vertices that are drawn. More than 2 cm fails. On ordinary stairs, only the calf of someone who climbs backwards gets in further, by up to 4 cm. On steps of 34 cm, runners and sprinters do too.
+
 ### Clips for a moment
 
 ```ts

@@ -11,6 +11,7 @@ from banks import KERB, STOP, call_post, chamber, height, landing_road, lamp_pos
 from frame import (  # noqa: E402
     BLACK, BLUE, DECK, MOSS, RISE, STEEL_DARK, TOWER, WHITE, Model, build_levels, lattice, rail_solid, railing, slab, strut,
 )
+from stair_solid import solid_steps  # noqa: E402
 
 PROFILE = [(STOP, DECK), (112, DECK), (126, DECK), (130, 0.45), (142, -0.44), (146.6, -0.63)]
 """Distance from the middle of the river, and height of the road. It ends at the last node of Brunel Street."""
@@ -230,7 +231,7 @@ def solid(m: Model) -> None:
         rail_solid(m, [(-115.7, s, z), (-TOWER - 4.35, s, z)], 1.25)
     for path in terrace_rails():
         rail_solid(m, path)
-    m.add("solid", [(-128, DECK, 20.1), (-124, DECK, 20.1), (-124, -0.8, 17.4), (-128, -0.8, 17.4)], [(3, 2, 1, 0), (0, 1, 2, 3)])
+    solid_steps(m, (-126, DECK - 7 * 0.18, 20.1 - 7 * 0.35), (-126, DECK, 20.1), 7, (2, 0))
     kiosk(m, True)
     paving(m, "solid")
 

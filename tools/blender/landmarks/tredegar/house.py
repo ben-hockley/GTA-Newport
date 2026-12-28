@@ -225,7 +225,9 @@ def solid(m: Model) -> None:
         with m.at(x, 0, z, turn):
             solid_box(m, -2.4, -1.3, FOOT, 5.4, 0, porch + 0.75)
             solid_box(m, 1.3, 2.4, FOOT, 5.4, 0, porch + 0.75)
-            m.prism("solid", [(-3, 0), (3, 0), (3, porch + 2.5), (-3, porch + 2.5)], FOOT, [FLOOR, FLOOR, -0.05, -0.05])
+            solid_box(m, -2.6, 2.6, FOOT, FLOOR - 0.02, 0, porch + 0.7)
+            for i in range(5):
+                solid_box(m, -2.6 - i * 0.12, 2.6 + i * 0.12, FOOT, FLOOR - 0.02 - 0.2 * i, porch + 0.7 + 0.36 * i, porch + 1.06 + 0.36 * i)
 
 
 def build(params: dict) -> None:

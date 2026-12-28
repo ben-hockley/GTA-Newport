@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from fronts import Opening, chimney, front, quoins, window  # noqa: E402
 from parts import Model, arch, build_levels, rect  # noqa: E402
+from stair_solid import solid_steps  # noqa: E402
 
 STONE = "rubble-stone #8d6656"
 PALE = "bath-stone #bfb196"
@@ -291,6 +292,7 @@ def aisle(m: Model) -> None:
 
 STAIR_START = -12.0
 STAIR_END = -20.4
+STAIR_STEPS = 24
 STAIR_OPEN = 0.68
 """The part of the stairs with room above them for a railing on the side of the shops."""
 """Along z. The stairs climb away from Dock Street and land on a small platform beside the gallery."""
@@ -326,9 +328,8 @@ def railing(m: Model, path) -> None:
 
 def stairs(m: Model) -> None:
     x0, x1 = STAIR_X0, STAIR_X1
-    steps = 24
-    rise, go = GALLERY / steps, (STAIR_END - STAIR_START) / steps
-    for i in range(steps):
+    rise, go = GALLERY / STAIR_STEPS, (STAIR_END - STAIR_START) / STAIR_STEPS
+    for i in range(STAIR_STEPS):
         if m.near:
             z = STAIR_START + i * go
             m.box("concrete-cast", x0, x1, max(0, i * rise - 0.05), (i + 1) * rise, z + go, z, skip="kb")
@@ -543,7 +544,8 @@ def solid(m: Model) -> None:
             for z0, z1 in ((END + 0.4, STAIR_END - 1.5), (STAIR_END, -RANGE)):
                 m.box(s, NAVE - 0.4, NAVE - 0.32, GALLERY, GALLERY + 1.1, z0, z1, skip="b")
             x0, x1 = STAIR_X0, STAIR_X1 - 0.05
-            m.add(s, [(x0, 0, STAIR_START), (x1, 0, STAIR_START), (x1, GALLERY, STAIR_END), (x0, GALLERY, STAIR_END), (x0, 0, STAIR_END), (x1, 0, STAIR_END)], [(0, 1, 2, 3), (0, 3, 4), (1, 5, 2)])
+            m.add(s, [(x0, 0, STAIR_START), (x1, 0, STAIR_START), (x1, GALLERY, STAIR_END), (x0, GALLERY, STAIR_END), (x0, 0, STAIR_END), (x1, 0, STAIR_END)], [(0, 3, 4), (1, 5, 2)])
+            solid_steps(m, ((x0 + x1) / 2, 0, STAIR_START), ((x0 + x1) / 2, GALLERY, STAIR_END), STAIR_STEPS, ((x1 - x0) / 2, 0))
             m.box(s, x0, x1, 0, GALLERY, STAIR_END - 1.5, STAIR_END, skip="bf")
             m.add(s, [(x0, 0, STAIR_START), (x0, GALLERY, STAIR_END), (x0, GALLERY + 1.1, STAIR_END), (x0, 1.1, STAIR_START)], [(0, 1, 2, 3), (3, 2, 1, 0)])
             # Without this one, people fall into the slot between the stairs and the shops.
