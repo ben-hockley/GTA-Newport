@@ -162,7 +162,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/gaer-down.glb",
       "built": {
-        "key": "87f0eb86be96057150d4dacb42d2bea5a18a1d28a48a5495f0e5d0442ce258b0",
+        "key": "4af31aa9c6e31cb1b8c58d6064148c839c2399a41da06e4a354932120cb8c78e",
         "triangles": [2763, 1611, 462],
         "files": [
           {
@@ -206,7 +206,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/gaer-level.glb",
       "built": {
-        "key": "af449352fa35482fb8abddc64b8d570888c4c880c88e25d226d05cfbb31f05b5",
+        "key": "b2ddcf462a634d1948a6b1520cb07052ca83aaf63f39f21118936d140b4d72b4",
         "triangles": [2763, 1611, 462],
         "files": [
           {
@@ -250,7 +250,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/gaer-up.glb",
       "built": {
-        "key": "616a7f4d9b95897a828e59165b0adc61bf0d7da4830d68048d14806f8fd5d3c7",
+        "key": "41ad44fc6c407e2bb8829d5af9fd8167f905772ae6191d25bfdd7ecb02a23507",
         "triangles": [2763, 1611, 462],
         "files": [
           {
@@ -420,7 +420,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/notice.glb",
       "built": {
-        "key": "87e0681c566402ab50f015080fccffe0d9e684e824ae57078d45918d2c2ed842",
+        "key": "8c93cec9761cb8e321ffb7ac6c55be29c69dd3ddeab8ceba5080b23ad13510a3",
         "triangles": [3864, 854, 52],
         "files": [
           {
@@ -506,7 +506,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/parade.glb",
       "built": {
-        "key": "db545f8001ab297dd13c42c6434c951e967cca0fab492bdfca7c23ed9b1ed0b3",
+        "key": "eec71c7d764ebcc3ed9624bb49345831facf041843096b9de56c104bfd7825a3",
         "triangles": [9161, 3937, 668],
         "files": [
           {
@@ -635,7 +635,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/school.glb",
       "built": {
-        "key": "883d114aa25feee1b49f43c15528fab4f4d9a155298397c5f05791cb846d4ca8",
+        "key": "d6204335fddb32c6fb5b8879915d2145cd889181cd29cddcd00718f906eb1910",
         "triangles": [4451, 2031, 453],
         "files": [
           {
