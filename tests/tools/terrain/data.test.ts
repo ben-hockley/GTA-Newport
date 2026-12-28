@@ -25,7 +25,7 @@ const inTrench = (x: number, z: number): boolean => underpasses.some((underpass)
 
 /** Whether it is dug out for a dock or its way in, or is a step of the grid from there. */
 const inDock = (x: number, z: number): boolean => basins.some(({ outline, approach }) =>
-  (x > approach.minX - 3 && x < approach.maxX + 15 && z > approach.minZ - 15 && z < approach.maxZ + 15) ||
+  (approach && x > approach.minX - 3 && x < approach.maxX + 15 && z > approach.minZ - 15 && z < approach.maxZ + 15) ||
   [[-2, -2], [2, -2], [2, 2], [-2, 2]].some(([dx = 0, dz = 0]) => contains(outline, [x + dx, z + dz])));
 
 test('the ground lies just under the road at every node', () => {
