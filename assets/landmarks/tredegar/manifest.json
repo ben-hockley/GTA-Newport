@@ -75,13 +75,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/tredegar/duffryn.glb",
       "built": {
-        "key": "3653aa5d72ccea96af1895795c76d395cae9c8762ebca8dfc7c632dcc7fdc93b",
+        "key": "da2a41b186010329108718f11776a06deeb247d2ef82736f7a581eba37bb06d5",
         "triangles": [8548, 3262, 1092],
         "files": [
           {
             "path": "assets/landmarks/tredegar/duffryn.glb",
-            "bytes": 267104,
-            "sha256": "84bfab55457e298e0588b9afd81c0719c5243df849223f830797dcd4f829751c"
+            "bytes": 269920,
+            "sha256": "93c6c0201496ec6cad5f9d805a4e5b119a56c99e2addf5ecab40195b47843c8a"
           }
         ]
       }

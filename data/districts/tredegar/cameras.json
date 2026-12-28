@@ -3,7 +3,7 @@
     "tredegar-hero-court": { "position": [-937, 4.4, 1075.5], "target": [-900, 7.0, 1081], "fov": 70 },
     "tredegar-hero-lake": { "position": [-849, 2.6, 993], "target": [-886, 6.4, 1072], "fov": 52 },
     "tredegar-hero-duffryn": { "position": [-835.5, 0.9, 1296], "target": [-862, 3.2, 1303], "fov": 76 },
-    "tredegar-hero-gaer": { "position": [-780, 37.4, 557.7], "target": [-772, 39.5, 600], "fov": 70 },
+    "tredegar-hero-gaer": { "position": [-780, 37.4, 557.7], "target": [-771, 40.8, 600], "fov": 70 },
     "tredegar-cedar-garden": { "position": [-904, 2.6, 1141.5], "target": [-880, 5.6, 1112], "fov": 70 },
     "tredegar-orangery": { "position": [-951, 3.9, 1151], "target": [-937, 4.2, 1108], "fov": 68 },
     "tredegar-stables": { "position": [-932, 4.4, 1066], "target": [-950, 7, 1092], "fov": 70 },

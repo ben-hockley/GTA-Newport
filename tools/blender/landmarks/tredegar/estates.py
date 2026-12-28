@@ -130,6 +130,7 @@ def trellis(m: Model, h: float, count: int) -> None:
 def duffryn_solid(m: Model) -> None:
     for k in range(len(LINE) - 1):
         m.prism("solid", [behind(k, 0), behind(k + 1, 0), behind(k + 1, DEEP), behind(k, DEEP)], FOOT, 6.4)
+        m.prism("solid", [behind(k, -1.35), behind(k + 1, -1.35), behind(k + 1, 0), behind(k, 0)], FOOT, 0.05)
 
 
 # --- The Gaer -----------------------------------------------------------------------------------------
