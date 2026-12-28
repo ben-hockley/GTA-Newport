@@ -76,4 +76,4 @@ menu?.close();
 
 ## Look
 
-Each place has a light on the ground, all in one draw call, up to 70 m away. The garages also have painted signs, one draw call each. Money is one draw call. Each sign colour in `places.ts` is also the head of its menu.
+Each place has a light on the ground, all in one draw call, up to 70 m away. The lights go out while the player tries on clothes. The garages also have painted signs, one mesh each. Money is one draw call. Each sign colour in `places.ts` is also the head of its menu.

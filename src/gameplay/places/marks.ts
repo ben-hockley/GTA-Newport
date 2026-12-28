@@ -93,7 +93,7 @@ export class Marks {
   constructor(places: readonly Place[]) {
     this.#places = places;
     this.object.name = 'places';
-    const light = new MeshBasicNodeMaterial({ map: glow(), color: AMBER, transparent: true, depthWrite: false, side: DoubleSide });
+    const light = new MeshBasicNodeMaterial({ map: glow(), color: AMBER, transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true });
     this.#lights = new InstancedMesh(new CylinderGeometry(1, 1, 1, 40, 1, true).translate(0, 0.5, 0), light, places.length);
     // Culling would have to know where all of them are.
     this.#lights.frustumCulled = false;
