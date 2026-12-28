@@ -15,8 +15,8 @@ const PLAYER_HEAD = 2;
 const STOPPED: ReadonlySet<DamageType> = new Set<DamageType>(['bullet', 'melee', 'explosion']);
 /** A fire burns every part of a body on its own. Within these seconds they count once. */
 const BURN = 0.2;
-/** The player recovers this many points a second, up to half, after so many seconds of peace. */
-const REST = { after: 7, rate: 4, share: 0.5 } as const;
+/** The player recovers this many points a second, until nothing is missing, after so many seconds of peace. */
+const REST = { after: 7, rate: 4 } as const;
 
 export class Vitals implements Damageable {
   readonly entity: EntityId;
@@ -91,6 +91,6 @@ export class Vitals implements Damageable {
     this.#burnt += dt;
     if (this.spared > 0) this.spared -= dt;
     if (this.wronged > 0) this.wronged -= dt;
-    if (this.#isPlayer && this.health > 0 && this.#peace > REST.after) this.health = Math.max(this.health, Math.min(this.maxHealth * REST.share, this.health + REST.rate * dt));
+    if (this.#isPlayer && this.health > 0 && this.#peace > REST.after) this.heal(REST.rate * dt);
   }
 }

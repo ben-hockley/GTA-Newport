@@ -64,15 +64,43 @@ describe('damage', () => {
     expect(street.health(entity).health).toBe(0);
   });
 
-  test('the player gets half of their health back in peace, and the rest from sleep', () => {
+  test('the player gets all of their health back in peace, but no armour, and being hurt again restarts the wait', () => {
     const { player } = street.world;
-    street.hurt(player, { amount: 150 });
-    street.run(5);
-    expect(street.health(player).health).toBe(50);
-    street.run(16);
-    expect(street.health(player).health).toBe(100);
-    health.heal(player, 60);
-    expect(street.health(player).health).toBe(160);
+    const body = street.health(player);
+    health.protect(player, 30);
+    street.hurt(player, { amount: 180 });
+    expect([body.health, body.armour]).toEqual([50, 0]);
+    street.run(6);
+    street.hurt(player, { amount: 10 });
+    street.run(6.9);
+    expect(body.health).toBe(40);
+    street.run(20);
+    expect(body.health).toBeGreaterThan(100);
+    expect(body.health).toBeLessThan(130);
+    street.run(25);
+    expect([body.health, body.armour]).toEqual([200, 0]);
+  });
+
+  test('the player recovers at the wheel as well', () => {
+    const { player } = street.world;
+    street.car(0, 0, 0, { driver: player });
+    street.hurt(player, { amount: 20 });
+    street.run(13);
+    expect(street.health(player).health).toBe(200);
+  });
+
+  test('nobody else recovers, and neither do the dead', () => {
+    const [hurt, dead] = [street.person(0, 0), street.person(5, 0)];
+    street.hurt(hurt.entity, { amount: 40 });
+    street.hurt(dead.entity, { amount: 100 });
+    street.run(15);
+    expect([street.health(hurt.entity).health, street.health(dead.entity).health]).toEqual([60, 0]);
+    const { player } = street.world;
+    // Dead, but before the game brings them back.
+    street.hurt(player, { amount: 500 });
+    street.run(1);
+    health.heal(player, 50);
+    expect(street.health(player).health).toBe(0);
   });
 });
 

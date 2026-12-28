@@ -152,7 +152,7 @@ You start with £250 and your fists. Your money and your health, out of 100, are
 - **Clothes** are at Northwharf on Bridge Street, and Velvet Attic on Commercial Road and Chepstow Road. You see them on you before you pay.
 - **Dragon Resprays** paints and repairs your car, and the police stop looking for you if none of them has just seen you. One is in the yard east of Commercial Street, and one on Wharf Road in Maindee. Drive into the light and press E.
 - **The lock-up garage** behind Wharf Road keeps four cars, with their colour and every dent.
-- **Safehouses:** a flat at Old Green, a terraced house on Cardiff Road by Belle Vue Park, and a suite at Celtic Manor. Sleep there until morning or evening, or change clothes. Half of your health comes back by itself, and sleep brings back the rest.
+- **Safehouses:** a flat at Old Green, a terraced house on Cardiff Road by Belle Vue Park, and a suite at Celtic Manor. Sleep there until morning or evening, or change clothes. Sleep brings back all your health at once. Without it, your health climbs back to 100 by itself, starting 7 seconds after you were last hurt.
 
 The game does not save anything yet: closing the page loses your money, clothes and cars.
 
