@@ -27,7 +27,7 @@ YELLOW = "light-sign #c98a12"
 SHADE = "painted-metal #c98a14"
 WHITE = "painted-metal #f2efe6"
 INK = "render #0c0d10"
-PLATE = "light-sign #6e6b62"
+PLATE = "light-sign #96928a"
 PURPLE = "light-sign #b048ff"
 WASH = "light-lantern #b048ff"
 BULB = "light-tube #ffcf80"
@@ -86,7 +86,7 @@ def shop(m: Model) -> None:
 
 def sign(m: Model) -> None:
     """The white board that hangs over the pavement, with its three words on both sides."""
-    x, y0, y1, z0, z1 = HALF - 0.35, 4.85, 6.5, 0.32, 2.12
+    x, y0, y1, z0, z1 = HALF - 0.35, 5.15, 6.8, 0.32, 2.12
     m.box(IRON, x - 0.05, x + 0.05, y0 - 0.05, y1 + 0.05, z0 - 0.05, z1 + 0.05)
     for side in (-1, 1):
         with m.at(x + side * 0.05, 0, (z0 + z1) / 2, 90 * side):
