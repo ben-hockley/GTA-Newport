@@ -20,7 +20,7 @@ wallet.charge(50); // Takes what there is, up to £50.
 | --- | --- | --- |
 | People who die, by what they do (`loot.ts`) | £5 to £60. Some have none | Never. It lies there for 150 seconds |
 | Hidden places: the `spawns` of every district's `spots.json` | £40 to £120 | After a day of the game's clock |
-| The till of a shop, with a weapon | £90 to £240. It is a `robbery`, and the police hear of it at once | After a day. Until then the shop is shut |
+| The till of a clothes shop, with a weapon | £90 to £240. It is a `robbery`, and the police hear of it at once | After a day. Until then the shop is shut |
 
 ## Places
 
@@ -28,7 +28,7 @@ wallet.charge(50); // Takes what there is, up to £50.
 
 | Place | Where |
 | --- | --- |
-| Cash Dragon, for weapons, rounds and vests | Commercial Street, Chepstow Road, Cardiff Road |
+| Bang to Rights, for weapons, rounds and vests | Commercial Street, Chepstow Road, Cardiff Road |
 | Northwharf and Velvet Attic, for clothes | Bridge Street, Chepstow Road, Commercial Road |
 | Dragon Resprays | The yard east of Commercial Street, and Wharf Road |
 | Lock-up garage | Behind Wharf Road |
@@ -37,6 +37,11 @@ wallet.charge(50); // Takes what there is, up to £50.
 **Add a shop:** add a line to `PLACES` with the `x`, `y`, `z`, `heading` and `sign` of a door. For new goods, add a shelf to `goods.ts`. Prices are there too. A shop's marker on the maps has the name of its shelf, so a new shelf needs a `MapMarkerKind` and a shape in `src/ui/map/markers.ts`.
 
 **Shops** (`counter.ts`) sell nothing that the player has no use for: no rounds beyond what they can carry, no second bat. The last box of rounds costs only what fits. Nobody serves a wanted player. A menu closes when the player is hurt, or when the police start to look for them.
+
+**The gun shops** are one chain, Bang to Rights, and have no till to rob. Their list shows the `type` of each weapon from `data/weapons.json`, and a drawing of its model from `screen/pictures.ts`.
+
+- The buildings are `singles` in the `plan.json` of their districts. Their seeds were chosen so that all three have an old black front with one wide window and the name in the middle. The rows of those streets would put another building there, which the builder leaves out as "no room".
+- `fronts.ts` hangs the goods in the window, and the pistol over the pavement. `window` in `places.ts` says where the glass is, in metres from the door. A test compares it with the building.
 
 **Clothes** (`closet.ts`) are paid for once. They hang in the wardrobe of every safehouse. Looking at one tries it on, and leaving takes it off again.
 
@@ -75,4 +80,4 @@ menu?.close();
 
 ## Look
 
-Each place has a light on the ground, all in one draw call, up to 70 m away. The lights go out while the player tries on clothes. The garages also have painted signs, one mesh each. Money is one draw call. Each sign colour in `places.ts` is also the head of its menu.
+Each place has a light on the ground, all in one draw call, up to 70 m away. The lights go out while the player tries on clothes. The garages also have painted signs, one mesh each, and the gun shops two meshes each, up to 130 m away. Money is one draw call. Each sign colour in `places.ts` is also the head of its menu.

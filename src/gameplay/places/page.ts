@@ -1,5 +1,8 @@
 /** What a menu shows, without how it looks. A page is made anew after every choice, so it is always up to date. */
 import type { Damageable } from '../../engine/contracts.ts';
+import type { WeaponId } from '../weapons/catalogue.ts';
+
+export type Picture = WeaponId | 'vest';
 
 export interface Outcome {
   /** Told to the player in one sentence. */
@@ -13,6 +16,10 @@ export interface Outcome {
 
 export interface Choice {
   readonly label: string;
+  /** What sort of thing it is, beside its name. */
+  readonly type?: string;
+  /** A small drawing of it: an id that `screen/pictures.ts` knows. */
+  readonly picture?: Picture;
   readonly note?: string;
   /** Pounds. */
   readonly price?: number;

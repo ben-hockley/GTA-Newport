@@ -48,6 +48,12 @@
 .counter-list .counter-chosen { background: #f6f4ec; color: #11161a; }
 .counter-swatch { flex: none; width: 1.3em; height: 1.3em; border-radius: 0.15em; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 28%), 0 0 0 1px rgb(0 0 0 / 40%); }
 .counter-words { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: 1.08em; }
+.counter-picture { display: flex; flex: none; width: 3.9em; }
+.counter-picture canvas { width: 100%; height: auto; }
+.counter-chosen .counter-picture { filter: brightness(0); }
+.counter-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.55em; }
+.counter-type { color: #f0b83c; font-size: 0.88em; }
+.counter-chosen .counter-type { color: #7a4a00; }
 .counter-words small { color: #aab4b5; font-size: 0.83em; }
 .counter-chosen small { color: #4c575b; }
 .counter-price { font-size: 1.15em; font-weight: 600; }

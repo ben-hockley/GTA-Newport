@@ -8,6 +8,7 @@
 {"id":"belle-vue-gate","x":-350.71,"y":3.06,"z":855.24,"heading":-4.82}
 ],
 "doors": [
+{"x":-228.41,"y":5.63,"z":678.86,"heading":-1.91,"row":"gun-shop-stowhill","kind":"shop","sign":"bang-to-rights"},
 {"x":-229.79,"y":29.13,"z":274.41,"heading":-2.93,"row":"stow-hill-north","kind":"shop","sign":"dewi-prosser"},
 {"x":-223.05,"y":28.23,"z":272.97,"heading":-2.93,"row":"stow-hill-north","kind":"entrance"},
 {"x":-221.19,"y":27.98,"z":272.57,"heading":-2.93,"row":"stow-hill-north","kind":"entrance"},
@@ -449,8 +450,6 @@
 {"x":-239.99,"y":6.76,"z":711.95,"heading":-1.91,"row":"cardiff-west","kind":"shop","sign":"happy-lantern"},
 {"x":-233.27,"y":6.01,"z":692.76,"heading":-1.91,"row":"cardiff-west","kind":"entrance"},
 {"x":-230.67,"y":5.8,"z":685.31,"heading":-1.91,"row":"cardiff-west","kind":"entrance"},
-{"x":-228.41,"y":5.63,"z":678.86,"heading":-1.91,"row":"cardiff-west","kind":"shop","sign":"cash-dragon"},
-{"x":-230.13,"y":5.76,"z":683.78,"heading":-1.91,"row":"cardiff-west","kind":"entrance"},
 {"x":-225.87,"y":5.45,"z":671.6,"heading":-1.91,"row":"cardiff-west","kind":"entrance"},
 {"x":-225.33,"y":5.42,"z":670.06,"heading":-1.91,"row":"cardiff-west","kind":"entrance"},
 {"x":-325.98,"y":1.8,"z":846,"heading":-2.55,"row":"cardiff-park","kind":"entrance"},
@@ -1178,6 +1177,7 @@
 {"x":-186.52,"y":6.22,"z":580.44,"heading":0.6,"height":"low"}
 ],
 "activities": [
+{"x":-230.03,"y":5.77,"z":684.54,"heading":-1.9,"kind":"smoke"},
 {"x":-479.65,"y":29.2,"z":-58.25,"heading":-1.22,"kind":"sit"},
 {"x":-467.25,"y":29.2,"z":-62.77,"heading":-4.36,"kind":"sit"},
 {"x":-480.12,"y":29.2,"z":-72.98,"heading":-2.09,"kind":"chat"},
@@ -1253,6 +1253,7 @@
 {"x":-356,"y":4.12,"z":836,"heading":-5.24,"kind":"sit"},
 {"x":-392,"y":5.07,"z":832,"heading":-1.05,"kind":"sit"},
 {"x":-384,"y":4.85,"z":840.8,"heading":0,"kind":"sit"},
+{"x":-228.57,"y":5.66,"z":680.5,"heading":1.23,"kind":"window-shop"},
 {"x":-231.27,"y":29.33,"z":275.14,"heading":0.21,"kind":"window-shop"},
 {"x":-98.72,"y":0.86,"z":540.11,"heading":0.72,"kind":"window-shop"},
 {"x":-76.06,"y":1.19,"z":520.15,"heading":0.72,"kind":"window-shop"},
@@ -1261,8 +1262,7 @@
 {"x":-112.16,"y":0.78,"z":551.28,"heading":0.6,"kind":"window-shop"},
 {"x":-254.27,"y":6.47,"z":753.93,"heading":1.23,"kind":"window-shop"},
 {"x":-243.81,"y":7.21,"z":724.05,"heading":1.23,"kind":"window-shop"},
-{"x":-240.15,"y":6.82,"z":713.59,"heading":1.23,"kind":"window-shop"},
-{"x":-228.57,"y":5.66,"z":680.5,"heading":1.23,"kind":"window-shop"}
+{"x":-240.15,"y":6.82,"z":713.59,"heading":1.23,"kind":"window-shop"}
 ],
 "footpaths": [
 {"id":"civic-walk","width":2.4,"points":[[-478.92,29.2,-75.54],[-471.74,29.2,-55.81],[-465.58,25.89,-38.89]]},

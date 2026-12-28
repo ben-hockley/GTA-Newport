@@ -89,6 +89,8 @@ export interface WeaponDef {
   readonly kind: 'melee' | 'gun' | 'thrown';
   /** What sort of thing it is, for the wheel. */
   readonly slot: string;
+  /** The same for a customer, who wants to know more: "Pump shotgun", "Melee". */
+  readonly type: string;
   readonly melee?: Melee;
   readonly gun?: Gun;
   readonly thrown?: Thrown;
