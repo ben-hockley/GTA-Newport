@@ -40,8 +40,8 @@ test('road numbers are split from names', () => {
 test('finds the street and district the player is in', () => {
   const spot = streetSpot();
   closestStreet(110, 4, spot);
-  expect(spot.street?.english).toBe('Newport Bridge');
-  expect(spot.street?.welsh).toBe('Pont Casnewydd');
+  expect(spot.street?.english).toBe('Port City Bridge');
+  expect(spot.street?.welsh).toBe('Pont Dinas Borthladd');
   expect(spot.distance).toBeLessThan(10);
   expect(areaAt(-70, 110)?.english).toBe('City centre');
 });

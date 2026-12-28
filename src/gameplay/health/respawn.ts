@@ -1,5 +1,6 @@
 /** From the player's death to standing outside again. */
 import { Vector3 } from 'three/webgpu';
+import { placeName } from '../../../tools/map/names.ts';
 import type { DamageType, World } from '../../engine/contracts.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
@@ -65,7 +66,7 @@ export class Respawn {
     if (this.#done === 0 && time >= TIMES.words) {
       this.#done = 1;
       const fee = wallet.charge(FEE);
-      this.#screen.words(titleOf(this.#cause), `The ambulance drops you at the Royal Gwent Hospital.${fee > 0 ? ` It costs you £${String(fee)}.` : ''}`);
+      this.#screen.words(titleOf(this.#cause), `The ambulance drops you at ${placeName('Royal Gwent Hospital')}.${fee > 0 ? ` It costs you £${String(fee)}.` : ''}`);
     }
     if (this.#done === 1 && time >= TIMES.dark) {
       this.#done = 2;

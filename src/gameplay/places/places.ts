@@ -2,6 +2,7 @@
  * Every place where the player can spend, store or sleep. Doors are those of `data/districts/<id>/spots.json`, and
  * `tests/gameplay/places/places.test.ts` fails when one of them has moved.
  */
+import { placeName } from '../../../tools/map/names.ts';
 import type { MapMarkerKind } from '../../engine/contracts.ts';
 import type { ShelfId } from './goods.ts';
 
@@ -59,9 +60,9 @@ export const PLACES: readonly Place[] = [
   { kind: 'respray', id: 'respray-maindee', name: 'Dragon Resprays', where: 'Wharf Road', x: 544.9, y: -0.95, z: 248.6, heading: 1.238, wall: 4.15, up: 4.98, paint: 0xe8e3d6, board: 0x9c1f1c },
   { kind: 'garage', id: 'garage', name: 'Lock-up garage', where: 'Behind Wharf Road', x: 487, y: -1, z: 160.8, heading: 0, wall: 4.75, up: 2.72, paint: 0xe8e3d6, board: 0x24473a },
   // Homes
-  { kind: 'home', id: 'flat', name: 'City-centre flat', where: 'Old Green', district: 'centre', x: -24.7, y: 1.83, z: 29.64, heading: -1.03, paint: 0xf0ead9, board: 0x27405a },
-  { kind: 'home', id: 'terrace', name: 'Terraced house', where: 'Cardiff Road, by Belle Vue Park', district: 'stowhill', x: -298.94, y: 2.38, z: 827.97, heading: -2.55, paint: 0xf0ead9, board: 0x27405a },
-  { kind: 'home', id: 'suite', name: 'Celtic Manor suite', where: 'Celtic Manor', district: 'celtic', x: 1035.3, y: 51.5, z: -597.9, heading: -1.4, paint: 0xf0ead9, board: 0x27405a },
+  { kind: 'home', id: 'flat', name: 'City-centre flat', where: placeName('Old Green'), district: 'centre', x: -24.7, y: 1.83, z: 29.64, heading: -1.03, paint: 0xf0ead9, board: 0x27405a },
+  { kind: 'home', id: 'terrace', name: 'Terraced house', where: `Cardiff Road, by ${placeName('Belle Vue Park')}`, district: 'stowhill', x: -298.94, y: 2.38, z: 827.97, heading: -2.55, paint: 0xf0ead9, board: 0x27405a },
+  { kind: 'home', id: 'suite', name: `${placeName('Celtic Manor')} suite`, where: placeName('Celtic Manor'), district: 'celtic', x: 1035.3, y: 51.5, z: -597.9, heading: -1.4, paint: 0xf0ead9, board: 0x27405a },
 ];
 
 const MARKERS: Readonly<Record<Exclude<Place['kind'], 'shop'>, MapMarkerKind>> = { respray: 'garage', garage: 'garage', home: 'safehouse' };

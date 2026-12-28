@@ -62,7 +62,7 @@ export const COATS: readonly Coat[] = [
   { name: 'Chapel white', colour: 0xdcdcd6, metallic: 0, price: 90 },
   { name: 'Dragon red', colour: 0xa3130f, metallic: 0, price: 90 },
   { name: 'Transporter blue', colour: 0x2a5f9e, metallic: 0, price: 90 },
-  { name: 'Gwent amber', colour: 0xc98a12, metallic: 0, price: 90 },
+  { name: 'Wyvern amber', colour: 0xc98a12, metallic: 0, price: 90 },
   { name: 'Daffodil', colour: 0xd9b81c, metallic: 0, price: 90 },
   { name: 'Steelworks silver', colour: 0xa9adb0, metallic: 1, price: 140 },
   { name: 'Usk green', colour: 0x0f3a26, metallic: 1, price: 140 },

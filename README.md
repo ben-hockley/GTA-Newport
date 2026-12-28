@@ -2,9 +2,9 @@
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0540e768-ad65-49ea-8909-69572df93f6b" />
 
-A GTA-style free-roam game set in the Welsh city of Newport. It runs in the browser.
+A GTA-style free-roam game set in Port City, a made-up version of Newport in Wales. It runs in the browser.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Newport, take a car for a drive, parked or not, shoot, throw petrol bombs and take cover, and spend money in shops, garages and three safehouses. The city centre is built: High Street, Commercial Street, Friars Walk and John Frost Square, with a car park, a way over the roofs, Newport Market and Newport Arcade to walk through, and buildings from the real city such as the Westgate Hotel, Murenger House, Alacrity House and the steps and glass roof of Friars Walk on Kingsway. Bronze Chartists stand in Westgate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Newport Castle, Newport Bridge and the Steel Wave stand around it, and two underpasses cross below Old Green. The station has four platforms, two round halls with a bridge between them that you can walk through, the orange footbridge to Devon Place, a taxi rank with cabs to take and the terraces behind the tracks. Trains do not run yet. Along the river stand the Riverfront theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rodney Parade, where you can walk on to the pitch and up into the stands. George Street Bridge, with its concrete towers and fans of cables, leads to Maindee: shops along Chepstow Road, terraces that climb the hill to the turquoise baths and St John's church, the Lysaght Institute, allotments and lock-up garages. In the north-east, Caerleon has its Roman amphitheatre, barracks, museum and High Street, and Celtic Manor stands on its hill with a hotel, a view over the whole city and a golf course with buggies to drive. In the south are Pill, Alexandra Docks and the Transporter Bridge. West of the centre, Stow Hill climbs past old houses to St Woolos Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are the Royal Gwent Hospital and Belle Vue Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. In the south-east, Spytty has the Newport Velodrome, whose banked track you can lap in a car, a stadium and a retail park with a car park for stunts. Behind it stands the Llanwern steelworks: drive through the strip mill, climb the blast furnace, or take the old conveyor flat out and jump over Queen's Way. South of them lie the levels, with their ditches, reeds and pylons. In the south-west, Tredegar House stands in its park with a lake, stables and walled gardens, whose hedges and gates a car can break. Around it are the winding terraces of Duffryn, a school in its holidays, a business park beside the motorway and, up the hill, the Gaer with its shops and the houses of Ridgeway. The other parts of the city have hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
+The project has only just started: at the moment you can walk, run, climb and swim around Port City, take a car for a drive, parked or not, shoot, throw petrol bombs and take cover, and spend money in shops, garages and three safehouses. The city centre is built: High Street, Commercial Street, Buyers Walk and John Frost Square, with a car park, a way over the roofs, Port City Market and Port City Arcade to walk through, and buildings from the real city such as the Wastegate Hotel, Ye Olde Money Launderer, Alacrity House and the steps and glass roof of Buyers Walk on Kingsway. Bronze Chartists stand in Wastegate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Port City Castle, Port City Bridge and the Steel Wave stand around it, and two underpasses cross below Old Greed. The station has four platforms, two round halls with a bridge between them that you can walk through, the orange footbridge to Devon Place, a taxi rank with cabs to take and the terraces behind the tracks. Trains do not run yet. Along the river stand the Riverside Theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rowdy Parade, where you can walk on to the pitch and up into the stands. George Street Bridge, with its concrete towers and fans of cables, leads to Mayday: shops along Chepstow Road, terraces that climb the hill to the turquoise baths and St John's church, the Lysaght Institute, allotments and lock-up garages. In the north-east, Caerlegion has its Roman amphitheatre, barracks, museum and High Street, and Gaelic Manor stands on its hill with a hotel, a view over the whole city and a golf course with buggies to drive. In the south are Pill, Port City Docks and the Transporter Bridge. West of the centre, Stow Drive climbs past old houses to Port City Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are Port City Hospital and Port City Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. In the south-east, Spitty has the Port City Velodrome, whose banked track you can lap in a car, a stadium and a retail park with a car park for stunts. Behind it stands the Llanburn steelworks: drive through the strip mill, climb the blast furnace, or take the old conveyor flat out and jump over Queen's Way. South of them lie the levels, with their ditches, reeds and pylons. In the south-west, Treadagain House stands in its park with a lake, stables and walled gardens, whose hedges and gates a car can break. Around it are the winding terraces of Duffryn, a school in its holidays, a business park beside the motorway and, up the hill, the Gaer with its shops and the houses of Ridgeway. The other parts of the city have hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. There is a minimap and a pause screen with the whole map.
 
 ## Run the latest version
 
@@ -38,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. Pictures from around the city take turns, in a new order each time, while the game loads. Then you should see your character from behind, on the pavement at the Old Green roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. Pictures from around the city take turns, in a new order each time, while the game loads. Then you should see your character from behind, on the pavement at the Old Greed roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -62,7 +62,7 @@ To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol c
 
 To try the shops with money in your pocket, open <http://localhost:5173/?money=5000>.
 
-To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Newport in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Port City in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
 
@@ -150,19 +150,19 @@ You start with £250 and your fists. Your money and your health, out of 100, are
 - **Money** lies where people have died, and here and there in quiet corners, new every day. With a weapon in your pocket you can also rob the till of a clothes shop. The police hear of it, and the shop stays shut for a day.
 - **Bang to Rights** sells weapons, rounds and stab vests, on Commercial Street, Chepstow Road and Cardiff Road. Look for the black front, the guns behind bars and the big yellow pistol over the pavement. The list shows what type each weapon is.
 - **Clothes** are at Northwharf on Bridge Street, and Velvet Attic on Commercial Road and Chepstow Road. You see them on you before you pay.
-- **Dragon Resprays** paints and repairs your car, and the police stop looking for you if none of them has just seen you. One is in the yard east of Commercial Street, and one on Wharf Road in Maindee. Drive into the light and press E.
+- **Dragon Resprays** paints and repairs your car, and the police stop looking for you if none of them has just seen you. One is in the yard east of Commercial Street, and one on Wharf Road in Mayday. Drive into the light and press E.
 - **The lock-up garage** behind Wharf Road keeps four cars, with their colour and every dent.
-- **Safehouses:** a flat at Old Green, a terraced house on Cardiff Road by Belle Vue Park, and a suite at Celtic Manor. Sleep there until morning or evening, or change clothes. Sleep brings back all your health at once. Without it, your health climbs back to 100 by itself, starting 7 seconds after you were last hurt.
+- **Safehouses:** a flat at Old Greed, a terraced house on Cardiff Road by Port City Park, and a suite at Gaelic Manor. Sleep there until morning or evening, or change clothes. Sleep brings back all your health at once. Without it, your health climbs back to 100 by itself, starting 7 seconds after you were last hurt.
 
 The game does not save anything yet: closing the page loses your money, clothes and cars.
 
 Weapons are a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars dent, smoke, burn and explode. Get away from one that is on fire.
 
-People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Alexandra Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. Up to two stars, officers have batons and stun guns. From three stars some have guns, and road blocks with spikes stand on your way. A helicopter comes at four stars, and the bridges close at five. An arrest costs you a fine and all your weapons, and you are let go in Westgate Square.
+People who see you commit a crime call the police after a few seconds, unless you stop them. Then stars appear at the top right, and a blue circle on the minimap shows where the police look for you. Leave the circle and stay out of sight until the stars are gone. The more you do, the more stars you get, up to six. Port City Docks are private: a guard who sees you there tells you to leave, and calls the police if you are still there 20 seconds later. Up to two stars, officers have batons and stun guns. From three stars some have guns, and road blocks with spikes stand on your way. A helicopter comes at four stars, and the bridges close at five. An arrest costs you a fine and all your weapons, and you are let go in Wastegate Square.
 
 People talk: walk up to someone in the street, run into them or take their car to hear what they think. What they say is also written at the bottom of the screen. To turn that off, or to change the volume of voices, press Esc and open the settings.
 
-If you die, you wake up outside the Royal Gwent Hospital four seconds later and £50 poorer.
+If you die, you wake up outside Port City Hospital four seconds later and £50 poorer.
 
 Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
@@ -202,23 +202,23 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/centre.md](docs/centre.md) explains how the city centre is laid out and how to change it: edit `data/districts/centre/plan.json`, then run `node tools/districts/build.ts centre`. [docs/districts.md](docs/districts.md) explains how to add another district.
 
-[docs/riverfront.md](docs/riverfront.md) does the same for the riverfront, Clarence Place and Rodney Parade.
+[docs/riverfront.md](docs/riverfront.md) does the same for the riverfront, Clarence Place and Rowdy Parade.
 
-[docs/maindee.md](docs/maindee.md) describes Maindee and George Street Bridge.
+[docs/maindee.md](docs/maindee.md) describes Mayday and George Street Bridge.
 
 [docs/station.md](docs/station.md) describes the station, its surroundings, and where trains stop.
 
 [docs/transporter.md](docs/transporter.md) explains the Transporter Bridge: how its gondola runs, and how to draw thin steel that does not flicker.
 
-[docs/celtic.md](docs/celtic.md) describes Celtic Manor and its golf course, and how to lay grass on a slope.
+[docs/celtic.md](docs/celtic.md) describes Gaelic Manor and its golf course, and how to lay grass on a slope.
 
-[docs/caerleon.md](docs/caerleon.md) describes Caerleon, its Roman remains and its High Street, and how to change a house there.
+[docs/caerleon.md](docs/caerleon.md) describes Caerlegion, its Roman remains and its High Street, and how to change a house there.
 
-[docs/tredegar.md](docs/tredegar.md) describes Tredegar House, its gardens and the western suburbs.
+[docs/tredegar.md](docs/tredegar.md) describes Treadagain House, its gardens and the western suburbs.
 
-[docs/spytty.md](docs/spytty.md) describes Spytty, the Velodrome, the steelworks and the levels.
+[docs/spytty.md](docs/spytty.md) describes Spitty, the Velodrome, the steelworks and the levels.
 
-[docs/stowhill.md](docs/stowhill.md) describes Stow Hill, the Civic Centre, the Royal Gwent Hospital and Belle Vue Park, with the short cuts between them.
+[docs/stowhill.md](docs/stowhill.md) describes Stow Drive, the Civic Centre, Port City Hospital and Port City Park, with the short cuts between them.
 
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 
