@@ -109,6 +109,54 @@ export interface Vehicle extends Drivable, Transform {
   applyWheel(index: number, object: Object3D, alpha: number): void;
 }
 
+/** How a vehicle is painted, as plain data. */
+export interface VehiclePaint {
+  /** An sRGB hex number. */
+  readonly colour: number;
+  /** 0 is a plain colour and 1 a metallic one. */
+  readonly metallic: number;
+  /** 0 is freshly washed and 1 has not been washed for months. */
+  readonly dirt: number;
+  /** Which number plate it has. */
+  readonly plate: number;
+  /** Front doors whose window was broken to get in or to shoot. */
+  readonly smashed: readonly string[];
+}
+
+/** What has happened to a vehicle, as plain data. */
+export interface VehicleWear {
+  /** 0 to 1000. */
+  readonly health: number;
+  readonly soot: number;
+  /** Millimetres that each point of its metal has moved. Empty if none has. */
+  readonly dents: readonly number[];
+  /** 1 is cracked and 2 gone. */
+  readonly panes: Readonly<Record<string, number>>;
+  /** Broken ones. */
+  readonly lamps: readonly boolean[];
+  readonly flat: readonly boolean[];
+  readonly bend: number;
+  /** Doors, lids and bumpers that have come off, and those that do not shut any more. */
+  readonly lost: readonly string[];
+  readonly loose: readonly string[];
+}
+
+/** All that is needed to make the same vehicle again. It can be saved. */
+export interface VehicleState {
+  readonly model: string;
+  readonly paint: VehiclePaint | undefined;
+  readonly wear: VehicleWear | undefined;
+}
+
+/** Health at which a vehicle burns, and will soon explode. */
+export const BURNS_BELOW = 100;
+
+/** Reads and writes one side of a vehicle's state. A new vehicle may be written to at once. */
+export interface VehicleRecorder<T> {
+  read(vehicle: Vehicle): T | undefined;
+  write(vehicle: Vehicle, state: T): void;
+}
+
 export interface VehicleSource {
   /** Every model there is. */
   readonly models: readonly string[];
@@ -141,6 +189,11 @@ class Vehicles implements VehicleSource {
    */
   repair: (vehicle: Vehicle) => void = () => undefined;
 
+  /** Set by `src/vehicles/visual/`. */
+  painter: VehicleRecorder<VehiclePaint> | undefined;
+  /** Set by `src/vehicles/damage/`. */
+  recorder: VehicleRecorder<VehicleWear> | undefined;
+
   /**
    * Set by `src/vehicles/interaction/`. Throws whoever rides a motorbike off it with this velocity, in m/s, and lets the
    * bike fall. Does nothing to vehicles that people sit inside.
@@ -166,6 +219,19 @@ class Vehicles implements VehicleSource {
 
   of(entity: EntityId): Vehicle | undefined {
     return this.#source?.of(entity);
+  }
+
+  /** Its model, colour and damage, for a garage or a saved game. */
+  describe(vehicle: Vehicle): VehicleState {
+    return { model: vehicle.model, paint: this.painter?.read(vehicle), wear: this.recorder?.read(vehicle) };
+  }
+
+  /** Makes a vehicle as `describe` found it. */
+  recreate({ model, paint, wear }: VehicleState, road: Readonly<Vec3>, heading: number): Vehicle {
+    const vehicle = this.spawn(model, road, heading);
+    if (paint) this.painter?.write(vehicle, paint);
+    if (wear) this.recorder?.write(vehicle, wear);
+    return vehicle;
   }
 
   #provided(): VehicleSource {

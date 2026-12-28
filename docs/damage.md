@@ -22,7 +22,7 @@ world.events.emit('explosion', { position, radius: 8, damage: 320, source });
 ```
 
 - A vehicle is `damageable` from the fixed step after it is spawned. It has 1000 points of health. `amount` is what the hit would do to a person, and each kind of harm is scaled in `rules.ts`.
-- `vehicles.repair` puts everything back exactly as it was built. That includes parts on the road, the shape for physics and the handling. A garage (#40) needs only this call.
+- `vehicles.repair` puts everything back exactly as it was built. That includes parts on the road, the shape for physics and the handling. The respray garages call it. `vehicles.describe` reads the damage as plain data, and `vehicles.recreate` makes a car with it: see [economy.md](economy.md).
 - `wrecked` is true once it has exploded. Nobody can get in. The event `death` is emitted for its entity.
 - Emit `explosion` for any blast. It hurts and throws people, moves things, sets off vehicles, and is drawn, heard and felt. A wall in between takes most of it away. Crimes are reported if the player did it.
 - Whoever sits in a vehicle is hurt by hard crashes, and by bullets that pass close to their seat.

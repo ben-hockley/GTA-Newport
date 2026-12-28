@@ -5,14 +5,17 @@
  *     if (wallet.spend(350)) armoury.give('shotgun', 14);
  *     wallet.charge(50);   // Takes what there is, up to £50.
  *
- * Every change is told as `moneyChanged`.
+ * Every change is told as `moneyChanged`. docs/economy.md says where money comes from and goes.
  */
 import type { EventBus } from './events.ts';
 
-/** What the player begins with, until there is a way to earn some (#40). */
+/** What the player begins with. */
 const START = 250;
+/** Nobody can carry more. Whole pounds stay exact up to here. */
+export const MOST = 999_999_999;
 
-const whole = (pounds: number): number => Math.max(0, Math.round(pounds));
+/** From nothing up to `MOST`. What is not a number is nothing. */
+const whole = (pounds: number): number => (Number.isNaN(pounds) ? 0 : Math.min(MOST, Math.max(0, Math.round(pounds))));
 
 export class Wallet {
   #balance = START;
@@ -32,11 +35,12 @@ export class Wallet {
   }
 
   earn(pounds: number): void {
-    this.#set(this.#balance + whole(pounds));
+    this.#set(whole(this.#balance + whole(pounds)));
   }
 
-  /** Returns false, and takes nothing, if there is not enough. */
+  /** Returns false, and takes nothing, if there is not enough. A price that is not a number cannot be paid. */
   spend(pounds: number): boolean {
+    if (Number.isNaN(pounds) || pounds > this.#balance) return false;
     const price = whole(pounds);
     if (price > this.#balance) return false;
     this.#set(this.#balance - price);
@@ -48,6 +52,11 @@ export class Wallet {
     const taken = Math.min(this.#balance, whole(pounds));
     this.#set(this.#balance - taken);
     return taken;
+  }
+
+  /** For a saved game: from now on there is this much. */
+  restore(balance: number): void {
+    this.#set(whole(balance));
   }
 
   #set(balance: number): void {

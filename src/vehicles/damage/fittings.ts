@@ -261,6 +261,19 @@ export class Fittings {
     }
   }
 
+  describe(): { lost: LoosePart[]; loose: LoosePart[] } {
+    return { lost: LOOSE.filter((part) => this.off[part] !== undefined), loose: [...this.#loose.keys()] };
+  }
+
+  /** Takes off and loosens what `describe` has named. Parts that have come off are gone. */
+  wear(lost: readonly string[], loose: readonly string[]): void {
+    this.restore();
+    for (const { part } of this.#places) {
+      if (lost.includes(part)) this.off[part] = null;
+      else if (loose.includes(part)) this.#loose.set(part, { open: 0.035, speed: 0 });
+    }
+  }
+
   /** All back on. */
   restore(): void {
     this.#scrap.clear(this);

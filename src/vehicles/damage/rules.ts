@@ -1,10 +1,11 @@
 /** The numbers behind damage. No state. */
+import { BURNS_BELOW } from '../../engine/vehicles.ts';
 import type { Handling } from '../physics/handling.ts';
 import { LOOKS, type LoosePart, type ModelName, OPENING, BUMPERS } from '../visual/catalogue.ts';
 
 export const FULL = 1000;
 /** Health below which it smokes, then runs badly under dark smoke, and then burns until it explodes. */
-export const STAGES = { smokes: 450, fails: 250, burns: 100 } as const;
+export const STAGES = { smokes: 450, fails: 250, burns: BURNS_BELOW } as const;
 /** Points a second that its own fire takes. */
 export const BURNING = 14;
 /** The blast of an exploding vehicle. */
