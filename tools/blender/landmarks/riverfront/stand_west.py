@@ -5,6 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from badges import badge, crest  # noqa: E402
+from letters import write  # noqa: E402
 from stadium import *  # noqa: E402, F403
 
 MIDDLE, LONG = 8.0, 78.0
@@ -18,6 +20,8 @@ EAVE, RIDGE_Y, RIDGE_X = 8.3, 13.0, -47.0
 EAVE_X = (-38.2, -55.0)
 ROOF = "corrugated-steel #8b9092"
 TIN = "corrugated-steel #30353a"
+BOARD = "painted-metal #17181b"
+PAINT = "light-sign #f4f2ec"
 BOARDING = "painted-metal #3a4038"
 GAPS = [(z - 0.55, z + 0.55) for z in (-20, -6, 8, 22, 36)]
 
@@ -70,7 +74,10 @@ def shape(m: Model) -> None:
         m.box(BRICK, -h, h, FOOT, 3.0, -0.3, 0.12, skip="kb")
         m.box(TIN, -h, h, 3.0, EAVE, -0.2, 0.0, skip="kb")
         if not m.far:
-            m.text(AMBER, "RODNEY PARADE", 2.0, 0, 4.8, 0.02, 0.1)
+            m.box(BOARD, -13.5, 13.5, 4.1, 7.5, 0.0, 0.08, skip="k")
+            write(m, PAINT, "ROWDY PARADE", 1.7, 0, 4.95, 0.08, 0.08)
+            crest(m, -17.4, 5.8, 0.1, 3.6)
+            badge(m, 17.4, 5.8, 0.1, 3.5)
             for x in spread(8, LONG):
                 m.box(AMBER, x - 1.0, x + 1.0, FOOT, 2.4, 0.1, 0.18, skip="kb")
                 m.box(DARK, x - 0.85, x + 0.85, FOOT, 2.2, 0.16, 0.2, skip="kb")
@@ -83,6 +90,16 @@ def shape(m: Model) -> None:
             m.bar(BLACK, (-39.45, EAVE - 1.2, z), (-41.4, EAVE + 1.0, z), 0.12, caps=False)
             m.bar(BLACK, (-39.45, EAVE + 0.1, z), (BACK, EAVE + 0.1, z), 0.16, 0.24, caps=False)
     m.box(BLACK, EAVE_X[0] - 0.1, EAVE_X[0] + 0.12, EAVE - 0.55, EAVE + 0.06, Z0 - 1.6, Z1 + 1.6)
+    # The name in white on a dark board above the seats, and the clubs beside it.
+    with m.at(EAVE_X[0] + 0.12, 0, MIDDLE, 90):
+        m.box(BOARD, -11.5, 11.5, EAVE - 0.85, EAVE + 1.15, -0.1, 0.1)
+        if m.far:
+            m.box(PAINT, -7.6, 7.6, EAVE - 0.2, EAVE + 0.5, 0.09, 0.12, skip="k")
+        else:
+            write(m, PAINT, "ROWDY PARADE", 1.15, 0, EAVE - 0.42, 0.1, 0.05)
+        m.box(AMBER, -11.4, -9.2, EAVE - 0.85, EAVE + 1.15, 0.08, 0.12, skip="k")
+        crest(m, -10.3, EAVE + 0.15, 0.14, 1.95)
+        badge(m, 10.3, EAVE + 0.15, 0.12, 1.95)
     roof(m, ROOF)
     m.box(BLACK, RIDGE_X - 0.18, RIDGE_X + 0.18, RIDGE_Y - 0.04, RIDGE_Y + 0.12, Z0 + 7.4, Z1 - 7.4, skip="b")
     if not m.far:
@@ -93,7 +110,7 @@ def shape(m: Model) -> None:
 
             with m.tilted(Matrix.Rotation(-(math.pi / 2 - lean), 4, "X")):
                 m.box(AMBER, -13.5, 13.5, -1.9, 1.9, 0.03, 0.07, skip="k")
-                m.text(BLACK, "CASNEWYDD", 2.4, 0, -1.15, 0.07, 0.03)
+                m.text(BLACK, "WYVERNS", 2.4, 0, -1.15, 0.07, 0.03)
         for z in (Z0 + 8, MIDDLE, Z1 - 8):
             m.box("light-sign #fff1d6", -44.2, -43.9, EAVE + 1.4, EAVE + 1.46, z - 0.7, z + 0.7, skip="t")
     for z in (-26, -4, 18, 42):

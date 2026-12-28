@@ -180,6 +180,7 @@
           "parts.py",
           "stair_solid.py",
           "fronts.py",
+          "letters.py",
           "street.py"
         ]
       },
@@ -190,20 +191,20 @@
       "keepUvs": true,
       "lods": [
         { "triangles": 29000 },
-        { "triangles": 11000 },
+        { "triangles": 13000 },
         { "triangles": 2500 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/friars-walk.glb",
       "built": {
-        "key": "90ea3f315f97b069e2bd4a9dfda626c3272ad88ea05592566b722f82f22a1da1",
-        "triangles": [25673, 9948, 1742],
+        "key": "dd24400a00cd47ccc9b49ee8df3149285a06aeb020d2712a3be68eeedd5b994f",
+        "triangles": [26942, 12860, 1898],
         "files": [
           {
             "path": "assets/landmarks/centre/friars-walk.glb",
-            "bytes": 882984,
-            "sha256": "60dbe5dc7a2df2556ee5c34e7a5b96c26bcd2b50da0551aa98ef9c58faffdca2"
+            "bytes": 935668,
+            "sha256": "488eba99cced1b350c0e827cfb8545c503a5e1a9ea5bcc3d513119152c40dad3"
           }
         ]
       }
@@ -250,6 +251,44 @@
             "path": "assets/landmarks/centre/gothic-row.glb",
             "bytes": 897536,
             "sha256": "5814ae992c5f98bb4251117d6c32d1b69be18c028565b7a5e67b320efa15dd07"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark-le-puke",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/le_puke.py",
+        "modules": [
+          "parts.py",
+          "fronts.py",
+          "letters.py",
+          "street.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [10.8, 15.9, 13.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 4500 },
+        { "triangles": 2300 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/centre/le-puke.glb",
+      "built": {
+        "key": "7e28af0864b21cd48ec425dbf776bac2da2339f09ec54288e05964921e29289c",
+        "triangles": [4326, 2242, 286],
+        "files": [
+          {
+            "path": "assets/landmarks/centre/le-puke.glb",
+            "bytes": 178300,
+            "sha256": "95497b91d94bf67d7402e84e9ba51de36cd5a552225e7ad39d620365eb60c60f"
           }
         ]
       }
@@ -317,13 +356,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/market.glb",
       "built": {
-        "key": "88cf787ee6ca177c1e604792775a60efa231fe1cecb96999fbc459a835f5b3c6",
-        "triangles": [56629, 12147, 1266],
+        "key": "599bdea7a18370305fa492504a6d4d249f5d14c3189b825f22f30d93b2376c41",
+        "triangles": [56302, 12052, 1266],
         "files": [
           {
             "path": "assets/landmarks/centre/market.glb",
-            "bytes": 1636688,
-            "sha256": "3cac180c34400679e51bedcd066c4788a134f5ba2f5fdd190bd118bfd4c65a65"
+            "bytes": 1629388,
+            "sha256": "8319c08f247b81958696a3aa4eb11c1676826cbb7178619ec47882c134a38d77"
           }
         ]
       }
@@ -358,13 +397,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/market-front.glb",
       "built": {
-        "key": "8b133bd9a8a02bc4137ef8b6fb0c2de1e4deec220fc293e4a42148b271ec4e63",
-        "triangles": [8765, 2822, 414],
+        "key": "179c563dc5e8e924f4bce2f9de32e97eb975838dae364be5b8fb78877a1a7b85",
+        "triangles": [8428, 2733, 414],
         "files": [
           {
             "path": "assets/landmarks/centre/market-front.glb",
-            "bytes": 290336,
-            "sha256": "cc328b4f10e8fd723798bf4633c03837d3f4066dfcd1d26cca6b168c1bd2f1d1"
+            "bytes": 282612,
+            "sha256": "974e9689ddadb944a8107b5448104c742faffacfb8ceba35b2707b20ebba41cb"
           }
         ]
       }
@@ -430,13 +469,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/morgan.glb",
       "built": {
-        "key": "2e882b6b0cbd58e9eb97ff74bd983ff797d8ac865e5cb99647377b7f44675288",
-        "triangles": [12402, 3291, 930],
+        "key": "43ec36bb86db2e4d98037d19d83c3ad0eb60de0d046fbc98d673bb48d3e580df",
+        "triangles": [12400, 3291, 930],
         "files": [
           {
             "path": "assets/landmarks/centre/morgan.glb",
-            "bytes": 295180,
-            "sha256": "12f2b50042368e0f29eb0be8c7728007d50afd682fa30ef353ab0323c1f3feee"
+            "bytes": 295284,
+            "sha256": "d8f98bfca5f7a109c1807705dd2ac764539ef9a64720faba03d53640d66ec927"
           }
         ]
       }
@@ -450,6 +489,7 @@
         "modules": [
           "parts.py",
           "fronts.py",
+          "letters.py",
           "street.py"
         ]
       },
@@ -459,21 +499,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 4500 },
-        { "triangles": 2000 },
+        { "triangles": 5200 },
+        { "triangles": 2200 },
         { "triangles": 500 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/murenger.glb",
       "built": {
-        "key": "726faa271851f144cc7ed7627f7f3de546cd5ce1ccdeb3a3a95d7142315f846e",
-        "triangles": [3562, 1327, 332],
+        "key": "db00358d2eedbba6871f6126a4d7de8ccfe8e4b4c27bf0ea168b4abf624f9f6f",
+        "triangles": [4840, 2087, 362],
         "files": [
           {
             "path": "assets/landmarks/centre/murenger.glb",
-            "bytes": 149928,
-            "sha256": "0aa5e5e4ae7e6b1778c4a3c9962277d12bbeb668df3e3d2a6a5eaa63c50d6dd5"
+            "bytes": 201324,
+            "sha256": "e1175ce987904dbfaec83ba007a90edfb3e9163ff0eff44ad5a72ee61908d111"
           }
         ]
       }
@@ -508,13 +548,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/newport-arcade.glb",
       "built": {
-        "key": "d0ff54c6b16b742c34e6d9ced80da244135149f61cb03fa5d2e45bf6735bbc59",
-        "triangles": [35770, 9250, 1068],
+        "key": "74c83e47af355a16f71630241478d687f14ab19d74ea838575135eb12ea446c4",
+        "triangles": [35800, 9232, 1068],
         "files": [
           {
             "path": "assets/landmarks/centre/newport-arcade.glb",
-            "bytes": 1018112,
-            "sha256": "8395741f7457950b6ad74684fbf3ca7c546acfe8faac607622e744863c7044a0"
+            "bytes": 1018572,
+            "sha256": "2cb31097a611047b8e17d061729329641a636699f65153d9932a9a940658f088"
           }
         ]
       }
@@ -581,13 +621,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/station.glb",
       "built": {
-        "key": "a64c7d382543b852a80eabc068e9bdd511157b34be7e7f2a36bb6693ba169a61",
-        "triangles": [53196, 16484, 2236],
+        "key": "19021bb4d881974b61e96c94dff6b7bd2a685f2ee593d25eb2d2cbea90ab80f2",
+        "triangles": [52912, 16400, 2236],
         "files": [
           {
             "path": "assets/landmarks/centre/station.glb",
-            "bytes": 1376060,
-            "sha256": "e1b31ad75ee7168ccb037e02b121587e29ab5330707a67967988b7c992de37bd"
+            "bytes": 1366240,
+            "sha256": "3feee311dfe132a85a7b0f186b1294dbee10048ec7301c57a9d854138418b6dd"
           }
         ]
       }
@@ -644,20 +684,20 @@
       "keepUvs": true,
       "lods": [
         { "triangles": 3000 },
-        { "triangles": 1500 },
-        { "triangles": 600 }
+        { "triangles": 1600 },
+        { "triangles": 700 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/town-mural.glb",
       "built": {
-        "key": "e77d76a40dbbf7c900ca6f281accc8db62437bad2b56a81e4f51c6a185442e16",
-        "triangles": [2460, 1475, 563],
+        "key": "99063c15895a8b027eb5bc333bce719e79eaddd600647dcc12bc6ed47866f9ab",
+        "triangles": [2679, 1521, 609],
         "files": [
           {
             "path": "assets/landmarks/centre/town-mural.glb",
-            "bytes": 108104,
-            "sha256": "5b14b6571c39825ab1d905316ba7991726e02011de786f726f97419f80b6f3aa"
+            "bytes": 113096,
+            "sha256": "49f6a018781e5b8e897db3effbda80825eed21fb6d25efcc71dd80c4d42251cf"
           }
         ]
       }
@@ -790,11 +830,11 @@
           },
           "signs": [
             [
-              "OLD GREEN",
+              "OLD GREED",
               "Y BONT · THE BRIDGE"
             ],
             [
-              "OLD GREEN",
+              "OLD GREED",
               "Y CASTELL · THE CASTLE"
             ]
           ],
@@ -816,13 +856,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-bridge.glb",
       "built": {
-        "key": "3fe1bd8b8f544d5032d0eab756e1bc6fbad351275637ba0393d9740d531214ad",
-        "triangles": [5889, 1832, 1388],
+        "key": "666c0c41da861c74a1b3998a2117158a7fdf933a468afa5b319eb018d30e1d86",
+        "triangles": [5917, 1832, 1388],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-bridge.glb",
-            "bytes": 150140,
-            "sha256": "f1462b62e6ab9da9451a93ec9a7df7838385954456c14ba49ef1e884516f9b0f"
+            "bytes": 150728,
+            "sha256": "d2fe16f794d9ffa865608e4af69a12a8b0ce2cc698f1001b605120d3ec9d45b8"
           }
         ]
       }
@@ -922,11 +962,11 @@
           },
           "signs": [
             [
-              "OLD GREEN",
+              "OLD GREED",
               "Y CASTELL · THE CASTLE"
             ],
             [
-              "OLD GREEN",
+              "OLD GREED",
               "YR ORSAF · THE STATION"
             ]
           ],
@@ -947,13 +987,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-station.glb",
       "built": {
-        "key": "48a6052e83e18c51e5e07b7c74868d0f20b9521f7c4caae18caf89eec6458e26",
-        "triangles": [4868, 1928, 1416],
+        "key": "bde50267c4735618c3ecb37710aa3baebe37cf9470cff5d47f643d7beb0a3bf1",
+        "triangles": [4896, 1928, 1416],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-station.glb",
-            "bytes": 132196,
-            "sha256": "d6fcf70ba5414abc342127374e941b595275a6c7046dee16b4153a403cd1bc84"
+            "bytes": 132468,
+            "sha256": "3584aa63e8b8ace1a7effce9cb35e9f8f58f536ef7a5ab64036efbae7ff56096"
           }
         ]
       }
@@ -985,13 +1025,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/westgate-buildings.glb",
       "built": {
-        "key": "ffc44d1a6b09c8b9206028dd2719d9e8fedd6f13498e2b1b028db8a15ef831cc",
-        "triangles": [15980, 4078, 771],
+        "key": "f20d038a05d779b47076f622cadd7eb878f3f8c9976b72201ad3b44b0f4cf528",
+        "triangles": [16013, 4089, 771],
         "files": [
           {
             "path": "assets/landmarks/centre/westgate-buildings.glb",
-            "bytes": 481988,
-            "sha256": "2583a5f0d0ec240c90274590c5df01c775a05e767c17e294e1c7cfd8c2581929"
+            "bytes": 482808,
+            "sha256": "a2b85d1deee9ecdceef14031b0c9bce5ae2c4f2f12af7b34556b6ce7b229b430"
           }
         ]
       }
@@ -1022,13 +1062,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/westgate-hotel.glb",
       "built": {
-        "key": "49b8fa8a520f4db408e7bd30cd7090d49c7c4bd7e02055027ba8429fae454deb",
-        "triangles": [26041, 7101, 807],
+        "key": "af7374e93b49fe36f7c852470bd39207c4b11f59de932a17f4e90a560fad8f16",
+        "triangles": [26074, 7112, 807],
         "files": [
           {
             "path": "assets/landmarks/centre/westgate-hotel.glb",
-            "bytes": 794524,
-            "sha256": "9a38b75d3a5b306a6c1ca0d15a796fdaf9d2a07c5d4cd9ac529b33fb67385c6b"
+            "bytes": 795496,
+            "sha256": "0dfe7a08cd570ed6fb3b28f385e423f5f603570e66946a70b99503d52259eba6"
           }
         ]
       }

@@ -244,7 +244,7 @@ def end(m: Model, sign: bool) -> None:
                     m.frame(SILL, arch(x, 0.35, 2 * half, 3.75, half, 5), 0.24, -0.02, 0.07, sill=False)
             m.box(SILL, -w - 0.15, w + 0.15, top + 1.5, top + 1.72, -0.4, 0.18)
             m.box(SILL, -w, w, top - 0.3, top - 0.05, -0.1, 0.12, skip="k")
-            m.text(DARK, "CELTIC MANOR", 1.0, 0, top + 0.22, 0.0, 0.12)
+            m.text(DARK, "GAELIC MANOR", 1.0, 0, top + 0.22, 0.0, 0.12)
         for s, turn in ((-1, -90), (1, 90)):
             with m.at(s * w, 0, out / 2, turn):
                 m.panel(STONE, rect(-out / 2, out / 2, FOOT - 1.5, top + 1.5))

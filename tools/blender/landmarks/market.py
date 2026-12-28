@@ -137,7 +137,7 @@ def tower(m: Model) -> None:
             quoins(m, PALE, side * t, 0, top, -side)
         if not m.far:
             m.box(BLUE, -2.75, 2.75, DOOR_HIGH + 0.38, DOOR_HIGH + 1.06, 0.1, 0.2, skip="k")
-            m.text(SIGN, "NEWPORT MARKET", 0.42, 0, DOOR_HIGH + 0.51, 0.2, 0.04)
+            m.text(SIGN, "PORT CITY MARKET", 0.38, 0, DOOR_HIGH + 0.51, 0.2, 0.04)
     # The tower stands a little forward of the wings.
     for side in (-1, 1):
         x0, x1 = sorted((side * t, side * (t - 0.3)))
@@ -385,7 +385,7 @@ def end_wall(m: Model) -> None:
         if not m.far:
             for hole in (*doors, fan):
                 m.frame(PALE, hole, 0.22, -0.02, 0.08, sill=hole is fan)
-            m.text(SIGN, "NEWPORT MARKET · MARCHNAD CASNEWYDD", 0.42, 0, 4.42, 0.02, 0.05)
+            m.text(SIGN, "PORT CITY MARKET · Y FARCHNAD", 0.42, 0, 4.42, 0.02, 0.05)
         # Panes in rays, like a rising sun.
         rays, rings = (14, 4) if m.near else (10, 2)
         z = -0.2

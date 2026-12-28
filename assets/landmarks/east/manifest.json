@@ -33,7 +33,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-fence.glb",
       "built": {
-        "key": "ab08b49853bca7ce15cdd59a5582028bcb6a839e6cd850c374ed33c61bb7851e",
+        "key": "43e91ca963eb3bd18372f2fdba185496b19776b2286d2eebcda1c75392dbc258",
         "triangles": [562, 202, 10],
         "files": [
           {
@@ -77,13 +77,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-grandstand.glb",
       "built": {
-        "key": "f123cb7048dd6fd13cc0472e0093b3941adb4376b164503ad83b6bdc10905b54",
-        "triangles": [16199, 1856, 182],
+        "key": "8d92bf8445ba36004b0bf257f00209a902fe055cc3b40322dd96cca1872f3de4",
+        "triangles": [15852, 1765, 182],
         "files": [
           {
             "path": "assets/landmarks/east/athletics-grandstand.glb",
-            "bytes": 464200,
-            "sha256": "5ea88740c94336b97cf6eef12dfb632b6a3b658136830d7af91d2762690815e7"
+            "bytes": 456556,
+            "sha256": "4bb4cfef1d84c89e64874d398a7eade20d590cec5d33c47df35b20d29c0e4aaa"
           }
         ]
       }
@@ -121,7 +121,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-ground.glb",
       "built": {
-        "key": "a29d0c3c943d5359b183d713f30764c6be5c68ffdb809c6d1ad5d871a278b644",
+        "key": "58422efb98b641de402f8061308492021865ce0d2d74f7c68f2af7a29d080b60",
         "triangles": [1974, 1038, 36],
         "files": [
           {
@@ -165,7 +165,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-mast.glb",
       "built": {
-        "key": "ab63e3c4fc27f6ea23f09f95ff95fd0487239d1291ca899e36391b079ef52cb2",
+        "key": "e6fd3b6f186cdd65a3f209818f34558051590242ab6589973d61cd29678a236f",
         "triangles": [1330, 754, 222],
         "files": [
           {
@@ -209,13 +209,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/athletics-terrace.glb",
       "built": {
-        "key": "8220beac1ad2fb3720d20fb010195eb8866a0518c7a9b1f3b16e6d8dd3d30c05",
-        "triangles": [5220, 710, 36],
+        "key": "87d19363e61bf51f8a8a86ff818ad22df2131b7d9adaced234055ba79f247ae5",
+        "triangles": [5193, 710, 36],
         "files": [
           {
             "path": "assets/landmarks/east/athletics-terrace.glb",
-            "bytes": 123108,
-            "sha256": "6d034c7db06bfb590042d75ce1b8404861548def40324d5a5b135f6d23a2f557"
+            "bytes": 122628,
+            "sha256": "dae64673931fc9f32e4615a9a6f3f5d7bb3f68e58d4567821d7ec105ebaf9c61"
           }
         ]
       }
@@ -253,7 +253,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/chimney.glb",
       "built": {
-        "key": "3e055e814fabc630e8c90d45ab0600160ca7e2bfc9993aaf87005bd326d8898c",
+        "key": "3a74da8172115dcf98f82c263d334d17481f5dc305843e86deb654e2095fa09b",
         "triangles": [3104, 1090, 232],
         "files": [
           {
@@ -298,7 +298,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/coils.glb",
       "built": {
-        "key": "f82d90140762d668d1d291974c5090c539a869cff3b722821c6dcc7a7dcbe2f1",
+        "key": "d221aabd42068a4d461ef6aa58528afc58a071995b7fc1f2a7f566505cf778d6",
         "triangles": [28528, 5360, 1340],
         "files": [
           {
@@ -343,7 +343,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/culvert.glb",
       "built": {
-        "key": "e622e876e56566d39e3d42fed3eb9a16d53c3fc9dcb319b9ee8ec0242a25453c",
+        "key": "46d2b7d9810b9cf9b34680fc99973dca14256287a067e794ae27f2db28f76c6e",
         "triangles": [294, 230, 38],
         "files": [
           {
@@ -388,7 +388,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/flare.glb",
       "built": {
-        "key": "d38340c3cc00c5cf144d8f141d8091705d41f622a3233a29c78b1a1fd394f55e",
+        "key": "c67a7922d703cb0367a35a4cb67eee761d4b30fcf0d2f3c695d3785e693c6ad2",
         "triangles": [1194, 618, 198],
         "files": [
           {
@@ -432,7 +432,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/furnace.glb",
       "built": {
-        "key": "7e74f70ab205d7b2848bbceacd83fbeaab0bade06bb0e6c05e2cf454b1cdb291",
+        "key": "d9383ff3935035c9a9a2411af92fdac038602fcd4d86581007f97e60ccffaa5a",
         "triangles": [13504, 6250, 2026],
         "files": [
           {
@@ -477,7 +477,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/goliath.glb",
       "built": {
-        "key": "7300d83681cbd1c48a294e65cc0987bf41b9ef829e187d8fb96c2dc838fbe7ef",
+        "key": "16b1661b4ab0d95dca325f541bb43be5b616e9c17a097446206c06c076d30d9c",
         "triangles": [1664, 496, 164],
         "files": [
           {
@@ -521,7 +521,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/jump.glb",
       "built": {
-        "key": "09589ef8bacb958b27a24f474ab87e96e5623cbe8bfa1c58608c552335ac3454",
+        "key": "e6fb5fb818497a5a1bfaead1dfb42c767f48793f8d3ffa8aa326feb7676ffa31",
         "triangles": [2144, 1704, 232],
         "files": [
           {
@@ -566,7 +566,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/loco.glb",
       "built": {
-        "key": "54590d253d4185dc53abe3fdcbdf7ad092f8d49e678f51e4d5fb1d434d2af24e",
+        "key": "03bae8d24d4bf219556bd559017c273991b3b9bdedb9409df55c7fb6bc1e5a35",
         "triangles": [1058, 693, 232],
         "files": [
           {
@@ -611,7 +611,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/mast.glb",
       "built": {
-        "key": "6f156f67db3e951c6d85a92a9bd4758a19d10caf093640fc64cb2bffa57fb1d7",
+        "key": "fe5b8e0f85242a810b656336213fa23673c94048a69842a500c2dcc75cd6a213",
         "triangles": [2494, 1342, 294],
         "files": [
           {
@@ -656,7 +656,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/melt.glb",
       "built": {
-        "key": "7aff89a11053565264e2068c635cced453aadcd330a448d18a8765c62cc8e930",
+        "key": "c904140128e029a4b0eb16ac4b46371aad647ae23489a8d0076ebe917cc18ed0",
         "triangles": [2077, 856, 488],
         "files": [
           {
@@ -697,13 +697,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/mill.glb",
       "built": {
-        "key": "51063e7763009a1880efecd4ee5c3af2d08469f36135e01701ac75cb3a0ac6e1",
-        "triangles": [43312, 13377, 1486],
+        "key": "e4eaf8f26c3a66eed9830d300147cfb2fe0c0312af3ad43710be4c9dbfa02e20",
+        "triangles": [43516, 13405, 1486],
         "files": [
           {
             "path": "assets/landmarks/east/mill.glb",
-            "bytes": 1116924,
-            "sha256": "3090ea2242a6e4efc99b72f38286ebf6609d2cc431c598fe89e04533f048ebde"
+            "bytes": 1120724,
+            "sha256": "d4904f05c9ce58b22284724eabd90ea8f76106398e3d56c904aba9af43581b54"
           }
         ]
       }
@@ -742,13 +742,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/office.glb",
       "built": {
-        "key": "86d108babdf59d81522d999eefa008e0343ecbd6abdbdf8ecb157c2fd1414773",
-        "triangles": [3650, 1190, 406],
+        "key": "01b76bef4abe964cb64c57998a9f0e58fe62deaff6e6848745938862f7c1c6aa",
+        "triangles": [3752, 1204, 406],
         "files": [
           {
             "path": "assets/landmarks/east/office.glb",
-            "bytes": 157088,
-            "sha256": "eda09c5e0cd6ced274f8ff231a133533da326c0afe7ba02557d42ef8e32b5222"
+            "bytes": 158724,
+            "sha256": "a8806891cf8a0fbe5c948d814346deb136e358d64e48508a32ab9f00819d830f"
           }
         ]
       }
@@ -786,7 +786,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/piles.glb",
       "built": {
-        "key": "361fbf0bee0aae25921146699bc3466f5a3d7a9a1bdbbfc5b66f8f97a88aeec4",
+        "key": "5639e03c2ff18a01a5036b68d15d3d61ecb3f6fa0a78f6e51e14671d3c1c8b66",
         "triangles": [502, 334, 208],
         "files": [
           {
@@ -831,7 +831,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/pipes.glb",
       "built": {
-        "key": "7b178b2749320a8b90e21ceb5fcd0f12a552ad3f06e43bebc417ebd076bfe2f9",
+        "key": "118993fe249a6103c855e5ed931a444c712c70894be3bcef36f9ae87b2032309",
         "triangles": [4196, 1458, 708],
         "files": [
           {
@@ -877,7 +877,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/pylon.glb",
       "built": {
-        "key": "37fdf5d7977ed7332c21f69e006dd13c0345b41ac92596103bfeecd9223c97de",
+        "key": "1c2074bf42c70ec85aa88e35e9b61fa8f3be0bd42b12fb458fec497def331ea0",
         "triangles": [2416, 1366, 542],
         "files": [
           {
@@ -923,7 +923,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/pylon-end.glb",
       "built": {
-        "key": "5920f2152ac8c72866a4e6fb968e7eb790ab81c019d9a17a8476aee3453c8a00",
+        "key": "33258f7f42c412d7e95af7338f96ba434ec2ff672d32c7d01bc54df3b495cb36",
         "triangles": [1828, 1072, 416],
         "files": [
           {
@@ -967,7 +967,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bowl.glb",
       "built": {
-        "key": "70276050bed7e30ba92bab797e165ef74e2e896c258f5afb94c29db935b5af80",
+        "key": "c38188d721169ae30ee338e98fd5c3dadef2890dc8a54771af00a2a850288162",
         "triangles": [1448, 716, 56],
         "files": [
           {
@@ -1011,7 +1011,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bridge.glb",
       "built": {
-        "key": "02b346abb2e3a0d1c4bc37822665ed7e427b4b87354bf769c5905cf25117d41a",
+        "key": "07ac657b6c97f11fd629c86d8edf8108ff58a333c24110c07c3e7c555c34007c",
         "triangles": [4348, 2556, 340],
         "files": [
           {
@@ -1055,7 +1055,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-homes.glb",
       "built": {
-        "key": "2b6b325d3a5000248f8fdb0ba321b9f4ff53942cb1c6415f19325b889945effc",
+        "key": "3d196439ee64ea0e82393f78b0b5bf5294dde49b6eeda6e4646ebeea471487bd",
         "triangles": [2017, 485, 72],
         "files": [
           {
@@ -1099,7 +1099,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-loader.glb",
       "built": {
-        "key": "b40992dd588af511c670e7319ae4c8a75dc4a2e6cd8ed448616c6c7494330312",
+        "key": "f05b0d015d30767536748cc0031f058dad05e24f4b205a2d97963c3c7b1ec0d1",
         "triangles": [518, 350, 46],
         "files": [
           {
@@ -1143,7 +1143,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-store.glb",
       "built": {
-        "key": "ef178048d2885c028c0bad5f89db2b1ec41f973be2286c6018714690d981781f",
+        "key": "73cb8305fc1e4ec2d73e7046379f36fc783c56231b824d048811d54475165696",
         "triangles": [3513, 839, 114],
         "files": [
           {
@@ -1187,7 +1187,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-terrace.glb",
       "built": {
-        "key": "ac3a545ce2dc7a2a1ea30664ab06ee7ee1aa840bdb1807b836c9b276f69eacf1",
+        "key": "1ba53610d566a1fb213c4bd8b90563703959dabba07111de07b5327c77c5e1a1",
         "triangles": [3450, 1721, 180],
         "files": [
           {
@@ -1231,13 +1231,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-totem.glb",
       "built": {
-        "key": "bb3deb0a4c1f18bb802d7f1eaae25b56e0c8dc6db303c9f5a4df7d76c031fe9f",
-        "triangles": [9330, 2210, 224],
+        "key": "63bac296f2dae17d28755755e5cd8f3c9dd43399c715d32a53b15d411a5d7d19",
+        "triangles": [9970, 2330, 224],
         "files": [
           {
             "path": "assets/landmarks/east/retail-totem.glb",
-            "bytes": 227988,
-            "sha256": "4acb78c09c49ca23bf38794b2b56e7ab68e5f6a3239a695c9854d8c2a5068c93"
+            "bytes": 241684,
+            "sha256": "23250dc82c34d14615614227eb698942a7790dfebbea3837c41a006d05df141f"
           }
         ]
       }
@@ -1275,7 +1275,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-trolleys.glb",
       "built": {
-        "key": "3a07ba99382236f01b5bd196ebd3e1dcf511eec7a20ec34049ed20c3e92292fb",
+        "key": "d72231bfa6ca308b00657834a615be75966bace8c0d6822ef5149d44b94ede36",
         "triangles": [1174, 694, 334],
         "files": [
           {
@@ -1325,7 +1325,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-blue.glb",
       "built": {
-        "key": "1384fd84c590ddb2d36cd591490005e2239049979f4c7d09a00c70c0cc213881",
+        "key": "3a456d2f6e810d1222a85ccc1fb9a494837d89d33bdc82fb9997c8434177ec9c",
         "triangles": [1634, 434, 58],
         "files": [
           {
@@ -1375,7 +1375,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-buff.glb",
       "built": {
-        "key": "cbfb8833f34dd3e105f18151acda7e6166adb7d0e6d525f5a2553ac500f8a4fd",
+        "key": "704b11e3338abd33d49e1b6cea6ee75b35e074c3866aa90e8685a2c888cccd72",
         "triangles": [1096, 340, 92],
         "files": [
           {
@@ -1425,7 +1425,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-grey.glb",
       "built": {
-        "key": "0808e054ad4d000bd25d5e3c3bc7ebf4329f51d88bb8de073137954c832270db",
+        "key": "8cc2cef3595cee3963b7cf631c72516f4909f1dea67f0db39bdac4834138a255",
         "triangles": [2522, 782, 130],
         "files": [
           {
@@ -1475,7 +1475,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-teal.glb",
       "built": {
-        "key": "23fa7b3a97c5f622760064316edd314ee76dceb7f1afdc9c213cbbb2b954e3f4",
+        "key": "d6dc50e72ac84ef5b464cfcc9224eee496a975ead6d73ac7b16be197d75d6ac8",
         "triangles": [1636, 496, 92],
         "files": [
           {
@@ -1526,7 +1526,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/shed-tennis.glb",
       "built": {
-        "key": "604cd08b50c3bc203de26f20b21cc2d0d9051a5bca7247a8a2419b3e4af38641",
+        "key": "9e2a2edc114c0a8ef5d147600ff9c1361ed76b21805e64f8aa8c4be5dfbc6f74",
         "triangles": [1532, 536, 130],
         "files": [
           {
@@ -1571,7 +1571,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/siding.glb",
       "built": {
-        "key": "55bca9dabb38e2a3b2241ecd0ba5676c63d7bd6cbbc69707b9c682c655a58b93",
+        "key": "3d95fb82093f125151ed241f86f3941f0e55467dd3381c617dc4da310e7e14db",
         "triangles": [646, 236, 26],
         "files": [
           {
@@ -1616,7 +1616,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/slabs.glb",
       "built": {
-        "key": "33e181c7979d828d537032f0ff9e1cb5e23c07ff6c481ff194cd2e3d917b67b0",
+        "key": "07d052708e63a730fd45705a1860dbe3b360bf4040480fb90a160ef5da266920",
         "triangles": [2028, 1452, 756],
         "files": [
           {
@@ -1661,7 +1661,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/slag.glb",
       "built": {
-        "key": "a62bc1b14146218edf714b1e46b68aedeaa56eb7f7cbf5e3f033fa62204dd54c",
+        "key": "c4b7547c56f79bb48603ef6b2cb6678d7862d555a57be1a1604d33be0782221a",
         "triangles": [2852, 840, 200],
         "files": [
           {
@@ -1705,7 +1705,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/stoves.glb",
       "built": {
-        "key": "d45db2239692d189c564ebdc168763af482a88e10b10c687d2235620189ea526",
+        "key": "6c138965e40c3879844add1e53e6eb0de62fcf27ad240b1e5f1b930263e7b8d0",
         "triangles": [4662, 2490, 384],
         "files": [
           {
@@ -1746,13 +1746,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/velodrome.glb",
       "built": {
-        "key": "4735a2ea7797985d1ca3024e79574d89ab0d8786e34c2dccfd93fcaf6c60954a",
-        "triangles": [34485, 8515, 1645],
+        "key": "b3f8d79378ca7b122fd13859dd82aa0eda40d9fca0aba5a972a6866a37addf29",
+        "triangles": [34299, 8451, 1691],
         "files": [
           {
             "path": "assets/landmarks/east/velodrome.glb",
-            "bytes": 1091128,
-            "sha256": "4e6926dc103746e1fbde9d3a50b777b4ea3940637d97790ecd14fbe5f33960a5"
+            "bytes": 1090820,
+            "sha256": "f2bd27b02e9b039b14ca8399c9d430989c319154fedd7b87ca01b1d31ef0e344"
           }
         ]
       }

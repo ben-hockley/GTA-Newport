@@ -121,7 +121,7 @@ def mound(m: Model, _params) -> None:
         m.box(slate, -0.78, 0.78, -0.5, 0.55, -0.02, 0.05, skip="k")
         if m.near:
             pale = "painted-metal #d6d8d6"
-            for i, words in enumerate(("ON NOVEMBER 4TH 1839", "MORE THAN TWENTY CHARTISTS", "DIED AT THE WESTGATE HOTEL.", "TEN WERE BURIED", "IN THIS CHURCHYARD")):
+            for i, words in enumerate(("ON NOVEMBER 4TH 1839", "MORE THAN TWENTY CHARTISTS", "DIED AT THE WASTEGATE HOTEL.", "TEN WERE BURIED", "IN THIS CHURCHYARD")):
                 m.text(pale, words, 0.07, 0, 0.36 - 0.17 * i, 0.05, 0.006)
 
 

@@ -1,4 +1,4 @@
-"""The Kingsway end of Friars Walk (2015): broad steps with the Charter's six points, a dark slate terrace with
+"""The Kingsway end of Buyers Walk, which is Friars Walk (2015) in the real city: broad steps with the Charter's six points, a dark slate terrace with
 restaurants under it, a glass lift tower, the arched roof of clear cushions, a black brick store and the round cinema
 with its orange tiles. Shops and signs are invented.
 
@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from letters import width, write  # noqa: E402
 from parts import Model, build_levels, rect  # noqa: E402
 from stair_solid import ribbon  # noqa: E402
 
@@ -29,8 +30,12 @@ CLEAR = "glass-clear"
 SIGN = "light-sign"
 TILES = ("painted-metal #c9632a", "painted-metal #b4502a", "painted-metal #9a3f2a", "painted-metal #6f3a30", "painted-metal #a9aaa6")
 SHARES = (34, 24, 16, 14, 12)
-SHOP_COLOURS = ("painted-metal #2d5f6b", "painted-metal #7b2f3a", "painted-metal #d7d2c4", "painted-metal #3c4a35", "painted-metal #26282c")
-SHOP_NAMES = ("HEM & HAW", "SOLE MATES", "TIDEWATER", "PAGE ONE", "LANTERN")
+NAVY = "painted-metal #14213d"
+PALE_BLUE = "#7fb9ea"
+CYAN = "light-sign #2fe0e6"
+SHOP_COLOURS = ("painted-metal #10191f", "painted-metal #1b2747", "painted-metal #e2d6b8", "painted-metal #3c4a35", "painted-metal #26282c")
+SHOP_NAMES = ("PRIMARKUP", "NEW DEBT", "MOORLAND", "PAGE ONE", "LANTERN")
+REAR_NAMES = ("CWTCH & CO", "THE LOOM", "BRIGHTWORK", "FERNLEA")
 CUSHION = "glass-cushion"
 TINTED = ("glass-clear #d8b23a", "glass-clear #b0447a", "glass-clear #3f6fb5", "glass-clear #7a4a9a")
 
@@ -237,7 +242,8 @@ def window(m: Model, x0: float, x1: float, y0: float, y1: float, fascia: str, na
     m.box(fascia, x0 - 0.12, x1 + 0.12, y1, y1 + high, 0, 0.2, skip="k")
     if m.far:
         return
-    m.text(SIGN if fascia not in (SHOP_COLOURS[2], WHITE) else FRAME, name, min(letters, (x1 - x0) / (len(name) * 0.9)), (x0 + x1) / 2, y1 + high * 0.24, 0.2, 0.03)
+    ink = CYAN if name == "PRIMARKUP" else FRAME if fascia in (SHOP_COLOURS[2], WHITE) else SIGN
+    write(m, ink, name, letters, (x0 + x1) / 2, y1 + (high - letters) / 2, 0.2, 0.03, room=(x1 - x0) * 0.9)
     count = max(2, round((x1 - x0) / 1.7))
     for i in range(count + 1):
         x = x0 + (x1 - x0) * i / count
@@ -258,17 +264,15 @@ def store(m: Model) -> None:
     m.box(BLACK_BRICK, split, -WAY, TOP, STORE_TOP, -0.4, 0, skip="bkl")
     m.box(GREY, left, split, TOP, STORE_TOP - 1.1, -0.4, -0.15, skip="bkr")
     m.box(BLACK_BRICK, split - 0.02, split, STORE_TOP - 1.3, STORE_TOP, -6, 0, skip="brk")
-    window(m, -18.4, -10.2, TOP, TOP + 3.3, WHITE, "WOMEN · MEN · HOME", TOP, 0.7, 0.3)
+    window(m, -18.4, -10.2, TOP, TOP + 3.3, SHOP_COLOURS[0], "WOMEN · MEN · HOME", TOP, 0.7, 0.3)
     with m.at(0, 0, -0.15):
-        window(m, left + 0.8, split - 0.8, TOP, TOP + 3.0, WHITE, "MOORLAND", TOP, 0.6, 0.36)
+        window(m, left + 0.8, split - 0.8, TOP, TOP + 3.0, SHOP_COLOURS[2], "LIVER ISLAND", TOP, 0.95, 0.5)
         for x in (-27.8, -24.9, -22.0):
             m.glass("shop", x - 0.7, x + 0.7, TOP + 4.6, TOP + 6.2, 0.05, TOP + 3.8)
             if not m.far:
                 m.frame(FRAME, rect(x - 0.7, x + 0.7, TOP + 4.6, TOP + 6.2), 0.08, 0, 0.12)
     if not m.far:
-        m.text("light-board", "friars", 0.62, -11.8, TOP + 6.9, 0, 0.05)
-        m.text("light-board", "walk", 0.62, -11.4, TOP + 6.0, 0, 0.05)
-        m.text("light-board #d8343a", "HEM & HAW", 0.62, -16.5, TOP + 5.2, 0, 0.12)
+        write(m, CYAN, "PRIMARKUP", 0.9, (split - WAY) / 2 - 0.7, TOP + 5.3, 0, 0.12)
     # Along the street.
     with m.at(-WAY, 0, 0, 90):
         depth = -CORNER
@@ -297,7 +301,7 @@ def store(m: Model) -> None:
             a, b = -half + length * i / 4, -half + length * (i + 1) / 4
             m.box(BLACK_BRICK, a, a + 0.5, 0, STORE_TOP - 0.7, -0.05, 0.2, skip="kb")
             floor = 1.75 - 0.95 * (i + 0.5) / 4
-            window(m, a + 0.9, b - 0.4, floor, 4.9, SHOP_COLOURS[(i + 2) % 5], ("CWTCH & CO", "THE LOOM", "BRIGHTWORK", "FERNLEA")[i], floor, 0.8)
+            window(m, a + 0.9, b - 0.4, floor, 4.9, SHOP_COLOURS[(i + 2) % 5], REAR_NAMES[i], floor, 0.8)
             m.box(SLATE, a + 0.5, b, -0.2, floor, 0, 0.06, skip="kb")
             m.glass("office", a + 1.1, b - 0.6, 7.2, 9.6, 0.05, 6.4)
             if not m.far:
@@ -449,6 +453,45 @@ def canopy(m: Model) -> None:
             m.turned("light-lantern", [(0, y - 3.55), (0.55, y - 3.5), (0.6, y - 3.3), (0.5, y - 3.2), (0, y - 3.15)], 14 if m.near else 8, 0, z)
 
 
+def logo(m: Model, x: float, y: float, z: float, size: float, stacked: bool = False, depth: float = 0.06) -> None:
+    """The centre's name under a white arc, about 5.5 times as wide as its capitals. `x` and `y` are its middle and foot."""
+    steps = 12 if m.near else 6
+    wide = width("buyers", size)
+    left = x - (wide if stacked else wide + size * 1.75) / 2
+    write(m, "light-board #ffffff", "buyers", size, left, y + size * 0.98, z, depth, align="left")
+    write(m, f"light-board {PALE_BLUE}", "walk", size, left + (0.05 * size if stacked else wide * 0.6), y, z, depth, align="left")
+    # A crescent, thickest in the middle.
+    a, b = left + size * 0.75, left + (wide + size * 0.1 if stacked else wide + size * 1.65)
+    foot, high = y + size * 2.02, size * (0.5 if stacked else 0.62)
+    lower = [(a + (b - a) * i / steps, foot + high * 0.72 * math.sin(math.pi * i / steps)) for i in range(steps + 1)]
+    upper = [(a + (b - a) * i / steps, foot + high * math.sin(math.pi * i / steps)) for i in range(steps, -1, -1)]
+    m.panel("light-board #ffffff", [*lower, *upper[1:-1]], [], z + depth)
+
+
+def signs(m: Model) -> None:
+    """The name under the front of the roof, and on banners along the terrace."""
+    # It hangs left of the middle, clear of the lifts.
+    z, y0, y1, half, middle = 3.4, 8.0, 11.0, 4.1, -2.9
+    m.box(NAVY, middle - half, middle + half, y0, y1, z - 0.12, z)
+    if not m.far:
+        for x in (middle - half + 0.5, middle + half - 0.5):
+            m.rod(TUBE, [(x, y1, z - 0.06), (x, y1 + 1.0, z - 0.06)], 0.035, 5)
+    if not m.far:
+        logo(m, middle, y0 + 0.36, z, 0.92)
+    for x in (-29.9, -9.75, 7.6):
+        base, at = TOP, EDGE - 0.35
+        m.rod(FRAME, [(x, base, at), (x, base + 5.9, at)], 0.07, 6 if m.near else 4)
+        a, b, low, high = x + 0.12, x + 1.62, base + 2.5, base + 5.6
+        m.box(NAVY, a, b, low, high, at - 0.02, at + 0.02)
+        for y in (low, high):
+            m.box(FRAME, x, b + 0.05, y - 0.03, y + 0.03, at - 0.03, at + 0.03)
+        if m.far:
+            continue
+        for face in (0, 180):
+            with m.at((a + b) / 2, 0, at, face):
+                logo(m, 0, low + 0.95, 0.02, 0.31, stacked=True, depth=0.01)
+
+
 def shape(m: Model) -> None:
     steps(m)
     terrace(m)
@@ -460,6 +503,7 @@ def shape(m: Model) -> None:
     store(m)
     cinema(m)
     canopy(m)
+    signs(m)
 
 
 def solid(m: Model) -> None:

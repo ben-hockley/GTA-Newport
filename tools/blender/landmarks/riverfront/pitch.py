@@ -5,12 +5,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from badges import flag  # noqa: E402
 from stadium import *  # noqa: E402, F403
 
 GRASS = ("concrete-ground #4c6b30", "concrete-ground #5c7d3a")
 WORN = "concrete-ground #7a6a3c"
 LINE = "painted-metal #dfe3da"
-PAD = "painted-metal #1f3f7a"
 POST = "painted-metal #e2e3df"
 CABIN = "painted-metal #b9bab4"
 SCREEN = "light-board"
@@ -59,7 +59,9 @@ def posts(m: Model) -> None:
         z = s * HALF_Z
         for x in (-2.8, 2.8):
             m.turned(POST, [(0.075, 0), (0.06, 6), (0.035, 13.5)], 8 if m.near else 4, x, z)
-            m.box(PAD if s < 0 else AMBER, x - 0.24, x + 0.24, 0, 1.9, z - 0.24, z + 0.24, skip="b", chamfer=0.06)
+            # Pads in the bands of the club.
+            for y0, y1, colour in ((0, 0.65, BLACK), (0.65, 1.25, AMBER), (1.25, 1.9, BLACK)):
+                m.box(colour, x - 0.24, x + 0.24, y0, y1, z - 0.24, z + 0.24, skip="b" if y1 > 1.5 else "bt", chamfer=0.06)
         m.box(POST, -2.8, 2.8, 2.95, 3.05, z - 0.05, z + 0.05)
         if m.far:
             continue
@@ -98,6 +100,11 @@ def north(m: Model) -> None:
                 m.box(RAIL, x - 0.05, x + 0.05, 1.2, 4.4, -3.1, -3.0, skip="b")
 
 
+def flags(m: Model) -> None:
+    for x, z in ((-34.0, -59.8), (34.0, -59.8), (-34.0, 59.6), (34.0, 59.6)):
+        flag(m, x, z, 0, 7.5)
+
+
 def south(m: Model) -> None:
     """Changing rooms and boxes in a white steel frame, a big screen, and a small open stand for visitors."""
     with m.at(-14, 0, 66, 180):
@@ -116,7 +123,7 @@ def south(m: Model) -> None:
             for x in (-11, -3.7, 3.7, 11):
                 m.box(RAIL, x - 0.07, x + 0.07, FOOT, 8.6, 1.6, 1.74, skip="b")
             m.box(AMBER, -6, 6, 5.4, 6.0, 1.7, 1.76)
-            m.text(BLACK, "CROESO I RODNEY PARADE", 0.36, 0, 5.53, 1.76, 0.02)
+            m.text(BLACK, "CROESO I ROWDY PARADE", 0.36, 0, 5.53, 1.76, 0.02)
     # The way out for the players.
     m.box(RED, -4.2, -1.4, 2.5, 2.62, 61, 66)
     for x in (-4.2, -1.45):
@@ -128,7 +135,7 @@ def south(m: Model) -> None:
         m.box(STEEL, x - 0.15, x + 0.15, FOOT, 3.4, 66.2, 66.5, skip="b")
     if not m.far:
         with m.at(7.5, 0, 65.95, 180):
-            m.text(BLACK, "CASNEWYDD  0", 0.8, 0, 6.9, 0, 0.03)
+            m.text(BLACK, "WYVERNS  0", 0.8, 0, 6.9, 0, 0.03)
             m.text(BLACK, "YMWELWYR  0", 0.8, 0, 5.5, 0, 0.03)
             m.text(RED, "NOS WENER 19:30", 0.5, 0, 4.3, 0, 0.03)
     # Seats for visitors.
@@ -163,6 +170,7 @@ def shape(m: Model) -> None:
     posts(m)
     north(m)
     south(m)
+    flags(m)
     # Boards face the pitch on all sides.
     y = 0.0
     hoardings(m, (-36.9, 57), (-36.9, -57), 0, y)

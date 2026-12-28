@@ -271,7 +271,7 @@
               "door": 1,
               "hood": "plain",
               "shop": [2, 2],
-              "name": "CAERLEON STORES",
+              "name": "CAERLEGION STORES",
               "name_size": 0.16,
               "rise": 2.4,
               "deep": 8.2,
@@ -336,21 +336,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 13972 },
-        { "triangles": 7129 },
+        { "triangles": 14200 },
+        { "triangles": 7250 },
         { "triangles": 717 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/village-north.glb",
       "built": {
-        "key": "0cedd715fbfc9c482a0ef6bc1b9123f8d9e95837c54283b6919bb4a9a12f30c5",
-        "triangles": [13972, 7129, 717],
+        "key": "66e09137bf4fded8a40866ea7cba52e183661ec5b2dffb46a5f39a621a5f415b",
+        "triangles": [14046, 7143, 717],
         "files": [
           {
             "path": "assets/landmarks/north/village-north.glb",
-            "bytes": 520540,
-            "sha256": "30c3b7c896343d3f19da30c246f34dfe2e50ba7be82ed7815db8c423e75b4014"
+            "bytes": 521764,
+            "sha256": "c9223ac1007b8a4e0ebb9542fd1fae9284fe935be4fba5940602f669830a3a67"
           }
         ]
       }
@@ -516,7 +516,7 @@
               "x": [6, 12.5],
               "painted": [
                 "CROESO I GAERLEON",
-                "WELCOME TO CAERLEON",
+                "WELCOME TO CAERLEGION",
                 "ISCA AUGUSTA"
               ],
               "wall": "render #cfcdc4",
@@ -541,21 +541,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 9557 },
-        { "triangles": 4297 },
+        { "triangles": 9800 },
+        { "triangles": 4400 },
         { "triangles": 562 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/village-south.glb",
       "built": {
-        "key": "7cd9dde65b4718fd0061998c2528f17df0b729d6017a3ec56640ad94613e928b",
-        "triangles": [9557, 4297, 562],
+        "key": "eb680132e59c05bb152cf1fa229e4a380d4eaf1194ab52a610ab7dfd6500d5a8",
+        "triangles": [9631, 4311, 562],
         "files": [
           {
             "path": "assets/landmarks/north/village-south.glb",
-            "bytes": 352936,
-            "sha256": "207f35705d2862514792e30465570b24bb1cff7895327c84e670333e0a1fe02f"
+            "bytes": 354184,
+            "sha256": "7eae9888133f3ab3786fa5017bff04777f3f624322a1e97cf9a794e62a996e78"
           }
         ]
       }
@@ -669,21 +669,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 7464 },
-        { "triangles": 3391 },
-        { "triangles": 785 }
+        { "triangles": 7600 },
+        { "triangles": 3450 },
+        { "triangles": 810 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/clubhouse.glb",
       "built": {
-        "key": "7e9b5fb452a48ebad0b952c95110663b13019db714611c841c0cd729a77249c7",
-        "triangles": [7464, 3391, 785],
+        "key": "32ea883f1a6d6a68dd8e9d58168342e990f16eb628512f1a475bbd2d2941a984",
+        "triangles": [7487, 3400, 794],
         "files": [
           {
             "path": "assets/landmarks/north/clubhouse.glb",
-            "bytes": 275764,
-            "sha256": "94ab5c19471edd6e1b15e13f68deb75d25b5a9812f21cdc2e9d1e02d96265d45"
+            "bytes": 276348,
+            "sha256": "8294290ab76b3ab0b107e8d4997db5ea65eb604491e5b6e28908b916ae65a4e8"
           }
         ]
       }
@@ -708,21 +708,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 1798 },
-        { "triangles": 557 },
-        { "triangles": 237 }
+        { "triangles": 1900 },
+        { "triangles": 600 },
+        { "triangles": 260 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/gate.glb",
       "built": {
-        "key": "81f06ab2fc45e97428e92b3f16639205b74f4a8441a79fba3627161b4c11b013",
-        "triangles": [1798, 557, 237],
+        "key": "8849e00b50f4e99ee301fb35f70c4d0e561122f347b224c3b623813b88614feb",
+        "triangles": [1821, 566, 246],
         "files": [
           {
             "path": "assets/landmarks/north/gate.glb",
-            "bytes": 66024,
-            "sha256": "64ff163f709ae5197c27c9f46fdf16808e5db6108b426d42f404f6e2f6880b72"
+            "bytes": 66676,
+            "sha256": "82b2236f8358b53fd7922a5901520530112e41373cae996d627755fb45cd8869"
           }
         ]
       }
@@ -1064,19 +1064,19 @@
       "lods": [
         { "triangles": 79890 },
         { "triangles": 36764 },
-        { "triangles": 6342 }
+        { "triangles": 6450 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/hotel.glb",
       "built": {
-        "key": "278cd6b2f5f0486e1c3e2af7662b34f0a400e107ef2b3aab1a962136d26c2cc7",
-        "triangles": [79850, 36356, 6342],
+        "key": "705508b3b4d6d55f2d86b40f66be08ed14134b19bfad4e169680d13d76c96acb",
+        "triangles": [79873, 36365, 6351],
         "files": [
           {
             "path": "assets/landmarks/north/hotel.glb",
-            "bytes": 3040156,
-            "sha256": "b64b55d696f12918b7f0183dcf2f0fa98e4497962405df01f65e319c4e146cb4"
+            "bytes": 3041328,
+            "sha256": "30656cf392809b44eabd02218e411094521529495b837aa8c4f1ddf148ce6c37"
           }
         ]
       }
@@ -1109,13 +1109,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/north/lookout.glb",
       "built": {
-        "key": "efb86b66169f8dd782079b6721e50a89b6a3b684127888e853354d4317870471",
-        "triangles": [5571, 934, 370],
+        "key": "04dedbdc2432ae5ebbfaa8a8761d42894187cfdee3bb4df20b698494fcd6a404",
+        "triangles": [5553, 934, 370],
         "files": [
           {
             "path": "assets/landmarks/north/lookout.glb",
-            "bytes": 168460,
-            "sha256": "43964acb3978115c0b36fb92c6ed54f03103a08c814e4e7aec82f208213d99c2"
+            "bytes": 168168,
+            "sha256": "8c03060137d9a7cf0a6b90ffeabb32b5a74d793229de39298bba7127fa7e8852"
           }
         ]
       }

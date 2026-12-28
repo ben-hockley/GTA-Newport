@@ -26,7 +26,7 @@ Distances along a street (`from`, `to`, `gaps`) are metres from the road's first
 
 | Area | Paving | Furniture | To remember it by |
 | --- | --- | --- | --- |
-| Old Green and High Street | Slabs | Heritage lamps | Half-timbered Murenger House at the bend |
+| Old Green and High Street | Slabs | Heritage lamps | Half-timbered Ye Olde Money Launderer (Murenger House) at the bend, and LePuke beside it |
 | Upper Dock Street's market place | Red blocks | Stalls, strings of bulbs, crates | The bronze pig in front of the market's tower |
 | Westgate Square | Slabs, with setts round the statue | Heritage lamps, iron bollards, phone boxes, timber benches | The Chartists and the hotel's blue porch |
 | John Frost Square | Granite and setts | Steel lamps, stone benches, beds with birches | The Transporter Bridge clock |

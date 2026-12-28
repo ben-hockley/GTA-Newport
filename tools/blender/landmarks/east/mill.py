@@ -112,7 +112,7 @@ def shell(m: Model, solid: bool = False) -> None:
     for x, z, y, turn in ((-L, -4, 14, -90), (L, -2, 14, 90), (66, FRONT, 9.0, 0), (-40, BACK, 15, 180)):
         with m.at(x, 0, z, turn):
             m.box(WHITE, -8.2, 8.2, y, y + 3.6, 0.15, 0.3, skip="k")
-            lettering(m, "painted-metal #1f3f7a", "LLAN-WERN", 1.9, 14.0, -0.2, y + 1.35, 0.3, 0.04)
+            lettering(m, "painted-metal #1f3f7a", "LLANBURN", 1.9, 14.0, -0.2, y + 1.35, 0.3, 0.04)
             lettering(m, "painted-metal #a3271f", "DUR GWENT STEEL", 0.8, 14.0, -0.2, y + 0.38, 0.3, 0.04)
 
 

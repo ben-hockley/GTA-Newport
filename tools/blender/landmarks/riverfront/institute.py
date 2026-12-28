@@ -96,7 +96,7 @@ def hollow(m: Model) -> None:
             for r in (big - 0.45, big - 1.5):
                 x, z = r * math.sin(math.radians(a)), back + r * math.cos(math.radians(a))
                 m.turned(GRANITE, [(0.42, 0.34), (0.42, 0.5), (0.34, 0.6), (0.33, 2.0), (0.28, 3.65), (0.4, 3.82), (0.4, 4.0)], 12 if m.near else 6, x, z)
-        for start, words in ((-46, "NEWPORT"), (-19, "TECHNICAL"), (17, "INSTITUTE")):
+        for start, words in ((-50, "PORT CITY"), (-19, "TECHNICAL"), (17, "INSTITUTE")):
             for i, letter in enumerate(words):
                 with m.at(0, 0, back, start + 3.6 * i):
                     m.text(CUT, letter, 0.36, 0, 4.3, big - 0.015, 0.03)

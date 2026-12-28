@@ -126,7 +126,7 @@ def centre(m: Model) -> None:
     # Names, large enough to read from the landing.
     p, length, turn = next(e for e in edges(FIRST) if e[1] > 18)
     with m.at(p[0], 0, p[1], turn):
-        m.text(WHITE, "PONT GLUDO  CASNEWYDD", 0.5, length / 2, s - 0.82, 0.08, 0.05)
+        m.text(WHITE, "PONT GLUDO  PORT CITY", 0.5, length / 2, s - 0.82, 0.08, 0.05)
     q, wide, spin = next(e for e in edges(OVER) if e[1] > 18)
     with m.at(q[0], 0, q[1], spin):
         m.text(WHITE, "TRANSPORTER BRIDGE", 0.72, wide / 2, top - 0.05, 0.02, 0.06)

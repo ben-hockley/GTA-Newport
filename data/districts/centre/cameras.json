@@ -1,5 +1,10 @@
 {
   "cameras": {
-    "gun-shop-centre": { "position": [-24.6, 3.5, 459.6], "target": [-30.2, 4, 461.9], "fov": 74 }
+    "gun-shop-centre": { "position": [-24.6, 3.5, 459.6], "target": [-30.2, 4, 461.9], "fov": 74 },
+    "le-puke": { "position": [-85.8, 3.6, 68.7], "target": [-89.4, 6.6, 57.8], "fov": 68 },
+    "money-launderer": { "position": [-73.2, 3.6, 50.9], "target": [-85.2, 8.5, 50.8], "fov": 64 },
+    "buyers-walk": { "position": [75.7, 6.9, 342.4], "target": [54.7, 10.0, 344.0], "fov": 66 },
+    "le-puke-sign": { "position": [-88.4, 3.6, 64.5], "target": [-86.5, 7.4, 55.2], "fov": 48 },
+    "buyers-walk-shops": { "position": [44.7, 7.2, 336.1], "target": [41.5, 8, 348.6], "fov": 64 }
   }
 }

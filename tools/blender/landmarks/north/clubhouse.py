@@ -183,7 +183,7 @@ def wing(m: Model) -> None:
         wall(m, [(-x, y) for x, y in reversed(gabled)], rear)
         # The smaller gable carries the clock and the name.
         clock(m, -mid, 9.75)
-        m.text(SIGN, "CELTIC MANOR", 0.62, -mid, 7.55, 0.02, 0.08)
+        m.text(SIGN, "GAELIC MANOR", 0.62, -mid, 7.55, 0.02, 0.08)
 
 
 def link(m: Model) -> None:

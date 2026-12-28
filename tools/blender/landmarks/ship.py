@@ -202,7 +202,7 @@ def coaster(m: Model, params: dict) -> None:
             m.text(WHITE, params["name"], 0.85, 27.5 * side, 2.1, 6.32, 0.03)
     with m.at(-44.0, 0, 0, -90):
         m.text(WHITE, params["name"], 0.7, 0, 2.7, 0.06, 0.05)
-        m.text(WHITE, "CASNEWYDD", 0.42, 0, 1.9, 0.08, 0.05)
+        m.text(WHITE, "PORT CITY", 0.42, 0, 1.9, 0.08, 0.05)
     # The gangway hangs from a boom on the side of the quay.
     if not m.far:
         with m.at(-28.5, 0, 6.0):

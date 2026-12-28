@@ -157,7 +157,7 @@ def make(params: dict):
                 m.box(PALE, -1.3, 1.3, FIRST - 0.35, FIRST - 0.1, 0, 0.42, skip="k")
                 m.panel(CARVED, [(1.2, FIRST - 0.1), *segment(0, FIRST - 0.1, 2.4, 0.95, 8), (-1.2, FIRST - 0.1)][1:-1], [], 0.22, 0)
                 m.sweep(PALE, [(px, py + 0.05, 0.2) for px, py in segment(0, FIRST - 0.1, 2.5, 1.0, 10 if m.near else 5)], [(-0.2, -0.09), (0.2, -0.09), (0.24, 0.09), (-0.2, 0.09)])
-                m.text("painted-metal #6b4d34", "WESTGATE BUILDINGS", 0.17, 0, FIRST - 0.31, 0.42, 0.02)
+                m.text("painted-metal #6b4d34", "WASTEGATE BUILDINGS", 0.17, 0, FIRST - 0.31, 0.42, 0.02)
                 m.panel(PALE, [(-0.28, FIRST + 0.45), (0, FIRST + 0.05), (0.28, FIRST + 0.45), (0.28, FIRST + 0.68), (-0.28, FIRST + 0.68)], [], 0.34, 0.2)
 
     def building(m: Model) -> None:

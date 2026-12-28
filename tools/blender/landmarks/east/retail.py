@@ -185,9 +185,9 @@ def totem(m: Model) -> None:
     for s in (0, 180):
         with m.at(0, 0, 0, s):
             facing(m, "light-sign #1f3f96", [(-3.4, 12.0, 0.36), (3.4, 12.0, 0.36), (3.4, 15.2, 0.36), (-3.4, 15.2, 0.36)], (0, 0, 1))
-            lettering(m, WHITE, "Newport", 1.4, 6.0, 0, 12.62, 0.37, 0.02)
+            lettering(m, WHITE, "Port City", 1.4, 6.0, 0, 12.62, 0.37, 0.02)
             if not m.far:
-                m.text(WHITE, "Casnewydd", 0.62, 0, 14.32, 0.37, 0.02)
+                m.text(WHITE, "Dinas Borthladd", 0.62, 0, 14.32, 0.37, 0.02)
                 m.text(WHITE, "PARC MANWERTHU  ·  RETAIL PARK", 0.24, 0, 12.14, 0.37, 0.01)
             for i, (colour, words) in enumerate((("#b3271f", "SEVERN SPORTS"), ("#1f5aa0", "ICE CAVE FOODS"), ("#2a7a45", "WYVERN PETS"), ("#23262a", "MEGA PINS"), ("#5fae3a", "CWTCH HOMES"), ("#1f3f96", "GWENT SUPERSTORE"))):
                 y = 10.3 - i * 1.35

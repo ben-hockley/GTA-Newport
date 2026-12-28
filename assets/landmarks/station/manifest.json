@@ -30,7 +30,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/bus.glb",
       "built": {
-        "key": "b1b0cba74c8ab7e8ce53895c3ba1cd982d6149502b5caf2c790ec35888a1fa05",
+        "key": "556e1a59694209de935dfd155210b4ce9e10abaeb2584fe9234f3ba8f18cfe47",
         "triangles": [386, 370, 102],
         "files": [
           {
@@ -71,7 +71,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/cycles.glb",
       "built": {
-        "key": "b211e04ad1161437ecbedc442292be0b3453456ed8ae783785ec018c8db243b5",
+        "key": "09ff47cbd19e6b29f921e7bc9f1d0be3483d5e25824b0b90e53a5d659f65d709",
         "triangles": [2881, 1873, 252],
         "files": [
           {
@@ -265,7 +265,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/pendants.glb",
       "built": {
-        "key": "d8ab71a3aea9f57556b46d7d8152d49d0f0dfee978f5e46f724c0fca10c5e342",
+        "key": "19c7deb6010c7f100a7657b798bfea457e003db3b134f223ed94077f962cc4cf",
         "triangles": [588, 468, 180],
         "files": [
           {
@@ -367,13 +367,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/platforms-east.glb",
       "built": {
-        "key": "c12c4f4be8c57525df07102029dcbd3b39504126c95d421dcf04ad61e1075964",
-        "triangles": [42335, 20879, 2118],
+        "key": "c6885c843e60f56a23122ced25c003cd513375c72acb3af057749ac56a4108f3",
+        "triangles": [42935, 21479, 2118],
         "files": [
           {
             "path": "assets/landmarks/station/platforms-east.glb",
-            "bytes": 1454540,
-            "sha256": "cae9b3775af498aa2a83e58f478a8f4bd490d626b1182f9d083a9a1b2c3e1f1d"
+            "bytes": 1473704,
+            "sha256": "776cc71790bc53fb0f0c2b0cb5dbe8580e35058b719ad58191db5dcb1649906d"
           }
         ]
       }
@@ -469,13 +469,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/platforms-west.glb",
       "built": {
-        "key": "f85b8c1514ae7c315a6d69bc0b7d4802c2e6fd6d194109eea829e013be2e10d7",
-        "triangles": [15426, 6746, 1024],
+        "key": "bf1160da9bdd7b3e84140b41daa2ba16472e242512c47aeabfbce87bfa5a4783",
+        "triangles": [15786, 7106, 1024],
         "files": [
           {
             "path": "assets/landmarks/station/platforms-west.glb",
-            "bytes": 539572,
-            "sha256": "01ca2e0f94d8d0eb956106e5effc43c7f2aa4696b56ea1d55cc62b0d7050d613"
+            "bytes": 551352,
+            "sha256": "85dd258950a3810b6f6dae31d6d8f36274cc0650dc4b41a4607927b89120d894"
           }
         ]
       }
@@ -549,7 +549,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/taxi.glb",
       "built": {
-        "key": "fb68856625024e4ce9e85405d311bc7da357e4299699cb4ce043ad742c8e6860",
+        "key": "010a7ae9f83228fd253b800f435982cd0600a63b4d82d2b5623566808adce4ee",
         "triangles": [318, 302, 102],
         "files": [
           {
@@ -590,13 +590,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/station/totem.glb",
       "built": {
-        "key": "3f37465f26494f4d4dbfb9e8f8150c02c75229628070192196998c14730e012a",
-        "triangles": [2096, 2078, 30],
+        "key": "6fb89c50feb05df8c5878ac2aed199f692723cf9751f33b076b6425c43acc549",
+        "triangles": [2216, 2198, 30],
         "files": [
           {
             "path": "assets/landmarks/station/totem.glb",
-            "bytes": 42064,
-            "sha256": "ab3fdbe3fede6512e59e53fd48395657a18ddb42aa23e6e9bf6d82d26aee81a5"
+            "bytes": 43704,
+            "sha256": "554995149ef12b2b1fe4f900a6d77ba0d8ec4590e1348768810b3d651e5c87ae"
           }
         ]
       }

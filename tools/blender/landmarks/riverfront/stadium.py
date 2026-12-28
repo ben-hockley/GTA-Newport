@@ -33,8 +33,8 @@ BRICK = "red-brick #7e4a3b"
 SEATS = (AMBER, BLACK, AMBER, RED, BLACK, AMBER)
 
 BOARDS = (
-    ("#1f3f7a", "TREDEGAR TILES"), ("#d8d4c8", "USK VALLEY MILK"), ("#a3271f", "PILL PIES"), ("#23603f", "GWENT GLAZING"),
-    ("#26272a", "MAINDEE MOTORS"), ("#d99a1f", "CROESO"), ("#5b2a6b", "RINGLAND RADIO"), ("#d8d4c8", "STEELTOWN STOUT"),
+    ("#1f3f7a", "TREADAGAIN TILES"), ("#d8d4c8", "USK VALLEY MILK"), ("#a3271f", "PILL PIES"), ("#23603f", "GWENT GLAZING"),
+    ("#26272a", "MAYDAY MOTORS"), ("#d99a1f", "CROESO"), ("#5b2a6b", "RINGLAND RADIO"), ("#d8d4c8", "STEELTOWN STOUT"),
 )
 """Invented firms."""
 

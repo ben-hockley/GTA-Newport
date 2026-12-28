@@ -208,13 +208,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/transporter/west.glb",
       "built": {
-        "key": "968e39e13b9254b05a769f0ab2889d64a7b515cc9fd4cb76c0dd829abcdce577",
-        "triangles": [21002, 4167, 434],
+        "key": "b7cb90372f8451aabc6de6ab8dec5130c51f2d701890adc4048e687626da2208",
+        "triangles": [20944, 4148, 434],
         "files": [
           {
             "path": "assets/landmarks/transporter/west.glb",
-            "bytes": 550944,
-            "sha256": "4e021695b2406255486c8b487f852de360d52b7e4a7bf64e014bec922f7dd3cc"
+            "bytes": 548860,
+            "sha256": "0fff5d42bb4bf0c17c938e88380afc7ac2a2f1053d8cea1bc682451722425b5c"
           }
         ]
       }

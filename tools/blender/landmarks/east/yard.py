@@ -387,12 +387,12 @@ def office(m: Model, solid: bool = False) -> None:
     m.box(DARK, -2.2, 2.2, 0, 2.7, cz + r1 - 0.2, cz + r1 + 0.25, skip="b")
     m.box("light-sign", -4, 4, 2.9, 3.6, cz + r1 + 0.1, cz + r1 + 0.3)
     if not m.far:
-        lettering(m, "painted-metal #1f3f7a", "GWAITH DUR LLAN-WERN", 0.36, 7.4, 0, 3.07, cz + r1 + 0.3, 0.02)
+        lettering(m, "painted-metal #1f3f7a", "GWAITH DUR LLANBURN", 0.36, 7.4, 0, 3.07, cz + r1 + 0.3, 0.02)
     # The name on a low wall, as at the real gate.
     m.box("blue-brick", -7, 7, -0.6, 1.9, 9.6, 10.0, skip="b")
     m.box(WHITE, -6.4, 6.4, 0.5, 1.6, 10.0, 10.05, skip="k")
     if not m.far:
-        lettering(m, "painted-metal #1f3f7a", "LLAN-WERN STEELWORKS", 0.62, 11.8, 0, 0.75, 10.05, 0.02)
+        lettering(m, "painted-metal #1f3f7a", "LLANBURN STEELWORKS", 0.62, 11.8, 0, 0.75, 10.05, 0.02)
 
 
 ARMS = ((27.0, 6.4), (33.5, 8.2), (40.0, 5.6))

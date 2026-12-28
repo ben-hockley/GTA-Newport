@@ -65,7 +65,7 @@ def entrance(m: Model) -> None:
     m.box("light-tube", LEFT + 2.5, LEFT + 7, 2.58, 2.62, 0.45, 0.6)
     m.box(SIGN, LEFT + 1.2, MID - 1.0, 5.1, 5.72, 0.05, 0.24, skip="k")
     if not m.far:
-        m.text(LETTERS, "MAINDEE POOLS", 0.34, (LEFT + MID) / 2 + 0.2, 5.24, 0.24, 0.07)
+        m.text(LETTERS, "MAYDAY POOLS", 0.34, (LEFT + MID) / 2 + 0.2, 5.24, 0.24, 0.07)
     m.box(LEDGE, LEFT - 0.08, MID + 0.08, TALL, TALL + 0.2, -0.5, 0.1)
     # Sides and back.
     m.box(WALL, LEFT, MID, FOOT, TALL, -8.5, -0.02, skip="fb")

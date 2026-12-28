@@ -96,7 +96,7 @@ def town(m: Model) -> None:
     a, b = TOWN[0], TOWN[1]
     with m.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, math.degrees(math.atan2(a[1] - b[1], b[0] - a[0]))):
         if not m.far:
-            for words, size, x, y in (("riverfront", 1.0, 0.4, 5.6), ("glan yr afon", 0.86, 0.9, 4.2)):
+            for words, size, x, y in (("riverside", 1.0, 0.4, 5.6), ("glan yr afon", 0.86, 0.9, 4.2)):
                 m.text(SIGN, words, size, x, y, 0.75, 0.08)
             m.box(SIGN, -4.0, 4.6, 7.0, 7.06, 0.8, 0.86)
     # A maroon box pushed out of the side, and slots of windows towards Kingsway.

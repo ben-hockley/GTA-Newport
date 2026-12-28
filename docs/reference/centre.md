@@ -82,6 +82,7 @@ References: [Cadw listing 3015](https://cadwpublic-api.azurewebsites.net/reports
 | High Street end of Newport Market, 1934, by C. F. Bates and C. L. Jones | Portland stone on granite, four storeys, 15 windows in a row, three framed windows with balconies, a canopy | Cadw 3044; sizes estimated | 22 m wide, walk-through passage |
 
 - Murenger House is black timber and white plaster, with leaded bay windows and the name on the gable. It is a public house. Here it closes the view from Old Green.
+- In the game it is Ye Olde Money Launderer, with that name in blackletter on the gable, flower baskets and brown tiles, as on its loading screen. LePuke next door is invented and follows its loading screen too.
 - The arcade has a pale stone front in the French style, blue shopfronts, and at the far end a yellow brick gable round a great glazed arch.
 - In the game the market front stands in line with the hall's west doors, so one can walk from High Street through the hall to Upper Dock Street.
 
