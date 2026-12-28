@@ -31,3 +31,27 @@ The scripts are in `tools/blender/landmarks/east/`. `yard.py` holds most of what
 ## How the ditches work
 
 A basin without a `wall` is a ditch: its sides slope, its bed is mud and it has no quay. `tools/terrain/basin.ts` cuts it. After a change, build the terrain, the roads and the districts, as in [districts.md](districts.md#files-that-clash). There is no prop for reeds: `grass-long` at twice its size stands in for them, because it has the same dry heads.
+
+## Views and budgets
+
+`steelworks-skyline` is the view from the City Bridge. Everything in view at 15:00, on Medium without a graphics card, with the same view before the districts were built:
+
+| View | Draw calls | Before | Triangles | Before |
+| --- | --- | --- | --- | --- |
+| `spytty-levels` | 80 | 48 | 666,000 | 256,000 |
+| `spytty-retail` | 137 | 98 | 866,000 | 565,000 |
+| `spytty-road` | 121 | 75 | 671,000 | 420,000 |
+| `spytty-stadium` | 143 | 119 | 708,000 | 515,000 |
+| `spytty-stunts` | 257 | 223 | 1,450,000 | 1,206,000 |
+| `spytty-track` | 267 | 251 | 1,445,000 | 1,336,000 |
+| `spytty-velodrome` | 176 | 142 | 973,000 | 756,000 |
+| `steelworks-coils` | 131 | 98 | 828,000 | 529,000 |
+| `steelworks-gate` | 118 | 104 | 707,000 | 604,000 |
+| `steelworks-jump` | 99 | 67 | 603,000 | 317,000 |
+| `steelworks-levels` | 229 | 195 | 1,332,000 | 939,000 |
+| `steelworks-line` | 225 | 188 | 1,281,000 | 930,000 |
+| `steelworks-mill` | 140 | 98 | 1,000,000 | 579,000 |
+| `steelworks-skyline` | 131 | 115 | 794,000 | 717,000 |
+
+Shadows, people and traffic are included. `spytty-track` and `spytty-stunts` look across the whole city, and most of what they draw was there before: the walls of the Velodrome do not hide it from the renderer.
+The districts add about 65 MB to the memory of the graphics card.

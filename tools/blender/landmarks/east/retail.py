@@ -26,7 +26,7 @@ def sign(m: Model, x: float, y: float, z: float, wide: float, high: float, colou
     m.box(DARK, x - wide / 2 - 0.06, x + wide / 2 + 0.06, y - 0.06, y + high + 0.06, z - 0.02, z + 0.2, skip="k")
     facing(m, f"light-sign {colour}", [(x - wide / 2, y, z + 0.21), (x + wide / 2, y, z + 0.21), (x + wide / 2, y + high, z + 0.21), (x - wide / 2, y + high, z + 0.21)], (0, 0, 1))
     if not m.far:
-        m.text(ink, words, size, x, y + (high - size) / 2, z + 0.22, 0.02)
+        lettering(m, ink, words, size, wide * 0.86, x, y + (high - size) / 2, z + 0.22, 0.02)
 
 
 def shell(m: Model, x0: float, x1: float, deep: float, high: float, slot: str, base: str, parapet: float = 0.5) -> None:
@@ -185,15 +185,15 @@ def totem(m: Model) -> None:
     for s in (0, 180):
         with m.at(0, 0, 0, s):
             facing(m, "light-sign #1f3f96", [(-3.4, 12.0, 0.36), (3.4, 12.0, 0.36), (3.4, 15.2, 0.36), (-3.4, 15.2, 0.36)], (0, 0, 1))
+            lettering(m, WHITE, "Newport", 1.4, 6.0, 0, 12.62, 0.37, 0.02)
             if not m.far:
-                m.text(WHITE, "Casnewydd", 0.62, 0, 14.15, 0.37, 0.02)
-                m.text(WHITE, "Newport", 1.15, 0, 12.75, 0.37, 0.02)
-                m.text(WHITE, "PARC MANWERTHU  ·  RETAIL PARK", 0.27, 0, 12.25, 0.37, 0.01)
+                m.text(WHITE, "Casnewydd", 0.62, 0, 14.32, 0.37, 0.02)
+                m.text(WHITE, "PARC MANWERTHU  ·  RETAIL PARK", 0.24, 0, 12.14, 0.37, 0.01)
             for i, (colour, words) in enumerate((("#b3271f", "SEVERN SPORTS"), ("#1f5aa0", "ICE CAVE FOODS"), ("#2a7a45", "WYVERN PETS"), ("#23262a", "MEGA PINS"), ("#5fae3a", "CWTCH HOMES"), ("#1f3f96", "GWENT SUPERSTORE"))):
                 y = 10.3 - i * 1.35
                 facing(m, f"light-sign {colour}", [(-1.7, y, 0.31), (1.7, y, 0.31), (1.7, y + 1.2, 0.31), (-1.7, y + 1.2, 0.31)], (0, 0, 1))
                 if not m.far:
-                    m.text(WHITE, words, 0.29, 0, y + 0.45, 0.32, 0.01)
+                    lettering(m, WHITE, words, 0.42, 3.0, 0, y + 0.4, 0.32, 0.01)
     m.box(DARK, -3.5, 3.5, 11.9, 15.3, -0.35, 0.35)
     m.box("painted-metal #9aa0a3", -1.8, 1.8, 2.9, 11.9, -0.3, 0.3)
     for x in (-1.5, 1.5):

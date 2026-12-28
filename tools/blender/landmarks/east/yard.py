@@ -215,7 +215,7 @@ def loco(m: Model, solid: bool = False) -> None:
     m.box("light-lantern", 4.9, 5.0, 2.2, 2.45, -0.15, 0.15)
     m.turned(DARK, [(0.16, 2.8), (0.16, 3.5)], 8, 2.6, 0)
     with m.at(1.4, 0, 0.95):
-        m.text(YELLOW, "DUR 7", 0.55, 0.4, 1.95, 0.03, 0.01)
+        lettering(m, YELLOW, "DUR 7", 0.55, 2.4, 0.4, 1.95, 0.03, 0.01)
 
 
 def pipes(m: Model, solid: bool = False) -> None:
@@ -270,7 +270,7 @@ def pipes(m: Model, solid: bool = False) -> None:
         with m.at(0, 0, s * 1.75, turn):
             # Height signs.
             m.box("painted-metal #d8b72a", -1.5, 1.5, high - 1.0, high - 0.2, 0.1, 0.16, skip="k")
-            m.text(BLACK, "7.5 m   24'-6\"", 0.34, 0, high - 0.76, 0.16, 0.01)
+            lettering(m, BLACK, "7.5 m   24'-6\"", 0.34, 2.7, 0, high - 0.76, 0.16, 0.01)
 
 
 def mast(m: Model, solid: bool = False) -> None:
@@ -387,12 +387,12 @@ def office(m: Model, solid: bool = False) -> None:
     m.box(DARK, -2.2, 2.2, 0, 2.7, cz + r1 - 0.2, cz + r1 + 0.25, skip="b")
     m.box("light-sign", -4, 4, 2.9, 3.6, cz + r1 + 0.1, cz + r1 + 0.3)
     if not m.far:
-        m.text("painted-metal #1f3f7a", "GWAITH DUR LLAN-WERN", 0.36, 0, 3.07, cz + r1 + 0.3, 0.02)
+        lettering(m, "painted-metal #1f3f7a", "GWAITH DUR LLAN-WERN", 0.36, 7.4, 0, 3.07, cz + r1 + 0.3, 0.02)
     # The name on a low wall, as at the real gate.
     m.box("blue-brick", -7, 7, -0.6, 1.9, 9.6, 10.0, skip="b")
     m.box(WHITE, -6.4, 6.4, 0.5, 1.6, 10.0, 10.05, skip="k")
     if not m.far:
-        m.text("painted-metal #1f3f7a", "LLAN-WERN STEELWORKS", 0.62, 0, 0.75, 10.05, 0.02)
+        lettering(m, "painted-metal #1f3f7a", "LLAN-WERN STEELWORKS", 0.62, 11.8, 0, 0.75, 10.05, 0.02)
 
 
 ARMS = ((27.0, 6.4), (33.5, 8.2), (40.0, 5.6))

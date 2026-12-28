@@ -327,7 +327,7 @@ def front(m: Model, solid: bool = False) -> None:
     for x in (g0 - 0.35, g1):
         m.box(TEAL, x, x + 0.35, -0.3, door, FRONT, FRONT + 0.25, skip="kb")
     for x in ((g0 + g1) / 2,):
-        m.text(DARK, "TRAC  ·  TRACK", 0.7, x, door + 0.85, FRONT, 0.06)
+        lettering(m, DARK, "TRAC  ·  TRACK", 0.95, 6.8, x, door + 0.85, FRONT, 0.06)
     if not m.far:
         for i in range(4):
             z = FRONT - 4 - i * 6
@@ -342,16 +342,15 @@ def front(m: Model, solid: bool = False) -> None:
         ribs(m, PANEL, 36, HALF, 0.4, top, FRONT, 1.0)
     # The name in both languages, on a board that is lit at night.
     m.box(DARK, SIGN[0] - 0.15, SIGN[1] + 0.15, 2.95, 7.35, FRONT, FRONT + 0.14, skip="k")
-    facing(m, "light-sign #1d6a70", [(SIGN[0], 3.1, FRONT + 0.15), (SIGN[1], 3.1, FRONT + 0.15), (SIGN[1], 7.2, FRONT + 0.15), (SIGN[0], 7.2, FRONT + 0.15)], (0, 0, 1))
-    if not m.far:
-        m.text(WHITE, "FELODROM CASNEWYDD", 1.35, 9.5, 5.55, FRONT + 0.16, 0.03)
-        m.text(WHITE, "NEWPORT VELODROME", 1.35, 9.5, 3.6, FRONT + 0.16, 0.03)
+    facing(m, "painted-metal #17575c", [(SIGN[0], 3.1, FRONT + 0.15), (SIGN[1], 3.1, FRONT + 0.15), (SIGN[1], 7.2, FRONT + 0.15), (SIGN[0], 7.2, FRONT + 0.15)], (0, 0, 1))
+    lettering(m, "light-sign #f2efe2", "FELODROM CASNEWYDD", 1.35, 16.8, 9.5, 5.55, FRONT + 0.16, 0.03)
+    lettering(m, "light-sign #f2efe2", "NEWPORT VELODROME", 1.35, 16.8, 9.5, 3.6, FRONT + 0.16, 0.03)
     # A picture of the city's champion is on the real one. Here it is an invented race.
     m.box("painted-metal #18191b", -54.5, -47.5, 3.4, 7.8, FRONT, FRONT + 0.12, skip="k")
     if not m.far:
-        m.text("painted-metal #d99a1f", "GRAND PRIX", 0.95, -51, 6.2, FRONT + 0.12, 0.02)
-        m.text(WHITE, "CASNEWYDD", 0.8, -51, 5.0, FRONT + 0.12, 0.02)
-        m.text(WHITE, "250 M  ·  42°", 0.6, -51, 3.9, FRONT + 0.12, 0.02)
+        lettering(m, "painted-metal #d99a1f", "GRAND PRIX", 0.95, 6.0, -51, 6.2, FRONT + 0.12, 0.02)
+        lettering(m, WHITE, "CASNEWYDD", 0.8, 6.0, -51, 5.0, FRONT + 0.12, 0.02)
+        lettering(m, WHITE, "250 M  ·  42°", 0.6, 6.0, -51, 3.9, FRONT + 0.12, 0.02)
     windows(m, -46, 23)
     rotunda(m)
 
@@ -444,8 +443,8 @@ def frame(m: Model) -> None:
     m.box(BLACK, HALF - 1.1, HALF - 0.6, 8.2, 11.6, ZC - 4.2, ZC + 4.2)
     facing(m, "light-board #b9c98a", [(HALF - 1.12, 8.5, ZC - 3.9), (HALF - 1.12, 8.5, ZC + 3.9), (HALF - 1.12, 11.3, ZC + 3.9), (HALF - 1.12, 11.3, ZC - 3.9)], (-1, 0, 0))
     with m.at(HALF - 1.13, 0, ZC, -90):
-        m.text(BLACK, "250 M", 1.0, 0, 10.0, 0, 0.02)
-        m.text(BLACK, "LAP  -:--.---", 0.75, 0, 8.9, 0, 0.02)
+        lettering(m, BLACK, "250 M", 1.0, 5.0, 0, 10.0, 0, 0.02)
+        lettering(m, BLACK, "LAP  -:--.---", 0.75, 5.0, 0, 8.9, 0, 0.02)
 
 
 def back_ramp(m: Model, solid: bool = False) -> None:

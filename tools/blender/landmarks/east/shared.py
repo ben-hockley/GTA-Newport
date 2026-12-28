@@ -5,6 +5,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+import bpy
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "riverfront"))
 
@@ -38,6 +40,20 @@ def flat(m: Model, slot: str, plan: Sequence[Point], y: float) -> None:
 
 def ellipse(rx: float, rz: float, count: int, x: float = 0, z: float = 0) -> list[Point]:
     return [(x + rx * math.cos(math.tau * i / count), z + rz * math.sin(math.tau * i / count)) for i in range(count)]
+
+
+def lettering(m: Model, slot: str, words: str, height: float, room: float, x: float, y: float, z: float, depth: float = 0.02) -> None:
+    """Raised letters like `Model.text`, made smaller if they would be wider than `room`. Their middle stays at the same height."""
+    curve = bpy.data.curves.new("width", "FONT")
+    curve.body, curve.size = words, height / 0.7
+    holder = bpy.data.objects.new("width", curve)
+    bpy.context.scene.collection.objects.link(holder)
+    bpy.context.view_layer.update()
+    wide = holder.dimensions.x
+    bpy.data.objects.remove(holder)
+    bpy.data.curves.remove(curve)
+    size = height * min(1.0, room / wide)
+    m.text(slot, words, size, x, y + (height - size) / 2, z, depth)
 
 
 def handrail(m: Model, a: Point3, b: Point3, slot: str = RAIL, high: float = 1.05, every: float = 2.0) -> None:
@@ -161,5 +177,5 @@ def ribs(m: Model, slot: str, x0: float, x1: float, y0: float, y1: float, z: flo
 
 
 __all__ = [name for name in globals() if name.isupper()] + [
-    "Model", "Point", "Point3", "build_levels", "catwalk", "ellipse", "facing", "flat", "handrail", "lattice", "math", "rect", "ribs", "stairs",
+    "Model", "Point", "Point3", "build_levels", "catwalk", "ellipse", "facing", "flat", "handrail", "lattice", "lettering", "math", "rect", "ribs", "stairs",
 ]
