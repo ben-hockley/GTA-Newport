@@ -1,0 +1,734 @@
+{
+  "assets": [
+    {
+      "id": "tredegar-briggs",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/gates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "briggs"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [3, 6.8, 3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/briggs.glb",
+      "built": {
+        "key": "076f47c3bafb2cde32726ed554c63c7420c3328eb422bbe61b9993b7ee1acfcc",
+        "triangles": [1365, 336, 52],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/briggs.glb",
+            "bytes": 42536,
+            "sha256": "eff6e629d7c01c597b8bc737d11e18ad8ba097595b5f0df22c7e5a1827d04303"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-duffryn",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "duffryn"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [76.21, 8.9, 55.58],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/duffryn.glb",
+      "built": {
+        "key": "da2a41b186010329108718f11776a06deeb247d2ef82736f7a581eba37bb06d5",
+        "triangles": [8548, 3262, 1092],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/duffryn.glb",
+            "bytes": 269920,
+            "sha256": "93c6c0201496ec6cad5f9d805a4e5b119a56c99e2addf5ecab40195b47843c8a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-edney",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/gates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "edney"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [19.48, 7.69, 1.24],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/edney.glb",
+      "built": {
+        "key": "228b57b0d208c6590d7830160d1a2a3e3d9486f699b94095332f7601d7532dd5",
+        "triangles": [8466, 3093, 462],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/edney.glb",
+            "bytes": 246044,
+            "sha256": "eb1143fa75ffe4562f00c70c931205997c01ec63e171d81d4fd541ccdc9e13fb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-gaer-down",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "gaer",
+          "fall": 0.3
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [37.79, 10.9, 13.95],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/gaer-down.glb",
+      "built": {
+        "key": "4af31aa9c6e31cb1b8c58d6064148c839c2399a41da06e4a354932120cb8c78e",
+        "triangles": [2763, 1611, 462],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/gaer-down.glb",
+            "bytes": 145416,
+            "sha256": "f1f7e871b6bacc00185d4bea062cdf6afd53115372338d504c9dd1b0be1a0917"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-gaer-level",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "gaer",
+          "fall": 0
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [37.79, 9.4, 13.95],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/gaer-level.glb",
+      "built": {
+        "key": "b2ddcf462a634d1948a6b1520cb07052ca83aaf63f39f21118936d140b4d72b4",
+        "triangles": [2763, 1611, 462],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/gaer-level.glb",
+            "bytes": 146100,
+            "sha256": "638ecaef6ab121e66718cc1d7fad74d960ab3c6ef62018368affd9f5e3b0859e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-gaer-up",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "gaer",
+          "fall": -0.3
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [37.79, 10.9, 13.95],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/gaer-up.glb",
+      "built": {
+        "key": "41ad44fc6c407e2bb8829d5af9fd8167f905772ae6191d25bfdd7ecb02a23507",
+        "triangles": [2763, 1611, 462],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/gaer-up.glb",
+            "bytes": 145504,
+            "sha256": "583f58ce25c79df9df3b14531bd9569f2be764bb45725e1f47aa2887a0882429"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-house",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/house.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [43.42, 19.3, 37.92],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 12000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/house.glb",
+      "built": {
+        "key": "89035926d3dbc5affd853690508fb7ed15d8e9b8dc6008df4f5bcd4e0d192291",
+        "triangles": [34685, 9935, 1652],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/house.glb",
+            "bytes": 1025792,
+            "sha256": "bdd62c8d2581a24f9087f5b220d822804d49ec1b5469fa150b5e6695e5a47454"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-inmos",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/business.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "inmos"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [101.2, 17.3, 57.05],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/inmos.glb",
+      "built": {
+        "key": "f858c52cddfe62b46f3c5c2fed4cc23b56d4ac0754d17c80e301a4b9104cbd4a",
+        "triangles": [7312, 4804, 1206],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/inmos.glb",
+            "bytes": 316756,
+            "sha256": "210541000345a10411dda3d20b4a31b09d84280f349cd1d70e6c17833bddc744"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-lodge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/gates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "lodge"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [7, 10.5, 7],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/lodge.glb",
+      "built": {
+        "key": "6032c7c3130da1502fd6db18b8c2606f96e2d923f3216853277f15eb87afb4ab",
+        "triangles": [998, 440, 68],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/lodge.glb",
+            "bytes": 55016,
+            "sha256": "e40be5932885b63c2e208e994239a6168bfb02efcbe9da55e7605077ce336d3b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-notice",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "notice"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [2.8, 4.1, 0.12],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/notice.glb",
+      "built": {
+        "key": "8c93cec9761cb8e321ffb7ac6c55be29c69dd3ddeab8ceba5080b23ad13510a3",
+        "triangles": [3864, 854, 52],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/notice.glb",
+            "bytes": 99004,
+            "sha256": "41161e8e39a5975494c884a1a034cf729bdc195a8bd17cb65d0405cacf051ea4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-office",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/business.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "office"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [35.4, 13.4, 22.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/office.glb",
+      "built": {
+        "key": "8c389e7f498db003e711fedb19868e7603b9fac5eb2a57ff61b6d08864e4c7d3",
+        "triangles": [2308, 1156, 388],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/office.glb",
+            "bytes": 104220,
+            "sha256": "a9a44d72934d3656fb30bdd24abf7b4349dd7a3e68e922929671b4fd9aa954ec"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-parade",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "parade"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [41.5, 13.02, 12.9],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/parade.glb",
+      "built": {
+        "key": "eec71c7d764ebcc3ed9624bb49345831facf041843096b9de56c104bfd7825a3",
+        "triangles": [9161, 3937, 668],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/parade.glb",
+            "bytes": 316788,
+            "sha256": "29ccaf877373009ecfae44687a5d79f38855e304b69fb0fcf44189820d79543b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-parterre",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/gates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "parterre"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [30.8, 0.82, 29.6],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/parterre.glb",
+      "built": {
+        "key": "a2e60ff4fa3f809017f3f9069f8366834c3e78c06d675bd19616774af8121700",
+        "triangles": [3642, 1882, 314],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/parterre.glb",
+            "bytes": 75932,
+            "sha256": "3f4553b9155957b8ed9e49c7286203a11d4c3562fc636406183e562db3ef0fd0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-piers",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/gates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "piers"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6, 6.77, 1.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/piers.glb",
+      "built": {
+        "key": "552676d132f5d31c64efb3dafe33b6683b303b7b9aaf91c9a78e2ac31f212e0b",
+        "triangles": [612, 360, 84],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/piers.glb",
+            "bytes": 29380,
+            "sha256": "ebd06c28d77142135aee49ca4a3044ac5d8ddd1a0b9f4bb47142369b6a476cc4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-school",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/estates.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "school"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [53.2, 12.73, 23.47],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/school.glb",
+      "built": {
+        "key": "d6204335fddb32c6fb5b8879915d2145cd889181cd29cddcd00718f906eb1910",
+        "triangles": [4451, 2031, 453],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/school.glb",
+            "bytes": 172836,
+            "sha256": "7748acf55e1abbc1150cf781649a9516038f1c1ed02d22c4f4df02faf5673d16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-sign",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/business.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {
+          "place": "sign"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6.4, 5.2, 0.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/sign.glb",
+      "built": {
+        "key": "40cb44851651b2072652cb9b62894872dc3f660c99943b2eb616acdda518e121",
+        "triangles": [5676, 1192, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/sign.glb",
+            "bytes": 136712,
+            "sha256": "f2bf9d62aea583162848ca0eb792ec3ee08c8d2e9acede6549bd724e6ef2cd0c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tredegar-stables",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/tredegar/stables.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../riverfront/common.py",
+          "../maindee/shared.py",
+          "manor.py"
+        ],
+        "params": {}
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [41.8, 14.62, 16.9],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 30000 },
+        { "triangles": 8000 },
+        { "triangles": 1500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/tredegar/stables.glb",
+      "built": {
+        "key": "b86370abb878e51ee783885fae9d0c4d46429c74f9eb1cd1c1a619a7d71ae782",
+        "triangles": [8318, 3298, 808],
+        "files": [
+          {
+            "path": "assets/landmarks/tredegar/stables.glb",
+            "bytes": 287536,
+            "sha256": "63dc29b6d74f8a98598e457ba595360546f49e39ef9d7482251442dda97a8264"
+          }
+        ]
+      }
+    }
+  ]
+}

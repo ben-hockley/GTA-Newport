@@ -1,5 +1,5 @@
 /** The sheet of water that lies under the whole map, where dry land is higher everywhere, and a smaller one in each dock. */
-import { type BufferGeometry, Group, Mesh, type MeshBasicNodeMaterial, type MeshStandardNodeMaterial, type PerspectiveCamera, PlaneGeometry, Shape, ShapeGeometry, type Texture } from 'three/webgpu';
+import { type BufferGeometry, Group, Mesh, type MeshBasicNodeMaterial, type MeshStandardNodeMaterial, type PerspectiveCamera, PlaneGeometry, Shape, ShapeGeometry, type Texture, Vector2 } from 'three/webgpu';
 import river from '../../../data/map/river.json';
 import { dockDistance, docks } from './basins.ts';
 import { LastPicture } from './last-picture.ts';
@@ -90,9 +90,7 @@ export class WaterSurface {
     const mirror = environment ? { environment, last: this.#last } : undefined;
     this.#tidal = new Sheet(this.#river, 'river', geometry, maps, mirror, false);
     this.#docks = docks.map(({ level, outline }) => {
-      const shape = new Shape();
-      for (const [x = 0, z = 0] of outline) shape.lineTo(x, -z);
-      const surface = new ShapeGeometry(shape);
+      const surface = new ShapeGeometry(new Shape(outline.map(([x = 0, z = 0]) => new Vector2(x, -z))));
       surface.rotateX(-Math.PI / 2);
       surface.translate(0, level, 0);
       return new Sheet(this.object, 'dock', surface, maps, mirror, true);

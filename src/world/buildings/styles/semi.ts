@@ -80,7 +80,8 @@ export function semiDetached(d: Design): void {
     gardenWall(d, x0 + (side === 1 ? 0.12 : 0), gap[0], garden, 0.7);
     gardenWall(d, gap[1], x0 + half - (side === 0 ? 0.12 : 0), garden, 0.7);
     for (const x of gap) gatePost(d, x, garden, 0.95);
-    if (b.level < 3) b.polygon(wallFrame([0, 0, 0], [1, 0, 0]), 'yard', [[gap[0], 0.03, garden], [gap[1], 0.03, garden], [gap[1], 0.03, 0], [gap[0], 0.03, 0]]);
+    // As deep as the walls, so that it stands on the ground where that falls away.
+    if (b.level < 3) b.box(wallFrame([0, 0, 0], [1, 0, 0]), 'yard', gap, [-d.drop, 0.03], [0, garden]);
   }
 
   const rise = street.between(2.5, 3.1);
