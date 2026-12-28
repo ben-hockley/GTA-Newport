@@ -53,7 +53,7 @@ A car that gets no further for 6 seconds, more than 60 m from the player and out
 
 `tests/ai/police/town.ts` runs the real ground, roads, traffic, wanted level and police without a page, and `Fugitive` drives like a decent driver: at most 97 km/h, and with a little left to spare in bends.
 
-- **Two stars**, 18 drives in a saloon that begin beside a patrol car: 12 got away, 5 were caught and 1 was still going after 4 minutes. The median escape took about 107 seconds, the quickest 27 and the slowest 220.
+- **Two stars**, 18 drives in a saloon that begin beside a patrol car: 10 got away, 3 were caught and 5 were still going after 4 minutes. The median escape took about 148 seconds, the quickest 113 and the slowest 221.
 - **Six stars:** the police take about 0.4 ms of a fixed step on average and 4 ms at the 99th percentile.
 
 `npx vitest run tests/ai/police` runs a selection of this. When you change a number in `rules.ts`, measure more drives than the tests do.

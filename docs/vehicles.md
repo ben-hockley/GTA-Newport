@@ -85,9 +85,9 @@ The steering wheel turns about 100 degrees at full lock, and not the 500 of a re
 
 ## How it works
 
-Rapier's `DynamicRayCastVehicleController` casts a ray down from each wheel and works out the springs. Its friction is switched off. For each step, `vehicle.ts` then adds:
+Rapier's `DynamicRayCastVehicleController` casts a ray down from each wheel. Its springs and its friction are switched off. For each step, `vehicle.ts` then adds:
 
-1. Bump stops and anti-roll bars.
+1. Springs, dampers, bump stops and anti-roll bars.
 2. The engine, clutch and gearbox (`drivetrain.ts`).
 3. One force per tyre (`tyre.ts`). Grip rises to a best slip angle and then falls. Pulling and braking use up grip that cornering needs. A wheel asked for too much lets go, and spins or locks.
 4. Drag, and a little control in the air.
@@ -99,6 +99,8 @@ A motorbike, which has `bike` in its handling file, is a narrow car for the phys
 No tyre may push harder than it takes to stop the vehicle within the step. That is what keeps it still on a hill.
 
 Two things are there for the fun and not for the truth: the front wheels turn into a slide by themselves, and a slide that becomes too wide is held back unless the handbrake is on.
+
+**Kerbs.** A ray can end on the steep face of a kerb. Taken as ground, that face would turn the whole forward speed into a blow from below, of up to 75 times a wheel's load at rest, and spin the vehicle. So ground that leans more than 40 degrees from the vehicle's own up pushes straight up, and dampers take 6 m/s at most. The boxes that bump into things start at least 18 cm up, whatever `clearance` says, or a kerb would catch the nose of a low car. `tests/vehicles/physics/kerbs.test.ts` drives over kerbs at many speeds and angles.
 
 **Grip** depends on the `userData.surface` of what the wheel touches, times the `roadGrip` of `weatherChanged`. Grass and paving lose more in the wet than asphalt does.
 

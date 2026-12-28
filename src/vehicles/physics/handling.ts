@@ -13,7 +13,7 @@ export interface Handling {
   seats: number;
   mass: number;
   size: { length: number; width: number; height: number };
-  /** Height of the underside. */
+  /** Height of the underside. What bumps into things starts no lower than `UNDERSIDE` in `vehicle.ts`. */
   clearance: number;
   /** The upper box: where it starts and ends along z, with the front negative, and how high up it begins. */
   cabin: { front: number; rear: number; base: number };
