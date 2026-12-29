@@ -101,8 +101,14 @@ async function openTitle({ camera, world }: Game, surround: (x: number, z: numbe
           clock.set(hours);
         },
         setWeather: (weather, atOnce) => {
-          currentClimate().set(weather, atOnce);
+          const climate = currentClimate();
+          climate.set(weather, atOnce);
+          // Or it would turn by itself when the clock jumps.
+          climate.held = true;
           if (atOnce) currentSky()?.setWeather(weather, true);
+        },
+        freeWeather: () => {
+          currentClimate().held = false;
         },
       }, () => {
         isTitleUp = false;

@@ -62,7 +62,7 @@ export const VIEWS: readonly View[] = [
     conditions: [
       { hours: 16.9, weather: 'brokenCloud', then: 'clear' },
       { hours: 14, weather: 'storm', then: 'heavyRain' },
-      { hours: 8, weather: 'fog', then: 'brokenCloud' },
+      { hours: 19.4, weather: 'clear', then: 'brokenCloud' },
     ],
   },
 ];

@@ -18,7 +18,10 @@ export interface Stage {
   /** Loads the surroundings of a place, and resolves when they are there. */
   surround(x: number, z: number): Promise<unknown>;
   setTime(hours: number): void;
+  /** The weather stays as it is until the next call. */
   setWeather(weather: Weather, atOnce: boolean): void;
+  /** Lets the weather change by itself again. A saved game brings its own only then. */
+  freeWeather(): void;
 }
 
 export class Show {
@@ -36,6 +39,8 @@ export class Show {
   #settled: { frames: number; seconds: number } | undefined;
   #onUp: (() => void) | undefined;
   #stopped = false;
+  /** Whatever is on its way for the view. */
+  #loading: Promise<unknown> = Promise.resolve();
 
   /** `veil` makes the picture dark, or brings it back. `still` keeps the camera where it is. */
   constructor(stage: Stage, veil: (dark: boolean) => void, still: boolean, first = Math.floor(Math.random() * VIEWS.length)) {
@@ -58,10 +63,15 @@ export class Show {
     });
   }
 
-  /** Gives the camera back. The time, the weather and the player stay where they are until a game is loaded. */
-  stop(): void {
+  /**
+   * Gives the camera back, for good. The time and the player stay as they are until a game is loaded. Resolves when
+   * nothing is on its way any more that could get mixed up with that game.
+   */
+  async stop(): Promise<void> {
     this.#stopped = true;
     this.#pop();
+    await this.#loading;
+    this.#stage.freeWeather();
   }
 
   #load(): void {
@@ -79,7 +89,7 @@ export class Show {
       this.#settled = { frames: 0, seconds: 0 };
       this.#time = 0;
     };
-    this.#stage.surround(eyeX, eyeZ).then(ready, (error: unknown) => {
+    this.#loading = this.#stage.surround(eyeX, eyeZ).then(ready, (error: unknown) => {
       // Half a view is better than none, and the menu works all the same.
       console.error(error);
       ready();

@@ -28,8 +28,10 @@ body:has(> .title:not(.title-done)) > :is(#status, .ui:not(.title)) { visibility
 }
 .title-leaving .title-side { opacity: 0; }
 .title-side:has(~ .title-panel:not([hidden])) { visibility: hidden; }
-.title-side h1 { margin: 0; line-height: 0; }
-.title-logo { width: auto; height: min(47vh, 40vw); }
+.title-side > * { flex: none; }
+/* Gives way to the menu in a low window, or with large text. */
+.title-side h1 { flex: 0 1 min(47vh, 40vw); min-height: 0; margin: 0; line-height: 0; }
+.title-logo { display: block; width: auto; height: 100%; }
 
 .title button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .title-menu { display: grid; justify-items: start; gap: 0.3em; }
@@ -40,7 +42,8 @@ body:has(> .title:not(.title-done)) > :is(#status, .ui:not(.title)) { visibility
 .title-menu button:focus { outline: none; border-color: var(--amber); }
 .title-menu button:focus .title-label { color: var(--amber); }
 .title-asks .title-note { color: var(--paper); }
-.title-message { min-height: 1.25em; color: var(--amber); font-size: 1.1em; }
+.title-message:empty { display: none; }
+.title-message { color: var(--amber); font-size: 1.1em; }
 
 .title-panel {
   position: absolute;

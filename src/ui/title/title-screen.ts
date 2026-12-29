@@ -39,7 +39,8 @@ export class TitleScreen {
   readonly #pad = new MenuPad();
   readonly #hush = new Hush(settings.audio);
   readonly #keys = new AbortController();
-  readonly #show: Show;
+  readonly #stage: Stage;
+  #show: Show;
   readonly #onStart: () => void;
   #games: readonly SavedGame[] = [];
   /** The button of the menu that opened the panel. */
@@ -51,6 +52,7 @@ export class TitleScreen {
   /** Call it once the player stands in the street: see `whenStanding`. `onStart` is called when a game is on screen. */
   constructor(stage: Stage, onStart: () => void) {
     this.#onStart = onStart;
+    this.#stage = stage;
     const root = add(document.body, 'div', 'ui title title-dark');
     this.#root = root;
     add(root, 'div', 'title-veil');
@@ -66,8 +68,7 @@ export class TitleScreen {
     this.#panel = add(root, 'section', 'title-panel');
     this.#panel.hidden = true;
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.#show = new Show(stage, (dark) => root.classList.toggle('title-dark', dark), still);
+    this.#show = this.#createShow();
     // Before anything of the game hears of a key, which would keep it from the buttons.
     window.addEventListener('keydown', (event) => {
       this.#key(event);
@@ -78,6 +79,11 @@ export class TitleScreen {
     });
     gameState.set('dead');
     this.#frame();
+  }
+
+  #createShow(): Show {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return new Show(this.#stage, (dark) => this.#root.classList.toggle('title-dark', dark), still);
   }
 
   /** Resolves when there is something to see. */
@@ -216,6 +222,7 @@ export class TitleScreen {
 
   async #enter(games: SavedGames, enter: (games: SavedGames) => Promise<boolean>): Promise<boolean> {
     await new Promise((resolve) => setTimeout(resolve, DARK_MS));
+    await this.#show.stop();
     // Frames are drawn only while the page can be seen. If it were hidden, the pause would save over the autosave.
     await nextFrame();
     // A game can be entered from the pause, in which no time passes until it is read, and so nothing is saved.
@@ -229,7 +236,6 @@ export class TitleScreen {
   #leave(): void {
     this.#done = true;
     this.#keys.abort();
-    this.#show.stop();
     this.#hush.release();
     refreshPauseSettings();
     this.#root.classList.add('title-done');
@@ -247,6 +253,9 @@ export class TitleScreen {
     gameState.set('dead');
     this.#leaving = false;
     this.#close();
+    this.#root.classList.add('title-dark');
+    this.#show = this.#createShow();
+    void this.#show.start();
     this.#root.classList.remove('title-leaving');
     this.#message.textContent = 'That game could not be loaded. Try another one.';
     this.#menu.querySelector('button')?.focus();
