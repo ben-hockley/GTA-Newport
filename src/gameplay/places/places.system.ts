@@ -172,7 +172,7 @@ class Places implements System {
     const position = { x: place.x + out.x * step, y: place.y + 0.9, z: place.z + out.z * step };
     const entity = world.createEntity();
     this.#entities.push(entity);
-    world.attach(entity, 'mapMarker', { kind: markerOf(place), label: place.name, position });
+    world.attach(entity, 'mapMarker', { kind: markerOf(place), label: place.name, description: place.description, position });
     const prompt = { shop: `Shop at ${place.name}`, home: 'Go inside', garage: 'Look into the lock-up', respray: 'Ask about a respray' }[place.kind];
     const thing: Interactable = {
       position,

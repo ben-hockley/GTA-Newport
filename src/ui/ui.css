@@ -166,6 +166,17 @@
 .ui-map-frame { position: relative; flex: 1; min-width: 0; }
 .ui-map-frame canvas { position: absolute; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 .ui-pause .ui-map-frame canvas:focus-visible { outline: 2px solid var(--quiet); outline-offset: -2px; }
+.ui-card { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 18em; max-width: calc(100% - 16px); padding: 0.7em 0.9em 0.85em; border-radius: 0.25em; background: var(--ink); box-shadow: 0 0 0 2px #46555a, 0 0.3em 1.2em rgb(0 0 0 / 50%); user-select: none; }
+.ui-card-name { font-size: 1.3em; font-weight: 600; line-height: 1.15; }
+.ui-card-about { color: var(--quiet); }
+.ui-card-text { text-wrap: pretty; margin-top: 0.45em; font-size: 1.05em; }
+.ui-card-row { display: flex; align-items: center; gap: 0.6em; margin-top: 0.7em; }
+.ui-pause .ui-card button { padding: 0.4em 0.75em; border-radius: 0.2em; background: var(--amber); color: var(--ink); font-weight: 600; }
+.ui-pause .ui-card button:hover { background: #ffbd3d; }
+.ui-pause .ui-card button.ui-quiet { background: #344044; color: var(--paper); }
+.ui-pause .ui-card button.ui-quiet:hover { background: #46555a; }
+.ui-pause .ui-card button:focus-visible { outline-color: var(--paper); }
+.ui-card-key { padding: 0.1em 0.5em; border: 2px solid var(--quiet); border-radius: 0.3em; color: var(--quiet); font-weight: 600; }
 .ui-credit { position: absolute; right: 0; bottom: 0; padding: 0.2em 0.6em; background: rgb(17 22 26 / 80%); color: var(--quiet); font-size: 0.8em; pointer-events: none; }
 .ui-side { display: flex; flex-direction: column; width: 18.5em; }
 .ui-side .ui-note { margin-bottom: 1em; }

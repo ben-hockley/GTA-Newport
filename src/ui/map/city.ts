@@ -50,6 +50,8 @@ export interface Street extends Name {
 
 export interface Place extends Name {
   readonly id: string;
+  /** What one can do there. */
+  readonly description: string;
   readonly x: number;
   readonly z: number;
 }
@@ -131,6 +133,8 @@ function roundabouts({ nodes, roads }: MapData['roads']): Roundabout[] {
   });
 }
 
+const descriptions = new Map(landmarksJson.landmarks.map(({ id, description }) => [id, description]));
+
 function build(map: MapData): City {
   const { west, east } = banks(map.river);
   return {
@@ -140,7 +144,7 @@ function build(map: MapData): City {
       .sort((a, b) => (a.tunnel ? -1 : a.level) - (b.tunnel ? -1 : b.level)),
     roundabouts: roundabouts(map.roads),
     landmarks: map.landmarks.map(({ id, name, x, z }) => {
-      return { id, ...nameOf(name), x, z };
+      return { id, ...nameOf(name), description: descriptions.get(id) ?? '', x, z };
     }),
     areas: map.districts.districts.map(({ name, border }) => {
       return { ...nameOf(name), border: borderPoints(border, map) };

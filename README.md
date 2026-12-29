@@ -97,7 +97,8 @@ These work now:
 | Click | Lets the mouse turn the camera |
 | Esc or P | Opens the pause screen, with the map, settings, controls and statistics, and closes it again. If the mouse stays free, click the game. |
 | M | Opens the pause screen at the map, and closes it again. Does nothing while the free camera is on. |
-| Mouse, on the map | Click to set a waypoint, or click the waypoint to remove it. Drag to move and scroll to zoom. The arrow keys, `+`, `-` and Enter work too. |
+| Mouse, on the map | Point at a marker to see what the place is and what it offers. Click the marker, or the button on its card, to set it as your destination, and again to remove it. Click anywhere else to set a waypoint, or click the waypoint to remove it. Drag to move and scroll to zoom. |
+| Arrow keys and Enter, on the map | Move a crosshair, open the card of the marker beside it, and set or remove the destination. `+` and `-` zoom. On a gamepad, use the left stick, A and the triggers. |
 | Tab, held | Opens the weapon wheel. Move the mouse towards a weapon and let go. Also shows the street, money and time |
 | Tab, tapped | Takes out the last weapon again |
 | F3 | Shows performance figures |
