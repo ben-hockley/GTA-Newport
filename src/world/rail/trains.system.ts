@@ -17,7 +17,7 @@ import { Car, carsOf } from './pose.ts';
 import { SIDINGS, sidingAt, sidingEnd } from './sidings.ts';
 import { type Occupied, occupied } from './signals.ts';
 import { HOUR, lastBefore, makeTrain } from './timetable.ts';
-import type { Outlook, Train } from './train.ts';
+import { CLEAR, type Outlook, type Train } from './train.ts';
 import { mouths } from './tunnel.ts';
 
 /** Metres from the player at which trains become solid, and at which they stop being so. */
@@ -155,9 +155,21 @@ class Trains implements System {
       // Too late for one that would appear at the end of the line only now.
       if (!railway || (!jumped && ago > 1.2)) continue;
       const train = makeTrain(railway, service);
-      if (jumped) for (let left = ago * HOUR; left > 0 && !train.gone; left -= 0.25) train.step(0.25, { aboard: false, blocked: Infinity, person: false, doorway: false });
+      if (jumped) for (let left = ago * HOUR; left > 0 && !train.gone; left -= 0.25) train.step(0.25, CLEAR);
+      // Nor may one appear out of nothing in front of the player.
+      if (jumped) while (!train.gone && this.#near(train)) train.step(0.25, CLEAR);
       if (!train.gone) this.#send(railway, train);
     }
+  }
+
+  #near(train: Train): boolean {
+    const player = this.#world?.get(this.#world.player, 'transform')?.position;
+    if (!player) return false;
+    for (let behind = 0; behind <= train.length; behind += 20) {
+      const { x, z } = train.path.at(train.along(behind), this.#place);
+      if (Math.hypot(x - player.x, z - player.z) < SIGHT) return true;
+    }
+    return false;
   }
 
   #send(railway: Railway, train: Train): void {
@@ -173,7 +185,7 @@ class Trains implements System {
     const horns = [own(journey.way > 0 ? south - 130 : north + 130), own(railway.map.from + 2110), own(journey.way > 0 ? railway.map.from + 420 : railway.map.from + 3290)].map((at) => ({ at, done: train.at > at }));
     const one: Running = {
       train, drawn, horns, bodies: undefined, noise: undefined, sound: undefined,
-      outlook: { aboard: false, blocked: Infinity, person: false, doorway: false },
+      outlook: { ...CLEAR },
       occupied: { track: journey.track, from: 0, to: 0 },
       lamp: lamps.add({ position: [0, -100, 0], direction: [1, 0, 0], colour: '#fff0d6', candela: 420, range: 85, angle: 0.3, penumbra: 0.9, always: true }),
     };

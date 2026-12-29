@@ -69,7 +69,7 @@ export function buildTunnel(railway: Railway, ground: (x: number, z: number) => 
     const quad = (points: readonly P2[], s: number, turned = false): void => {
       const corners = wall(points, s);
       const order = turned ? [3, 2, 1, 0] : [0, 1, 2, 3];
-      const [a, b, c, d] = order.map((i) => corners[i]) as [P3, P3, P3, P3];
+      const [a, b, c, d] = order.map((i) => corners[i]) as unknown as [P3, P3, P3, P3];
       builder.quad(a, b, c, d, order.map((i): P2 => [(turned ? -1 : 1) * (points[i]?.[0] ?? 0), points[i]?.[1] ?? 0]) as [P2, P2, P2, P2]);
     };
     type P3 = readonly [number, number, number];
@@ -91,7 +91,8 @@ export function buildTunnel(railway: Railway, ground: (x: number, z: number) => 
       const [a, b] = [side * SIDE, side * FACE].sort((p, q) => p - q) as [number, number];
       quad([[a, -0.4], [b, -0.4], [b, top], [a, top]], front);
     }
-    quad([[-FACE, 1], [FACE, 1], [FACE, top], [-FACE, top]], back, true);
+    // Above the arches only: the lining is all that anyone inside may meet.
+    quad([[-FACE, CROWN + 0.1], [FACE, CROWN + 0.1], [FACE, top], [-FACE, top]], back, true);
     // Its top and ends.
     builder.use('concrete-cast');
     const slab = (n0: number, n1: number, y0: number, y1: number, s0: number, s1: number): void => {
@@ -126,8 +127,8 @@ export function buildTunnel(railway: Railway, ground: (x: number, z: number) => 
         const s = front + out * 0.12;
         quad([q, p, po, qo], s);
         const strip = (a: P2, b: P2): void => {
-          const [e, f] = wall([a, b], s) as [P3, P3];
-          const [g, h] = wall([b, a], front - out * 0.05) as [P3, P3];
+          const [e, f] = wall([a, b], s) as unknown as [P3, P3];
+          const [g, h] = wall([b, a], front - out * 0.05) as unknown as [P3, P3];
           builder.quad(e, f, g, h);
         };
         strip(p, q);

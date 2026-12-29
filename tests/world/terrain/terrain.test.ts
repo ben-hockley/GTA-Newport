@@ -4,9 +4,10 @@ import { queryGroups } from '../../../src/engine/layers.ts';
 import { CastHit, castRay, createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { addGround } from '../../../src/world/terrain/collision.ts';
 import { FAR, NEAR, pack, unpack } from '../../../src/world/terrain/format.ts';
+import { open } from '../../../src/world/rail/portals.ts';
 import { createPatch } from '../../../src/world/terrain/ground-mesh.ts';
 import { HeightField } from '../../../src/world/terrain/heights.ts';
-import { CHUNK_CELLS, ChunkSelector, STRIDE } from '../../../src/world/terrain/lod.ts';
+import { CHUNK_CELLS, ChunkSelector, LEVELS, STRIDE } from '../../../src/world/terrain/lod.ts';
 import { createQuayWalls, WALL_OFFSET } from '../../../src/world/terrain/quay-wall.ts';
 import { basins, ground, quays, terrain } from './data.ts';
 
@@ -48,9 +49,11 @@ test('physics stands on the same surface that is drawn, and on the quays', async
   };
   const byQuay = (x: number, z: number): boolean =>
     quays.some(({ points }) => points.some(([px = 0, pz = 0]) => Math.hypot(px - x, pz - z) < 8));
+  // The mouths of the railway's tunnel are open, down to its own floor.
+  const inTunnel = (x: number, z: number): boolean => open(Math.floor((x - NEAR.minX) / NEAR.step), Math.floor((z - NEAR.minZ) / NEAR.step));
   // Also at whole metres, which lie on the lines of the grid.
   for (const [x, z] of [...places, ...places.map(([x, z]) => [Math.round(x), Math.round(z)] as const)]) {
-    if (!byQuay(x, z)) expect(drop(x, z)).toBeCloseTo(ground.heightAt(x, z), 1);
+    if (!byQuay(x, z) && !inTunnel(x, z)) expect(drop(x, z)).toBeCloseTo(ground.heightAt(x, z), 1);
   }
   for (const { id, points, top, bank } of quays) {
     if (basins.some((basin) => basin.id === id)) continue;
@@ -148,7 +151,7 @@ test('skirts are deeper than any gap between neighbouring chunks', () => {
       selector.lists.forEach(({ data, count }, level) => {
         for (let i = 0; i < count; i++) {
           const [column = 0, row = 0, skirt = 0, sunk = 0] = data.subarray(i * STRIDE, (i + 1) * STRIDE);
-          drawn.set(`${String(column)},${String(row)}`, { step: 2 ** level, skirt, sunk });
+          drawn.set(`${String(column)},${String(row)}`, { step: level < LEVELS ? 2 ** level : 1, skirt, sunk });
         }
       });
       expect(drawn.size).toBeGreaterThan(0);

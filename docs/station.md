@@ -21,7 +21,7 @@ The station between Queensway and Devon Place: two terminals, four platforms, a 
 
 Mill Street, Devon Place and Station Approach are not on the road map. One can drive there, but traffic stays on the map's roads.
 
-## For the railway (#51)
+## For the railway
 
 `data/districts/station/platforms.json` says where trains stop. The models were built along the same line, and a test compares them.
 
@@ -34,7 +34,7 @@ Mill Street, Devon Place and Station Approach are not on the road map. One can d
 - The four tracks spread by up to 4 m to leave room for the island between them. They need about 60 m at each end to come together again.
 - `line` cuts the map's corners at -190, -90 and -90, -118 by about a metre, for a radius of over 180 m. Follow `line` here, not `data/map/rail.json`.
 - Up to 5.6 m above the ballast is free for a carriage 2.8 m wide: the footbridge and the terminals' bridge are above that.
-- The models end at the ballast. Rails, sleepers, wires, signals and trains belong to #51. The ballast of the models runs from 14 to 206 m along the line.
+- The models end at the ballast. Rails, sleepers, wires, signals and trains are in [railway.md](railway.md). The ballast of the models runs from 14 to 206 m along the line.
 
 ## What it costs
 
