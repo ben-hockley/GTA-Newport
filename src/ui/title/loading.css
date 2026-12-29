@@ -73,3 +73,37 @@ body:has(.loading-screen) #status { z-index: 3001; }
   content: '';
 }
 @keyframes loading-turn { to { transform: rotate(1turn); } }
+
+/* How far it has got, below the message. */
+.loading-bar {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  width: clamp(180px, 26vh, 440px);
+  height: clamp(4px, 0.6vh, 10px);
+  background: rgb(255 255 255 / 25%);
+}
+.loading-bar div { height: 100%; background: #f0a30a; transform: scaleX(0); transform-origin: left; }
+.loading #status { bottom: calc(24px + 2.6vh); }
+
+/* What went wrong. */
+.loading-failed .loading-bar { display: none; }
+.loading-problem {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  justify-items: start;
+  gap: 1em;
+  padding: 6vh 6vw;
+  background: rgb(17 22 26 / 88%);
+  color: #f6f4ec;
+  font: 500 clamp(18px, 2.4vh, 40px) / 1.4 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+  pointer-events: auto;
+  user-select: text;
+}
+.loading-problem h1 { margin: 0; color: #f0a30a; font-size: 2em; font-weight: 600; line-height: 1.1; }
+.loading-problem ul { display: grid; gap: 0.5em; max-width: 34em; margin: 0; padding: 0; list-style: none; }

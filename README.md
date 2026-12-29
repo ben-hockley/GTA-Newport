@@ -35,10 +35,22 @@ npm ci
 ```
 
 ```bash
-npm run dev
+npm start
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. Pictures from around the city take turns, in a new order each time, while the game loads. If you have played before, the game goes on from your latest save. Otherwise you should see your character from behind, on the pavement at the Old Greed roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+The first time, this builds the game, which takes up to a minute. Then your browser opens at <http://localhost:5173>. If it is not Chrome or Edge, or none opens, open that address in one of them yourself. From then on `npm start` is enough. It builds again only after a change, and the game needs no internet connection.
+
+Pictures from around the city take turns while the game loads, and a bar at the bottom right shows how far it has got. Then the title screen comes up, in front of Rowdy Parade, Port City Market and the Transporter Bridge in turn, in changing weather. It is silent. Use the mouse, the arrow keys and Enter, or a gamepad:
+
+- **Continue** goes on from your latest save. **Load game** lists all of them. Both appear once you have a saved game.
+- **New game** starts at the beginning. If there is an autosave, press it twice, because the new game soon replaces it.
+- **Settings** has the same list as the pause screen. Esc or B goes back.
+
+In a new game you see your character from behind, on the pavement at the Old Greed roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. If the mouse does not turn the view, click the picture. Then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+
+### Try something out
+
+Addresses with a setting, such as those below, skip the title screen and start a new game at once.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -47,6 +59,18 @@ The weather changes by itself too, and it often rains. To keep one weather, add 
 The River Usk rises and falls 6 metres with the game's clock. High water is at 07:30 and low water at about 13:45 on the first day. To hold it at one height, add `tide=high` or `tide=low`, for example <http://localhost:5173/?tide=low>.
 
 The first time, the game measures your graphics card for a few seconds behind the loading screen and picks low, medium or high quality. To change it, press Esc and open Settings. To try one without keeping it, add it to the address, for example <http://localhost:5173/?graphics=low>.
+
+To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol cars come for you within half a minute or so. Stand still and you are arrested, or take a car and lose them. Any number of stars from 1 to 6 works.
+
+To try the shops with money in your pocket, open <http://localhost:5173/?money=5000>.
+
+To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
+
+The addresses with `/dev/` below are for trying out one part of the game. They work only while the game runs with this command instead of `npm start`:
+
+```bash
+npm run dev
+```
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>.
 
@@ -58,15 +82,9 @@ To try out the weapons and taking cover, open <http://localhost:5173/dev/range>.
 
 To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
 
-To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol cars come for you within half a minute or so. Stand still and you are arrested, or take a car and lose them. Any number of stars from 1 to 6 works.
-
-To try the shops with money in your pocket, open <http://localhost:5173/?money=5000>.
-
 To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Port City in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
-
-To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
 To crash, shoot and blow up cars at the press of a button, open <http://localhost:5173/dev/crash>. To see eight cars explode in the street, and how fast the game runs meanwhile, open <http://localhost:5173/?blast-demo>.
 
@@ -85,7 +103,7 @@ npm ci
 ```
 
 ```bash
-npm run dev
+npm start
 ```
 
 ### Controls
@@ -155,14 +173,14 @@ You start with £250 and your fists. Your money and your health, out of 100, are
 - **The lock-up garage** behind Wharf Road keeps four cars, with their colour and every dent.
 - **Safehouses:** a flat at Old Greed, a terraced house on Cardiff Road by Port City Park, and a suite at Gaelic Manor. Sleep there until morning or evening, or change clothes. Sleep brings back all your health at once. Without it, your health climbs back to 100 by itself, starting 7 seconds after you were last hurt.
 
-**Saving.** The game saves by itself every two minutes, when you leave the page, and when you sleep in a safehouse. The next time you open it, it goes on from your latest save. To save by hand, press Esc and open Saves: there are three slots, and each can be loaded, deleted, exported to a file, or filled from one. New game is there too. Buttons that would lose something ask you to press twice.
+**Saving.** The game saves by itself every two minutes, when you leave the page, and when you sleep in a safehouse. The next time you open it, choose Continue on the title screen to go on from your latest save. To save by hand, press Esc and open Saves: there are three slots, and each can be loaded, deleted, exported to a file, or filled from one. New game is there too. Buttons that would lose something ask you to press twice.
 
 - You cannot save while the police are after you.
 - A saved game puts you where you stood, on foot. If you were driving, only cars in the lock-up garage come back.
 - Saves belong to one browser on one computer, and clearing its data for `localhost` deletes them. Export a save to keep or move it.
 - With a setting in the address for trying something out, such as `?money=5000` or `?time=21:00`, a new game starts and does not save by itself. Your own saves stay as they are.
 
-**Settings** are in the pause screen too: picture quality, sharpness, field of view, volumes, look sensitivity, camera shake, text size and subtitles. They count at once and are kept.
+**Settings** are in the pause screen too, and on the title screen: picture quality, sharpness, field of view, volumes, look sensitivity, camera shake, text size and subtitles. They count at once and are kept.
 
 Weapons are a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars dent, smoke, burn and explode. Get away from one that is on fire.
 
@@ -180,10 +198,13 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 | --- | --- |
 | `'git'` or `'npm' is not recognized` | Install Git or Node.js, then open a new Command Prompt. |
 | PowerShell says `running scripts is disabled on this system` | Use Command Prompt instead of PowerShell. |
-| `Unsupported engine` warning, or `npm run dev` fails with a syntax error | Run `node -v`. If the version is not one listed above, install Node.js 24 LTS. |
+| `Unsupported engine` warning, or `npm start` fails with an error about `.ts` files | Run `node -v`. If the version is not one listed above, install Node.js 24 LTS. |
 | `npm ci` fails with `EPERM` or `EBUSY` | The game is still running in another window. Stop it with `Ctrl+C`, then run `npm ci` again. |
-| `Port 5173 is already in use` | The game is already running in another window. Use that one, or stop it with `Ctrl+C`. |
-| The page says WebGPU is not available | Update Chrome or Edge and your graphics driver. In the browser's settings, under System, turn on graphics acceleration and restart the browser. |
+| `Something is running at http://localhost:5173/ already`, or `Port 5173 is already in use` | The game is already running in another window. Use that one, or stop it with `Ctrl+C`. |
+| The page says that there is no WebGPU, or that it cannot reach the graphics card | Follow the steps on the page. Use an up-to-date Chrome or Edge, and in its settings, under System, turn on graphics acceleration and restart it. Update your graphics driver. |
+| `npm start` opens another browser | Open <http://localhost:5173> in Chrome or Edge yourself, or make one of them the default browser. |
+| An address with `/dev/` opens the game instead | Stop the game with `Ctrl+C` and run `npm run dev`. |
+| Continue and Load game are missing | This browser has no saved games. They belong to the browser in which you played, and to the address `localhost:5173`. |
 | The browser could not save | Its disk may be full, or it is a private window, which keeps nothing. Use an ordinary window. |
 | There is no sound | Click the picture once. Then check that the tab is not muted: right-click it to see. |
 | `git pull` says local changes would be overwritten | Run `git stash`, then `git pull` again. This sets your changes aside; `git stash pop` brings them back. |
@@ -192,6 +213,7 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 | Command | What it does |
 | --- | --- |
+| `npm start` | Builds the game if something has changed, serves it and opens the browser. `npm start -- --no-open` leaves the browser alone |
 | `npm run dev` | Runs the game and reloads it when a file changes |
 | `npm run build` | Builds the game into `dist/` |
 | `npm run typecheck` | Checks types |
@@ -278,3 +300,21 @@ With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer
 [tools/shot/README.md](tools/shot/README.md) explains the shot and bench tools.
 
 Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Port-City/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Port-City/issues/58).
+
+## Credits
+
+Everything that others made, with its source, licence and any changes, is listed in [`assets/manifest.json`](assets/manifest.json). In short:
+
+| What | By | Licence |
+| --- | --- | --- |
+| Streets and places on the map | Adapted from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors | ODbL |
+| Hills | [DataMapWales](https://datamap.gov.wales/), Welsh Government and Natural Resources Wales. Contains Natural Resources Wales information © Natural Resources Wales and database right. Contains public sector information licensed under the Open Government Licence v3.0 | [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| Photographs of walls, roads, roofs and plants | [Poly Haven](https://polyhaven.com/): Dimitrios Savva, Dario Barresi, Charlotte Baglioni, Jenelle van Heerden, Sergej Majboroda, Rob Tuytel, Amal Kumar, Rico Cilliers and James Ray Cock. [ambientCG](https://ambientcg.com/) | CC0 |
+| Characters and their clothes | The MakeHuman community. [`assets/characters/CREDITS.md`](assets/characters/CREDITS.md) names everyone | CC0 and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Movements | [Adobe Mixamo](https://www.mixamo.com/), and [Quaternius](https://quaternius.com/) | Mixamo's terms, and CC0 |
+| Sounds | Joseph Sardin, [BigSoundBank](https://bigsoundbank.com/) | CC0 |
+| Voices | Google's recordings of English dialects ([OpenSLR 83](https://www.openslr.org/83/)), spoken by Chatterbox (Resemble AI), and Piper's Welsh voice bu_tts (Bangor University). The clips were changed, and are shared under the same licence | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Lettering | Barlow by Jeremy Tribby, and the fonts of the shop signs, from [Fontsource](https://fontsource.org/) | OFL 1.1 |
+| Code | [three.js](https://threejs.org/), [Rapier](https://rapier.rs/) and [recast-navigation](https://github.com/isaac-mason/recast-navigation-js) | MIT, Apache 2.0 and MIT |
+
+The logo and the pictures of the loading screen are the project owner's. The rest was made for this game.

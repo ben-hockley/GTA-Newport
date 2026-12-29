@@ -1,4 +1,6 @@
 import { add } from '../dom.ts';
+import { Problem } from './problem.ts';
+import { keepTimes, Progress, recallTimes, type Stretch } from './progress.ts';
 import { shuffled, slideFrames } from './slides.ts';
 
 const FILES = import.meta.glob<string>('../../../assets/loading/*.webp', { query: '?url', import: 'default', eager: true });
@@ -9,6 +11,11 @@ const LEAVE_MS = 700;
 /** Pictures from around the city in a new order each time, until the game is ready. */
 class LoadingScreen {
   #root: HTMLElement | undefined;
+  #bar: HTMLElement | undefined;
+  /** Call `begin` as each step starts, and `plan` when all of them are known. */
+  readonly progress = new Progress(recallTimes(), (stretch) => {
+    this.#stretch(stretch);
+  });
 
   /** Whether it covers the game. False once it has begun to leave. */
   get isUp(): boolean {
@@ -21,6 +28,7 @@ class LoadingScreen {
     const root = add(document.body, 'div', 'loading-screen');
     root.setAttribute('aria-hidden', 'true');
     this.#root = root;
+    this.#bar = add(add(root, 'div', 'loading-bar'), 'div');
     this.#play(root).catch(console.error);
   }
 
@@ -29,6 +37,7 @@ class LoadingScreen {
     const root = this.#root;
     if (!root) return;
     this.#root = undefined;
+    keepTimes(this.progress.end());
     document.body.classList.remove('loading');
     root.classList.add('loading-done');
     setTimeout(() => {
@@ -36,9 +45,28 @@ class LoadingScreen {
     }, LEAVE_MS);
   }
 
-  /** Keeps the picture, but gives the corner back to the message that says what went wrong. */
-  fail(): void {
+  /** Keeps the picture, and says on top of it what went wrong and what to do. */
+  fail(error: unknown): void {
+    const root = this.#root;
+    if (!root) return;
     document.body.classList.remove('loading');
+    root.classList.add('loading-failed');
+    root.removeAttribute('aria-hidden');
+    root.querySelector('.loading-problem')?.remove();
+    const problem = error instanceof Problem ? error : new Problem('The game could not start', [
+      'Reload the page to try again.',
+      `If that does not help, this is what went wrong: ${error instanceof Error ? error.message : String(error)}`,
+    ]);
+    const card = add(root, 'div', 'loading-problem');
+    card.setAttribute('role', 'alert');
+    add(card, 'h1', '', problem.message);
+    const list = add(card, 'ul');
+    for (const line of problem.advice) add(list, 'li', '', line);
+  }
+
+  /** The browser moves the bar by itself, because loading keeps the page busy for seconds at a time. */
+  #stretch({ from, to, ms }: Stretch): void {
+    this.#bar?.animate([{ transform: `scaleX(${String(from)})` }, { transform: `scaleX(${String(to)})` }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
   }
 
   async #play(root: HTMLElement): Promise<void> {
