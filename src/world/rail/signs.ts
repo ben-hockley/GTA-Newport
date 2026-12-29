@@ -30,6 +30,8 @@ export const SIGNS = {
   danger: { text: '⚡ Danger of death', at: [660, 254, 300, 90], ink: '#16181a', ground: '#f2c318', font: BOLD },
   whistle: { text: 'W', at: [660, 354, 90, 90], ink: '#16181a', ground: '#f3f2ec', font: BOLD },
   speed: { text: '40', at: [760, 354, 90, 90], ink: '#16181a', ground: '#f3f2ec', font: BOLD },
+  tipside: { text: 'Tipside Halt', at: [0, 730, 520, 120], ink: '#ffffff', ground: '#1f5d64', font: BOLD },
+  mayday: { text: 'Mayday Parkway', at: [0, 860, 520, 120], ink: '#ffffff', ground: '#1f5d64', font: BOLD },
   notice: { text: 'Mind the doors', at: [660, 454, 300, 50], ink: '#ffffff', ground: '#1d4f9c', font: BOLD },
 } as const satisfies Record<string, Sign>;
 

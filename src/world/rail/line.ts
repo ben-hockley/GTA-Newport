@@ -37,7 +37,7 @@ type Sample = readonly (number | string)[];
 /** Between two samples of a path. */
 const STEP = 2;
 /** How far the railway goes on outside the map at each end. */
-export const BEYOND = 1150;
+export const BEYOND = 950;
 const COARSE = 5;
 const ROUNDS = 2500;
 
@@ -189,6 +189,7 @@ export class Railway {
   /** The platforms, along the middle. */
   readonly platforms: Stretch;
   readonly merge: Stretch;
+  /** Each goes on for the whole line. From `merge` on, 0 is the same as 1, and 3 as 2. */
   readonly tracks: readonly Path[];
   readonly #offsets: readonly number[];
 
@@ -209,9 +210,9 @@ export class Railway {
     const whole = [...beyond(second, first).reverse(), ...points, ...beyond(beforeLast, last)];
     let s = 0;
     const stops: number[] = [];
-    this.middle = new Path(whole.map(([x = 0, y = 0, z = 0], i) => {
+    this.middle = new Path(whole.map(([x, y, z], i) => {
       const before = whole[i - 1];
-      if (before) s += Math.hypot(x - (before[0] ?? 0), z - (before[2] ?? 0));
+      if (before) s += Math.hypot(x - before[0], z - before[2]);
       stops.push(s);
       return [x, y, z, s];
     }));
@@ -230,7 +231,7 @@ export class Railway {
     };
     this.bridges = spans('bridge');
     this.tunnel = spans('tunnel')[0] ?? { from: 0, to: 0 };
-    const [{ from = 0, to = 0 } = {}] = station.platforms;
+    const { from, to } = station.platforms[0] ?? { from: 0, to: 0 };
     const stop = (along: number): number => {
       const [x = 0, z = 0] = station.line[Math.round(along / station.step)] ?? [];
       return this.middle.project(x, z).along;
@@ -239,7 +240,7 @@ export class Railway {
     this.merge = { from: this.map.from + MERGE.from, to: this.map.from + MERGE.to };
     this.#offsets = station.platforms.map(({ track }) => track);
     this.tracks = [0, 1, 2, 3].map((track) => {
-      const end = track === 0 || track === 3 ? this.merge.to : this.middle.length;
+      const end = this.middle.length;
       const spot: RailPlace = { x: 0, y: 0, z: 0, tx: 0, tz: 0 };
       const count = Math.ceil(end / STEP);
       return new Path(Array.from({ length: count + 1 }, (_, i) => {
@@ -299,7 +300,7 @@ function shape(samples: readonly Sample[], station: Station): { points: [number,
   });
   const slack = goal.map((_, i) => {
     if (i < 2 || i > count - 3 || (i >= start && i <= end)) return 0;
-    const [x = 0, , z = 0] = map[i] ?? [];
+    const [x, , z] = map[i] ?? [0, 0, 0];
     if (map[i]?.[3] === 'tunnel') return 0.35;
     // The bridges of Maindee stand already, and are just wide enough.
     const bridge = map.some(([bx, , bz, support], k) => k * COARSE > 2300 && support === 'bridge' && Math.hypot(bx - x, bz - z) < 4);

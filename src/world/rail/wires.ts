@@ -1,6 +1,7 @@
 /** What hangs over the tracks: masts, the wires that trains take their power from, and the signals. */
 import type { Line, Point } from '../landmarks/transporter/cables.ts';
 import { Builder, type Frame } from './builder.ts';
+import { beside } from './halts.ts';
 import { archAt, mouths } from './tunnel.ts';
 import type { Railway, RailPlace } from './line.ts';
 import { running } from './track.ts';
@@ -14,7 +15,9 @@ const BEAM = 6.75;
 const SPAN = 50;
 
 /** Metres from the south edge of the map where roads and footbridges cross above. No mast stands there, and the wires hang low. */
-const OVERHEAD = [[990, 1050], [1444, 1472], [3028, 3046], [3256, 3274]] as const;
+const OVERHEAD = [[662, 682], [990, 1050], [1444, 1472], [3028, 3046], [3142, 3162], [3256, 3274]] as const;
+/** Those that leave so little room that they hold the wires themselves. */
+const HOLDERS = [672, 3037, 3152, 3264] as const;
 /** The two footbridges of the station hold the wires, so no mast stands on a platform. */
 const FOOTBRIDGES = [1791, 1822] as const;
 const PLATFORMS = [1728, 1880] as const;
@@ -48,6 +51,7 @@ export function supportsOf(railway: Railway): Support[] {
       for (let i = 0; i <= parts; i++) add(from + ((next - from) * i) / parts);
     }
     if (next === south - 4) for (let s = south + 8; s < north; s += 20) add(s, 'none', true);
+    for (const at of HOLDERS) if (at > next && at < to) add(at, 'none', true);
     if (next === PLATFORMS[0]) for (const at of FOOTBRIDGES) add(at, 'none', true);
     if (to > RIVER[0] && next < RIVER[0]) for (const at of RIVER) add(at);
     from = Math.max(from, to);
@@ -122,7 +126,9 @@ export function buildMasts(railway: Railway, supports: readonly Support[], from:
     const tracks = running(railway, along);
     const top = kind === 'mast' ? BEAM : LOW + 0.2;
     if (kind === 'mast') {
-      const [l, r] = [left - 0.55, right + 0.55];
+      // Behind the platforms, if there are any.
+      const out = beside(along - railway.map.from) ? 3.9 : 0.55;
+      const [l, r] = [left - out, right + out];
       builder.paint(STEEL);
       post(builder, l, -1.4, BEAM + 1);
       post(builder, r, -1.4, BEAM + 0.35);
@@ -180,8 +186,8 @@ export interface Signal {
 }
 
 /** Metres from the south edge of the map. */
-const EASTWARDS = [60, 640, 1040, 1420, 1715, 1886, 2310, 2860, 3300] as const;
-const WESTWARDS = [3420, 2960, 2420, 1895, 1722, 1415, 1075, 700, 120] as const;
+const EASTWARDS = [60, 590, 1040, 1420, 1715, 1886, 2310, 2860, 3300] as const;
+const WESTWARDS = [3420, 3000, 2420, 1895, 1722, 1415, 1075, 740, 120] as const;
 
 export function signalsOf(railway: Railway): Signal[] {
   const list: Signal[] = [];

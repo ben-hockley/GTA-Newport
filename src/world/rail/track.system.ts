@@ -12,6 +12,7 @@ import { river } from '../water/index.ts';
 import { BRIDGES, buildBridge } from './bridges.ts';
 import { Builder, type Frame } from './builder.ts';
 import { geometryOf, looks, solidOf } from './kit.ts';
+import { buildHalt, HALTS, lightsOf } from './halts.ts';
 import type { Railway } from './line.ts';
 import { loadRailway } from './load.ts';
 import { aspectsOf, occupied } from './signals.ts';
@@ -103,6 +104,13 @@ class Track implements System {
       }
     }
     const hill = (x: number, z: number): number => near.heightAt(x, z);
+    for (const halt of HALTS) {
+      await this.#stand(world, buildHalt(railway, halt, hill), buildHalt(railway, halt, hill, true), 'concrete');
+      for (const [along, right, up] of lightsOf(railway, halt)) {
+        const { x, y, z, tx, tz } = railway.middle.at(railway.map.from + along, { x: 0, y: 0, z: 0, tx: 0, tz: 0 });
+        this.#lamps.push(lamps.add({ position: [x - tz * right, y + up, z + tx * right], colour: '#ffe2b0', candela: 14, range: 14, shadows: false }));
+      }
+    }
     await this.#stand(world, buildTunnel(railway, hill), buildTunnel(railway, hill, false), 'ground');
     this.#light(railway);
     this.#makeSolid(world, buildSidings(railway, true), 'ground');
@@ -176,7 +184,7 @@ class Track implements System {
   /** Draws something large, and makes it solid. */
   async #stand(world: World, seen: Builder, solid: Builder, surface: StepSurface): Promise<void> {
     for (const [name, layer] of seen.layers) {
-      const material = name === 'kit' ? looks().kit : name === 'red-brick-old' ? await looks().lining(name) : await materials.get(name as MaterialName);
+      const material = name === 'kit' ? looks().kit : name === 'glass' ? looks().glass : name === 'red-brick-old' ? await looks().lining(name) : await materials.get(name as MaterialName);
       this.#show(new Mesh(geometryOf(layer), material), SEEN.track, true);
     }
     this.#makeSolid(world, solid, surface);
