@@ -1,4 +1,5 @@
 /** What the player carries, and which of it is in their hands. Knows nothing of pictures or keys. */
+import { numberIn, record } from '../../engine/saves.ts';
 import type { CarriedWeapon } from '../../engine/weapons.ts';
 import { type WeaponDef, WEAPONS, weaponOf } from './catalogue.ts';
 
@@ -61,6 +62,27 @@ export class Arsenal {
     }
     slot.spare = Math.min(def.gun?.carried ?? def.thrown?.carried ?? 0, slot.spare + extra);
     if (slot === this.#held) this.onChange?.();
+  }
+
+  get saved(): { held: string; carried: CarriedWeapon[] } {
+    return { held: this.held.id, carried: this.carried() };
+  }
+
+  /** From now on there is only what was saved. Whatever makes no sense is left out. */
+  restore(data: unknown): void {
+    const { held, carried } = record(data);
+    this.take();
+    for (const each of Array.isArray(carried) ? carried.map(record) : []) {
+      const def = WEAPONS.find(({ id }) => id === each.weapon);
+      if (!def || def.id === 'fists') continue;
+      const slot = this.#add(def);
+      slot.loaded = Math.floor(numberIn(each.loaded, 0, def.gun?.magazine ?? 0, 0));
+      slot.spare = Math.floor(numberIn(each.spare, 0, def.gun?.carried ?? def.thrown?.carried ?? 0, 0));
+      // Nobody carries something to throw that is not there.
+      if (def.thrown && slot.spare === 0) this.#slots.delete(def.id);
+    }
+    if (typeof held === 'string') this.hold(held);
+    this.onChange?.();
   }
 
   /** Nobody loses their fists. */

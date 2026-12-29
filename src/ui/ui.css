@@ -197,7 +197,29 @@
 .ui-setting input[type='range'] { width: 100%; }
 .ui-setting input[type='checkbox'] { justify-self: start; width: 1.4em; height: 1.4em; }
 .ui-setting output { text-align: right; }
+.ui-setting { row-gap: 0.15em; }
+.ui-setting small { grid-column: 2 / -1; font-size: 0.85em; }
+.ui-panel-settings:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(38em, max-content)); gap: 0 5em; align-content: start; }
+.ui-choices { display: flex; gap: 0.3em; }
+.ui-pause .ui-choices button { flex: 1; padding: 0.3em 0; border-radius: 0.2em; background: #344044; font-weight: 600; }
+.ui-pause .ui-choices button:hover { background: #46555a; }
+.ui-pause .ui-choices button[aria-pressed='true'] { background: var(--amber); color: var(--ink); }
 .ui-note { color: var(--quiet); }
+.ui-panel .ui-saves { max-width: 62em; }
+.ui-saves-end { display: flex; align-items: center; gap: 1.2em; margin-bottom: 0.6em; }
+.ui-saves-end .ui-buttons { flex: none; margin: 0; }
+.ui-saves-message { color: var(--amber); font-size: 1.1em; }
+.ui-save { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; padding: 0.9em 0; border-top: 1px solid #333e42; }
+.ui-save:first-child { border-top: 0; padding-top: 0.2em; }
+.ui-save:last-child { margin-bottom: 1.2em; border-bottom: 1px solid #333e42; }
+.ui-save h2 { margin-bottom: 0.1em; }
+.ui-save .ui-buttons { margin: 0; }
+.ui-saves .ui-buttons button { min-width: 5em; }
+.ui-pause .ui-saves .ui-buttons button.ui-main { background: var(--paper); color: var(--ink); }
+.ui-pause .ui-saves .ui-buttons button.ui-main:hover { background: #fff; }
+.ui-pause .ui-saves .ui-buttons button.ui-less { background: none; box-shadow: inset 0 0 0 2px #344044; }
+.ui-pause .ui-saves .ui-buttons button.ui-less:hover { background: #344044; }
+.ui-pause .ui-saves .ui-buttons button.ui-asks, .ui-pause .ui-saves .ui-buttons button.ui-asks:hover { background: var(--amber); color: var(--ink); }
 .ui-panel-controls:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(26em, 1fr)); gap: 0 3em; align-items: start; }
 .ui-table { width: 100%; border-collapse: collapse; }
 .ui-table th { padding: 0.2em 1em 0.4em 0; color: var(--quiet); font-weight: 500; text-align: left; }

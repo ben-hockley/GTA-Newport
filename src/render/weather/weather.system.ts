@@ -3,6 +3,7 @@ import type { Weather } from '../../engine/events.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { lamps } from '../../engine/lamps.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { saves } from '../../engine/saves.ts';
 import { clock } from '../sky/clock.ts';
 import { currentSky } from '../sky/sky.system.ts';
 import { Climate, KINDS } from './climate.ts';
@@ -33,6 +34,7 @@ export function holdWeather(weather: Weather): void {
 class WeatherSystem implements System {
   #world: World | undefined;
   #total = 0;
+  #stop: (() => void) | undefined;
 
   init(world: World): void {
     this.#world = world;
@@ -40,6 +42,15 @@ class WeatherSystem implements System {
     climate = new Climate(wanted);
     climate.held = wanted !== undefined;
     this.#total = clock.total;
+    this.#stop = saves.add('weather', {
+      read: () => climate.saved,
+      write: (data) => {
+        climate.restore(data);
+        // The clock may have been put back, or far ahead.
+        this.#total = clock.total;
+        currentSky()?.setWeather(climate.weather, true);
+      },
+    });
   }
 
   fixedUpdate(): void {
@@ -51,6 +62,7 @@ class WeatherSystem implements System {
   }
 
   dispose(): void {
+    this.#stop?.();
     this.#world = undefined;
   }
 }

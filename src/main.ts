@@ -7,10 +7,15 @@ import { runInBrowser } from './engine/browser.ts';
 import { Game } from './engine/game.ts';
 import { graphics } from './engine/graphics.ts';
 import { loadSystems, systems } from './engine/registry.ts';
+import { saves } from './engine/saves.ts';
 import { settings } from './engine/settings.ts';
 import { gameState, type GameState } from './engine/state.ts';
+import { isTrial } from './gameplay/save/address.ts';
 import { clock } from './render/sky/clock.ts';
 import { holdWeather } from './render/weather/weather.system.ts';
+import { measurePreset } from './ui/settings/benchmark.ts';
+import { FIELDS } from './ui/settings/fields.ts';
+import { preferences } from './ui/settings/preferences.ts';
 import { loadingScreen } from './ui/title/loading-screen.ts';
 import { streaming } from './world/streaming/index.ts';
 
@@ -33,10 +38,37 @@ async function createRenderer(canvas: HTMLCanvasElement): Promise<WebGPURenderer
   return renderer;
 }
 
-/** `/?graphics=low`, until there is a settings screen. */
-function readGraphics(): void {
-  const wanted = new URLSearchParams(window.location.search).get('graphics');
-  if (wanted === 'low' || wanted === 'medium' || wanted === 'high') settings.graphics.preset = wanted;
+const query = new URLSearchParams(window.location.search);
+
+/** What the player has set, and `/?graphics=low` for this once. Returns whether nobody has chosen a preset yet. */
+function readSettings(): boolean {
+  preferences.load();
+  const wanted = query.get('graphics');
+  if (wanted === 'low' || wanted === 'medium' || wanted === 'high') {
+    settings.graphics.preset = wanted;
+    return false;
+  }
+  // The shot and bench tools must draw the same everywhere.
+  return !preferences.hasPreset && !navigator.webdriver;
+}
+
+/** The first time, behind the loading screen. */
+async function choosePreset(): Promise<void> {
+  const preset = await measurePreset();
+  const field = FIELDS.find(({ id }) => id === 'preset');
+  if (field) preferences.set(field, preset);
+}
+
+/** Goes on with the latest game, if there is one. The title screen (#56) will ask first. */
+async function carryOn(): Promise<void> {
+  if (isTrial(query)) return;
+  try {
+    const [latest] = (await saves.games?.list()) ?? [];
+    if (latest) await saves.games?.load(latest.slot);
+  } catch (error) {
+    // A new game is better than none.
+    console.error(error);
+  }
 }
 
 /** Where the city loads first. The player's own camera takes over once they are on their feet. */
@@ -68,7 +100,7 @@ function nextFrame(): Promise<unknown> {
 
 async function start(canvas: HTMLCanvasElement): Promise<void> {
   graphics.renderer = await createRenderer(canvas);
-  readGraphics();
+  const isNew = readSettings();
   await loadSystems();
   const game = new Game({ systems: systems.list() });
   placeCamera(game);
@@ -76,13 +108,15 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   await lightStreets();
   installOverlay(game);
   runInBrowser(game, canvas, showError);
+  const surround = (x: number, z: number): Promise<unknown> => Promise.all([streaming.arrive(x, z), crowd.arrive(x, z)]);
+  saves.prepare = surround;
   const hold = holdCamera(game);
   exposeGame({
     renderer: graphics.renderer,
     teleport: async (pose) => {
       hold(pose);
       const [x, , z] = pose.position;
-      await Promise.all([streaming.arrive(x, z), crowd.arrive(x, z)]);
+      await surround(x, z);
     },
     look: hold,
     setTime: (hours) => {
@@ -93,6 +127,8 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
   // Drawing the first frame can take a while, and it is on the screen only when the next one begins.
   await nextFrame();
   await nextFrame();
+  await carryOn();
+  if (isNew) await choosePreset();
   loadingScreen.hide();
   describe(gameState.current);
 }

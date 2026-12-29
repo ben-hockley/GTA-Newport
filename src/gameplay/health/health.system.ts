@@ -4,6 +4,7 @@ import { health } from '../../engine/health.ts';
 import { people } from '../../engine/people.ts';
 import { ragdolls } from '../../engine/ragdolls.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { saves } from '../../engine/saves.ts';
 import { wallet } from '../../engine/wallet.ts';
 import { Reactions } from './reactions.ts';
 import { type DeathScreen, Respawn } from './respawn.ts';
@@ -58,6 +59,12 @@ class Health implements System {
       if (speed > LANDING.safe) this.#everyone.get(entity)?.applyDamage({ amount: (speed - LANDING.safe) * LANDING.per, type: 'fall', source: null, point, impulse: NO_PUSH });
     };
     this.#stop.push(
+      saves.add('health', {
+        read: () => ({ health: player.health, armour: player.armour }),
+        write: (data) => {
+          player.restore(data);
+        },
+      }),
       people.onCreate(({ entity, role }) => {
         add(entity, VESTS[role] ?? 0);
       }),

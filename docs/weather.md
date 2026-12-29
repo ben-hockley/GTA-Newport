@@ -21,7 +21,7 @@ Everything outside `src/render/` listens for `weatherChanged`, which comes at th
 
 It follows the game's clock, so a night's sleep dries the streets. Inside `src/render/`, `currentClimate()` in `weather.system.ts` also has `rain`, from 0 to 1.
 
-`KINDS` in `climate.ts` holds how long each weather lasts, what may follow it, how hard it rains and how fast streets dry. It is cloudy more than half of the time and rains for a quarter to a third of it. The seed is fixed, so every game has the same weather until saves (#41) keep it.
+`KINDS` in `climate.ts` holds how long each weather lasts, what may follow it, how hard it rains and how fast streets dry. It is cloudy more than half of the time and rains for a quarter to a third of it. The seed is fixed, so every new game begins with the same weather. A saved game goes on with the weather that it would have had.
 
 ## Make something wet
 

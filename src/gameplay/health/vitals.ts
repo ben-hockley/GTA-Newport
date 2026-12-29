@@ -1,6 +1,7 @@
 /** How well someone is. The same for the player and for everyone else. */
 import type { BodyPart, Damageable, DamageHit, DamageType, EntityId, World } from '../../engine/contracts.ts';
 import type { PersonRole } from '../../engine/people.ts';
+import { numberIn, record } from '../../engine/saves.ts';
 
 export const PLAYER_HEALTH = 200;
 export const PERSON_HEALTH = 100;
@@ -84,6 +85,14 @@ export class Vitals implements Damageable {
     this.health = this.maxHealth;
     this.armour = this.soaked = this.spared = this.wronged = 0;
     this.#peace = Infinity;
+  }
+
+  /** From a saved game, in which nobody is dead. */
+  restore(data: unknown): void {
+    const { health, armour } = record(data);
+    this.revive();
+    this.health = numberIn(health, 1, this.maxHealth, this.maxHealth);
+    this.armour = numberIn(armour, 0, MOST_ARMOUR, 0);
   }
 
   fixedUpdate(dt: number): void {

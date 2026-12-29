@@ -2,6 +2,7 @@ import type { System, World } from '../../engine/contracts.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { saves } from '../../engine/saves.ts';
 import { sounds } from '../../engine/sounds.ts';
 import { gameState } from '../../engine/state.ts';
 import { armoury } from '../../engine/weapons.ts';
@@ -31,7 +32,7 @@ class Weapons implements System {
   #clink = 0;
   #textScale = 0;
   readonly #ground = new CastHit();
-  #stop: (() => void) | undefined;
+  #stop: (() => void)[] = [];
 
   init(world: World): void {
     this.#world = world;
@@ -80,9 +81,16 @@ class Weapons implements System {
       },
       carried: () => arsenal.carried(),
     });
-    this.#stop = world.events.on('explosion', ({ position, radius }) => {
+    const undoSave = saves.add('weapons', {
+      read: () => arsenal.saved,
+      write: (data) => {
+        arsenal.restore(data);
+      },
+    });
+    const undoScorch = world.events.on('explosion', ({ position, radius }) => {
       if (castRay(world.physics, position, { x: 0, y: -1, z: 0 }, radius * 0.4, GROUND, this.#ground)) effects.marks.add('scorch', this.#ground.point, this.#ground.normal, radius * 0.95, random() * 6);
     });
+    this.#stop = [undoSave, undoScorch];
   }
 
   fixedUpdate(dt: number): void {
@@ -122,7 +130,7 @@ class Weapons implements System {
   }
 
   dispose(): void {
-    this.#stop?.();
+    for (const stop of this.#stop) stop();
     armoury.provide(undefined);
     this.#parts?.fighter.dispose();
     this.#parts?.fires.dispose();

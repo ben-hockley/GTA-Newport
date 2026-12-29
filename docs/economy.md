@@ -61,18 +61,9 @@ Buses, lorries, police cars and ambulances are refused by both.
 
 **Safehouses** (`home.ts`): sleeping moves the clock with `time.skip`, heals, and calls `saves.save()`.
 
-## For saving (#41)
+## Saving
 
-`src/engine/saves.ts` holds what there is to save. Four parts are there already: `money`, `cash` (hidden places and tills), `garage` and `clothes`. `write` accepts anything and keeps what makes sense.
-
-```ts
-saves.provide(() => {
-  const game = Object.fromEntries([...saves.parts].map(([id, part]) => [id, part.read()]));
-  // Keep it, and return whether that worked. The safehouse then says "Your game is saved".
-});
-```
-
-Not there yet: the clock, health, weapons, and where the player is.
+Four parts of a saved game come from here: `money`, `cash` (hidden places and tills), `garage` and `clothes`. [saves.md](saves.md) explains the rest.
 
 ## Showing a menu
 

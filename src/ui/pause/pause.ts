@@ -4,10 +4,12 @@ import { add } from '../dom.ts';
 import type { Guide } from '../nav/guide.ts';
 import { buildControls } from './controls.ts';
 import { MapScreen, type PlayerPlace } from './map-screen.ts';
-import { buildSettings } from './settings.ts';
+import { buildSettings } from '../settings/screen.ts';
+import { SavesScreen } from './saves.ts';
 import type { Stats } from './stats.ts';
+import { nextBox } from './steer.ts';
 
-const TABS = ['Map', 'Settings', 'Controls', 'Stats'] as const;
+const TABS = ['Map', 'Saves', 'Settings', 'Controls', 'Stats'] as const;
 export type Tab = (typeof TABS)[number];
 
 /** How far the stick must move to step through a menu, and how far back before the next step. */
@@ -18,6 +20,7 @@ const REST_AT = 0.3;
 export class PauseScreen {
   readonly root: HTMLElement;
   readonly map: MapScreen;
+  readonly #saves: SavesScreen;
   readonly #stats: Stats;
   readonly #resume: () => void;
   readonly #tabs = new Map<Tab, { button: HTMLButtonElement; panel: HTMLElement }>();
@@ -62,6 +65,7 @@ export class PauseScreen {
     });
 
     this.map = new MapScreen(this.#panel('Map'), guide);
+    this.#saves = new SavesScreen(this.#panel('Saves'));
     buildSettings(this.#panel('Settings'));
     buildControls(this.#panel('Controls'));
 
@@ -86,6 +90,7 @@ export class PauseScreen {
     this.#time = performance.now();
     this.map.open(player);
     this.#fillStats();
+    this.#saves.open();
     this.show(tab);
     if (tab === 'Map') this.map.focus();
     else this.#tabs.get(tab)?.button.focus();
@@ -139,33 +144,35 @@ export class PauseScreen {
     this.show(TABS[(index + TABS.length) % TABS.length] ?? 'Map');
   }
 
-  /** Left stick: up and down between settings, left and right to change one. A presses it. */
+  /** Left stick: between buttons and settings, and left and right to change a slider. A presses. */
   #navigate(input: InputState): void {
     const x = input.axis('moveX');
     const y = input.axis('moveY');
     const size = Math.max(Math.abs(x), Math.abs(y));
     if (size < REST_AT) this.#stickMoved = false;
-    const fields = [...this.#panel(this.#tab).querySelectorAll('input')];
-    const current = fields.find((field) => field === document.activeElement);
-    if (input.pressed('sprint') && current?.type === 'checkbox') current.click();
+    const fields = [...this.#panel(this.#tab).querySelectorAll<HTMLInputElement | HTMLButtonElement>('input:not([hidden]), button:enabled')];
+    const index = fields.findIndex((field) => field === document.activeElement);
+    const current = fields[index];
+    if (input.pressed('sprint') && current && current.type !== 'range') current.click();
     if (size < STEP_AT || this.#stickMoved) return;
     this.#stickMoved = true;
-    if (Math.abs(y) > Math.abs(x)) {
-      const index = current ? fields.indexOf(current) - Math.sign(y) : 0;
-      fields[Math.min(fields.length - 1, Math.max(0, index))]?.focus();
-      if (fields.length === 0) this.#panel(this.#tab).scrollBy(0, -Math.sign(y) * 120);
-    } else if (current?.type === 'range') {
+    const upright = Math.abs(y) > Math.abs(x);
+    if (!upright && current instanceof HTMLInputElement && current.type === 'range') {
       if (x > 0) current.stepUp();
       else current.stepDown();
       current.dispatchEvent(new Event('input'));
+      return;
     }
+    if (fields.length === 0) this.#panel(this.#tab).scrollBy(0, -Math.sign(y) * 120);
+    const boxes = fields.map((field) => field.getBoundingClientRect());
+    fields[nextBox(boxes, index, upright ? 0 : Math.sign(x), upright ? -Math.sign(y) : 0)]?.focus();
   }
 
   #fillStats(): void {
     const panel = this.#panel('Stats');
     panel.replaceChildren();
     const section = add(panel, 'section');
-    add(section, 'h2', '', 'This session');
+    add(section, 'h2', '', 'This game');
     const table = add(section, 'table', 'ui-table');
     for (const [label, value] of this.#stats.rows()) {
       const row = add(table, 'tr');
