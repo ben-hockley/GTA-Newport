@@ -33,7 +33,7 @@ The first part is a copy of [the shared rules](https://github.com/ben-hockley/GT
 - After every merge, `npm ci && npm run dev` on `main` must start a working game. Keep unfinished features switched off or on a `/dev/` page.
 - Keep the `Run the latest version` section of `README.md` correct at all times. Any PR that changes setup, commands, required versions, asset downloads, the address, controls or known problems updates it in the same PR. Every issue may edit `README.md` for this, whatever files it owns.
 - Before merging such a PR, follow the README from a fresh clone and confirm that it works as written.
-- After merging, confirm that the checks on `main` pass. If `main` breaks, fixing or reverting it comes before all other work.
+- The checks run on the pull request, not again after merging. GitHub only merges a branch that is up to date with `main`, so they have already tested what `main` becomes. If `main` breaks, fixing or reverting it comes before all other work.
 - End each merged PR with a short `How to test` note: what changed, where to go and which keys to press.
 
 **Merging.**
