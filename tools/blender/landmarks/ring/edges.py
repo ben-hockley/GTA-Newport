@@ -194,6 +194,8 @@ def prices(m: Model, solid: bool = False) -> None:
         m.box("solid", -1.2, 1.2, FOOT, 6.4, -0.2, 0.2, skip="b")
         return
     m.box("painted-metal #8b1f1f", -1.2, 1.2, FOOT, 6.4, -0.2, 0.2, skip="b")
+    if m.near:
+        m.box(CONCRETE, -1.5, 1.5, FOOT, 0.12, -0.5, 0.5, skip="b", chamfer=0.03)
     for turn in (0, 180):
         with m.at(turn=turn):
             quad(m, "light-sign #f1efe6", (-1.1, 5.0, 0.205), (1.1, 5.0, 0.205), (1.1, 6.3, 0.205), (-1.1, 6.3, 0.205))
@@ -257,6 +259,9 @@ def notice(m: Model, solid: bool = False) -> None:
         m.box(BRICK, s * 2.35 - 0.35, s * 2.35 + 0.35, FOOT, 9.0, -0.4, 0.4, skip="b")
     m.prism(GREEN, [(-3, -0.55), (-3, 0.55), (3, 0.55), (3, -0.55)], 9.0, 10.2, bottom=True, taper=[(-0.6, -0.1), (-0.6, 0.1), (0.6, 0.1), (0.6, -0.1)])
     m.box(DARK, -2, 2, 1.6, 9.0, -0.25, 0.25)
+    if m.near:
+        for x in (-2.35, 2.35):
+            m.box(CONCRETE, x - 0.45, x + 0.45, FOOT, 0.15, -0.5, 0.5, skip="b", chamfer=0.03)
     for turn in (0, 180):
         with m.at(turn=turn):
             quad(m, "light-sign #2f5d48", (-1.95, 7.2, 0.255), (1.95, 7.2, 0.255), (1.95, 8.9, 0.255), (-1.95, 8.9, 0.255))

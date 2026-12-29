@@ -7,7 +7,7 @@
     "ring-in-tunnel": {"position": [-109.92, 10.84, -389.45], "target": [-69.92, 10.84, -389.05], "fov": 65},
     "ring-usk": {"position": [265.07, 2.65, -387.28], "target": [305.06, 2.65, -386.96], "fov": 65},
     "ring-west-tunnel": {"position": [-1088.02, 13.32, 1113.11], "target": [-1102.32, 14.32, 1150.47], "fov": 65},
-    "ring-tunnel-end": {"position": [1329.22, 40.06, -407.79], "target": [1369.15, 40.06, -410.11], "fov": 65},
+    "ring-tunnel-end": {"position": [1329.22, 40.06, -407.79], "target": [1346.0, 40.06, -408.76], "fov": 65},
     "ring-coldra": {"position": [1092.1, 31.3, -186.19], "target": [1082.86, 32.3, -225.11], "fov": 65},
     "ring-city-bridge": {"position": [511.41, 1.47, 800.76], "target": [471.78, 7.47, 806.19], "fov": 65},
     "ring-bridge-bank": {"position": [300, 3.5, 712], "target": [402, 12, 800], "fov": 62},

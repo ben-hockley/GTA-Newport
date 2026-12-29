@@ -44,8 +44,12 @@ def board(m: Model, x: float, y: float, z: float, spec: dict) -> None:
     ink = "painted-metal #17191a" if spec["colour"] in ("white", "yellow") else INK
     m.box(GREY, x - w, x + w, y, y + h, z - 0.1, z - 0.02)
     if m.far:
-        m.box(colour, x - w, x + w, y, y + h, z - 0.02, z, skip="k")
+        m.panel(colour, rect(x - w, x + w, y, y + h), front=z)
         return
+    if m.near:
+        # The rails that hold its sheets.
+        for up in (0.22, 0.78):
+            m.box(STEEL, x - w, x + w, y + h * up - 0.03, y + h * up + 0.03, z - 0.16, z - 0.1, skip="k")
     m.panel(ink, rect(x - w, x + w, y, y + h), front=z)
     m.panel(colour, rect(x - w + 0.07, x + w - 0.07, y + 0.07, y + h - 0.07), front=z + 0.012)
     front = z + 0.024
