@@ -256,6 +256,8 @@ for (const { part, at, faces, triangles, reach, lit } of EDGES) {
   // The model's x and z in the world. At 180 they are the map's own.
   const corner = (x: number, z: number): [number, number] => [round2(at[0] - x * Math.cos(turn) + z * Math.sin(turn)), round2(at[1] - x * Math.sin(turn) - z * Math.cos(turn))];
   places.push({ model: `ring/${part}`, at: [at[0], round2(ground.heightAt(at[0], at[1])), at[1]], faces, surface: 'concrete', ...(lit && { lamp: { colour: '#fff0da', candela: 12, range: 14 } }) });
+  // Nothing hides the two that are there to be read.
+  if (!lit) clear.push({ x: at[0], z: at[1], radius: 11, props: ['tree-lime', 'tree-birch', 'tree-plane', 'tree-conifer', 'shrub'] });
   const [x0, x1, z0, z1] = reach;
   reserved.push({ id: `road-${part}`, corners: [corner(x0, z0), corner(x1, z0), corner(x1, z1), corner(x0, z1)] });
 }
