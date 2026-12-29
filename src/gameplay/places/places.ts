@@ -24,8 +24,10 @@ interface Spot {
 export interface Shop extends Spot {
   readonly kind: 'shop';
   readonly district: string;
-  /** The sign above the door, an id in `src/world/buildings/signs.json`. */
-  readonly sign: string;
+  /** The sign above the door, an id in `src/world/buildings/signs.json`. For a shop in one of the rows of buildings. */
+  readonly sign?: string;
+  /** The model in the district's `landmarks.json` that has its front. For a shop in a landmark. */
+  readonly landmark?: string;
   readonly sells: ShelfId;
   /** Where its goods hang: metres to the right of the door, as seen from the street. See `fronts.ts`. */
   readonly window?: readonly [from: number, to: number];
@@ -51,10 +53,10 @@ export const PLACES: readonly Place[] = [
   { kind: 'shop', id: 'guns-centre', name: 'Bang to Rights', where: 'Commercial Street', district: 'centre', sign: 'bang-to-rights', sells: 'weapons', x: -29.75, y: 1.96, z: 458.89, heading: -1.3734, paint: 0xe8ab2a, board: 0x1e2022, window: [-7.36, -0.52] },
   { kind: 'shop', id: 'guns-maindee', name: 'Bang to Rights', where: 'Chepstow Road', district: 'maindee', sign: 'bang-to-rights', sells: 'weapons', x: 440.63, y: 0.05, z: 43.01, heading: 2.9268, paint: 0xe8ab2a, board: 0x1e2022, window: [0.52, 5.2] },
   { kind: 'shop', id: 'guns-stowhill', name: 'Bang to Rights', where: 'Cardiff Road', district: 'stowhill', sign: 'bang-to-rights', sells: 'weapons', x: -228.41, y: 5.63, z: 678.86, heading: -1.9075, paint: 0xe8ab2a, board: 0x1e2022, window: [-5.61, -0.52] },
-  // Clothes
-  { kind: 'shop', id: 'clothes-centre', name: 'Northwharf', where: 'Bridge Street', district: 'centre', sign: 'northwharf', sells: 'clothes', x: -142.07, y: 9.65, z: 171.15, heading: 2.71, paint: 0xe6ddc8, board: 0x4a1620 },
-  { kind: 'shop', id: 'clothes-maindee', name: 'Velvet Attic', where: 'Chepstow Road', district: 'maindee', sign: 'velvet-attic', sells: 'clothes', x: 669.83, y: 14.49, z: 60.38, heading: -2.88, paint: 0x1f2f2a, board: 0xb98a2a },
-  { kind: 'shop', id: 'clothes-pill', name: 'Velvet Attic', where: 'Commercial Road', district: 'pill', sign: 'velvet-attic', sells: 'clothes', x: -53.24, y: -0.48, z: 851.1, heading: 1.53, paint: 0x1f2f2a, board: 0xb98a2a },
+  // Clothes. Their fronts are parts of landmarks
+  { kind: 'shop', id: 'clothes-sports', name: 'PC Sports', where: placeName('Friars Walk'), district: 'centre', landmark: 'centre/friars-walk', sells: 'sportswear', x: 33.12, y: 4.1, z: 348.17, heading: 0.1222, paint: 0xf2d11b, board: 0x111214 },
+  { kind: 'shop', id: 'clothes-club', name: 'Rowdy Parade Club Shop', where: 'Rodney Road', district: 'riverfront', landmark: 'riverfront/club-shop', sells: 'club-shirts', x: 317.43, y: -0.55, z: 233.15, heading: 1.9373, paint: 0xe09a1a, board: 0x18181b },
+  { kind: 'shop', id: 'clothes-smart', name: 'Previous', where: 'Spitty Retail Park', district: 'spytty', landmark: 'east/retail-terrace', sells: 'smart-clothes', x: 954.3, y: -1.28, z: 1005, heading: 1.5708, paint: 0xf1efe9, board: 0x23262b },
   // For vehicles
   { kind: 'respray', id: 'respray-centre', name: 'Dragon Resprays', where: 'Behind Commercial Street', x: 13.9, y: 1.44, z: 418.8, heading: -0.349, wall: 4.92, up: 3.55, paint: 0xe8e3d6, board: 0x9c1f1c },
   { kind: 'respray', id: 'respray-maindee', name: 'Dragon Resprays', where: 'Wharf Road', x: 544.9, y: -0.95, z: 248.6, heading: 1.238, wall: 4.15, up: 4.98, paint: 0xe8e3d6, board: 0x9c1f1c },
@@ -68,7 +70,7 @@ export const PLACES: readonly Place[] = [
 const MARKERS: Readonly<Record<Exclude<Place['kind'], 'shop'>, MapMarkerKind>> = { respray: 'garage', garage: 'garage', home: 'safehouse' };
 
 /** How the maps show it. A shop has a marker for what it sells. */
-export const markerOf = (place: Place): MapMarkerKind => (place.kind === 'shop' ? place.sells : MARKERS[place.kind]);
+export const markerOf = (place: Place): MapMarkerKind => (place.kind !== 'shop' ? MARKERS[place.kind] : place.sells === 'weapons' ? 'weapons' : 'clothes');
 
 /** A unit vector along the ground, for a heading in radians to the left of north. */
 export const wayOf = (heading: number): { readonly x: number; readonly z: number } => ({ x: -Math.sin(heading), z: -Math.cos(heading) });

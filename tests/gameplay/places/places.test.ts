@@ -1,3 +1,4 @@
+import RAPIER from '@dimforge/rapier3d-compat';
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import signs from '../../../src/world/buildings/signs.json' with { type: 'json' };
@@ -6,7 +7,10 @@ import { CLOTHES } from '../../../src/gameplay/places/goods.ts';
 import { generateBuilding } from '../../../src/world/buildings/generate.ts';
 import { placementOf } from '../../../src/world/buildings/merge.ts';
 import type { Plot } from '../../../src/world/buildings/plot.ts';
+import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { markerOf, PLACES } from '../../../src/gameplay/places/places.ts';
+import type { LandmarkPlace } from '../../../src/world/landmarks/places.ts';
+import { addLandmark } from '../../world/landmarks/site.ts';
 
 interface Door {
   readonly x: number;
@@ -28,18 +32,43 @@ describe('the places', () => {
     expect(count('garage')).toBe(1);
     expect(count('respray')).toBe(2);
     const shops = PLACES.filter((place) => place.kind === 'shop');
-    for (const goods of ['weapons', 'clothes']) expect(new Set(shops.filter(({ sells }) => sells === goods).map(({ district }) => district)).size).toBeGreaterThan(1);
+    for (const goods of ['weapons', 'clothes']) expect(new Set(shops.filter((shop) => markerOf(shop) === goods).map(({ district }) => district)).size).toBe(3);
     expect(new Set(PLACES.map(({ id }) => id)).size).toBe(PLACES.length);
     expect(PLACES.filter((place) => markerOf(place) === 'clothes')).toHaveLength(3);
     expect(PLACES.filter((place) => markerOf(place) === 'weapons')).toHaveLength(3);
   });
 
-  test.each(PLACES.filter((place) => place.kind === 'shop'))('$id is a door under its own sign', ({ district, sign, x, y, z, heading }) => {
+  test.each(PLACES.filter((place) => place.kind === 'shop').filter(({ sign }) => sign !== undefined))('$id is a door under its own sign', ({ district, sign, x, y, z, heading }) => {
     expect(signs.some(({ id }) => id === sign)).toBe(true);
     const door = doorsOf(district).find((each) => each.sign === sign && Math.hypot(each.x - x, each.z - z) < 1);
     expect(door).toBeDefined();
     expect(Math.abs((door?.y ?? 0) - y)).toBeLessThan(0.3);
     expect(Math.cos((door?.heading ?? 0) - heading)).toBeGreaterThan(0.99);
+  });
+
+  test.each(PLACES.filter((place) => place.kind === 'shop').filter(({ landmark }) => landmark !== undefined))('$id is a door in the front of its landmark', async ({ district, landmark = '', x, y, z, heading }) => {
+    const places = JSON.parse(readFileSync(new URL(`../../../data/districts/${district}/landmarks.json`, import.meta.url), 'utf8')) as readonly LandmarkPlace[];
+    const place = places.find(({ model }) => model === landmark) ?? expect.fail(`${landmark} stands nowhere`);
+    const physics = await createPhysicsWorld();
+    await addLandmark(physics, place);
+    physics.step();
+    // Metres from the chest of someone at the counter to the shop, along the ground and `turn` radians from the door.
+    const reach = (turn: number): number =>
+      physics.castRay(new RAPIER.Ray({ x, y: y + 1.2, z }, { x: Math.sin(heading + turn), y: 0, z: Math.cos(heading + turn) }), 12, true)?.timeOfImpact ?? Infinity;
+    expect(reach(0)).toBeGreaterThan(0.4);
+    expect(reach(0)).toBeLessThan(1.6);
+    // Straight in front of it, and the street is open.
+    expect(reach(0.5)).toBeCloseTo(reach(-0.5), 0);
+    expect(reach(Math.PI)).toBeGreaterThan(4);
+    physics.free();
+  });
+
+  test('three clothes shops have three names, and the old ones have closed', () => {
+    const clothes = PLACES.filter((place) => place.kind === 'shop').filter(({ sells }) => sells !== 'weapons');
+    expect(clothes.map(({ name, sells }) => [name, sells])).toEqual([['PC Sports', 'sportswear'], ['Rowdy Parade Club Shop', 'club-shirts'], ['Previous', 'smart-clothes']]);
+    for (const [x, z] of [[-142.07, 171.15], [669.83, 60.38], [-53.24, 851.1]] as const) {
+      expect(PLACES.filter((place) => Math.hypot(place.x - x, place.z - z) < 40)).toEqual([]);
+    }
   });
 
   test('the gun shops are one chain, and nobody else has its sign', () => {
@@ -85,7 +114,7 @@ describe('the places', () => {
 });
 
 test('every garment in the shops is a piece of the kit that the player can wear', () => {
-  const pieces = JSON.stringify(kit);
-  for (const { piece } of CLOTHES) expect(pieces).toContain(`"${piece}"`);
+  const pieces = Object.keys(kit.kits.player.pieces);
+  expect(CLOTHES.filter(({ piece }) => !pieces.includes(piece)).map(({ id }) => id)).toEqual([]);
   expect(new Set(CLOTHES.map(({ id }) => id)).size).toBe(CLOTHES.length);
 });

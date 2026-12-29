@@ -4,7 +4,7 @@ Triangles are the most for each level of detail. `gap` is the least distance fro
 and `low_gap` the same below the waist, so that shirts hang outside trousers. `hug` is the most
 distance around the waist, so that trousers and tucked shirts stay inside. `cell` is the piece's
 share of a texture layer: 1 for all of it, 0.5 for a quarter. `length` cuts a coat off so far below the hips.
-`smallest` leaves out loose parts thinner than this.
+`smallest` leaves out loose parts thinner than this. `only` names the one kit that has the piece.
 """
 
 TOP = (2050, 720, 195)
@@ -187,6 +187,43 @@ PIECES = {
         "slot": "glasses", "from": _both(("glasses01", "spamrakuen_sagerfrogs_glasses_01")), "cell": 0.5, "triangles": (400, 110, 0),
         "looks": {"plain": "glasses"}, "rough": 0.3,
     },
+    # --- What only the player wears, from the shops in `src/gameplay/places/goods.ts` ---
+    "track-jacket": {
+        "slot": "top", "from": {"male": ("shirts02", "mindfront_knitted_sweater_02")}, "only": "player", "plain_source": True,
+        "triangles": TOP, "gap": 0.008, "low_gap": 0.022, "looks": {"plain": "track_jacket"}, "folds": 1.1, "rough": 0.62,
+    },
+    "training-tee": {
+        "slot": "top", "cell": 0.5, "from": {"male": ("system", "male_casualsuit04", "upper")}, "only": "player",
+        "triangles": TOP, "gap": 0.004, "low_gap": 0.02, "looks": {"plain": "training_tee"}, "folds": 0.8, "rough": 0.75, "plain_source": True,
+    },
+    "town-shirt": {
+        "slot": "top", "from": {"male": ("system", "male_casualsuit04", "upper")}, "only": "player",
+        "triangles": TOP, "gap": 0.004, "low_gap": 0.02, "looks": {"plain": "town_shirt"}, "folds": 0.8, "rough": 0.62, "plain_source": True,
+    },
+    "wyverns-shirt": {
+        "slot": "top", "from": {"male": ("shirts01", "namuhekam_male_polo_shirt")}, "only": "player",
+        "triangles": TOP, "gap": 0.004, "low_gap": 0.02, "looks": {"plain": "wyverns_shirt"}, "folds": 0.8, "rough": 0.85, "plain_source": True,
+        "length": 0.058,  # Without the hem, which would tear open.
+    },
+    "track-bottoms": {
+        "slot": "bottom", "cell": 0.5, "from": {"male": ("pants01", "toigo_wool_pants")}, "only": "player", "plain_source": True,
+        "triangles": BOTTOM, "gap": 0.004, "hug": 0.006, "looks": {"plain": "track_bottoms"}, "folds": 1.4, "rough": 0.7,
+    },
+    "tyke-trainers": {
+        "slot": "shoes", "from": {"male": ("shoes02", "punkduck_running_shoes_01")}, "only": "player", "cell": 0.5,
+        "triangles": SHOES, "looks": {"plain": "tyke_trainers"}, "rough": 0.7,
+    },
+    "samosas": {
+        "slot": "shoes", "from": {"male": ("shoes02", "punkduck_comfortable_sneakers")}, "only": "player", "cell": 0.5,
+        "triangles": SHOES, "looks": {"plain": "samosas"}, "rough": 0.8,
+    },
+    **{
+        name: {
+            "slot": "hat", "from": {"male": ("hats01", "toigo_maga_hat")}, "only": "player", "cell": 0.5, "triangles": HAT, "gap": 0.004,
+            "plain_source": True, "looks": {"plain": painter}, "rough": 0.9,
+        }
+        for name, painter in (("tyke-cap", "tyke_cap"), ("wyverns-cap", "wyverns_cap"), ("town-cap", "town_cap"))
+    },
     # --- Hair ---
     "crop": {"slot": "hair", "from": {"male": ("system", "short04")}, "looks": {"plain": "hair"}},
     "short": {"slot": "hair", "from": {"male": ("system", "short02")}, "looks": {"plain": "hair"}},
@@ -211,4 +248,10 @@ for _piece in PIECES.values():
 HEAD_SLOTS = ("hair", "hat", "glasses")
 
 # What the player can wear, at twice the detail.
-PLAYER_PIECES = ("field-jacket", "hoodie", "washed-jeans", "trainers", "boots", "beanie", "short", "crop")
+PLAYER_PIECES = (
+    "field-jacket", "hoodie", "washed-jeans", "boots", "beanie", "short", "crop",
+    "track-jacket", "training-tee", "town-shirt", "wyverns-shirt", "crewneck", "shirt", "parka", "suit-jacket",
+    "track-bottoms", "trousers", "tyke-trainers", "samosas", "oxfords", "tyke-cap", "wyverns-cap", "town-cap",
+)
+# These take a quarter of a layer in the player's kit too, where every look costs memory all the time.
+SMALLER_ON_PLAYER = ("shirt", "parka", "suit-jacket")

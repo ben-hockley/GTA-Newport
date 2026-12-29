@@ -5,7 +5,7 @@ import { wallet } from '../../engine/wallet.ts';
 import { armoury } from '../../engine/weapons.ts';
 import { weaponOf } from '../weapons/catalogue.ts';
 import { closet, type Fitting } from './closet.ts';
-import { type Arm, ARMS, type Clothing, CLOTHES, VEST } from './goods.ts';
+import { type Arm, ARMS, type Clothing, RAILS, VEST } from './goods.ts';
 import { type Body, type Choice, type Outcome, type Page, refuse, type Screen } from './page.ts';
 import type { Shop } from './places.ts';
 
@@ -32,7 +32,7 @@ export function shopPage(shop: Shop, customer: Customer, fitting: Fitting | unde
 
 function stock({ sells }: Shop, customer: Customer, fitting: Fitting | undefined): Choice[] {
   if (sells === 'weapons') return [...ARMS.map(arm), vest(customer)];
-  return CLOTHES.filter(({ price }) => price > 0).map((clothing) => clothes(clothing, fitting));
+  return RAILS[sells].map((clothing) => clothes(clothing, fitting));
 }
 
 function vest({ entity, body }: Customer): Choice {

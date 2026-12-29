@@ -13,6 +13,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from shared import *  # noqa: E402, F403
 
+# isort: split
+from boutique import case, door, dummy, pile  # noqa: E402
+from letters import write  # noqa: E402
+
 SILVER = "steel-cladding #b3b9bd"
 PALE = "steel-cladding #dfe1df"
 SLATE = "steel-cladding #59636c"
@@ -70,12 +74,52 @@ def glazing(m: Model, x0: float, x1: float, z: float, high: float, door: float) 
         m.glass("store", x - 0.8, x + 0.8, 0.08, 2.45, z + 0.09, 0)
 
 
+def previous(m: Model, x0: float, x1: float, high: float) -> None:
+    """Previous, a clothes shop that is pleased with itself: charcoal, thin white letters and a lot of space."""
+    charcoal, taupe, white = "steel-cladding #24272b", "render #7d766a", "painted-metal #ecebe6"
+    mid = (x0 + x1) / 2
+    facing(m, charcoal, [(x0, 3.9, 0), (x1, 3.9, 0), (x1, high, 0), (x0, high, 0)], (0, 0, 1))
+    m.box("painted-metal #111316", mid - 8.5, mid + 8.5, 4.8, high + 0.9, 0, 0.35, skip="k")
+    for y in (4.8, high + 0.84):
+        m.box(white, mid - 8.5, mid + 8.5, y, y + 0.06, 0.3, 0.38, skip="k")
+    for a, b in ((x0, x0 + 2.2), (x1 - 2.2, x1)):
+        m.box(charcoal, a, b, FOOT, 3.9, -0.95, 0.1, skip="bk")
+    m.box("painted-metal #111316", x0 + 2.2, x1 - 2.2, 3.2, 3.9, -0.95, 0.02, skip="kblr")
+    m.panel(charcoal, rect(x0 + 2.2, x1 - 2.2, FOOT, 3.3), front=-0.95)
+    windows = ((x0 + 2.2, mid - 1.7), (mid + 1.7, x1 - 2.2))
+    for a, b in windows:
+        m.box("painted-metal #111316", a, b, FOOT, 0.32, -0.95, 0.02, skip="bk")
+        case(m, a, b, 0.38, 3.2, -0.9, 0, taupe, white, white, 4)
+    for x in (mid - 1.6, mid + 1.6):
+        m.box(white, x - 0.1, x + 0.1, 0, 3.2, -0.95, 0.04, skip="kbt")
+    m.box("concrete-cast #8d8a81", mid - 1.5, mid + 1.5, FOOT, 0.04, -0.95, 0.02, skip="kb")
+    door(m, mid - 1.5, mid + 1.5, 0.06, 3.2, -0.3, white, "store")
+    if m.far:
+        return
+    write(m, "light-sign #ffffff", "previous", 1.75, mid, 6.55, 0.35, 0.08, room=14.5)
+    write(m, "light-sign #ffffff", "clothes much like the last ones", 0.36, mid, 5.35, 0.35, 0.03, room=14)
+    navy, stone, oat, olive, grey, blue, brown = (f"painted-metal {c}" for c in ("#222c42", "#9a8a6c", "#b5a78c", "#4d5236", "#34363b", "#9fb4cf", "#4a2e1a"))
+    dressed = (((navy, stone, brown), (oat, navy, brown), (blue, grey, BLACK), (grey, grey, BLACK)), ((white, navy, brown), (olive, stone, brown), (navy, grey, BLACK), (oat, grey, BLACK)))
+    for (a, b), people, words in zip(windows, dressed, ("Perfectly nice.", "You will do.")):
+        gap = (b - a) / 4
+        for i, (top, legs, shoes) in enumerate(people):
+            x = a + gap * (i + 0.5)
+            m.box(white, x - 0.45, x + 0.45, 0.38, 0.5, -0.8, -0.2, skip="b")
+            dummy(m, x, 0.5, -0.5, top, legs, shoes, 10 if i % 2 else -10, trim=white if top in (navy, grey) else "")
+            if i < 3:
+                pile(m, x + gap / 2, 0.38, -0.4, (navy, oat, white, grey)[: 2 + i % 2])
+        write(m, "light-sign #ffffff", words, 0.3, (a + b) / 2, 2.55, -0.88, 0.015)
+
+
 def terrace(m: Model) -> None:
-    units = ((-51, -17, "#b3271f", "SEVERN SPORTS"), (-17, 15, "#1f5aa0", "ICE CAVE FOODS"), (15, 51, "#2a7a45", "WYVERN PETS"))
+    units = ((-51, -17, "#b3271f", "SEVERN SPORTS"), (-17, 15, "#111316", "previous"), (15, 51, "#2a7a45", "WYVERN PETS"))
     high, deep = 9.2, 34.0
     shell(m, -51, 51, deep, high, SLATE, "concrete-block #77756f")
     for x0, x1, colour, words in units:
         mid = (x0 + x1) / 2
+        if words == "previous":
+            previous(m, x0, x1, high)
+            continue
         # Silver above, with a raised piece in the middle for the sign, as on the real one.
         facing(m, SILVER, [(x0, 3.9, 0), (x1, 3.9, 0), (x1, high, 0), (x0, high, 0)], (0, 0, 1))
         m.box(PALE, mid - 8.5, mid + 8.5, 4.8, high + 0.9, 0, 0.35, skip="k")
@@ -189,7 +233,7 @@ def totem(m: Model) -> None:
             if not m.far:
                 m.text(WHITE, "Dinas Borthladd", 0.62, 0, 14.32, 0.37, 0.02)
                 m.text(WHITE, "PARC MANWERTHU  ·  RETAIL PARK", 0.24, 0, 12.14, 0.37, 0.01)
-            for i, (colour, words) in enumerate((("#b3271f", "SEVERN SPORTS"), ("#1f5aa0", "ICE CAVE FOODS"), ("#2a7a45", "WYVERN PETS"), ("#23262a", "MEGA PINS"), ("#5fae3a", "CWTCH HOMES"), ("#1f3f96", "GWENT SUPERSTORE"))):
+            for i, (colour, words) in enumerate((("#b3271f", "SEVERN SPORTS"), ("#111316", "previous"), ("#2a7a45", "WYVERN PETS"), ("#23262a", "MEGA PINS"), ("#5fae3a", "CWTCH HOMES"), ("#1f3f96", "GWENT SUPERSTORE"))):
                 y = 10.3 - i * 1.35
                 facing(m, f"light-sign {colour}", [(-1.7, y, 0.31), (1.7, y, 0.31), (1.7, y + 1.2, 0.31), (-1.7, y + 1.2, 0.31)], (0, 0, 1))
                 if not m.far:

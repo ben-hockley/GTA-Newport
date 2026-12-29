@@ -9,7 +9,7 @@ import path from 'node:path';
 import { ROOT } from '../../assets/manifest.ts';
 import { launchSoftware } from '../../shot/browser.ts';
 
-const SIZE = 1024;
+const [WIDTH, HEIGHT] = [1024, 2048];
 
 type Cell = readonly [x: number, y: number, width: number, height: number, svg: string];
 
@@ -17,8 +17,17 @@ const text = (x: number, y: number, size: number, value: string, extra = ''): st
   `<text x="${String(x)}" y="${String(y)}" font-size="${String(size)}" text-anchor="middle" ${extra}>${value}</text>`;
 
 /** The badge of Port City Town or the crest of Port City Wyverns, small copies of the drawings by the game's owner. */
-const crest = (club: 'football' | 'rugby'): string =>
-  `<image width="128" height="128" href="data:image/png;base64,${readFileSync(path.join(import.meta.dirname, `crests/${club}.png`)).toString('base64')}"/>`;
+const crest = (club: 'football' | 'rugby', size = 128): string =>
+  `<image width="${String(size)}" height="${String(size)}" href="data:image/png;base64,${readFileSync(path.join(import.meta.dirname, `crests/${club}${size > 128 ? '-large' : ''}.png`)).toString('base64')}"/>`;
+
+/** The mark of Adidaff, sportswear with a daffodil. */
+const daffodil = (x: number, y: number, size: number): string => {
+  const petals = Array.from({ length: 6 }, (_, i) => `<path transform="rotate(${String(i * 60)})" d="M0-14C-30-34-24-76 0-96C24-76 30-34 0-14Z" fill="#f4d437"/>`).join('');
+  return `<g transform="translate(${String(x)} ${String(y)}) scale(${String(size / 192)})">${petals}<circle r="33" fill="#1d1d1f"/><circle r="29" fill="#e8861c"/><circle r="13" fill="#8a4310"/></g>`;
+};
+/** The mark of Tyke, sportswear with a terrier's bone. */
+const bone = (x: number, y: number, wide: number, turn = 0): string =>
+  `<g transform="translate(${String(x)} ${String(y)}) rotate(${String(turn)}) scale(${String(wide / 256)})"><path d="M-62-17H62A29 29 0 1 1 98 0A29 29 0 1 1 62 17H-62A29 29 0 1 1-98 0A29 29 0 1 1-62-17Z"/></g>`;
 
 const CELLS: Record<string, Cell> = {
   'police-back': [0, 0, 512, 160, text(256, 74, 84, 'HEDDLU', 'textLength="420"') + text(256, 150, 84, 'POLICE', 'textLength="420"')],
@@ -39,6 +48,16 @@ const CELLS: Record<string, Cell> = {
     768, 512, 128, 128,
     '<path d="M64 6l14 26 29-8-8 29 23 13-23 13 8 29-29-8-14 24-14-24-29 8 8-29L6 66l23-13-8-29 29 8z" fill="#c9ccd1"/><circle cx="64" cy="66" r="24" fill="#23324f"/><circle cx="64" cy="66" r="12" fill="#c9ccd1"/>',
   ],
+  // For the clothes that the player buys, seen from closer up.
+  'crest-football-large': [0, 1024, 384, 384, crest('football', 384)],
+  'crest-rugby-large': [384, 1024, 384, 384, crest('rugby', 384)],
+  'adidaff': [768, 1024, 256, 256, daffodil(128, 92, 168) + text(128, 238, 66, 'adidaff', 'textLength="236"')],
+  'daffodil': [768, 1280, 256, 256, daffodil(128, 128, 240)],
+  'tyke': [0, 1408, 384, 192, text(192, 112, 128, 'TYKE', 'font-style="italic" textLength="330"') + bone(192, 158, 140, -4)],
+  'bone': [384, 1408, 256, 128, bone(128, 64, 240)],
+  'wyverns-back': [0, 1600, 640, 128, text(320, 100, 122, 'WYVERNS', 'textLength="600"')],
+  'port-back': [0, 1728, 640, 128, text(320, 100, 122, 'THE PORT', 'textLength="600"')],
+  'sponsor-rugby': [640, 1600, 384, 128, text(192, 66, 70, 'GRIDLOCK', 'textLength="340"') + text(192, 112, 38, 'BREAKDOWN RECOVERY', 'textLength="340"')],
 };
 
 const font = readFileSync(
@@ -54,7 +73,7 @@ const page = `<!doctype html><meta charset="utf-8"><style>
 </style>${svgs.join('')}`;
 
 const browser = await launchSoftware();
-const tab = await browser.newPage({ viewport: { width: SIZE, height: SIZE } });
+const tab = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
 await tab.setContent(page);
 await tab.evaluate(async () => {
   await document.fonts.ready;

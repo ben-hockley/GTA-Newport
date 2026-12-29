@@ -24,17 +24,19 @@ wallet.charge(50); // Takes what there is, up to £50.
 
 ## Places
 
-`places.ts` lists all of them, with the door of each. The doors come from the `spots.json` of their district. If a district moves a door, `tests/gameplay/places/places.test.ts` fails: copy the new position.
+`places.ts` lists all of them, with the door of each. Most doors come from the `spots.json` of their district, and those of the clothes shops are in the front of a landmark. If a district moves a door, `tests/gameplay/places/places.test.ts` fails: copy the new position.
 
 | Place | Where |
 | --- | --- |
 | Bang to Rights, for weapons, rounds and vests | Commercial Street, Chepstow Road, Cardiff Road |
-| Northwharf and Velvet Attic, for clothes | Bridge Street, Chepstow Road, Commercial Road |
+| PC Sports, for sportswear | Friars Walk |
+| Rowdy Parade Club Shop, for the shirts and caps of both clubs | Rodney Road, beside the gates of the ground |
+| Previous, for smart clothes | Spytty retail park |
 | Dragon Resprays | The yard east of Commercial Street, and Wharf Road |
 | Lock-up garage | Behind Wharf Road |
 | Safehouses | Old Green, Cardiff Road by Belle Vue Park, Celtic Manor |
 
-**Add a shop:** add a line to `PLACES` with the `x`, `y`, `z`, `heading` and `sign` of a door. For new goods, add a shelf to `goods.ts`. Prices are there too. A shop's marker on the maps has the name of its shelf, so a new shelf needs a `MapMarkerKind` and a shape in `src/ui/map/markers.ts`.
+**Add a shop:** add a line to `PLACES` with the `x`, `y`, `z` and `heading` of a door, and the `sign` above it. If the door is part of a landmark, give the `landmark` instead of the sign. `sells` names its shelf. For new clothes, add a rail to `RAILS` in `goods.ts`, with prices. All clothes shops have the t-shirt marker. Goods of another kind need a `MapMarkerKind` and a shape in `src/ui/map/markers.ts`.
 
 **Shops** (`counter.ts`) sell nothing that the player has no use for: no rounds beyond what they can carry, no second bat. The last box of rounds costs only what fits. Nobody serves a wanted player. A menu closes when the player is hurt, or when the police start to look for them.
 
@@ -42,6 +44,12 @@ wallet.charge(50); // Takes what there is, up to £50.
 
 - The buildings are `singles` in the `plan.json` of their districts. Their seeds were chosen so that all three have an old black front with one wide window and the name in the middle. The rows of those streets would put another building there, which the builder leaves out as "no room".
 - `fronts.ts` hangs the goods in the window, and the pistol over the pavement. `window` in `places.ts` says where the glass is, in metres from the door. A test compares it with the building.
+
+**The clothes shops** each have their own rail, and a test fails if one thing hangs in two of them. Their fronts are models with the goods in the window: `sports()` in `tools/blender/landmarks/friars.py`, `riverfront/club_shop.py`, and `previous()` in `east/retail.py`. `boutique.py` has the dummies and shelves they share.
+
+- The brands are invented: Tyke has a bone, Adidaff a daffodil and wavy lines. Their marks and both club crests are drawn in `tools/blender/characters/art.ts`.
+- Clothes in the shops are pieces of the player's kit. The pieces that only the player wears have `"only": "player"` in `garments.py`, so the crowd's kits stay as they are.
+- `id` in `goods.ts` is what a save keeps, so an item can move to another shop, but its `id` must stay.
 
 **Clothes** (`closet.ts`) are paid for once. They hang in the wardrobe of every safehouse. Looking at one tries it on, and leaving takes it off again.
 

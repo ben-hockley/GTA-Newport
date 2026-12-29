@@ -7,6 +7,7 @@
 {"model":"riverfront/institute","at":[246.5,-0.92,34],"faces":180,"surface":"concrete"},
 {"model":"riverfront/clarence-row","at":[291.4,-0.59,22],"faces":14.6,"surface":"concrete","lamp":{"colour":"#ffe2b4","candela":5,"range":8}},
 {"model":"riverfront/gates","at":[312.2,-0.51,214.8],"faces":249,"surface":"concrete"},
+{"model":"riverfront/club-shop","at":[318.08,-0.55,232.9],"faces":249,"surface":"concrete","lamp":{"colour":"#ffe2b4","candela":12,"range":12}},
 {"model":"riverfront/pitch","at":[386,-0.5,290],"faces":171,"surface":"grass"},
 {"model":"riverfront/stand-west","at":[386,-0.5,290],"faces":171,"surface":"concrete","lamp":{"colour":"#fff1d6","candela":8,"range":14}},
 {"model":"riverfront/stand-east","at":[386,-0.5,290],"faces":171,"surface":"concrete","lamp":{"colour":"#fff1d6","candela":8,"range":14}},

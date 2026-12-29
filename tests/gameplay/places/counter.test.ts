@@ -6,7 +6,7 @@ import { type Garment, wardrobe } from '../../../src/engine/wardrobe.ts';
 import { armoury } from '../../../src/engine/weapons.ts';
 import { closet, Fitting } from '../../../src/gameplay/places/closet.ts';
 import { shopPage } from '../../../src/gameplay/places/counter.ts';
-import { ARMS, CLOTHES } from '../../../src/gameplay/places/goods.ts';
+import { ARMS, CLOTHES, RAILS } from '../../../src/gameplay/places/goods.ts';
 import { homePage, hoursUntil } from '../../../src/gameplay/places/home.ts';
 import type { Choice, Outcome, Page } from '../../../src/gameplay/places/page.ts';
 import { PLACES, type Shop } from '../../../src/gameplay/places/places.ts';
@@ -21,11 +21,12 @@ let worn: Garment[];
 
 const shop = (sells: Shop['sells']): Shop => PLACES.find((place): place is Shop => place.kind === 'shop' && place.sells === sells) ?? expect.fail();
 
+const SHELVES = ['weapons', 'sportswear', 'club-shirts', 'smart-clothes'] as const satisfies readonly Shop['sells'][];
 const page = (sells: Shop['sells'], fitting?: Fitting): Page => shopPage(shop(sells), customer, fitting, rob)();
 const find = ({ choices }: Page, label: string): Choice => choices.find((choice) => choice.label.startsWith(label)) ?? expect.fail(`no ${label}`);
 
 /** Pieces that take each other's place. */
-const PLACE_OF: Readonly<Record<string, string>> = { 'field-jacket': 'top', hoodie: 'top', 'washed-jeans': 'bottom', boots: 'shoes', trainers: 'shoes', beanie: 'hat' };
+const PLACE_OF: Readonly<Record<string, string>> = { 'field-jacket': 'top', hoodie: 'top', 'washed-jeans': 'bottom', boots: 'shoes', 'tyke-trainers': 'shoes', beanie: 'hat' };
 
 beforeEach(() => {
   Object.assign(body, { health: 200, armour: 0 });
@@ -65,7 +66,7 @@ afterEach(() => {
 
 describe('at any counter', () => {
   test('nothing changes hands without enough money', () => {
-    for (const sells of ['weapons', 'clothes'] as const) {
+    for (const sells of SHELVES) {
       wallet.restore(0);
       body.health = 10;
       for (const choice of page(sells, new Fitting()).choices) {
@@ -80,7 +81,7 @@ describe('at any counter', () => {
   });
 
   test('the price shown is the price paid', () => {
-    for (const sells of ['weapons', 'clothes'] as const) {
+    for (const sells of SHELVES) {
       for (const { label } of page(sells, new Fitting()).choices) {
         body.health = 1;
         wallet.restore(5000);
@@ -94,9 +95,10 @@ describe('at any counter', () => {
   });
 
   test('the till can be robbed with a weapon in the pocket', () => {
-    expect(page('clothes').choices.some(({ label }) => label === 'Rob the till')).toBe(false);
+    const rails = SHELVES.filter((sells) => sells !== 'weapons');
+    for (const sells of rails) expect(page(sells).choices.some(({ label }) => label === 'Rob the till')).toBe(false);
     arsenal.give('knife');
-    expect(find(page('clothes'), 'Rob the till').choose()).toEqual({ leave: true });
+    for (const sells of rails) expect(find(page(sells), 'Rob the till').choose()).toEqual({ leave: true });
   });
 
   test('every clothes shop has a till to rob, and no gun shop does', () => {
@@ -105,7 +107,7 @@ describe('at any counter', () => {
     for (const place of PLACES) {
       if (place.kind !== 'shop') continue;
       const { choices } = shopPage(place, customer, undefined, rob)();
-      expect(choices.some(({ label }) => /rob|till/i.test(label)), place.id).toBe(place.sells === 'clothes');
+      expect(choices.some(({ label }) => /rob|till/i.test(label)), place.id).toBe(place.sells !== 'weapons');
     }
   });
 });
@@ -170,12 +172,36 @@ describe('the gun shop', () => {
 });
 
 describe('clothes', () => {
+  test('hang in one shop each, and every shop has eight or more', () => {
+    const rails = Object.values(RAILS);
+    for (const rail of rails) expect(rail.length).toBeGreaterThanOrEqual(8);
+    const items = rails.flat();
+    for (const key of ['id', 'name'] as const) expect(new Set(items.map((item) => item[key])).size).toBe(items.length);
+    // Every one of them is for sale.
+    for (const { price } of items) expect(price).toBeGreaterThan(0);
+  });
+
+  test('a counter shows its own rail and nothing else', () => {
+    for (const sells of ['sportswear', 'club-shirts', 'smart-clothes'] as const) {
+      expect(page(sells, new Fitting()).choices.map(({ label }) => label)).toEqual(RAILS[sells].map(({ name }) => name));
+    }
+  });
+
+  test('that an older save has are all still for sale or worn from the start', () => {
+    const sold = [
+      'jacket-ink', 'jacket-olive', 'jacket-tan', 'hoodie-black', 'hoodie-red', 'hoodie-grey', 'hoodie-amber', 'jeans-blue', 'jeans-black', 'jeans-pale',
+      'boots-brown', 'boots-black', 'trainers-white', 'trainers-red', 'beanie-black', 'beanie-red', 'beanie-amber',
+    ];
+    closet.restore(sold);
+    expect(closet.saved.sort()).toEqual(sold.sort());
+  });
+
   test('what is only tried on goes back', () => {
     const before = worn;
     const fitting = new Fitting();
-    find(page('clothes', fitting), 'Beanie, red').look?.();
+    find(page('smart-clothes', fitting), 'Beanie, red').look?.();
     expect(worn.map(({ piece }) => piece)).toContain('beanie');
-    find(page('clothes', fitting), 'Hoodie, black').look?.();
+    find(page('sportswear', fitting), 'Hoodie, black').look?.();
     expect(worn.map(({ piece }) => piece).sort()).toEqual(['boots', 'hoodie', 'washed-jeans']);
     fitting.end();
     expect(worn).toEqual(expect.arrayContaining(before));
@@ -185,28 +211,28 @@ describe('clothes', () => {
 
   test('are paid for once, worn at once, and hang at home', () => {
     const fitting = new Fitting();
-    find(page('clothes', fitting), 'Hoodie, amber').choose();
+    find(page('sportswear', fitting), 'Hoodie, grey').choose();
     fitting.end();
     expect(worn.some(({ piece }) => piece === 'hoodie')).toBe(true);
     const paid = 5000 - wallet.balance;
     const other = new Fitting();
-    find(page('clothes', other), 'Hoodie, black').choose();
+    find(page('sportswear', other), 'Hoodie, black').choose();
     const before = wallet.balance;
-    expect(find(page('clothes', other), 'Hoodie, amber')).toMatchObject({ mark: 'Yours' });
-    find(page('clothes', other), 'Hoodie, amber').choose();
+    expect(find(page('sportswear', other), 'Hoodie, grey')).toMatchObject({ mark: 'Yours' });
+    find(page('sportswear', other), 'Hoodie, grey').choose();
     expect(wallet.balance).toBe(before);
-    expect(paid).toBe(35);
+    expect(paid).toBe(30);
     const home = PLACES.find((place) => place.kind === 'home') ?? expect.fail();
     const start = homePage(home, () => ({}), (screen) => ({ next: screen(new Fitting()) }));
     const wardrobePage = find(start(), 'Change clothes').choose().next?.();
-    expect(wardrobePage?.choices.map(({ label }) => label)).toEqual(CLOTHES.filter(({ price, name }) => price === 0 || /Hoodie, (amber|black)/.test(name)).map(({ name }) => name));
+    expect(wardrobePage?.choices.map(({ label }) => label)).toEqual(CLOTHES.filter(({ price, name }) => price === 0 || /Hoodie, (grey|black)/.test(name)).map(({ name }) => name));
     expect(wardrobePage?.back?.().title).toBe(home.name);
   });
 
   test('a hat comes off again', () => {
     const fitting = new Fitting();
-    find(page('clothes', fitting), 'Beanie, black').choose();
-    find(page('clothes', fitting), 'Beanie, black').choose();
+    find(page('smart-clothes', fitting), 'Beanie, black').choose();
+    find(page('smart-clothes', fitting), 'Beanie, black').choose();
     fitting.end();
     expect(worn.some(({ piece }) => piece === 'beanie')).toBe(false);
     expect(closet.has('beanie-black')).toBe(true);

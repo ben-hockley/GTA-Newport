@@ -63,7 +63,7 @@ def describe(kit: str, cache: Path) -> dict:
     pieces = {}
     for name in layout.pieces(kit):
         spec = PIECES[name]
-        pieces[name] = {"slot": spec["slot"], "looks": {each: look(name, each) for each in spec["looks"]}}
+        pieces[name] = {"slot": spec["slot"], "looks": {each: look(name, each) for each in layout.looks_of(kit, name)}}
         pieces[name] |= {key: True for key in ("whole", "tucked") if spec.get(key)}
     return {
         "bodies": ["player"] if kit == "player" else list(people.BODIES[kit]),

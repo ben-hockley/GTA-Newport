@@ -30,7 +30,7 @@ function cornersOf(names: readonly string[]): { part: 'sole' | 'shin'; at: Vecto
   });
 }
 
-const CORNERS = cornersOf(['trainers', 'washed-jeans']);
+const CORNERS = cornersOf(['tyke-trainers', 'washed-jeans']);
 
 /** How far the shoes lift their wearer. */
 const SOLES = -Math.min(...CORNERS.map(({ at }) => at.y));
