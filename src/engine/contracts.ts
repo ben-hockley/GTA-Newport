@@ -240,6 +240,8 @@ export interface MapMarker {
   readonly kind: MapMarkerKind;
   /** Such as the shop's name. */
   readonly label: string;
+  /** One or two short sentences on what the player can do there. The pause map shows them. Leave it out for whatever moves. */
+  readonly description?: string;
   /** Read every frame, so it may move. */
   readonly position: Readonly<Vec3>;
 }
