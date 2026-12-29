@@ -108,7 +108,8 @@ def previous(m: Model, x0: float, x1: float, high: float) -> None:
             dummy(m, x, 0.5, -0.5, top, legs, shoes, 10 if i % 2 else -10, trim=white if top in (navy, grey) else "")
             if i < 3:
                 pile(m, x + gap / 2, 0.38, -0.4, (navy, oat, white, grey)[: 2 + i % 2])
-        write(m, "light-sign #ffffff", words, 0.3, (a + b) / 2, 2.55, -0.88, 0.015)
+        # On the glass of the second pane, clear of the bars.
+        write(m, "light-sign #ffffff", words, 0.3, a + gap * 1.5, 2.6, 0.005, 0.01, room=gap - 0.3)
 
 
 def terrace(m: Model) -> None:

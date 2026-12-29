@@ -423,6 +423,16 @@ def build(sex: str, name: str, output: str):
         weights[:, BONE["Hips"]] = 1 - leg
         weights[:, BONE["LeftUpLeg"]] = leg * (1 - right)
         weights[:, BONE["RightUpLeg"]] = leg * right
+    # A hem that was cut or bends unevenly tears when a knee comes up, so it moves like that of another garment.
+    if "hangs_like" in spec:
+        other = human.Piece(piece_path(*spec["hangs_like"][:1], "clothes", spec["hangs_like"][1]))
+        there, theirs = placed(other.fit(average), average, on_head, reference), other.weights()
+        for i in np.flatnonzero(fits[0][:, 1] < bones["Hips"][1] + 0.18):
+            away = np.linalg.norm(there - fits[0][i], axis=1)
+            near = np.argpartition(away, 6)[:6]
+            share = 1 / (away[near] + 0.003)
+            low = paint.smooth(bones["Hips"][1] + 0.18, bones["Hips"][1] + 0.1, fits[0][i, 1])
+            weights[i] = weights[i] * (1 - low) + share @ theirs[near] / share.sum() * low
     weights = human.tidy_weights(weights)
 
     # Keeps every fit clear of the skin.

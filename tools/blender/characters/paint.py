@@ -580,7 +580,7 @@ def wyverns_shirt(c):
     down = np.where(c.arm > 0.5, c.along + 0.03, y - c.p[:, 1])
     step = np.mod(down, 0.15)
     c.tint(smooth(0.0745, 0.0755, step) * (1 - smooth(0.149, 0.15, step)), second=True)
-    yoke = lambda inset: np.maximum(collar(c, -0.012), smooth(-0.001, 0.001, c.p[:, 1] - (y - 0.17 + inset)) * np.maximum(c.arm < 0.5 - inset * 6, c.p[:, 1] > y - 0.05 + inset))  # noqa: E731
+    yoke = lambda inset: np.maximum(collar(c, -0.012), smooth(-0.001, 0.001, c.p[:, 1] - (y - 0.17 + inset)) * np.maximum(c.arm < 0.62 - inset * 6, c.p[:, 1] > y - 0.05 + inset))  # noqa: E731
     c.cover(INK, yoke(0), yoke(0.005))
     c.paint((0.93, 0.62, 0.05), band(c.p[:, 1], y - 0.176, y - 0.17, 0.0006) * (c.arm < 0.5))
     c.art("crest-rugby-large", 0.085, y - 0.115, 0.088)

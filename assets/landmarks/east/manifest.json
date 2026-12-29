@@ -969,7 +969,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bowl.glb",
       "built": {
-        "key": "313cdc627a55f723b80cdb0c165cc5c0dd44a6a3c4ddc1e298040473b025727a",
+        "key": "52900b3c91b4a0f796cc9ce82cb2be7344560c894e73213288bd8f4906d3734e",
         "triangles": [1448, 716, 56],
         "files": [
           {
@@ -1015,7 +1015,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bridge.glb",
       "built": {
-        "key": "fb550e101c3b20509025f00d4e03d917f7b9cc633e280d87e1ddeabeddb5eb6e",
+        "key": "cf3b01a8f464a84e4555dca2be00d5332e7c500ad1086cf943bd41385079df1e",
         "triangles": [4348, 2556, 340],
         "files": [
           {
@@ -1061,7 +1061,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-homes.glb",
       "built": {
-        "key": "3b99b788fc9d55fa035587ab8ed644bbe2fd073bbc5524f6ae743f45f4e11e02",
+        "key": "0423c464a3dba33526ee4498a8070c24f4faeda2a6f71ee440366b87375e7509",
         "triangles": [2017, 485, 72],
         "files": [
           {
@@ -1107,7 +1107,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-loader.glb",
       "built": {
-        "key": "d2d3f1f7ef6c31ae4df32f8ed650d882cdef7d77420cb3bf0fa06b08c284f8a6",
+        "key": "ad3498104942c7b47911ffda2afd39bdafba2ab397de736d118c39eb40a7502f",
         "triangles": [518, 350, 46],
         "files": [
           {
@@ -1153,7 +1153,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-store.glb",
       "built": {
-        "key": "a6286155148fd1aee15909c7fe6f85b5f1a3f3b0dd8541a0185731fabdf687a6",
+        "key": "4b1f1111188331b7b45c51dd0bf6cdad39b34faf4ced9cd6032018730660335e",
         "triangles": [3513, 839, 114],
         "files": [
           {
@@ -1199,13 +1199,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-terrace.glb",
       "built": {
-        "key": "11fca80fb605f180ff64c13f259077d5b06b9b85538b13f040c490d4cfb6da6a",
+        "key": "20f0febc060ab0fa629983c60a7ff8f7b2bfe10eec3f3ab5bed8f4b2ad519d7f",
         "triangles": [12189, 7085, 246],
         "files": [
           {
             "path": "assets/landmarks/east/retail-terrace.glb",
-            "bytes": 429116,
-            "sha256": "ce571391157d62e942995e566407bb9fc900721b683c949d5d4ff1de7541ddcf"
+            "bytes": 429280,
+            "sha256": "ca21f2a5eef29a2198d4b7764ec0a3a567dd41f8e45aabd61ede7e3745cef5b8"
           }
         ]
       }
@@ -1245,7 +1245,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-totem.glb",
       "built": {
-        "key": "316a4542a435782f9ee219eb1a0dcc7f907cd4b2514fc3a626beae99f11085ce",
+        "key": "071b421fb1df0c3cdea4547e72ec398ac87f5fb588e2c41934c733f6e90fc2da",
         "triangles": [9780, 2274, 224],
         "files": [
           {
@@ -1291,7 +1291,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-trolleys.glb",
       "built": {
-        "key": "4f10bc0c5b4cb74366da95733235b931e568ee8c3c2ca68e82342be9d9bf58a0",
+        "key": "2998143f9e56f0afe8f15aa4b728c00088eb89e5fabe80e49100edd81ffab1d6",
         "triangles": [1174, 694, 334],
         "files": [
           {

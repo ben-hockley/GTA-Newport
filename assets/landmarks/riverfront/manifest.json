@@ -268,13 +268,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/club-shop.glb",
       "built": {
-        "key": "870fc7f946c959cfe2bbc47668845a64827aabe7ca748c1c4c6f767276c9bd50",
+        "key": "b9eca4104a80139b5179278f3a1d75c849ba6e4e24950caa4706a2273990df5a",
         "triangles": [9488, 5235, 296],
         "files": [
           {
             "path": "assets/landmarks/riverfront/club-shop.glb",
-            "bytes": 327804,
-            "sha256": "ee815799303bd4ca8a1f06ea3324317a1e12e9f9a52fb5c4e1b382c03267a302"
+            "bytes": 327524,
+            "sha256": "fe98e4a50292e22831ca750c9e37a5812a93cae37518da2b7ece11108d2fd264"
           }
         ]
       }

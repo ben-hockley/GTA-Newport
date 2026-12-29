@@ -4,6 +4,7 @@ Triangles are the most for each level of detail. `gap` is the least distance fro
 and `low_gap` the same below the waist, so that shirts hang outside trousers. `hug` is the most
 distance around the waist, so that trousers and tucked shirts stay inside. `cell` is the piece's
 share of a texture layer: 1 for all of it, 0.5 for a quarter. `length` cuts a coat off so far below the hips.
+`hangs_like` names a garment whose hem moves well, for one that has a bad hem of its own.
 `smallest` leaves out loose parts thinner than this. `only` names the one kit that has the piece.
 """
 
@@ -203,7 +204,7 @@ PIECES = {
     "wyverns-shirt": {
         "slot": "top", "from": {"male": ("shirts01", "namuhekam_male_polo_shirt")}, "only": "player",
         "triangles": TOP, "gap": 0.004, "low_gap": 0.02, "looks": {"plain": "wyverns_shirt"}, "folds": 0.8, "rough": 0.85, "plain_source": True,
-        "length": 0.058,  # Without the hem, which would tear open.
+        "length": 0.058, "hangs_like": ("system", "male_casualsuit04"),
     },
     "track-bottoms": {
         "slot": "bottom", "cell": 0.5, "from": {"male": ("pants01", "toigo_wool_pants")}, "only": "player", "plain_source": True,

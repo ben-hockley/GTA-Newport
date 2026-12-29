@@ -75,9 +75,9 @@ def shape(m: Model) -> None:
         m.box(CHALK, x - 0.42, x + 0.42, 0.4, 0.6, -0.72, -0.18, skip="b")
     for x, colours in ((-4.35, (AMBER, BLACK, AMBER)), (-2.75, (BLACK, CHALK, AMBER)), (2.8, (CHALK, AMBER, CHALK)), (4.35, (AMBER, CHALK, BLACK))):
         pile(m, x, 0.4, -0.3, colours)
-    # Each word has a pane of its own.
+    # Each word is on the glass, with a pane of its own.
     for colour, x, word in ((BLACK, -5.19, "RYGBI"), (BLACK, -1.96, "RUGBY"), (SIGN, 1.96, "PÊL-DROED"), (SIGN, 5.19, "FOOTBALL")):
-        write(m, colour, word, 0.3, x, 2.38, -0.83, 0.02, room=1.4)
+        write(m, colour, word, 0.3, x, 2.38, 0.005, 0.01, room=1.3)
 
 
 def solid(m: Model) -> None:

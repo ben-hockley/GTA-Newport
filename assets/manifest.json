@@ -947,7 +947,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "female",
-          "scripts": "cd1a43431ada0fbe",
+          "scripts": "ca2ef9f25721069e",
           "sources": [
             {
               "id": "mpfb",
@@ -1104,7 +1104,7 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/female.glb",
       "built": {
-        "key": "f244b3f06f5571e6b3b34bcf9750475e41313a34f0d8593d98f3248ff61da852",
+        "key": "3d16313c6a26eb1807cc0fd90b5357645b0ec77ebdc9140a34bc1971a82f91df",
         "triangles": [71696, 22830, 5560],
         "files": [
           {
@@ -1122,7 +1122,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "male",
-          "scripts": "cd1a43431ada0fbe",
+          "scripts": "ca2ef9f25721069e",
           "sources": [
             {
               "id": "mpfb",
@@ -1279,7 +1279,7 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/male.glb",
       "built": {
-        "key": "3acba8e63b7e80b73cecb9d28b9afb164045bca71893e7d40b13de9f223d80f4",
+        "key": "5d118f6a5004f9be43ea56164de0bbcd16175ae48361674ccf3623f8bb6aaa5f",
         "triangles": [61470, 20413, 5088],
         "files": [
           {
@@ -1297,7 +1297,7 @@
         "script": "tools/blender/characters/kit.py",
         "params": {
           "kit": "player",
-          "scripts": "cd1a43431ada0fbe",
+          "scripts": "ca2ef9f25721069e",
           "sources": [
             {
               "id": "mpfb",
@@ -1454,13 +1454,13 @@
       "textures": { "max": 2048 },
       "output": "assets/characters/player.glb",
       "built": {
-        "key": "01d41c61d1ceda1ae7c93202e1ef19282074e44b5c7325d28f8ba142ddf8dcaa",
+        "key": "f10f52b40662f83e4a93d6fbc09affc47801c627be48eaa06efa8eba6e816946",
         "triangles": [74206, 39690, 13479],
         "files": [
           {
             "path": "assets/characters/player.glb",
-            "bytes": 1679812,
-            "sha256": "855fe7bfb8181fe0daf0c13561598fb84c4fc2a342f05641f3e127ed5d9e65c8"
+            "bytes": 1680228,
+            "sha256": "a4f92a15bd0ae7e0c26d07f91676e4d23ca547d03462603f5903141f35ca6e33"
           }
         ]
       }
