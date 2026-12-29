@@ -207,7 +207,7 @@
 .ui-note { color: var(--quiet); }
 .ui-panel .ui-saves { max-width: 62em; }
 .ui-saves-end { display: flex; align-items: center; gap: 1.2em; margin-bottom: 0.6em; }
-.ui-saves-end .ui-buttons { flex: none; margin: 0; }
+.ui-saves-end .ui-buttons { flex: none; gap: 0.7em; margin: 0; }
 .ui-saves-message { color: var(--amber); font-size: 1.1em; }
 .ui-save { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; padding: 0.9em 0; border-top: 1px solid #333e42; }
 .ui-save:first-child { border-top: 0; padding-top: 0.2em; }
