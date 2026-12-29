@@ -49,10 +49,10 @@ const BAND = { colour: '#d8c79a', rough: 0.35, metal: 0.1, dirt: 0.5 };
 const LEAF = { colour: '#d2543a', rough: 0.35, metal: 0.1, dirt: 0.5 };
 const SKIN = { colour: '#8d9596', rough: 0.5, metal: 0.3, dirt: 0.8 };
 const UNDER = { colour: '#26282a', rough: 0.85, metal: 0.2, dirt: 1 };
-const LINING = { colour: '#cfd0c8', rough: 0.6, dirt: 0.1 };
-const CARPET = { colour: '#3b4549', rough: 0.95, dirt: 0.35 };
-const CLOTH = { colour: '#a8432f', rough: 0.95, dirt: 0.2 };
-const POLE = { colour: '#e0b43c', rough: 0.3, metal: 0.3, dirt: 0 };
+const LINING = { colour: '#cfd0c8', rough: 0.6, dirt: 0.1, glow: 0.26, lit: 'night' } as const;
+const CARPET = { colour: '#3b4549', rough: 0.95, dirt: 0.35, glow: 0.15, lit: 'night' } as const;
+const CLOTH = { colour: '#a8432f', rough: 0.95, dirt: 0.2, glow: 0.24, lit: 'night' } as const;
+const POLE = { colour: '#e0b43c', rough: 0.3, metal: 0.3, dirt: 0, glow: 0.24, lit: 'night' } as const;
 
 /** The outside of a coach, from the foot of its right side over the roof to that of the left one. */
 const SECTION: readonly P2[] = [
@@ -129,6 +129,11 @@ function interior(b: Builder, from: number, to: number): void {
   const inner = WIDE - 0.09;
   b.paint(CARPET).quad([-inner, FLOOR, to], [inner, FLOOR, to], [inner, FLOOR, from], [-inner, FLOOR, from]);
   b.paint(LINING).quad([-inner, CEILING, from], [inner, CEILING, from], [inner, CEILING, to], [-inner, CEILING, to]);
+  // Between the walls and the ceiling, where the roof curves.
+  for (const side of [-1, 1]) {
+    const [p, q] = side > 0 ? [from, to] : [to, from];
+    b.quad([side * inner, SHOULDER - 0.04, p], [side * inner, SHOULDER - 0.04, q], [side * inner, CEILING, q], [side * inner, CEILING, p]);
+  }
   b.paint({ colour: '#fff4dc', rough: 0.6, glow: 1.1, lit: 'day', dirt: 0 });
   for (const x of [-0.55, 0.55]) b.box([x - 0.07, CEILING - 0.03, from + 0.4], [x + 0.07, CEILING - 0.005, to - 0.4], 'u');
   for (const [z0, z1] of BENCHES) {
@@ -151,8 +156,8 @@ function interior(b: Builder, from: number, to: number): void {
   }
   b.paint(POLE);
   for (const side of [-1, 1]) {
-    b.bar([side * 0.72, CEILING - 0.42, Math.max(from + 0.3, -9.2)], [side * 0.72, CEILING - 0.42, Math.min(to - 0.3, 9.2)], 0.03, 6);
-    for (const z of [-3.4, -1.1, 1.1, 3.4]) b.bar([side * 0.72, CEILING - 0.42, z], [side * 0.72, CEILING, z], 0.03, 6);
+    b.bar([side * 1.02, CEILING - 0.3, Math.max(from + 0.3, -9.2)], [side * 1.02, CEILING - 0.3, Math.min(to - 0.3, 9.2)], 0.03, 6);
+    for (const z of [-3.4, -1.1, 1.1, 3.4]) b.bar([side * 1.02, CEILING - 0.3, z], [side * 1.02, CEILING, z], 0.03, 6);
   }
 }
 
@@ -430,7 +435,7 @@ export function loco(): Builder {
     f([-w, 3.05, z(9.55)], [w, 3.05, z(9.55)], [1.02, 3.46, z(9.4)], [-1.02, 3.46, z(9.4)]);
     f([-1.02, 3.46, z(9.4)], [1.02, 3.46, z(9.4)], [1.02, 3.46, z(7.5)], [-1.02, 3.46, z(7.5)]);
     b.paint(body);
-    b.box([-0.06, 2.05, Math.min(z(9.95), z(9.6))], [0.06, 3.05, Math.max(z(9.95), z(9.6))]);
+    f([-0.05, 2.05, z(10.115)], [0.05, 2.05, z(10.115)], [0.05, 3.05, z(9.565)], [-0.05, 3.05, z(9.565)]);
     for (const s of [-1, 1]) {
       const [near, far] = [Math.min(z(10.1), z(10.14)), Math.max(z(10.1), z(10.14))];
       b.paint({ colour: '#fff6e0', rough: 0.2, glow: 4, lit: end < 0 ? 'head' : 'tail', dirt: 0 });
@@ -466,8 +471,8 @@ export function hopper(): Builder {
     e([-w, low, s * half], [w, low, s * half], [w, top, s * half], [-w, top, s * half]);
     e([-0.75, 0.75, s * (half - 1.9)], [0.75, 0.75, s * (half - 1.9)], [w, low, s * half], [-w, low, s * half]);
     b.box([-w, top - 0.05, Math.min(s * half, s * (half - 0.08))], [w, top + 0.03, Math.max(s * half, s * (half - 0.08))]);
-    b.paint({ colour: '#d9d6cb', rough: 0.6, dirt: 0.8 });
-    flip([s * (w + 0.055), 2.35, 0.9], [s * (w + 0.055), 2.35, -0.9], [s * (w + 0.055), 2.72, -0.9], [s * (w + 0.055), 2.72, 0.9]);
+    b.paint({ colour: '#8d9a94', rough: 0.6, dirt: 0.9 });
+    flip([s * (w + 0.055), 1.7, 0.5], [s * (w + 0.055), 1.7, 0.02], [s * (w + 0.055), 1.98, 0.02], [s * (w + 0.055), 1.98, 0.5]);
     coupling(b, s, half, true);
   }
   // Heaps of stone.
