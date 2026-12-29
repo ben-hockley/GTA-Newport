@@ -1,17 +1,18 @@
 name: CI
 
+# Nothing runs after a merge. The ruleset on main only lets in a pull request that is up to date
+# with main, so its checks have already tested exactly what main becomes. If that rule is ever
+# switched off, run these checks on pushes to main as well.
 on:
   pull_request:
     # The label events let the contract check below see a label added after opening.
     types: [opened, synchronize, reopened, labeled, unlabeled]
-  push:
-    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.sha }}
+  group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -41,7 +42,7 @@ jobs:
       - run: npm run build
         if: ${{ !cancelled() }}
       - name: Contract changes need the contract-change label
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'contract-change') }}
+        if: ${{ !cancelled() && !contains(github.event.pull_request.labels.*.name, 'contract-change') }}
         shell: bash
         run: |
           # HEAD is the pull request merged into main, so HEAD^1 is main. Adding a file is allowed;
@@ -54,13 +55,12 @@ jobs:
           fi
 
   shots:
-    if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 2 # HEAD^1 is main, for the comparison.
+          fetch-depth: 2 # HEAD^1 is main, to see what changed.
       - name: See whether the pull request can change the picture
         id: visual
         shell: bash
@@ -80,7 +80,7 @@ jobs:
         run: npm run shot -- --check
       - name: Take shots
         if: ${{ !cancelled() && steps.visual.outputs.changed == 'true' }}
-        run: npm run shot -- --cam old-green,westgate-square,city-aerial --compare HEAD^1
+        run: npm run shot -- --cam old-green,westgate-square,city-aerial
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() && steps.visual.outputs.changed == 'true' }}
         with:
