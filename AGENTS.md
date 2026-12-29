@@ -178,7 +178,7 @@ Edit only what your issue owns. A row for a subfolder takes priority over a row 
 | #44 | `data/districts/stowhill/`, `assets/landmarks/stowhill/` |
 | #45 | `data/districts/pill/`, `data/districts/docks/`, `assets/landmarks/docks/` |
 | #46 | `data/districts/maindee/`, `assets/landmarks/maindee/` |
-| #47 | `data/districts/ring/`, `assets/landmarks/ring/` |
+| #47 | `data/districts/ring/`, `assets/landmarks/ring/`, `tools/landmarks/ring.ts`, `tools/blender/landmarks/ring/`, `docs/ring.md` |
 | #48 | `data/districts/spytty/`, `data/districts/steelworks/`, `assets/landmarks/east/` |
 | #49 | `data/districts/caerleon/`, `data/districts/celtic/`, `assets/landmarks/north/` |
 | #50 | `data/districts/tredegar/`, `assets/landmarks/tredegar/` |
