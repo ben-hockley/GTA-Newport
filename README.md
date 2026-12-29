@@ -173,12 +173,12 @@ You start with £250 and your fists. Your money and your health, out of 100, are
 - **The lock-up garage** behind Wharf Road keeps four cars, with their colour and every dent.
 - **Safehouses:** a flat at Old Greed, a terraced house on Cardiff Road by Port City Park, and a suite at Gaelic Manor. Sleep there until morning or evening, or change clothes. Sleep brings back all your health at once. Without it, your health climbs back to 100 by itself, starting 7 seconds after you were last hurt.
 
-**Saving.** The game saves by itself every two minutes, when you leave the page, and when you sleep in a safehouse. The next time you open it, choose Continue on the title screen to go on from your latest save. To save by hand, press Esc and open Saves: there are three slots, and each can be loaded, deleted, exported to a file, or filled from one. New game is there too. Buttons that would lose something ask you to press twice.
+**Saving.** The game saves by itself every two minutes, when you leave the page, when you exit to the title screen, and when you sleep in a safehouse. The next time you open it, choose Continue on the title screen to go on from your latest save. To save by hand, press Esc and open Saves: there are three slots, and each can be loaded, deleted, exported to a file, or filled from one. New game is there too, and **Exit game** goes back to the title screen, where Continue takes you back to where you were. Buttons that would lose something ask you to press twice.
 
-- You cannot save while the police are after you.
+- You cannot save while the police are after you. Exit game then asks twice, because you lose what you have done since the last save.
 - A saved game puts you where you stood, on foot. If you were driving, only cars in the lock-up garage come back.
 - Saves belong to one browser on one computer, and clearing its data for `localhost` deletes them. Export a save to keep or move it.
-- With a setting in the address for trying something out, such as `?money=5000` or `?time=21:00`, a new game starts and does not save by itself. Your own saves stay as they are.
+- With a setting in the address for trying something out, such as `?money=5000` or `?time=21:00`, a new game starts and does not save by itself. Your own saves stay as they are. Exit game leads from there to the title screen of the normal game.
 
 **Settings** are in the pause screen too, and on the title screen: picture quality, sharpness, field of view, volumes, look sensitivity, camera shake, text size and subtitles. They count at once and are kept.
 

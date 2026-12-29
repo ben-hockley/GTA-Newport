@@ -4,6 +4,7 @@ import { type SavedGame, type SavedGames, saves, type Slot, SLOTS } from '../../
 import { add } from '../dom.ts';
 import { clock, duration, money } from '../format.ts';
 import { areaAt } from '../map/city.ts';
+import { exit, lossOf } from '../title/exit.ts';
 
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
@@ -22,6 +23,7 @@ export class SavesScreen {
   readonly #message: HTMLElement;
   readonly #rows: HTMLElement;
   readonly #begin: HTMLButtonElement;
+  readonly #exit: HTMLButtonElement;
   readonly #file: HTMLInputElement;
   /** The slot that the chosen file goes into. */
   #into: Slot = 1;
@@ -29,6 +31,9 @@ export class SavesScreen {
   #asked: { button: HTMLButtonElement; label: string; line: HTMLElement; before: string } | undefined;
   /** Counts the times that the list was asked for. Only the last answer is shown. */
   #asking = 0;
+  #leaving = false;
+  /** The browser could not save on the way out, so the next press asks whether to leave all the same. */
+  #unsaved = false;
 
   constructor(parent: HTMLElement) {
     const section = add(parent, 'section', 'ui-saves');
@@ -40,6 +45,10 @@ export class SavesScreen {
     this.#begin = this.#button(end, 'New game', () => {
       this.#go((games) => games.begin());
     }, `${LEAVE} The new game soon replaces the autosave.`);
+    this.#exit = this.#button(end, 'Exit game', () => void this.#leave(), () => {
+      const loss = this.#loss();
+      return loss && `${loss} ${LEAVE}`;
+    });
     this.#file = add(section, 'input');
     this.#file.type = 'file';
     this.#file.accept = '.json,application/json';
@@ -48,10 +57,15 @@ export class SavesScreen {
       const file = this.#file.files?.[0];
       if (file) void this.#import(file);
     });
-    add(section, 'p', 'ui-note', 'The game saves over the autosave every two minutes, when you leave the page and when you sleep in a safehouse. You load where you stood, on foot. Cars are kept in the lock-up garage only.');
+    add(section, 'p', 'ui-note', 'The game saves over the autosave every two minutes, when you exit the game or close the page, and when you sleep in a safehouse. You load where you stood, on foot. Cars are kept in the lock-up garage only.');
   }
 
   open(): void {
+    this.#leaving = false;
+    this.#unsaved = false;
+    this.#exit.hidden = exit.way === undefined;
+    // Or the gamepad would stop at it.
+    this.#exit.disabled = this.#exit.hidden;
     this.#message.textContent = saves.games?.objection ?? '';
     void this.#refresh();
   }
@@ -105,20 +119,21 @@ export class SavesScreen {
     if (game) button('Delete', () => void this.#remove(slot), `This deletes ${slot === 'auto' ? 'the autosave' : name.toLowerCase()} for good.`, 'ui-less');
   }
 
-  /** With `ask`, it needs a second press. Until then `line` says what will happen. */
-  #button(parent: HTMLElement, label: string, act: () => void, ask?: string, line = this.#message): HTMLButtonElement {
+  /** With `ask`, it needs a second press. Until then `line` says what will happen. A function decides at each press. */
+  #button(parent: HTMLElement, label: string, act: () => void, ask?: string | (() => string | undefined), line = this.#message): HTMLButtonElement {
     const button = add(parent, 'button', '', label);
     button.type = 'button';
     button.addEventListener('click', () => {
       const sure = this.#asked?.button === button;
       this.#calm();
-      if (ask === undefined || sure) {
+      const warning = typeof ask === 'function' ? ask() : ask;
+      if (warning === undefined || sure) {
         act();
         return;
       }
       this.#asked = { button, label, line, before: line === this.#message ? '' : line.textContent };
       button.textContent = `${label}?`;
-      line.textContent = ask;
+      line.textContent = warning;
       line.classList.add('ui-warns');
       button.classList.add('ui-asks');
     });
@@ -157,6 +172,23 @@ export class SavesScreen {
       console.error(error);
       failed();
     });
+  }
+
+  #loss(): string | undefined {
+    return lossOf(saves.games?.objection, exit.way?.autosaves ?? false, this.#unsaved);
+  }
+
+  /** To the title screen, where Continue goes on from here. */
+  async #leave(): Promise<void> {
+    if (this.#leaving) return;
+    this.#leaving = true;
+    if (this.#loss() === undefined && !(await saves.games?.save('auto'))) {
+      this.#leaving = false;
+      this.#unsaved = true;
+      this.#say(FAILED);
+      return;
+    }
+    exit.way?.leave();
   }
 
   async #save(slot: Slot): Promise<void> {

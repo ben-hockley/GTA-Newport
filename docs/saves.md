@@ -42,9 +42,11 @@ saves.games?.objection;                              // Why one cannot save now,
 
 The title screen, `src/ui/title/title-screen.ts`, runs over the real game, which is in the state `dead` meanwhile. Nobody can save in that state, so the game behind the title never replaces the autosave. It comes up in the very frame in which there is a new game to go back to, and leaves through `paused`, in which no time passes until the chosen game has been read. The shot and bench tools, and addresses that try something out, have no title screen.
 
+Exit game, on the Saves tab, leads back to it. `src/ui/title/exit.ts` is the link between the two, and `leaveGame` in `src/main.ts` does it: after the autosave a new game begins in the dark, as with New game, and the title screen comes up over that one. If the game cannot be saved, the button asks first. From an address that tries something out, it opens the page again without that setting.
+
 ## When it saves
 
-- **By itself**, into `auto`: every two minutes, when the page is hidden or closed, and after sleeping in a safehouse. Not at every pause, or whoever pauses to load the autosave would find it replaced.
+- **By itself**, into `auto`: every two minutes, when the page is hidden or closed, when the player exits to the title screen, and after sleeping in a safehouse. Not at every pause, or whoever pauses to load the autosave would find it replaced.
 - **By hand**, into slots 1 to 3, from the pause screen.
 - **Never** while the police are after the player, while they are out cold or arrested, or while a game loads.
 - **Not with an address that tries something out**, such as `?wanted=2`. That game starts afresh and has no autosave (`address.ts`). Only `graphics`, `with` and `without` do not count as trying out.
