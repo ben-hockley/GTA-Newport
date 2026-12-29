@@ -187,7 +187,7 @@ def hem(c, height=0.04):
 
 
 def football(c):
-    """Amber shirt with black trim, for the invented Usk Albion."""
+    """Amber shirt with black trim, for Port City Town."""
     weave(c, 0.03, 1200)
     c.rough[:] = 0.62
     c.tint()
@@ -206,7 +206,7 @@ def polo(c):
 
 
 def rugby(c):
-    """Hooped shirt with a pale collar, for the invented Stow Hill club."""
+    """Hooped shirt with a pale collar, for Port City Wyverns."""
     weave(c, 0.05)
     c.tint()
     down = np.where(c.arm > 0.5, c.along + 0.03, c.bones["Neck"][1] - c.p[:, 1])
@@ -351,7 +351,9 @@ def police_coat(c):
     panel = band(c.p[:, 1], b["Spine2"][1] - 0.01, b["Spine2"][1] + 0.105) * band(c.p[:, 0], -0.17, 0.17) * ~c.front * (c.arm < 0.4)
     c.paint((0.08, 0.1, 0.24), panel)
     c.art("police-back", 0, b["Spine2"][1] + 0.047, 0.31, front=False, color=(0.92, 0.93, 0.93))
-    c.art("police-front", 0.105, b["Spine2"][1] + 0.06, 0.12, color=(0.08, 0.1, 0.24))
+    y = b["Spine2"][1] + 0.055
+    c.paint((0.02, 0.025, 0.04), band(c.p[:, 1], y - 0.034, y + 0.034) * band(c.across, 0.018, 0.182) * c.front * (c.arm < 0.4))
+    c.art("police-front", 0.1, y, 0.15, color=(0.92, 0.93, 0.93))
 
 
 def hivis_vest(c):
@@ -368,7 +370,7 @@ def armour(c):
     b = c.bones
     c.paint((0.1, 0.12, 0.2), band(c.p[:, 1], b["Spine2"][1] - 0.02, b["Spine2"][1] + 0.075) * band(c.p[:, 0], -0.145, 0.145) * ~c.front)
     c.art("police-back", 0, b["Spine2"][1] + 0.027, 0.27, front=False, color=(0.9, 0.91, 0.92))
-    c.art("police-front", 0.09, b["Spine2"][1] + 0.02, 0.1, color=(0.9, 0.91, 0.92))
+    c.art("police-front", 0.088, b["Spine2"][1] + 0.015, 0.14, color=(0.9, 0.91, 0.92))
 
 
 def field_jacket(c):

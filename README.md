@@ -23,11 +23,11 @@ Accept the default options in both installers, then open a new **Command Prompt*
 Run these one at a time:
 
 ```bash
-git clone https://github.com/ben-hockley/GTA-Newport.git
+git clone https://github.com/ben-hockley/GTA-Port-City.git
 ```
 
 ```bash
-cd GTA-Newport
+cd GTA-Port-City
 ```
 
 ```bash
@@ -74,7 +74,7 @@ Leave the Command Prompt window open while you play. To stop the game, press `Ct
 
 ### Update to the latest version
 
-Stop the game with `Ctrl+C` if it is running. In the `GTA-Newport` folder, run:
+Stop the game with `Ctrl+C` if it is running. In the `GTA-Port-City` folder (`GTA-Newport` if you cloned it before the repository was renamed), run:
 
 ```bash
 git pull
@@ -266,4 +266,4 @@ With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer
 
 [tools/shot/README.md](tools/shot/README.md) explains the shot and bench tools.
 
-Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Newport/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Newport/issues/58).
+Every pull request must pass the type check, lint, tests and build. The backlog and the shared rules are in the [issues](https://github.com/ben-hockley/GTA-Port-City/issues); start with [the shared rules](https://github.com/ben-hockley/GTA-Port-City/issues/58).

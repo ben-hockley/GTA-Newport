@@ -23,7 +23,7 @@ const TRAINERS: readonly (readonly [number, number])[] = [
   [0xd8d8d4, 0x9a9a98], [0xd8d8d4, 0x1f3f8a], [0x26272a, 0xc8c8c4], [0x55585c, 0xb3262c], [0x1d1f22, 0x3c3f44], [0xbfc4c8, 0x2c8a7a],
 ];
 const CLUBS: readonly (readonly [number, number])[] = [
-  [0xc48a1c, 0x1c1c1f], [0xa81e28, 0xdcdcd8], [0x1f3f8a, 0xdcdcd8], [0x1e6a46, 0xe0c23a], [0x3a1f5a, 0xb8c4d0],
+  [0xc48a1c, 0x1c1c1f], [0x1c1c1f, 0xc48a1c], [0xdcdcd8, 0x1c1c1f],
 ];
 
 const HI_VIS = { yellow: 0xb8d422, orange: 0xe0611a } as const;
@@ -115,12 +115,15 @@ function leggings(random: Random): Worn {
 }
 
 /** What each job issues, before hats. */
+/** Plain and black: a T-shirt's print would show between the edges of the vest. */
+const underArmour = (sex: 'male' | 'female'): Worn => wear(sex === 'male' ? 'polo' : 'sweatshirt', BLACK);
+
 const UNIFORMS: Record<Exclude<Role, 'civilian' | 'student' | 'pensioner'>, (random: Random, sex: Sex) => Worn[]> = {
-  police: (r) =>
+  police: (r, sex) =>
     r() < 0.6
       ? [wear('parka', HI_VIS.yellow, NAVY, 'police'), wear('work-trousers', BLACK), wear('boots', 0x121110)]
-      : [wear('tee', BLACK), wear('body-armour', NAVY, 0x808080, 'police'), wear('work-trousers', BLACK), wear('boots', 0x121110)],
-  armedPolice: () => [wear('tee', BLACK), wear('body-armour', 0x22252b, 0x808080, 'police'), wear('work-trousers', 0x1d2026), wear('boots', 0x121110), wear('helmet', 0x22252b)],
+      : [underArmour(sex), wear('body-armour', NAVY, 0x808080, 'police'), wear('work-trousers', BLACK), wear('boots', 0x121110)],
+  armedPolice: (_r, sex) => [underArmour(sex), wear('body-armour', 0x22252b, 0x808080, 'police'), wear('work-trousers', 0x1d2026), wear('boots', 0x121110), wear('helmet', 0x22252b)],
   paramedic: () => [wear('parka', AMBULANCE_GREEN, HI_VIS.yellow, 'ambulance'), wear('work-trousers', AMBULANCE_GREEN), wear('boots', 0x121110)],
   shopWorker: (r, sex) => {
     // Every invented shop dresses its staff in its own colour.

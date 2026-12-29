@@ -25,8 +25,9 @@ export const SIGNS: readonly Sign[] = [
   sign('number-0', 2, '27'), sign('number-1', 2, '41'), sign('number-2', 2, '8A'), sign('number-3', 2, 'X9'),
   sign('haulage', 3.4, 'WENTLOOG', 'CLUDIANT · HAULAGE'), sign('logistics', 4, 'GONDOLA', 'LOGISTEG · LOGISTICS'),
   sign('scaffolding', 4.5, 'PROSSER A’I FEIBION', 'SGAFFALDIAU · SCAFFOLDING'), sign('emergency', 5, 'ARGYFWNG', 'EMERGENCY'),
+  sign('heddlu-police', 2.3, 'HEDDLU', 'POLICE'),
 ];
-const HEAVY: ReadonlySet<string> = new Set(['haulage', 'logistics', 'ambulance', 'ambiwlans']);
+const HEAVY: ReadonlySet<string> = new Set(['heddlu', 'police', 'heddlu-police', 'haulage', 'logistics', 'ambulance', 'ambiwlans']);
 const PLATE_ROWS = PLATES / COLUMNS;
 /** Rows of plates, and then of signs. */
 export const ROWS = PLATE_ROWS + Math.ceil(SIGNS.length / COLUMNS);

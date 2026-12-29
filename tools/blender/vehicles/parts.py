@@ -20,7 +20,7 @@ LAMPS = ["none", "head", "tail", "brake", "reverse", "left", "right", "dash", "b
 SIGNS = [
     "heddlu", "police", "taxi", "tacsi", "taxi-door", "ambulance", "ambiwlans", "newport",
     "route-0", "route-1", "route-2", "route-3", "number-0", "number-1", "number-2", "number-3",
-    "haulage", "logistics", "scaffolding", "emergency",
+    "haulage", "logistics", "scaffolding", "emergency", "heddlu-police",
 ]
 
 

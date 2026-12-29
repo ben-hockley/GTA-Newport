@@ -77,13 +77,13 @@ const LOOK: Readonly<Record<Slot, SlotLook>> = {
   'gold': { colour: [0.68, 0.4, 0.035], roughness: 0.4, dust: 1, coat: 1 },
   'wood': { colour: [0.36, 0.22, 0.1], roughness: 0.85, dust: 0.8 },
   'strip-blue': { colour: [0.006, 0.045, 0.36], roughness: 0.4, dust: 0.8, coat: 1 },
-  'strip-yellow': { colour: [0.66, 0.72, 0.02], roughness: 0.4, dust: 0.8, coat: 1 },
+  'strip-yellow': { colour: [0.86, 0.76, 0.01], roughness: 0.55, dust: 0.6, coat: 1 },
   'strip-green': { colour: [0.004, 0.19, 0.06], roughness: 0.4, dust: 0.8, coat: 1 },
   'strip-red': { colour: [0.52, 0.012, 0.01], roughness: 0.4, dust: 0.8, coat: 1 },
   'beacon': { colour: [0.012, 0.07, 0.5], roughness: 0.2, dust: 0.4, coat: 1 },
   'sign-white': { colour: [1, 1, 1], roughness: 0.5, dust: 1, coat: 1 },
   'sign-blue': { colour: [0.006, 0.045, 0.36], roughness: 0.4, dust: 0.8, coat: 1 },
-  'sign-yellow': { colour: [0.72, 0.52, 0.03], roughness: 0.45, dust: 0.8, coat: 1 },
+  'sign-yellow': { colour: [0.86, 0.76, 0.01], roughness: 0.55, dust: 0.6, coat: 0.35 },
   'sign-paint': { colour: [0.72, 0.72, 0.7], roughness: 0.45, dust: 1, coat: 1 },
   'sign-band': { colour: [1, 1, 1], roughness: 0.5, dust: 1, coat: 1 },
   'sign-lit': { colour: [0.74, 0.6, 0.26], roughness: 0.35, dust: 0.4, coat: 1 },
@@ -96,7 +96,7 @@ const finishes = uniformArray<'vec4'>(SLOTS.map((name) => new Vector4(LOOK[name]
 
 /** The colour of the letters on each kind of sign, from the first to the last. The car's paint takes the place of `sign-paint`. */
 const FIRST_KIND = SLOTS.indexOf('sign-white');
-const inks = uniformArray<'vec3'>([[0.006, 0.035, 0.3], [0.75, 0.75, 0.75], [0.01, 0.012, 0.03], [0, 0, 0], [0.75, 0.75, 0.73], [0.01, 0.01, 0.01], [0.6, 0.2, 0.01]].map((ink) => new Vector3().fromArray(ink)));
+const inks = uniformArray<'vec3'>([[0.006, 0.035, 0.3], [0.75, 0.75, 0.75], [0.004, 0.004, 0.005], [0, 0, 0], [0.75, 0.75, 0.73], [0.01, 0.01, 0.01], [0.6, 0.2, 0.01]].map((ink) => new Vector3().fromArray(ink)));
 /** Of these signs there are four, one after the other, and each vehicle has one of them. */
 const VARIED = ['route-0', 'number-3'].map((name) => SIGNS.findIndex((sign) => sign.name === name)) as [number, number];
 

@@ -336,6 +336,7 @@ def chevrons(low, high, wide):
 POLICE = {**ESTATE, "style": {key: value for key, value in ESTATE["style"].items() if key not in ("rails", "window_trim")}}
 POLICE["style"].update({
     "livery": [(checks(-1.86, 2.02, 0.5, 0.86, 9, 0), "strip-blue"), (checks(-1.86, 2.02, 0.5, 0.86, 9, 1), "strip-yellow")],
+    "bonnet_slots": [(lambda p: np.maximum(np.maximum(-2.12 - p[:, 2], p[:, 2] + 1.06), np.abs(p[:, 0]) - 0.68), "strip-yellow")],
     "lid_slots": [(chevrons(0.6, 1.02, 0.2), "strip-red"), (band(0.6, 1.02), "strip-yellow")],
     "wheel": {**spokes(9, 0.215, 0.5), "slot": "alloy"}, "mirror_slot": "trim",
 })
@@ -361,7 +362,7 @@ def police_marks(mesh, shape, detail):
     add(*blob(lambda p: soft_box(p, at + (0, 0.088, 0), (0.165, 0.032, 0.12), 0.02), at + (-0.22, 0.03, -0.18), at + (0.22, 0.16, 0.18), size), "clear")
     if detail > 1:
         return
-    lettering(mesh, "bonnet", "heddlu", "sign-white", on_bonnet(shape, 0, -1.5), (1.02, 0.25), (8, 3))
+    lettering(mesh, "bonnet", "heddlu-police", "sign-yellow", on_bonnet(shape, 0, -1.52), (1.1, 0.48), (8, 6))
     lettering(mesh, "body", "heddlu", "sign-white", on_tail(shape, 0, 0.475), (0.78, 0.155), (12, 5))
     # For whoever follows it, and for the camera, which look down on the roof.
     lettering(mesh, "body", "heddlu", "sign-white", lambda u, v: shape.on_top(u, 0.86 - v, 1.0), (0.98, 0.27), (10, 4))

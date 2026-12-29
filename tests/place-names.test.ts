@@ -68,8 +68,8 @@ test('the page, menus, messages and speech have no old names', () => {
   expect(old([{ where: 'index.html', text: read('index.html') }, ...code, ...data])).toEqual([]);
 });
 
-test('road signs, posters and vehicles have no old names', () => {
-  const drawn = ['tools/props/signs.ts', 'tools/materials/decal-art.ts', 'tools/landmarks/mural.ts'];
+test('road signs, posters, shop signs, clothes and vehicles have no old names', () => {
+  const drawn = ['tools/props/signs.ts', 'tools/materials/decal-art.ts', 'tools/landmarks/mural.ts', 'tools/blender/buildings/sign-art.ts', 'tools/blender/characters/art.ts'];
   expect(old(drawn.flatMap(literals))).toEqual([]);
 });
 

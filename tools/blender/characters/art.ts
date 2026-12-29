@@ -16,28 +16,24 @@ type Cell = readonly [x: number, y: number, width: number, height: number, svg: 
 const text = (x: number, y: number, size: number, value: string, extra = ''): string =>
   `<text x="${String(x)}" y="${String(y)}" font-size="${String(size)}" text-anchor="middle" ${extra}>${value}</text>`;
 
+/** The badge of Port City Town or the crest of Port City Wyverns, small copies of the drawings by the game's owner. */
+const crest = (club: 'football' | 'rugby'): string =>
+  `<image width="128" height="128" href="data:image/png;base64,${readFileSync(path.join(import.meta.dirname, `crests/${club}.png`)).toString('base64')}"/>`;
+
 const CELLS: Record<string, Cell> = {
   'police-back': [0, 0, 512, 160, text(256, 74, 84, 'HEDDLU', 'textLength="420"') + text(256, 150, 84, 'POLICE', 'textLength="420"')],
   'police-front': [512, 0, 256, 80, text(128, 36, 40, 'HEDDLU', 'textLength="190"') + text(128, 74, 40, 'POLICE', 'textLength="190"')],
   'ambulance-back': [0, 160, 512, 160, text(256, 74, 80, 'AMBIWLANS', 'textLength="480"') + text(256, 150, 80, 'AMBULANCE', 'textLength="480"')],
   'ambulance-front': [512, 80, 256, 80, text(128, 34, 34, 'PARAFEDDYG', 'textLength="220"') + text(128, 72, 34, 'PARAMEDIC', 'textLength="220"')],
-  'crest-football': [
-    768, 0, 128, 128,
-    `<path d="M8 8h112v56c0 34-26 50-56 60C34 114 8 98 8 64z" fill="#d8a727"/><path d="M15 15h98v48c0 30-22 43-49 52-27-9-49-22-49-52z" fill="#1c1c1f"/>
-     <path d="M64 28v62M46 42h36M38 72c4 16 16 22 26 22s22-6 26-22" stroke="#d8a727" stroke-width="7" fill="none"/>`,
-  ],
-  'crest-rugby': [
-    896, 0, 128, 128,
-    `<circle cx="64" cy="64" r="58" fill="#f0ead8"/><circle cx="64" cy="64" r="50" fill="#20304f"/>
-     <ellipse cx="64" cy="60" rx="16" ry="26" transform="rotate(38 64 60)" fill="#f0ead8"/><path d="M30 92c22 12 46 12 68 0" stroke="#f0ead8" stroke-width="6" fill="none"/>`,
-  ],
+  'crest-football': [768, 0, 128, 128, crest('football')],
+  'crest-rugby': [896, 0, 128, 128, crest('rugby')],
   'sponsor-football': [512, 160, 384, 96, text(192, 50, 56, 'TREFOIL', 'textLength="300"') + text(192, 90, 34, 'TYRES &amp; EXHAUSTS', 'textLength="300"')],
   'nine': [0, 320, 256, 256, text(128, 228, 280, '9')],
   'ten': [256, 320, 256, 256, text(128, 228, 280, '10')],
   'dock-back': [512, 256, 512, 160, text(256, 70, 72, 'CEI HAFREN', 'textLength="430"') + text(256, 146, 72, 'SEVERN QUAY', 'textLength="430"')],
   'shop-front': [512, 416, 256, 96, text(128, 74, 84, 'Tidy’s', 'font-style="italic"')],
   'brand': [768, 416, 128, 96, '<path d="M10 80 44 16h22L32 80zM56 80l34-64h22L78 80z" fill="#fff"/>'],
-  'print-hoodie': [0, 576, 384, 256, text(192, 92, 78, 'CASNEWYDD', 'textLength="370"') + text(192, 158, 46, 'ROWING CLUB', 'textLength="250"') + '<path d="M40 190h304M40 206h304" stroke="#fff" stroke-width="5"/>' + text(192, 246, 34, 'ON THE USK', 'textLength="170"')],
+  'print-hoodie': [0, 576, 384, 256, text(192, 92, 78, 'PORT CITY', 'textLength="370"') + text(192, 158, 46, 'ROWING CLUB', 'textLength="250"') + '<path d="M40 190h304M40 206h304" stroke="#fff" stroke-width="5"/>' + text(192, 246, 34, 'ON THE USK', 'textLength="170"')],
   'print-tee': [384, 576, 384, 384, '<circle cx="192" cy="170" r="150" fill="none" stroke="#fff" stroke-width="12"/><path d="M70 210c40-34 80 34 122 0s82 34 122 0M92 246c34-28 66 28 100 0s66 28 100 0" stroke="#fff" stroke-width="12" fill="none"/><path d="M96 176V88h192v88M192 88v88M96 88l96-46 96 46" stroke="#fff" stroke-width="10" fill="none"/>' + text(192, 372, 46, 'BRIDGE SOUND', 'textLength="330"')],
   'badge-police': [
     768, 512, 128, 128,

@@ -56,7 +56,7 @@ const SIGNS: readonly (readonly [name: string, below: string, trades: string, fo
   ['Mogford’s News', 'Papurau Newydd · Sweets · Cards', 'shop', 'slab'],
   ['Needle & Thimble', 'Fabrics · Ffabrig a Gwlân', 'shop', 'serif'],
   ['Dragon Cloud Vapes', 'E-Liquids & Accessories', 'shop', 'heavy'],
-  ['Phone Fix Casnewydd', 'Repairs · Unlocking · Trwsio Ffonau', 'shop service', 'sans'],
+  ['Phone Fix Port City', 'Repairs · Unlocking · Trwsio Ffonau', 'shop service', 'sans'],
   ['Llyfrau Llwyd', 'Second-hand Books Bought & Sold', 'shop', 'serif'],
   ['Pound Harbour', 'Popeth am Bunt · Everything £1', 'shop', 'round'],
   ['Hobday & Vaughan', 'Ironmongers · Haearnwerthwyr', 'shop', 'roman'],
@@ -105,7 +105,7 @@ const SIGNS: readonly (readonly [name: string, below: string, trades: string, fo
 const ROWS: readonly (readonly [text: string, size: number])[][] = [
   [['J. PUGSLEY & SONS', 66], ['SHIP CHANDLERS', 54], ['ROPE · TAR · CANVAS', 42]],
   [['HATHERLEY’S', 74], ['CELEBRATED', 46], ['PALE ALES', 66]],
-  [['ALEXANDRA', 60], ['BONDED STORES', 60], ['No. 4', 54]],
+  [['PORT CITY', 60], ['BONDED STORES', 60], ['No. 4', 54]],
 ];
 
 /** Boards and notices keep their own colours. Ofcom reserves 01632 960xxx for fiction. */
@@ -133,7 +133,9 @@ interface Cell {
 }
 
 const cells: Cell[] = [];
-const id = (text: string): string => text.normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Signs whose shop has changed its name. The districts still know them by the old one. */
+const OLD_IDS: Readonly<Record<string, string>> = { 'Phone Fix Port City': 'phone-fix-casnewydd' };
+const id = (text: string): string => OLD_IDS[text] ?? text.normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function installFonts(): string {
   const folder = path.join(ROOT, '.cache/sign-fonts');
