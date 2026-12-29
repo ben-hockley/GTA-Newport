@@ -31,10 +31,10 @@ export interface View {
 export const VIEWS: readonly View[] = [
   {
     name: 'rowdy-parade',
-    from: { eye: [388, 1.4, 328], target: [358.7, 5, 284] },
-    to: { eye: [384, 2.4, 326], target: [356, 5, 282] },
-    fov: 60,
-    player: [398, 3, 340],
+    from: { eye: [325, 4.5, 336], target: [333, 9, 280] },
+    to: { eye: [325.6, 4.5, 331], target: [333.6, 9, 275] },
+    fov: 55,
+    player: [324, 3, 348],
     conditions: [
       { hours: 17, weather: 'brokenCloud', then: 'overcast' },
       { hours: 11, weather: 'overcast', then: 'heavyRain' },
@@ -43,13 +43,13 @@ export const VIEWS: readonly View[] = [
   },
   {
     name: 'market',
-    from: { eye: [-40, 2.7, 80], target: [-70, 8.9, 110] },
-    to: { eye: [-42, 3.2, 84], target: [-70, 8.9, 110] },
-    fov: 60,
-    player: [-28, 4, 68],
+    from: { eye: [-15, 3.8, 106], target: [-46, 12, 131] },
+    to: { eye: [-16, 3.8, 109], target: [-47, 12, 133] },
+    fov: 62,
+    player: [-9, 4, 108],
     conditions: [
       { hours: 20.5, weather: 'heavyRain', then: 'drizzle' },
-      { hours: 12.5, weather: 'clear', then: 'brokenCloud' },
+      { hours: 9.5, weather: 'brokenCloud', then: 'clear' },
       { hours: 16.8, weather: 'overcast', then: 'drizzle' },
     ],
   },
