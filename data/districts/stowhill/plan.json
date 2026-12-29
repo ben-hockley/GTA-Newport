@@ -41,8 +41,8 @@
     {"id": "cardiff-west", "road": "cardiff-2", "side": "right", "from": 52, "to": 186, "style": [["victorian-terrace", 3], ["bay-terrace", 1], ["high-street", 1]], "wear": [0.5, 0.5], "seed": 303},
     {"id": "cardiff-park", "road": "cardiff-3", "side": "right", "from": 16, "to": 62, "style": [["bay-terrace", 1]], "wear": [0.4, 0.4], "seed": 310, "setback": 2.05},
     {"id": "cardiff-south", "road": "cardiff-3", "side": "left", "from": 16, "to": 178, "style": [["bay-terrace", 3], ["victorian-terrace", 1]], "wear": [0.4, 0.4], "seed": 317, "setback": 2.05},
-    {"id": "cardiff-far-n", "road": "cardiff-4", "side": "right", "from": 16, "to": 205, "style": [["bay-terrace", 3], ["victorian-terrace", 2]], "wear": [0.4, 0.5], "seed": 324, "setback": 2.05},
-    {"id": "cardiff-far-s", "road": "cardiff-4", "side": "left", "from": 16, "to": 205, "style": [["bay-terrace", 3], ["victorian-terrace", 2]], "wear": [0.4, 0.5], "seed": 331, "setback": 2.05}
+    {"id": "cardiff-far-n", "road": "cardiff-4", "side": "right", "from": 16, "to": 178, "style": [["bay-terrace", 3], ["victorian-terrace", 2]], "wear": [0.4, 0.5], "seed": 324, "setback": 2.05},
+    {"id": "cardiff-far-s", "road": "cardiff-4", "side": "left", "from": 16, "to": 190, "style": [["bay-terrace", 3], ["victorian-terrace", 2]], "wear": [0.4, 0.5], "seed": 331, "setback": 2.05}
   ],
   "terraces": [
     {"id": "mews-west", "from": [-242.2, 258.0], "to": [-239.0, 176.0], "style": [["victorian-terrace", 1]], "seed": 30, "wear": 0.45},
