@@ -12,7 +12,7 @@ import path from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import type { LandmarkPlace } from '../../src/world/landmarks/places.ts';
 import type { Plan, Point } from '../../src/world/districts/types.ts';
-import { ROOT } from '../assets/manifest.ts';
+import { readManifest, ROOT, writeManifest } from '../assets/manifest.ts';
 import { NEAR, unpack } from '../../src/world/terrain/format.ts';
 import { HeightField } from '../../src/world/terrain/heights.ts';
 import type { AssetEntry } from '../assets/schema.ts';
@@ -264,6 +264,8 @@ for (const { part, at, faces, triangles, reach, lit } of EDGES) {
 
 const row = (value: unknown): string => JSON.stringify(value);
 writeFileSync(MANIFEST, `${JSON.stringify({ assets }, null, 2)}\n`);
+// As the asset tool writes it.
+writeManifest(readManifest());
 writeFileSync(path.join(DISTRICT, 'landmarks.json'), `[\n${places.map((each) => `  ${row(each)}`).join(',\n')}\n]\n`);
 const file = path.join(DISTRICT, 'plan.json');
 const plan = (existsSync(file) ? read(file) : {}) as Partial<Plan>;

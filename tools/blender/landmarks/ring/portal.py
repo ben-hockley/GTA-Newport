@@ -51,6 +51,6 @@ def portal(m: Model, half: float, pier: float, high: float, top: float, wing: fl
         # Broad buttresses at the ends.
         m.box(STONE, *sorted((side * (half + 1.0), side * (half + 2.4))), -2.5, top - 0.6, 0.0, 0.5, skip="bk", chamfer=0.05)
     y = (high + top) / 2
-    m.box(DARK, -5.2, 5.2, y - 0.64, y + 0.74, 0.0, 0.07, skip="k")
-    write(m, INK, words[0], 0.46, 0, y + 0.13, 0.08, 0.0, room=9.6)
-    write(m, INK, words[1], 0.46, 0, y - 0.5, 0.08, 0.0, room=9.6)
+    m.box(DARK, -5.2, 5.2, y - 0.64, y + 0.74, 0.0, 0.1, skip="k")
+    write(m, INK, words[0], 0.46, 0, y + 0.13, 0.115 if m.near else 0.15, 0.0, room=9.6)
+    write(m, INK, words[1], 0.46, 0, y - 0.5, 0.115 if m.near else 0.15, 0.0, room=9.6)

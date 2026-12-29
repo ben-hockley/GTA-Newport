@@ -50,9 +50,11 @@ def board(m: Model, x: float, y: float, z: float, spec: dict) -> None:
         # The rails that hold its sheets.
         for up in (0.22, 0.78):
             m.box(STEEL, x - w, x + w, y + h * up - 0.03, y + h * up + 0.03, z - 0.16, z - 0.1, skip="k")
+    # Further apart from afar, where a hair's breadth is too little for the depth buffer to tell them apart.
+    gap = 0.012 if m.near else 0.045
     m.panel(ink, rect(x - w, x + w, y, y + h), front=z)
-    m.panel(colour, rect(x - w + 0.07, x + w - 0.07, y + 0.07, y + h - 0.07), front=z + 0.012)
-    front = z + 0.024
+    m.panel(colour, rect(x - w + 0.07, x + w - 0.07, y + 0.07, y + h - 0.07), front=z + gap)
+    front = z + 2 * gap
     top = y + h - spec.get("above", 0.3)
     for row in spec["rows"]:
         size = row["size"]
@@ -70,7 +72,7 @@ def board(m: Model, x: float, y: float, z: float, spec: dict) -> None:
             wide = row["plate"]
             slot = BLACK if row.get("on", "black") == "black" else f"painted-metal {PAINT[row['on']]}"
             m.panel(slot, rect(at - wide / 2, at + wide / 2, base - size * 0.28, base + size * 1.28), front=front)
-            write(m, INK, row["text"], size, at, base, front + 0.01, 0.0, smooth=0)
+            write(m, INK, row["text"], size, at, base, front + gap, 0.0, smooth=0)
         else:
             write(m, YELLOW if row.get("yellow") else ink, row["text"], size, at if align == "middle" else x + (w - 0.3) * (-1 if align == "left" else 1), base, front, 0.0, align=align, room=2 * (w - 0.25 - abs(row.get("x", 0))), smooth=1 if m.near and size > 0.35 else 0)
         if not row.get("same"):
@@ -82,7 +84,7 @@ def signal(m: Model, x: float, y: float, z: float, words: str) -> None:
     m.box(BLACK, x - 0.8, x + 0.8, y, y + 1.6, z - 0.35, z)
     if m.far:
         return
-    front = z + 0.012
+    front = z + (0.012 if m.near else 0.05)
     middle = y + 0.8
     if words == "x":
         for turn in (45, 135):
