@@ -17,6 +17,7 @@ import { currentClimate, holdWeather } from './render/weather/weather.system.ts'
 import { measurePreset } from './ui/settings/benchmark.ts';
 import { FIELDS } from './ui/settings/fields.ts';
 import { preferences } from './ui/settings/preferences.ts';
+import { exit } from './ui/title/exit.ts';
 import { loadingScreen } from './ui/title/loading-screen.ts';
 import { noGraphics } from './ui/title/problem.ts';
 import { streaming } from './world/streaming/index.ts';
@@ -89,9 +90,12 @@ function nextFrame(): Promise<unknown> {
   return new Promise(requestAnimationFrame);
 }
 
-/** The title screen, over the running game. Resolves when there is something to see. */
-async function openTitle({ camera, world }: Game, surround: (x: number, z: number) => Promise<unknown>): Promise<void> {
+/** The title screen, over the running game, or over a new one after `begin`. Resolves when there is something to see. */
+async function openTitle({ camera, world }: Game, surround: (x: number, z: number) => Promise<unknown>, begin?: () => Promise<void>): Promise<void> {
+  // First, so that nothing comes between the new game and the title screen.
   const { TitleScreen, whenStanding } = await import('./ui/title/title-screen.ts');
+  isTitleUp = true;
+  await begin?.();
   await new Promise<void>((resolve, reject) => {
     whenStanding(world, () => {
       const title = new TitleScreen({
@@ -114,10 +118,23 @@ async function openTitle({ camera, world }: Game, surround: (x: number, z: numbe
         isTitleUp = false;
         describe(gameState.current);
       });
-      isTitleUp = true;
       title.open().then(resolve, reject);
     });
   });
+}
+
+/** For the Exit game button. */
+function leaveGame(game: Game, surround: (x: number, z: number) => Promise<unknown>): void {
+  if (isTrial(query)) {
+    // The game behind that title would not save by itself either.
+    const lasting = new URLSearchParams([...query].filter(([name, value]) => !isTrial(new URLSearchParams([[name, value]]))));
+    window.location.href = `${window.location.pathname}?${lasting.toString()}`;
+    return;
+  }
+  // It says what to do in a game.
+  status.textContent = '';
+  // A new game takes the player out of whatever they are in, and there is nothing of the old one behind the title.
+  openTitle(game, surround, async () => saves.games?.begin()).catch(showError);
 }
 
 async function start(canvas: HTMLCanvasElement): Promise<void> {
@@ -173,6 +190,12 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
     progress.begin('title');
     await openTitle(game, surround);
   }
+  exit.way = {
+    autosaves: !isTrial(query),
+    leave: () => {
+      leaveGame(game, surround);
+    },
+  };
   loadingScreen.hide();
   describe(gameState.current);
 }
