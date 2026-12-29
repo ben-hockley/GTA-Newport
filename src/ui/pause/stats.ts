@@ -1,8 +1,11 @@
 import type { World } from '../../engine/contracts.ts';
+import { numberIn, record, saves } from '../../engine/saves.ts';
 import { count, distance, duration, money } from '../format.ts';
 
 /** Moving further than this in one step is a teleport or respawn, in metres. */
 const JUMP = 5;
+
+const COUNTED = ['seconds', 'onFoot', 'driven', 'earned', 'spent', 'shots', 'crimes', 'killed', 'deaths', 'vehicles', 'highestWanted'] as const;
 
 /** Counts what the player does, from events. */
 export class Stats {
@@ -53,6 +56,13 @@ export class Stats {
       }),
       events.on('vehicleExited', ({ occupant }) => {
         if (occupant === player) this.#driving = false;
+      }),
+      saves.add('stats', {
+        read: () => Object.fromEntries(COUNTED.map((name) => [name, this[name]])),
+        write: (data) => {
+          const saved = record(data);
+          for (const name of COUNTED) this[name] = numberIn(saved[name], 0, Number.MAX_SAFE_INTEGER, 0);
+        },
       }),
     ];
   }

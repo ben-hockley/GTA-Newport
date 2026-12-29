@@ -38,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:5173> in Chrome or Edge. Pictures from around the city take turns, in a new order each time, while the game loads. Then you should see your character from behind, on the pavement at the Old Greed roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
+Then open <http://localhost:5173> in Chrome or Edge. Pictures from around the city take turns, in a new order each time, while the game loads. If you have played before, the game goes on from your latest save. Otherwise you should see your character from behind, on the pavement at the Old Greed roundabout, on a morning with broken cloud. Shops and offices stand along the streets to the south-west, the castle, the bridge and hills are behind, and a round minimap is at the bottom left. Click the picture, then use the keys below to move. Four vehicles are parked in the street behind you, to the south: a hatchback, a locked saloon, a van and a motorbike. Walk up to one and press F to drive it. You can also take a car from the traffic: walk up to one that waits, for example at the roundabout, and press F to pull the driver out. High Street starts at the roundabout and leads to the other streets of the city centre. Press F4 to fly around.
 
 The time moves on by itself: a game day takes 48 minutes. To see another hour, add it to the address, for example <http://localhost:5173/?time=17:15> for sunset or <http://localhost:5173/?time=21:00> for night. To watch a whole day in two minutes, open <http://localhost:5173/?day-minutes=2>.
 
@@ -46,7 +46,7 @@ The weather changes by itself too, and it often rains. To keep one weather, add 
 
 The River Usk rises and falls 6 metres with the game's clock. High water is at 07:30 and low water at about 13:45 on the first day. To hold it at one height, add `tide=high` or `tide=low`, for example <http://localhost:5173/?tide=low>.
 
-The picture is set for a laptop. If it is slow, add `graphics=low` to the address, for example <http://localhost:5173/?graphics=low>. On a strong computer, try `graphics=high`.
+The first time, the game measures your graphics card for a few seconds behind the loading screen and picks low, medium or high quality. To change it, press Esc and open Settings. To try one without keeping it, add it to the address, for example <http://localhost:5173/?graphics=low>.
 
 To see the finished lighting on a whole street, by day, at night and in the rain, open <http://localhost:5173/dev/lighting>.
 
@@ -95,7 +95,7 @@ These work now:
 | Key | What it does |
 | --- | --- |
 | Click | Lets the mouse turn the camera |
-| Esc or P | Opens the pause screen, with the map, settings, controls and statistics, and closes it again. If the mouse stays free, click the game. |
+| Esc or P | Opens the pause screen, with the map, saved games, settings, controls and statistics, and closes it again. If the mouse stays free, click the game. |
 | M | Opens the pause screen at the map, and closes it again. Does nothing while the free camera is on. |
 | Mouse, on the map | Point at a marker to see what the place is and what it offers. Click the marker, or the button on its card, to set it as your destination, and again to remove it. Click anywhere else to set a waypoint, or click the waypoint to remove it. Drag to move and scroll to zoom. |
 | Arrow keys and Enter, on the map | Move a crosshair, open the card of the marker beside it, and set or remove the destination. `+` and `-` zoom. On a gamepad, use the left stick, A and the triggers. |
@@ -155,7 +155,14 @@ You start with £250 and your fists. Your money and your health, out of 100, are
 - **The lock-up garage** behind Wharf Road keeps four cars, with their colour and every dent.
 - **Safehouses:** a flat at Old Greed, a terraced house on Cardiff Road by Port City Park, and a suite at Gaelic Manor. Sleep there until morning or evening, or change clothes. Sleep brings back all your health at once. Without it, your health climbs back to 100 by itself, starting 7 seconds after you were last hurt.
 
-The game does not save anything yet: closing the page loses your money, clothes and cars.
+**Saving.** The game saves by itself every two minutes, when you leave the page, and when you sleep in a safehouse. The next time you open it, it goes on from your latest save. To save by hand, press Esc and open Saves: there are three slots, and each can be loaded, deleted, exported to a file, or filled from one. New game is there too. Buttons that would lose something ask you to press twice.
+
+- You cannot save while the police are after you.
+- A saved game puts you where you stood, on foot. If you were driving, only cars in the lock-up garage come back.
+- Saves belong to one browser on one computer, and clearing its data for `localhost` deletes them. Export a save to keep or move it.
+- With a setting in the address for trying something out, such as `?money=5000` or `?time=21:00`, a new game starts and does not save by itself. Your own saves stay as they are.
+
+**Settings** are in the pause screen too: picture quality, sharpness, field of view, volumes, look sensitivity, camera shake, text size and subtitles. They count at once and are kept.
 
 Weapons are a rounders bat, a kitchen knife, a pistol, a submachine gun, a shotgun, a rifle and petrol bombs. Cars dent, smoke, burn and explode. Get away from one that is on fire.
 
@@ -177,6 +184,7 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 | `npm ci` fails with `EPERM` or `EBUSY` | The game is still running in another window. Stop it with `Ctrl+C`, then run `npm ci` again. |
 | `Port 5173 is already in use` | The game is already running in another window. Use that one, or stop it with `Ctrl+C`. |
 | The page says WebGPU is not available | Update Chrome or Edge and your graphics driver. In the browser's settings, under System, turn on graphics acceleration and restart the browser. |
+| The browser could not save | Its disk may be full, or it is a private window, which keeps nothing. Use an ordinary window. |
 | There is no sound | Click the picture once. Then check that the tab is not muted: right-click it to see. |
 | `git pull` says local changes would be overwritten | Run `git stash`, then `git pull` again. This sets your changes aside; `git stash pop` brings them back. |
 
@@ -238,6 +246,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/props.md](docs/props.md) explains the street furniture and planting, and how to place them. With the game running, <http://localhost:5173/dev/props> shows them.
 
 [docs/crime.md](docs/crime.md) has the rules of the wanted level: who notices a crime, how to get away and how an arrest works.
+
+[docs/saves.md](docs/saves.md) explains saved games and settings, and how to save something new.
 
 [docs/economy.md](docs/economy.md) explains money, shops, garages and safehouses, how to add one, and how to show a menu.
 

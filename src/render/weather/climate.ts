@@ -1,5 +1,6 @@
 /** Which weather it is, what comes next, and what it does to the streets. Runs without a graphics card. */
 import type { GameEvents, Weather } from '../../engine/events.ts';
+import { numberIn, record } from '../../engine/saves.ts';
 import { WEATHER_LOOKS } from '../sky/look.ts';
 
 interface Kind {
@@ -40,14 +41,20 @@ const CLEAR_AIR = 0.00034;
 const NOTICE = { wetness: 0.01, roadGrip: 0.004, visibility: 0.02 };
 
 /** mulberry32: the same seed always gives the same weather. */
-function seeded(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
+class Dice {
+  /** Saved, so that a loaded game goes on with the weather that it would have had. */
+  state: number;
+
+  constructor(seed: number) {
+    this.state = seed | 0;
+  }
+
+  roll(): number {
+    const state = (this.state = (this.state + 0x6d2b79f5) | 0);
     let t = Math.imul(state ^ (state >>> 15), 1 | state);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  }
 }
 
 const seen = (weather: Weather): number => 1 / (CLEAR_AIR * WEATHER_LOOKS[weather].haze);
@@ -65,13 +72,13 @@ export class Climate {
   visibility: number;
   /** Keeps the weather as it is until something calls `set`. */
   held = false;
-  readonly #random: () => number;
+  readonly #dice: Dice;
   readonly #told: Report = { weather: 'clear', wetness: NaN, roadGrip: NaN, visibility: NaN };
   /** Game hours until it turns. */
   #left: number;
 
   constructor(weather: Weather = 'brokenCloud', seed = 1) {
-    this.#random = seeded(seed);
+    this.#dice = new Dice(seed);
     this.weather = weather;
     this.rain = KINDS[weather].rain;
     this.wetness = KINDS[weather].soak;
@@ -93,6 +100,22 @@ export class Climate {
     this.rain = rain;
     this.wetness = soak;
     this.visibility = seen(weather);
+  }
+
+  get saved(): { weather: Weather; rain: number; wetness: number; left: number; dice: number } {
+    return { weather: this.weather, rain: this.rain, wetness: this.wetness, left: this.#left, dice: this.#dice.state };
+  }
+
+  /** From a saved game. Weather that is held stays. */
+  restore(data: unknown): void {
+    if (this.held) return;
+    const { weather, rain, wetness, left, dice } = record(data);
+    if (typeof weather !== 'string' || !Object.hasOwn(KINDS, weather)) return;
+    this.set(weather as Weather, true);
+    this.rain = numberIn(rain, 0, 1, this.rain);
+    this.wetness = numberIn(wetness, 0, 1, this.wetness);
+    this.#left = numberIn(left, 0, 24, this.#left);
+    this.#dice.state = numberIn(dice, -(2 ** 31), 2 ** 31 - 1, this.#dice.state) | 0;
   }
 
   /** `hours` of the game have passed: a tiny share of one in each step, or several after a sleep. */
@@ -133,12 +156,12 @@ export class Climate {
 
   #spell(weather: Weather): number {
     const [least, most] = KINDS[weather].hours;
-    return least + (most - least) * this.#random();
+    return least + (most - least) * this.#dice.roll();
   }
 
   #pick(): Weather {
     const options = Object.entries(KINDS[this.weather].next) as [Weather, number][];
-    let ticket = this.#random() * options.reduce((sum, [, weight]) => sum + weight, 0);
+    let ticket = this.#dice.roll() * options.reduce((sum, [, weight]) => sum + weight, 0);
     for (const [weather, weight] of options) {
       ticket -= weight;
       if (ticket <= 0) return weather;

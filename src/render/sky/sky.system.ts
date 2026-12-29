@@ -2,6 +2,7 @@ import type { System, World } from '../../engine/contracts.ts';
 import type { Weather } from '../../engine/events.ts';
 import { graphics } from '../../engine/graphics.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
+import { numberIn, record, saves } from '../../engine/saves.ts';
 import { time } from '../../engine/time.ts';
 import { WEATHER_LOOKS } from './look.ts';
 import { clock, SEASONS, type Season } from './clock.ts';
@@ -9,10 +10,19 @@ import type { Sky } from './sky.ts';
 
 /** Keeps the time. */
 class Timekeeper implements System {
+  #stop: (() => void) | undefined;
+
   init({ events }: World): void {
     readAddress();
     clock.connect(events);
     time.provide(clock);
+    this.#stop = saves.add('clock', {
+      read: () => ({ day: clock.day, hours: clock.hours }),
+      write: (data) => {
+        const { day, hours } = record(data);
+        clock.set(numberIn(hours, 0, 23.999, clock.hours), Math.floor(numberIn(day, 0, 1e6, clock.day)));
+      },
+    });
   }
 
   fixedUpdate(dt: number): void {
@@ -20,6 +30,7 @@ class Timekeeper implements System {
   }
 
   dispose(): void {
+    this.#stop?.();
     clock.connect(undefined);
     time.provide(undefined);
   }
