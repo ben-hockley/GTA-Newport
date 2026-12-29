@@ -26,7 +26,7 @@ export class SavesScreen {
   /** The slot that the chosen file goes into. */
   #into: Slot = 1;
   /** The button that waits for a second press. */
-  #asked: { button: HTMLButtonElement; label: string } | undefined;
+  #asked: { button: HTMLButtonElement; label: string; line: HTMLElement; before: string } | undefined;
   /** Counts the times that the list was asked for. Only the last answer is shown. */
   #asking = 0;
 
@@ -70,15 +70,16 @@ export class SavesScreen {
     const row = add(this.#rows, 'div', 'ui-save');
     const about = add(row, 'div', 'ui-save-about');
     add(about, 'h2', '', slotName(slot));
+    let line: HTMLElement;
     if (game) {
       add(about, 'p', '', `${placeOf(game)}, ${money(game.money)}`);
-      add(about, 'p', 'ui-note', `Day ${String(game.day + 1)}, ${clock(game.hours)}. Played for ${duration(game.seconds)}. Saved on ${date.format(game.savedAt)}.`);
-    } else add(about, 'p', 'ui-note', slot === 'auto' ? 'Nothing yet' : 'Empty');
+      line = add(about, 'p', 'ui-note', `Day ${String(game.day + 1)}, ${clock(game.hours)}. Played for ${duration(game.seconds)}. Saved on ${date.format(game.savedAt)}.`);
+    } else line = add(about, 'p', 'ui-note', slot === 'auto' ? 'Nothing yet' : 'Empty');
 
     const buttons = add(row, 'div', 'ui-buttons');
     const name = slotName(slot);
     const button = (label: string, act: () => void, ask?: string, look = ''): HTMLButtonElement => {
-      const created = this.#button(buttons, label, act, ask);
+      const created = this.#button(buttons, label, act, ask, line);
       if (look) created.classList.add(look);
       created.dataset.id = `${label}-${String(slot)}`;
       created.setAttribute('aria-label', `${label}: ${name}`);
@@ -104,8 +105,8 @@ export class SavesScreen {
     if (game) button('Delete', () => void this.#remove(slot), `This deletes ${slot === 'auto' ? 'the autosave' : name.toLowerCase()} for good.`, 'ui-less');
   }
 
-  /** With `ask`, it needs a second press. Until then `ask` says what will happen. */
-  #button(parent: HTMLElement, label: string, act: () => void, ask?: string): HTMLButtonElement {
+  /** With `ask`, it needs a second press. Until then `line` says what will happen. */
+  #button(parent: HTMLElement, label: string, act: () => void, ask?: string, line = this.#message): HTMLButtonElement {
     const button = add(parent, 'button', '', label);
     button.type = 'button';
     button.addEventListener('click', () => {
@@ -115,9 +116,10 @@ export class SavesScreen {
         act();
         return;
       }
-      this.#asked = { button, label };
-      button.textContent = 'Sure?';
-      this.#say(ask);
+      this.#asked = { button, label, line, before: line === this.#message ? '' : line.textContent };
+      button.textContent = `${label}?`;
+      line.textContent = ask;
+      line.classList.add('ui-warns');
       button.classList.add('ui-asks');
     });
     button.addEventListener('blur', () => {
@@ -128,9 +130,10 @@ export class SavesScreen {
 
   #calm(): void {
     if (!this.#asked) return;
-    const { button, label } = this.#asked;
+    const { button, label, line, before } = this.#asked;
     this.#asked = undefined;
-    this.#say('');
+    line.textContent = before;
+    line.classList.remove('ui-warns');
     button.textContent = label;
     button.classList.remove('ui-asks');
   }
