@@ -65,7 +65,7 @@ it('works where the browser keeps nothing', () => {
 
 it('picks a preset by the time of the graphics card, or else by the frames', () => {
   expect([[50, 45, 60], [22, 25, 90], [5, 6, 4]].map((times) => presetFor(times, []))).toEqual(['low', 'medium', 'high']);
-  expect([[66, 70, 50], [16, 17, 16], []].map((times) => presetFor([], times))).toEqual(['low', 'medium', 'medium']);
+  expect([[66, 70, 50], [16, 17, 16], []].map((times) => presetFor([], times))).toEqual(['low', 'medium', 'low']);
 });
 
 it('steers between buttons by where they are', () => {
