@@ -163,15 +163,14 @@ export function buildTunnel(railway: Railway, ground: (x: number, z: number) => 
         builder.use('concrete-cast');
         const lip = side * (SIDE - 0.2);
         builder.quad(corner(a, lip, ya - 0.22), corner(b, lip, yb - 0.22), corner(b, lip, yb + 0.1), corner(a, lip, ya + 0.1));
-        builder.quad(corner(b, lip, yb + 0.1), corner(a, lip, ya + 0.1), corner(a, outer, ya + 0.1), corner(b, outer, yb + 0.1), [[u(b), 0], [u(a), 0], [u(a), 3], [u(b), 3]]);
+        builder.quad(corner(a, lip, ya + 0.1), corner(b, lip, yb + 0.1), corner(b, outer, yb + 0.1), corner(a, outer, ya + 0.1), [[u(a), 0], [u(b), 0], [u(b), 3], [u(a), 3]]);
         builder.quad(corner(a, outer, ya - 2.5), corner(b, outer, yb - 2.5), corner(b, outer, yb + 0.1), corner(a, outer, ya + 0.1));
         if (i === run.length - 2) {
           const s = run.at(-1) ?? 0;
           const y = cap.at(-1) ?? 0;
           const [p, q] = side * out > 0 ? [outer, lip] : [lip, outer];
           // Its far end.
-          if (out < 0) builder.quad(corner(s, p, -0.4), corner(s, q, -0.4), corner(s, q, y + 0.1), corner(s, p, y + 0.1));
-          else builder.quad(corner(s, p, -0.4), corner(s, q, -0.4), corner(s, q, y + 0.1), corner(s, p, y + 0.1));
+          builder.quad(corner(s, p, -0.4), corner(s, q, -0.4), corner(s, q, y + 0.1), corner(s, p, y + 0.1));
         }
       }
     }

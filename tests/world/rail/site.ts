@@ -48,7 +48,7 @@ export class SolidTrain {
   constructor(physics: PhysicsWorld, service: Pick<Service, 'kind' | 'way'>, at?: number) {
     this.train = makeTrain(railway, service);
     if (at !== undefined) this.train.at = at;
-    this.cars = carsOf(this.train, () => 0);
+    this.cars = carsOf(this.train);
     for (const car of this.cars) car.follow(this.train, FIXED_STEP);
     this.bodies = this.cars.map((car) => new CarBody(physics, car.kind, car.place.position, car.place.rotation));
   }

@@ -23,8 +23,10 @@ import { buildMasts, buildSignal, signalsOf, type Signal, supportsOf, wireLines 
 
 /** Length of one piece of the railway. */
 const TILE = 300;
+/** Pieces of it, for the sleepers. */
+const PARTS = 8;
 /** Metres from which nothing of each kind is drawn. */
-const SEEN = { track: 1500, masts: 900, wires: 420, sleepers: 90, shadow: 170, signals: 700 };
+const SEEN = { track: 1500, masts: 900, wires: 420, sleepers: 50, shadow: 110, large: 1100, halts: 600 };
 const ASPECTS = { red: '#ff2a16', yellow: '#ffa51f', green: '#23e07a' } as const;
 
 interface Shown {
@@ -89,8 +91,8 @@ class Track implements System {
       }
       if (to < railway.map.from - 100 || from > railway.map.to + 100) continue;
       // Short pieces, so that only the nearest sleepers are drawn.
-      for (let part = 0; part < 4; part++) {
-        const [a, b] = [from + ((to - from) * part) / 4, from + ((to - from) * (part + 1)) / 4];
+      for (let part = 0; part < PARTS; part++) {
+        const [a, b] = [from + ((to - from) * part) / PARTS, from + ((to - from) * (part + 1)) / PARTS];
         this.#layTies(tie, kit, [...sleeperFrames(railway, a, b), ...sidingSleepers(railway, a, b)]);
       }
       this.#makeSolid(world, buildTrackSolid(railway, from, to), 'ground');
@@ -105,7 +107,7 @@ class Track implements System {
     }
     const hill = (x: number, z: number): number => near.heightAt(x, z);
     for (const halt of HALTS) {
-      await this.#stand(world, buildHalt(railway, halt, hill), buildHalt(railway, halt, hill, true), 'concrete');
+      await this.#stand(world, buildHalt(railway, halt, hill), buildHalt(railway, halt, hill, true), 'concrete', SEEN.halts);
       for (const [along, right, up] of lightsOf(railway, halt)) {
         const { x, y, z, tx, tz } = railway.middle.at(railway.map.from + along, { x: 0, y: 0, z: 0, tx: 0, tz: 0 });
         this.#lamps.push(lamps.add({ position: [x - tz * right, y + up, z + tx * right], colour: '#ffe2b0', candela: 14, range: 14, shadows: false }));
@@ -182,10 +184,11 @@ class Track implements System {
   }
 
   /** Draws something large, and makes it solid. */
-  async #stand(world: World, seen: Builder, solid: Builder, surface: StepSurface): Promise<void> {
+  async #stand(world: World, seen: Builder, solid: Builder, surface: StepSurface, reach: number = SEEN.large): Promise<void> {
     for (const [name, layer] of seen.layers) {
       const material = name === 'kit' ? looks().kit : name === 'glass' ? looks().glass : name === 'red-brick-old' ? await looks().lining(name) : await materials.get(name as MaterialName);
-      this.#show(new Mesh(geometryOf(layer), material), SEEN.track, true);
+      // What lies flat throws no shadow that anyone sees.
+      this.#show(new Mesh(geometryOf(layer), material), reach, name !== 'asphalt-footway' && name !== 'glass');
     }
     this.#makeSolid(world, solid, surface);
   }

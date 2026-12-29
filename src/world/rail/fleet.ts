@@ -5,10 +5,11 @@ import { geometryOf, type RailLooks } from './kit.ts';
 import type { Builder } from './builder.ts';
 import type { Car } from './pose.ts';
 
-const HIDDEN = new Matrix4().makeScale(0, 0, 0);
 /** Metres from which trains are not drawn, and from which their shadows are not. */
 const SEEN = 1500;
 const SHADOWS = 160;
+/** Metres from which wheels and doors are not: from there a car looks shut without them. */
+const SMALL = { bogies: 350, leaves: 900 } as const;
 /** Closer than this they are drawn behind the camera too, for their shadows. */
 const AROUND = 70;
 const RADIUS = 13;
@@ -16,6 +17,8 @@ const RADIUS = 13;
 class Copies {
   readonly meshes: InstancedMesh[];
   readonly #state: InstancedBufferAttribute;
+  #count = 0;
+  #shadow = false;
 
   constructor(builder: Builder, count: number, looks: RailLooks, name: string) {
     this.#state = new InstancedBufferAttribute(new Float32Array(count * 3), 3);
@@ -28,27 +31,33 @@ class Copies {
       mesh.frustumCulled = false;
       mesh.receiveShadow = layer !== 'glass';
       if (layer === 'glass') mesh.renderOrder = 7;
-      for (let i = 0; i < count; i++) mesh.setMatrixAt(i, HIDDEN);
       return mesh;
     });
   }
 
-  set(i: number, matrix: Matrix4): void {
-    for (const mesh of this.meshes) mesh.setMatrixAt(i, matrix);
+  /** Begins a frame. Only what is added after this is drawn. */
+  begin(): void {
+    this.#count = 0;
+    this.#shadow = false;
   }
 
-  light(i: number, head: number, tail: number, door: number): void {
+  add(matrix: Matrix4, shadow: boolean, head = 0, tail = 0, door = 0): void {
     const state = this.#state;
+    if (this.#count >= state.count) return;
+    const i = this.#count++;
+    for (const mesh of this.meshes) mesh.setMatrixAt(i, matrix);
+    this.#shadow ||= shadow;
     if (state.getX(i) === head && state.getY(i) === tail && state.getZ(i) === door) return;
     state.setXYZ(i, head, tail, door);
     state.needsUpdate = true;
   }
 
-  show(visible: boolean, shadow: boolean): void {
+  end(): void {
     for (const mesh of this.meshes) {
-      mesh.visible = visible;
-      mesh.castShadow = shadow && mesh.receiveShadow;
-      if (visible) mesh.instanceMatrix.needsUpdate = true;
+      mesh.count = this.#count;
+      mesh.visible = this.#count > 0;
+      mesh.castShadow = this.#shadow && mesh.receiveShadow;
+      if (mesh.visible) mesh.instanceMatrix.needsUpdate = true;
     }
   }
 
@@ -74,99 +83,58 @@ export interface Drawn {
 export class Fleet {
   readonly object = new Group();
   readonly #kinds: Map<CarKind, Copies>;
+  readonly #all: Copies[];
   readonly #bogies: Copies;
   readonly #leaves: Copies;
-  readonly #free: Map<CarKind, number[]>;
   readonly #frustum = new Frustum();
   readonly #matrix = new Matrix4();
   readonly #sphere = new Sphere(new Vector3(), RADIUS);
   readonly #spot = new Object3D();
   readonly #leaf = new Object3D();
-  readonly #first = new Map<CarKind, number>();
 
   constructor(counts: Readonly<Record<CarKind, number>>, looks: RailLooks) {
     this.object.name = 'trains';
     let all = 0;
     this.#kinds = new Map((Object.keys(counts) as CarKind[]).map((kind) => {
-      this.#first.set(kind, all);
       all += counts[kind];
       return [kind, new Copies(MODELS[kind](), counts[kind], looks, kind)];
     }));
-    this.#free = new Map((Object.keys(counts) as CarKind[]).map((kind) => [kind, Array.from({ length: counts[kind] }, (_, i) => counts[kind] - 1 - i)]));
+    this.#all = [...this.#kinds.values()];
     this.#bogies = new Copies(bogie(), all * 2, looks, 'bogies');
     // A leaf looks the same from its other side, so one model serves all.
     this.#leaves = new Copies(doorLeaf(1, 1), (counts.cab + counts.coach) * DOORS.length * 4, looks, 'doors');
-    for (const { meshes } of [...this.#kinds.values(), this.#bogies, this.#leaves]) this.object.add(...meshes);
-  }
-
-  take(kind: CarKind): number {
-    const copy = this.#free.get(kind)?.pop();
-    if (copy === undefined) throw new Error(`There are not enough cars of the kind ${kind}`);
-    return copy;
-  }
-
-  release({ kind, copy }: Car): void {
-    this.#free.get(kind)?.push(copy);
-    this.#kinds.get(kind)?.set(copy, HIDDEN);
-    const first = ((this.#first.get(kind) ?? 0) + copy) * 2;
-    this.#bogies.set(first, HIDDEN);
-    this.#bogies.set(first + 1, HIDDEN);
-    const leaf = this.#leafOf(kind, copy);
-    if (leaf >= 0) for (let i = 0; i < DOORS.length * 4; i++) this.#leaves.set(leaf + i, HIDDEN);
-  }
-
-  #leafOf(kind: CarKind, copy: number): number {
-    if (kind !== 'cab' && kind !== 'coach') return -1;
-    return (kind === 'cab' ? copy : copy + (this.#first.get('coach') ?? 0)) * DOORS.length * 4;
+    this.#all.push(this.#bogies, this.#leaves);
+    for (const { meshes } of this.#all) this.object.add(...meshes);
   }
 
   update(cars: Iterable<Drawn>, camera: PerspectiveCamera, alpha: number): void {
     const eye = camera.position;
     camera.updateMatrixWorld();
     this.#frustum.setFromProjectionMatrix(this.#matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth);
-    let [bogies, leaves, close] = [false, false, false];
-    this.#shown.clear();
-    this.#shadowed.clear();
+    for (const copies of this.#all) copies.begin();
     const spot = this.#spot;
     for (const { car, head, tail, doors, side } of cars) {
       car.place.apply(spot, alpha);
       const away = spot.position.distanceTo(eye);
       this.#sphere.center.copy(spot.position);
-      const seen = away < SEEN && (away < AROUND || this.#frustum.intersectsSphere(this.#sphere));
-      const copies = this.#kinds.get(car.kind);
-      if (!copies) continue;
+      if (away > SEEN || (away > AROUND && !this.#frustum.intersectsSphere(this.#sphere))) continue;
+      const shadow = away < SHADOWS;
       spot.updateMatrix();
-      copies.set(car.copy, spot.matrix);
-      copies.light(car.copy, head, tail, doors > 0 ? 1 : 0);
-      if (seen) this.#shown.add(car.kind);
-      if (away < SHADOWS) this.#shadowed.add(car.kind);
-      const near = away < 350;
-      bogies ||= seen && near;
-      close ||= away < SHADOWS;
-      const first = ((this.#first.get(car.kind) ?? 0) + car.copy) * 2;
-      const leaf = this.#leafOf(car.kind, car.copy);
-      if (leaf >= 0) {
-        leaves ||= seen;
-        this.#hang(leaf, spot, doors, side);
-      }
-      car.bogies.forEach((bogie, i) => {
+      this.#kinds.get(car.kind)?.add(spot.matrix, shadow, head, tail, doors > 0 ? 1 : 0);
+      if (away < SMALL.leaves && (car.kind === 'cab' || car.kind === 'coach')) this.#hang(spot, doors, side);
+      if (away > SMALL.bogies) continue;
+      for (const bogie of car.bogies) {
         bogie.apply(this.#leaf, alpha);
         this.#leaf.updateMatrix();
-        this.#bogies.set(first + i, this.#leaf.matrix);
-      });
+        this.#bogies.add(this.#leaf.matrix, shadow);
+      }
     }
-    for (const [kind, copies] of this.#kinds) copies.show(this.#shown.has(kind), this.#shadowed.has(kind));
-    this.#bogies.show(bogies, close);
-    this.#leaves.show(leaves, false);
+    for (const copies of this.#all) copies.end();
   }
 
-  readonly #shown = new Set<CarKind>();
-  readonly #shadowed = new Set<CarKind>();
-
   /** The two leaves of a door slide apart, outside the car. */
-  #hang(first: number, car: Object3D, doors: number, open: number): void {
+  #hang(car: Object3D, doors: number, open: number): void {
     const leaf = this.#leaf;
-    let i = first;
     for (const side of [-1, 1]) {
       const wide = side === open ? doors * doors * (3 - 2 * doors) : 0;
       for (const z of DOORS) {
@@ -177,7 +145,7 @@ export class Fleet {
           leaf.rotation.set(0, side > 0 ? 0 : Math.PI, 0);
           leaf.updateMatrix();
           leaf.matrix.premultiply(car.matrix);
-          this.#leaves.set(i++, leaf.matrix);
+          this.#leaves.add(leaf.matrix, false);
         }
       }
     }
@@ -185,7 +153,7 @@ export class Fleet {
 
   dispose(): void {
     this.object.removeFromParent();
-    for (const copies of [...this.#kinds.values(), this.#bogies, this.#leaves]) copies.dispose();
+    for (const copies of this.#all) copies.dispose();
   }
 }
 

@@ -173,9 +173,7 @@ class Trains implements System {
   }
 
   #send(railway: Railway, train: Train): void {
-    const fleet = this.#fleet;
-    if (!fleet) return;
-    const drawn = carsOf(train, (kind) => fleet.take(kind)).map((car): Drawn => ({ car, head: 0, tail: 0, doors: 0, side: 1 }));
+    const drawn = carsOf(train).map((car): Drawn => ({ car, head: 0, tail: 0, doors: 0, side: 1 }));
     const { journey, path } = train;
     const own = (middle: number): number => {
       const s = path.fromMiddle(middle);
@@ -204,7 +202,6 @@ class Trains implements System {
   }
 
   #remove(one: Running): void {
-    for (const { car } of one.drawn) this.#fleet?.release(car);
     for (const body of one.bodies ?? []) body.dispose();
     lamps.remove(one.lamp);
     one.noise?.stop(1);
@@ -219,7 +216,7 @@ class Trains implements System {
       let along = sidingEnd(railway) - 1.1;
       for (const kind of kinds) {
         const { pitch, bogies } = CARS[kind];
-        const car = new Car(kind, 0, false, this.#fleet?.take(kind) ?? 0);
+        const car = new Car(kind, 0, false);
         const middle = along - pitch / 2;
         const at = (s: number, into: Vector3): Vector3 => {
           railway.middle.at(s, place);

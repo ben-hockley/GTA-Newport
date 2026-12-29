@@ -30,7 +30,7 @@ export const BRIDGES: readonly Bridge[] = [
   { id: 'docks-way', from: { at: 472, skew: -0.35 }, to: { at: 493.4, skew: -0.35 }, piers: [], paint: '#4d6b73', high: [1.25, 1.25] },
   { id: 'cardiff-road', from: { at: 543.6, skew: 0.95 }, to: { at: 566.6, skew: 0.95 }, piers: [], paint: '#5b3d35', high: [1.25, 1.25] },
   { id: 'queensway', from: { at: 1905.4, skew: 0.3 }, to: { at: 1927, skew: 0.35 }, piers: [], paint: '#33524a', high: [1.25, 1.25] },
-  { id: 'river', from: { at: 2047, skew: 0 }, to: { at: 2178, skew: 0 }, piers: [2073.2, 2099.4, 2125.6, 2151.8], paint: '#6f7d80', high: [1.15, 2.5] },
+  { id: 'river', from: { at: 2047, skew: 0 }, to: { at: 2178, skew: 0 }, piers: [2073.2, 2099.4, 2125.6, 2151.8], paint: '#4f6166', high: [1.15, 2.5] },
 ];
 
 /** From the south edge of the map to distances along the middle. */
