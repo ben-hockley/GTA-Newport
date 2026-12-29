@@ -151,3 +151,26 @@ test('a jump keeps its feet off the ground and lands on them', () => {
   expect(animator.playing).toMatchObject({ state: 'gait', clip: 'none' });
   expect(lowest).toBeGreaterThan(-0.03);
 });
+
+test('people without a ground of their own keep their soles at their own height, however high the street is and as it climbs', () => {
+  for (const [level, climb] of [[7, 0], [-3, 0], [7, 0.08], [7, -0.08]] as const) {
+    const walker = new Walker();
+    walker.object.position.y = level;
+    let [lowest, highest, hips] = [Infinity, -Infinity, Infinity];
+    const follow = (): void => { walker.object.position.y = level - walker.object.position.z * climb; };
+    walker.run(1, 1.4, follow);
+    walker.run(6, 1.4, () => {
+      follow();
+      const { y } = walker.object.position;
+      // One foot always carries the weight, so the lower one is on the ground.
+      const low = Math.min(...(['Left', 'Right'] as const).flatMap((side) => Object.values(walker.soles(side)).map((at) => at.y))) - y;
+      lowest = Math.min(lowest, low);
+      highest = Math.max(highest, low);
+      hips = Math.min(hips, walker.at('Hips').y - y);
+    });
+    const where = `${String(level)} m up, climbing ${String(climb)}`;
+    expect(lowest, where).toBeGreaterThan(-0.04);
+    expect(highest, where).toBeLessThan(0.04);
+    expect(hips, where).toBeGreaterThan(0.75);
+  }
+});

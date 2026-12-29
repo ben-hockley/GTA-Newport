@@ -315,7 +315,14 @@ export class Feet {
 
   /** Moves a landing of the ball at (x, z) so that no part of the shoe is in a step. `long` is from the ball to the heel's end. */
   #plan(foot: Foot, x: number, z: number, fx: number, fz: number, long: number): void {
-    if (!this.#probe || Math.hypot(x - foot.plannedX, z - foot.plannedZ) < 0.01) return;
+    if (!this.#probe) {
+      // Flat, at the height of the character.
+      foot.landing = this.#level;
+      foot.aimX = foot.aimZ = 0;
+      foot.plannedX = NaN;
+      return;
+    }
+    if (Math.hypot(x - foot.plannedX, z - foot.plannedZ) < 0.01) return;
     foot.plannedX = x;
     foot.plannedZ = z;
     foot.aimX = foot.aimZ = 0;
