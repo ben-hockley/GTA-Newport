@@ -947,7 +947,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "bowl"
@@ -967,7 +969,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bowl.glb",
       "built": {
-        "key": "c38188d721169ae30ee338e98fd5c3dadef2890dc8a54771af00a2a850288162",
+        "key": "52900b3c91b4a0f796cc9ce82cb2be7344560c894e73213288bd8f4906d3734e",
         "triangles": [1448, 716, 56],
         "files": [
           {
@@ -991,7 +993,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "bridge"
@@ -1011,7 +1015,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-bridge.glb",
       "built": {
-        "key": "07ac657b6c97f11fd629c86d8edf8108ff58a333c24110c07c3e7c555c34007c",
+        "key": "cf3b01a8f464a84e4555dca2be00d5332e7c500ad1086cf943bd41385079df1e",
         "triangles": [4348, 2556, 340],
         "files": [
           {
@@ -1035,7 +1039,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "homes"
@@ -1055,7 +1061,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-homes.glb",
       "built": {
-        "key": "3d196439ee64ea0e82393f78b0b5bf5294dde49b6eeda6e4646ebeea471487bd",
+        "key": "0423c464a3dba33526ee4498a8070c24f4faeda2a6f71ee440366b87375e7509",
         "triangles": [2017, 485, 72],
         "files": [
           {
@@ -1079,7 +1085,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "loader"
@@ -1099,7 +1107,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-loader.glb",
       "built": {
-        "key": "f05b0d015d30767536748cc0031f058dad05e24f4b205a2d97963c3c7b1ec0d1",
+        "key": "ad3498104942c7b47911ffda2afd39bdafba2ab397de736d118c39eb40a7502f",
         "triangles": [518, 350, 46],
         "files": [
           {
@@ -1123,7 +1131,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "store"
@@ -1143,7 +1153,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-store.glb",
       "built": {
-        "key": "73cb8305fc1e4ec2d73e7046379f36fc783c56231b824d048811d54475165696",
+        "key": "4b1f1111188331b7b45c51dd0bf6cdad39b34faf4ced9cd6032018730660335e",
         "triangles": [3513, 839, 114],
         "files": [
           {
@@ -1167,7 +1177,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "terrace"
@@ -1179,21 +1191,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 9000 },
-        { "triangles": 4750 },
-        { "triangles": 500 }
+        { "triangles": 32000 },
+        { "triangles": 12000 },
+        { "triangles": 600 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-terrace.glb",
       "built": {
-        "key": "1ba53610d566a1fb213c4bd8b90563703959dabba07111de07b5327c77c5e1a1",
-        "triangles": [3450, 1721, 180],
+        "key": "20f0febc060ab0fa629983c60a7ff8f7b2bfe10eec3f3ab5bed8f4b2ad519d7f",
+        "triangles": [12189, 7085, 246],
         "files": [
           {
             "path": "assets/landmarks/east/retail-terrace.glb",
-            "bytes": 138512,
-            "sha256": "3a9af5b6c7dc16c9eff505acbd23cba51f14b2f1c9a9223075eed64cd8d4d46d"
+            "bytes": 429280,
+            "sha256": "ca21f2a5eef29a2198d4b7764ec0a3a567dd41f8e45aabd61ede7e3745cef5b8"
           }
         ]
       }
@@ -1211,7 +1223,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "totem"
@@ -1231,13 +1245,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-totem.glb",
       "built": {
-        "key": "63bac296f2dae17d28755755e5cd8f3c9dd43399c715d32a53b15d411a5d7d19",
-        "triangles": [9970, 2330, 224],
+        "key": "071b421fb1df0c3cdea4547e72ec398ac87f5fb588e2c41934c733f6e90fc2da",
+        "triangles": [9780, 2274, 224],
         "files": [
           {
             "path": "assets/landmarks/east/retail-totem.glb",
-            "bytes": 241684,
-            "sha256": "23250dc82c34d14615614227eb698942a7790dfebbea3837c41a006d05df141f"
+            "bytes": 236884,
+            "sha256": "ac39704eee27b1290bd7257652651de28a69f9fcac9bc9694695d63338766045"
           }
         ]
       }
@@ -1255,7 +1269,9 @@
           "../street.py",
           "../riverfront/common.py",
           "../riverfront/stadium.py",
-          "shared.py"
+          "shared.py",
+          "../letters.py",
+          "../boutique.py"
         ],
         "params": {
           "part": "trolleys"
@@ -1275,7 +1291,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/east/retail-trolleys.glb",
       "built": {
-        "key": "d72231bfa6ca308b00657834a615be75966bace8c0d6822ef5149d44b94ede36",
+        "key": "2998143f9e56f0afe8f15aa4b728c00088eb89e5fabe80e49100edd81ffab1d6",
         "triangles": [1174, 694, 334],
         "files": [
           {

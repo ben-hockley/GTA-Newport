@@ -239,6 +239,47 @@
       }
     },
     {
+      "id": "riverfront-club-shop",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/riverfront/club_shop.py",
+        "modules": [
+          "../parts.py",
+          "../fronts.py",
+          "../street.py",
+          "../letters.py",
+          "../boutique.py",
+          "common.py",
+          "badges.py"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [15.2, 10.4, 7.35],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 24000 },
+        { "triangles": 8000 },
+        { "triangles": 600 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/riverfront/club-shop.glb",
+      "built": {
+        "key": "b9eca4104a80139b5179278f3a1d75c849ba6e4e24950caa4706a2273990df5a",
+        "triangles": [9488, 5235, 296],
+        "files": [
+          {
+            "path": "assets/landmarks/riverfront/club-shop.glb",
+            "bytes": 327524,
+            "sha256": "fe98e4a50292e22831ca750c9e37a5812a93cae37518da2b7ece11108d2fd264"
+          }
+        ]
+      }
+    },
+    {
       "id": "riverfront-flats",
       "kind": "model",
       "source": {
@@ -341,13 +382,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/riverfront/gates.glb",
       "built": {
-        "key": "8e320ced3afe0dd8f174078a8f18d226cb6ee19e32d4492a53ff603bd05f6706",
-        "triangles": [5079, 1603, 330],
+        "key": "476cd0d5f9d44cbfbb5d7e4a1d649c837e6d45beb02ae8c059bf2b3ecd97719c",
+        "triangles": [5080, 1605, 330],
         "files": [
           {
             "path": "assets/landmarks/riverfront/gates.glb",
-            "bytes": 180280,
-            "sha256": "87168cf3f86e66d0531ffaccc8265f0873ef709ab7c43eab72f640101d3c2b8f"
+            "bytes": 180336,
+            "sha256": "bf67b359c055387a7263629a52e78651290f203adb00c446a4f9d24e531e3593"
           }
         ]
       }

@@ -12,6 +12,7 @@ import bmesh
 import numpy as np
 
 import human
+import layout
 import mesh
 import paint
 import people
@@ -422,6 +423,16 @@ def build(sex: str, name: str, output: str):
         weights[:, BONE["Hips"]] = 1 - leg
         weights[:, BONE["LeftUpLeg"]] = leg * (1 - right)
         weights[:, BONE["RightUpLeg"]] = leg * right
+    # A hem that was cut or bends unevenly tears when a knee comes up, so it moves like that of another garment.
+    if "hangs_like" in spec:
+        other = human.Piece(piece_path(*spec["hangs_like"][:1], "clothes", spec["hangs_like"][1]))
+        there, theirs = placed(other.fit(average), average, on_head, reference), other.weights()
+        for i in np.flatnonzero(fits[0][:, 1] < bones["Hips"][1] + 0.18):
+            away = np.linalg.norm(there - fits[0][i], axis=1)
+            near = np.argpartition(away, 6)[:6]
+            share = 1 / (away[near] + 0.003)
+            low = paint.smooth(bones["Hips"][1] + 0.18, bones["Hips"][1] + 0.1, fits[0][i, 1])
+            weights[i] = weights[i] * (1 - low) + share @ theirs[near] / share.sum() * low
     weights = human.tidy_weights(weights)
 
     # Keeps every fit clear of the skin.
@@ -466,7 +477,7 @@ def build(sex: str, name: str, output: str):
         targets = [int(targets[0] * 2.4), *targets[:2]]
     levels = mesh.simplify(points[0], all_normals[0], uv, index, targets)
 
-    size = int(LAYER * spec.get("cell", 1)) * (2 if sex == "player" else 1)
+    size = int(LAYER * layout.cell_of(sex, name)) * (2 if sex == "player" else 1)
     textures = {}
     draw = raster.Raster(uv[index], size)
     corner = lambda values: draw(values[index])  # noqa: E731
@@ -483,7 +494,7 @@ def build(sex: str, name: str, output: str):
     if detail is not None:
         n = add_normal_map(draw, points[0], source_uvs[source_faces], index, n, raster.sample(raster.halve(detail, 2048), at))
 
-    for look, painter in spec["looks"].items():
+    for look, painter in layout.looks_of(sex, name).items():
         rgb = raster.to_linear(np.clip(found[:, :3], 0, 1))
         light = rgb @ [0.2126, 0.7152, 0.0722]
         plain = spec.get("plain_source")
@@ -501,6 +512,9 @@ def build(sex: str, name: str, output: str):
             band_rows = (np.arange(len(fits[0])) < 3 * PoliceCap().around)
             cloth.band_part = corner(band_rows[ids][:, None].astype(float))[:, 0]
             cloth.band_low = fits[0][:, 1][: PoliceCap().around].min() + 0.001
+        if name.endswith("-cap") and spec.get("only"):
+            cloth.brow = fits[0][:, 1].min() + 0.03
+            cloth.peak_part = corner(peak_of(fits[0], faces)[ids][:, None].astype(float))[:, 0]
         alpha = found[:, 3] if slot == "hair" else np.ones(len(p))
         if painter == "hair":
             paint_hair(cloth, rgb, light, alpha)
@@ -536,6 +550,12 @@ def build(sex: str, name: str, output: str):
         weights=vertex_weights.astype(np.float32), level_count=len(levels), **{f"level{i}": level for i, level in enumerate(levels)}, **images,
     )
     print(f"{sex} {name}: {len(index)} triangles, levels {[len(level) for level in levels]}, {len(points[0])} vertices")
+
+
+def peak_of(points, faces):
+    """Which points are the peak of a cap: the part of its own that reaches furthest forward."""
+    parts = mesh.components(len(points), faces)
+    return parts == parts[points[:, 2].argmin()]
 
 
 def inside(uv, rect):

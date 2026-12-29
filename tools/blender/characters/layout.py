@@ -4,7 +4,7 @@ import functools
 
 import human
 import people
-from garments import PIECES, PLAYER_PIECES
+from garments import PIECES, PLAYER_PIECES, SMALLER_ON_PLAYER
 
 KITS = ("male", "female", "player")
 # Skin and eyes are pieces too. `cell` and `looks` work as they do for clothes.
@@ -18,7 +18,7 @@ def pieces(kit: str) -> list[str]:
     """Clothes, hats and hair in this kit. Their order numbers the bits that say what covers a vertex."""
     if kit == "player":
         return list(PLAYER_PIECES)
-    return [name for name, spec in PIECES.items() if kit in spec["from"]]
+    return [name for name, spec in PIECES.items() if kit in spec["from"] and "only" not in spec]
 
 
 def faces(kit: str) -> list[str]:
@@ -39,8 +39,18 @@ def pictures(kit: str) -> list[tuple[str, str, float]]:
     found = [("body", f"face-{name}", 0.5) for name in faces(kit)] + [("body", "limbs", 1)]
     found += [("eyes", "plain", 0.5)]
     for name in pieces(kit):
-        found += [(name, look, PIECES[name].get("cell", 1)) for look in PIECES[name]["looks"]]
+        found += [(name, look, cell_of(kit, name)) for look in looks_of(kit, name)]
     return found
+
+
+def cell_of(kit: str, name: str) -> float:
+    return 0.5 if kit == "player" and name in SMALLER_ON_PLAYER else PIECES[name].get("cell", 1)
+
+
+def looks_of(kit: str, name: str) -> dict[str, str]:
+    """The ways to paint a piece. The player has only the first of each."""
+    looks = PIECES[name]["looks"]
+    return dict(list(looks.items())[:1]) if kit == "player" else looks
 
 
 @functools.cache

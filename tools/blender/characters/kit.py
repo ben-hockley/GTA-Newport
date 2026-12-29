@@ -27,7 +27,7 @@ from piece import bodies  # noqa: E402
 
 HERE = Path(__file__).parent
 CACHE = HERE.parents[2] / ".cache" / "characters" / "pieces"
-MODULES = ("human.py", "people.py", "garments.py", "paint.py", "raster.py", "mesh.py", "piece.py", "skin.py", "simplify.ts", "downloads.py", "sources.json", "art.ts", "art.json")
+MODULES = ("human.py", "people.py", "garments.py", "paint.py", "raster.py", "mesh.py", "piece.py", "skin.py", "simplify.ts", "downloads.py", "layout.py", "sources.json", "art.ts", "art.json")
 
 
 def text(name: str) -> bytes:
@@ -203,6 +203,10 @@ def cover_bits(kit: str, name: str, points, normals, faces, weights, trees, join
             hidden = in_tube(points, weights, joints, trees[outer], 0.003 if close else 0.012)
             if not tucked:
                 hidden |= mesh.covered(points, normals, faces, trees[outer], reach, back, 1)
+        if kit == "player" and name == "body" and outer == "suit-jacket":
+            # Its vents open when the player runs, so nothing of the hips and the waist may be left inside.
+            trunk = np.isin(weights.argmax(axis=1), [human.bone_names().index(bone) for bone in ("Hips", "Spine", "Spine1", "LeftUpLeg", "RightUpLeg")])
+            hidden |= trunk & (points[:, 1] > joints["Hips"][1] - 0.2)
         if name == "body":
             hidden = without_islands(points, faces, hidden)
         bits[hidden, i // 16] |= np.uint16(1 << (i % 16))

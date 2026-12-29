@@ -11,5 +11,6 @@
   "riverfront-moorings": { "position": [263, 0.4, 224], "target": [241, 0, 250], "fov": 70 },
   "riverfront-stand": { "position": [420, 5.4, 292], "target": [352, 4, 286], "fov": 74 },
   "riverfront-river": { "position": [210, 6, -5], "target": [170, 8, 300], "fov": 60 },
-  "riverfront-above": { "position": [130, 170, 560], "target": [285, 0, 230], "fov": 62 }
+  "riverfront-above": { "position": [130, 170, 560], "target": [285, 0, 230], "fov": 62 },
+  "clothes-club": { "position": [306.09, 1.2, 233.75], "target": [318.19, 1.55, 233.18], "fov": 66 }
 } }

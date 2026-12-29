@@ -181,7 +181,8 @@
           "stair_solid.py",
           "fronts.py",
           "letters.py",
-          "street.py"
+          "street.py",
+          "boutique.py"
         ]
       },
       "licence": "original",
@@ -190,21 +191,21 @@
       "origin": "free",
       "keepUvs": true,
       "lods": [
-        { "triangles": 29000 },
-        { "triangles": 13000 },
+        { "triangles": 45000 },
+        { "triangles": 18000 },
         { "triangles": 2500 }
       ],
       "collider": "mesh",
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/friars-walk.glb",
       "built": {
-        "key": "dd24400a00cd47ccc9b49ee8df3149285a06aeb020d2712a3be68eeedd5b994f",
-        "triangles": [26942, 12860, 1898],
+        "key": "ec6be9409bd917ce91b8cbeeb8dcf4306e54c53a351a86760d01272710454656",
+        "triangles": [34772, 17306, 1976],
         "files": [
           {
             "path": "assets/landmarks/centre/friars-walk.glb",
-            "bytes": 935668,
-            "sha256": "488eba99cced1b350c0e827cfb8545c503a5e1a9ea5bcc3d513119152c40dad3"
+            "bytes": 1181432,
+            "sha256": "125091b4e68d8b4b89d1ee70164d6e0d830af3adba643573c69b94e19b27a4a3"
           }
         ]
       }

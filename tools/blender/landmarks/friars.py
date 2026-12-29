@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from boutique import case, door, dummy, shoe_wall  # noqa: E402
 from letters import width, write  # noqa: E402
 from parts import Model, build_levels, rect  # noqa: E402
 from stair_solid import ribbon  # noqa: E402
@@ -34,7 +35,8 @@ NAVY = "painted-metal #14213d"
 PALE_BLUE = "#7fb9ea"
 CYAN = "light-sign #2fe0e6"
 SHOP_COLOURS = ("painted-metal #10191f", "painted-metal #1b2747", "painted-metal #e2d6b8", "painted-metal #3c4a35", "painted-metal #26282c")
-SHOP_NAMES = ("PRIMARKUP", "NEW DEBT", "MOORLAND", "PAGE ONE", "LANTERN")
+SHOP_NAMES = ("PRIMARKUP", "NEW DEBT", "", "", "LANTERN")
+"""PC Sports has the two in the middle."""
 REAR_NAMES = ("CWTCH & CO", "THE LOOM", "BRIGHTWORK", "FERNLEA")
 CUSHION = "glass-cushion"
 TINTED = ("glass-clear #d8b23a", "glass-clear #b0447a", "glass-clear #3f6fb5", "glass-clear #7a4a9a")
@@ -258,6 +260,60 @@ def window(m: Model, x0: float, x1: float, y0: float, y1: float, fascia: str, na
             m.box(WHITE, at + side - 0.015, at + side + 0.015, y0 + 0.8, y0 + 1.5, 0.1, 0.16)
 
 
+PITCH = (-CORNER - 5.4) / 5
+SPORTS = (5.4 + PITCH * 2 + 0.12, 5.4 + PITCH * 4 - 0.12)
+"""From where to where the front of PC Sports runs along the street."""
+OUT = 0.75
+"""How far it stands out."""
+
+
+def sports(m: Model) -> None:
+    """PC Sports: black and loud yellow, with trainers up the wall. x runs down the street and z out of the shop."""
+    black, yellow, chalk = "painted-metal #111214", "painted-metal #f2d11b", "painted-metal #e8e6de"
+    red, blue, green = "painted-metal #a32024", "painted-metal #1f4f9a", "painted-metal #1f5a3c"
+    a, b = SPORTS
+    mid = (a + b) / 2
+    level, head, top = deck(-a) + 0.12, 6.35, 8.35
+    ground = lambda x: deck(-x)  # noqa: E731
+    # The frame.
+    for x0, x1 in ((a, a + 0.3), (b - 0.3, b), (mid - 1.5, mid - 1.2), (mid + 1.2, mid + 1.5)):
+        m.box(black, x0, x1, 1.8, head, 0, OUT, skip="kbt")
+    for x0, x1 in ((a + 0.3, mid - 1.5), (mid + 1.5, b - 0.3)):
+        m.box(black, x0, x1, 1.8, level, 0, OUT, skip="kblr")
+    m.box(black, a, b, head, top, 0, OUT + 0.1, skip="k")
+    m.box("light-sign #f2d11b", a, b, head - 0.02, head + 0.12, OUT + 0.08, OUT + 0.14, skip="k")
+    m.box("light-sign #f2d11b", a, b, top - 0.12, top + 0.02, OUT + 0.08, OUT + 0.14, skip="k")
+    # The name: PC on a yellow block, SPORTS in white beside it.
+    m.box("light-sign #f2d11b", a, a + 2.75, head + 0.12, top - 0.12, OUT + 0.08, OUT + 0.13, skip="k")
+    door(m, mid - 1.2, mid + 1.2, ground(mid) + 0.02, head, OUT - 0.3, yellow)
+    m.box(black, mid - 1.2, mid + 1.2, 1.8, ground(mid) + 0.02, 0, OUT, skip="kblr")
+    case(m, a + 0.3, mid - 1.5, level + 0.04, head, 0.05, OUT, yellow, black, black, 2)
+    case(m, mid + 1.5, b - 0.3, level + 0.04, head, 0.05, OUT, black, yellow, black, 2)
+    if m.far:
+        return
+    write(m, black, "PC", 1.24, a + 1.42, head + 0.38, OUT + 0.13, 0.03)
+    write(m, "light-sign #ffffff", "SPORTS", 1.24, a + 3.1, head + 0.38, OUT + 0.1, 0.06, align="left", room=b - a - 3.5)
+    stand = level + 0.04
+    # Three in tracksuits on the left.
+    for i, (shirt, trim, legs, shoes, cap) in enumerate(((black, chalk, black, chalk, ""), (red, chalk, red, black, red), (blue, black, black, chalk, black))):
+        x = a + 0.3 + (mid - 1.8 - a) * (i + 0.5) / 3
+        dummy(m, x, stand, 0.4, shirt, legs, shoes, (12, 0, -12)[i], cap, trim)
+        with m.at(x, stand, 0.4, (12, 0, -12)[i]):
+            # The stripe down their arms and legs.
+            for s in (-1, 1):
+                if i < 2:
+                    m.bar(chalk, (s * 0.292, 1.33, 0.03), (s * 0.322, 1.13, 0.0), 0.03, 0.02)
+                    m.bar(chalk, (s * 0.17, 0.85, 0.03), (s * 0.178, 0.2, 0.03), 0.03, 0.02)
+    # Trainers from floor to ceiling on the right.
+    shoe_wall(m, mid + 1.6, b - 0.4, stand + 0.3, head - 0.25, 0.08, (chalk, red, black, blue, chalk, green), "painted-metal #3a3c40")
+    dummy(m, b - 0.95, stand, 0.45, blue, black, chalk, -14, black, black)
+    # Stickers on the glass.
+    for x, y, size, words, below in ((a + 1.15, stand + 2.2, 0.36, "SALE", "ALWAYS ON"), (mid + 2.35, stand + 2.2, 0.36, "3% OFF", "SOME SOCKS")):
+        m.box("light-board #f2d11b", x - 0.72, x + 0.72, y - 0.2, y + 0.5, OUT + 0.035, OUT + 0.045, skip="k")
+        write(m, black, words, size, x, y + 0.06, OUT + 0.045, 0.01, room=1.3)
+        write(m, black, below, 0.14, x, y - 0.13, OUT + 0.045, 0.01, room=1.3)
+
+
 def store(m: Model) -> None:
     left, split = STORE_LEFT, -20.0
     # Towards Kingsway: black brick, and grey ribs further along.
@@ -283,7 +339,8 @@ def store(m: Model) -> None:
             a, b = 5.4 + (depth - 5.4) * i / bays, 5.4 + (depth - 5.4) * (i + 1) / bays
             floor = deck(-(a + b) / 2)
             m.box(BLACK_BRICK, a - 0.25, a + 0.25, 1.8, STORE_TOP - 0.7, -0.05, 0.22, skip="kb")
-            window(m, a + 0.5, b - 0.5, deck(-a) - 0.02 if m.far else floor, TOP + 2.7, SHOP_COLOURS[i], SHOP_NAMES[i], floor, 0.8)
+            if SHOP_NAMES[i]:
+                window(m, a + 0.5, b - 0.5, deck(-a) - 0.02 if m.far else floor, TOP + 2.7, SHOP_COLOURS[i], SHOP_NAMES[i], floor, 0.8)
             m.glass("office", a + 0.7, b - 0.7, TOP + 4.7, TOP + 6.4, 0.05, TOP + 4)
             if not m.far:
                 m.frame(FRAME, rect(a + 0.7, b - 0.7, TOP + 4.7, TOP + 6.4), 0.09, 0, 0.13)
@@ -291,6 +348,7 @@ def store(m: Model) -> None:
                     x = a + 0.7 + (b - a - 1.4) * k / 4
                     m.box(FRAME, x - 0.03, x + 0.03, TOP + 4.7, TOP + 6.4, 0, 0.11, skip="kbt")
         m.box(WHITE, 5.4, depth + 0.1, STORE_TOP - 0.95, STORE_TOP - 0.7, -0.4, 0.3, skip="k")
+        sports(m)
     # The rear, on the pedestrian street towards Canal Parade.
     ax, az, bx, bz = left, -16.7, -WAY, CORNER
     length = math.dist((ax, az), (bx, bz))
@@ -528,6 +586,8 @@ def solid(m: Model) -> None:
     m.box(s, x1, right, -0.6, TOP - 0.9, 0.0, 0.4, skip="tb")
     for a, b in ((STORE_LEFT, x0 - 0.4), (x1 + 0.4, 1.6), (6.4, right)):
         m.box(s, a, b, TOP, TOP + 1.1, EDGE - 0.2, EDGE, skip="b")
+    # The front of PC Sports.
+    m.box(s, -WAY, -WAY + OUT, 1.8, 8.35, -SPORTS[1], -SPORTS[0], skip="lb")
     for x in (-25.0, -16.0):
         m.box(s, x - 0.35, x + 0.35, -0.6, TOP - 0.9, EDGE - 0.9, EDGE - 0.2, skip="tb")
     m.box(s, STORE_LEFT, STORE_LEFT + 0.4, -0.6, TOP + 1.1, 0, EDGE, skip="b")

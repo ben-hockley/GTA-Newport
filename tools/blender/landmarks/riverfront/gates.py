@@ -81,7 +81,7 @@ def shape(m: Model) -> None:
                 if not m.far:
                     m.text(BLACK, "TOCYNNAU  -  TICKET OFFICE", 0.3, -1.7, 3.8, 0.1, 0.015)
                     m.text(BLACK, "RECEPTION & CLUB SHOP", 0.32, -1.7, 3.25, 0.1, 0.015)
-                    m.text(BLACK, "100 YARDS", 0.24, -1.7, 2.75, 0.1, 0.015)
+                    m.text(BLACK, "25 YARDS", 0.24, -1.7, 2.75, 0.1, 0.015)
             if k == 1:
                 m.box(BLACK, -0.6, 0.6, 0, 2.1, 0.0, 0.05, skip="k")
     e = 0.55

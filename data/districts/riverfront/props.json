@@ -3,7 +3,8 @@
 {"x":305.35,"z":13.01,"radius":0.05,"props":["bus-shelter"]},
 {"x":305.35,"z":13.01,"radius":0.05,"props":["bus-shelter-glass"]},
 {"x":301.24,"z":11.51,"radius":0.05,"props":["bin-bag"]},
-{"x":250.7,"z":29.14,"radius":0.05,"props":["bin-wheelie"]}
+{"x":250.7,"z":29.14,"radius":0.05,"props":["bin-wheelie"]},
+{"x":315.74,"z":227.59,"radius":0.05,"props":["weeds"]}
 ],
 "add": [
 {"prop":"lamp-heritage","x":43.48,"z":36,"turn":0},

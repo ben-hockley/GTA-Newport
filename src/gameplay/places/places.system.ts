@@ -224,7 +224,7 @@ class Places implements System {
 
   #shop(world: World, shop: Shop): void {
     const customer = { entity: world.player, body: () => world.get(world.player, 'damageable') };
-    const fitting = shop.sells === 'clothes' ? this.#fit(world, shop.heading) : undefined;
+    const fitting = shop.sells !== 'weapons' ? this.#fit(world, shop.heading) : undefined;
     this.#begin(shop, shopPage(shop, customer, fitting, () => this.#rob(world, shop)));
     if (!this.#visit) this.#leaveFitting();
   }
@@ -271,7 +271,8 @@ class Places implements System {
       return name === piece && Array.isArray(dyes) && dyes[0] === colours[0];
     }));
     wardrobe.wear(garments);
-    for (const { piece } of closet.clothes) if (piece === 'beanie' && !garments.some((garment) => garment.piece === piece)) wardrobe.remove(piece);
+    // Only a hat comes off.
+    for (const { piece } of wardrobe.worn) if (!garments.some((garment) => garment.piece === piece)) wardrobe.remove(piece);
   }
 
   // --- Safehouses -----------------------------------------------------------------------------
