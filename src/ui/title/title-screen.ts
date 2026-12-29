@@ -329,15 +329,20 @@ function refreshPauseSettings(): void {
 }
 
 /**
- * Calls `then` in the very frame in which the player first stands in the street: from then on there is a new game to go
+ * Calls `then` as soon as the player stands in the street, which may be at once: from then on there is a new game to go
  * back to, and before the next frame the page could be hidden, which would save it over the autosave.
  */
 export function whenStanding({ camera }: Pick<World, 'camera'>, then: () => void): void {
+  const stands = (): boolean => gameState.current === 'playing' && saves.games !== undefined && saves.games.objection === undefined;
+  if (stands()) {
+    then();
+    return;
+  }
   const pop = camera.pushView({
     update: () => {
       // Came back to a page that was hidden while it was loading.
       if (gameState.current === 'paused' && !document.hidden) gameState.set('playing');
-      if (gameState.current !== 'playing' || !saves.games || saves.games.objection !== undefined) return;
+      if (!stands()) return;
       pop();
       then();
     },
