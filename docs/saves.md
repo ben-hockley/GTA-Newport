@@ -40,7 +40,7 @@ saves.games?.objection;                              // Why one cannot save now,
 
 `load` and `begin` need a running game: they take the place of whatever is being played, from `playing` or `paused`. `SavedGame` has where the player stood, and `areaAt` in `src/ui/map/city.ts` knows what that is called.
 
-Until the title screen (#56) exists, `carryOn` in `src/main.ts` loads the latest game as soon as the page opens.
+The title screen, `src/ui/title/title-screen.ts`, runs over the real game, which is in the state `dead` meanwhile. Nobody can save in that state, so the game behind the title never replaces the autosave. It comes up in the very frame in which there is a new game to go back to, and leaves through `paused`, in which no time passes until the chosen game has been read. The shot and bench tools, and addresses that try something out, have no title screen.
 
 ## When it saves
 

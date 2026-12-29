@@ -1,0 +1,69 @@
+/* The root also has the class `ui`, whose sizes, colours and font it uses. See ui.css. */
+.title {
+  z-index: 2500; /* Above everything of the game, and below the loading screen. */
+  overflow: hidden;
+  pointer-events: auto;
+  user-select: none;
+}
+.title.title-done { opacity: 0; transition: opacity 0.8s; pointer-events: none; }
+/* What belongs to someone who is playing. */
+body:has(> .title:not(.title-done)) > :is(#status, .ui:not(.title)) { visibility: hidden; }
+
+/* Dark between two views, and on the way into a game. Also in show.ts and title-screen.ts. */
+.title-veil { position: absolute; inset: 0; background: var(--ink); opacity: 0; transition: opacity 0.8s; }
+:is(.title-dark, .title-leaving, .title-done) .title-veil { opacity: 1; }
+/* So that the menu can be read in front of any weather. */
+.title-shade { position: absolute; inset: 0; background: linear-gradient(to right, rgb(17 22 26 / 82%), rgb(17 22 26 / 62%) 24%, transparent 58%); }
+
+.title-side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.4vh;
+  box-sizing: border-box;
+  padding: 5vh 0 5vh 7vh;
+  transition: opacity 0.5s;
+}
+.title-leaving .title-side { opacity: 0; }
+.title-side:has(~ .title-panel:not([hidden])) { visibility: hidden; }
+.title-side h1 { margin: 0; line-height: 0; }
+.title-logo { width: auto; height: min(47vh, 40vw); }
+
+.title button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.title-menu { display: grid; justify-items: start; gap: 0.3em; }
+.title-menu button { display: grid; text-align: left; padding: 0.12em 0.6em 0.16em; border-left: 0.25em solid transparent; }
+.title-label { font-size: 2em; font-weight: 600; line-height: 1.15; }
+.title-note { color: var(--quiet); font-size: 1.1em; }
+.title-menu button:hover .title-label { color: #fff; }
+.title-menu button:focus { outline: none; border-color: var(--amber); }
+.title-menu button:focus .title-label { color: var(--amber); }
+.title-asks .title-note { color: var(--paper); }
+.title-message { min-height: 1.25em; color: var(--amber); font-size: 1.1em; }
+
+.title-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+  box-sizing: border-box;
+  padding: 7vh 7vh 5vh;
+  background: rgb(22 28 31 / 94%);
+}
+.title-leaving .title-panel { opacity: 0; transition: opacity 0.5s; }
+.title-top { display: flex; justify-content: space-between; align-items: center; }
+.title-top h2 { font-size: 2.4em; font-weight: 600; line-height: 1.1; }
+.title .title-back { padding: 0.4em 0.75em; border-radius: 0.2em; background: var(--paper); color: var(--ink); font-size: 1.15em; font-weight: 600; }
+.title :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+/* The pause screen's looks for what is inside, without its place on the page. */
+.title .title-body { position: static; flex: 1; min-height: 0; padding: 0; overflow: auto; background: none; }
+
+.title-games { display: grid; gap: 0.5em; max-width: 46em; padding: 4px; }
+.title .title-game { display: grid; text-align: left; grid-template-columns: 7em 1fr; gap: 0 1em; padding: 0.7em 1em; border-radius: 0.2em; background: #2a3337; }
+.title .title-game:hover, .title .title-game:focus { background: #3a474c; }
+.title-slot { grid-row: 1 / 3; align-self: center; font-size: 1.25em; font-weight: 600; }
+.title-place { font-size: 1.25em; font-weight: 600; }
+.title-when { color: var(--quiet); }
+@media (prefers-reduced-motion: reduce) { .title-side, .title-panel { transition: none; } }

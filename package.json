@@ -8,6 +8,7 @@
     "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
+    "start": "node tools/start/index.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
