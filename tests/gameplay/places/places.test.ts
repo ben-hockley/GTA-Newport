@@ -38,6 +38,13 @@ describe('the places', () => {
     expect(PLACES.filter((place) => markerOf(place) === 'weapons')).toHaveLength(3);
   });
 
+  test('the maps show every Dragon Resprays with a spray can, and only the lock-up with a garage', () => {
+    const shownAs = (kind: string): string[] => PLACES.filter((place) => markerOf(place) === kind).map(({ id }) => id);
+    expect(shownAs('respray')).toEqual(PLACES.filter(({ name }) => name === 'Dragon Resprays').map(({ id }) => id));
+    expect(shownAs('respray')).toHaveLength(2);
+    expect(shownAs('garage')).toEqual(['garage']);
+  });
+
   test.each(PLACES.filter((place) => place.kind === 'shop').filter(({ sign }) => sign !== undefined))('$id is a door under its own sign', ({ district, sign, x, y, z, heading }) => {
     expect(signs.some(({ id }) => id === sign)).toBe(true);
     const door = doorsOf(district).find((each) => each.sign === sign && Math.hypot(each.x - x, each.z - z) < 1);

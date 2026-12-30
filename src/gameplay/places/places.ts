@@ -69,7 +69,7 @@ export const PLACES: readonly Place[] = [
   { kind: 'home', id: 'suite', name: `${placeName('Celtic Manor')} suite`, description: 'Your room at the top of the hill. Sleep, change, and leave the towels where they are.', where: placeName('Celtic Manor'), district: 'celtic', x: 1035.3, y: 51.5, z: -597.9, heading: -1.4, paint: 0xf0ead9, board: 0x27405a },
 ];
 
-const MARKERS: Readonly<Record<Exclude<Place['kind'], 'shop'>, MapMarkerKind>> = { respray: 'garage', garage: 'garage', home: 'safehouse' };
+const MARKERS: Readonly<Record<Exclude<Place['kind'], 'shop'>, MapMarkerKind>> = { respray: 'respray', garage: 'garage', home: 'safehouse' };
 
 /** How the maps show it. A shop has a marker for what it sells. */
 export const markerOf = (place: Place): MapMarkerKind => (place.kind !== 'shop' ? MARKERS[place.kind] : place.sells === 'weapons' ? 'weapons' : 'clothes');
