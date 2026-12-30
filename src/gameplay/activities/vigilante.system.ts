@@ -1,6 +1,7 @@
 import type { System, World } from '../../engine/contracts.ts';
 import { guidance } from '../../engine/guidance.ts';
 import { people } from '../../engine/people.ts';
+import { police } from '../../engine/police.ts';
 import { records } from '../../engine/records.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
 import { numberIn, record, saves } from '../../engine/saves.ts';
@@ -32,6 +33,8 @@ class Vigilante implements System {
   #rest = 0;
   #look = 0;
   #lead: (() => void) | undefined;
+  /** Ends the time in which the police leave the player alone. */
+  #resign: (() => void) | undefined;
   #siren: SoundHandle | undefined;
   // Of this shift.
   #earned = 0;
@@ -75,6 +78,7 @@ class Vigilante implements System {
       if (!pressed || !vehicle || !people.ready) return;
       this.#shift = Shift.begin('vigilante', vehicle, PATIENCE);
       if (!this.#shift) return;
+      this.#resign = police.deputise();
       [this.#earned, this.#level, this.#rest] = [0, 0, 0];
       this.#stage?.hint.tell('', 0);
       return;
@@ -153,6 +157,8 @@ class Vigilante implements System {
     this.#drop();
     this.#shift?.end();
     this.#shift = undefined;
+    this.#resign?.();
+    this.#resign = undefined;
   }
 
   update(dt: number): void {

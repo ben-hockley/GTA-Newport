@@ -1,4 +1,4 @@
-import type { InputState } from '../../engine/contracts.ts';
+import type { InputState, Medal } from '../../engine/contracts.ts';
 import { bounds } from '../../../tools/map/geometry.ts';
 import { placeName } from '../../../tools/map/names.ts';
 import { add, Text } from '../dom.ts';
@@ -6,7 +6,7 @@ import { distance } from '../format.ts';
 import { context2d } from '../hud/minimap.ts';
 import { readings } from '../hud/readings.ts';
 import { city, type Name, type Point, type Street } from '../map/city.ts';
-import { markerLabel, markerScale, paintMarker, type MarkerKind } from '../map/markers.ts';
+import { markerLabel, markerScale, MEDALS, paintMarker, type MarkerKind } from '../map/markers.ts';
 import { COLOURS, paintCity, paintRoute, paintSearch, trace } from '../map/paint.ts';
 import { closestTarget, type Target, targetsOf } from '../map/targets.ts';
 import type { Guide } from '../nav/guide.ts';
@@ -518,9 +518,9 @@ export class MapScreen {
       paintRoute(context, rest, Math.max(3, 4.5 / this.#scale));
     }
 
-    const marker = (kind: MarkerKind, wx: number, wz: number, size: number, angle = 0): void => {
+    const marker = (kind: MarkerKind, wx: number, wz: number, size: number, angle = 0, medal?: Medal): void => {
       const at = [this.#screenX(wx) * ratio, this.#screenY(wz) * ratio] as const;
-      paintMarker(context, kind, ...at, (size / 18) * this.#text * ratio, angle);
+      paintMarker(context, kind, ...at, (size / 18) * this.#text * ratio, angle, medal);
     };
     for (const place of city.landmarks) {
       // The waypoint's pin would half cover it.
@@ -528,7 +528,7 @@ export class MapScreen {
       if (!chosen) marker('landmark', place.x, place.z, 20);
     }
     this.#paintNames(ratio);
-    for (const { kind, position } of readings.markers) marker(kind, position.x, position.z, 22);
+    for (const { kind, position, medal } of readings.markers) marker(kind, position.x, position.z, 22, 0, medal);
     const player = this.#player;
     marker('player', player.x, player.z, 26, player.facing);
     // The pin's tip marks the spot.
@@ -538,7 +538,7 @@ export class MapScreen {
   }
 
   /** The marker of the open card stands out, and the card follows it. */
-  #paintShown(ratio: number, marker: (kind: MarkerKind, x: number, z: number, size: number) => void): void {
+  #paintShown(ratio: number, marker: (kind: MarkerKind, x: number, z: number, size: number, angle?: number, medal?: Medal) => void): void {
     const target = this.#shown;
     if (!target) return;
     const [x, y] = [this.#screenX(target.x), this.#screenY(target.z)];
@@ -555,7 +555,7 @@ export class MapScreen {
     context.strokeStyle = COLOURS.text;
     context.lineWidth = this.#text * 0.14;
     context.stroke();
-    marker(target.kind, target.x, target.z, 26 / Math.sqrt(markerScale(target.kind)));
+    marker(target.kind, target.x, target.z, 26 / Math.sqrt(markerScale(target.kind)), 0, target.medal);
     // The pin moves up on to the ring, to leave the marker in view.
     if (this.#isWaypoint(target)) marker('waypoint', target.x, target.z - (this.#text * 1.9) / this.#scale, 28);
     // Above the credit at the bottom.
@@ -625,7 +625,7 @@ export class MapScreen {
   ): void {
     const both = welsh !== undefined && this.#scale >= 0.8;
     this.#context.font = `600 ${String(size)}px ${FONT}`;
-    const beside = this.#context.measureText(english).width / 2 + size * 0.95 * markerSize;
+    const beside = this.#context.measureText(english).width / 2 + size * (1.2 * markerSize - 0.25);
     // Further out from a larger marker.
     const out = size * 0.6 * (markerSize - 1);
     const spots: [x: number, y: number][] = [
@@ -735,6 +735,19 @@ export class MapScreen {
       line(markerLabel(kind), (context) => {
         paintMarker(context, kind, 28, 28, 40 / Math.sqrt(markerScale(kind)));
       });
+    }
+    if (readings.markers.some(({ medal }) => medal)) {
+      for (const { label, colour } of Object.values(MEDALS)) {
+        line(label, (context) => {
+          context.beginPath();
+          context.arc(28, 28, 15, 0, 2 * Math.PI);
+          context.lineWidth = 8;
+          context.strokeStyle = COLOURS.outline;
+          context.stroke();
+          context.fillStyle = colour;
+          context.fill();
+        });
+      }
     }
     const stroke = (colour: string, width: number, dash: number[] = []) =>
       (context: CanvasRenderingContext2D): void => {

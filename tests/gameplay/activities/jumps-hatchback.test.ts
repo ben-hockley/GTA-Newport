@@ -16,5 +16,7 @@ describe('every stunt jump with a hatchback, through the whole city', () => {
     console.log(jump.id, speed.toFixed(1), off.toFixed(1), outcome);
     expect(outcome).toMatchObject({ kind: 'landed', jump });
     expect(off).toBeLessThan(1);
+    // Far enough for bronze.
+    expect(outcome?.kind === 'landed' && outcome.metres).toBeGreaterThanOrEqual(jump.medals[2] ?? Infinity);
   }, 60_000);
 });

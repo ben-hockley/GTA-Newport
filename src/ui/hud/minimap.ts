@@ -1,3 +1,4 @@
+import type { Medal } from '../../engine/contracts.ts';
 import type { Guide } from '../nav/guide.ts';
 import { COLOURS, paintCity, paintRoute, paintSearch, trace } from '../map/paint.ts';
 import { paintMarker } from '../map/markers.ts';
@@ -15,8 +16,10 @@ const REACH = FAR + SLACK + 10;
 /** Share of the canvas taken by the arcs around the map. */
 const RIM = 0.075;
 
+const RANKS: readonly Medal[] = ['none', 'bronze', 'silver', 'gold'];
+
 /** Changes too small to see, in the order that `#changed` lists the values. */
-const TOLERANCE = [0.02, 0.02, 0.002, 0.01, 0.001, 0.05, 0, 0.001, 0, 0.1, 0.1, 0, 0.1];
+const TOLERANCE = [0.02, 0.02, 0.002, 0.01, 0.001, 0.05, 0, 0.001, 0, 0.1, 0.1, 0, 0.1, 0];
 
 export interface MinimapPose {
   x: number;
@@ -107,8 +110,8 @@ export class Minimap {
 
     this.#paintRim(context, middle, rim, pose.health);
     const mark = size * 0.075;
-    for (const { kind, position } of readings.markers) {
-      this.#paintAt(position.x, position.z, kind, mark, inner, false);
+    for (const { kind, position, medal } of readings.markers) {
+      this.#paintAt(position.x, position.z, kind, mark, inner, false, medal);
     }
     const { waypoint } = guide;
     if (waypoint) this.#paintAt(waypoint[0], waypoint[1], 'waypoint', mark * 1.15, inner, true);
@@ -136,6 +139,9 @@ export class Minimap {
     let where = 0;
     for (const { position } of markers) where += Math.abs(position.x) + Math.abs(position.z) * 1.7;
     now[12] = where;
+    let won = 0;
+    for (let i = 0; i < markers.length; i++) won += (i + 1) * RANKS.indexOf(markers[i]?.medal ?? 'none');
+    now[13] = won;
     let changed = false;
     for (let i = 0; i < now.length && !changed; i++) {
       // Written so that NaN, the state after a resize, counts as a change.
@@ -237,6 +243,7 @@ export class Minimap {
     inner: number,
     /** Keep it on the rim when it is out of range. */
     always: boolean,
+    medal?: Medal,
   ): void {
     const middle = this.#size / 2;
     let dx = this.projection.x(x, z) - middle;
@@ -248,7 +255,7 @@ export class Minimap {
       dx *= edge / distance;
       dy *= edge / distance;
     }
-    paintMarker(this.#context, kind, middle + dx, middle + dy, size);
+    paintMarker(this.#context, kind, middle + dx, middle + dy, size, 0, medal);
   }
 
   #paintNorth(
