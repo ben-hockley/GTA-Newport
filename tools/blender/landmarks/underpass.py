@@ -148,7 +148,7 @@ def underpass(m: Model, p: dict, solid: bool = False) -> None:
             continue
         with m.at(0, 0, s + away * 0.3, 0 if away > 0 else 180):
             y = soffit + 0.22
-            m.box(BOARD, -1.45, 1.45, y, y + 0.62, 0, 0.03, skip="k")
+            m.box(BOARD, -1.6, 1.6, y, y + 0.62, 0, 0.03, skip="k")
             if m.near:
                 m.text("light-board", words[0], 0.22, 0, y + 0.335, 0.03, 0.02)
                 m.text("light-board", words[1], 0.17, 0, y + 0.09, 0.03, 0.02)

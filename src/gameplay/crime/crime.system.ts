@@ -87,7 +87,9 @@ class Crime implements System, PoliceSource {
       witnesses.onCall(({ crime, offender, position }) => {
         if (offender !== player || gameState.controlsLocked || this.#lawful(crime, null, position)) return;
         const incident = this.#incidents.told(crime, position, this.#now);
-        if (incident) this.#know(incident, false, position);
+        if (!incident) return;
+        if (police.isDeputy) incident.known = true;
+        else this.#know(incident, false, position);
       }),
       gameState.onChange((state, previous) => {
         if (state === 'playing' && (previous === 'dead' || previous === 'arrested')) this.#forgive();
@@ -154,7 +156,8 @@ class Crime implements System, PoliceSource {
     if (this.#lawful(offence, victim, position)) return;
     const incident = this.#incidents.record(offence, victim, position, this.#now, this.#inside);
     // A fire that still burns when they are caught is part of what they pay for.
-    if (gameState.controlsLocked) incident.known = true;
+    // What a deputy does is never held against them, not even by someone who calls later.
+    if (gameState.controlsLocked || police.isDeputy) incident.known = true;
     if (!incident.known && !this.#fresh.includes(incident)) this.#fresh.push(incident);
   }
 
@@ -260,12 +263,13 @@ class Crime implements System, PoliceSource {
   report(offence: Offence, position: Readonly<Vec3>): void {
     if (gameState.controlsLocked) return;
     const incident = this.#incidents.record(offence, null, position, this.#now, this.#inside);
+    if (police.isDeputy) incident.known = true;
     if (!incident.known) this.#know(incident, false, position);
   }
 
   raise(level: WantedLevel): void {
     const at = this.#world?.get(this.#world.player, 'transform')?.position;
-    if (!at || gameState.controlsLocked || level === 0) return;
+    if (!at || gameState.controlsLocked || police.isDeputy || level === 0) return;
     this.#wanted.raise(level, at);
     this.#sought = this.#inside;
   }

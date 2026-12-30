@@ -45,8 +45,8 @@ const marked = (kind: string): EntityId[] => {
   town.world.each('mapMarker', (marker, entity) => { if (marker.kind === kind) found.push(entity); });
   return found;
 };
-const traces = (): object => ({ running: running.id, goals: marked('objective').length, suspects: marked('enemy').length, guided: guidance.goal !== undefined, outlaws: police.outlaws.size });
-const NOTHING = { running: undefined, goals: 0, suspects: 0, guided: false, outlaws: 0 };
+const traces = (): object => ({ running: running.id, goals: marked('objective').length, suspects: marked('enemy').length, guided: guidance.goal !== undefined, outlaws: police.outlaws.size, deputy: police.isDeputy });
+const NOTHING = { running: undefined, goals: 0, suspects: 0, guided: false, outlaws: 0, deputy: false };
 const rows = (name: string): readonly string[] | undefined => records.sections().find(({ title }) => title === name)?.rows.map(([, value]) => value);
 
 const part = (id: string): SavedPart => {
@@ -193,13 +193,16 @@ describe('the vigilante', () => {
     ['getting out', () => { town.leave(); }, 46],
     ['holding the button', () => { holds = 'crouch'; }, 1],
     ['running out of time', (): void => undefined, 141],
+    ['a wreck', () => { pilot.vehicle.wrecked = true; }, 0.1],
     ['dying', () => { gameState.set('dead'); }, 0.1],
+    ['being arrested', () => { gameState.set('arrested'); }, 0.1],
     ['loading a game', () => { gameState.set('loading'); }, 0.1],
   ] as const)('%s ends it, and nobody is left', async (_, act, seconds) => {
     await open('police-car');
     await hold();
     await town.run(8, () => marked('enemy').length === 1);
     const [suspect] = marked('enemy');
+    expect(police.isDeputy).toBe(true);
     act();
     await town.run(seconds, () => false);
     expect(traces()).toEqual(NOTHING);

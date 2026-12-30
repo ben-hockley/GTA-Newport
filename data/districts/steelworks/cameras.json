@@ -6,6 +6,7 @@
     "steelworks-line": {"position": [1116, 1, 1040], "target": [1112, 3, 950], "fov": 70},
     "steelworks-coils": {"position": [1146, 1.2, 905], "target": [1172, 4, 855], "fov": 75},
     "steelworks-jump": {"position": [1222, 4, 610], "target": [1247, 5, 700], "fov": 70},
-    "steelworks-levels": {"position": [1036, 1.4, 1290], "target": [1040, 12, 1100], "fov": 65}
+    "steelworks-levels": {"position": [1036, 1.4, 1290], "target": [1040, 12, 1100], "fov": 65},
+    "steelworks-a48": {"position": [1029, 6.6, 450], "target": [1053, 7, 490], "fov": 70}
   }
 }

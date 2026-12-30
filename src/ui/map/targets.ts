@@ -1,14 +1,16 @@
 /** What the pause map can say something about: every landmark and every marker. */
-import type { MapMarker, MapMarkerKind } from '../../engine/contracts.ts';
+import type { MapMarker, MapMarkerKind, Medal } from '../../engine/contracts.ts';
 import { areaAt, type City } from './city.ts';
-import { markerLabel, type MarkerKind } from './markers.ts';
+import { markerLabel, MEDALS, type MarkerKind } from './markers.ts';
 
 export interface Target {
   readonly kind: MarkerKind;
   readonly name: string;
   readonly welsh: string | undefined;
   readonly description: string | undefined;
-  /** What it is and which part of the city it is in, such as "Weapon shop, City centre". Without the part if the name says it. */
+  /** Of an activity that has them. */
+  readonly medal?: Medal | undefined;
+  /** What it is and which part of the city it is in, such as "Weapon shop, City centre". Without the part if the name says it. Then the medal. */
   readonly about: string;
   readonly x: number;
   readonly z: number;
@@ -29,9 +31,10 @@ export function targetsOf(landmarks: City['landmarks'], markers: readonly MapMar
     ...landmarks.map(({ english, welsh, description, x, z }): Target => {
       return { kind: 'landmark', name: english, welsh, description, about: about('landmark', english, x, z), x, z, fixed: true, door: false };
     }),
-    ...markers.map(({ kind, label, description, position: { x, z } }): Target => {
+    ...markers.map(({ kind, label, description, medal, position: { x, z } }): Target => {
       const fixed = !MOVING.has(kind);
-      return { kind, name: label, welsh: undefined, description, about: fixed ? about(kind, label, x, z) : markerLabel(kind), x, z, fixed, door: fixed };
+      const what = fixed ? about(kind, label, x, z) : markerLabel(kind);
+      return { kind, name: label, welsh: undefined, description, medal, about: medal ? `${what} · ${MEDALS[medal].label}` : what, x, z, fixed, door: fixed };
     }),
   ];
 }

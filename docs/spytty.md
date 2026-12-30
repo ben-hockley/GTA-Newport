@@ -11,7 +11,7 @@ The south-east of the map: a velodrome, a stadium and a retail park beside the A
 | Retail park | shops from 955, 829 to 955, 1086, which look west over the car park | `east/retail-*` |
 | Footbridge over the A48 | 911, 711 | `east/retail-bridge` |
 | Strip mill | 1095, 900. The road through it is at x 1116 | `east/mill` |
-| Blast furnace, stoves, steel plant | 1161, 565; 1206, 545; 1062, 515 | `east/furnace`, `east/stoves`, `east/melt` |
+| Blast furnace, stoves, steel plant | 1161, 565; 1206, 545; 1074, 515 | `east/furnace`, `east/stoves`, `east/melt` |
 | Coil yard with two cranes | 1168, from 842 to 1012 | `east/coils`, `east/goliath` |
 | Conveyor jump and slag bank | 1245, from 598 to 680, and from 707 | `east/jump`, `east/slag` |
 | Ditches and the pond | `monks-ditch`, `traston-reen` and `mill-pond` | `basins` in `data/terrain/terrain.json` |
@@ -26,7 +26,7 @@ The scripts are in `tools/blender/landmarks/east/`. `yard.py` holds most of what
 - **Climb the blast furnace.** Stairs lead to platforms at 13, 25, 37 and 49 m. Others lead on to both roofs of the mill, at its south end.
 - **The car park** at the shops has two trailers with their ramps down and a steel ramp.
 
-`tests/world/landmarks/east.test.ts` does all of these but the last with the game's own cars and the player's own body.
+`tests/world/landmarks/east.test.ts` does all of these but the last with the game's own cars and the player's own body. It also fails if a landmark of either district stands in a traffic lane.
 
 ## How the ditches work
 

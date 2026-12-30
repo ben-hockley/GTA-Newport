@@ -14,6 +14,8 @@ const OLD = [
   'Newport', 'Casnewydd', 'Old Green', 'Westgate', 'Riverfront', 'Woolos', 'Gwynllyw', 'Royal Gwent', 'Brenhinol Gwent', 'Belle Vue', 'Stow Hill', 'Bryniau Stow',
   'Maindee', 'Maendy', 'Spytty', 'Llanwern', 'Llan-?wern', 'Brynglas', 'Caerleon', 'Caerllion', 'Celtic Manor', 'Tredegar', 'Rodney Parade', 'Friars Walk',
   "Rhodfa['’]r Brodyr", 'Alexandra Dock', 'Doc(?:iau)? Alexandra', 'Murenger',
+  // What Old Roundabout was called for a while.
+  'Old Greed',
 ];
 /** As written, or in capitals. In small letters it is an id, a folder or a file, and nobody sees those. */
 const SHOWN = new RegExp(`(?:${[...OLD, ...OLD.map((name) => name.toUpperCase().replaceAll('(?:IAU)?', '(?:IAU)?'))].join('|')})`);
@@ -64,7 +66,7 @@ test('the page, menus, messages and speech have no old names', () => {
   const code = files('src/**/*.ts')
     .filter((file) => !file.startsWith('src/dev/'))
     .flatMap((file) => literals(file).filter(({ text }) => !(file.startsWith('src/world/') && streets.has(text))));
-  const data = [...files('data/barks/*.json'), ...files('data/handling/*.json'), 'data/weapons.json'].flatMap((file) => values(JSON.parse(read(file)), file));
+  const data = [...files('data/barks/*.json'), ...files('data/handling/*.json'), ...files('data/activities/*.json'), 'data/weapons.json'].flatMap((file) => values(JSON.parse(read(file)), file));
   expect(old([{ where: 'index.html', text: read('index.html') }, ...code, ...data])).toEqual([]);
 });
 

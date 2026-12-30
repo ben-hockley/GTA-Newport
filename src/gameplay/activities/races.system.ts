@@ -13,6 +13,7 @@ import type { Interlude } from '../places/visit.ts';
 import { RaceBook } from './book.ts';
 import { type Course, COURSES } from './courses.ts';
 import type { Gates } from './gates.ts';
+import { medalOf } from './medals.ts';
 import { notices } from './notices.ts';
 import { clock, medalFor, ordinal, Race } from './race.ts';
 import { Held, running } from './running.ts';
@@ -84,11 +85,14 @@ class Races implements System {
       this.#markers.push(marker);
       const { file } = course;
       world.attach(marker, 'mapMarker', {
-        kind: 'activity',
+        kind: file.kind,
         label: `${file.kind === 'race' ? 'Street race' : 'Time trial'}: ${file.name}`,
         get description() {
           const best = book.best(course.id);
           return best ? `${file.about} Your best: ${resultOf(course, best.place)}, ${clock(best.seconds)}.` : `${file.about} Stop a car in the light to enter.`;
+        },
+        get medal() {
+          return medalOf(book.best(course.id)?.place);
         },
         position: course.at(course.start),
       });

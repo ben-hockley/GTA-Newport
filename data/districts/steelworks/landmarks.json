@@ -9,7 +9,7 @@
   {"model": "east/chimney", "at": [1290, -1.06, 1074], "faces": 180, "surface": "concrete"},
   {"model": "east/jump", "at": [1245, -0.92, 598], "faces": 0, "surface": "metal"},
   {"model": "east/slag", "at": [1245, -1.03, 707], "faces": 180, "surface": "concrete"},
-  {"model": "east/melt", "at": [1062, -0.45, 515], "faces": 180, "surface": "concrete", "lamp": {"colour": "#ff8a3a", "candela": 50, "range": 34, "always": true}},
+  {"model": "east/melt", "at": [1074, -1.05, 515], "faces": 180, "surface": "concrete", "lamp": {"colour": "#ff8a3a", "candela": 50, "range": 34, "always": true}},
   {"model": "east/flare", "at": [1208, -0.74, 622], "faces": 180, "surface": "metal", "lamp": {"colour": "#ff8a32", "candela": 120, "range": 60, "always": true}},
   {"model": "east/piles", "at": [1190, -0.81, 642], "faces": 180, "surface": "concrete"},
   {"model": "east/pipes", "at": [1178, -0.9, 692], "faces": 270, "surface": "metal"},

@@ -1,12 +1,13 @@
 /** Spytty and the steelworks, as drivers and walkers feel them. */
-import type { World as PhysicsWorld } from '@dimforge/rapier3d-compat';
+import RAPIER, { type World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import { Vector3 } from 'three/webgpu';
 import { beforeAll, describe, expect, test } from 'vitest';
 import type { EntityId } from '../../../src/engine/contracts.ts';
 import type { RoadVehicle } from '../../../src/vehicles/physics/vehicle.ts';
+import { createPhysicsWorld } from '../../../src/engine/physics.ts';
 import { Fleet } from '../../../src/vehicles/physics/fleet.ts';
 import type { DistrictFiles } from '../../../tools/districts/files.ts';
-import { buildSite, inWorld, placeOf, walkAll } from './site.ts';
+import { addLandmark, buildSite, inWorld, placeOf, walkAll } from './site.ts';
 
 const STEP = 1 / 60;
 
@@ -46,10 +47,43 @@ class Drive {
   }
 }
 
+/** Every landmark with something solid in the way of traffic, and where. A lorry is 3.5 m high and drives over a kerb. */
+async function inLanes({ landmarks, inTraffic, ground }: DistrictFiles): Promise<string[]> {
+  const found: string[] = [];
+  const [low, high] = [0.35, 3.5];
+  const box = new RAPIER.Cuboid(0.5, (high - low) / 2, 0.5);
+  for (const place of landmarks) {
+    const alone = await createPhysicsWorld();
+    await addLandmark(alone, place);
+    alone.step();
+    const points: Vector3[] = [];
+    alone.forEachCollider((collider) => {
+      const corners = collider.vertices();
+      for (let i = 0; i < corners.length; i += 3) points.push(new Vector3(corners[i], corners[i + 1], corners[i + 2]));
+    });
+    const [xs, zs] = [points.map(({ x }) => x), points.map(({ z }) => z)];
+    const hit: string[] = [];
+    for (let x = Math.floor(Math.min(...xs)) + 0.5; x < Math.max(...xs) + 1; x++) {
+      for (let z = Math.floor(Math.min(...zs)) + 0.5; z < Math.max(...zs) + 1; z++) {
+        if (!inTraffic(x, z)) continue;
+        const middle = { x, y: ground.heightAt(x, z) + (low + high) / 2, z };
+        if (alone.intersectionWithShape(middle, { x: 0, y: 0, z: 0, w: 1 }, box)) hit.push(`${String(x)}, ${String(z)}`);
+      }
+    }
+    alone.free();
+    if (hit.length > 0) found.push(`${place.model} stands in a lane at ${hit[0] ?? ''} and ${String(hit.length - 1)} more places`);
+  }
+  return found;
+}
+
 describe('Spytty', () => {
   let physics: PhysicsWorld;
   let district: DistrictFiles;
   beforeAll(async () => { ({ physics, district } = await buildSite('spytty')); }, 180_000);
+
+  test('nothing solid stands in the way of traffic', async () => {
+    expect(await inLanes(district)).toEqual([]);
+  }, 60_000);
 
   /** Half a straight, the radius of the bends and the middle of the track, as in `velodrome.py`. */
   const [half, radius, middle] = [23.25, 25, -13.2];
@@ -118,6 +152,10 @@ describe('the steelworks', () => {
   let physics: PhysicsWorld;
   let district: DistrictFiles;
   beforeAll(async () => { ({ physics, district } = await buildSite('steelworks')); }, 180_000);
+
+  test('nothing solid stands in the way of traffic', async () => {
+    expect(await inLanes(district)).toEqual([]);
+  }, 60_000);
 
   test.each([['hatchback', 60], ['sports', 60], ['van', 60]])('a %s jumps from the conveyor over Queen\'s Way on to the slag', (model, speed) => {
     const place = placeOf(district, 'east/jump');
