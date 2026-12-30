@@ -308,6 +308,59 @@ describe('arrest', () => {
   });
 });
 
+describe('a deputy', () => {
+  let resign: () => void;
+  beforeEach(() => { resign = police.deputise(); });
+  afterEach(() => { resign(); });
+
+  test('is not wanted, whatever they do and whoever sees or reports it', () => {
+    const { entity } = officer(80, 60);
+    for (const type of ['assault', 'murder', 'shooting', 'explosion', 'vehicleTheft', 'hitAndRun', 'propertyDamage', 'robbery'] as const) {
+      commit(type);
+      commit(type, entity);
+      call(type);
+      run(0.5);
+    }
+    street.hurt(street.person(65, 60).entity, { amount: 500, source: street.world.player });
+    police.report('robbery', me());
+    police.raise(3);
+    run(1);
+    expect(police.level).toBe(0);
+    expect(levels).toEqual([0]);
+  });
+
+  test('is forgiven what they did before', () => {
+    resign();
+    officer(80, 60);
+    commit('shooting');
+    police.raise(3);
+    run(DT);
+    expect(police.level).toBe(3);
+    resign = police.deputise();
+    run(1);
+    expect(levels.at(-1)).toBe(0);
+    expect(areas.at(-1)).toBeNull();
+  });
+
+  test('is not called to account afterwards, except for what they do then', () => {
+    commit('shooting');
+    // Nobody but the caller knows of this one.
+    call('assault');
+    police.report('trespass', me());
+    run(1);
+    resign();
+    officer(80, 60);
+    call('shooting');
+    call('assault');
+    police.report('trespass', me());
+    run(1);
+    expect(police.level).toBe(0);
+    commit('murder', 1234 as EntityId);
+    run(DT);
+    expect(police.level).toBeGreaterThan(0);
+  });
+});
+
 test('death ends the search', () => {
   police.raise(4);
   run(DT);
