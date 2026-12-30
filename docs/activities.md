@@ -20,6 +20,7 @@ To try them, open <http://localhost:5173/?jump=m4>, which starts beside a fast c
 | `taxi.system.ts`, `fare.ts` | The taxi, and one passenger of it |
 | `vigilante.system.ts`, `hunt.ts` | The vigilante, and those who flee in one level |
 | `shift.ts` | What both jobs share: holding Z, and when a shift is over |
+| `stands.ts` | Where the cars for both jobs stand, on the map |
 | `running.ts` | Lets only one activity go on at a time |
 | `book.ts` | What is saved |
 | `notices.ts` | Short news in large letters: `notices.say({ about, title, text })` |
@@ -73,7 +74,11 @@ It writes `races.json`, with a line along the lanes. The tests check that every 
 
 ## On the map
 
-Stunt jumps are ramps, races chequered flags and time trials stopwatches. Each is grey until the player has a medal there, and then bronze, silver or gold by the best result so far. First place in a race is gold, second silver and third bronze. The medal follows from the saved results, so older saved games show theirs too. The shapes and colours are in `src/ui/map/markers.ts`.
+Stunt jumps are ramps, races chequered flags and time trials stopwatches. Each is grey until the player has a medal there, and then bronze, silver or gold by the best result so far. First place in a race is gold, second silver and third bronze. The medal follows from the saved results, so older saved games show theirs too.
+
+A yellow taxi marks the taxi rank, and a police badge, a star with a crown, the police car for the vigilante. The blue shield is something else: officers who are after the player. Both places come from `placed` in `data/vehicle-spawns.json`, so they move with the cars. The cards say how to start.
+
+The shapes and colours are in `src/ui/map/markers.ts`.
 
 ## Taxi
 

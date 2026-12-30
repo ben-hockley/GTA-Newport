@@ -10,6 +10,8 @@ interface Style {
   readonly shape: string;
   /** Drawn over it in the colour of the outline. */
   readonly detail?: string;
+  /** Instead of the colour of the outline. */
+  readonly detailColour?: string;
   /** Times the usual size, for shapes with small parts. */
   readonly scale?: number;
 }
@@ -76,9 +78,22 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
     detail: 'M-1.2-3 1.2-3 1.2 1.2 4.5 3.8 3 5.7-1.2 2.6Z',
     scale: 1.4,
   },
-  // TODO-ART: shapes of their own, in #219.
-  taxi: { label: 'Taxi', colour: '#f0e442', shape: STAR },
-  vigilante: { label: 'Vigilante', colour: '#f0e442', shape: STAR },
+  taxi: {
+    label: 'Taxi',
+    colour: '#f0e442',
+    shape: 'M-3.5-10.5 3.5-10.5 3.5-7.5 5.5-7.5 7.5-1.5 10 .5 10 9.5 5.8 9.5 5.8 7.5-5.8 7.5-5.8 9.5-10 9.5-10 .5-7.5-1.5-5.5-7.5-3.5-7.5Z',
+    detail: 'M-4-5.5 4-5.5 5.2-1.3-5.2-1.3ZM-7.8 1.6-4 2.6-4 4.8-7.8 4.8ZM7.8 1.6 4 2.6 4 4.8 7.8 4.8Z',
+    scale: 1.4,
+  },
+  // The crown and star of a police badge, unlike the shield of the officers who are after the player.
+  vigilante: {
+    label: 'Vigilante',
+    colour: '#f6f4ec',
+    shape: 'M3.7 -5.9L4.8 -1.8L8.9 -0.7L6.8 3L8.9 6.7L4.8 7.8L3.7 11.9L0 9.8L-3.7 11.9L-4.8 7.8L-8.9 6.7L-6.8 3L-8.9 -0.7L-4.8 -1.8L-3.7 -5.9L0 -3.8ZM-6-13-2.8-10.8 0-13.6 2.8-10.8 6-13 5-7.6-5-7.6Z',
+    detail: 'M0-1.6A4.6 4.6 0 1 1 0 7.6 4.6 4.6 0 1 1 0-1.6Z',
+    detailColour: '#1c5fc4',
+    scale: 1.4,
+  },
   // TODO-ART: a shape of its own, in #221.
   respray: { label: 'Respray', colour: '#cc9fd0', shape: GARAGE },
 };
@@ -113,7 +128,7 @@ export function paintMarker(
   angle = 0,
   medal?: Medal,
 ): void {
-  const { colour, shape, detail, scale: times = 1 } = STYLES[kind];
+  const { colour, shape, detail, detailColour = '#11161a', scale: times = 1 } = STYLES[kind];
   const path = pathOf(shape);
   const scale = (size * times) / 20;
   const cos = Math.cos(angle) * scale;
@@ -126,6 +141,6 @@ export function paintMarker(
   context.fillStyle = medal ? MEDALS[medal].colour : colour;
   context.fill(path);
   if (detail === undefined) return;
-  context.fillStyle = '#11161a';
+  context.fillStyle = detailColour;
   context.fill(pathOf(detail));
 }
