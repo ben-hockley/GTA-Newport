@@ -65,7 +65,10 @@
     { "id": "velodrome", "x": 800, "z": 850, "radius": 60 },
     { "id": "llanwern-steelworks", "x": 1180, "z": 560, "radius": 60 },
     { "id": "celtic-manor", "x": 1030, "z": -580, "radius": 72 },
-    { "id": "celtic-clubhouse", "x": 1004, "z": -716, "radius": 22 }
+    { "id": "celtic-clubhouse", "x": 1004, "z": -716, "radius": 22 },
+    { "id": "maesglas-parade", "x": -385, "z": 1040, "radius": 54 },
+    { "id": "maesglas-corner", "x": -318, "z": 1078, "radius": 16 },
+    { "id": "maesglas-fuel", "x": -336, "z": 1167, "radius": 20 }
   ],
   "quays": [
     { "id": "riverfront", "bank": "west", "fromZ": 25, "toZ": 500, "top": -0.6 },

@@ -1,0 +1,5373 @@
+{
+  "assets": [
+    {
+      "id": "ring-barrier-a48-1-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "a48-1",
+          "from": 30,
+          "to": 235,
+          "origin": [1095, -195],
+          "sides": [-1, 1],
+          "markers": false
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [70.22, 13.14, 199.73],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-a48-1-1.glb",
+      "built": {
+        "key": "82a01f7339d12b13ee91eb2314fa00823215d630d1ba2b16d58624d6f340eb46",
+        "triangles": [3332, 744, 152],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-a48-1-1.glb",
+            "bytes": 100176,
+            "sha256": "ba52875a0a01e2cf6f30e97a3f1b455a808cfc43f32420c3346ea20e40aef28c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-a48-1-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "a48-1",
+          "from": 235,
+          "to": 440,
+          "origin": [1108, 10],
+          "sides": [-1, 1],
+          "markers": false
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [34.23, 4.54, 205.7],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-a48-1-2.glb",
+      "built": {
+        "key": "04b6a8e4e16346f2d05c39a7192e826d37a510d8dbc4d46a963f955380e138d8",
+        "triangles": [3332, 744, 152],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-a48-1-2.glb",
+            "bytes": 98556,
+            "sha256": "851048a1f0b4cd085ca0b4c48970caf9f54a5599f51dd49cf330bb713f8bdb01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-a48-10",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "a48-10",
+          "from": 30,
+          "to": 135,
+          "origin": [-550, 1098],
+          "sides": [-1, 1],
+          "markers": false
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [106.69, 3.91, 49.23],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-a48-10.glb",
+      "built": {
+        "key": "ede2d33779859af60df7cd88d62cef3889e27552828e7afe7afeb17a5303e6c7",
+        "triangles": [1692, 396, 72],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-a48-10.glb",
+            "bytes": 58416,
+            "sha256": "3bd361f3e4253bef70a716d9244491c91802485aa4e288d5be29367928b0204e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-a48-11",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "a48-11",
+          "from": 40,
+          "to": 250,
+          "origin": [-815, 987],
+          "sides": [-1, 1],
+          "markers": false
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [206.07, 3.52, 76.13],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-a48-11.glb",
+      "built": {
+        "key": "57bcc7200d7bb281f709dfc85c902ba8352b7d2ca683ba2e991918e05183b982",
+        "triangles": [3392, 764, 152],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-a48-11.glb",
+            "bytes": 103584,
+            "sha256": "d73fbeca6bc758c259fbcb0bac0b509f11d298b129eb506b4b0c36ae1c53be50"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-a48-2-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "a48-2",
+          "from": 30,
+          "to": 215,
+          "origin": [1076, 262],
+          "sides": [-1, 1],
+          "markers": false
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [41.76, 12.05, 186.31],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-a48-2-1.glb",
+      "built": {
+        "key": "c71e43bf0540d0946e25e08b16ea769083608baf886ae5968a0d3aa9c6cea54e",
+        "triangles": [2992, 676, 136],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-a48-2-1.glb",
+            "bytes": 89732,
+            "sha256": "f1006d00b1fc6cd53eab8bc290043e8936b6f98c6a5f94da7f7ebf9c4b8ed872"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-a48-2-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "a48-2",
+          "from": 215,
+          "to": 400,
+          "origin": [1047, 444],
+          "sides": [-1, 1],
+          "markers": false
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [60.37, 7.44, 184.65],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-a48-2-2.glb",
+      "built": {
+        "key": "b45fdfb814f0659c5df92a806b00c093a2bbf8e7aa95c289d88bd6beeef338bf",
+        "triangles": [2184, 492, 96],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-a48-2-2.glb",
+            "bytes": 72392,
+            "sha256": "d99d397f55e101ffc5d46ac303da3bd94fe3cb855b43f812a0444c261d9c14a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-1",
+          "from": 50,
+          "to": 182,
+          "origin": [-1109, 1142],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [79.2, 4.02, 135.58],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-1.glb",
+      "built": {
+        "key": "9f982e3e18a7f8e93bc032b8f2664c7fa9afbe396c111e6e600ea9f33ad0f1f7",
+        "triangles": [2260, 592, 104],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-1.glb",
+            "bytes": 75136,
+            "sha256": "6ae37c8490aac1eb446a2ab8877839cef75ebb6fe3f1d66279a91b3c607e009d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-2",
+          "from": 0,
+          "to": 250,
+          "origin": [-1080, 955],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [39.06, 2.97, 248.44],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-2.glb",
+      "built": {
+        "key": "1178cd15e0e327016f4db87d44cdfa1973a325deae486590addbfcdf2fa6ce80",
+        "triangles": [2792, 832, 128],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-2.glb",
+            "bytes": 89132,
+            "sha256": "b302cb57f91841f974588728d43c73b217b4d19ed235ff8e136cfeb5dcbd1e20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-3-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 0,
+          "to": 243.16,
+          "origin": [-1083, 708],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.77, 8.98, 243.53],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-3-1.glb",
+      "built": {
+        "key": "48fa9223d371fb41162ec3d1f7e30e4fa0bd45c850635817468d1f1f7c3975a0",
+        "triangles": [4132, 1048, 168],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-3-1.glb",
+            "bytes": 117000,
+            "sha256": "38449afb16fe82c387d4bbeaf5eb38d7510880fe34fb5681216db736036e71b7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-3-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 243.16,
+          "to": 486.31,
+          "origin": [-1079, 465],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [40.21, 12.02, 243.65],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-3-2.glb",
+      "built": {
+        "key": "af519edc2e549efa87475bbe81c4199e56160efa4c3599e3d26daa57b358fa1b",
+        "triangles": [4132, 1048, 168],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-3-2.glb",
+            "bytes": 115588,
+            "sha256": "96116865784d4d3180e227445c0a7763d494d7fad2fd784b9d6510de007b44e0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-3-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 486.31,
+          "to": 729.47,
+          "origin": [-1073, 222],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [42.71, 8.8, 245.34],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-3-3.glb",
+      "built": {
+        "key": "6ddd59f940b4595d33e4c3011501b295413ca25e90821f8fe6b56959a62f8998",
+        "triangles": [4132, 1048, 168],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-3-3.glb",
+            "bytes": 117528,
+            "sha256": "2de1a8a69a6f0c45e901ff67fdeb78f628941c6088f18824bc6026feb13a495f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-3-4",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 729.47,
+          "to": 972.62,
+          "origin": [-1042, -18],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [91.28, 5.46, 244.43],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-3-4.glb",
+      "built": {
+        "key": "354edb88262c9c242f9aac8a6351120396d64d885965dcb6f10494727ae2e1ef",
+        "triangles": [3880, 1058, 160],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-3-4.glb",
+            "bytes": 118800,
+            "sha256": "09c1a08bef8369e0136e249381353f8dc1abed917fefd384653567018ff751c6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-3-5",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 972.62,
+          "to": 1215.78,
+          "origin": [-941, -235],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [179.38, 11.59, 205.52],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-3-5.glb",
+      "built": {
+        "key": "670a6f2bedec5ec0cecd2238cbce374f752a4f04cae6edf505453a32248e4c90",
+        "triangles": [4132, 1048, 168],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-3-5.glb",
+            "bytes": 122648,
+            "sha256": "bf04f5758221e70360b4f23251bc610331a88c3e70652d41cbceee31d746e11b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-3-6",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 1215.78,
+          "to": 1458.94,
+          "origin": [-741, -361],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [244.41, 9.25, 86.98],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-3-6.glb",
+      "built": {
+        "key": "955438fe2e423a8e44fefc39d7adbc2a4d2a653c0d7d50baafec40aa117f4655",
+        "triangles": [4132, 1048, 168],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-3-6.glb",
+            "bytes": 123408,
+            "sha256": "81166f3dd549f4d5bbc3703c2b529aba766e2856fdccd5051cbcc7937f00eedf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-4",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-4",
+          "from": 0,
+          "to": 240,
+          "origin": [-500, -383],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [241.56, 5.51, 42.02],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-4.glb",
+      "built": {
+        "key": "42e015e4921d537ced617a52e2f66cce42ade5c74b42e71f1653b84ac9f03b26",
+        "triangles": [2512, 768, 120],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-4.glb",
+            "bytes": 81820,
+            "sha256": "25eb9b6310e4f00b4ae4e6c840d786c2f9a9f6479c3b03d2f601749f45072ede"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-5",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-5",
+          "from": 0,
+          "to": 210,
+          "origin": [-275, -381],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [210.33, 4.42, 37.18],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-5.glb",
+      "built": {
+        "key": "6de04acdbd2a566d972fcf829c01160372992aea7507b40845310e7cc625d23a",
+        "triangles": [3572, 944, 152],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-5.glb",
+            "bytes": 105416,
+            "sha256": "e27b41b00711cf32aac81b4ac579aea32947ea4d393b48cb5a7fd10564416fc4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-7",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-7",
+          "from": 0,
+          "to": 280,
+          "origin": [1040, -394],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [281.43, 10.38, 43.32],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-7.glb",
+      "built": {
+        "key": "229b71222802abe6d09c8baaef5827e8af7b9ea7e31b5b09db3484ed73052afc",
+        "triangles": [3276, 1018, 152],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-7.glb",
+            "bytes": 100580,
+            "sha256": "3f2f0049d6a6d51ee9a34f1d7f3ce168a2f9f299789d718ba2514dc60e93ee2e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-8",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-8",
+          "from": 0,
+          "to": 120,
+          "origin": [1240, -394],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [121.8, 1.93, 41.32],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-8.glb",
+      "built": {
+        "key": "0e83097c7ec38562e1b52fa01844445b9ad7a0eb213ca430dad7859bd2e1c03e",
+        "triangles": [2060, 556, 88],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-8.glb",
+            "bytes": 66972,
+            "sha256": "e31ac2b75a1d1e9ea8006031a6c744642a601b0cc36fd30467d6e945dbf77f90"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-bridge-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-bridge",
+          "from": 0,
+          "to": 212.5,
+          "origin": [156, -379],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [212.27, 5.6, 36.92],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-bridge-1.glb",
+      "built": {
+        "key": "5886e3a620d892fa55a9e0d657603b4fe07db6a99a1c2a530a6bffa6a049520d",
+        "triangles": [3632, 944, 152],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-bridge-1.glb",
+            "bytes": 101828,
+            "sha256": "e833f8ae7b9d66500301c10d2c6a8ee214334fa9e161085e51c6e3eca833af0c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-bridge-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-bridge",
+          "from": 212.5,
+          "to": 425,
+          "origin": [369, -377],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [34.27, 2.51, 35.5],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-bridge-2.glb",
+      "built": {
+        "key": "b369f8a8a1f3a1c9e692c87d8457ca138218f18eafa1d62d558cfa2566161c22",
+        "triangles": [604, 204, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-bridge-2.glb",
+            "bytes": 30080,
+            "sha256": "c3e3a1ea5c5854c5c6ef49289a9e6ed9d8ca715237fd06082ed6d4bfe37af250"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-bridge-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-bridge",
+          "from": 425,
+          "to": 637.5,
+          "origin": [581, -376],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [132.77, 7.91, 36.6],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-bridge-3.glb",
+      "built": {
+        "key": "6542f7f7887434fea1930d78e26f962bf9c4208e0d24165cc88557a7d335971d",
+        "triangles": [2260, 592, 104],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-bridge-3.glb",
+            "bytes": 71548,
+            "sha256": "c1ab725503c074afdaf29bd4d9cacba8ca7da35c86d53717ff6d17e20ba42c5f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-barrier-m4-bridge-4",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/barrier.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-bridge",
+          "from": 637.5,
+          "to": 850,
+          "origin": [794, -381],
+          "sides": [-1, 1],
+          "markers": true
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [157.2, 9.4, 40.65],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 2500 },
+        { "triangles": 500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/barrier-m4-bridge-4.glb",
+      "built": {
+        "key": "7595704ffb20739235896c3a632d95e4fe1de515f5fd917214d9cc386f3a9621",
+        "triangles": [2676, 732, 104],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/barrier-m4-bridge-4.glb",
+            "bytes": 81900,
+            "sha256": "f8dfdb2fb3260bf328e3fa140dbf30d36a0669d4e13640c03017def11e550be0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-24-east-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 1,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-24-east-1.glb",
+      "built": {
+        "key": "14e9d74696772fbf304d60ebd701dbd2943c0a611bac665f0cb9fd02952b7525",
+        "triangles": [48, 28, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-24-east-1.glb",
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-24-east-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 2,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-24-east-2.glb",
+      "built": {
+        "key": "f6d45c7f188ac620d000e5dc0de047c651276da04444cac57581ce61cb3c2b70",
+        "triangles": [50, 30, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-24-east-2.glb",
+            "bytes": 13176,
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-24-west-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 1,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-24-west-1.glb",
+      "built": {
+        "key": "b05efcbc6e48cc78ae83f5cf33c8707578eb6ae2afa077b27a2c4ae4c5a1bd09",
+        "triangles": [48, 28, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-24-west-1.glb",
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-24-west-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 2,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-24-west-2.glb",
+      "built": {
+        "key": "bf32c0c0aef5d1764a99615fc13543dbab1ce20e558d05254721fe3d6927a0b5",
+        "triangles": [50, 30, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-24-west-2.glb",
+            "bytes": 13176,
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-24-west-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 3,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.32, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-24-west-3.glb",
+      "built": {
+        "key": "3041b5afe2b272d17d8efe2d1f8504a62e937dab59e8d3f0f6981d030dd3945c",
+        "triangles": [52, 32, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-24-west-3.glb",
+            "bytes": 13272,
+            "sha256": "dac892862a94f6dfbf69fa4e942283b172fbdcfaff525041b2d8661ea73f2051"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-26-east-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 1,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-26-east-1.glb",
+      "built": {
+        "key": "05faeaa30adce98493fa46b8f294832f5f35592013bc644ecc2ec444cd6bd33f",
+        "triangles": [48, 28, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-26-east-1.glb",
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-26-east-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 2,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-26-east-2.glb",
+      "built": {
+        "key": "c82d25204d2d80b778e75301c31e7eadfe5c64f5ca17f4d98c9086c74b31a329",
+        "triangles": [50, 30, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-26-east-2.glb",
+            "bytes": 13176,
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-26-west-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 1,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-26-west-1.glb",
+      "built": {
+        "key": "946ec0af1543fdcb24b18d193c1278fd449d10d736495a369a6bc92761cec3d9",
+        "triangles": [48, 28, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-26-west-1.glb",
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-26-west-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 2,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-26-west-2.glb",
+      "built": {
+        "key": "8773c85747fd84a72497b3e985bc003998b8f2bdea1b71286a3d0b80163e18af",
+        "triangles": [50, 30, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-26-west-2.glb",
+            "bytes": 13176,
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-26-west-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 3,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.32, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-26-west-3.glb",
+      "built": {
+        "key": "ebd96d1406b1bc6f261b16132ef582697aa4c27f88516dacbb39fb5bbda58f07",
+        "triangles": [52, 32, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-26-west-3.glb",
+            "bytes": 13272,
+            "sha256": "dac892862a94f6dfbf69fa4e942283b172fbdcfaff525041b2d8661ea73f2051"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-28-north-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 1,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-28-north-1.glb",
+      "built": {
+        "key": "205272ddecb5540736f754c9b3883e88f4fbec84736dd185acadae9a30246a57",
+        "triangles": [48, 28, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-28-north-1.glb",
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-28-north-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 2,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-28-north-2.glb",
+      "built": {
+        "key": "259b295a421ea99762bec3a638179f85db6c25819a98ecef1a89046ac18c4a82",
+        "triangles": [50, 30, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-28-north-2.glb",
+            "bytes": 13176,
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-28-north-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 3,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.32, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-28-north-3.glb",
+      "built": {
+        "key": "5bc1d7f1be5bdd304c64b5c1d0ef18c2a27ad99bd691e64d3229871ea1cfa891",
+        "triangles": [52, 32, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-28-north-3.glb",
+            "bytes": 13272,
+            "sha256": "dac892862a94f6dfbf69fa4e942283b172fbdcfaff525041b2d8661ea73f2051"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-28-west-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 1,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-28-west-1.glb",
+      "built": {
+        "key": "439e67db9543d9feb67add40c308a0dabfa5e1362f29ee4456f3b576709c8031",
+        "triangles": [48, 28, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-28-west-1.glb",
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-bars-28-west-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 1.3,
+            "high": 1.9,
+            "colour": "blue",
+            "above": 0.42,
+            "rows": [
+              {
+                "bars": 2,
+                "size": 1.05
+              }
+            ]
+          },
+          "low": 0.9
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [1.3, 4, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/bars-28-west-2.glb",
+      "built": {
+        "key": "36f989b9eeb777c56bde0520fffb257b8dc42a2aa0940287b8e3abca5de985ad",
+        "triangles": [50, 30, 24],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/bars-28-west-2.glb",
+            "bytes": 13176,
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-board",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/edges.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "board"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [6, 11, 1.1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 4000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/board.glb",
+      "built": {
+        "key": "824bd32e8c06db4ea359a5968c3a5a37d4935368dcf7e55a71b18f9876bf8715",
+        "triangles": [2638, 2582, 64],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/board.glb",
+            "bytes": 56060,
+            "sha256": "3fad1411997f9e5cb7c94c2fdea7a03283a663981d38474d5c8d11478b65a869"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-church-street-north",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48 (M4)",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Caerdydd Cardiff",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": 90,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "B4237",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Pill",
+                "size": 0.32,
+                "gap": 0,
+                "x": -0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/church-street-north.glb",
+      "built": {
+        "key": "b5d535dee2b42d452abb567d90f87d88108ad086df2a9d8583cb18a7241b60e8",
+        "triangles": [794, 774, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/church-street-north.glb",
+            "bytes": 29136,
+            "sha256": "0a5b5274445db089274ab530fff22c49a46ac400a121e7332b82fe3788c1a32a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-church-street-south",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Pont y Ddinas City Bridge",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "B4237",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Pill",
+                "size": 0.32,
+                "gap": 0,
+                "x": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/church-street-south.glb",
+      "built": {
+        "key": "dc8e5951443faef85ab18f0f24f24b87935a256afc574dc5aeadeb9865381a3a",
+        "triangles": [846, 826, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/church-street-south.glb",
+            "bytes": 29496,
+            "sha256": "9c6d5276a9372622471f5925308579bd73b815552d10f4a28e87adaa71addb71"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-city-bridge",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/city_bridge.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "../../../../data/terrain/profiles.json"
+        ]
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [180.08, 43.68, 30.4],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 5000 },
+        { "triangles": 1200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/city-bridge.glb",
+      "built": {
+        "key": "717fd8f455d7a3d91f59ab68b3885e81dfe33f4f86ae798e015a226f2485a8f5",
+        "triangles": [9282, 2368, 756],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/city-bridge.glb",
+            "bytes": 281824,
+            "sha256": "f8327d32b39afcb8c4bd2ebb32e727b1004ebfc20a0badc201bcd195a7649f55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-city-bridge-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.6,
+            "high": 2.6,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "A48 (M4)",
+                "size": 0.4,
+                "yellow": true,
+                "gap": 0.28
+              },
+              {
+                "text": "Canol y ddinas",
+                "size": 0.34,
+                "gap": 0.119
+              },
+              {
+                "text": "City centre",
+                "size": 0.34,
+                "gap": 0.255
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.6, 5.3, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/city-bridge-east.glb",
+      "built": {
+        "key": "68278ec3014775d22d945609869c37f2a11f5ce475c0a10227acd587431fc61c",
+        "triangles": [759, 739, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/city-bridge-east.glb",
+            "bytes": 28604,
+            "sha256": "8e100d066d07a947d6b700172ac92661717279e365ac97e669e7713c3a029140"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-coldra",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 3.91,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "M4",
+                "size": 0.3,
+                "plate": 0.95,
+                "on": "blue",
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Llundain London",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "M4",
+                "size": 0.3,
+                "plate": 0.95,
+                "on": "blue",
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Caerdydd Cardiff",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": 0.35
+              },
+              {
+                "arrow": 45,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "B4237",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Mayday",
+                "size": 0.32,
+                "gap": 0,
+                "x": -0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 6.61, 0.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/coldra.glb",
+      "built": {
+        "key": "a145482f1d966012f06e78d7d4670c3a197024fbf8c29e8b8a7dccee22546f84",
+        "triangles": [1221, 1201, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/coldra.glb",
+            "bytes": 39644,
+            "sha256": "72e6d69340081ef510d8fdc9d8f8550f207eca21ed2af0fe54cc80d68198cf07"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-dragon",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/edges.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "dragon"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [20.2, 13.8, 16.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 5000 },
+        { "triangles": 2500 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/dragon.glb",
+      "built": {
+        "key": "0c044f5419c2a62542e7b35b88247b1868864afdad3cef2a177818477a7deaa4",
+        "triangles": [1032, 776, 122],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/dragon.glb",
+            "bytes": 54536,
+            "sha256": "baaecd216bb86a34222794fc952824f23ecca82047a9c131d19773ae4d273ff8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-ebbw-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 3.91,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48 (M4)",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Caerdydd Cardiff",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "B4239",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Duffryn",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": 0.35
+              },
+              {
+                "arrow": 90,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "B4237",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Y Gaer The Gaer",
+                "size": 0.32,
+                "gap": 0,
+                "x": -0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 6.61, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/ebbw-east.glb",
+      "built": {
+        "key": "eff900ea03d8a12151841ea1bf55f8b1dfaa362cb1b91c4133d5fbb143f09190",
+        "triangles": [1399, 1379, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/ebbw-east.glb",
+            "bytes": 39888,
+            "sha256": "7530f58291c32856336852007ce26cdf4a840174a0adb29c34c4cc9b788942c8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-ebbw-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 3.91,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Dociau Docks",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": 90,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "B4239",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Duffryn",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "B4237",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Y Gaer The Gaer",
+                "size": 0.32,
+                "gap": 0,
+                "x": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 6.61, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/ebbw-west.glb",
+      "built": {
+        "key": "5e85e0a183dbf845ffbbf88c0616618f8c115f021fca1f238eccab617d696234",
+        "triangles": [1199, 1179, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/ebbw-west.glb",
+            "bytes": 36688,
+            "sha256": "c1d47f11230031652f64230d72b4bb39da5e4b72f938f2bedde4fa4e6b983740"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fence-1",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/fence.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "barrier.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 640,
+          "to": 800,
+          "origin": [-1069, 110],
+          "sides": [-1]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [15.83, 10.68, 146.04],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fence-1.glb",
+      "built": {
+        "key": "35dc14b0c28da1fd694d23a55d377036bce18b54e7e0ff176b9131a3232db915",
+        "triangles": [3006, 930, 176],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fence-1.glb",
+            "bytes": 111732,
+            "sha256": "1a31359bce72384af2d4be4829d02ad464fb9da68bfe9f983be18785cc8cbdea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fence-2",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/fence.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "barrier.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 640,
+          "to": 860,
+          "origin": [-1065, 81],
+          "sides": [1]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [31.78, 10.98, 208.76],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fence-2.glb",
+      "built": {
+        "key": "ded92e37d38fa1b115a593dcdc2a8cbae3c8db5c470b03b95338b92ad211c313",
+        "triangles": [4090, 1252, 240],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fence-2.glb",
+            "bytes": 144084,
+            "sha256": "cee0d24acbaab84aeeceddb783870ffa1b0863850eb244f989408b59ced4ebdd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fence-3",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/fence.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "barrier.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-3",
+          "from": 960,
+          "to": 1130,
+          "origin": [-972, -197],
+          "sides": [1]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [90.7, 11.06, 130.8],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fence-3.glb",
+      "built": {
+        "key": "a291cec530cec75dcb98139f96ca5d51e24d0dfb3d16f98b8ec2ba775281248e",
+        "triangles": [3440, 1082, 204],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fence-3.glb",
+            "bytes": 130892,
+            "sha256": "5a924eb17317565c8efd1ced2df23dacf724ab1515945da058341569d455743a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fence-4",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/fence.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "barrier.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-4",
+          "from": 60,
+          "to": 240,
+          "origin": [-470, -383],
+          "sides": [1]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [150.62, 7.7, 4.27],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fence-4.glb",
+      "built": {
+        "key": "675fb1e2e97fd628ee63d59d4b1cd52eafabf5cbfdd5b18950479af6befd82dc",
+        "triangles": [1982, 606, 128],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fence-4.glb",
+            "bytes": 80544,
+            "sha256": "35db6f6037c122a83019115c12db7ec0c5302ff30f98f902ab78a34c03b00174"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fence-5",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/fence.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "barrier.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-5",
+          "from": 0,
+          "to": 190,
+          "origin": [-285, -381],
+          "sides": [1]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [186.11, 6.7, 1.98],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fence-5.glb",
+      "built": {
+        "key": "432c06837731e7491bfc421e451b75d2d68d5cc2d4bcaada086b921ac8b083e6",
+        "triangles": [3874, 1196, 232],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fence-5.glb",
+            "bytes": 130732,
+            "sha256": "51a85f2c6bcd6dcd89079d8a9ac2e738142afc9926cd8b59bc621290b7831608"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fence-6",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/fence.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "barrier.py",
+          "../../../../data/terrain/profiles.json",
+          "../../../../data/map/roads.json"
+        ],
+        "params": {
+          "road": "m4-bridge",
+          "from": 640,
+          "to": 830,
+          "origin": [785, -381],
+          "sides": [1]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [133.01, 11.63, 5.31],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3000 },
+        { "triangles": 400 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fence-6.glb",
+      "built": {
+        "key": "24a163d665a76add207c3220e7bd80264fe5c9d03bed0834ab6a35598a177f9a",
+        "triangles": [2758, 854, 176],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fence-6.glb",
+            "bytes": 102572,
+            "sha256": "6fd3f8fd2795a31a3333dc929ce582179e0699a9e87fa74e0120654fed06bb18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-fuel",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/edges.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "fuel"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [24.02, 6.8, 26.03],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 3500 },
+        { "triangles": 700 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/fuel.glb",
+      "built": {
+        "key": "b5dd9d31d485e9080d69e2d7f6706ac9efcf1dcd3a6a0368b7c4a2f8732623c3",
+        "triangles": [3261, 1388, 316],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/fuel.glb",
+            "bytes": 112832,
+            "sha256": "9c839de82520d6d302829ee6b4febb0133ee2d49031913f50acef820c0bc7777"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-24-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "front": [
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Llundain",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "London",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Bryste Bristol",
+                  "size": 0.36
+                }
+              ]
+            }
+          ],
+          "frontSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -9.9,
+              "50"
+            ]
+          ],
+          "back": [
+            {
+              "at": -12.7,
+              "wide": 6.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "24",
+                  "size": 0.5,
+                  "plate": 1.2,
+                  "x": -2.3499999999999996,
+                  "same": true
+                },
+                {
+                  "arrow": 45,
+                  "size": 0.75,
+                  "x": 2.55,
+                  "same": true
+                },
+                {
+                  "text": "A48",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Dinas Borthladd",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Port City",
+                  "size": 0.5,
+                  "gap": 0.375
+                }
+              ]
+            },
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Caerdydd",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Cardiff",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Abertawe Swansea",
+                  "size": 0.36
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 11.35, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-24-east.glb",
+      "built": {
+        "key": "59c766f0288023aff9876dea0e2ef165d7f23b0548cb3d49422e4e3f064332eb",
+        "triangles": [3586, 3054, 166],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-24-east.glb",
+            "bytes": 129972,
+            "sha256": "6a02df5db0bdba71da9444e8555712ed03c04fbfa5cf4ae740a42159034ec629"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-24-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "front": [
+            {
+              "at": -12.7,
+              "wide": 6.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "24",
+                  "size": 0.5,
+                  "plate": 1.2,
+                  "x": -2.3499999999999996,
+                  "same": true
+                },
+                {
+                  "arrow": 45,
+                  "size": 0.75,
+                  "x": 2.55,
+                  "same": true
+                },
+                {
+                  "text": "A48",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Dinas (Dwyrain)",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "City (East)",
+                  "size": 0.5,
+                  "gap": 0.375
+                }
+              ]
+            },
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Llundain",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "London",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Bryste Bristol",
+                  "size": 0.36
+                }
+              ]
+            }
+          ],
+          "backSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 11.35, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-24-west.glb",
+      "built": {
+        "key": "99b85c430d41a8e7a792fec254e50d0f299830f84cea669a6bfdeb0a0954926c",
+        "triangles": [2725, 2181, 164],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-24-west.glb",
+            "bytes": 98580,
+            "sha256": "1b3a4b23548a433d0b01907b64e753d30f3ed3445b4e36f34ea8ece60714d714"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-26-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "frontSignals": [
+            [
+              -12.6,
+              "x"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ],
+          "back": [
+            {
+              "at": -12.7,
+              "wide": 6.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "26",
+                  "size": 0.5,
+                  "plate": 1.2,
+                  "x": -2.3499999999999996,
+                  "same": true
+                },
+                {
+                  "arrow": 45,
+                  "size": 0.75,
+                  "x": 2.55,
+                  "same": true
+                },
+                {
+                  "text": "A4051",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Canol y ddinas",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "City centre",
+                  "size": 0.5,
+                  "gap": 0.375
+                }
+              ]
+            },
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Caerdydd",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Cardiff",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Abertawe Swansea",
+                  "size": 0.36
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 11.35, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-26-east.glb",
+      "built": {
+        "key": "07039674631dcaa94d25cf0899f554c91ef76f149ff00b81252eee4942e7f13f",
+        "triangles": [2994, 2466, 164],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-26-east.glb",
+            "bytes": 117356,
+            "sha256": "26666c7526e9f157c78ddd4e64c88a62390bd9bef7cc3c345245dfd60e87202b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-26-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "front": [
+            {
+              "at": -12.7,
+              "wide": 6.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "26",
+                  "size": 0.5,
+                  "plate": 1.2,
+                  "x": -2.3499999999999996,
+                  "same": true
+                },
+                {
+                  "arrow": 45,
+                  "size": 0.75,
+                  "x": 2.55,
+                  "same": true
+                },
+                {
+                  "text": "A4051",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Canol y ddinas",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "City centre",
+                  "size": 0.5,
+                  "gap": 0.375
+                }
+              ]
+            },
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Llundain",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "London",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Bryste Bristol",
+                  "size": 0.36
+                }
+              ]
+            }
+          ],
+          "backSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 11.35, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-26-west.glb",
+      "built": {
+        "key": "b4c74dab88511322b2bc01432e14fffa817a524ace5a7519938189087bd7f77c",
+        "triangles": [2772, 2228, 164],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-26-west.glb",
+            "bytes": 99356,
+            "sha256": "2d651bdae105225c66dbc967b52e63b3625ef74ab0c79f2aa35bec8ce9318e0c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-28-north",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "frontSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ],
+          "back": [
+            {
+              "at": -12.7,
+              "wide": 6.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "28",
+                  "size": 0.5,
+                  "plate": 1.2,
+                  "x": -2.3499999999999996,
+                  "same": true
+                },
+                {
+                  "arrow": 45,
+                  "size": 0.75,
+                  "x": 2.55,
+                  "same": true
+                },
+                {
+                  "text": "A48",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Dociau",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Docks",
+                  "size": 0.5,
+                  "gap": 0.375
+                }
+              ]
+            },
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Caerdydd",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Cardiff",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Abertawe Swansea",
+                  "size": 0.36
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 11.35, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-28-north.glb",
+      "built": {
+        "key": "c3fb54a75eaa0b8410325b2d2a1ab2b29ff0421f39ddbe7bed864e5e309262b7",
+        "triangles": [2789, 2245, 164],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-28-north.glb",
+            "bytes": 109472,
+            "sha256": "b6c540364642eff899fabfb66253524144b0ba41c6b0d4884092982d59fc5466"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-28-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "front": [
+            {
+              "at": -12.7,
+              "wide": 6.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "28",
+                  "size": 0.5,
+                  "plate": 1.2,
+                  "x": -2.3499999999999996,
+                  "same": true
+                },
+                {
+                  "arrow": 45,
+                  "size": 0.75,
+                  "x": 2.55,
+                  "same": true
+                },
+                {
+                  "text": "A48",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Dinas Borthladd",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Port City",
+                  "size": 0.5,
+                  "gap": 0.375
+                }
+              ]
+            },
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Llundain",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "London",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Bryste Bristol",
+                  "size": 0.36
+                }
+              ]
+            }
+          ],
+          "back": [
+            {
+              "at": -5.9,
+              "wide": 5.6,
+              "high": 3.7,
+              "colour": "blue",
+              "above": 0.42,
+              "rows": [
+                {
+                  "text": "M4",
+                  "size": 0.56,
+                  "gap": 0.26
+                },
+                {
+                  "text": "Caerdydd",
+                  "size": 0.5,
+                  "gap": 0.175
+                },
+                {
+                  "text": "Cardiff",
+                  "size": 0.5,
+                  "gap": 0.375
+                },
+                {
+                  "text": "Abertawe Swansea",
+                  "size": 0.36
+                }
+              ]
+            }
+          ],
+          "backSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -9.9,
+              "50"
+            ]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 11.35, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-28-west.glb",
+      "built": {
+        "key": "69cfb1ce329e0ac42b7cb2a590e1779e67a989f4398597dcaafd8baa5cdcf878",
+        "triangles": [3601, 3069, 166],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-28-west.glb",
+            "bytes": 132272,
+            "sha256": "e34a6d2e48616093ed41fbde126e03cd208aa6cd373e44ca53cb368ee6be7ef4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-usk",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "frontSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ],
+          "backSignals": [
+            [
+              -12.6,
+              "x"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 9.89, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-usk.glb",
+      "built": {
+        "key": "f764dcef2cb9a03ca0f8eba50ea627a78ceba956e1f4c51a29243d929b42dafb",
+        "triangles": [1615, 1007, 172],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-usk.glb",
+            "bytes": 72868,
+            "sha256": "a318cf3abbcbd0ac61b3d874863bdff67bfaad98ee6a46fadba88d4d81babb0b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-gantry-valley",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "gantry",
+          "frontSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ],
+          "backSignals": [
+            [
+              -12.6,
+              "50"
+            ],
+            [
+              -8.9,
+              "50"
+            ],
+            [
+              -5.2,
+              "50"
+            ]
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [38.4, 9.89, 2.2],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 14000 },
+        { "triangles": 8000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/gantry-valley.glb",
+      "built": {
+        "key": "4136506c3b223a76da0f3ad5ea31b57c44d234043a233b51ee75fea70ca19c8e",
+        "triangles": [1710, 1086, 172],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/gantry-valley.glb",
+            "bytes": 72936,
+            "sha256": "d6ae11f0632acd2d4f715790eecd6dda7d593c23a61d121eecb68ffe4e54688b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-m4-end-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/m4_end.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "boards.py",
+          "portal.py",
+          "../../../../data/terrain/profiles.json"
+        ],
+        "params": {
+          "road": "m4-8",
+          "end": "to",
+          "origin": [1350, -400],
+          "name": [
+            "TWNNEL PENHOW",
+            "PENHOW TUNNEL"
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [124.71, 36.38, 124.72],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 12000 },
+        { "triangles": 6000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/m4-end-east.glb",
+      "built": {
+        "key": "0eded628b5e82d87a0b0c8723ab9e9175bac80f77518bd8993c2751ab2cf98eb",
+        "triangles": [4257, 3349, 598],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/m4-end-east.glb",
+            "bytes": 238976,
+            "sha256": "dd553bc8dc5592984d36cb8e158eac5966707bd54cf22f4cab80ea4ecd5e88cb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-m4-end-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/m4_end.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "boards.py",
+          "portal.py",
+          "../../../../data/terrain/profiles.json"
+        ],
+        "params": {
+          "road": "m4-1",
+          "end": "from",
+          "origin": [-1150, 1250],
+          "name": [
+            "TWNNEL CLEPPA",
+            "CLEPPA TUNNEL"
+          ]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [162.29, 36, 140.84],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 12000 },
+        { "triangles": 6000 },
+        { "triangles": 2500 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/m4-end-west.glb",
+      "built": {
+        "key": "acac5ecb932a57740d4f6b3bcc524322518ab019363c016b4613c1de903455e0",
+        "triangles": [4203, 3295, 598],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/m4-end-west.glb",
+            "bytes": 237532,
+            "sha256": "ee6e046ce0ed696a6bfad1814e7853423895a529804a27099ee0b17f7d4ca33e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-maesglas-e-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48 (M4)",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Caerdydd Cardiff",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": 90,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A4042",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Canol y ddinas City centre",
+                "size": 0.32,
+                "gap": 0,
+                "x": -0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/maesglas-e-east.glb",
+      "built": {
+        "key": "ec5f2e9f894216b7414ac0257d5ee362913dd77552837f5e9574308d5170814f",
+        "triangles": [1299, 1279, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/maesglas-e-east.glb",
+            "bytes": 38036,
+            "sha256": "152f52c3d6c944db933dc7757075c8e35bc01375d51f10cac946b87f76e0047e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-maesglas-e-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Pont y Ddinas City Bridge",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "A4042",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Canol y ddinas City centre",
+                "size": 0.32,
+                "gap": 0,
+                "x": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/maesglas-e-west.glb",
+      "built": {
+        "key": "ca936a3a500309a225ef6ee0ebd01155d750b539d0082dd4a497c6ef64549991",
+        "triangles": [1351, 1331, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/maesglas-e-west.glb",
+            "bytes": 38656,
+            "sha256": "da28ead0cd4f68af1db67132acfbe138f0a580968882f4d76b227b7bec5c74ac"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-maesglas-w-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48 (M4)",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Caerdydd Cardiff",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "A4042",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Dociau Docks",
+                "size": 0.32,
+                "gap": 0,
+                "x": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/maesglas-w-east.glb",
+      "built": {
+        "key": "e3f87eb76716f5c15cb51bccbb63dbe161b9b1dbb8ceb8beffa3fe4bc464ae2b",
+        "triangles": [1032, 1012, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/maesglas-w-east.glb",
+            "bytes": 33608,
+            "sha256": "0aea33daf146ca4d28c7a50c1a17e0a605777896c30636eaf3dc606b07f12f7b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-maesglas-w-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Dociau Docks",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": 90,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A4042",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Porth y gorllewin West gate",
+                "size": 0.32,
+                "gap": 0,
+                "x": -0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/maesglas-w-west.glb",
+      "built": {
+        "key": "61d4f9e0b5d6a1bed872697b36a815beece02386b7af01e02a76db7d33b02bde",
+        "triangles": [1161, 1141, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/maesglas-w-west.glb",
+            "bytes": 36124,
+            "sha256": "f99cb04fc8c2f665396ee2edb641afb6242c3da5ff69e3490a4fe752a64047f8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-parade",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/edges.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "parade"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [89.8, 9.49, 56.66],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 9000 },
+        { "triangles": 4000 },
+        { "triangles": 900 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/parade.glb",
+      "built": {
+        "key": "c73d218af871ff1233fbcf546d86cab99de862976f982874e83dacfefae4858d",
+        "triangles": [4379, 2935, 603],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/parade.glb",
+            "bytes": 151448,
+            "sha256": "1a616c8588386c62e9904e08771a5ae2f9dc9393f0f4de933742de7c6479f0a3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-prices",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/edges.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "part": "prices"
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [3, 7.2, 1],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 3500 },
+        { "triangles": 2500 },
+        { "triangles": 60 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/prices.glb",
+      "built": {
+        "key": "8991b85b6e0d83b6d3c9d4cea91bea74dd3dceb8b5bc1beb3e3a26816dbca034",
+        "triangles": [2490, 2462, 26],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/prices.glb",
+            "bytes": 49568,
+            "sha256": "6eea58bf0861ce29a04a96971a60deccd27d3e6124f6b7e52134e4695be14161"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-ringland-way",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.4,
+            "high": 2.6,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "A48",
+                "size": 0.42,
+                "yellow": true,
+                "gap": 0.28
+              },
+              {
+                "text": "Dociau",
+                "size": 0.34,
+                "gap": 0.119
+              },
+              {
+                "text": "Docks",
+                "size": 0.34,
+                "gap": 0.255
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.4, 5.3, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/ringland-way.glb",
+      "built": {
+        "key": "076ddc3e1f4e9ac17c919e6e303f6f0781dec34af76dffdff2b733a76460b63e",
+        "triangles": [417, 397, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/ringland-way.glb",
+            "bytes": 22592,
+            "sha256": "79d623cc9c707aad160e5d9b0a82d6094501c77570153409ebeb5ba4ebef7896"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-river-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.8,
+            "high": 1.9,
+            "colour": "white",
+            "above": 0.38,
+            "rows": [
+              {
+                "text": "Afon Wysg",
+                "size": 0.48,
+                "gap": 0.16799999999999998
+              },
+              {
+                "text": "River Usk",
+                "size": 0.48,
+                "gap": 0.36
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.8, 4.6, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/river-east.glb",
+      "built": {
+        "key": "495615048db426069ce858ad6ef28dd8532c966ea4a1b2cea96d0149b1aa2bb2",
+        "triangles": [465, 445, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/river-east.glb",
+            "bytes": 21148,
+            "sha256": "a11d8cc85229dcd8c738b91bdfaa25eeb2db5227a34fb41fc97185865f868134"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-river-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.8,
+            "high": 1.9,
+            "colour": "white",
+            "above": 0.38,
+            "rows": [
+              {
+                "text": "Afon Wysg",
+                "size": 0.48,
+                "gap": 0.16799999999999998
+              },
+              {
+                "text": "River Usk",
+                "size": 0.48,
+                "gap": 0.36
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.8, 4.6, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/river-west.glb",
+      "built": {
+        "key": "fd4755707e648e6a858a286ff6ce516ac1a26b56313e71d41f7623f4d3dc4107",
+        "triangles": [465, 445, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/river-west.glb",
+            "bytes": 21148,
+            "sha256": "a11d8cc85229dcd8c738b91bdfaa25eeb2db5227a34fb41fc97185865f868134"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-sight-house",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.4,
+            "high": 1.75,
+            "colour": "brown",
+            "above": 0.36,
+            "rows": [
+              {
+                "arrow": 45,
+                "size": 0.62,
+                "x": 1.7000000000000002,
+                "same": true
+              },
+              {
+                "text": "Tŷ Treadagain",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Treadagain House",
+                "size": 0.36,
+                "gap": 0.27
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.4, 4.45, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/sight-house.glb",
+      "built": {
+        "key": "d79aac401d0d51fcd7d4bb81bb6aff9951ff381c6e13a597edf8244ac3c3e785",
+        "triangles": [849, 829, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/sight-house.glb",
+            "bytes": 27652,
+            "sha256": "8d672ec3c21adbc6e8e155f75d9e91a33d6545f7447928cd23d60787e80f2ab0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-sight-manor",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.4,
+            "high": 1.75,
+            "colour": "brown",
+            "above": 0.36,
+            "rows": [
+              {
+                "arrow": 45,
+                "size": 0.62,
+                "x": 1.7000000000000002,
+                "same": true
+              },
+              {
+                "text": "Gaelic Manor",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Golff  Golf",
+                "size": 0.36,
+                "gap": 0.27
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.4, 4.45, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/sight-manor.glb",
+      "built": {
+        "key": "75708e4fe9c49e63a3553e2b086fe430fe88915997b57b2b8e05c56a1033e21d",
+        "triangles": [528, 508, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/sight-manor.glb",
+            "bytes": 21720,
+            "sha256": "74880ba5d3f45a6f5151a6043fbd9d563d13852c0855139985b8f5e308e5d3b2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-soon-24",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.6,
+            "high": 2.9,
+            "colour": "blue",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Cyffordd  Junction",
+                "size": 0.32,
+                "gap": 0.4
+              },
+              {
+                "text": "24",
+                "size": 0.52,
+                "plate": 1.3,
+                "gap": 0.42
+              },
+              {
+                "text": "¼ m",
+                "size": 0.4
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.6, 5.6, 0.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/soon-24.glb",
+      "built": {
+        "key": "b65ca21ac592756c149f1ce45add73f0b3cb117434c421a3b09ab5e81f145916",
+        "triangles": [524, 504, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/soon-24.glb",
+            "bytes": 24728,
+            "sha256": "26b5d140d5ba94c054ac50cdb4eeec48e52500ae0e6ceeab5a041d40bd1ceac9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-soon-26",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.6,
+            "high": 2.9,
+            "colour": "blue",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Cyffordd  Junction",
+                "size": 0.32,
+                "gap": 0.4
+              },
+              {
+                "text": "26",
+                "size": 0.52,
+                "plate": 1.3,
+                "gap": 0.42
+              },
+              {
+                "text": "½ m",
+                "size": 0.4
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.6, 5.6, 0.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/soon-26.glb",
+      "built": {
+        "key": "2b24d34c5f42cfb4f4d900c5795268f4cf10a841697e52352a85b4a3fbd96bda",
+        "triangles": [548, 528, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/soon-26.glb",
+            "bytes": 24964,
+            "sha256": "5ad823da73f52e6d8f6e09975579d5a371139aa7bd1ad8c69d6055435d687ae0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-soon-28",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.6,
+            "high": 2.9,
+            "colour": "blue",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Cyffordd  Junction",
+                "size": 0.32,
+                "gap": 0.4
+              },
+              {
+                "text": "28",
+                "size": 0.52,
+                "plate": 1.3,
+                "gap": 0.42
+              },
+              {
+                "text": "½ m",
+                "size": 0.4
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.6, 5.6, 0.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/soon-28.glb",
+      "built": {
+        "key": "a08cd5b1041cfc29a3861161735318ad6934f20fb8763533a197228f36e72e57",
+        "triangles": [547, 527, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/soon-28.glb",
+            "bytes": 25176,
+            "sha256": "367b281b11b612b10832a7cf7801305365881ac0f16ec5129e9cf17be0f7a745"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-spytty-north",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A48",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Dociau Docks",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "A4810",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Gwaith dur Steelworks",
+                "size": 0.32,
+                "gap": 0,
+                "x": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/spytty-north.glb",
+      "built": {
+        "key": "d6af736db915d29e71e194b31882293c6d4dbadfd0466d11b7f424436c35aa7e",
+        "triangles": [1036, 1016, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/spytty-north.glb",
+            "bytes": 33800,
+            "sha256": "7867f4c00fe87203bc9ac41b044787fdbf01f2f9e152712ae101ace81d512770"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-spytty-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "A48 (M4)",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Llundain London",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": 0.35
+              },
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "A4810",
+                "size": 0.32,
+                "yellow": true,
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Gwaith dur Steelworks",
+                "size": 0.32,
+                "gap": 0,
+                "x": -0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/spytty-west.glb",
+      "built": {
+        "key": "b63369b8cbc1e2afba9ed9f6a7f25076b7b74824199d2c25b8f60ac58947ec6c",
+        "triangles": [1111, 1091, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/spytty-west.glb",
+            "bytes": 35460,
+            "sha256": "b0a4a37ba56d03fd01f31c39121434f70a3cef9d2777b887d97f984a56d33407"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-tredegar-park",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.4,
+            "high": 2.79,
+            "colour": "green",
+            "above": 0.4,
+            "rows": [
+              {
+                "arrow": 0,
+                "size": 0.6,
+                "x": 2.15,
+                "same": true
+              },
+              {
+                "text": "M4",
+                "size": 0.3,
+                "plate": 0.95,
+                "on": "blue",
+                "x": -0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Llundain London",
+                "size": 0.32,
+                "gap": 0.34,
+                "x": -0.35
+              },
+              {
+                "arrow": -90,
+                "size": 0.6,
+                "x": -2.15,
+                "same": true
+              },
+              {
+                "text": "A48",
+                "size": 0.32,
+                "yellow": true,
+                "x": 0.35,
+                "gap": 0.16
+              },
+              {
+                "text": "Treadagain",
+                "size": 0.32,
+                "gap": 0,
+                "x": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.4, 5.49, 0.33],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/tredegar-park.glb",
+      "built": {
+        "key": "c860a6c34799c2fa937ad8e5852917d0f320a1f888d2c53630d1dd6f6349ae0f",
+        "triangles": [800, 780, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/tredegar-park.glb",
+            "bytes": 31620,
+            "sha256": "f7b5d3ff6bc78becae545def81183e16f7ad6f54ee01eea31856e099d9305378"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-tunnel",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/tunnel.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py",
+          "boards.py",
+          "portal.py",
+          "../../../../data/terrain/profiles.json"
+        ],
+        "params": {
+          "origin": [-60, -381]
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [210.52, 14.57, 50.09],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 40000 },
+        { "triangles": 14000 },
+        { "triangles": 5000 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/tunnel.glb",
+      "built": {
+        "key": "552d68233064e95bf3beee832ee4e5287d02d14f17016164a5782d2c6710bbc8",
+        "triangles": [13970, 8438, 2200],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/tunnel.glb",
+            "bytes": 519208,
+            "sha256": "aab3924eaf8bd0ca424a4fd940337634020acf9b1e93599bae7580dcf3ba40bd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-tunnel-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.4,
+            "high": 2.5,
+            "colour": "blue",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Twnelau Tagfa",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Gridlock Tunnels",
+                "size": 0.36,
+                "gap": 0.27
+              },
+              {
+                "text": "Goleuadau  Use headlights",
+                "size": 0.22
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.4, 5.2, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/tunnel-east.glb",
+      "built": {
+        "key": "e9b6671cb76040c868e266a0b40a190eddd0c7688f9e44b279363fa45fa0bb56",
+        "triangles": [1348, 1328, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/tunnel-east.glb",
+            "bytes": 36560,
+            "sha256": "62d6c424282688d32398799360a378ea72465ef99706aa81f392e1b2df36b0b2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-tunnel-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 4.4,
+            "high": 2.5,
+            "colour": "blue",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Twnelau Tagfa",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Gridlock Tunnels",
+                "size": 0.36,
+                "gap": 0.27
+              },
+              {
+                "text": "Goleuadau  Use headlights",
+                "size": 0.22
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [4.4, 5.2, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/tunnel-west.glb",
+      "built": {
+        "key": "c71dfe32a3f410d6016ab30298111d9d90fa8395d66a4261a7e0f032d5bb33d1",
+        "triangles": [1348, 1328, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/tunnel-west.glb",
+            "bytes": 36560,
+            "sha256": "62d6c424282688d32398799360a378ea72465ef99706aa81f392e1b2df36b0b2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-velodrome",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 3.8,
+            "high": 1.75,
+            "colour": "brown",
+            "above": 0.36,
+            "rows": [
+              {
+                "arrow": -90,
+                "size": 0.62,
+                "x": 1.4,
+                "same": true
+              },
+              {
+                "text": "Felodrom",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Velodrome",
+                "size": 0.36,
+                "gap": 0.27
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [3.8, 4.45, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/velodrome.glb",
+      "built": {
+        "key": "ccd4cb2222bd7b2fe5c05947572b04d96eea501f6ad2b5d4bda7e9797723b835",
+        "triangles": [448, 428, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/velodrome.glb",
+            "bytes": 20548,
+            "sha256": "caefc9776bb56f853a3e7fc99f664dba27411f3703c393c9bfc27c57bc3bee58"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-welcome-east",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.2,
+            "high": 2.3,
+            "colour": "white",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Croeso i Ddinas Borthladd",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Welcome to Port City",
+                "size": 0.36,
+                "gap": 0.27
+              },
+              {
+                "text": "Gyrrwch yn ofalus  Please drive carefully",
+                "size": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.2, 5, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/welcome-east.glb",
+      "built": {
+        "key": "553aeb9d994cb43c23efcf414de4730b4d6e910174379d6cb70794a5474065ae",
+        "triangles": [1863, 1843, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/welcome-east.glb",
+            "bytes": 45032,
+            "sha256": "f451b39a7fde2aa24263a2314543c52524f6ab52b37a486a4cd48d8ea56d0dae"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-welcome-west",
+      "kind": "model",
+      "source": {
+        "type": "blender",
+        "script": "tools/blender/landmarks/ring/boards.py",
+        "modules": [
+          "../parts.py",
+          "../letters.py",
+          "shared.py"
+        ],
+        "params": {
+          "kind": "post",
+          "board": {
+            "wide": 5.2,
+            "high": 2.3,
+            "colour": "white",
+            "above": 0.4,
+            "rows": [
+              {
+                "text": "Croeso i Ddinas Borthladd",
+                "size": 0.36,
+                "gap": 0.126
+              },
+              {
+                "text": "Welcome to Port City",
+                "size": 0.36,
+                "gap": 0.27
+              },
+              {
+                "text": "Gyrrwch yn ofalus  Please drive carefully",
+                "size": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "licence": "original",
+      "author": "GTA Newport",
+      "size": [5.2, 5, 0.3],
+      "origin": "free",
+      "keepUvs": true,
+      "lods": [
+        { "triangles": 6000 },
+        { "triangles": 5000 },
+        { "triangles": 200 }
+      ],
+      "collider": "mesh",
+      "textures": { "max": 1024 },
+      "output": "assets/landmarks/ring/welcome-west.glb",
+      "built": {
+        "key": "c497658480ec1b26cee413656c53be3f1850b2050169d43a18d00ccef07ad66a",
+        "triangles": [1863, 1843, 34],
+        "files": [
+          {
+            "path": "assets/landmarks/ring/welcome-west.glb",
+            "bytes": 45032,
+            "sha256": "f451b39a7fde2aa24263a2314543c52524f6ab52b37a486a4cd48d8ea56d0dae"
+          }
+        ]
+      }
+    }
+  ]
+}
