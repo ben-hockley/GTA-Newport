@@ -65,6 +65,42 @@ export const VIEWS: readonly View[] = [
       { hours: 19.4, weather: 'clear', then: 'brokenCloud' },
     ],
   },
+  {
+    name: 'buyers-walk',
+    from: { eye: [79, 4.4, 340], target: [60, 9.6, 348] },
+    to: { eye: [78.6, 4.4, 337.5], target: [59.6, 9.6, 346] },
+    fov: 66,
+    player: [94.2, 2, 340],
+    conditions: [
+      { hours: 9.5, weather: 'brokenCloud', then: 'clear' },
+      { hours: 20.8, weather: 'heavyRain', then: 'drizzle' },
+      { hours: 13, weather: 'overcast', then: 'brokenCloud' },
+    ],
+  },
+  {
+    name: 'station',
+    from: { eye: [-143, 7.4, -38], target: [-176, 13, -52] },
+    to: { eye: [-147, 7.5, -39], target: [-180, 13.1, -53] },
+    fov: 60,
+    player: [-126.5, 6, -26.5],
+    conditions: [
+      { hours: 17, weather: 'brokenCloud', then: 'clear' },
+      { hours: 8, weather: 'fog', then: 'overcast' },
+      { hours: 18.6, weather: 'heavyRain', then: 'drizzle' },
+    ],
+  },
+  {
+    name: 'park-pavilion',
+    from: { eye: [-336, 29.3, 732], target: [-368, 36, 700] },
+    to: { eye: [-339, 29.3, 729], target: [-371, 36, 697] },
+    fov: 54,
+    player: [-319, 28.3, 730],
+    conditions: [
+      { hours: 7.5, weather: 'clear', then: 'brokenCloud' },
+      { hours: 18.5, weather: 'clear', then: 'brokenCloud' },
+      { hours: 11.5, weather: 'overcast', then: 'drizzle' },
+    ],
+  },
 ];
 
 /** The turn after `turn`s: which view, and in which conditions. Every round has another weather for each place. */
