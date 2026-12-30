@@ -39,6 +39,11 @@ export function powerAt(health: number): number {
   return 0.35 + (0.65 * (health - STAGES.burns)) / (STAGES.smokes - STAGES.burns);
 }
 
+/** Share of the pull of bent wheels that is felt: none until it smokes, and all of it once the engine fails. */
+export function pullAt(health: number): number {
+  return clamp((STAGES.smokes - health) / (STAGES.smokes - STAGES.fails), 0, 1);
+}
+
 /** What multiplies each kind of harm that is meant for people. */
 export const HARSH = { bullet: 0.9, engine: 1.6, melee: 0.35, fire: 3.5, explosion: 7 } as const;
 

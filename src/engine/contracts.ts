@@ -233,7 +233,18 @@ export type MapMarkerKind =
   | 'weapons'
   | 'garage'
   | 'safehouse'
-  | 'activity';
+  | 'activity'
+  /** A stunt jump, a street race and a time trial. */
+  | 'jump'
+  | 'race'
+  | 'trial'
+  /** Where a shift as a taxi driver or a vigilante can begin. */
+  | 'taxi'
+  | 'vigilante'
+  | 'respray';
+
+/** The best that the player has done at an activity. */
+export type Medal = 'none' | 'bronze' | 'silver' | 'gold';
 
 /** Shows an entity on the minimap and the pause map for as long as it is attached. */
 export interface MapMarker {
@@ -242,6 +253,8 @@ export interface MapMarker {
   readonly label: string;
   /** One or two short sentences on what the player can do there. The pause map shows them. Leave it out for whatever moves. */
   readonly description?: string;
+  /** Colours the marker of an activity that has medals. Leave it out for anything else. Read every frame, so it may change. */
+  readonly medal?: Medal;
   /** Read every frame, so it may move. */
   readonly position: Readonly<Vec3>;
 }
