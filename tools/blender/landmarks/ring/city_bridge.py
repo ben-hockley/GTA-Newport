@@ -114,7 +114,8 @@ def deck(m: Model, b: Bridge) -> None:
         if m.near:
             for x in steps(-RAILS, RAILS, 2.5):
                 y = b.deck(x)
-                m.box(ZINC, x - 0.05, x + 0.05, y + 1.2, y + 1.7, *sorted((side * (EDGE - 0.22), side * (EDGE - 0.12))), skip="b")
+                # They start inside the concrete, whose top does not follow the road exactly.
+                m.box(ZINC, x - 0.05, x + 0.05, y + 0.7, y + 1.7, *sorted((side * (EDGE - 0.22), side * (EDGE - 0.12))), skip="b")
             for x in steps(-HALF + 3, HALF - 3, 3):
                 y = b.deck(x)
                 m.box(JOINT, x - 0.04, x + 0.04, y - 2.3, y + 0.2, *sorted((side * (EDGE + 0.9), side * (EDGE + 1.02))), skip="tb")

@@ -2068,13 +2068,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/city-bridge.glb",
       "built": {
-        "key": "71ec3b7d01877812d63b8c2ff87909e8403e65a6f05d9f6978876de6744d8a57",
+        "key": "717fd8f455d7a3d91f59ab68b3885e81dfe33f4f86ae798e015a226f2485a8f5",
         "triangles": [9282, 2368, 756],
         "files": [
           {
             "path": "assets/landmarks/ring/city-bridge.glb",
-            "bytes": 280892,
-            "sha256": "f6eb421e586f764f8ab774d0ca988db17f09ab5f606d0db99bd6335eb450cc6d"
+            "bytes": 281824,
+            "sha256": "f8327d32b39afcb8c4bd2ebb32e727b1004ebfc20a0badc201bcd195a7649f55"
           }
         ]
       }
