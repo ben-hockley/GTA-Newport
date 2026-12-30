@@ -101,8 +101,9 @@ class Vigilante implements System {
       this.#rest = REST;
     } else if (hunt.left <= 0) this.#finish('They got away.');
     else if ((this.#look -= dt) <= 0 || caught > 0) {
-      this.#look = AGAIN;
       const to = hunt.nearest(at);
+      // They may still be on their way.
+      this.#look = to ? AGAIN : 0;
       this.#lead?.();
       this.#lead = to && guidance.lead(to);
     }

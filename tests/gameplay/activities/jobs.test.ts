@@ -160,6 +160,9 @@ describe('the vigilante', () => {
     const car = await open('police-car');
     await hold();
     expect(await town.run(8, () => marked('enemy').length === 1)).toBeLessThan(8);
+    // The map shows the way to them at once.
+    town.step();
+    expect(guidance.goal).toBeDefined();
     const [suspect] = marked('enemy').map((entity) => vehicles.of(entity));
     if (!suspect) throw new Error('There is no suspect');
     const from = { ...suspect.position };
