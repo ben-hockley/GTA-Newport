@@ -6,6 +6,7 @@ import { DEFAULT_BINDINGS } from './input/bindings.ts';
 import { Input } from './input/input.ts';
 import { clampFrame, FIXED_STEP, FixedLoop } from './loop.ts';
 import { menus } from './menus.ts';
+import { pace } from './pace.ts';
 import { createPhysicsWorld } from './physics.ts';
 import { SystemOrder, type SystemDefinition } from './registry.ts';
 import { scratch } from './scratch.ts';
@@ -110,11 +111,12 @@ export class Game {
   /** Runs one frame. `time` is the clock in milliseconds; the first call only sets it. */
   frame(time: number): void {
     const began = performance.now();
-    const dt = clampFrame((time - (this.#lastTime ?? time)) / 1000);
+    const real = clampFrame((time - (this.#lastTime ?? time)) / 1000);
+    const dt = real * pace.scale;
     this.#lastTime = time;
     for (const { timing } of this.#running) timing.ms = 0;
 
-    this.input.beginFrame(dt);
+    this.input.beginFrame(real);
     if (this.state.simulating) this.#loop.advance(dt, this.#step);
     // Also after a step that paused the game.
     if (!this.state.simulating) this.input.skipSteps();

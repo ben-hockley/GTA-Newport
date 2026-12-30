@@ -184,7 +184,7 @@ Edit only what your issue owns. A row for a subfolder takes priority over a row 
 | #50 | `data/districts/tredegar/`, `assets/landmarks/tredegar/` |
 | #51 | `src/world/rail/`, `assets/rail/` |
 | #52 | `data/lighting/` |
-| #53 | `src/gameplay/activities/`, `data/activities/` |
+| #53 | `src/gameplay/activities/`, `data/activities/`, `tools/activities/`, `docs/activities.md` |
 | #54 | cross-cutting, coordinated through this issue |
 | #55 | `tools/bot/` |
 | #56 | `src/ui/title/`, `README.md` |
