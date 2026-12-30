@@ -1,0 +1,22 @@
+.notice {
+  position: fixed;
+  top: 11vh;
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: 60vw;
+  color: #f6f4ec;
+  font: 500 calc(clamp(17px, 2.3vh, 50px) * var(--text-scale, 1)) / 1.25 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  -webkit-text-stroke: 0.24em #11161a;
+  paint-order: stroke fill;
+  translate: -50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.notice-shown { opacity: 1; transition-duration: 0.1s; }
+.notice p { margin: 0; }
+.notice .notice-about { color: #f0a30a; font-size: 1.15em; font-weight: 600; }
+.notice .notice-title { font-size: 2.9em; font-weight: 600; line-height: 1.05; -webkit-text-stroke-width: 0.12em; }

@@ -191,7 +191,8 @@
 .ui-pause .ui-places button:focus-visible { outline-offset: -3px; }
 
 .ui-panel section { max-width: 46em; margin-bottom: 2em; }
-.ui-panel-stats section { max-width: 26em; }
+.ui-panel-stats:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(22em, 26em)); gap: 0 3em; align-items: start; }
+.ui-panel-stats p { margin-bottom: 0.7em; }
 .ui-setting { display: grid; grid-template-columns: 14em 14em 4em; gap: 1.5em; align-items: center; padding: 0.5em 0; font-size: 1.1em; }
 .ui-setting input { accent-color: var(--amber); }
 .ui-setting input[type='range'] { width: 100%; }

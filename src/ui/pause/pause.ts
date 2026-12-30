@@ -1,5 +1,6 @@
 import type { InputState } from '../../engine/contracts.ts';
 import { clampFrame } from '../../engine/loop.ts';
+import { type RecordSection, records } from '../../engine/records.ts';
 import { add } from '../dom.ts';
 import type { Guide } from '../nav/guide.ts';
 import { buildControls } from './controls.ts';
@@ -171,13 +172,18 @@ export class PauseScreen {
   #fillStats(): void {
     const panel = this.#panel('Stats');
     panel.replaceChildren();
-    const section = add(panel, 'section');
-    add(section, 'h2', '', 'This game');
-    const table = add(section, 'table', 'ui-table');
-    for (const [label, value] of this.#stats.rows()) {
-      const row = add(table, 'tr');
-      add(row, 'td', '', label);
-      add(row, 'td', 'ui-value', value);
-    }
+    const show = ({ title, text, rows }: RecordSection): void => {
+      const section = add(panel, 'section');
+      add(section, 'h2', '', title);
+      if (text !== undefined) add(section, 'p', '', text);
+      const table = add(section, 'table', 'ui-table');
+      for (const [label, value] of rows) {
+        const row = add(table, 'tr');
+        add(row, 'td', '', label);
+        add(row, 'td', 'ui-value', value);
+      }
+    };
+    show({ title: 'This game', rows: this.#stats.rows() });
+    records.sections().forEach(show);
   }
 }
