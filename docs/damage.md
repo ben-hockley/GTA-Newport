@@ -31,12 +31,12 @@ world.events.emit('explosion', { position, radius: 8, damage: 320, source });
 
 | Health | What it does |
 | --- | --- |
-| Below 450 | Light smoke, and less power |
-| Below 250 | Dark smoke, and the engine cuts out now and then |
+| Below 450 | Light smoke, and less power. A bent front starts to pull to its side, and deep dents burst tyres |
+| Below 250 | Dark smoke, and the engine cuts out now and then. A bent front pulls at its full strength |
 | Below 100 | Fire under the bonnet. It takes 14 points a second, so there are about 7 seconds to get away |
 | 0 | It explodes. If another explosion did this, a moment passes first, so that a chain goes from car to car |
 
-A crash alone never blows a car up at once: the worst leaves it on fire. Burst tyres drag, slide and pull to their side, and a bent front pulls as well.
+A crash alone never blows a car up at once: the worst leaves it on fire. Burst tyres drag, slide and pull to their side. Above 450 a car drives straight however bent it is, unless a bullet has burst a tyre.
 
 ## How dents work
 
