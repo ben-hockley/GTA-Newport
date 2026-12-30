@@ -31,6 +31,16 @@ test('a place can be the destination, and something that moves only has a name',
   expect(police).toMatchObject({ name: 'Police', description: undefined, about: 'Police', fixed: false });
 });
 
+test('an activity says its medal in words too', () => {
+  const [none, silver] = targetsOf([], [
+    { kind: 'jump', label: 'A jump', medal: 'none', position },
+    { kind: 'race', label: 'A race', medal: 'silver', position },
+  ]);
+  expect(none).toMatchObject({ medal: 'none', fixed: true });
+  expect(none?.about).toMatch(/^Stunt jump.* · No medal yet$/);
+  expect(silver?.about).toMatch(/^Street race.* · Silver medal$/);
+});
+
 test('of markers that overlap, the closest counts', () => {
   const targets = targetsOf([], [
     { kind: 'garage', label: 'Near', position },

@@ -1,4 +1,4 @@
-import type { MapMarkerKind } from '../../engine/contracts.ts';
+import type { MapMarkerKind, Medal } from '../../engine/contracts.ts';
 
 /** Map markers. Each kind has its own shape as well as its own colour. */
 export type MarkerKind = MapMarkerKind | 'player' | 'waypoint' | 'landmark';
@@ -8,12 +8,27 @@ interface Style {
   readonly colour: string;
   /** SVG path data in a box from -10 to 10. */
   readonly shape: string;
+  /** Drawn over it in the colour of the outline. */
+  readonly detail?: string;
   /** Times the usual size, for shapes with small parts. */
   readonly scale?: number;
 }
 
 const STAR = 'M0-9.5 2.6-3.2 9.5-2.6 4.2 1.9 5.9 8.5 0 5-5.9 8.5-4.2 1.9-9.5-2.6-2.6-3.2Z';
 const GARAGE = 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z';
+
+/** For the kinds whose colour is their medal, where there is none to show, as in the key. */
+const NEUTRAL = '#f6f4ec';
+/** Every other square of the flag, four by three, which waves as its edge does. */
+const CHECKS = 'M-7-10.3C-5.6-10.9-4.2-10.9-2.8-10.7L-2.8-5.9C-4.2-6.1-5.6-6.1-7-5.5ZM1.5-9.6C2.9-9.2 4.3-8.9 5.8-8.9L5.8-4.1C4.3-4.1 2.9-4.4 1.5-4.8ZM-2.8-5.9C-1.4-5.7 0-5.3 1.5-4.8L1.5-.8C0-1.3-1.4-1.7-2.8-1.9ZM5.8-4.1C7.2-4.1 8.8-4.5 10.8-5.2L10.8-1.2C8.6-.5 7.2-.1 5.8-.1ZM-7-1.5C-5.6-2.1-4.2-2.1-2.8-1.9L-2.8 2.9C-4.2 2.7-5.6 2.7-7 3.3ZM1.5-.8C2.9-.4 4.3-.1 5.8-.1L5.8 4.7C4.3 4.7 2.9 4.4 1.5 4Z';
+
+/** Silver is far lighter than no medal, so that they differ without their hue too. */
+export const MEDALS: Readonly<Record<Medal, { readonly label: string; readonly colour: string }>> = {
+  none: { label: 'No medal yet', colour: '#858d91' },
+  bronze: { label: 'Bronze medal', colour: '#d58645' },
+  silver: { label: 'Silver medal', colour: '#c3d2e0' },
+  gold: { label: 'Gold medal', colour: '#ffcf33' },
+};
 
 const STYLES: Readonly<Record<MarkerKind, Style>> = {
   player: { label: 'You', colour: '#ffffff', shape: 'M0-10 7.5 9 0 5-7.5 9Z' },
@@ -41,10 +56,26 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
   garage: { label: 'Garage', colour: '#cc9fd0', shape: GARAGE },
   safehouse: { label: 'Safehouse', colour: '#3fc79a', shape: 'M0-9 9 0 6 0 6 8-6 8-6 0-9 0Z' },
   activity: { label: 'Activity', colour: '#f0e442', shape: STAR },
-  // TODO-ART: shapes of their own, in #218.
-  jump: { label: 'Stunt jump', colour: '#f0e442', shape: STAR },
-  race: { label: 'Street race', colour: '#f0e442', shape: STAR },
-  trial: { label: 'Time trial', colour: '#f0e442', shape: STAR },
+  jump: {
+    label: 'Stunt jump',
+    colour: NEUTRAL,
+    shape: 'M-10 7C-3 6.4 4 3.4 9.5-3L10-3 10 9.5-10 9.5ZM-10-2.4C-6.5-7.2-2-9.4 2-9.4L2-12 8.5-7.8 2-3.6 2-6.4C-1.6-6.4-5-4.8-7.6-1.2Z',
+    scale: 1.4,
+  },
+  race: {
+    label: 'Street race',
+    colour: NEUTRAL,
+    shape: 'M-9.5-9.5-7-9.5C-2-11.5 3-6.5 10-9L10 3C3 5.5-2 .5-7 2.5L-7 10-9.5 10Z',
+    detail: CHECKS,
+    scale: 1.4,
+  },
+  trial: {
+    label: 'Time trial',
+    colour: NEUTRAL,
+    shape: 'M-3-10.5 3-10.5 3-8 1.5-8 1.5-5.9A8 8 0 0 1 5-4.4L6.5-6.2 8.5-4.4 6.9-2.4A8 8 0 1 1-1.5-5.9L-1.5-8-3-8Z',
+    detail: 'M-1.2-3 1.2-3 1.2 1.2 4.5 3.8 3 5.7-1.2 2.6Z',
+    scale: 1.4,
+  },
   // TODO-ART: shapes of their own, in #219.
   taxi: { label: 'Taxi', colour: '#f0e442', shape: STAR },
   vigilante: { label: 'Vigilante', colour: '#f0e442', shape: STAR },
@@ -52,7 +83,16 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
   respray: { label: 'Respray', colour: '#cc9fd0', shape: GARAGE },
 };
 
-const paths = new Map<MarkerKind, Path2D>();
+const paths = new Map<string, Path2D>();
+
+function pathOf(shape: string): Path2D {
+  let path = paths.get(shape);
+  if (!path) {
+    path = new Path2D(shape);
+    paths.set(shape, path);
+  }
+  return path;
+}
 
 export function markerLabel(kind: MarkerKind): string {
   return STYLES[kind].label;
@@ -63,7 +103,7 @@ export function markerScale(kind: MarkerKind): number {
   return STYLES[kind].scale ?? 1;
 }
 
-/** Draws a marker at a place in pixels. `size` is about its width, before its scale; `angle` turns it clockwise. */
+/** Draws a marker at a place in pixels. `size` is about its width, before its scale; `angle` turns it clockwise, and a medal colours it. */
 export function paintMarker(
   context: CanvasRenderingContext2D,
   kind: MarkerKind,
@@ -71,13 +111,10 @@ export function paintMarker(
   y: number,
   size: number,
   angle = 0,
+  medal?: Medal,
 ): void {
-  const { colour, shape, scale: times = 1 } = STYLES[kind];
-  let path = paths.get(kind);
-  if (!path) {
-    path = new Path2D(shape);
-    paths.set(kind, path);
-  }
+  const { colour, shape, detail, scale: times = 1 } = STYLES[kind];
+  const path = pathOf(shape);
   const scale = (size * times) / 20;
   const cos = Math.cos(angle) * scale;
   const sin = Math.sin(angle) * scale;
@@ -86,6 +123,9 @@ export function paintMarker(
   context.lineWidth = 5 / times;
   context.strokeStyle = '#11161a';
   context.stroke(path);
-  context.fillStyle = colour;
+  context.fillStyle = medal ? MEDALS[medal].colour : colour;
   context.fill(path);
+  if (detail === undefined) return;
+  context.fillStyle = '#11161a';
+  context.fill(pathOf(detail));
 }

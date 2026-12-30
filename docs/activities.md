@@ -8,6 +8,7 @@ To try them, open <http://localhost:5173/?jump=m4>, which starts beside a fast c
 | --- | --- |
 | `jumps.ts` | The shape of a ramp, and `Flight`, which decides what is a jump |
 | `jumps.system.ts` | Ramps to drive on, slow motion, pay, records and map markers |
+| `medals.ts` | Which medal a result is worth |
 | `jump-view.ts` | The camera beside a jump |
 | `ramps.ts` | How the ramps look |
 | `dragons.ts`, `dragons.system.ts` | Where the dragons are, and finding them |
@@ -32,11 +33,13 @@ There are fifteen. Fourteen have a timber ramp, 10 m long and 2.45 m high, and t
 
 A jump begins when all wheels leave the edge at more than 8 m/s, and ends when two wheels are down again. It counts if the vehicle is upright 1.2 seconds later. The distance is measured along the ground from the edge. The first jump at a place pays £500, every longer one £100, and all fifteen £15,000.
 
+A long jump is worth a medal: `medals` in `jumps.json` holds the metres for gold, silver and bronze. Medals pay nothing more.
+
 Meanwhile the world runs at two fifths of its speed (`src/engine/pace.ts`), and the camera stands beside the flight. It looks for a place with a free view past walls and trees. If there is none, the usual camera stays. Getting out, dying, being arrested or loading a game ends all of it at once.
 
 In the air the throttle tips the nose down and the brake lifts it, as everywhere in the game.
 
-**Add or move a jump** in `jumps.json`. `x`, `z` is the middle of the edge that one jumps from, `heading` is in degrees clockwise from north, `run` the metres of run-up before the ramp, and `foot` and `lip` the heights of the ground under both ends of it. Use the highest ground across the ramp. The tests drive a hatchback and a sports car over every jump, through the whole solid city, and fail if one of them does not land on its wheels:
+**Add or move a jump** in `jumps.json`. `x`, `z` is the middle of the edge that one jumps from, `heading` is in degrees clockwise from north, `run` the metres of run-up before the ramp, `foot` and `lip` the heights of the ground under both ends of it, and `medals` the metres for gold, silver and bronze. The present ones ask for about 85% of what the hatchback flies there for bronze, 90% of the sports car for gold, and the middle of the two for silver. Use the highest ground across the ramp. The tests drive a hatchback and a sports car over every jump, through the whole solid city, and fail if one of them does not land on its wheels, the hatchback misses bronze or the sports car misses gold:
 
 ```bash
 npx vitest run tests/gameplay/activities
@@ -68,6 +71,10 @@ node tools/activities/races.ts
 
 It writes `races.json`, with a line along the lanes. The tests check that every line stays on the road and has gates in reach of each other, and drive whole races with traffic.
 
+## On the map
+
+Stunt jumps are ramps, races chequered flags and time trials stopwatches. Each is grey until the player has a medal there, and then bronze, silver or gold by the best result so far. First place in a race is gold, second silver and third bronze. The medal follows from the saved results, so older saved games show theirs too. The shapes and colours are in `src/ui/map/markers.ts`.
+
 ## Taxi
 
 Hold Z in any taxi to begin a shift, and again to end it. Three stand at the station. Somebody waits at one of 28 stops nearby. Stop in the light and they walk over and get in. Then drive them where they want to go: 300 to 1300 m away, within a time that depends on the distance. The fare is £8 and £1 for every 14 m, and up to 60% more as a tip for the time that is left. Every fifth ride in a row without a failure brings £150 more, then £300, and so on. A passenger who is late gets out without paying, which ends the row but not the shift.
@@ -78,7 +85,7 @@ Hold Z in any taxi to begin a shift, and again to end it. Three stand at the sta
 
 Hold Z in a police car. One stands by Wastegate Square. Each level sends one suspect, two from level 4 and three from level 8, in faster cars every time. They come on to a road 190 m away and flee over the roads. Stop them all in time: keep them boxed in for 2.5 seconds, wreck their car or get them out of it. The time is 100 seconds and 40 for each suspect. A level pays £150 and £100 times its number. If the time runs out, the shift is over.
 
-Nobody minds what the player does to suspects and their cars: `police.outlaw(entity)` in `src/engine/police.ts` says who they are. Everything else is still a crime, including taking the police car while somebody watches.
+The police leave the player alone for the whole shift: `police.deputise()` in `src/engine/police.ts` ends any search as it begins, and nothing gives stars until it is over. Taking the police car while somebody watches is still a crime, but its stars go when the shift begins. What is done to suspects and their cars never counts: `police.outlaw(entity)` says who they are.
 
 Both jobs end when the player leaves the car (20 seconds in the taxi, 45 as a vigilante, who may have to get out), and with a wreck, dying, being arrested or loading a game. The passenger goes their own way, and suspects are gone within 20 seconds. Only one race or job goes on at a time.
 

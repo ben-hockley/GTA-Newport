@@ -131,7 +131,9 @@ const MARKERS: readonly MapMarker[] = [
   { kind: 'garage', label: 'Garage', position: { x: 330, y: 0, z: -10 } },
   { kind: 'safehouse', label: 'Flat', position: { x: -60, y: 0, z: 60 } },
   { kind: 'police', label: 'Police', position: { x: 560, y: 0, z: 90 } },
-  { kind: 'activity', label: 'Race', position: { x: -90, y: 0, z: 180 } },
+  { kind: 'race', label: 'Race', medal: 'silver', position: { x: -90, y: 0, z: 180 } },
+  { kind: 'jump', label: 'Jump', medal: 'bronze', position: { x: -20, y: 0, z: 150 } },
+  { kind: 'trial', label: 'Trial', medal: 'none', position: { x: 20, y: 0, z: 90 } },
 ];
 
 const SCRIPT: readonly (readonly [number, (world: World, car: EntityId | undefined) => void])[] = [
