@@ -2,9 +2,46 @@
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0540e768-ad65-49ea-8909-69572df93f6b" />
 
-A GTA-style free-roam game set in Port City, a made-up version of Newport in Wales. It runs in the browser.
+A GTA-style free-roam game set in Port City, a made-up version of Newport in Wales. It is for one player and runs in Chrome or Edge on a desktop or laptop, with nothing to install but Node.js and Git.
 
-The project has only just started: at the moment you can walk, run, climb and swim around Port City, take a car for a drive, parked or not, shoot, throw petrol bombs and take cover, and spend money in shops, garages and three safehouses. The city centre is built: High Street, Commercial Street, Buyers Walk and John Frost Square, with a car park, a way over the roofs, Port City Market and Port City Arcade to walk through, and buildings from the real city such as the Wastegate Hotel, Ye Olde Money Launderer, Alacrity House and the steps and glass roof of Buyers Walk on Kingsway. Bronze Chartists stand in Wastegate Square, a small Transporter Bridge holds the clock in John Frost Square, and stalls surround a bronze pig outside the market. Port City Castle, Port City Bridge and the Steel Wave stand around it, and two underpasses cross below the Old Roundabout. The station has four platforms, two round halls with a bridge between them that you can walk through, the orange footbridge to Devon Place, a taxi rank with cabs to take and the terraces behind the tracks. Trains run on the main line, from one end of the map to the other: over the river, through a tunnel under the hill, and past Tipside Halt in the west and Mayday Parkway in the east. Along the river stand the Riverside Theatre, the university and the footbridge with its leaning masts, which leads to the east bank: walks along the water, Clarence Place with its old cinema and war memorial, and Rowdy Parade, where you can walk on to the pitch and up into the stands. George Street Bridge, with its concrete towers and fans of cables, leads to Mayday: shops along Chepstow Road, terraces that climb the hill to the turquoise baths and St John's church, the Lysaght Institute, allotments and lock-up garages. In the north-east, Caerlegion has its Roman amphitheatre, barracks, museum and High Street, and Gaelic Manor stands on its hill with a hotel, a view over the whole city and a golf course with buggies to drive. In the south are Pill, Port City Docks and the Transporter Bridge. West of the centre, Stow Drive climbs past old houses to Port City Cathedral. The Civic Centre's clock tower stands above the station, and below the hill are Port City Hospital and Port City Park, with its pavilion, bandstand, water garden and view of the Transporter Bridge. In the south-east, Spitty has the Port City Velodrome, whose banked track you can lap in a car, a stadium and a retail park with a car park for stunts. Behind it stands the Llanburn steelworks: drive through the strip mill, climb the blast furnace, or take the old conveyor flat out and jump over Queen's Way. South of them lie the levels, with their ditches, reeds and pylons. In the south-west, Treadagain House stands in its park with a lake, stables and walled gardens, whose hedges and gates a car can break. Around it are the winding terraces of Duffryn, a school in its holidays, a business park beside the motorway and, up the hill, the Gaer with its shops and the houses of Ridgeway. Around it all runs a ring road that takes about five minutes to lap: the M4 with its gantries and signs, the Gridlock Tunnels under their hill, the A48 past the shops at Maesglas, and City Bridge under its two white arches. The other parts of the city have hills, streets and the River Usk, with no buildings yet. People walk, shop, sit and chat in the streets, wait at crossings and run from danger. Cars and vans drive on all the roads, more of them in the rush hours and few at night. Fifteen ramps wait for stunt jumps in slow motion, and thirty small red dragons are hidden around the city. There is a minimap and a pause screen with the whole map.
+The whole map is built, and the game can be played from the title screen to six stars. Explore on foot or in anything with wheels, make money, spend it, and get away from the police. There are no story missions. [Run the latest version](#run-the-latest-version) explains how to start it.
+
+## What is in the game
+
+- **On foot:** walk, sprint, climb, vault, swim and take cover. Fight with fists, a rounders bat or a kitchen knife, shoot four kinds of gun and throw petrol bombs.
+- **Vehicles:** 19 to drive, from a supermini, a motorbike and a golf buggy to a double-decker and an articulated lorry. Take a parked one or pull a driver out of the traffic. They dent, smoke, burn and explode.
+- **Police:** witnesses report crimes, and up to six stars bring patrol cars, armed officers, road blocks, a helicopter and closed bridges.
+- **Activities:** fifteen stunt jumps in slow motion, thirty hidden red dragons, four street races, three time trials, and work as a taxi driver or a vigilante.
+- **Money:** weapon shops, clothes shops, resprays, a lock-up garage for four cars and three safehouses.
+- **A living city:** people walk, shop, chat and run from danger, and have plenty to say, some of it in Welsh. Traffic has its rush hours, and trains that you can ride run on the main line.
+- **Day, night and weather:** a day takes 48 minutes, rain comes and goes, and the River Usk rises and falls 6 metres with the tide.
+- **Everything around it:** a minimap, a pause screen with the whole map, saved games, settings and gamepad support.
+
+## The city
+
+| Part | What stands there |
+| --- | --- |
+| City centre | High Street, Commercial Street, Buyers Walk with its steps and glass roof, and John Frost Square with its Transporter Bridge clock. Port City Market and Port City Arcade to walk through, a car park, a way over the roofs, the Wastegate Hotel, Ye Olde Money Launderer and Alacrity House. Port City Castle, Port City Bridge, the Steel Wave and the underpasses of the Old Roundabout are at its edge |
+| Station | Four platforms, two round halls joined by a bridge, the orange footbridge to Devon Place and a taxi rank |
+| Riverfront | The Riverside Theatre, the university and the footbridge with its leaning masts. Over the river are Clarence Place and Rowdy Parade, where you can walk on to the pitch and up into the stands |
+| Stow Drive | Port City Cathedral, the Civic Centre and its clock tower, Port City Hospital, and Port City Park with its pavilion, bandstand and water garden |
+| Mayday | George Street Bridge, the shops of Chepstow Road, terraces up to the turquoise baths and St John's church, and the Lysaght Institute |
+| Pill and the docks | Commercial Road, Port City Docks, which guards keep private, and the Transporter Bridge with a gondola that carries you and your car |
+| The west | Treadagain House with its park, lake and walled gardens, the winding terraces of Duffryn, a business park, the Gaer and Ridgeway |
+| Spitty and the steelworks | The Port City Velodrome, whose banked track you can lap in a car, a stadium, a retail park, and the Llanburn steelworks with a strip mill to drive through and a conveyor to jump from. South of them lie the levels |
+| The north-east | Caerlegion with its Roman amphitheatre, barracks, museum and High Street, and Gaelic Manor on its hill with a hotel and a golf course |
+| Ring road | The M4, the Gridlock Tunnels, the A48 and City Bridge. A lap takes about five minutes |
+
+## Where the project stands
+
+The planned work is finished, apart from the [open issues](https://github.com/ben-hockley/GTA-Port-City/issues). These are the gaps to know about:
+
+- **Speed:** on the reference laptop (Intel Core Ultra 7 256V, Arc 140V) busy streets averaged 39 to 53 fps on 27 December 2026, in Windows' "Best performance" mode. The city centre still froze for 0.1 to 0.2 seconds now and then as it loaded, and a chain of exploding cars drops below 25 fps ([#149](https://github.com/ben-hockley/GTA-Port-City/issues/149)).
+- **Police and emergency services:** the helicopter is silent and plain from close up ([#154](https://github.com/ben-hockley/GTA-Port-City/issues/154), [#158](https://github.com/ben-hockley/GTA-Port-City/issues/158)), drivers do not make way for a siren ([#155](https://github.com/ben-hockley/GTA-Port-City/issues/155)), and no ambulance comes for the hurt ([#136](https://github.com/ben-hockley/GTA-Port-City/issues/136)).
+- **Looks:** crumpled cars can look stretched instead of folded ([#150](https://github.com/ben-hockley/GTA-Port-City/issues/150)).
+- **Left out:** the car radio, a last round of performance tuning, long automated play tests, a last pass over the night lighting and one over the graphics. Their issues were closed as not planned.
+
+Multiplayer, phones, aircraft, boats to drive and shops to walk into are not planned for version 1.0.
 
 ## Run the latest version
 
@@ -200,7 +237,7 @@ People talk: walk up to someone in the street, run into them or take their car t
 
 If you die, you wake up outside Port City Hospital four seconds later and £50 poorer.
 
-Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the Xbox layout works too, and can be plugged in at any time.
+The controls list Q in a vehicle for a radio, but there is no radio, so it does nothing. A gamepad with the Xbox layout works too, and can be plugged in at any time.
 
 ### Common problems
 
@@ -263,6 +300,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/stowhill.md](docs/stowhill.md) describes Stow Drive, the Civic Centre, Port City Hospital and Port City Park, with the short cuts between them.
 
+[docs/ring.md](docs/ring.md) describes the ring road: the M4, the tunnels, the A48 and City Bridge.
+
 [docs/roads.md](docs/roads.md) explains how the roads are made, and what traffic, people and weather can use from them.
 
 [docs/buildings.md](docs/buildings.md) explains how districts make buildings. <http://localhost:5173/dev/buildings> shows every style, by day and night, with its draw calls. Drag to look around.
@@ -281,6 +320,10 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/crime.md](docs/crime.md) has the rules of the wanted level: who notices a crime, how to get away and how an arrest works.
 
+[docs/police.md](docs/police.md) explains how the police chase the player, and what each star brings.
+
+[docs/activities.md](docs/activities.md) explains the stunt jumps, dragons, races, taxi and vigilante, and how to add or move one.
+
 [docs/saves.md](docs/saves.md) explains saved games and settings, and how to save something new.
 
 [docs/economy.md](docs/economy.md) explains money, shops, garages and safehouses, how to add one, and how to show a menu.
@@ -290,6 +333,8 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 [docs/traffic.md](docs/traffic.md) explains how the other cars drive, and how many there are.
 
 [docs/vehicles.md](docs/vehicles.md) explains how vehicles drive, how to add one and how to tune it. <http://localhost:5173/dev/track> is the test track, and <http://localhost:5173/dev/doors> the place to try getting in and out. [docs/vehicle-spec.md](docs/vehicle-spec.md) explains how they are modelled and drawn, and <http://localhost:5173/dev/vehicles> shows them up close in a street, with their doors, lights and colours.
+
+[docs/damage.md](docs/damage.md) explains how vehicles dent, burn and explode, and [docs/effects.md](docs/effects.md) how to ask for fire, smoke, sparks and debris. <http://localhost:5173/dev/crash> is the place to try them.
 
 [docs/audio.md](docs/audio.md) explains how to make a sound, how to add one, and how the test on <http://localhost:5173/dev/audio> looks for clicks.
 
@@ -305,7 +350,7 @@ Q in a vehicle is set up for the radio, but does nothing yet. A gamepad with the
 
 [docs/animation.md](docs/animation.md) explains how to animate people. <http://localhost:5173/dev/animation> lets you walk, run, jump and aim with the player, and lists the keys. Its menu shows every movement and clip, and the processor time of 80 people.
 
-With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings.
+With `npm run dev` running, <http://localhost:5173/dev/spike> opens the renderer test: a made-up city with a benchmark that compares graphics settings. [Decision 001](docs/decisions/001-renderer.md) records what was chosen and why.
 
 <http://localhost:5173/dev/terrain> measures how much graphics time the terrain takes.
 
