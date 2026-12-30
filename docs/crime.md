@@ -77,6 +77,7 @@ The game goes to `arrested`. The player pays the fine or what they have, loses e
 import { police } from '../../engine/police.ts';
 
 const leave = police.join(officer);           // They see crimes and make arrests from now on.
+const pardon = police.outlaw(car);             // Nothing done to them is a crime until `pardon()`.
 police.level; police.seen; police.area;       // What to send, and where to look.
 police.surrendering;                          // Stop hitting and shooting, and walk up to them.
 police.vehicle;                               // The one to look for.

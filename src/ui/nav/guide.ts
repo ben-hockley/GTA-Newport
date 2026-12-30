@@ -12,6 +12,9 @@ const PATIENCE = 1;
 /** How many segments ahead to look for the player. */
 const LOOK_AHEAD = 4;
 
+/** No two guides ever have the same `version`, so whoever draws one notices when it is given another. */
+let versions = 0;
+
 export class Guide {
   #waypoint: Point | undefined;
   #route: Route | undefined;
@@ -22,7 +25,7 @@ export class Guide {
   #next = 1;
   #sinceRoute = 0;
   /** Changes whenever `waypoint`, `route` or `next` does. */
-  version = 0;
+  version = ++versions;
   /** Where the route starts now: the player's place on it. */
   x = 0;
   z = 0;
@@ -51,7 +54,7 @@ export class Guide {
   clear(): void {
     this.#waypoint = undefined;
     this.#route = undefined;
-    this.version++;
+    this.version = ++versions;
   }
 
   /** Follows the player. Returns true on arrival, when the waypoint goes. */
@@ -82,7 +85,7 @@ export class Guide {
     this.#walk = this.#door && this.#waypoint && end ? Math.hypot(end[0] - this.#waypoint[0], end[1] - this.#waypoint[1]) : 0;
     this.#next = 1;
     this.#sinceRoute = 0;
-    this.version++;
+    this.version = ++versions;
     this.#follow(x, z);
   }
 
@@ -117,7 +120,7 @@ export class Guide {
     if (this.#waypoint && this.#walk > 0) this.distance += Math.min(this.#walk, Math.hypot(this.#waypoint[0] - x, this.#waypoint[1] - z));
     if (next !== this.#next) {
       this.#next = next;
-      this.version++;
+      this.version = ++versions;
     }
     return closest;
   }

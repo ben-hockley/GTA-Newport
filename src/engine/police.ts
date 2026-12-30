@@ -58,6 +58,7 @@ export interface PoliceSource {
 class Police implements PoliceSource {
   #source: PoliceSource | undefined;
   readonly #officers = new Set<Officer>();
+  readonly #outlaws = new Set<EntityId>();
 
   /** Called by `src/gameplay/crime/`. */
   provide(source: PoliceSource | undefined): void {
@@ -74,6 +75,22 @@ class Police implements PoliceSource {
     return () => {
       this.#officers.delete(officer);
     };
+  }
+
+  /** Nobody minds what the player does to them, such as someone whom a vigilante chases, and their car. Returns a function that ends it. */
+  outlaw(entity: EntityId): () => void {
+    this.#outlaws.add(entity);
+    return () => {
+      this.#outlaws.delete(entity);
+    };
+  }
+
+  get outlaws(): ReadonlySet<EntityId> {
+    return this.#outlaws;
+  }
+
+  isOutlaw(entity: EntityId): boolean {
+    return this.#outlaws.has(entity);
   }
 
   get level(): WantedLevel {

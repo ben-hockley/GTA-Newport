@@ -81,3 +81,45 @@ export class Finds {
     if (Array.isArray(data)) for (const id of data as readonly unknown[]) if (typeof id === 'string' && this.#ids.has(id)) this.#found.add(id);
   }
 }
+
+export interface Result {
+  /** The least time, in seconds. */
+  readonly seconds: number;
+  /** The best place in a race, from 1, or the best medal in a trial: 1 is gold, 3 bronze and 4 none. */
+  readonly place: number;
+}
+
+/** The best results in the races and trials. */
+export class RaceBook {
+  readonly #best = new Map<string, Result>();
+  readonly #ids: ReadonlySet<string>;
+
+  constructor(ids: Iterable<string>) {
+    this.#ids = new Set(ids);
+  }
+
+  best(id: string): Result | undefined {
+    return this.#best.get(id);
+  }
+
+  /** Returns what was best before. */
+  add(id: string, { seconds, place }: Result): Result | undefined {
+    const best = this.#best.get(id);
+    this.#best.set(id, best ? { seconds: Math.min(best.seconds, seconds), place: Math.min(best.place, place) } : { seconds, place });
+    return best;
+  }
+
+  get saved(): Readonly<Record<string, Result>> {
+    return Object.fromEntries([...this.#best].map(([id, { seconds, place }]) => [id, { seconds: Math.round(seconds * 100) / 100, place }]));
+  }
+
+  restore(data: unknown): void {
+    this.#best.clear();
+    const saved = record(data);
+    for (const id of this.#ids) {
+      const { seconds, place } = record(saved[id]);
+      const [time, rank] = [numberIn(seconds, 0, 7200, 0), Math.round(numberIn(place, 1, 9, 0))];
+      if (time > 0 && rank > 0) this.#best.set(id, { seconds: time, place: rank });
+    }
+  }
+}

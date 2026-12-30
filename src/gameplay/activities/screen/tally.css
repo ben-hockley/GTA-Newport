@@ -1,0 +1,21 @@
+.tally {
+  position: fixed;
+  right: 2.4vh;
+  bottom: 17vh;
+  z-index: 5;
+  color: #f6f4ec;
+  font: 500 calc(clamp(17px, 2.3vh, 50px) * var(--text-scale, 1)) / 1.2 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  -webkit-text-stroke: 0.22em #11161a;
+  paint-order: stroke fill;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.tally-shown { opacity: 1; }
+.tally dl { display: grid; grid-template-columns: auto auto; justify-content: end; align-items: baseline; gap: 0 0.7em; margin: 0; }
+.tally dt { color: #d9d5c6; }
+.tally dd { margin: 0; min-width: 3.4em; font-size: 1.45em; font-weight: 600; }
+.tally p { margin: 0.25em 0 0; color: #d9d5c6; font-size: 0.88em; }
+.tally [hidden] { display: none; }

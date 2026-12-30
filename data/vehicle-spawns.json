@@ -19,6 +19,7 @@
     "docks": { "van": 5, "hatchback": 2, "saloon": 2, "estate": 1, "suv": 1 }
   },
   "placed": [
+    { "model": "police-car", "at": [-90, 8.31, 193], "faces": 90, "locked": false },
     { "model": "hatchback", "at": [-6.05, 1.15, 37.6], "faces": 192.9, "locked": false },
     { "model": "saloon", "at": [-8.2, 1.1, 47.2], "faces": 192.9, "locked": true },
     { "model": "van", "at": [-10.1, 1.06, 56], "faces": 192.9, "locked": false },

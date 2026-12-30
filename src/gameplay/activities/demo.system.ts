@@ -6,10 +6,11 @@ import { SystemOrder, systems } from '../../engine/registry.ts';
 import { saves } from '../../engine/saves.ts';
 import { teleportPlayer } from '../../engine/teleport.ts';
 import { vehicles } from '../../engine/vehicles.ts';
+import { COURSES } from './courses.ts';
 import { DRAGONS } from './dragons.ts';
 import { forwardOf, JUMPS, LENGTH } from './jumps.ts';
 
-/** Begins somewhere else: `?jump=m4` beside a fast car, before the ramp, and `?dragon=castle` a few steps from that dragon. */
+/** Begins somewhere else: `?jump=m4` beside a fast car, before the ramp, `?race=bridges` beside one in the starting light, `?job=taxi` or `?job=vigilante` beside the car for it, and `?dragon=castle` a few steps from that dragon. */
 class Demo implements System {
   readonly #go: (world: World) => Promise<void>;
   #world: World | undefined;
@@ -45,18 +46,30 @@ function topOf({ physics }: World, x: number, z: number): number {
 }
 
 function goals(query: URLSearchParams): ((world: World) => Promise<void>) | undefined {
+  /** The player beside a car, on the driver's side. */
+  const park = async (world: World, model: string, x: number, z: number, heading: number): Promise<void> => {
+    const beside = { x: x + Math.cos(heading) * 2.2, z: z + Math.sin(heading) * 2.2 };
+    await saves.prepare(x, z);
+    vehicles.spawn(model, { x, y: topOf(world, x, z) + 0.05, z }, heading);
+    teleportPlayer({ ...beside, y: topOf(world, beside.x, beside.z) + 0.1 });
+  };
+  const course = COURSES.find(({ id }) => id === query.get('race'));
+  if (course) {
+    const [{ x, z }, way] = [course.at(course.start), course.wayAt(course.start)];
+    return (world) => park(world, 'sports', x, z, Math.atan2(way.x, -way.z));
+  }
+  const model = { taxi: 'taxi', vigilante: 'police-car' }[query.get('job') ?? ''];
+  const street = COURSES.find(({ id }) => id === 'legion');
+  if (model !== undefined && street) {
+    const at = street.start + 30;
+    const [{ x, z }, way] = [street.at(at), street.wayAt(at)];
+    return (world) => park(world, model, x, z, Math.atan2(way.x, -way.z));
+  }
   const jump = JUMPS.find(({ id }) => id === query.get('jump'));
   if (jump) {
-    return async (world) => {
-      const { x, z } = forwardOf(jump);
-      const back = LENGTH + jump.run;
-      const start = { x: jump.x - x * back, z: jump.z - z * back };
-      // On the driver's side.
-      const beside = { x: start.x - z * 2.2, z: start.z + x * 2.2 };
-      await saves.prepare(start.x, start.z);
-      vehicles.spawn('sports', { ...start, y: topOf(world, start.x, start.z) + 0.05 }, jump.heading);
-      teleportPlayer({ ...beside, y: topOf(world, beside.x, beside.z) + 0.1 });
-    };
+    const { x, z } = forwardOf(jump);
+    const back = LENGTH + jump.run;
+    return (world) => park(world, 'sports', jump.x - x * back, jump.z - z * back, jump.heading);
   }
   const dragon = DRAGONS.find(({ id }) => id === query.get('dragon'));
   if (!dragon) return undefined;

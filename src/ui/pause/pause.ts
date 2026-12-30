@@ -172,8 +172,9 @@ export class PauseScreen {
   #fillStats(): void {
     const panel = this.#panel('Stats');
     panel.replaceChildren();
+    const list = add(panel, 'div', 'ui-stats');
     const show = ({ title, text, rows }: RecordSection): void => {
-      const section = add(panel, 'section');
+      const section = add(list, 'section');
       add(section, 'h2', '', title);
       if (text !== undefined) add(section, 'p', '', text);
       const table = add(section, 'table', 'ui-table');

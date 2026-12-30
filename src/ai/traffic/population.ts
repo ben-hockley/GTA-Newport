@@ -50,6 +50,8 @@ export class Population {
   /** How many vehicles drive about, at most. */
   limit = 30;
   hours = 12;
+  /** How much of the usual traffic there is, from 0 to 1. */
+  share = 1;
   /** How many cars there may be in all, with those in bays: the rest would not be drawn. */
   room = Infinity;
   /** How many the roads around the view should have. */
@@ -145,7 +147,7 @@ export class Population {
       if (away < AROUND * AROUND) wanted += busy;
     }
     this.#around = Math.min(AROUND, Math.max(SMALLEST, AROUND * Math.sqrt(this.limit / Math.max(1, wanted))));
-    this.target = Math.min(this.limit, this.room, Math.round(wanted));
+    this.target = Math.min(this.limit, this.room, Math.round(wanted * this.share));
     this.#driving = this.#real = 0;
     let waiting = 0;
     for (const car of this.#simulation.cars) {
