@@ -59,6 +59,7 @@ class Police implements PoliceSource {
   #source: PoliceSource | undefined;
   readonly #officers = new Set<Officer>();
   readonly #outlaws = new Set<EntityId>();
+  #deputy: object | undefined;
 
   /** Called by `src/gameplay/crime/`. */
   provide(source: PoliceSource | undefined): void {
@@ -91,6 +92,23 @@ class Police implements PoliceSource {
 
   isOutlaw(entity: EntityId): boolean {
     return this.#outlaws.has(entity);
+  }
+
+  /**
+   * The player works for the police, such as a vigilante: whatever they were wanted for is forgotten, and nothing that they
+   * do makes them wanted. Returns a function that ends it, which may be called twice.
+   */
+  deputise(): () => void {
+    const mine = {};
+    this.#deputy = mine;
+    this.clear();
+    return () => {
+      if (this.#deputy === mine) this.#deputy = undefined;
+    };
+  }
+
+  get isDeputy(): boolean {
+    return this.#deputy !== undefined;
   }
 
   get level(): WantedLevel {

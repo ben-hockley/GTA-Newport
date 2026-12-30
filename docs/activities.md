@@ -85,7 +85,7 @@ Hold Z in any taxi to begin a shift, and again to end it. Three stand at the sta
 
 Hold Z in a police car. One stands by Wastegate Square. Each level sends one suspect, two from level 4 and three from level 8, in faster cars every time. They come on to a road 190 m away and flee over the roads. Stop them all in time: keep them boxed in for 2.5 seconds, wreck their car or get them out of it. The time is 100 seconds and 40 for each suspect. A level pays £150 and £100 times its number. If the time runs out, the shift is over.
 
-Nobody minds what the player does to suspects and their cars: `police.outlaw(entity)` in `src/engine/police.ts` says who they are. Everything else is still a crime, including taking the police car while somebody watches.
+The police leave the player alone for the whole shift: `police.deputise()` in `src/engine/police.ts` ends any search as it begins, and nothing gives stars until it is over. Taking the police car while somebody watches is still a crime, but its stars go when the shift begins. What is done to suspects and their cars never counts: `police.outlaw(entity)` says who they are.
 
 Both jobs end when the player leaves the car (20 seconds in the taxi, 45 as a vigilante, who may have to get out), and with a wreck, dying, being arrested or loading a game. The passenger goes their own way, and suspects are gone within 20 seconds. Only one race or job goes on at a time.
 

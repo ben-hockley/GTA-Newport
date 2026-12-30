@@ -70,7 +70,7 @@ Thirty red dragons are hidden near the notable places. Walk up to one to take it
 
 To try a race, open <http://localhost:5173/?race=bridges>. Get into the fast car with F, press E in the amber light, and drive through the lights ahead of the others. Hold Z to give up. There are four races, with chequered flags on the map, and three time trials, with stopwatches. Their icons and those of the jumps are grey until you win a medal there, and then bronze, silver or gold.
 
-Two jobs go on for as long as you like. Hold Z in a taxi to pick people up and drive them home for money, or in a police car to chase criminals. Hold Z again to stop. To try them, open <http://localhost:5173/?job=taxi> or <http://localhost:5173/?job=vigilante> and get in with F.
+Two jobs go on for as long as you like. Hold Z in a taxi to pick people up and drive them home for money, or in a police car to chase criminals. Hold Z again to stop. The police leave you alone while you chase criminals. To try them, open <http://localhost:5173/?job=taxi> or <http://localhost:5173/?job=vigilante> and get in with F.
 
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
