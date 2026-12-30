@@ -28,6 +28,8 @@ FEET, TOP = 13.1, 8.7
 BROAD = 1.8
 EDGE = 11.5
 """From the middle of the road to the outside of its parapet."""
+RAILS = 72.0
+"""How far the rails go to each side. The parapets end 0.3 m further, where the road reaches the ground."""
 BRACES = (-0.62, -0.38, -0.13, 0.13, 0.38, 0.62)
 HANGERS = 17
 
@@ -108,9 +110,9 @@ def deck(m: Model, b: Bridge) -> None:
         strip(m, JOINT, b, -HALF, HALF, about, side, EDGE - 0.1, EDGE + 1.05, -2.38, -2.3)
         # Rails above the parapet.
         for low in (1.42, 1.66) if m.near else (1.62,):
-            strip(m, ZINC, b, -HALF - 14, HALF + 14, about, side, EDGE - 0.23, EDGE - 0.12, low, low + 0.08)
+            strip(m, ZINC, b, -RAILS, RAILS, about, side, EDGE - 0.23, EDGE - 0.12, low, low + 0.08)
         if m.near:
-            for x in steps(-HALF - 14, HALF + 14, 2.5):
+            for x in steps(-RAILS, RAILS, 2.5):
                 y = b.deck(x)
                 m.box(ZINC, x - 0.05, x + 0.05, y + 1.2, y + 1.7, *sorted((side * (EDGE - 0.22), side * (EDGE - 0.12))), skip="b")
             for x in steps(-HALF + 3, HALF - 3, 3):
