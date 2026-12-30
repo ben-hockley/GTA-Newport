@@ -25,7 +25,7 @@ References: [City Bridge](https://en.wikipedia.org/wiki/City_Bridge,_Newport), [
 | Gantries | Steel portals over one or both ways, about 6 m clear (estimated) | One beam over both ways, 6.1 m clear |
 
 - Pale panels with a blue band, dark roofs with two rows of lamps, green doors to the other tunnel, orange SOS boxes.
-- Houses close to the road behind timber fences at Malpas, and a green hill with houses over the tunnels.
+- Houses close to the road behind timber fences at Malpas, and a green hill over the tunnels.
 - Speed signs over the lanes, which often say 50.
 
 References: [Brynglas Tunnels](https://en.wikipedia.org/wiki/Brynglas_Tunnels).

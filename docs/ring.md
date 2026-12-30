@@ -37,8 +37,25 @@ The lamps stand closer together within 28 m of each portal and burn by day, so t
 
 Losing the radio in the tunnels was part of the issue. There is no radio (#39 was closed), so that is left out.
 
+## What it costs
+
+Draw calls and million triangles in software shots at 13:00 on Medium, with whatever traffic was there. They differ by up to a fifth from run to run. "Before" is the same place without this district.
+
+| View | Before | Now |
+| --- | --- | --- |
+| `ring-gantry` | 213 and 1.66 | 246 and 1.82 |
+| `ring-city-bridge` | 213 and 1.51 | 253 and 1.91 |
+| `ring-portal` | 154 and 1.22 | 218 and 1.75 |
+| `ring-in-tunnel` | 151 and 1.16 | 198 and 1.57 |
+| `ring-usk` | 164 and 1.33 | 152 and 1.33 |
+| `ring-junction-28`, the most | | 307 and 1.76 |
+
+At night, when lamps throw shadows, `ring-city-bridge` had 358 and 3.0, over the 2.5 of the frame budget. It was not measured before the district was built.
+
 ## A lap
 
 A lap over the M4, the Coldra and the A48 is 6.9 km along the lanes: four minutes and ten seconds at a steady 100 km/h. A careful driver who never goes faster and slows down for every roundabout needs about five and a quarter.
 
 `tests/world/landmarks/ring.test.ts` drives that lap with the game's own car, sends a lorry's shape through every lane, and drives off both ends of the M4.
+
+Two laps on `/dev/streaming?laps=2&draw=0&without=dev/city`, which drives round the finished city at 180 km/h without drawing it: in none of 15,984 frames was anything missing under the car or 100 m ahead. Streaming took 0.2 ms a frame and 2.7 at worst, and 3 frames took over 50 ms. This was in the cloud, without a graphics card. Laps on the reference laptop, with a much bigger made-up city, are in [streaming.md](streaming.md#what-it-costs).

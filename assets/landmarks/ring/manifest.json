@@ -4207,13 +4207,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/parade.glb",
       "built": {
-        "key": "0bc716098c9ef4409c7d29ca599182e7f36c6ac414aaaef56a795a02624de744",
+        "key": "36a6e8893af1abb9169ae5d1873f5a2e27177ea56978187f3aa52c31b88479f6",
         "triangles": [4379, 2935, 603],
         "files": [
           {
             "path": "assets/landmarks/ring/parade.glb",
             "bytes": 151444,
-            "sha256": "61b6690396265efd98875a38e98a8aa34ea7196bdb0576cec9c098f077111cd5"
+            "sha256": "5ea98c4749316a7d59b18b2be243be5390a35021d7e71d58193bd8bb07280c3d"
           }
         ]
       }
