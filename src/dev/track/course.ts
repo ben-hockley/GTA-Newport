@@ -52,6 +52,10 @@ const PIECES: readonly Piece[] = [
   { ...slabs, west: -37.35, east: -34, profile: block(-80, 70, KERB) },
   { ...tarmac, west: -44.4, east: -37.6, profile: shifted(hump, 30) },
   { ...tarmac, west: -44.4, east: -37.6, profile: shifted(hump, -10) },
+  // Ledges of 15, 20 and 25 cm.
+  { ...concrete, west: -78, east: -70, profile: block(18, 30, 0.15) },
+  { ...concrete, west: -78, east: -70, profile: block(-22, -10, 0.2) },
+  { ...concrete, west: -78, east: -70, profile: block(-62, -50, 0.25) },
   // A wall to hit.
   { surface: 'concrete', material: 'concrete-cast', west: 100, east: 140, profile: block(-150.5, -150, 1) },
 ];

@@ -73,6 +73,56 @@ describe.each(MODELS)('the %s over a kerb', (model) => {
   }, 60_000);
 });
 
+describe.each(['supermini', 'saloon', 'sports', 'van', 'bus', 'motorbike'])('the %s at a ledge of 25 cm', (model) => {
+  // Too high for the body to miss, so it has to let the ledge pass. In streets it is a step, a low plinth or the end of a slab.
+  const drive = async (height: number, angle: number, speed: number, place: number): Promise<{ kept: number; ride: Ride; car: RoadVehicle }> => {
+    const ground = await ProvingGround.create();
+    const car = ground.fleet.spawn(model, { x: 0, y: 0, z: 0 }, 0);
+    car.occupants[0] = 1 as EntityId;
+    car.setControls(controls({ throttle: 1 }));
+    ground.run(60, () => car.speed < speed * KMH);
+    const away = car.handling.size.length / 2 + 8 + (place / PLACES) * speed * KMH * FIXED_STEP;
+    const body = ground.physics.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, 0, car.position.z - away).setRotation({ x: 0, y: Math.sin(angle / 2), z: 0, w: Math.cos(angle / 2) }));
+    ground.physics.createCollider(RAPIER.ColliderDesc.cuboid(100, height / 2, 40).setTranslation(0, height / 2, -40).setCollisionGroups(collisionGroups('static')), body);
+    const before = car.speed;
+    const ride = coast(ground, car, 1 + 10 / before);
+    return { kept: car.speed / before, ride, car };
+  };
+
+  it.each([['head-on', 0], ['at an angle', 30 / DEGREES]] as const)('drives over it %s', async (_, angle) => {
+    for (const speed of [30, 60, 100]) for (let place = 0; place < PLACES; place++) {
+      const { kept, ride, car } = await drive(0.25, angle, speed, place);
+      const label = `${String(speed)} km/h, place ${String(place)}`;
+      expect(kept, label).toBeGreaterThan(0.65);
+      expect(ride.turned, label).toBeLessThan(15);
+      expect(ride.lean, label).toBeLessThan(35);
+      expect(ride.load, label).toBeGreaterThan(1.5);
+      expect(ride.load, label).toBeLessThan(15);
+      expect(car.position.y, label).toBeGreaterThan(0.1);
+    }
+  }, 60_000);
+
+  it('is still stopped by a low wall', async () => {
+    for (const speed of [30, 60, 100]) for (let place = 0; place < PLACES; place++) {
+      expect((await drive(0.5, 0, speed, place)).kept, `${String(speed)} km/h, place ${String(place)}`).toBeLessThan(0.3);
+    }
+  }, 60_000);
+});
+
+it.each(['supermini', 'saloon', 'van', 'bus'])('the %s does not sink into the ground when it lands', async (model) => {
+  for (const height of [1, 2, 4]) for (const speed of [0, 25]) {
+    const ground = await ProvingGround.create();
+    const car = ground.fleet.spawn(model, { x: 0, y: height, z: 0 }, 0);
+    ground.run(FIXED_STEP);
+    car.body.setLinvel({ x: 0, y: 0, z: -speed }, true);
+    let low = 0;
+    ground.run(4, () => { low = Math.min(low, car.position.y); return undefined; });
+    // A little beyond its clearance, because fast bodies go in for a step before they are pushed out.
+    expect(low, `${String(height)} m at ${String(speed)} m/s`).toBeGreaterThan(-Math.max(0.18, car.handling.clearance) - 0.09);
+    expect(Math.abs(car.position.y)).toBeLessThan(0.02);
+  }
+});
+
 /** Radians from one direction along the ground to another. */
 const between = (ax: number, az: number, bx: number, bz: number): number => Math.abs(Math.atan2(ax * bz - az * bx, ax * bx + az * bz));
 

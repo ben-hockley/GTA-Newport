@@ -40,7 +40,7 @@ npm start
 
 The first time, this builds the game, which takes up to a minute. Then your browser opens at <http://localhost:5173>. If it is not Chrome or Edge, or none opens, open that address in one of them yourself. From then on `npm start` is enough. It builds again only after a change, and the game needs no internet connection.
 
-Pictures from around the city take turns while the game loads, and a bar at the bottom right shows how far it has got. Then the title screen comes up, in front of Rowdy Parade, Port City Market and the Transporter Bridge in turn, in changing weather. It is silent. Use the mouse, the arrow keys and Enter, or a gamepad:
+Pictures from around the city take turns while the game loads, and a bar at the bottom right shows how far it has got. Then the title screen comes up, in front of Rowdy Parade, Port City Market, the Transporter Bridge, Buyers Walk, Port City station and the pavilion in Port City Park in turn, in changing weather. It is silent. Use the mouse, the arrow keys and Enter, or a gamepad:
 
 - **Continue** goes on from your latest save. **Load game** lists all of them. Both appear once you have a saved game.
 - **New game** starts at the beginning. If there is an autosave, press it twice, because the new game soon replaces it.
@@ -90,7 +90,7 @@ To try out the weapons and taking cover, open <http://localhost:5173/dev/range>.
 
 To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
 
-To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Port City in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump, kerbs and ledges. Choose Port City in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
 

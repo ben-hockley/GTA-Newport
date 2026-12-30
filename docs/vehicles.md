@@ -102,6 +102,8 @@ Two things are there for the fun and not for the truth: the front wheels turn in
 
 **Kerbs.** A ray can end on the steep face of a kerb. Taken as ground, that face would turn the whole forward speed into a blow from below, of up to 75 times a wheel's load at rest, and spin the vehicle. So ground that leans more than 40 degrees from the vehicle's own up pushes straight up, and dampers take 6 m/s at most. The boxes that bump into things start at least 18 cm up, whatever `clearance` says, or a kerb would catch the nose of a low car. `tests/vehicles/physics/kerbs.test.ts` drives over kerbs at many speeds and angles.
 
+**Ledges.** At speed the nose reaches a step long before the springs have lifted it, so whatever the lower box meets stops the car. It therefore has two shapes. Against vehicles, people and loose things it starts at 18 cm or at `clearance`. Against what is fixed it starts 4 cm above the axles, but no higher than 36 cm, and the wheels climb whatever passes below. The nose may dip into a ledge for a moment. After a real fall, or with all wheels off the ground for half a second, the lower shape meets fixed things too, or the car would sink into the road when it lands (`LANDING`). Cars clear 25 cm at any speed, and a wall of 50 cm still stops them.
+
 **Grip** depends on the `userData.surface` of what the wheel touches, times the `roadGrip` of `weatherChanged`. Grass and paving lose more in the wet than asphalt does.
 
 ## What it costs
