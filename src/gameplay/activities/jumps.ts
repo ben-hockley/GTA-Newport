@@ -17,9 +17,11 @@ export interface Jump {
   readonly run: number;
   /** A landmark that is there anyway, so that no ramp is needed. */
   readonly built: boolean;
+  /** Metres for gold, silver and bronze. */
+  readonly medals: readonly number[];
 }
 
-interface Entry { readonly id: string; readonly name: string; readonly x: number; readonly z: number; readonly heading: number; readonly foot: number; readonly lip: number; readonly run: number; readonly built?: boolean }
+interface Entry { readonly id: string; readonly name: string; readonly x: number; readonly z: number; readonly heading: number; readonly foot: number; readonly lip: number; readonly run: number; readonly built?: boolean; readonly medals: readonly number[] }
 
 export const JUMPS: readonly Jump[] = (data as readonly Entry[]).map((jump) => ({ ...jump, heading: (jump.heading * Math.PI) / 180, built: jump.built ?? false }));
 

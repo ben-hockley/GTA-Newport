@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import type { Medal } from '../../../src/engine/contracts.ts';
 import { pace } from '../../../src/engine/pace.ts';
 import { records } from '../../../src/engine/records.ts';
 import { saves } from '../../../src/engine/saves.ts';
@@ -96,6 +97,11 @@ describe('the records', () => {
 describe('in the game', () => {
   let track: Track;
   let car: Vehicle;
+  const medal = (): Medal | undefined => {
+    let found: Medal | undefined;
+    track.world.each('mapMarker', (marker) => { if (marker.kind === 'jump' && marker.label.endsWith(jump.name)) found = marker.medal; });
+    return found;
+  };
   beforeEach(async () => {
     wallet.restore(0);
     notices.clear();
@@ -119,9 +125,13 @@ describe('in the game', () => {
     const saved = saves.parts.get('jumps')?.read() as Record<string, number>;
     expect(saved.lock).toBeGreaterThan(20);
     const [section] = records.sections().filter(({ title }) => title === 'Stunt jumps');
-    expect(section?.rows.filter(([, value]) => value !== 'Not yet')).toEqual([[jump.name, `${(saved.lock ?? 0).toFixed(1)} m`]]);
-    // Another game begins.
+    expect(section?.rows.filter(([, value]) => value !== 'Not yet')).toEqual([[jump.name, `${(saved.lock ?? 0).toFixed(1)} m, ${medal() ?? ''}`]]);
+    expect(medal()).toMatch(/^(bronze|silver|gold)$/);
+    // A saved game brings its medal back, and another game begins without any.
+    saves.parts.get('jumps')?.write({ lock: jump.medals[1] });
+    expect(medal()).toBe('silver');
     saves.parts.get('jumps')?.write(undefined);
+    expect(medal()).toBe('none');
     expect(saves.parts.get('jumps')?.read()).toEqual({});
   });
 

@@ -11,6 +11,7 @@ import { wallet } from '../../engine/wallet.ts';
 import { JumpBook } from './book.ts';
 import { JumpView } from './jump-view.ts';
 import { Flight, HEIGHT, type Jump, JUMPS, type Outcome, solidOf } from './jumps.ts';
+import { medalOfJump, nextJump } from './medals.ts';
 import { notices } from './notices.ts';
 import type { Ramps } from './ramps.ts';
 import { drivenBy } from './wheel.ts';
@@ -49,11 +50,14 @@ class Jumps implements System {
       const marker = world.createEntity();
       this.#markers.push(marker);
       world.attach(marker, 'mapMarker', {
-        kind: 'activity',
+        kind: 'jump',
         label: `Stunt jump: ${jump.name}`,
         get description() {
           const best = book.best(jump.id);
-          return best === undefined ? 'Take a fast car over the ramp and land on your wheels.' : `Your longest jump here is ${metresOf(best)}.`;
+          return best === undefined ? `Take a fast car over the ramp and land on your wheels. ${nextJump(best, jump.medals)}` : `Your longest jump here is ${metresOf(best)}. ${nextJump(best, jump.medals)}`.trimEnd();
+        },
+        get medal() {
+          return medalOfJump(book.best(jump.id), jump.medals);
         },
         position: { x: jump.x, y: jump.lip + HEIGHT, z: jump.z },
       });
@@ -72,9 +76,10 @@ class Jumps implements System {
       records.add('jumps', () => ({
         title: 'Stunt jumps',
         text: `${String(book.done)} of ${String(book.all)} done. The map shows where they are.`,
-        rows: JUMPS.map(({ id, name }) => {
+        rows: JUMPS.map(({ id, name, medals }) => {
           const best = book.best(id);
-          return [name, best === undefined ? 'Not yet' : metresOf(best)] as const;
+          const medal = medalOfJump(best, medals);
+          return [name, best === undefined ? 'Not yet' : `${metresOf(best)}${medal === 'none' ? '' : `, ${medal}`}`] as const;
         }),
       })),
     ];
@@ -125,7 +130,7 @@ class Jumps implements System {
   }
 
   #tell(outcome: Outcome): void {
-    const { name, id } = outcome.jump;
+    const { name, id, medals } = outcome.jump;
     if (outcome.kind === 'crashed') {
       notices.say({ about: 'Stunt jump', title: 'Wrong way up', text: 'It only counts if you land on your wheels.' });
       return;
@@ -134,13 +139,15 @@ class Jumps implements System {
     const before = this.#book.best(id);
     const news = this.#book.add(id, metres);
     if (news === 'nothing') {
-      notices.say({ about: 'Stunt jump', title: metresOf(metres), text: `Your best here is ${metresOf(before ?? 0)}.` });
+      notices.say({ about: 'Stunt jump', title: metresOf(metres), text: `Your best here is ${metresOf(before ?? 0)}. ${nextJump(before, medals)}`.trimEnd() });
       return;
     }
     const reward = news === 'first' ? FIRST : FURTHER;
     wallet.earn(reward);
     const text = news === 'first' ? `${name}. Jump ${String(this.#book.done)} of ${String(this.#book.all)}, and ${pounds(reward)}.` : `A new record. It was ${metresOf(before ?? 0)}. You earn ${pounds(reward)}.`;
-    notices.say({ about: 'Stunt jump', title: metresOf(metres), text });
+    const medal = medalOfJump(metres, medals);
+    const won = medal !== medalOfJump(before, medals) ? `, ${medal}` : '';
+    notices.say({ about: 'Stunt jump', title: `${metresOf(metres)}${won}`, text: `${text} ${nextJump(metres, medals)}`.trimEnd() });
     if (news !== 'first' || this.#book.done < this.#book.all) return;
     wallet.earn(EVERY);
     notices.say({ about: 'Stunt jumps', title: 'All fifteen', text: `Nobody in Port City has flown further without wings. You earn ${pounds(EVERY)}.`, seconds: 7 });
