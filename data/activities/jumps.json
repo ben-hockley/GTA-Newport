@@ -1,7 +1,7 @@
 [
 {"id":"m4","name":"Over the M4","x":116,"z":-409,"heading":165,"foot":0.79,"lip":0.68,"run":160},
 {"id":"cathedral","name":"Off the Cathedral Hill","x":-346,"z":214,"heading":45,"foot":38.58,"lip":37.93,"run":160},
-{"id":"civic","name":"Civic Centre Drop","x":-465,"z":95,"heading":15,"foot":34.63,"lip":35.18,"run":130},
+{"id":"civic","name":"Civic Centre Drop","x":-465,"z":95,"heading":15,"foot":34.63,"lip":35.18,"run":124},
 {"id":"commercial-street","name":"Commercial Street Hop","x":-115,"z":361,"heading":0,"foot":9.67,"lip":9.65,"run":155},
 {"id":"clarence","name":"Clarence Place Railway Jump","x":305,"z":-101,"heading":45,"foot":-0.86,"lip":-0.53,"run":158},
 {"id":"legion","name":"Leap of the Legion","x":459,"z":-745,"heading":60,"foot":7.07,"lip":6.95,"run":160},
