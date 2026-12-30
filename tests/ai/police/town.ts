@@ -163,7 +163,8 @@ export class PoliceTown {
     this.player = new Dummy(world, { seed: 0 }, world.player);
   }
 
-  static async open(x: number, z: number, traffic = true): Promise<PoliceTown> {
+  /** `city` is one that has all its walls already. */
+  static async open(x: number, z: number, traffic = true, city?: RAPIER.World): Promise<PoliceTown> {
     vi.stubGlobal('fetch', async (url: string) => {
       loading++;
       try {
@@ -174,8 +175,8 @@ export class PoliceTown {
     });
     const camera = new PerspectiveCamera(60, 16 / 9, 0.1, 2000);
     const input = { axis: (name: string) => (town.pushes === name ? 1 : 0), held: () => false, pressed: () => false } as unknown as InputState;
-    const world = new GameWorld({ input, camera: { camera } as unknown as CameraRig, settings: { graphics: { preset: 'medium' } } as unknown as Settings, scene: new Scene(), physics: await createPhysicsWorld() });
-    await build(world.physics);
+    const world = new GameWorld({ input, camera: { camera } as unknown as CameraRig, settings: { graphics: { preset: 'medium' } } as unknown as Settings, scene: new Scene(), physics: city ?? await createPhysicsWorld() });
+    if (!city) await build(world.physics);
     const fleet = new Fleet(world);
     vehicles.provide(fleet);
     armoury.provide({ shoot: (shot) => { town.fired.push(shot.shooter); }, give: () => undefined, take: () => undefined, hold: () => undefined, carried: () => [] });

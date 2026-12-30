@@ -6,6 +6,7 @@ import '@fontsource/barlow-semi-condensed/latin-ext-500-italic.css';
 import '@fontsource/barlow-semi-condensed/latin-ext-600.css';
 import type { System, World } from '../engine/contracts.ts';
 import { graphics } from '../engine/graphics.ts';
+import { type Goal, guidance } from '../engine/guidance.ts';
 import { SystemOrder, systems } from '../engine/registry.ts';
 import { gameState } from '../engine/state.ts';
 import { add } from './dom.ts';
@@ -26,6 +27,9 @@ class Interface implements System {
   #pause: PauseScreen | undefined;
   #stats: Stats | undefined;
   readonly #guide = new Guide();
+  /** The way to where an activity sends the player. */
+  readonly #toGoal = new Guide();
+  #goal: Goal | undefined;
   readonly #pose: MinimapPose = { x: 0, z: 0, heading: 0, facing: 0, speed: 0, health: -1 };
   #textScale = 0;
   #openMap = false;
@@ -103,11 +107,21 @@ class Interface implements System {
     this.#readPose(world);
     const { x, z } = this.#pose;
     this.#guide.update(x, z, dt);
-    hud.update(this.#pose, this.#guide, dt, world.input.held('weaponWheel'), showSubtitles);
+    hud.update(this.#pose, this.#lead(x, z, dt), dt, world.input.held('weaponWheel'), showSubtitles);
     if (mapPressed) {
       this.#openMap = true;
       if (!gameState.set('paused')) this.#openMap = false;
     }
+  }
+
+  /** The way to where an activity sends the player goes before their own waypoint. */
+  #lead(x: number, z: number, dt: number): Guide {
+    const { goal } = guidance;
+    if (goal !== this.#goal) {
+      this.#goal = goal;
+      if (goal) this.#toGoal.setWaypoint([goal.x, goal.z], x, z);
+    } else if (goal) this.#toGoal.update(x, z, dt);
+    return goal ? this.#toGoal : this.#guide;
   }
 
   dispose(): void {

@@ -6,6 +6,7 @@ import { barks } from '../../engine/barks.ts';
 import type { Drivable, EntityId, System, Transform, World } from '../../engine/contracts.ts';
 import { queryGroups } from '../../engine/layers.ts';
 import { CastHit, castRay } from '../../engine/physics.ts';
+import { racing } from '../../engine/racing.ts';
 import { SystemOrder, systems } from '../../engine/registry.ts';
 import { crossings, signals, signalState } from '../../engine/signals.ts';
 import { type SoundHandle, sounds } from '../../engine/sounds.ts';
@@ -206,6 +207,7 @@ class Traffic implements System, Surroundings {
     sight.look();
     this.#findPlayer(world, sight);
     population.limit = LIMITS[world.settings.graphics.preset];
+    population.share = racing.traffic;
     if (this.#steps % 60 === 1 || sight.jumped) population.room = this.#countRoom(world, sight);
     population.step(sight);
     if (this.#steps % 60 === 1) this.#checkBays(simulation);

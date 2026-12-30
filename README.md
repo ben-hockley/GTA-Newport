@@ -68,6 +68,10 @@ To try a stunt jump, open <http://localhost:5173/?jump=m4>. You stand beside a f
 
 Thirty red dragons are hidden near the notable places. Walk up to one to take it. The Stats tab lists the places that still have one. To see the first at once, open <http://localhost:5173/?dragon=castle>.
 
+To try a race, open <http://localhost:5173/?race=bridges>. Get into the fast car with F, press E in the amber light, and drive through the lights ahead of the others. Hold Z to give up. There are four races and three time trials, all with stars on the map.
+
+Two jobs go on for as long as you like. Hold Z in a taxi to pick people up and drive them home for money, or in a police car to chase criminals. Hold Z again to stop. To try them, open <http://localhost:5173/?job=taxi> or <http://localhost:5173/?job=vigilante> and get in with F.
+
 To see everything the on-screen display can show, with an invented player who drives around by themselves, open <http://localhost:5173/?hud-demo>.
 
 The addresses with `/dev/` below are for trying out one part of the game. They work only while the game runs with this command instead of `npm start`:
@@ -134,7 +138,7 @@ On foot:
 | Mouse | Look around |
 | Left Shift, held | Run, and after a second sprint |
 | Space | Jump. In front of a wall up to 2 m high, vault it or climb on to it. On a ladder, let go |
-| Z | Crouch, and stand up again |
+| Z | Crouch, and stand up again. Hold it to begin or end a job in a taxi or police car, or to give up a race |
 | E | Use what the screen offers |
 | Right mouse button, held | Aim. The view turns to someone near the crosshair |
 | Left mouse button | Shoot, hit or throw |

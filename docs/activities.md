@@ -1,8 +1,8 @@
 # Free-roam activities
 
-Reasons to explore: stunt jumps and hidden dragons. `src/gameplay/activities/` has the code and `data/activities/` the places. The Stats tab of the pause screen lists what has been done.
+Reasons to explore: stunt jumps, hidden dragons, street races, time trials, and two jobs: taxi driver and vigilante. `src/gameplay/activities/` has the code and `data/activities/` the places. The Stats tab of the pause screen lists what has been done.
 
-To try them, open <http://localhost:5173/?jump=m4>, which starts beside a fast car in front of that ramp, or <http://localhost:5173/?dragon=castle>, a few steps from that dragon. The ids are in `jumps.json` and `dragons.json`.
+To try them, open <http://localhost:5173/?jump=m4>, which starts beside a fast car in front of that ramp, or <http://localhost:5173/?dragon=castle>, a few steps from that dragon, or <http://localhost:5173/?race=bridges>, beside a fast car at the start of that race. <http://localhost:5173/?job=taxi> and <http://localhost:5173/?job=vigilante> start beside the car for each job. The ids are in `jumps.json`, `dragons.json` and `races.json`.
 
 | File | What it does |
 | --- | --- |
@@ -12,9 +12,19 @@ To try them, open <http://localhost:5173/?jump=m4>, which starts beside a fast c
 | `ramps.ts` | How the ramps look |
 | `dragons.ts`, `dragons.system.ts` | Where the dragons are, and finding them |
 | `statues.ts` | How they look |
-| `book.ts` | What is saved of both |
+| `races.system.ts` | Races and time trials: starting lights, the grid, prizes, records, and how each of them ends |
+| `courses.ts`, `race.ts` | The line of a course and its gates, and who is where on it |
+| `gates.ts` | The lights on the road |
+| `screen/tally.ts` | Position, lap, gate and time at the right edge |
+| `taxi.system.ts`, `fare.ts` | The taxi, and one passenger of it |
+| `vigilante.system.ts`, `hunt.ts` | The vigilante, and those who flee in one level |
+| `shift.ts` | What both jobs share: holding Z, and when a shift is over |
+| `running.ts` | Lets only one activity go on at a time |
+| `book.ts` | What is saved |
 | `notices.ts` | Short news in large letters: `notices.say({ about, title, text })` |
-| `demo.system.ts` | `?jump=` and `?dragon=` |
+| `demo.system.ts` | `?jump=`, `?dragon=`, `?race=` and `?job=` |
+
+The rivals and the suspects drive in `src/ai/racing/`. An activity reaches them, and the minimap, through `src/engine/racing.ts`, `src/engine/suspects.ts` and `src/engine/guidance.ts`.
 
 ## Stunt jumps
 
@@ -42,6 +52,36 @@ Thirty red dragons stand on pieces of slate, one near each notable place, in cor
 
 The shape is the dragon of the flag of Wales, in the public domain. `node tools/activities/dragon.ts` traces it into `dragon.json`. The drawing itself is recorded in `assets/landmarks/north/manifest.json`, because the hotel at Gaelic Manor flies it too.
 
+## Races and time trials
+
+There are four races against three or four rivals, and three time trials for medals. Stop a car in the amber light at the start and press E. The countdown is three seconds long. Drive through the lights, in order: the minimap shows the way to the next one. A race pays the first three places every time. A trial pays each medal once, and £100 for a new best time without a better medal.
+
+Holding Z gives up. So do ten seconds out of the car, a wreck, dying, being arrested and loading a game. Whatever ends it, the rivals drive off and are gone within 20 seconds, the traffic comes back, and the lights and the way on the minimap go out. Nobody can enter while wanted or with a trailer.
+
+Rivals use the driving of the police and the traffic: they steer along the line, brake for bends, go round others and come back to the road when they are knocked off it. Close to the player their cars have real physics. Far away they glide along the line. Whoever is far ahead eases off a little, and whoever is far behind hurries. During a race only 30% of the usual traffic is on the roads, because narrow ones would be blocked for good.
+
+**Change a course** in `race-plans.json`: its name, rivals, laps, medals, prizes, and the places it goes through. Then find the way again:
+
+```bash
+node tools/activities/races.ts
+```
+
+It writes `races.json`, with a line along the lanes. The tests check that every line stays on the road and has gates in reach of each other, and drive whole races with traffic.
+
+## Taxi
+
+Hold Z in any taxi to begin a shift, and again to end it. Three stand at the station. Somebody waits at one of 28 stops nearby. Stop in the light and they walk over and get in. Then drive them where they want to go: 300 to 1300 m away, within a time that depends on the distance. The fare is £8 and £1 for every 14 m, and up to 60% more as a tip for the time that is left. Every fifth ride in a row without a failure brings £150 more, then £300, and so on. A passenger who is late gets out without paying, which ends the row but not the shift.
+
+`node tools/activities/stops.ts` finds the stops, on the pavement next to a road, and writes `stops.json`.
+
+## Vigilante
+
+Hold Z in a police car. One stands by Wastegate Square. Each level sends one suspect, two from level 4 and three from level 8, in faster cars every time. They come on to a road 190 m away and flee over the roads. Stop them all in time: keep them boxed in for 2.5 seconds, wreck their car or get them out of it. The time is 100 seconds and 40 for each suspect. A level pays £150 and £100 times its number. If the time runs out, the shift is over.
+
+Nobody minds what the player does to suspects and their cars: `police.outlaw(entity)` in `src/engine/police.ts` says who they are. Everything else is still a crime, including taking the police car while somebody watches.
+
+Both jobs end when the player leaves the car (20 seconds in the taxi, 45 as a vigilante, who may have to get out), and with a wreck, dying, being arrested or loading a game. The passenger goes their own way, and suspects are gone within 20 seconds. Only one race or job goes on at a time.
+
 ## What is saved
 
-`jumps` holds the longest jump at each place in metres, and `dragons` the ids of those that were found. [saves.md](saves.md) explains how.
+`taxi` and `vigilante` hold the counts and best shifts of the jobs, `races` the best time and the best place or medal of each course, `jumps` holds the longest jump at each place in metres, and `dragons` the ids of those that were found. [saves.md](saves.md) explains how.

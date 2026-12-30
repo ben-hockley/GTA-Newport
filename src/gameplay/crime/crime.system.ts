@@ -18,6 +18,8 @@ const ROUND = 15;
 const CHEST = 1;
 /** Metres that the middle of the search area moves before the maps hear of it. */
 const MOVED = 2;
+/** Metres from an outlaw's car in which nobody minds shots. */
+const RANGE = 120;
 const SILENT: DeathScreen = { words: () => undefined, dark: () => undefined, clear: () => undefined };
 
 /** Decides who noticed a crime, how much the police want the player, and when they have them. docs/crime.md explains it. */
@@ -83,7 +85,7 @@ class Crime implements System, PoliceSource {
         if (occupant === player) this.#inside = undefined;
       }),
       witnesses.onCall(({ crime, offender, position }) => {
-        if (offender !== player || gameState.controlsLocked) return;
+        if (offender !== player || gameState.controlsLocked || this.#lawful(crime, null, position)) return;
         const incident = this.#incidents.told(crime, position, this.#now);
         if (incident) this.#know(incident, false, position);
       }),
@@ -149,10 +151,22 @@ class Crime implements System, PoliceSource {
   // --- Who noticed -------------------------------------------------------------------------------
 
   #record(offence: Offence, victim: EntityId | null, position: Readonly<Vec3>): void {
+    if (this.#lawful(offence, victim, position)) return;
     const incident = this.#incidents.record(offence, victim, position, this.#now, this.#inside);
     // A fire that still burns when they are caught is part of what they pay for.
     if (gameState.controlsLocked) incident.known = true;
     if (!incident.known && !this.#fresh.includes(incident)) this.#fresh.push(incident);
+  }
+
+  /** Done to an outlaw, or shots at one. */
+  #lawful(offence: Offence, victim: EntityId | null, { x, z }: Readonly<Vec3>): boolean {
+    if (victim !== null) return police.isOutlaw(victim);
+    if (offence !== 'shooting' && offence !== 'assault') return false;
+    for (const outlaw of police.outlaws) {
+      const at = vehicles.of(outlaw)?.position;
+      if (at && Math.hypot(at.x - x, at.z - z) < RANGE) return true;
+    }
+    return false;
   }
 
   /** Officers who see the player notice what they do. So does an officer who is hurt and lives. */
