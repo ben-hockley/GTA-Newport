@@ -17,7 +17,6 @@ interface Style {
 }
 
 const STAR = 'M0-9.5 2.6-3.2 9.5-2.6 4.2 1.9 5.9 8.5 0 5-5.9 8.5-4.2 1.9-9.5-2.6-2.6-3.2Z';
-const GARAGE = 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z';
 
 /** For the kinds whose colour is their medal, where there is none to show, as in the key. */
 const NEUTRAL = '#f6f4ec';
@@ -55,7 +54,7 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
   shop: { label: 'Shop', colour: '#3fc79a', shape: 'M-7-7 7-7 7 7-7 7Z' },
   clothes: { label: 'Clothes shop', colour: '#3fc79a', shape: 'M-4-8.5-10-4.5-7.5 1-5-.5-5 8.5 5 8.5 5-.5 7.5 1 10-4.5 4-8.5C2.5-5.5-2.5-5.5-4-8.5Z', scale: 1.4 },
   weapons: { label: 'Weapon shop', colour: '#3fc79a', shape: 'M-10.5-6.5 8.5-6.5 9.5-3 8-1.5 10.5 8 4.5 8 3 2.5-1.5 2.5-2.5-1-10.5-1Z', scale: 1.4 },
-  garage: { label: 'Garage', colour: '#cc9fd0', shape: GARAGE },
+  garage: { label: 'Garage', colour: '#cc9fd0', shape: 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z' },
   safehouse: { label: 'Safehouse', colour: '#3fc79a', shape: 'M0-9 9 0 6 0 6 8-6 8-6 0-9 0Z' },
   activity: { label: 'Activity', colour: '#f0e442', shape: STAR },
   jump: {
@@ -94,8 +93,14 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
     detailColour: '#1c5fc4',
     scale: 1.4,
   },
-  // TODO-ART: a shape of its own, in #221.
-  respray: { label: 'Respray', colour: '#cc9fd0', shape: GARAGE },
+  respray: {
+    label: 'Respray',
+    colour: '#ff70b0',
+    // A spray can with a drop on it, and two jets of paint that leave it to the left.
+    shape: 'M-2.5 10-2.5-1C-2.5-3.2-.5-3.6-.5-4.6L6.5-4.6C6.5-3.6 8.5-3.2 8.5-1L8.5 10ZM1-5.8 1-9.6 5-9.6 5-5.8ZM-1.2-9-9.5-11.2-9.5-8.9-1.2-8.2ZM-1.2-7.4-9.5-6.7-9.5-4.4-1.2-6.6Z',
+    detail: 'M-2.5-.8 8.5-.8 8.5 .8-2.5 .8ZM3 2.4C4.8 4.6 5.5 5.5 5.5 6.6A2.5 2.5 0 0 1 .5 6.6C.5 5.5 1.2 4.6 3 2.4Z',
+    scale: 1.4,
+  },
 };
 
 const paths = new Map<string, Path2D>();
