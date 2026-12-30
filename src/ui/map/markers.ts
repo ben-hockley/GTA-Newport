@@ -24,7 +24,7 @@ const CHECKS = 'M-7-10.3C-5.6-10.9-4.2-10.9-2.8-10.7L-2.8-5.9C-4.2-6.1-5.6-6.1-7
 
 /** Silver is far lighter than no medal, so that they differ without their hue too. */
 export const MEDALS: Readonly<Record<Medal, { readonly label: string; readonly colour: string }>> = {
-  none: { label: 'No medal yet', colour: '#757d81' },
+  none: { label: 'No medal yet', colour: '#858d91' },
   bronze: { label: 'Bronze medal', colour: '#d58645' },
   silver: { label: 'Silver medal', colour: '#c3d2e0' },
   gold: { label: 'Gold medal', colour: '#ffcf33' },

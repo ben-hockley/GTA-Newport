@@ -625,7 +625,7 @@ export class MapScreen {
   ): void {
     const both = welsh !== undefined && this.#scale >= 0.8;
     this.#context.font = `600 ${String(size)}px ${FONT}`;
-    const beside = this.#context.measureText(english).width / 2 + size * 0.95 * markerSize;
+    const beside = this.#context.measureText(english).width / 2 + size * (1.2 * markerSize - 0.25);
     // Further out from a larger marker.
     const out = size * 0.6 * (markerSize - 1);
     const spots: [x: number, y: number][] = [
