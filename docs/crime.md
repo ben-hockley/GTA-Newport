@@ -60,6 +60,7 @@ Each offence adds points, and the points make the stars. No offence goes above i
 - **Changing car:** in a vehicle that the police do not look for, officers know the player only within 15 m, and escaping takes half as long. It has to happen unseen. A stolen car is looked for once its theft is reported.
 - **Respraying** ends the search, unless an officer has seen the player in the last 5 seconds.
 - **Death and arrest** end it too.
+- **Vigilante mode** ends it as well. Nothing that the player does during a shift gives stars, whoever sees or reports it, and nobody can report it afterwards either.
 
 ## Arrest
 
@@ -78,6 +79,7 @@ import { police } from '../../engine/police.ts';
 
 const leave = police.join(officer);           // They see crimes and make arrests from now on.
 const pardon = police.outlaw(car);             // Nothing done to them is a crime until `pardon()`.
+const resign = police.deputise();              // Forgets every star, and gives none until `resign()`.
 police.level; police.seen; police.area;       // What to send, and where to look.
 police.surrendering;                          // Stop hitting and shooting, and walk up to them.
 police.vehicle;                               // The one to look for.
