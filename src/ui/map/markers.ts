@@ -12,6 +12,9 @@ interface Style {
   readonly scale?: number;
 }
 
+const STAR = 'M0-9.5 2.6-3.2 9.5-2.6 4.2 1.9 5.9 8.5 0 5-5.9 8.5-4.2 1.9-9.5-2.6-2.6-3.2Z';
+const GARAGE = 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z';
+
 const STYLES: Readonly<Record<MarkerKind, Style>> = {
   player: { label: 'You', colour: '#ffffff', shape: 'M0-10 7.5 9 0 5-7.5 9Z' },
   waypoint: {
@@ -35,13 +38,18 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
   shop: { label: 'Shop', colour: '#3fc79a', shape: 'M-7-7 7-7 7 7-7 7Z' },
   clothes: { label: 'Clothes shop', colour: '#3fc79a', shape: 'M-4-8.5-10-4.5-7.5 1-5-.5-5 8.5 5 8.5 5-.5 7.5 1 10-4.5 4-8.5C2.5-5.5-2.5-5.5-4-8.5Z', scale: 1.4 },
   weapons: { label: 'Weapon shop', colour: '#3fc79a', shape: 'M-10.5-6.5 8.5-6.5 9.5-3 8-1.5 10.5 8 4.5 8 3 2.5-1.5 2.5-2.5-1-10.5-1Z', scale: 1.4 },
-  garage: { label: 'Garage', colour: '#cc9fd0', shape: 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z' },
+  garage: { label: 'Garage', colour: '#cc9fd0', shape: GARAGE },
   safehouse: { label: 'Safehouse', colour: '#3fc79a', shape: 'M0-9 9 0 6 0 6 8-6 8-6 0-9 0Z' },
-  activity: {
-    label: 'Activity',
-    colour: '#f0e442',
-    shape: 'M0-9.5 2.6-3.2 9.5-2.6 4.2 1.9 5.9 8.5 0 5-5.9 8.5-4.2 1.9-9.5-2.6-2.6-3.2Z',
-  },
+  activity: { label: 'Activity', colour: '#f0e442', shape: STAR },
+  // TODO-ART: shapes of their own, in #218.
+  jump: { label: 'Stunt jump', colour: '#f0e442', shape: STAR },
+  race: { label: 'Street race', colour: '#f0e442', shape: STAR },
+  trial: { label: 'Time trial', colour: '#f0e442', shape: STAR },
+  // TODO-ART: shapes of their own, in #219.
+  taxi: { label: 'Taxi', colour: '#f0e442', shape: STAR },
+  vigilante: { label: 'Vigilante', colour: '#f0e442', shape: STAR },
+  // TODO-ART: a shape of its own, in #221.
+  respray: { label: 'Respray', colour: '#cc9fd0', shape: GARAGE },
 };
 
 const paths = new Map<MarkerKind, Path2D>();
