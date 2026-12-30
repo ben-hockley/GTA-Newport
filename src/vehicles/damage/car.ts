@@ -8,7 +8,7 @@ import type { VehicleWear } from '../../engine/vehicles.ts';
 import type { RoadVehicle } from '../physics/vehicle.ts';
 import { isModel, LOOKS, type Pane, PANES } from '../visual/catalogue.ts';
 import { Crush } from '../visual/crush.ts';
-import { BLAST, BURNING, crashLoss, dentDepth, endsOf, FULL, HARSH, JOLT, powerAt, STAGES } from './rules.ts';
+import { BLAST, BURNING, crashLoss, dentDepth, endsOf, FULL, HARSH, JOLT, powerAt, pullAt, STAGES } from './rules.ts';
 import type { Fittings } from './fittings.ts';
 
 type Writable<T> = { -readonly [K in keyof T]: T[K] };
@@ -135,6 +135,7 @@ export class DamagedCar implements Damageable {
     const before = this.health;
     this.health = Math.max(least, before - harm);
     if (this.health < 0.5) this.health = 0;
+    this.#misalign();
     const { events } = this.#world;
     events.emit('damage', { target: this.vehicle.entity, hit, healthLost: before - this.health });
     if (this.health > 0) return;
@@ -161,11 +162,12 @@ export class DamagedCar implements Damageable {
     const depth = dentDepth(change, across);
     if (depth <= 0) return;
     this.crush.hit({ low: from, high: to, way: into, depth, reach: 0.5 + depth * 1.1 + Math.min(0.35, across * 0.2) });
-    this.#follow(change);
     const middle = place.set((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2);
     const [front, rear] = endsOf(this.vehicle.handling);
     const point = this.toWorld(middle, new Vector3());
     this.lose(crashLoss(change, (middle.z * 2 - front - rear) / (rear - front)), { amount: change, type: 'collision', source, point, impulse: NO_PUSH });
+    // After the loss of health, which decides whether a tyre bursts.
+    this.#follow(change);
     if (change < JOLT) return;
     for (const occupant of this.vehicle.occupants) {
       if (occupant === null) continue;
@@ -176,6 +178,7 @@ export class DamagedCar implements Damageable {
   /** What the dents have done to everything that is mounted on the metal. */
   #follow(change: number): void {
     const { crush, vehicle } = this;
+    const worn = this.health < STAGES.smokes;
     const { size, wheelbase, track } = vehicle.handling;
     const bent = (x: number, y: number, z: number): number => crush.at(about.set(x, y, z), moved).length();
     const side = size.width / 2;
@@ -187,7 +190,7 @@ export class DamagedCar implements Damageable {
         this.#scatter(place.set(left * side * 0.75, 0.68, i < 2 ? front : rear), 7);
       }
       const gauge = (i < 2 ? track.front : track.rear) / 2;
-      if (!vehicle.flat[i] && bent(left * gauge, 0.3, (i < 2 ? -wheelbase : wheelbase) / 2) > PUNCTURE) this.puncture(i);
+      if (worn && !vehicle.flat[i] && bent(left * gauge, 0.3, (i < 2 ? -wheelbase : wheelbase) / 2) > PUNCTURE) this.puncture(i);
     }
     for (const pane of PANES) {
       const at = this.#paneAt(pane, place);
@@ -196,15 +199,24 @@ export class DamagedCar implements Damageable {
       if (far > SHATTER || (pane !== 'windscreen' && far > CRACK) || (pane !== 'windscreen' && change > 17)) this.breakPane(pane, 2);
       else if (far > CRACK || change > 9) if (pane === 'windscreen') this.breakPane(pane, 1);
     }
-    // Wheels that have been pushed back on one side pull the car to that side.
-    const back = (x: number): number => {
-      crush.at(place.set(x, 0.3, -wheelbase / 2), moved);
-      return moved.z;
-    };
-    vehicle.bend = clamp((back(track.front / 2) - back(-track.front / 2)) * 0.32, -0.075, 0.075);
+    this.#misalign();
     this.#shorten();
     this.fittings.strain(crush, vehicle, this.#random);
     this.version++;
+  }
+
+  /** Wheels that have been pushed back on one side pull the car to that side, once it is in a bad way. */
+  #misalign(): void {
+    const { crush, vehicle } = this;
+    const share = pullAt(this.health);
+    if (share === 0) {
+      vehicle.bend = 0;
+      return;
+    }
+    const { wheelbase, track } = vehicle.handling;
+    const right = crush.at(about.set(track.front / 2, 0.3, -wheelbase / 2), moved).z;
+    const left = crush.at(about.set(-track.front / 2, 0.3, -wheelbase / 2), moved).z;
+    vehicle.bend = clamp((right - left) * 0.32, -0.075, 0.075) * share;
   }
 
   /** What others bump into ends where the metal does. */
@@ -498,7 +510,7 @@ export class DamagedCar implements Damageable {
   }
 
   /** Puts it into a state that `describe` has returned. It never burns, because nobody would be there to see it. */
-  wear({ health, soot, dents, panes, lamps, flat, bend, lost, loose }: VehicleWear): void {
+  wear({ health, soot, dents, panes, lamps, flat, lost, loose }: VehicleWear): void {
     this.repair();
     const { vehicle } = this;
     this.health = clamp(health, STAGES.burns + 1, FULL);
@@ -509,7 +521,8 @@ export class DamagedCar implements Damageable {
       this.lamps[i] = lamps[i] === true;
       vehicle.flat[i] = flat[i] === true;
     }
-    vehicle.bend = clamp(bend, -0.075, 0.075);
+    // From the dents and not from `bend`, which older saves have for cars that are hardly damaged.
+    this.#misalign();
     vehicle.power = powerAt(this.health);
     this.fittings.wear(lost, loose);
     this.#shorten();
