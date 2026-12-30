@@ -1,5 +1,6 @@
 import { Frustum, Matrix4, Sphere, Vector3, type PerspectiveCamera } from 'three/webgpu';
 import { CHUNK_COLUMNS, CHUNK_ROWS, CHUNK_SIZE } from './format.ts';
+import { PIERCED } from '../rail/portals.ts';
 import type { HeightField } from './heights.ts';
 
 /** Squares along a chunk's side at full detail. Each level has half as many as the one before. */
@@ -49,7 +50,7 @@ function errorOf(field: HeightField, firstColumn: number, firstRow: number, step
   return worst;
 }
 
-/** Decides which chunks are drawn, and how finely. */
+/** Decides which chunks are drawn, and how finely. Those with missing squares are always drawn in full, each from a list of its own after the others. */
 export class ChunkSelector {
   readonly lists: readonly ChunkList[];
   readonly #spheres: Sphere[] = [];
@@ -64,7 +65,7 @@ export class ChunkSelector {
 
   constructor(field: HeightField) {
     const count = CHUNK_COLUMNS * CHUNK_ROWS;
-    this.lists = Array.from({ length: LEVELS }, () => ({ data: new Float32Array(count * STRIDE), count: 0 }));
+    this.lists = Array.from({ length: LEVELS + PIERCED.length }, () => ({ data: new Float32Array(count * STRIDE), count: 0 }));
     this.#errors = new Float32Array(count * LEVELS);
     this.#order = Uint16Array.from({ length: count }, (_, chunk) => chunk);
     this.#distances = new Float32Array(count);
@@ -110,9 +111,10 @@ export class ChunkSelector {
       const seen = this.#frustum.intersectsSphere(sphere);
       if (distance > ALWAYS_DRAWN && !seen) continue;
       const allowed = seen ? distance * tolerance : Math.max(distance * tolerance, UNSEEN_ERROR);
-      let level = LEVELS - 1;
+      const pierced = PIERCED.indexOf(chunk);
+      let level = pierced < 0 ? LEVELS - 1 : 0;
       while (level > 0 && (this.#errors[chunk * LEVELS + level] ?? 0) > allowed) level--;
-      const list = this.lists[level];
+      const list = this.lists[pierced < 0 ? level : LEVELS + pierced];
       if (!list) continue;
       const at = list.count * STRIDE;
       list.data[at] = (chunk % CHUNK_COLUMNS) * CHUNK_CELLS;

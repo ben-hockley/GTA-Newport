@@ -162,6 +162,20 @@ export class CharacterBody {
     }
   }
 
+  /**
+   * Moves along with something else, without sliding. Other things that are moved by the game are not in the way: they
+   * go somewhere too in this step, such as the next car of the same train. Returns whether nothing was.
+   */
+  carry(by: Readonly<Vector3>, carrier: RigidBody): boolean {
+    const length = by.length();
+    if (length < 1e-6) return true;
+    const { shape, middle } = this.#form;
+    this.#from.copy(this.position).y += middle;
+    const hit = this.physics.castShape(this.#from, UPRIGHT, this.#direction.copy(by).divideScalar(length), shape, 0, length + SKIN, true, RAPIER.QueryFilterFlags.EXCLUDE_KINEMATIC, SOLID, undefined, carrier);
+    this.position.addScaledVector(this.#direction, hit ? Math.max(0, Math.min(length, hit.time_of_impact - SKIN)) : length);
+    return !hit;
+  }
+
   /** Pushes the body out of anything that it is in, such as a car that has driven into it. Returns whether it is free. */
   separate(): boolean {
     const { shape, middle } = this.#form;

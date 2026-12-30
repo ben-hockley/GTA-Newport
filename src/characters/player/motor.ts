@@ -2,9 +2,9 @@
  * How the player moves: on foot, through the air, over walls, on ladders and in water. It runs in fixed steps and
  * knows nothing about keys, clips or cameras, so that tests can drive it.
  */
-import { MathUtils, Vector3 } from 'three/webgpu';
+import { MathUtils, Quaternion, Vector3 } from 'three/webgpu';
 import type { EntityId, Vec3 } from '../../engine/contracts.ts';
-import type { World as PhysicsWorld } from '@dimforge/rapier3d-compat';
+import type { RigidBody, World as PhysicsWorld } from '@dimforge/rapier3d-compat';
 import { CharacterBody } from './body.ts';
 import { HIGHEST_CLIMB, type Ledge, LedgeFinder } from './ledge.ts';
 import { Script, type ScriptKind } from './script.ts';
@@ -39,6 +39,10 @@ export interface MotorEvents {
   ended?(kind: ScriptKind): void;
 }
 
+/** Metres. Nothing moves this far in one step, unless it is put somewhere else. */
+const LEAP = 2;
+/** Metres from the middle of something that moves to where a jump off it has left it behind. */
+const OFF = 14;
 /** Metres a second. */
 export const SPEEDS = { walk: 1.9, run: 4.6, sprint: 6.4, crouch: 1.45, aim: 2.2, swim: 1.2, swimFast: 2, ladder: 1.1, ladderFast: 1.7 } as const;
 /** Falls that end faster than this hurt. The animation has the same limit. */
@@ -116,7 +120,13 @@ export class Motor {
   rescues = 0;
   #safeIn = 0;
   readonly #before = new Vector3();
+  /** What the player stands on, or jumped from, if it moves. `#plan` and `#speed` are as seen from there. */
+  #carrier: RigidBody | undefined;
+  /** Metres that it takes the player along in one step, and its speed. */
+  readonly #shift = new Vector3();
   readonly #platform = new Vector3();
+  readonly #turn = new Quaternion();
+  readonly #next = new Quaternion();
   readonly #direction = new Vector3();
   readonly #to = new Vector3();
 
@@ -161,6 +171,7 @@ export class Motor {
   }
 
   #stop(): void {
+    this.#carrier = undefined;
     this.velocity.set(0, 0, 0);
     this.#plan.set(0, 0, 0);
     this.#speed = this.#stunned = this.#jumpWish = this.#sinceGround = this.#sprintTime = this.sprinting = this.wanted = 0;
@@ -171,7 +182,6 @@ export class Motor {
   step(dt: number, intent: Readonly<Intent>): void {
     const { body } = this;
     this.#before.copy(body.position);
-    this.#platform.set(0, 0, 0);
     this.#jumpWish = intent.jump ? REMEMBER : Math.max(0, this.#jumpWish - dt);
     this.#stunned = Math.max(0, this.#stunned - dt);
     this.#ladderPause = Math.max(0, this.#ladderPause - dt);
@@ -187,8 +197,10 @@ export class Motor {
         this.#findLadders(intent);
       }
     }
-    this.velocity.subVectors(body.position, this.#before).divideScalar(dt).sub(this.#platform);
+    this.velocity.subVectors(body.position, this.#before).divideScalar(dt);
+    if (this.mode === 'swim') this.velocity.sub(this.#to.set(this.around.flow.x, 0, this.around.flow.z));
     this.#guard(dt);
+    this.#ride(dt);
     body.commit();
   }
 
@@ -249,12 +261,11 @@ export class Motor {
     this.#steer(dt, intent);
     if (this.#jumpWish > 0 && this.#stunned === 0 && this.#leave(intent)) return;
 
-    this.#ride();
     const plan = this.#plan.set(-Math.sin(this.#course) * this.#speed, 0, -Math.cos(this.#course) * this.#speed);
     const { position } = body;
     const [x, y, z] = [position.x, position.y, position.z];
-    body.slide((plan.x + this.#platform.x) * dt, 0, (plan.z + this.#platform.z) * dt, true);
-    this.#lose((position.x - x) / dt - this.#platform.x, (position.z - z) / dt - this.#platform.z);
+    body.slide(plan.x * dt, 0, plan.z * dt, true);
+    this.#lose((position.x - x) / dt, (position.z - z) / dt);
 
     let found = body.findGround(FOLLOW);
     if (found === 'walkable' && !body.setHeight(body.groundHeight)) {
@@ -273,8 +284,6 @@ export class Motor {
       this.#takeOff = position.y;
       return;
     }
-    plan.add(this.#platform);
-    plan.y = 0;
     this.#lift();
   }
 
@@ -284,13 +293,43 @@ export class Motor {
     if (ahead < this.#speed - 0.05) this.#speed = Math.max(0, Math.min(this.#speed, ahead + 0.25));
   }
 
-  /** Standing on a car takes the player along. */
-  #ride(): void {
-    const { body } = this;
-    const under = body.ground?.isValid() ? body.ground.parent() : null;
-    if (!under || under.isFixed()) return;
-    const { x, y, z } = under.velocityAtPoint(body.position);
-    if (Math.hypot(x, y, z) > 0.05) this.#platform.set(x, 0, z);
+  /**
+   * Whatever moves takes the player along. Everything else in a step happens as if it stood still, so that someone
+   * can walk about inside a train at full speed. It comes last, because the train itself has not moved yet.
+   */
+  #ride(dt: number): void {
+    const { body, mode } = this;
+    if (mode === 'ground') {
+      const under = body.ground?.isValid() ? body.ground.parent() : null;
+      this.#carrier = under && !under.isFixed() ? under : undefined;
+    } else if (mode !== 'air' || this.#carrier?.isValid() === false) this.#carrier = undefined;
+    const carrier = this.#carrier;
+    if (!carrier) return;
+    const [shift, turn] = [this.#shift, this.#turn];
+    let turned = 0;
+    if (carrier.isKinematic()) {
+      const [from, to] = [carrier.translation(), carrier.nextTranslation()];
+      turn.copy(carrier.rotation()).invert().premultiply(this.#next.copy(carrier.nextRotation()));
+      shift.copy(body.position).sub(from).applyQuaternion(turn).add(to).sub(body.position);
+      turned = 2 * Math.atan2(turn.y, turn.w);
+    } else {
+      const { x, y, z } = carrier.velocityAtPoint(body.position);
+      if (Math.hypot(x, y, z) > 0.05) shift.set(x * dt, 0, z * dt);
+      else shift.set(0, 0, 0);
+    }
+    this.#platform.set(shift.x / dt, 0, shift.z / dt);
+    if (shift.lengthSq() > LEAP * LEAP) shift.set(0, 0, 0);
+    this.heading += turned;
+    this.#course += turned;
+    if (mode === 'air') this.#plan.applyAxisAngle(this.#to.set(0, 1, 0), turned);
+    const free = body.carry(shift, carrier);
+    if (mode === 'air' && (!free || body.position.distanceTo(carrier.translation()) > OFF)) this.#part(free);
+  }
+
+  /** In the air, far enough from what the player jumped off. They keep its speed, unless something stopped them. */
+  #part(free: boolean): void {
+    if (free) this.#plan.add(this.#platform);
+    this.#carrier = undefined;
   }
 
   #lift(): void {
@@ -308,8 +347,7 @@ export class Motor {
       if (!this.body.setLow(false)) return false;
       this.crouched = false;
     }
-    this.#ride();
-    this.#plan.set(-Math.sin(this.#course) * this.#speed + this.#platform.x, JUMP + this.sprinting * 0.35, -Math.cos(this.#course) * this.#speed + this.#platform.z);
+    this.#plan.set(-Math.sin(this.#course) * this.#speed, JUMP + this.sprinting * 0.35, -Math.cos(this.#course) * this.#speed);
     this.#lift();
     this.#sinceGround = COYOTE;
     this.events.jumped?.();
@@ -453,6 +491,8 @@ export class Motor {
 
   #land(speed: number): void {
     const plan = this.#plan;
+    // From something that moves to something that does not.
+    if (this.#carrier && this.body.ground?.parent()?.isFixed()) this.#part(true);
     this.mode = 'ground';
     this.#course = this.heading;
     this.#speed = Math.max(0, -(plan.x * Math.sin(this.heading) + plan.z * Math.cos(this.heading)));
@@ -511,7 +551,6 @@ export class Motor {
     plan.y += ((around.water - DRAUGHT - position.y) * 14 - plan.y * 5.5) * dt;
     plan.x = -Math.sin(this.heading) * this.#speed;
     plan.z = -Math.cos(this.heading) * this.#speed;
-    this.#platform.set(around.flow.x, 0, around.flow.z);
     const [x, y, z] = [position.x, position.y, position.z];
     body.slide((plan.x + around.flow.x) * dt, plan.y * dt, (plan.z + around.flow.z) * dt, false);
     this.#lose((position.x - x) / dt - around.flow.x, (position.z - z) / dt - around.flow.z);
