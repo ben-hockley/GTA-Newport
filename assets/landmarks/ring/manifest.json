@@ -1064,7 +1064,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1076,13 +1076,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-24-east-1.glb",
       "built": {
-        "key": "bb67da3f8614845f5607b9d9edddcddbff693c11d526232d78fbce497f4adcf2",
+        "key": "14e9d74696772fbf304d60ebd701dbd2943c0a611bac665f0cb9fd02952b7525",
         "triangles": [48, 28, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-24-east-1.glb",
-            "bytes": 13120,
-            "sha256": "fc03d86e2689bf1eb4ca3f16cc7e56ce5bfe73a2a05ff72c91cb0e76b2378339"
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
           }
         ]
       }
@@ -1117,7 +1117,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1129,13 +1129,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-24-east-2.glb",
       "built": {
-        "key": "e38b857d3e8949c4b9f88c6c6607e5f86c275cc31a678a28fd6ac2a4bad1e8ae",
+        "key": "f6d45c7f188ac620d000e5dc0de047c651276da04444cac57581ce61cb3c2b70",
         "triangles": [50, 30, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-24-east-2.glb",
             "bytes": 13176,
-            "sha256": "769666068a27796ee833c0fb46227cfa1b812c6c166890340c58c5f3a6a3bd0a"
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
           }
         ]
       }
@@ -1170,7 +1170,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1182,13 +1182,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-24-west-1.glb",
       "built": {
-        "key": "ee87c49e7caf4201ca69e15d0bfa6e15b6140f9175213e2fec2a39b7a6505cbc",
+        "key": "b05efcbc6e48cc78ae83f5cf33c8707578eb6ae2afa077b27a2c4ae4c5a1bd09",
         "triangles": [48, 28, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-24-west-1.glb",
-            "bytes": 13120,
-            "sha256": "fc03d86e2689bf1eb4ca3f16cc7e56ce5bfe73a2a05ff72c91cb0e76b2378339"
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
           }
         ]
       }
@@ -1223,7 +1223,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1235,13 +1235,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-24-west-2.glb",
       "built": {
-        "key": "3b239708bf5832b190472771ff5ec1fa05fa1fde1b5ebb5439bdd51b2825d8ec",
+        "key": "bf32c0c0aef5d1764a99615fc13543dbab1ce20e558d05254721fe3d6927a0b5",
         "triangles": [50, 30, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-24-west-2.glb",
             "bytes": 13176,
-            "sha256": "769666068a27796ee833c0fb46227cfa1b812c6c166890340c58c5f3a6a3bd0a"
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
           }
         ]
       }
@@ -1276,7 +1276,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.32, 4, 0.26],
+      "size": [1.32, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1288,13 +1288,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-24-west-3.glb",
       "built": {
-        "key": "a500adc442737bd5ff682ff76fc862ed4afe50570600b0a357c579b3fcfcdd8b",
+        "key": "3041b5afe2b272d17d8efe2d1f8504a62e937dab59e8d3f0f6981d030dd3945c",
         "triangles": [52, 32, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-24-west-3.glb",
             "bytes": 13272,
-            "sha256": "a28d2a3aed7b70c87d6b4af94018094c14fb685fadf9ffdd3cd345938300c952"
+            "sha256": "dac892862a94f6dfbf69fa4e942283b172fbdcfaff525041b2d8661ea73f2051"
           }
         ]
       }
@@ -1329,7 +1329,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1341,13 +1341,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-26-east-1.glb",
       "built": {
-        "key": "e5ea286e680b3f134bb56430581eea2f478f8f2e6ae390680edacb07239916a1",
+        "key": "05faeaa30adce98493fa46b8f294832f5f35592013bc644ecc2ec444cd6bd33f",
         "triangles": [48, 28, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-26-east-1.glb",
-            "bytes": 13120,
-            "sha256": "fc03d86e2689bf1eb4ca3f16cc7e56ce5bfe73a2a05ff72c91cb0e76b2378339"
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
           }
         ]
       }
@@ -1382,7 +1382,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1394,13 +1394,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-26-east-2.glb",
       "built": {
-        "key": "79d37e74e4ab23c251c631cd6e096b59aa2bd9c6bbb96c06ff6843d203abd9c3",
+        "key": "c82d25204d2d80b778e75301c31e7eadfe5c64f5ca17f4d98c9086c74b31a329",
         "triangles": [50, 30, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-26-east-2.glb",
             "bytes": 13176,
-            "sha256": "769666068a27796ee833c0fb46227cfa1b812c6c166890340c58c5f3a6a3bd0a"
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
           }
         ]
       }
@@ -1435,7 +1435,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1447,13 +1447,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-26-west-1.glb",
       "built": {
-        "key": "f851ed7553e14a945a0604c0203d7b9261460d1009d87d003d89d0c867fb7d3d",
+        "key": "946ec0af1543fdcb24b18d193c1278fd449d10d736495a369a6bc92761cec3d9",
         "triangles": [48, 28, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-26-west-1.glb",
-            "bytes": 13120,
-            "sha256": "fc03d86e2689bf1eb4ca3f16cc7e56ce5bfe73a2a05ff72c91cb0e76b2378339"
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
           }
         ]
       }
@@ -1488,7 +1488,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1500,13 +1500,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-26-west-2.glb",
       "built": {
-        "key": "976d8a874d433261f66f588504251b72ad7181e8ea9714c2c145755353591221",
+        "key": "8773c85747fd84a72497b3e985bc003998b8f2bdea1b71286a3d0b80163e18af",
         "triangles": [50, 30, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-26-west-2.glb",
             "bytes": 13176,
-            "sha256": "769666068a27796ee833c0fb46227cfa1b812c6c166890340c58c5f3a6a3bd0a"
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
           }
         ]
       }
@@ -1541,7 +1541,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.32, 4, 0.26],
+      "size": [1.32, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1553,13 +1553,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-26-west-3.glb",
       "built": {
-        "key": "3c1fdbfcb1293b3a227cca2ac929c91cc8e86a88d9caa77f0b929eef61c24bc3",
+        "key": "ebd96d1406b1bc6f261b16132ef582697aa4c27f88516dacbb39fb5bbda58f07",
         "triangles": [52, 32, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-26-west-3.glb",
             "bytes": 13272,
-            "sha256": "a28d2a3aed7b70c87d6b4af94018094c14fb685fadf9ffdd3cd345938300c952"
+            "sha256": "dac892862a94f6dfbf69fa4e942283b172fbdcfaff525041b2d8661ea73f2051"
           }
         ]
       }
@@ -1594,7 +1594,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1606,13 +1606,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-28-north-1.glb",
       "built": {
-        "key": "6a5e2dec8d37a268173ec5644fcda5c43a40db7b555a0a53d94e7cf9044c1a09",
+        "key": "205272ddecb5540736f754c9b3883e88f4fbec84736dd185acadae9a30246a57",
         "triangles": [48, 28, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-28-north-1.glb",
-            "bytes": 13120,
-            "sha256": "fc03d86e2689bf1eb4ca3f16cc7e56ce5bfe73a2a05ff72c91cb0e76b2378339"
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
           }
         ]
       }
@@ -1647,7 +1647,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1659,13 +1659,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-28-north-2.glb",
       "built": {
-        "key": "9e0c8cb52b86bb161c7f3cb31c917d798f40c29fade7b6b1fc127bbab9814736",
+        "key": "259b295a421ea99762bec3a638179f85db6c25819a98ecef1a89046ac18c4a82",
         "triangles": [50, 30, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-28-north-2.glb",
             "bytes": 13176,
-            "sha256": "769666068a27796ee833c0fb46227cfa1b812c6c166890340c58c5f3a6a3bd0a"
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
           }
         ]
       }
@@ -1700,7 +1700,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.32, 4, 0.26],
+      "size": [1.32, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1712,13 +1712,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-28-north-3.glb",
       "built": {
-        "key": "441001b816efa5e383d9196a1b02d905e31fe57514ed3933ac7d8acd39504d26",
+        "key": "5bc1d7f1be5bdd304c64b5c1d0ef18c2a27ad99bd691e64d3229871ea1cfa891",
         "triangles": [52, 32, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-28-north-3.glb",
             "bytes": 13272,
-            "sha256": "a28d2a3aed7b70c87d6b4af94018094c14fb685fadf9ffdd3cd345938300c952"
+            "sha256": "dac892862a94f6dfbf69fa4e942283b172fbdcfaff525041b2d8661ea73f2051"
           }
         ]
       }
@@ -1753,7 +1753,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1765,13 +1765,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-28-west-1.glb",
       "built": {
-        "key": "4c3d0b4b591f8ecc1d68bcc47953160919285b987bf2a8355252c14fd604c9e2",
+        "key": "439e67db9543d9feb67add40c308a0dabfa5e1362f29ee4456f3b576709c8031",
         "triangles": [48, 28, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-28-west-1.glb",
-            "bytes": 13120,
-            "sha256": "fc03d86e2689bf1eb4ca3f16cc7e56ce5bfe73a2a05ff72c91cb0e76b2378339"
+            "bytes": 13124,
+            "sha256": "29153168138c8e4b05565dabbd108c16610fe82875c299271e99b1128d39aac6"
           }
         ]
       }
@@ -1806,7 +1806,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [1.3, 4, 0.26],
+      "size": [1.3, 4, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1818,13 +1818,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/bars-28-west-2.glb",
       "built": {
-        "key": "adf410c16821d3e7ccef8936938e97b829efa6fbb3bbdf911aa8a1db649938f8",
+        "key": "36f989b9eeb777c56bde0520fffb257b8dc42a2aa0940287b8e3abca5de985ad",
         "triangles": [50, 30, 24],
         "files": [
           {
             "path": "assets/landmarks/ring/bars-28-west-2.glb",
             "bytes": 13176,
-            "sha256": "769666068a27796ee833c0fb46227cfa1b812c6c166890340c58c5f3a6a3bd0a"
+            "sha256": "d33850758a197a4b9cc32f1ee88a32f40a041e2afcdf410aad19433584fc88d3"
           }
         ]
       }
@@ -1858,7 +1858,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/board.glb",
       "built": {
-        "key": "541bbbcb33a78eaefba2dd36d6af9d4a421cdcf8b9055f5476b58567c127000a",
+        "key": "824bd32e8c06db4ea359a5968c3a5a37d4935368dcf7e55a71b18f9876bf8715",
         "triangles": [2638, 2582, 64],
         "files": [
           {
@@ -1932,7 +1932,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -1944,13 +1944,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/church-street-north.glb",
       "built": {
-        "key": "2e033786658258c7999b0af1e6c582d4159babcece9edb06838b0183c24b3fd9",
+        "key": "b5d535dee2b42d452abb567d90f87d88108ad086df2a9d8583cb18a7241b60e8",
         "triangles": [794, 774, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/church-street-north.glb",
-            "bytes": 29132,
-            "sha256": "755baed15ef9a55778300f47608be159eadda623c99c545d4143b72116749987"
+            "bytes": 29136,
+            "sha256": "0a5b5274445db089274ab530fff22c49a46ac400a121e7332b82fe3788c1a32a"
           }
         ]
       }
@@ -2018,7 +2018,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.5, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -2030,13 +2030,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/church-street-south.glb",
       "built": {
-        "key": "e7d59a36eef4309b138d4557d0a27345f4745f03a236a33a5d3eadf63452291b",
+        "key": "dc8e5951443faef85ab18f0f24f24b87935a256afc574dc5aeadeb9865381a3a",
         "triangles": [846, 826, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/church-street-south.glb",
-            "bytes": 29492,
-            "sha256": "f4a918e1f0ad17c253e9d7f4781633ea109b39e2a15ad6cc60a633258f4fdc9e"
+            "bytes": 29496,
+            "sha256": "9c6d5276a9372622471f5925308579bd73b815552d10f4a28e87adaa71addb71"
           }
         ]
       }
@@ -2068,13 +2068,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/city-bridge.glb",
       "built": {
-        "key": "47a8fe07df9b20889e1b6a06f4e553344cef8619a896270eb0a7a82a3d47b47c",
+        "key": "9579e2072e56daa0268fe122caf7ae08a959e000111ab8715cc05c844c48710d",
         "triangles": [9766, 2432, 756],
         "files": [
           {
             "path": "assets/landmarks/ring/city-bridge.glb",
-            "bytes": 287848,
-            "sha256": "04711d698e4aa8c0e598ce9b58b9745574b47dd4a270456d9e95aac64615ba3f"
+            "bytes": 287820,
+            "sha256": "dc4d6d874e7f387b91238c25d3a4003ae5a47f22754e7426c911bdd8532ffaf1"
           }
         ]
       }
@@ -2120,7 +2120,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.6, 5.3, 0.26],
+      "size": [4.6, 5.3, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -2132,13 +2132,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/city-bridge-east.glb",
       "built": {
-        "key": "01086d6375e7a7627f2d8af9f9a5bc3a301b752c6b11d8c604b9d1c31f472e13",
+        "key": "68278ec3014775d22d945609869c37f2a11f5ce475c0a10227acd587431fc61c",
         "triangles": [759, 739, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/city-bridge-east.glb",
             "bytes": 28604,
-            "sha256": "ab3388cd49fd66ce1290c11b6dc7dd72d11c1c0f5761b6dbad85c65108427ee1"
+            "sha256": "8e100d066d07a947d6b700172ac92661717279e365ac97e669e7713c3a029140"
           }
         ]
       }
@@ -2227,7 +2227,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 6.61, 0.27],
+      "size": [5.4, 6.61, 0.33],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -2239,13 +2239,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/coldra.glb",
       "built": {
-        "key": "c1d9edab7a9b3060314345f6c8fc5141bed950a6a6683655cd9a251b718053ac",
+        "key": "a145482f1d966012f06e78d7d4670c3a197024fbf8c29e8b8a7dccee22546f84",
         "triangles": [1221, 1201, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/coldra.glb",
-            "bytes": 39640,
-            "sha256": "9db0e3565632d4ce469f0ebee9f32e719d580d8e8c3d19d5c20f5281bb2edd85"
+            "bytes": 39644,
+            "sha256": "72e6d69340081ef510d8fdc9d8f8550f207eca21ed2af0fe54cc80d68198cf07"
           }
         ]
       }
@@ -2279,7 +2279,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/dragon.glb",
       "built": {
-        "key": "7971f47bcee713caadd6b14f644eb1aef18b084bae546a945f9ae166dfb77ae9",
+        "key": "0c044f5419c2a62542e7b35b88247b1868864afdad3cef2a177818477a7deaa4",
         "triangles": [1032, 776, 122],
         "files": [
           {
@@ -2372,7 +2372,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 6.61, 0.26],
+      "size": [5.4, 6.61, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -2384,13 +2384,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/ebbw-east.glb",
       "built": {
-        "key": "7380a1c4d3b208a79c0459f92fd20db9382308727151b94209551feb35b5b09e",
+        "key": "eff900ea03d8a12151841ea1bf55f8b1dfaa362cb1b91c4133d5fbb143f09190",
         "triangles": [1399, 1379, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/ebbw-east.glb",
             "bytes": 39888,
-            "sha256": "efd5604dd6288da3c3fb7cc10c1fe14ce2c33fb77891bc2439b35a50a362c071"
+            "sha256": "7530f58291c32856336852007ce26cdf4a840174a0adb29c34c4cc9b788942c8"
           }
         ]
       }
@@ -2477,7 +2477,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 6.61, 0.26],
+      "size": [5.4, 6.61, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -2489,13 +2489,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/ebbw-west.glb",
       "built": {
-        "key": "25a214ae1f32a99606e4e1cfab1b63a66220addedd87080e0092a6e83a1c6166",
+        "key": "5e85e0a183dbf845ffbbf88c0616618f8c115f021fca1f238eccab617d696234",
         "triangles": [1199, 1179, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/ebbw-west.glb",
             "bytes": 36688,
-            "sha256": "216d167b12b3d9f62dd5b44dd2e836ae24fd27070fdfa3c40e6cdb0bdb3db86c"
+            "sha256": "c1d47f11230031652f64230d72b4bb39da5e4b72f938f2bedde4fa4e6b983740"
           }
         ]
       }
@@ -2811,7 +2811,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/fuel.glb",
       "built": {
-        "key": "9bea5f974b83532005b195a0a6007d701a7557b66a2d01132a288202cbb6854c",
+        "key": "b5dd9d31d485e9080d69e2d7f6706ac9efcf1dcd3a6a0368b7c4a2f8732623c3",
         "triangles": [3261, 1388, 316],
         "files": [
           {
@@ -2958,13 +2958,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-24-east.glb",
       "built": {
-        "key": "e025599838036cb9a652668df96109cf1ee4237203417308e9c20cf33e964835",
+        "key": "59c766f0288023aff9876dea0e2ef165d7f23b0548cb3d49422e4e3f064332eb",
         "triangles": [3586, 3054, 166],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-24-east.glb",
-            "bytes": 130736,
-            "sha256": "fa7a8b21d68d88d63cc6857914b1554e2afcc9ca46a492d43eea58a82dbdf49a"
+            "bytes": 129972,
+            "sha256": "6a02df5db0bdba71da9444e8555712ed03c04fbfa5cf4ae740a42159034ec629"
           }
         ]
       }
@@ -3079,13 +3079,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-24-west.glb",
       "built": {
-        "key": "7148816c5467bdb58d37a37c5f0d8138d64b94b5228f8fdba3eeceee68900112",
+        "key": "99b85c430d41a8e7a792fec254e50d0f299830f84cea669a6bfdeb0a0954926c",
         "triangles": [2725, 2181, 164],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-24-west.glb",
-            "bytes": 98492,
-            "sha256": "1876db78b219537e21bcd163ffb7ce85938500232c6da659a3d2ee2787411f1d"
+            "bytes": 98580,
+            "sha256": "1b3a4b23548a433d0b01907b64e753d30f3ed3445b4e36f34ea8ece60714d714"
           }
         ]
       }
@@ -3200,13 +3200,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-26-east.glb",
       "built": {
-        "key": "07d3549b26844fd78ddf551b4c374221da20d77c762fd98f83334a139c0da169",
+        "key": "07039674631dcaa94d25cf0899f554c91ef76f149ff00b81252eee4942e7f13f",
         "triangles": [2994, 2466, 164],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-26-east.glb",
-            "bytes": 117856,
-            "sha256": "f9b032ad28fb73e4520b07f013ecd737660b48e967f0667acc045b7f368579b9"
+            "bytes": 117356,
+            "sha256": "26666c7526e9f157c78ddd4e64c88a62390bd9bef7cc3c345245dfd60e87202b"
           }
         ]
       }
@@ -3321,13 +3321,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-26-west.glb",
       "built": {
-        "key": "b8ceb4c58ac90f3badc32ac443a6be8b1e2bbf82d6e6cb10f30452688b41cb7c",
+        "key": "b4c74dab88511322b2bc01432e14fffa817a524ace5a7519938189087bd7f77c",
         "triangles": [2772, 2228, 164],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-26-west.glb",
-            "bytes": 99264,
-            "sha256": "8a53602465b7222b98548ee52d3862b2641d1a542de9d59bdf4b8425cf67b45a"
+            "bytes": 99356,
+            "sha256": "2d651bdae105225c66dbc967b52e63b3625ef74ab0c79f2aa35bec8ce9318e0c"
           }
         ]
       }
@@ -3442,13 +3442,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-28-north.glb",
       "built": {
-        "key": "78afa243052c8afa215fbae6980b60cd0906c9fcb071945cd10254c39f16246f",
+        "key": "c3fb54a75eaa0b8410325b2d2a1ab2b29ff0421f39ddbe7bed864e5e309262b7",
         "triangles": [2789, 2245, 164],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-28-north.glb",
-            "bytes": 110220,
-            "sha256": "b757eb6aeb113d6c8982ff33b1b5307398478b70e5edabf707e77ff15df6d75e"
+            "bytes": 109472,
+            "sha256": "b6c540364642eff899fabfb66253524144b0ba41c6b0d4884092982d59fc5466"
           }
         ]
       }
@@ -3589,13 +3589,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-28-west.glb",
       "built": {
-        "key": "619f33ff3ec0e1f86a8089478d215bc7b78260a825fbe067c38e2361ed5866f1",
+        "key": "69cfb1ce329e0ac42b7cb2a590e1779e67a989f4398597dcaafd8baa5cdcf878",
         "triangles": [3601, 3069, 166],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-28-west.glb",
-            "bytes": 132092,
-            "sha256": "e3f13a075934a1790ac388ab32bd49e786c72b1df08a95d827f75a0f93efa67d"
+            "bytes": 132272,
+            "sha256": "e34a6d2e48616093ed41fbde126e03cd208aa6cd373e44ca53cb368ee6be7ef4"
           }
         ]
       }
@@ -3657,13 +3657,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-usk.glb",
       "built": {
-        "key": "e40cdca21fb4b6014dcd7fe1d1139d2ff4c3168640cfafc23b1fded8270d018a",
+        "key": "f764dcef2cb9a03ca0f8eba50ea627a78ceba956e1f4c51a29243d929b42dafb",
         "triangles": [1615, 1007, 172],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-usk.glb",
-            "bytes": 72852,
-            "sha256": "07dabd1fe70f6c32e1a18380ecec1998c831fda92e4c2288fd1c0003dfa3184c"
+            "bytes": 72868,
+            "sha256": "a318cf3abbcbd0ac61b3d874863bdff67bfaad98ee6a46fadba88d4d81babb0b"
           }
         ]
       }
@@ -3725,13 +3725,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/gantry-valley.glb",
       "built": {
-        "key": "3748b809f3b04806f8ea1e398cddbef653f0867916d5939f66f3bcce689ca89f",
+        "key": "4136506c3b223a76da0f3ad5ea31b57c44d234043a233b51ee75fea70ca19c8e",
         "triangles": [1710, 1086, 172],
         "files": [
           {
             "path": "assets/landmarks/ring/gantry-valley.glb",
-            "bytes": 72840,
-            "sha256": "3ac29ca5ef1891d28decfc9663873d41941ae065a1e6145dc07703e93a245bce"
+            "bytes": 72936,
+            "sha256": "d6ae11f0632acd2d4f715790eecd6dda7d593c23a61d121eecb68ffe4e54688b"
           }
         ]
       }
@@ -3774,13 +3774,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/m4-end-east.glb",
       "built": {
-        "key": "726b0bf180a2623b9cd749fe8efec1235f0c296ede054aedad72660c04734139",
+        "key": "0eded628b5e82d87a0b0c8723ab9e9175bac80f77518bd8993c2751ab2cf98eb",
         "triangles": [4257, 3349, 598],
         "files": [
           {
             "path": "assets/landmarks/ring/m4-end-east.glb",
-            "bytes": 239128,
-            "sha256": "0261a2e86fe41bf6f4ef5e15f632524966da42ba62fd989bb55fc17879d7284e"
+            "bytes": 238976,
+            "sha256": "dd553bc8dc5592984d36cb8e158eac5966707bd54cf22f4cab80ea4ecd5e88cb"
           }
         ]
       }
@@ -3823,13 +3823,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/m4-end-west.glb",
       "built": {
-        "key": "2bc28ab974983f9b6d3a394f7ac64cc09b27907b6e2feca1111b813e2dd2a48a",
+        "key": "acac5ecb932a57740d4f6b3bcc524322518ab019363c016b4613c1de903455e0",
         "triangles": [4203, 3295, 598],
         "files": [
           {
             "path": "assets/landmarks/ring/m4-end-west.glb",
-            "bytes": 236776,
-            "sha256": "4704639f62322fc3e5579a60e0c1ad5a3576362ca0be73ad3081e6b4ab55e022"
+            "bytes": 237532,
+            "sha256": "ee6e046ce0ed696a6bfad1814e7853423895a529804a27099ee0b17f7d4ca33e"
           }
         ]
       }
@@ -3897,7 +3897,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.5, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -3909,13 +3909,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/maesglas-e-east.glb",
       "built": {
-        "key": "f67c5107dec71d097b8f0ad1ec0e573960eed6b9bc76a8cbbddada17fd095ea0",
+        "key": "ec5f2e9f894216b7414ac0257d5ee362913dd77552837f5e9574308d5170814f",
         "triangles": [1299, 1279, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/maesglas-e-east.glb",
-            "bytes": 38032,
-            "sha256": "2aa4e47dd3d7c5dd2c81a87529926c63a4dd3c454d1ecabd3b8bd9bf9aede824"
+            "bytes": 38036,
+            "sha256": "152f52c3d6c944db933dc7757075c8e35bc01375d51f10cac946b87f76e0047e"
           }
         ]
       }
@@ -3983,7 +3983,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -3995,13 +3995,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/maesglas-e-west.glb",
       "built": {
-        "key": "791f3c7d2e069d6b743c4803a1ac42fcdd4c7c785d4cc8a75498c5eab1b75dcc",
+        "key": "ca936a3a500309a225ef6ee0ebd01155d750b539d0082dd4a497c6ef64549991",
         "triangles": [1351, 1331, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/maesglas-e-west.glb",
             "bytes": 38656,
-            "sha256": "7ee1bd05c2aec06fe3bedb933a4715185cf8520211e4725cc2c954b248481818"
+            "sha256": "da28ead0cd4f68af1db67132acfbe138f0a580968882f4d76b227b7bec5c74ac"
           }
         ]
       }
@@ -4069,7 +4069,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4081,13 +4081,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/maesglas-w-east.glb",
       "built": {
-        "key": "329025167bc8571bce7ce23b598a6fc6faeec17778ff2b44f74e10fe220d292d",
+        "key": "e3f87eb76716f5c15cb51bccbb63dbe161b9b1dbb8ceb8beffa3fe4bc464ae2b",
         "triangles": [1032, 1012, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/maesglas-w-east.glb",
             "bytes": 33608,
-            "sha256": "9bd0450006cae3588a239d3f2ed91bef55f4e08407c853bfe69ebc8fe115ae93"
+            "sha256": "0aea33daf146ca4d28c7a50c1a17e0a605777896c30636eaf3dc606b07f12f7b"
           }
         ]
       }
@@ -4155,7 +4155,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.5, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4167,13 +4167,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/maesglas-w-west.glb",
       "built": {
-        "key": "ac0c760d2c7509476fa5af855ce057930df324c33c636aea1f8b3b7ec5c54bcb",
+        "key": "61d4f9e0b5d6a1bed872697b36a815beece02386b7af01e02a76db7d33b02bde",
         "triangles": [1161, 1141, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/maesglas-w-west.glb",
             "bytes": 36124,
-            "sha256": "59a311be7e2a52c714905f90c77ae1ceebe38a4b9ad3d5290bc973f1b6056403"
+            "sha256": "f99cb04fc8c2f665396ee2edb641afb6242c3da5ff69e3490a4fe752a64047f8"
           }
         ]
       }
@@ -4247,7 +4247,7 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/prices.glb",
       "built": {
-        "key": "5f69e11be7c38825784bf0c2005e2892b26260f19d064501eb7095161c147223",
+        "key": "8991b85b6e0d83b6d3c9d4cea91bea74dd3dceb8b5bc1beb3e3a26816dbca034",
         "triangles": [2490, 2462, 26],
         "files": [
           {
@@ -4299,7 +4299,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.4, 5.3, 0.26],
+      "size": [4.4, 5.3, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4311,13 +4311,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/ringland-way.glb",
       "built": {
-        "key": "37b54b1c7e676ad9ba19d18b2d24da916c1e9cc5001683205286132a1f4220c5",
+        "key": "076ddc3e1f4e9ac17c919e6e303f6f0781dec34af76dffdff2b733a76460b63e",
         "triangles": [417, 397, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/ringland-way.glb",
             "bytes": 22592,
-            "sha256": "fa49ffc1570452dcd6364e1be2c204142294c7d0544ec629afc1f35b89264c25"
+            "sha256": "79d623cc9c707aad160e5d9b0a82d6094501c77570153409ebeb5ba4ebef7896"
           }
         ]
       }
@@ -4336,20 +4336,20 @@
         "params": {
           "kind": "post",
           "board": {
-            "wide": 3.6,
-            "high": 1.35,
+            "wide": 4.8,
+            "high": 1.9,
             "colour": "white",
-            "above": 0.3,
+            "above": 0.38,
             "rows": [
               {
                 "text": "Afon Wysg",
-                "size": 0.32,
-                "gap": 0.11199999999999999
+                "size": 0.48,
+                "gap": 0.16799999999999998
               },
               {
                 "text": "River Usk",
-                "size": 0.32,
-                "gap": 0.24
+                "size": 0.48,
+                "gap": 0.36
               }
             ]
           }
@@ -4357,7 +4357,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [3.6, 4.05, 0.26],
+      "size": [4.8, 4.6, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4369,13 +4369,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/river-east.glb",
       "built": {
-        "key": "6534a5fa87bc773bf0ae9fc40e9185c0fe281dd21e52f8921c0f930ead215ba3",
+        "key": "495615048db426069ce858ad6ef28dd8532c966ea4a1b2cea96d0149b1aa2bb2",
         "triangles": [465, 445, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/river-east.glb",
-            "bytes": 20868,
-            "sha256": "a93928cb025123ffbaf0d297ddebbd6443fc79f2dcdbb5ce5e6ab4fc5caed181"
+            "bytes": 21148,
+            "sha256": "a11d8cc85229dcd8c738b91bdfaa25eeb2db5227a34fb41fc97185865f868134"
           }
         ]
       }
@@ -4394,20 +4394,20 @@
         "params": {
           "kind": "post",
           "board": {
-            "wide": 3.6,
-            "high": 1.35,
+            "wide": 4.8,
+            "high": 1.9,
             "colour": "white",
-            "above": 0.3,
+            "above": 0.38,
             "rows": [
               {
                 "text": "Afon Wysg",
-                "size": 0.32,
-                "gap": 0.11199999999999999
+                "size": 0.48,
+                "gap": 0.16799999999999998
               },
               {
                 "text": "River Usk",
-                "size": 0.32,
-                "gap": 0.24
+                "size": 0.48,
+                "gap": 0.36
               }
             ]
           }
@@ -4415,7 +4415,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [3.6, 4.05, 0.26],
+      "size": [4.8, 4.6, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4427,13 +4427,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/river-west.glb",
       "built": {
-        "key": "b7072faa283b83d930534da138ba43189c0e549fec51dcc6b6e14f6c2e537f13",
+        "key": "fd4755707e648e6a858a286ff6ce516ac1a26b56313e71d41f7623f4d3dc4107",
         "triangles": [465, 445, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/river-west.glb",
-            "bytes": 20868,
-            "sha256": "a93928cb025123ffbaf0d297ddebbd6443fc79f2dcdbb5ce5e6ab4fc5caed181"
+            "bytes": 21148,
+            "sha256": "a11d8cc85229dcd8c738b91bdfaa25eeb2db5227a34fb41fc97185865f868134"
           }
         ]
       }
@@ -4479,7 +4479,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.4, 4.45, 0.26],
+      "size": [4.4, 4.45, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4491,13 +4491,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/sight-house.glb",
       "built": {
-        "key": "d545f8ea74c364e498fe1888e915131e29223a59119f9965532065e39dedd786",
+        "key": "d79aac401d0d51fcd7d4bb81bb6aff9951ff381c6e13a597edf8244ac3c3e785",
         "triangles": [849, 829, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/sight-house.glb",
-            "bytes": 27648,
-            "sha256": "31f8a2e30958d479c3c9b5fb0aadac59df29025bf2eb131a0ba488b3a5bf6df2"
+            "bytes": 27652,
+            "sha256": "8d672ec3c21adbc6e8e155f75d9e91a33d6545f7447928cd23d60787e80f2ab0"
           }
         ]
       }
@@ -4543,7 +4543,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.4, 4.45, 0.26],
+      "size": [4.4, 4.45, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4555,13 +4555,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/sight-manor.glb",
       "built": {
-        "key": "ca0e39df7784e695ea6c107348cf977d9c8a71b5b3c33ff080065db0666c05c5",
+        "key": "75708e4fe9c49e63a3553e2b086fe430fe88915997b57b2b8e05c56a1033e21d",
         "triangles": [528, 508, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/sight-manor.glb",
             "bytes": 21720,
-            "sha256": "0ed493b2d646c9e945184017cd76d4ed500efeccef62e5d0d56f4afad2ccb22b"
+            "sha256": "74880ba5d3f45a6f5151a6043fbd9d563d13852c0855139985b8f5e308e5d3b2"
           }
         ]
       }
@@ -4606,7 +4606,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.6, 5.6, 0.27],
+      "size": [4.6, 5.6, 0.33],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4618,13 +4618,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/soon-24.glb",
       "built": {
-        "key": "4cb995f1f4b99039258ab7c6508c4612d29b6ca3751100b15f53352e91a0c434",
+        "key": "b65ca21ac592756c149f1ce45add73f0b3cb117434c421a3b09ab5e81f145916",
         "triangles": [524, 504, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/soon-24.glb",
             "bytes": 24728,
-            "sha256": "b2cbb0106b5c2dd188753bd139439bcbfa378c321a87af13718e6f0eccdaa05d"
+            "sha256": "26b5d140d5ba94c054ac50cdb4eeec48e52500ae0e6ceeab5a041d40bd1ceac9"
           }
         ]
       }
@@ -4669,7 +4669,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.6, 5.6, 0.27],
+      "size": [4.6, 5.6, 0.33],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4681,13 +4681,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/soon-26.glb",
       "built": {
-        "key": "7c573d30faa3bf83ad57667e5029e6d0a293919a5e4ea998e3a3deffac565a62",
+        "key": "2b24d34c5f42cfb4f4d900c5795268f4cf10a841697e52352a85b4a3fbd96bda",
         "triangles": [548, 528, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/soon-26.glb",
             "bytes": 24964,
-            "sha256": "9ad5237cb943c51496700151a810b721e7817136079fa788f0a6be56ae2c6a3a"
+            "sha256": "5ad823da73f52e6d8f6e09975579d5a371139aa7bd1ad8c69d6055435d687ae0"
           }
         ]
       }
@@ -4732,7 +4732,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.6, 5.6, 0.27],
+      "size": [4.6, 5.6, 0.33],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4744,13 +4744,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/soon-28.glb",
       "built": {
-        "key": "8f456929b7fa743955cfc89f056d72399201da817298071954762d2c9c954f92",
+        "key": "a08cd5b1041cfc29a3861161735318ad6934f20fb8763533a197228f36e72e57",
         "triangles": [547, 527, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/soon-28.glb",
             "bytes": 25176,
-            "sha256": "47850ba6c6e4483d47f825965790ad564fd735b4b9a26297596917596a22e1c4"
+            "sha256": "367b281b11b612b10832a7cf7801305365881ac0f16ec5129e9cf17be0f7a745"
           }
         ]
       }
@@ -4818,7 +4818,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.5, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4830,13 +4830,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/spytty-north.glb",
       "built": {
-        "key": "45607f321ff00e561dca9b98a70c0e7e990fe456822b3fbdf953201a86de0cd4",
+        "key": "d6af736db915d29e71e194b31882293c6d4dbadfd0466d11b7f424436c35aa7e",
         "triangles": [1036, 1016, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/spytty-north.glb",
             "bytes": 33800,
-            "sha256": "8d1d58a40600b22876d824e49f62f73fe7ce0fb1d2f0e6a8907e78f36698ff7f"
+            "sha256": "7867f4c00fe87203bc9ac41b044787fdbf01f2f9e152712ae101ace81d512770"
           }
         ]
       }
@@ -4904,7 +4904,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.5, 5.49, 0.26],
+      "size": [5.4, 5.49, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -4916,13 +4916,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/spytty-west.glb",
       "built": {
-        "key": "97acf896a0d6b028fd007a7c5324fa525498c794c595366566ea3f98ec5b08ea",
+        "key": "b63369b8cbc1e2afba9ed9f6a7f25076b7b74824199d2c25b8f60ac58947ec6c",
         "triangles": [1111, 1091, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/spytty-west.glb",
             "bytes": 35460,
-            "sha256": "86bf24c80668d694643d3a17340ae6effd8d3474a91b3a8f66352ba9dc6d23d5"
+            "sha256": "b0a4a37ba56d03fd01f31c39121434f70a3cef9d2777b887d97f984a56d33407"
           }
         ]
       }
@@ -4991,7 +4991,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.4, 5.49, 0.27],
+      "size": [5.4, 5.49, 0.33],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -5003,13 +5003,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/tredegar-park.glb",
       "built": {
-        "key": "98e211d9693e6ffcc6207f4670e944ae30cde80b3f826d28b68d642da8627a1c",
+        "key": "c860a6c34799c2fa937ad8e5852917d0f320a1f888d2c53630d1dd6f6349ae0f",
         "triangles": [800, 780, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/tredegar-park.glb",
-            "bytes": 31616,
-            "sha256": "05228f4164478507a31e2c7ba5200cd92dfc42ec3c1b52fd06c03ff5d540f40e"
+            "bytes": 31620,
+            "sha256": "f7b5d3ff6bc78becae545def81183e16f7ad6f54ee01eea31856e099d9305378"
           }
         ]
       }
@@ -5046,13 +5046,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/tunnel.glb",
       "built": {
-        "key": "4d722f8082d138a2ed1ec00ae8f82f6bb9315d343e05c14e50405261bc3bda16",
+        "key": "552d68233064e95bf3beee832ee4e5287d02d14f17016164a5782d2c6710bbc8",
         "triangles": [13970, 8438, 2200],
         "files": [
           {
             "path": "assets/landmarks/ring/tunnel.glb",
-            "bytes": 518204,
-            "sha256": "a6de193eabe240b7aaa6232464ea855ee2afbf4eea8ee5ff17f37d5c75895475"
+            "bytes": 519208,
+            "sha256": "aab3924eaf8bd0ca424a4fd940337634020acf9b1e93599bae7580dcf3ba40bd"
           }
         ]
       }
@@ -5096,7 +5096,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.4, 5.2, 0.26],
+      "size": [4.4, 5.2, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -5108,13 +5108,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/tunnel-east.glb",
       "built": {
-        "key": "d7aa8acd548e5e7ed42c326b1ca5db9955a487329ed842e22e7ddbf34b3ebc16",
+        "key": "e9b6671cb76040c868e266a0b40a190eddd0c7688f9e44b279363fa45fa0bb56",
         "triangles": [1348, 1328, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/tunnel-east.glb",
-            "bytes": 36556,
-            "sha256": "71edf3d9f71a17edc5b1f1c7c92134b5549440abe1e1b11ead87b7e36f4b77e3"
+            "bytes": 36560,
+            "sha256": "62d6c424282688d32398799360a378ea72465ef99706aa81f392e1b2df36b0b2"
           }
         ]
       }
@@ -5158,7 +5158,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [4.4, 5.2, 0.26],
+      "size": [4.4, 5.2, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -5170,13 +5170,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/tunnel-west.glb",
       "built": {
-        "key": "2cc4695ea6b91df9a5a451adf6ffa292425a5578b24ad8e0cf1831a2628dd5b9",
+        "key": "c71dfe32a3f410d6016ab30298111d9d90fa8395d66a4261a7e0f032d5bb33d1",
         "triangles": [1348, 1328, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/tunnel-west.glb",
-            "bytes": 36556,
-            "sha256": "71edf3d9f71a17edc5b1f1c7c92134b5549440abe1e1b11ead87b7e36f4b77e3"
+            "bytes": 36560,
+            "sha256": "62d6c424282688d32398799360a378ea72465ef99706aa81f392e1b2df36b0b2"
           }
         ]
       }
@@ -5222,7 +5222,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [3.8, 4.45, 0.26],
+      "size": [3.8, 4.45, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -5234,13 +5234,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/velodrome.glb",
       "built": {
-        "key": "160c71482a572f6cc2bce65b8b4cc02c067efbfafcf089fff82f7825c854314a",
+        "key": "ccd4cb2222bd7b2fe5c05947572b04d96eea501f6ad2b5d4bda7e9797723b835",
         "triangles": [448, 428, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/velodrome.glb",
             "bytes": 20548,
-            "sha256": "e484118fa22c3665153ddb1d4e0c7fb108730988151cec8f121d0b07832f848d"
+            "sha256": "caefc9776bb56f853a3e7fc99f664dba27411f3703c393c9bfc27c57bc3bee58"
           }
         ]
       }
@@ -5284,7 +5284,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.2, 5, 0.26],
+      "size": [5.2, 5, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -5296,13 +5296,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/welcome-east.glb",
       "built": {
-        "key": "749840489cea4cebe78b6d5d81523121eaf7c2320542a008e9d60f25c0e7d452",
+        "key": "553aeb9d994cb43c23efcf414de4730b4d6e910174379d6cb70794a5474065ae",
         "triangles": [1863, 1843, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/welcome-east.glb",
-            "bytes": 45028,
-            "sha256": "a47315f770c023f12c3898e100c03c59d0e8b3e856138fc833c209a7c2cb9a07"
+            "bytes": 45032,
+            "sha256": "f451b39a7fde2aa24263a2314543c52524f6ab52b37a486a4cd48d8ea56d0dae"
           }
         ]
       }
@@ -5346,7 +5346,7 @@
       },
       "licence": "original",
       "author": "GTA Newport",
-      "size": [5.2, 5, 0.26],
+      "size": [5.2, 5, 0.3],
       "origin": "free",
       "keepUvs": true,
       "lods": [
@@ -5358,13 +5358,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/ring/welcome-west.glb",
       "built": {
-        "key": "b6c35168471102bc9331a1a987fc7d61baa5151c23fdaa9b9d68c89500f06c9f",
+        "key": "c497658480ec1b26cee413656c53be3f1850b2050169d43a18d00ccef07ad66a",
         "triangles": [1863, 1843, 34],
         "files": [
           {
             "path": "assets/landmarks/ring/welcome-west.glb",
-            "bytes": 45028,
-            "sha256": "a47315f770c023f12c3898e100c03c59d0e8b3e856138fc833c209a7c2cb9a07"
+            "bytes": 45032,
+            "sha256": "f451b39a7fde2aa24263a2314543c52524f6ab52b37a486a4cd48d8ea56d0dae"
           }
         ]
       }

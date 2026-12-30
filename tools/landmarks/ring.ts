@@ -105,7 +105,7 @@ const round = (...ways: Way[]): Board => ({
   }),
 });
 const welcome: Board = { wide: 5.2, high: 2.3, colour: 'white', above: 0.4, rows: [...place('Croeso i Ddinas Borthladd', 'Welcome to Port City', 0.36), say('Gyrrwch yn ofalus  Please drive carefully', 0.2)] };
-const named = (welsh: string, english: string): Board => ({ wide: 3.6, high: 1.35, colour: 'white', above: 0.3, rows: place(welsh, english, 0.32) });
+const named = (welsh: string, english: string): Board => ({ wide: 4.8, high: 1.9, colour: 'white', above: 0.38, rows: place(welsh, english, 0.48) });
 
 const M4 = lengthOf('m4-3');
 const POSTS: Post[] = [

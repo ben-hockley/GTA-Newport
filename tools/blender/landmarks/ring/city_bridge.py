@@ -177,8 +177,8 @@ def plates(m: Model, b: Bridge) -> None:
             for k in (-1.2, 1.2):
                 m.box(ZINC, k - 0.05, k + 0.05, -1.4, 0.6, -0.18, -0.08, skip="b")
             if m.near:
-                write(m, WHITE, "Pont y Ddinas", 0.24, 0, 1.12, 0.012, room=2.7)
-                write(m, WHITE, "City Bridge", 0.24, 0, 0.74, 0.012, room=2.7)
+                write(m, WHITE, "Pont y Ddinas", 0.24, 0, 1.12, 0.03, room=2.7)
+                write(m, WHITE, "City Bridge", 0.24, 0, 0.74, 0.03, room=2.7)
 
 
 def shape(m: Model, b: Bridge) -> None:

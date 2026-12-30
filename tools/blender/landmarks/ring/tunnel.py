@@ -93,14 +93,15 @@ def ways_out(m: Model, road: Road, a: float, b: float) -> None:
                 m.box(GREEN, -0.85, 0.85, 0.12, 2.75, 0, 0.03, skip="k")
                 m.box("painted-metal #e6e7e2", -0.62, 0.62, 0.15, 2.45, 0.03, 0.06, skip="k")
                 m.box(DARK, 0.4, 0.5, 1.1, 1.3, 0.06, 0.1, skip="k")
-                m.box(GREEN, -0.7, 0.7, 2.95, 3.5, 0, 0.25)
+                m.box(GREEN, -0.75, 0.75, 2.9, 3.7, 0, 0.25)
                 if m.near:
-                    write(m, INK, "ALLANFA  EXIT", 0.17, 0, 3.14, 0.26, 0.0, room=1.25, smooth=0)
+                    write(m, INK, "ALLANFA", 0.24, 0, 3.36, 0.28, 0.0, room=1.35, smooth=0)
+                    write(m, INK, "EXIT", 0.24, 0, 3.02, 0.28, 0.0, room=1.35, smooth=0)
             x, y, z = road.beside(s + 12, side * (WALL - 0.06))
             with m.at(x, y, z, turn + 180):
                 m.box(ORANGE, -0.45, 0.45, 0.9, 2.1, 0, 0.22, skip="k")
                 if m.near:
-                    write(m, INK, "SOS", 0.24, 0, 1.6, 0.23, 0.0, smooth=0)
+                    write(m, INK, "SOS", 0.24, 0, 1.6, 0.25, 0.0, smooth=0)
 
 
 def portals(m: Model, road: Road, solid: bool = False) -> None:

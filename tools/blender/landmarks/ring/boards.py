@@ -51,7 +51,7 @@ def board(m: Model, x: float, y: float, z: float, spec: dict) -> None:
         for up in (0.22, 0.78):
             m.box(STEEL, x - w, x + w, y + h * up - 0.03, y + h * up + 0.03, z - 0.16, z - 0.1, skip="k")
     # Further apart from afar, where a hair's breadth is too little for the depth buffer to tell them apart.
-    gap = 0.012 if m.near else 0.045
+    gap = 0.03 if m.near else 0.045
     m.panel(ink, rect(x - w, x + w, y, y + h), front=z)
     m.panel(colour, rect(x - w + 0.07, x + w - 0.07, y + 0.07, y + h - 0.07), front=z + gap)
     front = z + 2 * gap
@@ -84,7 +84,7 @@ def signal(m: Model, x: float, y: float, z: float, words: str) -> None:
     m.box(BLACK, x - 0.8, x + 0.8, y, y + 1.6, z - 0.35, z)
     if m.far:
         return
-    front = z + (0.012 if m.near else 0.05)
+    front = z + (0.03 if m.near else 0.05)
     middle = y + 0.8
     if words == "x":
         for turn in (45, 135):
