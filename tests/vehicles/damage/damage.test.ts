@@ -3,7 +3,7 @@ import type { Vec3 } from '../../../src/engine/contracts.ts';
 import { vehicles } from '../../../src/engine/vehicles.ts';
 import type { DamagedCar } from '../../../src/vehicles/damage/car.ts';
 import { MODELS } from '../../../src/vehicles/visual/catalogue.ts';
-import { crashLoss, dentDepth, FULL, powerAt, STAGES } from '../../../src/vehicles/damage/rules.ts';
+import { crashLoss, dentDepth, FULL, powerAt, pullAt, STAGES } from '../../../src/vehicles/damage/rules.ts';
 import { Yard } from './yard.ts';
 
 let yard: Yard;
@@ -31,6 +31,14 @@ describe('the rules', () => {
     expect(powerAt(FULL)).toBe(1);
     expect(powerAt(STAGES.fails)).toBeLessThan(powerAt(STAGES.smokes - 10));
     expect(powerAt(0)).toBe(0);
+  });
+
+  it('let a bent car pull to its side only when it is in a bad way', () => {
+    expect(pullAt(FULL)).toBe(0);
+    expect(pullAt(STAGES.smokes)).toBe(0);
+    expect(pullAt((STAGES.smokes + STAGES.fails) / 2)).toBeCloseTo(0.5);
+    expect(pullAt(STAGES.fails)).toBe(1);
+    expect(pullAt(0)).toBe(1);
   });
 });
 
@@ -111,6 +119,61 @@ describe.each(MODELS.filter((name) => name !== 'trailer'))('the %s', (model) => 
     vehicles.repair(vehicle);
     expect(car.crush.whole).toBe(true);
     expect(Object.values(car.fittings.off).every((place) => place === undefined)).toBe(true);
+  });
+});
+
+describe('a car that is bent on one side', () => {
+  /** Hits a block with the left of its nose. */
+  const clip = (model: string, speed: number): ReturnType<Yard['spawn']> => {
+    yard.box([0.5, 1, 0.5], [-0.95, 1, -8]);
+    const spawned = yard.spawn(model);
+    yard.launch(spawned.vehicle, speed);
+    yard.run(1);
+    return spawned;
+  };
+  /** Metres to the side after three seconds with nobody at the wheel. */
+  const strays = ({ vehicle }: ReturnType<Yard['spawn']>): number => {
+    vehicle.place({ x: 200, y: 0, z: 0 }, 0);
+    yard.run(0.3);
+    vehicle.setControls({ throttle: 0.6, brake: 0, steer: 0, handbrake: false });
+    yard.launch(vehicle, 15);
+    yard.run(3);
+    expect(vehicle.position.z).toBeLessThan(-30);
+    return Math.abs(vehicle.position.x - 200);
+  };
+
+  it.each(['hatchback', 'saloon', 'van'].flatMap((model) => [6, 10, 13, 16].map((speed) => [model, speed] as const)))('drives straight if it is a %s that crashed at %d m/s', (model, speed) => {
+    const spawned = clip(model, speed);
+    expect(spawned.car.health).toBeLessThan(FULL);
+    expect(spawned.car.health).toBeGreaterThan(STAGES.smokes);
+    expect(spawned.car.crush.whole).toBe(false);
+    expect(spawned.vehicle.flat).not.toContain(true);
+    expect(strays(spawned)).toBeLessThan(0.5);
+  });
+
+  it.each(['hatchback', 'saloon', 'van'])('swerves if it is a %s that is nearly done for', (model) => {
+    const spawned = clip(model, 25);
+    expect(spawned.car.health).toBeLessThan(STAGES.fails);
+    expect(spawned.vehicle.bend).toBeLessThan(-0.05);
+    expect(strays(spawned)).toBeGreaterThan(10);
+  });
+
+  it('starts to pull when bullets do the rest', () => {
+    const { vehicle, car } = clip('hatchback', 10);
+    expect(vehicle.bend).toBe(0);
+    while (car.health > STAGES.fails) yard.hurt(vehicle.entity, { amount: 41, point: { x: vehicle.position.x, y: 0.7, z: vehicle.position.z }, impulse: { x: 0, y: 0, z: 12 } });
+    expect(vehicle.flat).not.toContain(true);
+    expect(vehicle.bend).toBeLessThan(-0.05);
+  });
+
+  it('follows the same rule when it comes from a save', () => {
+    const { vehicle, car } = clip('hatchback', 10);
+    const saved = car.describe();
+    // As games saved it before there was a rule.
+    car.wear({ ...saved, bend: -0.075 });
+    expect(vehicle.bend).toBe(0);
+    car.wear({ ...saved, health: STAGES.fails });
+    expect(vehicle.bend).toBeLessThan(-0.05);
   });
 });
 
