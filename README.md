@@ -40,7 +40,7 @@ npm start
 
 The first time, this builds the game, which takes up to a minute. Then your browser opens at <http://localhost:5173>. If it is not Chrome or Edge, or none opens, open that address in one of them yourself. From then on `npm start` is enough. It builds again only after a change, and the game needs no internet connection.
 
-Pictures from around the city take turns while the game loads, and a bar at the bottom right shows how far it has got. Then the title screen comes up, in front of Rowdy Parade, Port City Market and the Transporter Bridge in turn, in changing weather. It is silent. Use the mouse, the arrow keys and Enter, or a gamepad:
+Pictures from around the city take turns while the game loads, and a bar at the bottom right shows how far it has got. Then the title screen comes up, in front of Rowdy Parade, Port City Market, the Transporter Bridge, Buyers Walk, Port City station and the pavilion in Port City Park in turn, in changing weather. It is silent. Use the mouse, the arrow keys and Enter, or a gamepad:
 
 - **Continue** goes on from your latest save. **Load game** lists all of them. Both appear once you have a saved game.
 - **New game** starts at the beginning. If there is an autosave, press it twice, because the new game soon replaces it.
