@@ -23,10 +23,6 @@ const LOOK = 0.4;
 /** Hours at which the cathedral's bells ring. */
 const BELLS: readonly number[] = [9, 12, 15, 18];
 const BELL_HEIGHT = 80;
-/** Seconds between two trains. */
-const TRAINS = { least: 100, most: 260 };
-/** Nearer than this, in metres, the player would see that there is no train. */
-const TRAIN_GAP = 140;
 const RIVER: SoundLook = { bus: 'world', volume: 0.2, near: 12, reach: 170, priority: 0.8 };
 
 const WINDS: Readonly<Record<Weather, number>> = { clear: 0.15, brokenCloud: 0.25, overcast: 0.35, drizzle: 0.35, heavyRain: 0.6, fog: 0.05, storm: 1 };
@@ -87,13 +83,11 @@ export class Ambience {
   readonly #levels: Levels = { 'gulls': 0, 'crowd': 0, 'traffic': 0, 'wind': 0, 'rain': 0, 'rain-roof': 0 };
   readonly #river: SoundHandle;
   readonly #shore = createNearest();
-  readonly #track = createNearest();
   readonly #point: Vec3 = { x: 0, y: 0, z: 0 };
   readonly #conditions: Conditions = { hours: 12, weather: 'brokenCloud', rain: 0 };
   #place: { character: Character; roads: number; river: number };
   #hour = -1;
   #look = 0;
-  #train: number;
   #flashes = lightning.count;
   #time = 0;
 
@@ -102,7 +96,6 @@ export class Ambience {
     this.#random = random;
     this.#play = play;
     this.#place = { character: this.#city.characterAt(0, 0), roads: 0, river: Infinity };
-    this.#train = 25 + random() * 40;
     const beds = {} as Record<Bed, BedSound>;
     for (const name of BEDS) {
       const output = context.createGain();
@@ -158,20 +151,7 @@ export class Ambience {
       gain.to(levels[name] * (name === 'wind' ? gust : 1), now);
       cutoff.to((name === 'crowd' ? 2200 : 16_000) * (1 - 0.85 * roof) * (inside && name !== 'rain-roof' ? 0.35 : 1), now);
     }
-    this.#runTrains(ear, dt);
     this.#thunder(ear);
-  }
-
-  /** Trains in the distance, until there are real ones (#51). */
-  #runTrains(ear: Readonly<Vec3>, dt: number): void {
-    this.#train -= dt;
-    if (this.#train > 0) return;
-    this.#train = TRAINS.least + this.#random() * (TRAINS.most - TRAINS.least);
-    const { x, z, distance } = this.#city.railFrom(ear.x, ear.z, this.#track);
-    if (distance < TRAIN_GAP) return;
-    const at = { x, y: ear.y, z };
-    this.#play('train-pass', { at });
-    if (this.#random() < 0.35) this.#play('train-horn', { at });
   }
 
   #thunder(ear: Readonly<Vec3>): void {

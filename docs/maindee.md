@@ -20,7 +20,7 @@ The everyday east side of the river: Chepstow Road, the terraces above it, Corpo
 - **Victoria Avenue** climbs 18 m. Every house stands a step above the one below it.
 - **Side streets:** nine streets of terraces that are not on the map, such as `middle-lane` off Duckpool Road. They are `terraces`, `footpaths`, `zones` and `parking` in the plan. One can walk and drive in, but traffic stays on the map's roads.
 - **Cars at the kerb:** both sides of the side streets have bays, and `share` fills four in ten of them with real cars. No more than half of the 128 vehicles that can be drawn should be parked near one place: `tests/vehicles/interaction/bays.test.ts` counts them. The map's own streets have bays on one side at a time, as in [roads.md](roads.md). Pictures from `npm run shot` show no parked cars, because these come only near the player.
-- **The railway** crosses three streets here. The bridges end at the ballast: rails, wires and trains belong to #51.
+- **The railway** crosses three streets here. The bridges end at the ballast: rails, wires and trains are in [railway.md](railway.md).
 
 ## Change it
 

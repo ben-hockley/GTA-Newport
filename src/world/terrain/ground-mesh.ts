@@ -15,18 +15,20 @@ import {
   UnsignedByteType,
 } from 'three/webgpu';
 import { attribute, float, ivec2, normalize, normalWorldGeometry, positionWorld, texture, textureLoad, vec2, vec3 } from 'three/tsl';
+import { open, PIERCED } from '../rail/portals.ts';
 import { Backdrop } from './backdrop.ts';
-import { NEAR, type TerrainData } from './format.ts';
+import { CHUNK_COLUMNS, NEAR, type TerrainData } from './format.ts';
 import { createGroundMaterial, type GroundTextures } from './ground-material.ts';
 import type { HeightField } from './heights.ts';
-import { CHUNK_CELLS, ChunkSelector, STRIDE } from './lod.ts';
+import { CHUNK_CELLS, ChunkSelector, LEVELS, STRIDE } from './lod.ts';
 import type { Terrain } from './load.ts';
 
 /**
  * A flat square of `cells` by `cells`, with a skirt that hangs from its edge. Positions count
- * samples of the full grid; y is 1 at the bottom of the skirt and 0 elsewhere.
+ * samples of the full grid; y is 1 at the bottom of the skirt and 0 elsewhere. `missing` says which
+ * squares to leave out.
  */
-export function createPatch(cells: number): { positions: Float32Array; index: Uint16Array } {
+export function createPatch(cells: number, missing?: (column: number, row: number) => boolean): { positions: Float32Array; index: Uint16Array } {
   const step = CHUNK_CELLS / cells;
   const side = cells + 1;
   const positions: number[] = [];
@@ -36,6 +38,7 @@ export function createPatch(cells: number): { positions: Float32Array; index: Ui
   }
   for (let row = 0; row < cells; row++) {
     for (let column = 0; column < cells; column++) {
+      if (missing?.(column, row)) continue;
       const nw = row * side + column;
       const sw = nw + side;
       // Cut from north-east to south-west, as in `HeightField` and Rapier.
@@ -110,7 +113,11 @@ export class GroundMesh {
     this.#owned.push(heights, surface, material);
 
     this.#levels = this.#selector.lists.map(({ data }, level) => {
-      const patch = createPatch(CHUNK_CELLS >> level);
+      // The railway's tunnel goes into the hill in the last ones.
+      const chunk = PIERCED[level - LEVELS];
+      const patch = chunk === undefined
+        ? createPatch(CHUNK_CELLS >> level)
+        : createPatch(CHUNK_CELLS, (column, row) => open((chunk % CHUNK_COLUMNS) * CHUNK_CELLS + column, Math.floor(chunk / CHUNK_COLUMNS) * CHUNK_CELLS + row));
       const geometry = new InstancedBufferGeometry();
       geometry.setAttribute('position', new BufferAttribute(patch.positions, 3));
       geometry.setIndex(new BufferAttribute(patch.index, 1));

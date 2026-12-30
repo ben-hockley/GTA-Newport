@@ -126,11 +126,11 @@ def parade(m: Model, solid: bool = False) -> None:
             m.box("roller-shutter #8b9092", -2, 2, 0, 3.8, 0, 0.06, skip="kb")
     if not m.far:
         # Two rows of bays, back to back. The ground is level there, and the paving lies 0.2 m above the foot of the model.
-        for a, b in ((-41.25, 1.25), (11.75, 40.25)):
+        for a, b in ((-41.25, 1.25), (11.75, 40.28)):
             for k in range(round((b - a) / 2.5) + 1):
                 x = a + k * 2.5
-                quad(m, "painted-metal #c9c9c2", (x - 0.06, 0.25, 26.6), (x + 0.06, 0.25, 26.6), (x + 0.06, 0.25, 16.6), (x - 0.06, 0.25, 16.6))
-            quad(m, "painted-metal #c9c9c2", (a, 0.25, 21.66), (b, 0.25, 21.66), (b, 0.25, 21.54), (a, 0.25, 21.54))
+                quad(m, "painted-metal #c9c9c2", (x - 0.06, 0.28, 26.6), (x + 0.06, 0.28, 26.6), (x + 0.06, 0.28, 16.6), (x - 0.06, 0.28, 16.6))
+            quad(m, "painted-metal #c9c9c2", (a, 0.28, 21.66), (b, 0.28, 21.66), (b, 0.28, 21.54), (a, 0.28, 21.54))
     if m.near:
         for i in range(24):
             x = -42 + i * 84 / 23

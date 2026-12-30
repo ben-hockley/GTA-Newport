@@ -44,7 +44,7 @@ Loops made from short recordings are woven from many pieces, chosen so that they
 | `surroundings.ts` | Four rays in each frame find roofs, tunnels, walls close by, and what is hidden from the ear |
 | `engine-mix.ts` | Blends six recordings of engines by rpm and load, each played at the speed that gives the right pitch |
 | `traffic.ts`, `car.ts` | The seven vehicles nearest to the ear, and crashes, from sudden changes of speed |
-| `ambience.ts`, `city.ts` | Gulls, people, distant traffic, wind, rain, river, trains and the cathedral's bells, by district, hour and weather. It reads the roads, river and railway from `data/map/` |
+| `ambience.ts`, `city.ts` | Gulls, people, distant traffic, wind, rain, river and the cathedral's bells, by district, hour and weather. It reads the roads and river from `data/map/`. Trains bring their own sounds: see [railway.md](railway.md) |
 | `glide.ts` | Moves every volume and pitch smoothly. A sudden change clicks, so never set an audio parameter directly |
 
 A vehicle that only follows a line has no simulated engine, so its rpm comes from its speed. Vehicles with a red line below 4,800 rpm sound like diesels.
