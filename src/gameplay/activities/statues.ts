@@ -90,7 +90,7 @@ export class Statues {
   constructor(most: number) {
     const map = draw();
     // A glow of its own, so that it is seen in the dark corners where they hide.
-    const material = new MeshStandardNodeMaterial({ map, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.22, roughness: 0.42, metalness: 0.1 });
+    const material = new MeshStandardNodeMaterial({ map, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.09, roughness: 0.5, metalness: 0.1 });
     this.mesh = new InstancedMesh(shape(), material, most);
     this.mesh.name = 'dragons';
     this.mesh.castShadow = true;

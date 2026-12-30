@@ -129,7 +129,7 @@ function draw(): CanvasTexture {
   if (!context) throw new Error('This browser cannot draw the ramps');
   const [random, arrows] = [seeded(15), HEIGHT * ARROWS];
   context.strokeStyle = '#e9e4d4';
-  context.lineWidth = 62;
+  context.lineWidth = 84;
   for (const y of [0.24, 0.5, 0.76]) {
     context.beginPath();
     context.moveTo(70, arrows * y + 70);
@@ -139,7 +139,7 @@ function draw(): CanvasTexture {
   }
   // Tyres have worn it off in places, and more of it in the two tracks.
   context.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 260; i++) {
     const track = random() < 0.6 ? (random() < 0.5 ? 0.27 : 0.73) * WIDTH + (random() - 0.5) * 90 : random() * WIDTH;
     context.fillRect(track, random() * arrows, 2 + random() * 5, 6 + random() * 46);
   }
