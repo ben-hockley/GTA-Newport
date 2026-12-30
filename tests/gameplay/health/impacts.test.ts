@@ -8,7 +8,10 @@ import { Street } from './street.ts';
 const STREETS = 50;
 const SPACING = 30;
 const SECONDS = 5;
-/** Metres. A bumper at 100 km/h opens a joint for a step or two. Nobody sees it, because bones are drawn at their own length. */
+/**
+ * Metres. A bumper at 100 km/h opens a joint for a step or two, and a little longer if it drives up some steps and pins
+ * someone against the next. Nobody sees it, because bones are drawn at their own length.
+ */
 const OPEN = 0.12;
 
 /** Mulberry32. */
@@ -107,8 +110,8 @@ test('500 impacts never make anyone fly apart, stretch or sink', { timeout: 120_
   expect(hits).toBe(500);
   expect(fell).toBeGreaterThan(450);
   // Of 10 people together, in steps.
-  expect(worst.open).toBeLessThan(6);
-  expect(worst.gap).toBeLessThan(0.5);
+  expect(worst.open).toBeLessThan(9);
+  expect(worst.gap).toBeLessThan(0.8);
   expect(worst.speed).toBeLessThan(45);
   // From up to 12 m.
   expect(worst.bounce).toBeLessThan(4);

@@ -12,6 +12,7 @@ import { Hunt, rewardOf } from './hunt.ts';
 import { notices } from './notices.ts';
 import type { Tally } from './screen/tally.ts';
 import { minutes, Shift, Whistle } from './shift.ts';
+import { markStand } from './stands.ts';
 
 /** Seconds for which the player may be out of the car, such as to shoot. */
 const PATIENCE = 45;
@@ -47,6 +48,7 @@ class Vigilante implements System {
   async init(world: World): Promise<void> {
     this.#world = world;
     this.#stop = [
+      markStand(world, 'vigilante'),
       gameState.onChange((state) => { if (state !== 'playing' && state !== 'paused') this.#end(); }),
       saves.add('vigilante', {
         read: () => ({ caught: this.#caught, highest: this.#highest, most: this.#most }),

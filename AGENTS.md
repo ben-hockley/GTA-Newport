@@ -54,7 +54,7 @@ The first part is a copy of [the shared rules](https://github.com/ben-hockley/GT
 
 **Out of scope for 1.0.** Story missions, multiplayer, mobile, flyable aircraft, drivable boats and walk-in shop interiors.
 
-**Landmark coordinates (x, z), by their names in the game.** Old Greed 0, 0; Port City Castle 5, -60; Port City station -190, -90; Civic Centre -480, -70; Port City Market -70, 110; Wastegate Square -90, 200; Buyers Walk 20, 290; Steel Wave 85, 170; Riverside Theatre 105, 245; Port City Cathedral -330, 330; Port City Hospital -230, 560; Port City Park -340, 740; Pill (Commercial Road) -60, 900; Port City Docks -250, 1330; Treadagain House -880, 1080; Gridlock Tunnels -60, -380; Caerlegion amphitheatre 540, -640; Rowdy Parade 380, 240; Mayday 620, 110; Velodrome and Spitty 800, 850; Llanburn steelworks 1180, 560; Gaelic Manor 1080, -560.
+**Landmark coordinates (x, z), by their names in the game.** Old Roundabout 0, 0; Port City Castle 5, -60; Port City station -190, -90; Civic Centre -480, -70; Port City Market -70, 110; Wastegate Square -90, 200; Buyers Walk 20, 290; Steel Wave 85, 170; Riverside Theatre 105, 245; Port City Cathedral -330, 330; Port City Hospital -230, 560; Port City Park -340, 740; Pill (Commercial Road) -60, 900; Port City Docks -250, 1330; Treadagain House -880, 1080; Gridlock Tunnels -60, -380; Caerlegion amphitheatre 540, -640; Rowdy Parade 380, 240; Mayday 620, 110; Velodrome and Spitty 800, 850; Llanburn steelworks 1180, 560; Gaelic Manor 1080, -560.
 
 **River crossings (z).** Rail bridge -130; Port City Bridge 0; Footbridge 330; George Street Bridge 520; City Bridge 800; Transporter Bridge 1230; M4 -380.
 

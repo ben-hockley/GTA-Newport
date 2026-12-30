@@ -7,7 +7,7 @@ import RAPIER, {
 import { type Object3D, Quaternion, Vector3 } from 'three/webgpu';
 import type { DriveControls, EntityId, Quat, Vec3 } from '../../engine/contracts.ts';
 import { InterpolatedTransform } from '../../engine/interpolation.ts';
-import { collisionGroups, queryGroups } from '../../engine/layers.ts';
+import { collisionGroups, Layer, queryGroups } from '../../engine/layers.ts';
 import { FIXED_STEP } from '../../engine/loop.ts';
 import { headingRotation, type Vehicle, type VehicleLights, type WheelState, type WheelSurface } from '../../engine/vehicles.ts';
 import { Balance } from './balance.ts';
@@ -32,6 +32,20 @@ const FACE = Math.cos(40 * DEGREES);
 const BLOW = 6;
 /** What bumps into things starts this high up at least, in metres, or a kerb would catch the nose of a low car. */
 const UNDERSIDE = 0.18;
+/**
+ * The same against the ground and everything fixed to it. Wheels climb what is lower than their axles, but at speed the
+ * nose is there long before the springs have lifted it. So it lets a ledge up to about its axles pass, or of this
+ * much under big wheels, in metres. Walls, bollards and barriers are all higher.
+ */
+const LEDGE = 0.36;
+/** But no more than this above the axle, in metres. */
+const OVER_AXLE = 0.04;
+/**
+ * After a real fall the springs alone are too weak, and the lower underside has to meet the ground as well: from this
+ * speed downwards, in m/s, or after this many seconds with no wheel on the ground, until it has stood on its wheels again
+ * for as long as `settled`. The hop after a ledge is less than that.
+ */
+const LANDING = { fall: 3, hang: 0.5, settled: 0.3 } as const;
 /** Density, in kg/m³. */
 const AIR = 1.2;
 /** kg m² of one wheel. */
@@ -65,6 +79,9 @@ const BLEND = 0.25;
 
 const AXLES = [{ axle: 'front', first: 0 }, { axle: 'rear', first: 2 }] as const;
 const GROUPS = collisionGroups('vehicles');
+/** The lower box has two shapes: one for what is fixed, and one for everything else. */
+const FIXED_GROUPS = ((Layer.vehicles << 16) | Layer.static) >>> 0;
+const LOOSE_GROUPS = (GROUPS & ~Layer.static) >>> 0;
 const WHEEL_GROUPS = queryGroups('static', 'vehicles');
 const { EXCLUDE_SENSORS } = RAPIER.QueryFilterFlags;
 const PAVED = new Set<unknown>(['asphalt', 'paving', 'concrete', 'grass']);
@@ -229,6 +246,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   #handling: Handling;
   /** The lower box, which gets shorter when the ends are crushed. */
   #lower: Collider | undefined;
+  /** The same against what is fixed, with a higher underside. */
+  #ledge: Collider | undefined;
   #upper: Collider | undefined;
   readonly #physics: PhysicsWorld;
   readonly #controller: DynamicRayCastVehicleController;
@@ -241,6 +260,8 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   /** Rapier has not moved it yet. */
   #fresh = true;
   #airborne = 0;
+  /** Seconds for which its lower underside still meets what is fixed. */
+  #landing = 0;
   /** Following: the last place, whether there is one, and what is left of the difference in pose. */
   #followed = false;
   readonly #offset = new Vector3();
@@ -304,8 +325,10 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     this.#balance.fallen = side;
     // What others bump into lies beside the line of its tyres now.
     const { size } = this.#handling;
-    this.#lower?.setHalfExtents({ x: size.height * 0.36, y: 0.1, z: size.length / 2 - 0.12 });
-    this.#lower?.setTranslationWrtParent({ x: -side * size.height * 0.45, y: 0.26, z: 0 });
+    for (const box of [this.#lower, this.#ledge]) {
+      box?.setHalfExtents({ x: size.height * 0.36, y: 0.1, z: size.length / 2 - 0.12 });
+      box?.setTranslationWrtParent({ x: -side * size.height * 0.45, y: 0.26, z: 0 });
+    }
     this.#upper?.setEnabled(false);
     this.body.wakeUp();
   }
@@ -331,11 +354,14 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   /** Two boxes: the body, with rounded edges that ride up kerbs, and the cabin. Trailers have one more. */
   #addColliders(): void {
     const { size, cabin, shift = 0, skirt } = this.#handling;
-    const clearance = Math.max(UNDERSIDE, this.#handling.clearance);
+    const { loose: clearance, fixed } = this.#undersides();
     const round = 0.08;
-    const lower = (cabin.base - clearance) / 2;
+    const lower = (base: number): RAPIER.ColliderDesc => {
+      const half = (cabin.base - base) / 2;
+      return RAPIER.ColliderDesc.roundCuboid(size.width / 2 - round, half - round, size.length / 2 - round, round).setTranslation(0, base + half, shift);
+    };
     const shapes = [
-      RAPIER.ColliderDesc.roundCuboid(size.width / 2 - round, lower - round, size.length / 2 - round, round).setTranslation(0, clearance + lower, shift),
+      lower(clearance),
       RAPIER.ColliderDesc.roundCuboid(size.width / 2 - 0.12 - round, (size.height - cabin.base) / 2 - round / 2, (cabin.rear - cabin.front) / 2 - round, round)
         .setTranslation(0, (size.height + cabin.base) / 2 - round / 2, (cabin.rear + cabin.front) / 2),
     ];
@@ -343,13 +369,23 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
       shapes.push(RAPIER.ColliderDesc.roundCuboid(size.width / 2 - 0.05 - round, (clearance + 0.1 - skirt.low) / 2 - round, (skirt.rear - skirt.front) / 2 - round, round)
         .setTranslation(0, (clearance + 0.1 + skirt.low) / 2, (skirt.rear + skirt.front) / 2));
     }
+    const add = (shape: RAPIER.ColliderDesc, groups: number): Collider =>
+      this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(groups).setSolverGroups(groups).setFriction(0.35).setRestitution(0.08), this.body);
     // Both groups. Without the second it would belong to every layer, and people, who leave vehicles out of theirs so
     // as not to be like a wall, would push it away with a force that nothing limits.
     for (const shape of shapes) {
-      const collider = this.#physics.createCollider(shape.setDensity(0).setCollisionGroups(GROUPS).setSolverGroups(GROUPS).setFriction(0.35).setRestitution(0.08), this.body);
+      const collider = add(shape, this.#lower ? GROUPS : LOOSE_GROUPS);
       if (!this.#lower) this.#lower = collider;
       else this.#upper ??= collider;
     }
+    this.#ledge = add(lower(fixed), FIXED_GROUPS);
+  }
+
+  /** How high the lower box starts, against what is fixed and against everything else. */
+  #undersides(): { fixed: number; loose: number } {
+    const { clearance, wheelRadius } = this.#handling;
+    const loose = Math.max(UNDERSIDE, clearance);
+    return { loose, fixed: Math.max(loose, Math.min(LEDGE, wheelRadius + OVER_AXLE)) };
   }
 
   /** Shortens what others bump into by so many metres at the front and at the rear. */
@@ -363,10 +399,15 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
   #shape(): void {
     const { front, rear } = this.#crumpled;
     const { size, cabin, shift = 0 } = this.#handling;
-    const clearance = Math.max(UNDERSIDE, this.#handling.clearance);
-    const [round, lower, height] = [0.08, (cabin.base - clearance) / 2, clearance + (cabin.base - clearance) / 2];
-    this.#lower?.setHalfExtents({ x: size.width / 2 - round, y: lower - round, z: (size.length - front - rear) / 2 - round });
-    this.#lower?.setTranslationWrtParent({ x: 0, y: height, z: shift + (front - rear) / 2 });
+    const { fixed, loose } = this.#undersides();
+    const round = 0.08;
+    const fit = (box: Collider | undefined, base: number): void => {
+      const half = (cabin.base - base) / 2;
+      box?.setHalfExtents({ x: size.width / 2 - round, y: half - round, z: (size.length - front - rear) / 2 - round });
+      box?.setTranslationWrtParent({ x: 0, y: base + half, z: shift + (front - rear) / 2 });
+    };
+    fit(this.#lower, loose);
+    fit(this.#ledge, fixed);
   }
 
   /** Lets the air out of tyres, and back in. */
@@ -552,10 +593,23 @@ export class RoadVehicle extends InterpolatedTransform implements Vehicle {
     impulse.addScaledVector(this.velocity, -drag);
     this.#airborne = grounded === 0 ? this.#airborne + dt : 0;
     if (this.#airborne > 0.15) this.#tilt();
+    this.#brace(dt, grounded);
     if (grounded > 2 && speed > 3 && !controls.handbrake) this.#catch(yawRate, speed);
 
     body.applyImpulse(impulse.multiplyScalar(dt), true);
     body.applyTorqueImpulse(turn.multiplyScalar(dt), true);
+  }
+
+  /** Lowers the underside for a landing, and lifts it again once the wheels carry it. */
+  #brace(dt: number, grounded: number): void {
+    const before = this.#landing;
+    const falls = this.#airborne > 0.15 && this.velocity.y < -LANDING.fall;
+    if (falls || this.#airborne > LANDING.hang) this.#landing = LANDING.settled;
+    else if (grounded > 2) this.#landing = Math.max(0, before - dt);
+    if (before > 0 === this.#landing > 0) return;
+    const groups = this.#landing > 0 ? GROUPS : LOOSE_GROUPS;
+    this.#lower?.setCollisionGroups(groups);
+    this.#lower?.setSolverGroups(groups);
   }
 
   /** Takes the speed of the floor, averaged over the wheels on the ground, off its own. */

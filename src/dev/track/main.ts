@@ -66,6 +66,7 @@ const DEMOS: Readonly<Record<string, Demo>> = {
   },
   jump: { at: { x: 86, y: 0, z: 100, heading: 0 }, drive: () => ({ throttle: 1 }) },
   kerb: { at: { x: -41, y: 0, z: 90, heading: 0 }, drive: (time) => ({ throttle: 0.5, steer: time > 5 && time < 5.6 ? 0.5 : 0 }) },
+  ledge: { at: { x: -74, y: 0, z: 110, heading: 0 }, drive: () => ({ throttle: 1 }) },
   brake: { at: START, drive: (time) => (time < 6 ? { throttle: 1 } : { brake: 1 }) },
   still: { at: START, drive: () => ({}) },
 };

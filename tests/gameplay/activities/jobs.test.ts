@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'vitest';
+import spawns from '../../../data/vehicle-spawns.json' with { type: 'json' };
 import '../../../src/ai/racing/racing.system.ts';
 import '../../../src/gameplay/activities/taxi.system.ts';
 import '../../../src/gameplay/activities/vigilante.system.ts';
@@ -89,6 +90,21 @@ async function driveTo(ends: () => boolean, most: number): Promise<number> {
     pilot.follow(FIXED_STEP, { cars: cars.near, walkers: [], walking: 0, blocked: () => false }, 18);
   });
 }
+
+test('the map shows where the cars of both jobs stand', async () => {
+  await open('hatchback');
+  for (const [kind, model] of [['taxi', 'taxi'], ['vigilante', 'police-car']] as const) {
+    const markers = marked(kind).map((entity) => town.world.get(entity, 'mapMarker'));
+    expect(markers).toHaveLength(1);
+    const cars = spawns.placed.filter((car) => car.model === model);
+    expect(cars.length).toBeGreaterThan(0);
+    for (const { at: [x = 0, , z = 0] } of cars) {
+      expect(Math.hypot((markers[0]?.position.x ?? NaN) - x, (markers[0]?.position.z ?? NaN) - z), kind).toBeLessThan(8);
+    }
+    expect(markers[0]?.description).toContain('hold Z');
+  }
+  town.close();
+}, 60_000);
 
 describe('the taxi', () => {
   afterEach(() => { town.close(); holds = undefined; });

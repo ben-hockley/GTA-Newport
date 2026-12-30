@@ -82,12 +82,12 @@ test('the title screen is silent, and the volume that the player sets there is k
 
 test('one place after the other is shown, each in another weather the next time', () => {
   const names = VIEWS.map(({ name }) => name);
-  expect(names).toEqual(['rowdy-parade', 'market', 'transporter-bridge']);
-  for (let first = 0; first < 3; first++) {
-    expect([0, 1, 2].map((turn) => turnOf(turn, first).view.name).sort()).toEqual([...names].sort());
-    for (let turn = 0; turn < 9; turn++) {
+  expect(names).toEqual(['rowdy-parade', 'market', 'transporter-bridge', 'buyers-walk', 'station', 'park-pavilion']);
+  for (let first = 0; first < names.length; first++) {
+    expect(names.map((_, turn) => turn).map((turn) => turnOf(turn, first).view.name).sort()).toEqual([...names].sort());
+    for (let turn = 0; turn < names.length * 3; turn++) {
       expect(turnOf(turn, first).view).not.toBe(turnOf(turn + 1, first).view);
-      expect(turnOf(turn, first).conditions).not.toBe(turnOf(turn + 3, first).conditions);
+      expect(turnOf(turn, first).conditions).not.toBe(turnOf(turn + names.length, first).conditions);
     }
   }
 });
