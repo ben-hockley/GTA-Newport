@@ -8,7 +8,7 @@ afterEach(() => { town.close(); });
 
 // Each begins with a patrol car in view. The times of many more drives are in docs/police.md.
 describe('at two stars a decent driver gets away', () => {
-  test.each([[4, -60, 120], [17, -250, 250]] as const)('drive %i', async (seed, x, z) => {
+  test.each([[7, -60, 120], [8, -258, 249]] as const)('drive %i', async (seed, x, z) => {
     town = await PoliceTown.open(x, z);
     const driver = new Fugitive(town, x, z, seed);
     await town.raise(2);

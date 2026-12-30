@@ -90,7 +90,7 @@ To try out the weapons and taking cover, open <http://localhost:5173/dev/range>.
 
 To see people being hit by cars at 15, 30 and 60 km/h, open <http://localhost:5173/dev/falls> and press its buttons.
 
-To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump and kerbs. Choose Port City in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
+To test how vehicles drive, open <http://localhost:5173/dev/track>. It is a test track with every vehicle of the game, cones, a hill, a jump, kerbs and ledges. Choose Port City in its menu to drive on the real streets. Click the picture first, then use the keys below. There, R puts the car back on its wheels. The game is silent until your first click, because browsers allow no sound before it. Then you hear the city and the car, and E sounds the horn.
 
 To hear every sound by itself, and an engine with a throttle, open <http://localhost:5173/dev/audio>. To hear everything that people can say, open <http://localhost:5173/dev/voices>.
 
