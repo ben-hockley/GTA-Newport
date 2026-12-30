@@ -157,7 +157,8 @@ class Track implements System {
   }
 
   #show(mesh: Mesh, reach: number, shadow: boolean): void {
-    mesh.geometry.computeBoundingSphere();
+    // Wires bring their own: their vertices alone do not say where they are.
+    if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
     const { boundingSphere } = mesh.geometry;
     if (!boundingSphere) return;
     mesh.receiveShadow = true;
