@@ -831,11 +831,11 @@
           },
           "signs": [
             [
-              "OLD GREED",
+              "OLD ROUNDABOUT",
               "Y BONT · THE BRIDGE"
             ],
             [
-              "OLD GREED",
+              "OLD ROUNDABOUT",
               "Y CASTELL · THE CASTLE"
             ]
           ],
@@ -857,13 +857,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-bridge.glb",
       "built": {
-        "key": "666c0c41da861c74a1b3998a2117158a7fdf933a468afa5b319eb018d30e1d86",
-        "triangles": [5917, 1832, 1388],
+        "key": "b9a474412b185aeb40aa33d271d9bc7903f5d901878566dc8705e107661e0666",
+        "triangles": [6379, 1832, 1388],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-bridge.glb",
-            "bytes": 150728,
-            "sha256": "d2fe16f794d9ffa865608e4af69a12a8b0ce2cc698f1001b605120d3ec9d45b8"
+            "bytes": 158944,
+            "sha256": "22dfb4c2f0882a592bdda4eb73c30efdfcf28b2127c971935c045daa5ccd3220"
           }
         ]
       }
@@ -963,11 +963,11 @@
           },
           "signs": [
             [
-              "OLD GREED",
+              "OLD ROUNDABOUT",
               "Y CASTELL · THE CASTLE"
             ],
             [
-              "OLD GREED",
+              "OLD ROUNDABOUT",
               "YR ORSAF · THE STATION"
             ]
           ],
@@ -988,13 +988,13 @@
       "textures": { "max": 1024 },
       "output": "assets/landmarks/centre/underpass-station.glb",
       "built": {
-        "key": "bde50267c4735618c3ecb37710aa3baebe37cf9470cff5d47f643d7beb0a3bf1",
-        "triangles": [4896, 1928, 1416],
+        "key": "362bc306bfd091320327194a8a1546ed536535f8d65c0adc8dc9096c122e09ad",
+        "triangles": [5358, 1928, 1416],
         "files": [
           {
             "path": "assets/landmarks/centre/underpass-station.glb",
-            "bytes": 132468,
-            "sha256": "3584aa63e8b8ace1a7effce9cb35e9f8f58f536ef7a5ab64036efbae7ff56096"
+            "bytes": 141036,
+            "sha256": "89e421cd6059df9b5d803a60c66ec3a83f7bae11a1f558710c315486f898beb6"
           }
         ]
       }
