@@ -20,7 +20,7 @@ export const NORTH: Place = { x: -440.9, y: 22.6, z: 194.2 };
 /** Metres from each of them to where the hill is whole. */
 const MOUTH = 20;
 /** Half as wide as a mouth, and as the way that is kept clear below the hill. */
-const REACH = 8.3;
+const REACH = 9.2;
 const CLEAR = 10.8;
 /** So far below the line lies the solid ground, where the hill is only a shell over the tunnel. */
 const BELOW = 3;

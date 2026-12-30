@@ -149,7 +149,7 @@ export function buildTunnel(railway: Railway, ground: (x: number, z: number) => 
       });
       for (let i = 0; i + 1 < run.length; i++) {
         const [s0 = 0, s1 = 0, y0 = 0, y1 = 0] = [run[i], run[i + 1], cap[i], cap[i + 1]];
-        const [inner, outer] = [side * (SIDE - 0.02), side * (SIDE + 2.7)];
+        const [inner, outer] = [side * (SIDE - 0.02), side * (SIDE + 3.1)];
         const corner = (s: number, n: number, y: number): P3 => {
           const p = at(s, n);
           return [p.px, p.y + y, p.pz];
