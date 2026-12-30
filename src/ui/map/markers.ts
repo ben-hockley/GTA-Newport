@@ -20,13 +20,13 @@ const GARAGE = 'M-8-3 0-8 8-3 8 7 4.5 7 4.5 0-4.5 0-4.5 7-8 7Z';
 /** For the kinds whose colour is their medal, where there is none to show, as in the key. */
 const NEUTRAL = '#f6f4ec';
 /** Every other square of the flag, four by three, which waves as its edge does. */
-const CHECKS = 'M-7-9.5C-5.6-10.1-4.2-10.1-2.8-9.9L-2.8-5.9C-4.2-6.1-5.6-6.1-7-5.5ZM1.5-8.8C2.9-8.4 4.3-8.1 5.8-8.1L5.8-4.1C4.3-4.1 2.9-4.4 1.5-4.8ZM-2.8-5.9C-1.4-5.7 0-5.3 1.5-4.8L1.5-.8C0-1.3-1.4-1.7-2.8-1.9ZM5.8-4.1C7.2-4.1 8.6-4.5 10-5L10-1C8.6-.5 7.2-.1 5.8-.1ZM-7-1.5C-5.6-2.1-4.2-2.1-2.8-1.9L-2.8 2.1C-4.2 1.9-5.6 1.9-7 2.5ZM1.5-.8C2.9-.4 4.3-.1 5.8-.1L5.8 3.9C4.3 3.9 2.9 3.6 1.5 3.2Z';
+const CHECKS = 'M-7-10.3C-5.6-10.9-4.2-10.9-2.8-10.7L-2.8-5.9C-4.2-6.1-5.6-6.1-7-5.5ZM1.5-9.6C2.9-9.2 4.3-8.9 5.8-8.9L5.8-4.1C4.3-4.1 2.9-4.4 1.5-4.8ZM-2.8-5.9C-1.4-5.7 0-5.3 1.5-4.8L1.5-.8C0-1.3-1.4-1.7-2.8-1.9ZM5.8-4.1C7.2-4.1 8.8-4.5 10.8-5.2L10.8-1.2C8.6-.5 7.2-.1 5.8-.1ZM-7-1.5C-5.6-2.1-4.2-2.1-2.8-1.9L-2.8 2.9C-4.2 2.7-5.6 2.7-7 3.3ZM1.5-.8C2.9-.4 4.3-.1 5.8-.1L5.8 4.7C4.3 4.7 2.9 4.4 1.5 4Z';
 
 /** Silver is far lighter than no medal, so that they differ without their hue too. */
 export const MEDALS: Readonly<Record<Medal, { readonly label: string; readonly colour: string }>> = {
-  none: { label: 'No medal yet', colour: '#848c90' },
+  none: { label: 'No medal yet', colour: '#757d81' },
   bronze: { label: 'Bronze medal', colour: '#d58645' },
-  silver: { label: 'Silver medal', colour: '#e3ebf2' },
+  silver: { label: 'Silver medal', colour: '#c3d2e0' },
   gold: { label: 'Gold medal', colour: '#ffcf33' },
 };
 
@@ -59,8 +59,7 @@ const STYLES: Readonly<Record<MarkerKind, Style>> = {
   jump: {
     label: 'Stunt jump',
     colour: NEUTRAL,
-    shape: 'M-10 8C-3 7.5 4 2.5 7-7.5L10-7.5 10 8Z',
-    detail: 'M-1.5 8-1.5 6 .5 5 .5 8ZM4 8 4 1.5 6 -1.5 6 8Z',
+    shape: 'M-10 7C-3 6.4 4 3.4 9.5-3L10-3 10 9.5-10 9.5ZM-10-2.4C-6.5-7.2-2-9.4 2-9.4L2-12 8.5-7.8 2-3.6 2-6.4C-1.6-6.4-5-4.8-7.6-1.2Z',
     scale: 1.4,
   },
   race: {
