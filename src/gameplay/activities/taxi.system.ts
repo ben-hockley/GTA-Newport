@@ -12,6 +12,7 @@ import type { Gates } from './gates.ts';
 import { notices } from './notices.ts';
 import type { Tally } from './screen/tally.ts';
 import { minutes, Shift, Whistle } from './shift.ts';
+import { markStand } from './stands.ts';
 
 /** Metres from a stop in which the taxi has to stand, and metres a second that count as standing. */
 const [NEAR, STILL] = [11, 1.2];
@@ -62,6 +63,7 @@ class Taxi implements System {
   async init(world: World): Promise<void> {
     this.#world = world;
     this.#stop = [
+      markStand(world, 'taxi'),
       gameState.onChange((state) => { if (state !== 'playing' && state !== 'paused') this.#end(); }),
       saves.add('taxi', {
         read: () => ({ rides: this.#rides, longest: this.#longest, most: this.#most }),

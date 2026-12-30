@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import names from '../../data/map/names.json' with { type: 'json' };
+import { STANDS } from '../../src/gameplay/activities/stands.ts';
 import { PLACES, wayOf } from '../../src/gameplay/places/places.ts';
 import { city } from '../../src/ui/map/city.ts';
 import { closestTarget, targetsOf } from '../../src/ui/map/targets.ts';
@@ -39,6 +40,17 @@ test('an activity says its medal in words too', () => {
   expect(none).toMatchObject({ medal: 'none', fixed: true });
   expect(none?.about).toMatch(/^Stunt jump.* · No medal yet$/);
   expect(silver?.about).toMatch(/^Street race.* · Silver medal$/);
+});
+
+test('a job says how to start it, and the way leads to its car', () => {
+  for (const target of targetsOf([], Object.values(STANDS))) {
+    expect(target).toMatchObject({ fixed: true, door: true });
+    expect(target.description).toMatch(/hold Z .*\.$/);
+    const guide = new Guide();
+    guide.setWaypoint([target.x, target.z], 0, 40, target.door);
+    const [x, z] = guide.route?.points.at(-1) ?? expect.fail('No route');
+    expect(Math.hypot(x - target.x, z - target.z), target.name).toBeLessThan(30);
+  }
 });
 
 test('of markers that overlap, the closest counts', () => {
