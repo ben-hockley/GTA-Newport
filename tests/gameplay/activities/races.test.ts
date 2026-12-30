@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, test } from 'vitest';
+import type { MapMarker } from '../../../src/engine/contracts.ts';
 import { records } from '../../../src/engine/records.ts';
+import { saves } from '../../../src/engine/saves.ts';
 import { gameState } from '../../../src/engine/state.ts';
 import { vehicles } from '../../../src/engine/vehicles.ts';
 import { wallet } from '../../../src/engine/wallet.ts';
 import { RaceBook } from '../../../src/gameplay/activities/book.ts';
+import { COURSES } from '../../../src/gameplay/activities/courses.ts';
 import { Circuit } from './circuit.ts';
 
 let circuit: Circuit;
@@ -13,6 +16,12 @@ const RACE = { rivals: 3, goals: 1, running: 'race', guided: true, traffic: 0.3 
 const rivalsOf = ({ town }: Circuit): number[] => {
   const found: number[] = [];
   town.world.each('mapMarker', ({ kind }, entity) => { if (kind === 'enemy') found.push(entity); });
+  return found;
+};
+
+const markersOf = ({ town }: Circuit, kind: MapMarker['kind']): MapMarker[] => {
+  const found: MapMarker[] = [];
+  town.world.each('mapMarker', (marker) => { if (marker.kind === kind) found.push(marker); });
   return found;
 };
 
@@ -47,6 +56,18 @@ describe('the races', () => {
     expect(await circuit.town.run(150, () => circuit.traces.running === undefined, () => { circuit.drive(); })).toBeLessThan(150);
     expect(records.sections().find(({ title }) => title === 'Time trials')?.rows[0]?.[1]).toMatch(/\d:\d\d\.\d$/);
   }, 120_000);
+
+  test('the map shows the best medal of each, also from a saved game', async () => {
+    circuit = await Circuit.open('bridges', { traffic: false });
+    const medals = (kind: MapMarker['kind']): unknown[] => markersOf(circuit, kind).map(({ medal }) => medal);
+    expect([medals('race'), medals('trial')]).toEqual([Array(4).fill('none'), Array(3).fill('none')]);
+    const [races, trials] = (['race', 'trial'] as const).map((kind) => COURSES.filter(({ file }) => file.kind === kind).map(({ id }) => id));
+    const saved = Object.fromEntries([...(races ?? []), ...(trials ?? [])].map((id, i) => [id, { seconds: 60, place: (i % 4) + 1 }]));
+    saves.parts.get('races')?.write(saved);
+    expect([medals('race'), medals('trial')]).toEqual([['gold', 'silver', 'bronze', 'none'], ['gold', 'silver', 'bronze']]);
+    saves.parts.get('races')?.write(undefined);
+    expect(medals('race')).toEqual(Array(4).fill('none'));
+  }, 60_000);
 
   test.each([
     ['getting out', () => { circuit.town.leave(); }, 11],

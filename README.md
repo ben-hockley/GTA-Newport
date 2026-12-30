@@ -64,11 +64,11 @@ To meet the police at once, open <http://localhost:5173/?wanted=2>. Two patrol c
 
 To try the shops with money in your pocket, open <http://localhost:5173/?money=5000>.
 
-To try a stunt jump, open <http://localhost:5173/?jump=m4>. You stand beside a fast car. Get in with F, hold W, steer straight at the ramp and land on your wheels. Stars on the map show all fifteen, and the Stats tab of the pause screen keeps your longest jumps.
+To try a stunt jump, open <http://localhost:5173/?jump=m4>. You stand beside a fast car. Get in with F, hold W, steer straight at the ramp and land on your wheels. Ramps on the map show all fifteen, and the Stats tab of the pause screen keeps your longest jumps.
 
 Thirty red dragons are hidden near the notable places. Walk up to one to take it. The Stats tab lists the places that still have one. To see the first at once, open <http://localhost:5173/?dragon=castle>.
 
-To try a race, open <http://localhost:5173/?race=bridges>. Get into the fast car with F, press E in the amber light, and drive through the lights ahead of the others. Hold Z to give up. There are four races and three time trials, all with stars on the map.
+To try a race, open <http://localhost:5173/?race=bridges>. Get into the fast car with F, press E in the amber light, and drive through the lights ahead of the others. Hold Z to give up. There are four races, with chequered flags on the map, and three time trials, with stopwatches. Their icons and those of the jumps are grey until you win a medal there, and then bronze, silver or gold.
 
 Two jobs go on for as long as you like. Hold Z in a taxi to pick people up and drive them home for money, or in a police car to chase criminals. Hold Z again to stop. To try them, open <http://localhost:5173/?job=taxi> or <http://localhost:5173/?job=vigilante> and get in with F.
 
